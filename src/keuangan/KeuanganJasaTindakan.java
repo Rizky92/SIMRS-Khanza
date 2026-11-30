@@ -647,6 +647,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
               "</table>"+
             "</html>"
         );
+        htmlContent=null;
         Tgl1.requestFocus();
     }//GEN-LAST:event_formWindowOpened
 
@@ -1404,6 +1405,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -1964,6 +1966,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -2524,6 +2527,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -3079,6 +3083,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -3630,6 +3635,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -4178,6 +4184,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -4738,6 +4745,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -5298,6 +5306,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -5853,6 +5862,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -6404,6 +6414,7 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
                   "</table>"+
                 "</html>"
             );
+            htmlContent=null;
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }

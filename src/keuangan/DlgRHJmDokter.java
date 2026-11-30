@@ -672,6 +672,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                                     "</body>"+
                                  "</html>"
                         );
+                        htmlContent=null;
                         bw.close();
                         Desktop.getDesktop().browse(f.toURI());
                         break;
@@ -2371,6 +2372,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -3861,6 +3863,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -5333,6 +5336,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -6771,6 +6775,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(Exception e){
              System.out.println("Notifikasi : "+e);
          }
@@ -8209,6 +8214,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
          }catch(SQLException e){
              System.out.println("Notifikasi : "+e);
          }

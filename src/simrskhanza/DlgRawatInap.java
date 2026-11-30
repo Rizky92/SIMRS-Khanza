@@ -742,7 +742,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         TNadi.setDocument(new batasInput((byte)3).getOnlyAngka(TNadi));
         TRespirasi.setDocument(new batasInput((byte)3).getOnlyAngka(TRespirasi));
         TGCS.setDocument(new batasInput((byte)10).getKata(TGCS));
-        TAlergi.setDocument(new batasInput((int)50).getKata(TAlergi));
+        TAlergi.setDocument(new batasInput((int)80).getKata(TAlergi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         TInspeksi.setDocument(new batasInput((byte)50).getKata(TInspeksi));
         TInspeksiVulva.setDocument(new batasInput((byte)50).getKata(TInspeksiVulva));
@@ -5474,6 +5474,9 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                     tbPemeriksaan.setValueAt(KdPeg.getText(),tbPemeriksaan.getSelectedRow(), 22);
                                     tbPemeriksaan.setValueAt(TPegawai.getText(),tbPemeriksaan.getSelectedRow(), 23);
                                     tbPemeriksaan.setValueAt(Jabatan.getText(),tbPemeriksaan.getSelectedRow(), 24);
+                                    if(!TAlergi.getText().equals("")){
+                                        Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),TAlergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{TAlergi.getText(),TNoRM.getText()});
+                                    }
                                     emptTeks();
                                 }
                             }else{
@@ -5516,6 +5519,9 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                                 tbPemeriksaan.setValueAt(KdPeg.getText(),tbPemeriksaan.getSelectedRow(), 22);
                                                 tbPemeriksaan.setValueAt(TPegawai.getText(),tbPemeriksaan.getSelectedRow(), 23);
                                                 tbPemeriksaan.setValueAt(Jabatan.getText(),tbPemeriksaan.getSelectedRow(), 24);
+                                                if(!TAlergi.getText().equals("")){
+                                                    Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),TAlergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{TAlergi.getText(),TNoRM.getText()});
+                                                }
                                                 emptTeks();
                                             }
                                         }
@@ -12355,6 +12361,9 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                     Jabatan.getText()
                                 });
                                 LCount.setText(""+tabModePemeriksaan.getRowCount());
+                                if(!TAlergi.getText().equals("")){
+                                    Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),TAlergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{TAlergi.getText(),TNoRM.getText()});
+                                }
                                 emptTeks();
                             }
                         }else{
@@ -12372,6 +12381,9 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                         Jabatan.getText()
                                     });
                                     LCount.setText(""+tabModePemeriksaan.getRowCount());
+                                    if(!TAlergi.getText().equals("")){
+                                        Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{TNoRM.getText(),TAlergi.getText()},"no_rkm_medis=?","alergi=?",2,new String[]{TAlergi.getText(),TNoRM.getText()});
+                                    }
                                     emptTeks();
                                 }
                             }else{

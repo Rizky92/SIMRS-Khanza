@@ -1550,6 +1550,7 @@ public class TokoCariPiutang extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+sisapiutangjual+
                     "</html>");
+            htmlContent=null;
             LTotal.setText(df2.format(ttlpiutang-ttluangmuka+ttlongkir));
         }catch (Exception e) {
             System.out.println("Notif : "+e);

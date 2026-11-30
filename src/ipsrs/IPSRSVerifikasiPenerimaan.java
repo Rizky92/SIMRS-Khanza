@@ -1004,6 +1004,7 @@ public class IPSRSVerifikasiPenerimaan extends javax.swing.JDialog {
                                htmlContent.toString()+
                               "</table>"+
                             "</html>");
+                htmlContent=null;
             }
 
         } catch (Exception e) {

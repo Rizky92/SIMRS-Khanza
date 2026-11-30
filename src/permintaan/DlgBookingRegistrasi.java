@@ -1620,6 +1620,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
             f = new File("WARocket.csv");
             bw = new BufferedWriter(new FileWriter(f));
             bw.write(htmlContent.toString());
+            htmlContent=null;
             bw.close();
             Desktop.getDesktop().browse(f.toURI());
         } catch (Exception e) {

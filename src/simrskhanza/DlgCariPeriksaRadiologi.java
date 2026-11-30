@@ -2732,6 +2732,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
                                   "</table>"+
                                 "</html>"
                             );
+                            htmlContent=null;
                         } catch (Exception e) {
                             System.out.println("Notif : "+e);
                         } finally{

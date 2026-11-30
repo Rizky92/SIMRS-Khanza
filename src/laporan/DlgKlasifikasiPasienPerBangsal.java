@@ -465,6 +465,7 @@ public class DlgKlasifikasiPasienPerBangsal extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("laporan.DlgRL4A.tampil() 5 : "+e);
         }

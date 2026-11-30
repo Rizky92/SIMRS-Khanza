@@ -7588,6 +7588,7 @@ public class DlgCariPeriksaLab extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+datapasien+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
