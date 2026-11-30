@@ -792,6 +792,33 @@ public final class TokoBayarPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BtnCariActionPerformed(evt);
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnKeluar.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptBayarToko.jasper","report","::[ Bayar Piutang Toko ]::",
+                "select toko_bayar_piutang.tgl_bayar, toko_bayar_piutang.no_member,tokomember.nama, toko_bayar_piutang.besar_cicilan,"+
+                "toko_bayar_piutang.catatan, toko_bayar_piutang.nota_piutang from toko_bayar_piutang "+
+                "inner join tokomember on toko_bayar_piutang.no_member=tokomember.no_member where "+
+                "toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and toko_bayar_piutang.nota_piutang like '%"+TCari.getText()+"%' or "+
+                "toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and toko_bayar_piutang.no_member like '%"+TCari.getText()+"%' or "+
+                "toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokomember.nama like '%"+TCari.getText()+"%' or "+
+                "toko_bayar_piutang.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and toko_bayar_piutang.tgl_bayar like '%"+TCari.getText()+"%' "+
+                "order by toko_bayar_piutang.tgl_bayar,toko_bayar_piutang.no_member,toko_bayar_piutang.nota_piutang ",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

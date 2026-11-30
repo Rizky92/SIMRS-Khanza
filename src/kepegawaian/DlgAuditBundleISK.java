@@ -780,6 +780,40 @@ public final class DlgAuditBundleISK extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditBundleISK.jasper","report","::[ Data Audit Bundle ISK ]::",
+                    "select audit_bundle_isk.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_bundle_isk.tanggal,audit_bundle_isk.pemasangan_sesuai_indikasi,"+
+                    "audit_bundle_isk.hand_hygiene,audit_bundle_isk.menggunakan_apd_yang_tepat,audit_bundle_isk.pemasangan_menggunakan_alat_steril,audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan,"+
+                    "audit_bundle_isk.pengisian_balon_sesuai_petunjuk,audit_bundle_isk.fiksasi_kateter_dengan_plester,audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai from audit_bundle_isk "+
+                    "inner join ruang_audit_kepatuhan on audit_bundle_isk.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_isk.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_bundle_isk.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditBundleISK.jasper","report","::[ Data Audit Bundle ISK ]::",
+                    "select audit_bundle_isk.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_bundle_isk.tanggal,audit_bundle_isk.pemasangan_sesuai_indikasi,"+
+                    "audit_bundle_isk.hand_hygiene,audit_bundle_isk.menggunakan_apd_yang_tepat,audit_bundle_isk.pemasangan_menggunakan_alat_steril,audit_bundle_isk.segera_dilepas_setelah_tidak_diperlukan,"+
+                    "audit_bundle_isk.pengisian_balon_sesuai_petunjuk,audit_bundle_isk.fiksasi_kateter_dengan_plester,audit_bundle_isk.urinebag_menggantung_tidak_menyentuh_lantai from audit_bundle_isk "+
+                    "inner join ruang_audit_kepatuhan on audit_bundle_isk.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_isk.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_bundle_isk.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_bundle_isk.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

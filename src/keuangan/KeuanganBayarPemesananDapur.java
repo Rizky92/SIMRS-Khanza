@@ -1080,6 +1080,32 @@ public final class KeuanganBayarPemesananDapur extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnKeluar.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptBayarPemesananDapur.jasper","report","::[ Bayar Pemesanan ]::",
+                    "select bayar_pemesanan_dapur.tgl_bayar,dapurpemesanan.tgl_faktur,dapurpemesanan.tgl_pesan,dapurpemesanan.tgl_tempo, bayar_pemesanan_dapur.no_faktur,"+
+                    "dapursuplier.nama_suplier,bayar_pemesanan_dapur.nama_bayar,bayar_pemesanan_dapur.no_bukti,bayar_pemesanan_dapur.besar_bayar,bayar_pemesanan_dapur.keterangan,"+
+                    "bayar_pemesanan_dapur.nip,petugas.nama from bayar_pemesanan_dapur inner join petugas on bayar_pemesanan_dapur.nip=petugas.nip "+
+                    "inner join dapurpemesanan on bayar_pemesanan_dapur.no_faktur=dapurpemesanan.no_faktur "+
+                    "inner join dapursuplier on dapurpemesanan.kode_suplier=dapursuplier.kode_suplier where "+
+                    "bayar_pemesanan_dapur.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and dapursuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' "+
+                    (TCari.getText().trim().equals("")?"":"and (bayar_pemesanan_dapur.no_faktur like '%"+TCari.getText().trim()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_dapur.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
+                    "bayar_pemesanan_dapur.no_bukti like '%"+TCari.getText().trim()+"%' or bayar_pemesanan_dapur.keterangan like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') ")+"order by bayar_pemesanan_dapur.tgl_bayar",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

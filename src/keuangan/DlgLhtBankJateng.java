@@ -280,6 +280,29 @@ public final class DlgLhtBankJateng extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptHtHBankJateng.jasper","report","::[ Data Pembayaran Bank Jateng ]::",
+               "select * from tagihan_bpd_jateng where tagihan_bpd_jateng.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+               (TCari.getText().equals("")?"":"and (tagihan_bpd_jateng.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_bpd_jateng.no_nota like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.referensi like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.no_rawat like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_bpd_jateng.status_lanjut like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jateng.kasir like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_bpd_jateng.keterangan like '%"+TCari.getText().trim()+"%') ")+"order by tagihan_bpd_jateng.tgl_closing",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

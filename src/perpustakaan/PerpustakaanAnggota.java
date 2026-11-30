@@ -808,6 +808,43 @@ public final class PerpustakaanAnggota extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            gabung="";
+            if(chkGabung.isSelected()==true){
+                gabung=" tgl_gabung between '"+Valid.SetTgl(Gabung1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Gabung2.getSelectedItem()+"")+"' and ";
+            }
+
+            habis="";
+            if(ChkHabis.isSelected()==true){
+                habis=" masa_berlaku between '"+Valid.SetTgl(Habis1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Habis2.getSelectedItem()+"")+"' and ";
+            }
+
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptAnggotaPerpustakaan.jasper","report","::[ Data Anggota Perpustakaan ]::",
+                    "select no_anggota, nama_anggota, tmp_lahir, tgl_lahir, j_kel, alamat, no_telp, email,"+
+                    "tgl_gabung, masa_berlaku, jenis_anggota, nomer_id from perpustakaan_anggota where "+
+                    gabung+habis+" no_anggota like '%"+TCari.getText().trim()+"%' or "+
+                    gabung+habis+" nama_anggota like '%"+TCari.getText().trim()+"%' or "+
+                    gabung+habis+" alamat like '%"+TCari.getText().trim()+"%' or "+
+                    gabung+habis+" no_telp like '%"+TCari.getText().trim()+"%' or "+
+                    gabung+habis+" jenis_anggota like '%"+TCari.getText().trim()+"%' or "+
+                    gabung+habis+" nomer_id like '%"+TCari.getText().trim()+"%' "+
+                    "order by no_anggota",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

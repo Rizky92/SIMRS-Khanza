@@ -762,6 +762,35 @@ public final class DlgPenyakit extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptPenyakit.jasper","report","::[ Data Penyakit ]::","select penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
+                "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum "+
+                "from kategori_penyakit inner join penyakit "+
+                "on penyakit.kd_ktg=kategori_penyakit.kd_ktg where  "+
+                " penyakit.kd_penyakit like '%"+TCari.getText().trim()+"%' or "+
+                " penyakit.nm_penyakit like '%"+TCari.getText().trim()+"%' or "+
+                " penyakit.ciri_ciri like '%"+TCari.getText().trim()+"%' or "+
+                " penyakit.keterangan like '%"+TCari.getText().trim()+"%' or "+
+                " kategori_penyakit.nm_kategori like '%"+TCari.getText().trim()+"%' or "+
+                " penyakit.status like '%"+TCari.getText().trim()+"%' or "+
+                " kategori_penyakit.ciri_umum like '%"+TCari.getText().trim()+"%' "+
+                "order by penyakit.kd_penyakit LIMIT "+awal+",500",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

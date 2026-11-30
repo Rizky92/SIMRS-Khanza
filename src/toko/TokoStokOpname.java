@@ -545,6 +545,32 @@ public final class TokoStokOpname extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BtnCariActionPerformed(evt);
+        if(tbKamar.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tbKamar.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptOpnameToko.jasper","report","::[ Stok Opname Toko ]::","select tokoopname.kode_brng, tokobarang.nama_brng,tokoopname.dasar, tokobarang.kode_sat, tokoopname.tanggal, tokoopname.stok, "+
+                  "tokoopname.real, tokoopname.selisih, tokoopname.nomihilang, tokoopname.keterangan, (tokoopname.real*tokoopname.dasar) as totalreal "+
+                  "from tokoopname inner join tokobarang on tokoopname.kode_brng=tokobarang.kode_brng "+
+                  "where tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+TCari.getText().trim()+"%' or "+
+                  "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
+                  "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.kode_brng like '%"+TCari.getText().trim()+"%' or "+
+                  "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.kode_sat like '%"+TCari.getText().trim()+"%' or "+
+                  "tokoopname.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokoopname.keterangan like '%"+TCari.getText().trim()+"%' order by tokoopname.tanggal",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

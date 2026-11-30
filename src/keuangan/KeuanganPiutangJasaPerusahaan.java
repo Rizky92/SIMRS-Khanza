@@ -1107,6 +1107,71 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(NoPiutang.getText().trim().equals("")){
+            Valid.textKosong(NoPiutang,"No.Piutang");
+        }else if(NmPerusahaan.getText().trim().equals("")){
+            Valid.textKosong(KdPerusahaan,"Instansi/Perusahaan");
+        }else if(NmPetugas.getText().trim().equals("")){
+            Valid.textKosong(KdPetugas,"Petugas");
+        }else if(Keterangan.getText().trim().equals("")){
+            Valid.textKosong(Keterangan,"Keterangan");
+        }else if(TotalTagihan.getText().trim().equals("")){
+            Valid.textKosong(TotalTagihan,"Total Tagihan");
+        }else if(tbDokter.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TCari.requestFocus();
+        }else if(grandtotal<=0){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan piutang...!!!!");
+            tbDokter.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            row=tabMode.getRowCount();
+            for(i=0;i<row;i++){
+                if(Valid.SetAngka(tbDokter.getValueAt(i,2).toString())>0){
+                    Sequel.menyimpan("temporary","'"+i+"','"+
+                                tabMode.getValueAt(i,1).toString()+"','"+
+                                tabMode.getValueAt(i,2).toString()+"','"+
+                                Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString()))+"','"+
+                                Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString()))+"','"+
+                                Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()))+"','"+
+                                Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()))+"','"+
+                                Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan");
+                }
+            }
+
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("keterangan",Keterangan.getText());
+            param.put("perusahaan",NmPerusahaan.getText());
+            param.put("notagihan",NoPiutang.getText());
+            param.put("jatuhtempo",JatuhTempo.getSelectedItem().toString());
+            param.put("tanggalpiutang",TanggalPiutang.getSelectedItem().toString());
+            param.put("petugas",NmPetugas.getText());
+            param.put("jabatanpetugas",Sequel.cariIsi("select pegawai.jbtn from pegawai where pegawai.nik=?",KdPetugas.getText()));
+            param.put("grandtotal",Valid.SetAngka(grandtotal));
+            param.put("besarmenejemen",Valid.SetAngka(besarmenejemen));
+            param.put("persenmenejemen",persenmenejemen+"");
+            param.put("dpplain",Valid.SetAngka(dppnilailain));
+            param.put("besarppn",Valid.SetAngka(besarppn));
+            param.put("persenppn",persenppn+"");
+            param.put("besarpph",Valid.SetAngka(besarpph));
+            param.put("persenpph",persenpph+"");
+            param.put("totaltagihan",Valid.SetAngka(totaltagihan));
+            param.put("terbilang",Valid.terbilang(totaltagihan));
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPetugas.getText());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPetugas.getText()+"\nID "+(finger.equals("")?KdPetugas.getText():finger)+"\n"+TanggalPiutang.getSelectedItem());
+            Valid.MyReportqry("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

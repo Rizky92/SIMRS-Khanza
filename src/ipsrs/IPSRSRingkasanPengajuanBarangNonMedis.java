@@ -846,6 +846,45 @@ public class IPSRSRingkasanPengajuanBarangNonMedis extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));
+            param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));
+            param.put("parameter","%"+TCari.getText().trim()+"%");
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptRingkasanPengajuanNonMedis.jasper","report","::[ Laporan Ringkasan Pengajuan Barang Non Medis ]::",
+                    "select detail_pengajuan_barang_nonmedis.kode_brng,ipsrsbarang.nama_brng,detail_pengajuan_barang_nonmedis.kode_sat,kodesatuan.satuan,ipsrsjenisbarang.nm_jenis as namajenis,"+
+                    "sum(detail_pengajuan_barang_nonmedis.jumlah) as jumlah,sum(detail_pengajuan_barang_nonmedis.total) as total "+
+                    "from pengajuan_barang_nonmedis inner join pegawai inner join kodesatuan inner join detail_pengajuan_barang_nonmedis "+
+                    "inner join ipsrsjenisbarang inner join ipsrsbarang on detail_pengajuan_barang_nonmedis.kode_brng=ipsrsbarang.kode_brng "+
+                    " and ipsrsbarang.kode_sat=kodesatuan.kode_sat "+
+                    " and pengajuan_barang_nonmedis.no_pengajuan=detail_pengajuan_barang_nonmedis.no_pengajuan "+
+                    " and pengajuan_barang_nonmedis.nip=pegawai.nik "+
+                    " and ipsrsbarang.jenis=ipsrsjenisbarang.kd_jenis "+
+                    " where pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and pengajuan_barang_nonmedis.no_pengajuan like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and pengajuan_barang_nonmedis.nip like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and pegawai.nama like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and ipsrsjenisbarang.nm_jenis like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and detail_pengajuan_barang_nonmedis.kode_brng like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and ipsrsbarang.nama_brng like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and detail_pengajuan_barang_nonmedis.kode_sat like '%"+TCari.getText()+"%' or "+
+                    " pengajuan_barang_nonmedis.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and pengajuan_barang_nonmedis.no_pengajuan like '%"+NoPermintaan.getText()+"%' and pengajuan_barang_nonmedis.status like '%"+Status.getSelectedItem().toString().replaceAll("Semua","")+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and ipsrsjenisbarang.nm_jenis like '%"+nmjenis.getText()+"%' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and kodesatuan.satuan like '%"+TCari.getText()+"%' "+
+                    " group by detail_pengajuan_barang_nonmedis.kode_brng "+order,param);
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

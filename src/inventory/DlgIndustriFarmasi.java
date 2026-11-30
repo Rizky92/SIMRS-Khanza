@@ -580,6 +580,37 @@ public class DlgIndustriFarmasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            String sql="";
+            if(TCari.getText().equals("")){
+                sql="select industrifarmasi.kode_industri, industrifarmasi.nama_industri, "+
+                    " industrifarmasi.alamat,industrifarmasi.kota, industrifarmasi.no_telp from industrifarmasi order by industrifarmasi.kode_industri";
+            }else if(!TCari.getText().equals("")){
+                sql="select industrifarmasi.kode_industri, industrifarmasi.nama_industri, "+
+                    " industrifarmasi.alamat,industrifarmasi.kota, industrifarmasi.no_telp from industrifarmasi "+
+                    " where industrifarmasi.kode_industri like '%"+TCari.getText().trim()+"%' or "+
+                    " industrifarmasi.nama_industri like '%"+TCari.getText().trim()+"%' or "+
+                    " industrifarmasi.alamat like '%"+TCari.getText().trim()+"%' or "+
+                    " industrifarmasi.kota like '%"+TCari.getText().trim()+"%' or "+
+                    " industrifarmasi.no_telp like '%"+TCari.getText().trim()+"%' order by industrifarmasi.kode_industri";
+            }
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptIndustriFarmasi.jasper","report","::[ Data Industri Farmasi ]::",sql,param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

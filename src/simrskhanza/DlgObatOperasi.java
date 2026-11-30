@@ -548,6 +548,31 @@ public final class DlgObatOperasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(! TCari.getText().trim().equals("")){
+            BtnCariActionPerformed(evt);
+        }
+        if(tabMode2.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode2.getRowCount()!=0){
+                Map<String, Object> param = new HashMap<>();
+                param.put("parameter","%"+TCari.getText().trim()+"%");
+                param.put("namars",var.getnamars());
+                param.put("alamatrs",var.getalamatrs());
+                param.put("kotars",var.getkabupatenrs());
+                param.put("propinsirs",var.getpropinsirs());
+                param.put("kontakrs",var.getkontakrs());
+                param.put("emailrs",var.getemailrs());
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReport("rptBangsal.jasper","report","::[ Data Kamar ]::","select * from order by kd_bangsal",param);
+            }else if(! TCari.getText().trim().equals("")){
+                Valid.MyReport("rptBangsal.jasper","report","::[ Data Kamar ]::","select * from where kd_bangsal like '%"+TCari.getText().trim()+"%' "+
+                               "or nm_bangsal like '%"+TCari.getText().trim()+"%' "+
+                               "or kelas like '%"+TCari.getText().trim()+"%' order by kd_bangsal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());*/
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

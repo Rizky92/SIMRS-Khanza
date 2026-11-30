@@ -1794,6 +1794,52 @@ public final class UTDDonor extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabModeTranfusi.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabModeTranfusi.getRowCount()!=0){
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            jml=tabModeTranfusi.getRowCount();
+            for(i=0;i<jml;i++){
+                Sequel.menyimpan("temporary","'"+i+"','"+
+                                tabModeTranfusi.getValueAt(i,0).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,1).toString()+" "+tabModeTranfusi.getValueAt(i,2).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,3).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,4).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,5).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,6).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,7).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,8).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,9).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,10).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,11).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,12).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,13).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,14).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,15).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,16).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,17).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,18).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,19).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,20).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,21).toString()+"','"+
+                                tabModeTranfusi.getValueAt(i,22).toString()+"','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Donor");
+            }
+
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptDonorDarah.jasper","report","::[ Data Donor Darah ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

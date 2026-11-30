@@ -674,6 +674,33 @@ public final class DlgAuditKamarJenazah extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            Valid.MyReportqry("rptAuditKamarJenazah.jasper","report","::[ Data Audit Kamar Jenazah ]::",
+                    "select audit_kamar_jenazah.tanggal,audit_kamar_jenazah.audit1,"+
+                    "audit_kamar_jenazah.audit2,audit_kamar_jenazah.audit3,"+
+                    "audit_kamar_jenazah.audit4,audit_kamar_jenazah.audit5,"+
+                    "audit_kamar_jenazah.audit6,audit_kamar_jenazah.audit7,"+
+                    "audit_kamar_jenazah.audit8 from audit_kamar_jenazah "+
+                    "where audit_kamar_jenazah.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_kamar_jenazah.tanggal",param);
+
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

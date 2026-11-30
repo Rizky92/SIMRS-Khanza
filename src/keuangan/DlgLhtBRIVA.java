@@ -374,6 +374,29 @@ public final class DlgLhtBRIVA extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptBRIVA.jasper","report","::[ Data Pembayaran BRI Virtual Account ]::",
+               "select * from tagihan_briva where tagihan_briva.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+               (TCari.getText().equals("")?"":"and (tagihan_briva.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_briva.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_briva.no_tagihan like '%"+TCari.getText().trim()+"%' or tagihan_briva.referensi like '%"+TCari.getText().trim()+"%' or tagihan_briva.no_rawat like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_briva.status_tagihan like '%"+TCari.getText().trim()+"%' or tagihan_briva.status_bayar like '%"+TCari.getText().trim()+"%' or tagihan_briva.kasir like '%"+TCari.getText().trim()+"%' or "+
+               "tagihan_briva.keterangan like '%"+TCari.getText().trim()+"%') ")+" order by tagihan_briva.tgl_closing",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();

@@ -978,6 +978,52 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptPenilaianRisikoDekubitas.jasper","report","::[ Data Pengkajian Risiko Dekubitus ]::",
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_risiko_dekubitus.tanggal,"+
+                    "penilaian_risiko_dekubitus.kondisi_fisik,penilaian_risiko_dekubitus.kondisi_fisik_nilai,penilaian_risiko_dekubitus.status_mental,"+
+                    "penilaian_risiko_dekubitus.status_mental_nilai,penilaian_risiko_dekubitus.aktifitas,penilaian_risiko_dekubitus.aktifitas_nilai,"+
+                    "penilaian_risiko_dekubitus.mobilitas,penilaian_risiko_dekubitus.mobilitas_nilai,penilaian_risiko_dekubitus.inkontinensia,"+
+                    "penilaian_risiko_dekubitus.inkontinensia_nilai,penilaian_risiko_dekubitus.totalnilai,penilaian_risiko_dekubitus.kategorinilai,"+
+                    "penilaian_risiko_dekubitus.nip,petugas.nama "+
+                    "from penilaian_risiko_dekubitus inner join reg_periksa on penilaian_risiko_dekubitus.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join petugas on penilaian_risiko_dekubitus.nip=petugas.nip where "+
+                    "penilaian_risiko_dekubitus.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "order by penilaian_risiko_dekubitus.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptPenilaianRisikoDekubitas.jasper","report","::[ Data Pengkajian Risiko Dekubitus ]::",
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_risiko_dekubitus.tanggal,"+
+                    "penilaian_risiko_dekubitus.kondisi_fisik,penilaian_risiko_dekubitus.kondisi_fisik_nilai,penilaian_risiko_dekubitus.status_mental,"+
+                    "penilaian_risiko_dekubitus.status_mental_nilai,penilaian_risiko_dekubitus.aktifitas,penilaian_risiko_dekubitus.aktifitas_nilai,"+
+                    "penilaian_risiko_dekubitus.mobilitas,penilaian_risiko_dekubitus.mobilitas_nilai,penilaian_risiko_dekubitus.inkontinensia,"+
+                    "penilaian_risiko_dekubitus.inkontinensia_nilai,penilaian_risiko_dekubitus.totalnilai,penilaian_risiko_dekubitus.kategorinilai,"+
+                    "penilaian_risiko_dekubitus.nip,petugas.nama "+
+                    "from penilaian_risiko_dekubitus inner join reg_periksa on penilaian_risiko_dekubitus.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join petugas on penilaian_risiko_dekubitus.nip=petugas.nip where "+
+                    "penilaian_risiko_dekubitus.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
+                    "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                    "or penilaian_risiko_dekubitus.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%') "+
+                    "order by penilaian_risiko_dekubitus.tanggal ",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

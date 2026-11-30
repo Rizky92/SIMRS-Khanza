@@ -355,6 +355,56 @@ public class DlgRiwayatBarangMedis extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(nmbar.getText().trim().equals("")&&NmGudang.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptRiwayatBarangMedis.jasper","report","::[ Riwayat Obat, Alkes & BHP ]::",
+                    "select riwayat_barang_medis.kode_brng,databarang.nama_brng,"+
+                    "riwayat_barang_medis.stok_awal,riwayat_barang_medis.masuk,"+
+                    "riwayat_barang_medis.keluar,riwayat_barang_medis.stok_akhir,"+
+                    "riwayat_barang_medis.posisi,riwayat_barang_medis.tanggal,"+
+                    "riwayat_barang_medis.jam,riwayat_barang_medis.petugas,"+
+                    "riwayat_barang_medis.kd_bangsal,bangsal.nm_bangsal,"+
+                    "riwayat_barang_medis.status,riwayat_barang_medis.no_batch,"+
+                    "riwayat_barang_medis.no_faktur,riwayat_barang_medis.keterangan from riwayat_barang_medis "+
+                    "inner join bangsal inner join databarang on "+
+                    "riwayat_barang_medis.kode_brng=databarang.kode_brng and "+
+                    "riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal where "+
+                    "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
+            }else{
+                Valid.MyReportqry("rptRiwayatBarangMedis.jasper","report","::[ Riwayat Obat, Alkes & BHP ]::",
+                    "select riwayat_barang_medis.kode_brng,databarang.nama_brng,"+
+                        "riwayat_barang_medis.stok_awal,riwayat_barang_medis.masuk,"+
+                        "riwayat_barang_medis.keluar,riwayat_barang_medis.stok_akhir,"+
+                        "riwayat_barang_medis.posisi,riwayat_barang_medis.tanggal,"+
+                        "riwayat_barang_medis.jam,riwayat_barang_medis.petugas,"+
+                        "riwayat_barang_medis.kd_bangsal,bangsal.nm_bangsal,"+
+                        "riwayat_barang_medis.status,riwayat_barang_medis.no_batch,"+
+                        "riwayat_barang_medis.no_faktur,riwayat_barang_medis.keterangan from riwayat_barang_medis "+
+                        "inner join bangsal inner join databarang on "+
+                        "riwayat_barang_medis.kode_brng=databarang.kode_brng and "+
+                        "riwayat_barang_medis.kd_bangsal=bangsal.kd_bangsal where "+
+                        "riwayat_barang_medis.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and databarang.nama_brng like '%"+nmbar.getText()+"%' and bangsal.nm_bangsal like '%"+NmGudang.getText()+"%' and "+
+                        "(riwayat_barang_medis.kode_brng like '%"+TCari.getText().trim()+"%' or databarang.nama_brng like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.petugas like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.no_batch like '%"+TCari.getText().trim()+"%' or "+
+                        "riwayat_barang_medis.no_faktur like '%"+TCari.getText().trim()+"%' or bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.kd_bangsal like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.status like '%"+TCari.getText().trim()+"%' or "+
+                        "riwayat_barang_medis.keterangan like '%"+TCari.getText().trim()+"%' or riwayat_barang_medis.posisi like '%"+TCari.getText().trim()+"%') order by riwayat_barang_medis.tanggal,riwayat_barang_medis.jam ",param);
+            }
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

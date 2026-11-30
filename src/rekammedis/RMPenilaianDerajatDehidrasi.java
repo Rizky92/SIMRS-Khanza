@@ -1017,6 +1017,58 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptPenilaianDehidrasi.jasper","report","::[ Data Pengkajian Dehidrasi ]::",
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_dehidrasi.tanggal,"+
+                    "penilaian_dehidrasi.penilaian1,penilaian_dehidrasi.penilaian_nilai1,"+
+                    "penilaian_dehidrasi.penilaian2,penilaian_dehidrasi.penilaian_nilai2,"+
+                    "penilaian_dehidrasi.penilaian3,penilaian_dehidrasi.penilaian_nilai3,"+
+                    "penilaian_dehidrasi.penilaian4,penilaian_dehidrasi.penilaian_nilai4,"+
+                    "penilaian_dehidrasi.penilaian5,penilaian_dehidrasi.penilaian_nilai5,"+
+                    "penilaian_dehidrasi.penilaian6,penilaian_dehidrasi.penilaian_nilai6,"+
+                    "penilaian_dehidrasi.penilaian_totalnilai,penilaian_dehidrasi.hasil_penilaian,"+
+                    "penilaian_dehidrasi.kd_dokter,dokter.nm_dokter "+
+                    "from penilaian_dehidrasi inner join reg_periksa on penilaian_dehidrasi.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join dokter on penilaian_dehidrasi.kd_dokter=dokter.kd_dokter where "+
+                    "penilaian_dehidrasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "order by penilaian_dehidrasi.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptPenilaianDehidrasi.jasper","report","::[ Data Pengkajian Dehidrasi ]::",
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_dehidrasi.tanggal,"+
+                    "penilaian_dehidrasi.penilaian1,penilaian_dehidrasi.penilaian_nilai1,"+
+                    "penilaian_dehidrasi.penilaian2,penilaian_dehidrasi.penilaian_nilai2,"+
+                    "penilaian_dehidrasi.penilaian3,penilaian_dehidrasi.penilaian_nilai3,"+
+                    "penilaian_dehidrasi.penilaian4,penilaian_dehidrasi.penilaian_nilai4,"+
+                    "penilaian_dehidrasi.penilaian5,penilaian_dehidrasi.penilaian_nilai5,"+
+                    "penilaian_dehidrasi.penilaian6,penilaian_dehidrasi.penilaian_nilai6,"+
+                    "penilaian_dehidrasi.penilaian_totalnilai,penilaian_dehidrasi.hasil_penilaian,"+
+                    "penilaian_dehidrasi.kd_dokter,dokter.nm_dokter "+
+                    "from penilaian_dehidrasi inner join reg_periksa on penilaian_dehidrasi.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join dokter on penilaian_dehidrasi.kd_dokter=dokter.kd_dokter where "+
+                    "penilaian_dehidrasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' and "+
+                    "(reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or pasien.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' "+
+                    "or penilaian_dehidrasi.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%') "+
+                    "order by penilaian_dehidrasi.tanggal ",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

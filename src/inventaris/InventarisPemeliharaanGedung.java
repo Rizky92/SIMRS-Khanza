@@ -699,6 +699,33 @@ public final class InventarisPemeliharaanGedung extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                Valid.MyReportqry("rptPemeliharaanGedung.jasper","report","::[ Data Pemeliharaan Gedung ]::",
+                    "select pemeliharaan_gedung.no_pemeliharaan,pemeliharaan_gedung.nip,petugas.nama,pemeliharaan_gedung.uraian_kegiatan,"+
+                    "pemeliharaan_gedung.tanggal,pemeliharaan_gedung.pelaksana,pemeliharaan_gedung.biaya, "+
+                    "pemeliharaan_gedung.jenis_pemeliharaan,pemeliharaan_gedung.tindak_lanjut "+
+                    "from pemeliharaan_gedung inner join petugas on pemeliharaan_gedung.nip=petugas.nip where "+
+                    "pemeliharaan_gedung.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+(TCari.getText().trim().equals("")?"":" and "+
+                    "(pemeliharaan_gedung.no_pemeliharaan like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.uraian_kegiatan like '%"+TCari.getText().trim()+"%' "+
+                    "or pemeliharaan_gedung.pelaksana like '%"+TCari.getText().trim()+"%' or pemeliharaan_gedung.jenis_pemeliharaan like '%"+TCari.getText().trim()+"%' "+
+                    "or petugas.nama like '%"+TCari.getText().trim()+"%')")+
+                    "order by pemeliharaan_gedung.no_pemeliharaan",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

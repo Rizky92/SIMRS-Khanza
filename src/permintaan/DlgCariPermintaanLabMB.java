@@ -1117,6 +1117,224 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(TabPilihRawat.getSelectedIndex()==0){
+            if(TabRawatJalan.getSelectedIndex()==0){
+                if(tabMode.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    TCari.requestFocus();
+                }else if(tabMode.getRowCount()!=0){
+                    Sequel.queryu("delete from temporary_permintaan_labmb");
+                    int row=tabMode.getRowCount();
+                    for(i=0;i<row;i++){
+                        tglsampel="";
+                        try {
+                            tglsampel=tabMode.getValueAt(i,5).toString();
+                        } catch (Exception e) {
+                            tglsampel="";
+                        }
+                        tglhasil="";
+                        try {
+                            tglhasil=tabMode.getValueAt(i,7).toString();
+                        } catch (Exception e) {
+                            tglhasil="";
+                        }
+                        Sequel.menyimpan("temporary_permintaan_labmb","'0','"+
+                            tabMode.getValueAt(i,0).toString()+"','"+
+                            tabMode.getValueAt(i,1).toString()+"','"+
+                            tabMode.getValueAt(i,2).toString()+"','"+
+                            tabMode.getValueAt(i,3).toString()+"','"+
+                            tabMode.getValueAt(i,4).toString()+"','"+
+                            tglsampel+"','"+
+                            tabMode.getValueAt(i,6).toString()+"','"+
+                            tglhasil+"','"+
+                            tabMode.getValueAt(i,8).toString()+"','"+
+                            tabMode.getValueAt(i,9).toString()+"','"+
+                            tabMode.getValueAt(i,10).toString()+"','"+
+                            tabMode.getValueAt(i,11).toString()+"','"+
+                            tabMode.getValueAt(i,12).toString()+"','"+
+                            tabMode.getValueAt(i,13).toString()+"','"+
+                            tabMode.getValueAt(i,14).toString()+"','"+
+                            tabMode.getValueAt(i,15).toString()+"','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReport("rptLapPermintaanLabMB.jasper","report","::[ Data Permintaan Laboratorium ]::",param);
+                }
+            }else if(TabRawatJalan.getSelectedIndex()==1){
+                if(tabMode2.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    TCari.requestFocus();
+                }else if(tabMode2.getRowCount()!=0){
+
+                    Sequel.queryu("delete from temporary_permintaan_labmb");
+                    int row=tabMode2.getRowCount();
+                    for(i=0;i<row;i++){
+                        tglsampel="";
+                        try {
+                            tglsampel=tabMode2.getValueAt(i,9).toString();
+                        } catch (Exception e) {
+                            tglsampel="";
+                        }
+                        tglhasil="";
+                        try {
+                            tglhasil=tabMode2.getValueAt(i,11).toString();
+                        } catch (Exception e) {
+                            tglhasil="";
+                        }
+                        Sequel.menyimpan("temporary_permintaan_labmb","'0','"+
+                            tabMode2.getValueAt(i,0).toString()+"','"+
+                            tabMode2.getValueAt(i,1).toString()+"','"+
+                            tabMode2.getValueAt(i,2).toString()+"','"+
+                            tabMode2.getValueAt(i,3).toString()+"','"+
+                            tabMode2.getValueAt(i,4).toString()+"','"+
+                            tabMode2.getValueAt(i,5).toString()+"','"+
+                            tabMode2.getValueAt(i,6).toString()+"','"+
+                            tabMode2.getValueAt(i,7).toString()+"','"+
+                            tabMode2.getValueAt(i,8).toString()+"','"+
+                            tglsampel+"','"+
+                            tabMode2.getValueAt(i,10).toString()+"','"+
+                            tglhasil+"','"+
+                            tabMode2.getValueAt(i,12).toString()+"','"+
+                            tabMode2.getValueAt(i,13).toString()+"','"+
+                            tabMode2.getValueAt(i,14).toString()+"','"+
+                            tabMode2.getValueAt(i,15).toString()+"','"+
+                            tabMode2.getValueAt(i,16).toString()+"','"+
+                            tabMode2.getValueAt(i,17).toString()+"','"+
+                            tabMode2.getValueAt(i,18).toString()+"','"+
+                            tabMode2.getValueAt(i,19).toString()+"','"+
+                            tabMode2.getValueAt(i,20).toString()+"','','','','','','','','','','','','','','','',''","Periksa Lab");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReport("rptLapPermintaanLab2MB.jasper","report","::[ Data Detail Permintaan Laboratorium ]::",param);
+                }
+            }
+        }else if(TabPilihRawat.getSelectedIndex()==1){
+            if(TabRawatInap.getSelectedIndex()==0){
+                if(tabMode3.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    TCari.requestFocus();
+                }else if(tabMode3.getRowCount()!=0){
+
+                    Sequel.queryu("delete from temporary_permintaan_labmb");
+                    int row=tabMode3.getRowCount();
+                    for(i=0;i<row;i++){
+                        tglsampel="";
+                        try {
+                            tglsampel=tabMode3.getValueAt(i,5).toString();
+                        } catch (Exception e) {
+                            tglsampel="";
+                        }
+                        tglhasil="";
+                        try {
+                            tglhasil=tabMode3.getValueAt(i,7).toString();
+                        } catch (Exception e) {
+                            tglhasil="";
+                        }
+                        Sequel.menyimpan("temporary_permintaan_labmb","'0','"+
+                            tabMode3.getValueAt(i,0).toString()+"','"+
+                            tabMode3.getValueAt(i,1).toString()+"','"+
+                            tabMode3.getValueAt(i,2).toString()+"','"+
+                            tabMode3.getValueAt(i,3).toString()+"','"+
+                            tabMode3.getValueAt(i,4).toString()+"','"+
+                            tglsampel+"','"+
+                            tabMode3.getValueAt(i,6).toString()+"','"+
+                            tglhasil+"','"+
+                            tabMode3.getValueAt(i,8).toString()+"','"+
+                            tabMode3.getValueAt(i,9).toString()+"','"+
+                            tabMode3.getValueAt(i,10).toString()+"','"+
+                            tabMode3.getValueAt(i,11).toString()+"','"+
+                            tabMode3.getValueAt(i,12).toString()+"','"+
+                            tabMode3.getValueAt(i,13).toString()+"','"+
+                            tabMode3.getValueAt(i,14).toString()+"','"+
+                            tabMode3.getValueAt(i,15).toString()+"','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReport("rptLapPermintaanLab3MB.jasper","report","::[ Data Permintaan Laboratorium ]::",param);
+                }
+            }else if(TabRawatInap.getSelectedIndex()==1){
+                if(tabMode4.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    TCari.requestFocus();
+                }else if(tabMode4.getRowCount()!=0){
+
+                    Sequel.queryu("delete from temporary_permintaan_labmb");
+                    int row=tabMode4.getRowCount();
+                    for(i=0;i<row;i++){
+                        tglsampel="";
+                        try {
+                            tglsampel=tabMode4.getValueAt(i,9).toString();
+                        } catch (Exception e) {
+                            tglsampel="";
+                        }
+                        tglhasil="";
+                        try {
+                            tglhasil=tabMode4.getValueAt(i,11).toString();
+                        } catch (Exception e) {
+                            tglhasil="";
+                        }
+                        Sequel.menyimpan("temporary_permintaan_labmb","'0','"+
+                                        tabMode4.getValueAt(i,0).toString()+"','"+
+                                        tabMode4.getValueAt(i,1).toString()+"','"+
+                                        tabMode4.getValueAt(i,2).toString()+"','"+
+                                        tabMode4.getValueAt(i,3).toString()+"','"+
+                                        tabMode4.getValueAt(i,4).toString()+"','"+
+                                        tabMode4.getValueAt(i,5).toString()+"','"+
+                                        tabMode4.getValueAt(i,6).toString()+"','"+
+                                        tabMode4.getValueAt(i,7).toString()+"','"+
+                                        tabMode4.getValueAt(i,8).toString()+"','"+
+                                        tglsampel+"','"+
+                                        tabMode4.getValueAt(i,10).toString()+"','"+
+                                        tglhasil+"','"+
+                                        tabMode4.getValueAt(i,12).toString()+"','"+
+                                        tabMode4.getValueAt(i,13).toString()+"','"+
+                                        tabMode4.getValueAt(i,14).toString()+"','"+
+                                        tabMode4.getValueAt(i,15).toString()+"','"+
+                                        tabMode4.getValueAt(i,16).toString()+"','"+
+                                        tabMode4.getValueAt(i,17).toString()+"','"+
+                                        tabMode4.getValueAt(i,18).toString()+"','"+
+                                        tabMode4.getValueAt(i,19).toString()+"','"+
+                                        tabMode4.getValueAt(i,20).toString()+"','','','','','','','','','','','','','','','',''","Periksa Lab");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReport("rptLapPermintaanLab4MB.jasper","report","::[ Data Detail Permintaan Laboratorium ]::",param);
+                }
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -591,6 +591,38 @@ public class DapurRHPembelian extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BtnCariActionPerformed(evt);
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptRekapPengadaanDapur.jasper","report","::[ Rekap Pengadaan Barang Dapur Kering & Basah ]::",
+                "select dapurpembelian.tgl_beli,dapurpembelian.no_faktur, "+
+                "dapurpembelian.kode_suplier,dapursuplier.nama_suplier, "+
+                "dapurpembelian.nip,petugas.nama, dapurdetailbeli.kode_brng,dapurbarang.nama_brng, "+
+                " dapurdetailbeli.kode_sat,kodesatuan.satuan, dapurdetailbeli.jumlah, dapurdetailbeli.harga, "+
+                " dapurdetailbeli.subtotal, dapurdetailbeli.dis, dapurdetailbeli.besardis, dapurdetailbeli.total "+
+                " from dapurpembelian inner join dapursuplier on dapurpembelian.kode_suplier=dapursuplier.kode_suplier "+
+                " inner join petugas on dapurpembelian.nip=petugas.nip "+
+                " inner join dapurdetailbeli on dapurpembelian.no_faktur= dapurdetailbeli.no_faktur "+
+                " inner join dapurbarang on dapurdetailbeli.kode_brng=dapurbarang.kode_brng "+
+                " inner join kodesatuan on dapurdetailbeli.kode_sat=kodesatuan.kode_sat  "+
+                " where dapurpembelian.tgl_beli between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' and dapurpembelian.no_faktur like '%"+NoFaktur.getText().trim()+"%' and dapursuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and petugas.nama like '%"+nmptg.getText().trim()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","").trim()+"%' and dapurbarang.nama_brng like '%"+nmbar.getText().trim()+"%' and "+
+                " (dapurpembelian.no_faktur like '%"+TCari.getText().trim()+"%' or dapurpembelian.kode_suplier like '%"+TCari.getText().trim()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or dapurpembelian.nip like '%"+TCari.getText().trim()+"%' or petugas.nama like '%"+TCari.getText().trim()+"%' or dapurdetailbeli.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapurdetailbeli.kode_sat like '%"+TCari.getText().trim()+"%' or dapurbarang.jenis like '%"+TCari.getText().trim()+"%') "+
+                " order by dapurpembelian.tgl_beli,dapurpembelian.no_faktur ",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

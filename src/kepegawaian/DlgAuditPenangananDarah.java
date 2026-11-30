@@ -744,6 +744,42 @@ public final class DlgAuditPenangananDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditPenangananDarah.jasper","report","::[ Data Audit Penanganan Darah ]::",
+                    "select audit_penanganan_darah.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_penanganan_darah.tanggal,audit_penanganan_darah.menggunakan_apd_waktu_membuang_darah,"+
+                    "audit_penanganan_darah.komponen_darah_tidak_ada_dilantai,audit_penanganan_darah.membuang_darah_pada_tempat_ditentukan,"+
+                    "audit_penanganan_darah.pembersihan_areal_tumbahan_darah,audit_penanganan_darah.apd_dibuang_di_limbah_infeksius,"+
+                    "audit_penanganan_darah.melakukan_kebersihan_tangan_setelah_prosedur from audit_penanganan_darah "+
+                    "inner join ruang_audit_kepatuhan on audit_penanganan_darah.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_penanganan_darah.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_penanganan_darah.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditPenangananDarah.jasper","report","::[ Data Audit Penanganan Darah ]::",
+                    "select audit_penanganan_darah.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_penanganan_darah.tanggal,audit_penanganan_darah.menggunakan_apd_waktu_membuang_darah,"+
+                    "audit_penanganan_darah.komponen_darah_tidak_ada_dilantai,audit_penanganan_darah.membuang_darah_pada_tempat_ditentukan,"+
+                    "audit_penanganan_darah.pembersihan_areal_tumbahan_darah,audit_penanganan_darah.apd_dibuang_di_limbah_infeksius,"+
+                    "audit_penanganan_darah.melakukan_kebersihan_tangan_setelah_prosedur from audit_penanganan_darah "+
+                    "inner join ruang_audit_kepatuhan on audit_penanganan_darah.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_penanganan_darah.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_penanganan_darah.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_penanganan_darah.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

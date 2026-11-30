@@ -1496,6 +1496,70 @@ public class DlgBarang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BtnCariActionPerformed(evt);
+        if (tabMode.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        } else if (tabMode.getRowCount() != 0) {
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars", akses.getnamars());
+            param.put("alamatrs", akses.getalamatrs());
+            param.put("kotars", akses.getkabupatenrs());
+            param.put("propinsirs", akses.getpropinsirs());
+            param.put("kontakrs", akses.getkontakrs());
+            param.put("emailrs", akses.getemailrs());
+            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::",
+                        "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
+                        + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
+                        + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
+                        + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
+                        + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
+                        + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
+                        + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
+                        + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
+                        + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
+                        + " inner join jenis on databarang.kdjns=jenis.kdjns "
+                        + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
+                        + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
+                        + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
+                        + " where databarang.status='1' order by databarang.nama_brng", param);
+            }else{
+                Valid.MyReportqry("rptBarang.jasper", "report", "::[ Data Barang ]::",
+                        "select databarang.kode_brng, databarang.nama_brng,databarang.kode_satbesar,satuanbesar.satuan as satuanbesar, "
+                        + " databarang.isi,databarang.kode_sat,kodesatuan.satuan,databarang.letak_barang,databarang.dasar,databarang.h_beli,"
+                        + " databarang.ralan,databarang.kelas1,databarang.kelas2,databarang.kelas3,"
+                        + " databarang.utama,databarang.vip,databarang.vvip,databarang.beliluar,databarang.jualbebas,"
+                        + " databarang.karyawan,databarang.stokminimal, databarang.kdjns,"
+                        + " jenis.nama,kapasitas,databarang.expire,databarang.kode_industri,industrifarmasi.nama_industri, "
+                        + " databarang.kode_kategori,kategori_barang.nama as kategori,databarang.kode_golongan,golongan_barang.nama as golongan "
+                        + " from databarang inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "
+                        + " inner join kodesatuan as satuanbesar on databarang.kode_satbesar=satuanbesar.kode_sat "
+                        + " inner join jenis on databarang.kdjns=jenis.kdjns "
+                        + " inner join industrifarmasi on databarang.kode_industri=industrifarmasi.kode_industri "
+                        + " inner join golongan_barang on databarang.kode_golongan=golongan_barang.kode "
+                        + " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "
+                        + " where databarang.status='1' and databarang.kode_brng like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.nama_brng like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.kode_sat like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and kodesatuan.satuan like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.kode_satbesar like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and satuanbesar.satuan like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.letak_barang like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.kdjns like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and jenis.nama like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and databarang.kode_industri like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and kategori_barang.nama like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and golongan_barang.nama like '%" + TCari.getText().trim() + "%' or "
+                        + " databarang.status='1' and industrifarmasi.nama_industri like '%" + TCari.getText().trim() + "%' order by databarang.nama_brng", param);
+            }
+
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -787,6 +787,59 @@ public class UTDStokDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(panelCari.isVisible()==false){
+                Valid.MyReportqry("rptUTDStokDarah.jasper","report","::[ Data Stok Darah ]::",
+                    "select utd_stok_darah.no_kantong,utd_komponen_darah.nama as darah,"+
+                    "utd_stok_darah.golongan_darah,utd_stok_darah.resus,"+
+                    "utd_stok_darah.tanggal_aftap,utd_stok_darah.tanggal_kadaluarsa,"+
+                    "utd_stok_darah.asal_darah,utd_stok_darah.status,"+
+                    "utd_komponen_darah.jasa_sarana,utd_komponen_darah.paket_bhp,"+
+                    "utd_komponen_darah.kso,utd_komponen_darah.manajemen,"+
+                    "utd_komponen_darah.total,utd_komponen_darah.pembatalan,utd_stok_darah.kode_komponen "+
+                    "from utd_komponen_darah inner join utd_stok_darah "+
+                    "on utd_stok_darah.kode_komponen=utd_komponen_darah.kode "+
+                    "where utd_stok_darah.status='Ada' and utd_stok_darah.no_kantong like '%"+TCari.getText().trim()+"%' or "+
+                    "utd_stok_darah.status='Ada' and utd_komponen_darah.nama like '%"+TCari.getText().trim()+"%' or "+
+                    "utd_stok_darah.status='Ada' and utd_stok_darah.resus like '%"+TCari.getText().trim()+"%' or "+
+                    "utd_stok_darah.status='Ada' and utd_stok_darah.asal_darah like '%"+TCari.getText().trim()+"%' or "+
+                    "utd_stok_darah.status='Ada' and utd_stok_darah.status like '%"+TCari.getText().trim()+"%' "+
+                    "order by utd_stok_darah.tanggal_kadaluarsa",param);
+            }else{
+                Valid.MyReportqry("rptUTDStokDarah.jasper","report","::[ Data Stok Darah ]::",
+                    "select utd_stok_darah.no_kantong,utd_komponen_darah.nama as darah,"+
+                    "utd_stok_darah.golongan_darah,utd_stok_darah.resus,"+
+                    "utd_stok_darah.tanggal_aftap,utd_stok_darah.tanggal_kadaluarsa,"+
+                    "utd_stok_darah.asal_darah,utd_stok_darah.status,"+
+                    "utd_komponen_darah.jasa_sarana,utd_komponen_darah.paket_bhp,"+
+                    "utd_komponen_darah.kso,utd_komponen_darah.manajemen,"+
+                    "utd_komponen_darah.total,utd_komponen_darah.pembatalan,utd_stok_darah.kode_komponen "+
+                    "from utd_komponen_darah inner join utd_stok_darah "+
+                    "on utd_stok_darah.kode_komponen=utd_komponen_darah.kode "+
+                    "where utd_stok_darah.status='"+CmbCrStatus.getSelectedItem().toString()+"' and utd_stok_darah.resus='"+CmbCariResus.getSelectedItem().toString()+"' and "+
+                    "utd_stok_darah.golongan_darah='"+CmbCariGd.getSelectedItem().toString()+"' and utd_stok_darah.asal_darah='"+CmbCariAsal.getSelectedItem().toString()+"' and "+
+                    "utd_stok_darah.no_kantong like '%"+TCari.getText().trim()+"%' or "+
+                    "utd_stok_darah.status='"+CmbCrStatus.getSelectedItem().toString()+"' and utd_stok_darah.resus='"+CmbCariResus.getSelectedItem().toString()+"' and "+
+                    "utd_stok_darah.golongan_darah='"+CmbCariGd.getSelectedItem().toString()+"' and utd_stok_darah.asal_darah='"+CmbCariAsal.getSelectedItem().toString()+"' and "+
+                    "utd_komponen_darah.nama like '%"+TCari.getText().trim()+"%' "+
+                    " order by utd_stok_darah.tanggal_kadaluarsa",param);
+            }
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -756,6 +756,42 @@ public final class DlgAuditFasilitasAPD extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditFasilitasAPD.jasper","report","::[ Data Audit Fasilitas APD ]::",
+                    "select audit_fasilitas_apd.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_fasilitas_apd.tanggal,audit_fasilitas_apd.audit1,"+
+                    "audit_fasilitas_apd.audit2,audit_fasilitas_apd.audit3,"+
+                    "audit_fasilitas_apd.audit4,audit_fasilitas_apd.audit5,"+
+                    "audit_fasilitas_apd.audit6 from audit_fasilitas_apd "+
+                    "inner join ruang_audit_kepatuhan on audit_fasilitas_apd.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_fasilitas_apd.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_fasilitas_apd.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditFasilitasAPD.jasper","report","::[ Data Audit Fasilitas APD ]::",
+                    "select audit_fasilitas_apd.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_fasilitas_apd.tanggal,audit_fasilitas_apd.audit1,"+
+                    "audit_fasilitas_apd.audit2,audit_fasilitas_apd.audit3,"+
+                    "audit_fasilitas_apd.audit4,audit_fasilitas_apd.audit5,"+
+                    "audit_fasilitas_apd.audit6 from audit_fasilitas_apd "+
+                    "inner join ruang_audit_kepatuhan on audit_fasilitas_apd.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_fasilitas_apd.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_fasilitas_apd.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_fasilitas_apd.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

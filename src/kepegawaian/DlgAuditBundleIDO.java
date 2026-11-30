@@ -698,6 +698,40 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditBundleIDO.jasper","report","::[ Data Audit Bundle IDO ]::",
+                    "select audit_bundle_ido.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_bundle_ido.tanggal,audit_bundle_ido.pencukuran_rambut,"+
+                    "audit_bundle_ido.antibiotik,audit_bundle_ido.temperature,"+
+                    "audit_bundle_ido.sugar from audit_bundle_ido "+
+                    "inner join ruang_audit_kepatuhan on audit_bundle_ido.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_ido.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_bundle_ido.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditBundleIDO.jasper","report","::[ Data Audit Bundle IDO ]::",
+                    "select audit_bundle_ido.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_bundle_ido.tanggal,audit_bundle_ido.pencukuran_rambut,"+
+                    "audit_bundle_ido.antibiotik,audit_bundle_ido.temperature,"+
+                    "audit_bundle_ido.sugar from audit_bundle_ido "+
+                    "inner join ruang_audit_kepatuhan on audit_bundle_ido.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_bundle_ido.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_bundle_ido.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_bundle_ido.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

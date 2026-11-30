@@ -370,6 +370,82 @@ public class DlgObatPeresep extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            if(ceksukses==false){
+                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                for(i=0;i<tabMode.getRowCount();i++){
+                    No="";
+                    try {
+                        No=tabMode.getValueAt(i,0).toString();
+                    } catch (Exception e) {
+                        No="";
+                    }
+
+                    Kode="";
+                    try {
+                        Kode=tabMode.getValueAt(i,1).toString();
+                    } catch (Exception e) {
+                        Kode="";
+                    }
+
+                    Nama="";
+                    try {
+                        Nama=tabMode.getValueAt(i,2).toString();
+                    } catch (Exception e) {
+                        Nama="";
+                    }
+
+                    Jml="";
+                    try {
+                        Jml=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,3).toString()));
+                    } catch (Exception e) {
+                        Jml="";
+                    }
+
+                    Satuan="";
+                    try {
+                        Satuan=tabMode.getValueAt(i,4).toString();
+                    } catch (Exception e) {
+                        Satuan="";
+                    }
+
+                    Harga="";
+                    try {
+                        Harga=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()));
+                    } catch (Exception e) {
+                        Harga="";
+                    }
+
+                    Subtotal="";
+                    try {
+                        Subtotal=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()));
+                    } catch (Exception e) {
+                        Subtotal="";
+                    }
+
+                    Sequel.menyimpan("temporary","'"+i+"','"+No+"','"+Kode+"','"+Nama+"','"+Jml+"','"+Satuan+"','"+Harga+"','"+Subtotal+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Obat Perdokter Poli");
+                }
+
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                Valid.MyReportqry("rptObatPerResep.jasper","report","[ Rekap Obat Per Resep ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+            }else{
+                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

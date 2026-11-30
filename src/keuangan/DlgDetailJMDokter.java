@@ -538,6 +538,137 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(TabRawat.getSelectedIndex()==0){
+            if(tabMode.getRowCount()==0){
+                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                //TCari.requestFocus();
+            }else if(tabMode.getRowCount()!=0){
+                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                for(i=0;i<tabMode.getRowCount();i++){
+                    try {
+                        uangrs=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,11).toString()));
+                    } catch (Exception e) {
+                        uangrs="";
+                    }
+                    try {
+                        jm=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,10).toString()));
+                    } catch (Exception e) {
+                        jm="";
+                    }
+                    try {
+                        bhp=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,9).toString()));
+                    } catch (Exception e) {
+                        bhp="";
+                    }
+                    try {
+                        biaya=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()));
+                    } catch (Exception e) {
+                        biaya="";
+                    }
+                    try {
+                        jml=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()));
+                    } catch (Exception e) {
+                        jml="";
+                    }
+                    try {
+                        tarif=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()));
+                    } catch (Exception e) {
+                        tarif="";
+                    }
+                    Sequel.menyimpan("temporary","'"+i+"','"+
+                                    tabMode.getValueAt(i,0).toString().replaceAll("'","`") +"','"+
+                                    tabMode.getValueAt(i,1).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(i,2).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(i,3).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(i,4).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(i,5).toString().replaceAll("'","`")+"','"+
+                                    tarif+"','"+
+                                    jml+"','"+
+                                    biaya+"','"+
+                                    bhp+"','"+
+                                    jm+"','"+
+                                    uangrs+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter");
+                }
+
+                Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                Valid.MyReportqry("rptJMRanapDokter.jasper","report","[ Detail J.M. Dokter  ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+            }
+        }else if(TabRawat.getSelectedIndex()==1){
+            try {
+                File g = new File("detailjmdokter.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;height:12px;background: #ffffff;color:#323232;}"+
+                    ".head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"
+                );
+                bg.close();
+
+                File f = new File("DetailJMDokter.html");
+                BufferedWriter bw = new BufferedWriter(new FileWriter(f));
+                bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"detailjmdokter.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                "<tr class='isi2'>"+
+                                    "<td valign='top' align='center'>"+
+                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "<font size='2' face='Tahoma'>DETAIL JASA MEDIS DOKTER<br><br></font>"+
+                                    "</td>"+
+                               "</tr>"+
+                            "</table>")
+                );
+                bw.close();
+                Desktop.getDesktop().browse(f.toURI());
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            }
+        }else if(TabRawat.getSelectedIndex()==2){
+            try {
+                File g = new File("detailjmdokter.css");
+                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+                bg.write(
+                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi2 td{font: 8.5px tahoma;height:12px;background: #ffffff;color:#323232;}"+
+                    ".head td{border-right: 1px solid #777777;font: 8.5px tahoma;height:10px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                    ".isi4 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"
+                );
+                bg.close();
+
+                File f = new File("DetailJMDokter.html");
+                BufferedWriter bw = new BufferedWriter(new FileWriter(f));
+                bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"detailjmdokter.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                "<tr class='isi2'>"+
+                                    "<td valign='top' align='center'>"+
+                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "<font size='2' face='Tahoma'>DETAIL JASA MEDIS DOKTER<br><br></font>"+
+                                    "</td>"+
+                               "</tr>"+
+                            "</table>")
+                );
+                bw.close();
+                Desktop.getDesktop().browse(f.toURI());
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -316,6 +316,47 @@ public class IPSRSRiwayatBarang extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptRiwayatBarangIPSRS.jasper","report","::[ Riwayat Barang Non Medis dan Penunjang ( Lab & RO ) ]::",
+                    "select ipsrs_riwayat_barang.kode_brng,ipsrsbarang.nama_brng,"+
+                    "ipsrs_riwayat_barang.stok_awal,ipsrs_riwayat_barang.masuk,"+
+                    "ipsrs_riwayat_barang.keluar,ipsrs_riwayat_barang.stok_akhir,"+
+                    "ipsrs_riwayat_barang.posisi,ipsrs_riwayat_barang.tanggal,"+
+                    "ipsrs_riwayat_barang.jam,ipsrs_riwayat_barang.petugas,"+
+                    "ipsrs_riwayat_barang.status from ipsrs_riwayat_barang "+
+                    "inner join ipsrsbarang on ipsrs_riwayat_barang.kode_brng=ipsrsbarang.kode_brng where "+
+                    "ipsrs_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' order by ipsrs_riwayat_barang.tanggal,ipsrs_riwayat_barang.jam ",param);
+            }else{
+                Valid.MyReportqry("rptRiwayatBarangIPSRS.jasper","report","::[ Riwayat Barang Non Medis dan Penunjang ( Lab & RO ) ]::",
+                    "select ipsrs_riwayat_barang.kode_brng,ipsrsbarang.nama_brng,"+
+                    "ipsrs_riwayat_barang.stok_awal,ipsrs_riwayat_barang.masuk,"+
+                    "ipsrs_riwayat_barang.keluar,ipsrs_riwayat_barang.stok_akhir,"+
+                    "ipsrs_riwayat_barang.posisi,ipsrs_riwayat_barang.tanggal,"+
+                    "ipsrs_riwayat_barang.jam,ipsrs_riwayat_barang.petugas,"+
+                    "ipsrs_riwayat_barang.status from ipsrs_riwayat_barang "+
+                    "inner join ipsrsbarang on ipsrs_riwayat_barang.kode_brng=ipsrsbarang.kode_brng where "+
+                    "ipsrs_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and ipsrsbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
+                    "(ipsrs_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or ipsrsbarang.nama_brng like '%"+TCari.getText().trim()+"%' or ipsrs_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
+                    "ipsrs_riwayat_barang.status like '%"+TCari.getText().trim()+"%') order by ipsrs_riwayat_barang.tanggal,ipsrs_riwayat_barang.jam ",param);
+            }
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -973,6 +973,58 @@ public class InventoryRingkasanStokKeluarBarangMedis extends javax.swing.JDialog
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));
+            param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));
+            param.put("parameter","%"+TCari.getText().trim()+"%");
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            tanggal="  pengeluaran_obat_bhp.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ";
+            nofak="";mem="";ptg="";sat="";bar="";
+            if(!NoNota.getText().equals("")){
+                nofak=" and pengeluaran_obat_bhp.no_keluar='"+NoNota.getText()+"' ";
+            }
+            if(!nmdepo.getText().equals("")){
+                mem=" and bangsal.nm_bangsal='"+nmdepo.getText()+"' ";
+            }
+            if(!nmptg.getText().equals("")){
+                ptg=" and petugas.nama='"+nmptg.getText()+"' ";
+            }
+            if(!nmjenis.getText().equals("")){
+                sat=" and jenis.nama='"+nmjenis.getText()+"' ";
+            }
+            if(!nmbar.getText().equals("")){
+                bar=" and databarang.nama_brng='"+nmbar.getText()+"' ";
+            }
+            Valid.MyReportqry("rptRingkasanStokKeluarObat.jasper","report","::[ Laporan Ringkasan Stok Keluar Obat/Alkes/BHP Medis ]::",
+                    "select detail_pengeluaran_obat_bhp.kode_brng,databarang.nama_brng, detail_pengeluaran_obat_bhp.kode_sat,"+
+                    " kodesatuan.satuan,jenis.nama as namajenis,sum(detail_pengeluaran_obat_bhp.jumlah) as jumlah,sum(detail_pengeluaran_obat_bhp.total) as total "+
+                    " from pengeluaran_obat_bhp inner join petugas on pengeluaran_obat_bhp.nip=petugas.nip "+
+                    " inner join detail_pengeluaran_obat_bhp on pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
+                    " inner join bangsal on pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
+                    " inner join databarang on detail_pengeluaran_obat_bhp.kode_brng=databarang.kode_brng "+
+                    " inner join jenis on databarang.kdjns=jenis.kdjns "+
+                    " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
+                    " where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
+                    "(pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
+                    "petugas.nama like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
+                    "detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
+                    "databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                    " group by detail_pengeluaran_obat_bhp.kode_brng "+order,param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

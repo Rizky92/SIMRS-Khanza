@@ -744,6 +744,42 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditPembuanganBendaTajam.jasper","report","::[ Data Audit Pembuangan Benda Tajam ]::",
+                    "select audit_pembuangan_benda_tajam.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_benda_tajam.tanggal,audit_pembuangan_benda_tajam.setiap_injeksi_needle_langsung_dimasukkan_safety_box,"+
+                    "audit_pembuangan_benda_tajam.setiap_pemasangan_iv_canula_langsung_dimasukkan_safety_box,audit_pembuangan_benda_tajam.setiap_benda_tajam_jarum_dimasukkan_safety_box,"+
+                    "audit_pembuangan_benda_tajam.safety_box_tigaperempat_diganti,audit_pembuangan_benda_tajam.safety_box_keadaan_bersih,"+
+                    "audit_pembuangan_benda_tajam.saftey_box_tertutup_setelah_digunakan from audit_pembuangan_benda_tajam "+
+                    "inner join ruang_audit_kepatuhan on audit_pembuangan_benda_tajam.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_benda_tajam.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pembuangan_benda_tajam.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditPembuanganBendaTajam.jasper","report","::[ Data Audit Pembuangan Benda Tajam ]::",
+                    "select audit_pembuangan_benda_tajam.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_benda_tajam.tanggal,audit_pembuangan_benda_tajam.setiap_injeksi_needle_langsung_dimasukkan_safety_box,"+
+                    "audit_pembuangan_benda_tajam.setiap_pemasangan_iv_canula_langsung_dimasukkan_safety_box,audit_pembuangan_benda_tajam.setiap_benda_tajam_jarum_dimasukkan_safety_box,"+
+                    "audit_pembuangan_benda_tajam.safety_box_tigaperempat_diganti,audit_pembuangan_benda_tajam.safety_box_keadaan_bersih,"+
+                    "audit_pembuangan_benda_tajam.saftey_box_tertutup_setelah_digunakan from audit_pembuangan_benda_tajam "+
+                    "inner join ruang_audit_kepatuhan on audit_pembuangan_benda_tajam.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_benda_tajam.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_pembuangan_benda_tajam.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pembuangan_benda_tajam.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -1076,6 +1076,39 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnKeluar.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptBayarPemesananToko.jasper","report","::[ Bayar Pemesanan ]::",
+                    "select toko_bayar_pemesanan.tgl_bayar,tokopemesanan.tgl_faktur,tokopemesanan.tgl_pesan,"+
+                    "tokopemesanan.tgl_tempo, toko_bayar_pemesanan.no_faktur,"+
+                    "tokosuplier.nama_suplier,toko_bayar_pemesanan.nama_bayar,toko_bayar_pemesanan.no_bukti,"+
+                    "toko_bayar_pemesanan.besar_bayar,toko_bayar_pemesanan.keterangan,"+
+                    "toko_bayar_pemesanan.nip,petugas.nama from toko_bayar_pemesanan inner join petugas "+
+                    "inner join tokopemesanan inner join tokosuplier on toko_bayar_pemesanan.nip=petugas.nip "+
+                    "and toko_bayar_pemesanan.no_faktur=tokopemesanan.no_faktur "+
+                    "and tokopemesanan.kode_suplier=tokosuplier.kode_suplier where "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.no_faktur like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and tokosuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.nama_bayar like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.no_bukti like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and toko_bayar_pemesanan.keterangan like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_bayar_pemesanan.tgl_bayar between '"+Valid.SetTgl(TglCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglCari2.getSelectedItem()+"")+"' and tokosuplier.nama_suplier like '%"+nmsup.getText().trim()+"%' and petugas.nama like '%"+TCari.getText().trim()+"%' "+
+                    " order by toko_bayar_pemesanan.tgl_bayar",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

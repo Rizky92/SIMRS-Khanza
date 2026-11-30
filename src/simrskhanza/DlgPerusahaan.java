@@ -623,6 +623,38 @@ public class DlgPerusahaan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        BtnCariActionPerformed(evt);
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            String sql="";
+            if(TCari.getText().equals("")){
+                sql="select perusahaan_pasien.kode_perusahaan, perusahaan_pasien.nama_perusahaan, "+
+                    " perusahaan_pasien.alamat,perusahaan_pasien.kota, perusahaan_pasien.no_telp from perusahaan_pasien order by perusahaan_pasien.kode_perusahaan";
+            }else if(!TCari.getText().equals("")){
+                sql="select perusahaan_pasien.kode_perusahaan, perusahaan_pasien.nama_perusahaan, "+
+                    " perusahaan_pasien.alamat,perusahaan_pasien.kota, perusahaan_pasien.no_telp from perusahaan_pasien "+
+                    " where perusahaan_pasien.kode_perusahaan like '%"+TCari.getText().trim()+"%' or "+
+                    " perusahaan_pasien.nama_perusahaan like '%"+TCari.getText().trim()+"%' or "+
+                    " perusahaan_pasien.alamat like '%"+TCari.getText().trim()+"%' or "+
+                    " perusahaan_pasien.kota like '%"+TCari.getText().trim()+"%' or "+
+                    " perusahaan_pasien.no_telp like '%"+TCari.getText().trim()+"%' order by perusahaan_pasien.kode_perusahaan";
+            }
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptPerusahaan.jasper","report","::[ Data Instansi/Perusahaan ]::",sql,param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

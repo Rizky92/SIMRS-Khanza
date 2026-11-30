@@ -881,6 +881,40 @@ public final class DlgRujuk extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            String tgl=" rujuk.tgl_rujuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
+            Valid.MyReportqry("rptRujuk.jasper","report","::[ Data Rujuk Pasien ]::","select rujuk.no_rujuk,rujuk.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
+                "rujuk.rujuk_ke,rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan "+
+                "from rujuk inner join reg_periksa inner join pasien inner join dokter "+
+                "on rujuk.no_rawat=reg_periksa.no_rawat "+
+                "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "and rujuk.kd_dokter=dokter.kd_dokter "+
+                "where "+tgl+"and no_rujuk like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and rujuk.no_rawat like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and rujuk.rujuk_ke like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and rujuk.tgl_rujuk like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and rujuk.keterangan_diagnosa like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and rujuk.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
+                tgl+"and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' "+
+                " order by rujuk.no_rujuk",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

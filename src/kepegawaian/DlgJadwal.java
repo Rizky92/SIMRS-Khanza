@@ -726,6 +726,38 @@ public class DlgJadwal extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(! TCari.getText().trim().equals("")){
+            BtnCariActionPerformed(evt);
+        }
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                Valid.MyReportqry("rptJadwal.jasper","report","::[ Jadwal Praktek Dokter ]::",
+                        "select jadwal.kd_dokter,dokter.nm_dokter,jadwal.hari_kerja, "+
+                        "jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.nm_poli,jadwal.kuota "+
+                        "from jadwal inner join poliklinik inner join dokter "+
+                        "on jadwal.kd_dokter=dokter.kd_dokter "+
+                        "and jadwal.kd_poli=poliklinik.kd_poli "+
+                        "where jadwal.kd_dokter like '%"+TCari.getText()+"%' or "+
+                        "dokter.nm_dokter like '%"+TCari.getText()+"%' or "+
+                        "jadwal.hari_kerja like '%"+TCari.getText()+"%' or "+
+                        "poliklinik.nm_poli like '%"+TCari.getText()+"%' "+
+                        "order by jadwal.kd_dokter",param);
+
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

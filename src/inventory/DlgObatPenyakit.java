@@ -649,6 +649,49 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            if(ceksukses==false){
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                sql=" nm_kategori like '%"+KtgCari.getText()+"%' "+
+                " and nm_penyakit like '%"+PenyakitCari.getText()+"%' ";
+
+                Valid.MyReportqry("rptObtPenyakit.jasper","report","::[ Data Obat Penyakit ]::",
+                        "select obat_penyakit.kd_penyakit,nm_penyakit,ciri_ciri,penyakit.keterangan, "+
+                        "nm_kategori,ciri_umum,obat_penyakit.kode_brng,nama_brng,jenis.nama,h_beli,referensi "+
+                        "from obat_penyakit inner join penyakit inner join kategori_penyakit inner join databarang inner join jenis "+
+                        "on penyakit.kd_ktg=kategori_penyakit.kd_ktg and "+
+                        "databarang.kdjns=jenis.kdjns and "+
+                        "obat_penyakit.kd_penyakit=penyakit.kd_penyakit and "+
+                        "obat_penyakit.kode_brng=databarang.kode_brng where "+
+                         sql+"and obat_penyakit.kd_penyakit like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and nm_penyakit like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and ciri_ciri like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and penyakit.keterangan like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and nm_kategori like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and ciri_umum like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and obat_penyakit.kode_brng like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and nama_brng like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and jenis.nama like '%"+TCari.getText().trim()+"%' or "+
+                         sql+"and referensi like '%"+TCari.getText().trim()+"%' "+
+                         "order by obat_penyakit.kd_penyakit ",param);
+            }else{
+                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

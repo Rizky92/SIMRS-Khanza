@@ -832,6 +832,57 @@ public class DapurRingkasanReturBeliBarang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
+            param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
+            param.put("parameter","%"+TCari.getText().trim()+"%");
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
+            if(!NoFaktur.getText().equals("")){
+                carifaktur=" and dapurreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
+            }
+            if(!nmsup.getText().equals("")){
+                carisuplier=" and dapursuplier.nama_suplier like '%"+nmsup.getText()+"%' ";
+            }
+            if(!nmptg.getText().equals("")){
+                caripetugas=" and petugas.nama like '%"+nmptg.getText()+"%' ";
+            }
+            if(!Jenis.getSelectedItem().toString().equals("Semua")){
+                carijenis=" and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString()+"%' ";
+            }
+            if(!nmbar.getText().equals("")){
+                caribarang= " and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' ";
+            }
+            Valid.MyReportqry("rptRingkasanReturSuplierDapur.jasper","report","::[ Laporan Ringkasan Retur Ke Suplier Barang Dapur ]::",
+                    "select dapur_detail_returbeli.kode_brng,dapurbarang.nama_brng,dapurbarang.jenis as namajenis, "+
+                    "dapur_detail_returbeli.kode_sat,kodesatuan.satuan,sum(dapur_detail_returbeli.jml_retur) as jumlah, "+
+                    "sum(dapur_detail_returbeli.total) as total "+
+                    "from dapurreturbeli inner join dapursuplier on dapurreturbeli.kode_suplier=dapursuplier.kode_suplier "+
+                    "inner join petugas on dapurreturbeli.nip=petugas.nip "+
+                    "inner join dapur_detail_returbeli on dapurreturbeli.no_retur_beli=dapur_detail_returbeli.no_retur_beli "+
+                    "inner join dapurbarang on dapur_detail_returbeli.kode_brng=dapurbarang.kode_brng "+
+                    "inner join kodesatuan on dapur_detail_returbeli.kode_sat=kodesatuan.kode_sat "+
+                    "where dapurreturbeli.tgl_retur between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+carifaktur+carisuplier+caripetugas+carijenis+caribarang+
+                    (TCari.getText().trim().equals("")?"":" and (dapurreturbeli.no_retur_beli like '%"+TCari.getText()+"%' or dapurreturbeli.kode_suplier like '%"+TCari.getText()+"%' or dapursuplier.nama_suplier like '%"+TCari.getText()+"%' or "+
+                    " dapurreturbeli.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or dapur_detail_returbeli.kode_brng like '%"+TCari.getText()+"%' or "+
+                    " dapurbarang.nama_brng like '%"+TCari.getText()+"%' or dapur_detail_returbeli.kode_sat like '%"+TCari.getText()+"%' or dapurbarang.jenis like '%"+TCari.getText()+"%') ")+
+                    " group by dapur_detail_returbeli.kode_brng "+order,param);
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

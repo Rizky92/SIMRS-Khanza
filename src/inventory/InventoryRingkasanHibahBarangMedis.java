@@ -1042,6 +1042,46 @@ public class InventoryRingkasanHibahBarangMedis extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
+            param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
+            param.put("parameter","%"+TCari.getText().trim()+"%");
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptRingkasanHibahObat.jasper","report","::[ Laporan Ringkasan Penerimaan Obat/Alkes/BHP Medis ]::",
+                    "select detailhibah_obat_bhp.kode_brng,databarang.nama_brng,databarang.kode_sat,kodesatuan.satuan,"+
+                    "jenis.nama as namajenis,sum(detailhibah_obat_bhp.jumlah2) as jumlah,sum(detailhibah_obat_bhp.subtotaldiakui) as total "+
+                    " from hibah_obat_bhp inner join pemberihibah inner join petugas inner join bangsal  "+
+                    " inner join detailhibah_obat_bhp inner join databarang inner join kodesatuan inner join jenis "+
+                    " inner join industrifarmasi on detailhibah_obat_bhp.kode_brng=databarang.kode_brng "+
+                    " and databarang.kode_sat=kodesatuan.kode_sat "+
+                    " and hibah_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
+                    " and hibah_obat_bhp.no_hibah=detailhibah_obat_bhp.no_hibah "+
+                    " and hibah_obat_bhp.kode_pemberi=pemberihibah.kode_pemberi "+
+                    " and databarang.kode_industri=industrifarmasi.kode_industri "+
+                    " and hibah_obat_bhp.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
+                    " where hibah_obat_bhp.tgl_hibah between '"+Valid.SetTgl(TglBeli1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(TglBeli2.getSelectedItem()+"")+"' "+
+                    " and hibah_obat_bhp.no_hibah like '%"+NoFaktur.getText()+"%' and pemberihibah.nama_pemberi like '%"+nmsup.getText()+"%' and petugas.nama like '%"+nmptg.getText()+"%' "+
+                    " and jenis.nama like '%"+nmjenis.getText()+"%' and databarang.nama_brng like '%"+nmbar.getText()+"%' and industrifarmasi.nama_industri like '%"+NmIF.getText()+"%' and "+
+                    " (hibah_obat_bhp.no_hibah like '%"+TCari.getText()+"%' or hibah_obat_bhp.kode_pemberi like '%"+TCari.getText()+"%' or pemberihibah.nama_pemberi like '%"+TCari.getText()+"%' or "+
+                    " hibah_obat_bhp.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
+                    " detailhibah_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or "+
+                    " detailhibah_obat_bhp.no_batch like '%"+TCari.getText()+"%' or industrifarmasi.nama_industri like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                    " group by detailhibah_obat_bhp.kode_brng "+order,param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -788,6 +788,44 @@ public final class DlgAuditPembuanganLimbah extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptAuditPembuanganLimbah.jasper","report","::[ Data Audit Pembuangan Limbah ]::",
+                    "select audit_pembuangan_limbah.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah.tanggal,audit_pembuangan_limbah.pemisahan_limbah_oleh_penghasil_limbah,"+
+                    "audit_pembuangan_limbah.limbah_infeksius_dimasukkan_kantong_kuning,audit_pembuangan_limbah.limbah_noninfeksius_dimasukkan_kantong_hitam,"+
+                    "audit_pembuangan_limbah.limbah_tigaperempat_diikat,audit_pembuangan_limbah.limbah_segera_dibawa_kepembuangan_sementara,"+
+                    "audit_pembuangan_limbah.kotak_sampah_dalam_kondisi_bersih,audit_pembuangan_limbah.pembersihan_tempat_sampah_dengan_desinfekten,"+
+                    "audit_pembuangan_limbah.pembersihan_penampungan_sementara_dengan_desinfekten from audit_pembuangan_limbah "+
+                    "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' order by audit_pembuangan_limbah.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptAuditPembuanganLimbah.jasper","report","::[ Data Audit Pembuangan Limbah ]::",
+                    "select audit_pembuangan_limbah.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah.tanggal,audit_pembuangan_limbah.pemisahan_limbah_oleh_penghasil_limbah,"+
+                    "audit_pembuangan_limbah.limbah_infeksius_dimasukkan_kantong_kuning,audit_pembuangan_limbah.limbah_noninfeksius_dimasukkan_kantong_hitam,"+
+                    "audit_pembuangan_limbah.limbah_tigaperempat_diikat,audit_pembuangan_limbah.limbah_segera_dibawa_kepembuangan_sementara,"+
+                    "audit_pembuangan_limbah.kotak_sampah_dalam_kondisi_bersih,audit_pembuangan_limbah.pembersihan_tempat_sampah_dengan_desinfekten,"+
+                    "audit_pembuangan_limbah.pembersihan_penampungan_sementara_dengan_desinfekten from audit_pembuangan_limbah "+
+                    "inner join ruang_audit_kepatuhan on audit_pembuangan_limbah.id_ruang=ruang_audit_kepatuhan.id_ruang where audit_pembuangan_limbah.tanggal between "+
+                    "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
+                    "and (audit_pembuangan_limbah.id_ruang like '%"+TCari.getText().trim()+"%' or ruang_audit_kepatuhan.nama_ruang like '%"+TCari.getText().trim()+"%') order by audit_pembuangan_limbah.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

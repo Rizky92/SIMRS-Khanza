@@ -331,6 +331,59 @@ public class DlgFeeBacaanEKG extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            for(i=0;i<tabMode.getRowCount();i++){
+                try {
+                    sjmlbacaan=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()));
+                } catch (Exception e) {
+                    sjmlbacaan="";
+                }
+
+                try {
+                    sfeebacaan=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()));
+                } catch (Exception e) {
+                    sfeebacaan="";
+                }
+
+                try {
+                    sjasa=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,8).toString()));
+                } catch (Exception e) {
+                    sjasa="";
+                }
+
+                Sequel.menyimpan("temporary","'"+i+"','"+
+                                tabMode.getValueAt(i,0).toString().replaceAll("'","`") +"','"+
+                                tabMode.getValueAt(i,1).toString().replaceAll("'","`")+"','"+
+                                tabMode.getValueAt(i,2).toString().replaceAll("'","`")+"','"+
+                                tabMode.getValueAt(i,3).toString().replaceAll("'","`")+"','"+
+                                tabMode.getValueAt(i,4).toString().replaceAll("'","`")+"','"+
+                                tabMode.getValueAt(i,5).toString().replaceAll("'","`")+"','"+
+                                sjmlbacaan+"','"+
+                                sfeebacaan+"','"+
+                                sjasa+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter");
+            }
+
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("dokter",nmdokter.getText());
+                param.put("periode",Tgl1.getSelectedItem()+" s/d "+Tgl2.getSelectedItem());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptFeeBacaanEkg.jasper","report","[ Rekap Fee Bacaan EKG ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();

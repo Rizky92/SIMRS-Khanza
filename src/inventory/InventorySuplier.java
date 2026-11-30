@@ -632,6 +632,33 @@ public class InventorySuplier extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptSuplier.jasper","report","::[ Data Suplier ]::",
+                    " select datasuplier.kode_suplier, datasuplier.nama_suplier, "+
+                    " datasuplier.alamat,datasuplier.kota, datasuplier.no_telp,"+
+                    " datasuplier.nama_bank,datasuplier.rekening from datasuplier "+
+                    " where datasuplier.kode_suplier like '%"+TCari.getText().trim()+"%' or "+
+                    " datasuplier.nama_suplier like '%"+TCari.getText().trim()+"%' or "+
+                    " datasuplier.alamat like '%"+TCari.getText().trim()+"%' or "+
+                    " datasuplier.kota like '%"+TCari.getText().trim()+"%' or "+
+                    " datasuplier.nama_bank like '%"+TCari.getText().trim()+"%' or "+
+                    " datasuplier.no_telp like '%"+TCari.getText().trim()+"%' order by datasuplier.kode_suplier",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

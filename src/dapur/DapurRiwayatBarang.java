@@ -316,6 +316,47 @@ public class DapurRiwayatBarang extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptRiwayatBarangDapur.jasper","report","::[ Riwayat Barang Dapur Kering & Basah ]::",
+                    "select dapur_riwayat_barang.kode_brng,dapurbarang.nama_brng,"+
+                    "dapur_riwayat_barang.stok_awal,dapur_riwayat_barang.masuk,"+
+                    "dapur_riwayat_barang.keluar,dapur_riwayat_barang.stok_akhir,"+
+                    "dapur_riwayat_barang.posisi,dapur_riwayat_barang.tanggal,"+
+                    "dapur_riwayat_barang.jam,dapur_riwayat_barang.petugas,"+
+                    "dapur_riwayat_barang.status from dapur_riwayat_barang "+
+                    "inner join dapurbarang on dapur_riwayat_barang.kode_brng=dapurbarang.kode_brng where "+
+                    "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
+            }else{
+                Valid.MyReportqry("rptRiwayatBarangDapur.jasper","report","::[ Riwayat Barang Dapur Kering & Basah ]::",
+                    "select dapur_riwayat_barang.kode_brng,dapurbarang.nama_brng,"+
+                    "dapur_riwayat_barang.stok_awal,dapur_riwayat_barang.masuk,"+
+                    "dapur_riwayat_barang.keluar,dapur_riwayat_barang.stok_akhir,"+
+                    "dapur_riwayat_barang.posisi,dapur_riwayat_barang.tanggal,"+
+                    "dapur_riwayat_barang.jam,dapur_riwayat_barang.petugas,"+
+                    "dapur_riwayat_barang.status from dapur_riwayat_barang "+
+                    "inner join dapurbarang on dapur_riwayat_barang.kode_brng=dapurbarang.kode_brng where "+
+                    "dapur_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and "+
+                    "(dapur_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or dapurbarang.nama_brng like '%"+TCari.getText().trim()+"%' or dapur_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
+                    "dapur_riwayat_barang.status like '%"+TCari.getText().trim()+"%') order by dapur_riwayat_barang.tanggal,dapur_riwayat_barang.jam ",param);
+            }
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

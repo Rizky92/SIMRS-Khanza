@@ -809,6 +809,32 @@ public final class KeuanganBayarPiutangJasaPerusahaan extends javax.swing.JDialo
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnKeluar.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptBayarPiutangJasaPerusahaan.jasper","report","::[ Bayar Piutang Jasa Perusahaan ]::",
+                "select bayar_piutang_jasa_perusahaan.tgl_bayar, bayar_piutang_jasa_perusahaan.kode_perusahaan,perusahaan_pasien.nama_perusahaan, bayar_piutang_jasa_perusahaan.besar_cicilan,"+
+                "bayar_piutang_jasa_perusahaan.keterangan, bayar_piutang_jasa_perusahaan.no_piutang,bayar_piutang_jasa_perusahaan.nama_bayar from bayar_piutang_jasa_perusahaan "+
+                "inner join perusahaan_pasien on bayar_piutang_jasa_perusahaan.kode_perusahaan=perusahaan_pasien.kode_perusahaan where "+
+                "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.no_piutang like '%"+TCari.getText()+"%' or "+
+                "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.kode_perusahaan like '%"+TCari.getText()+"%' or "+
+                "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and perusahaan_pasien.nama_perusahaan like '%"+TCari.getText()+"%' or "+
+                "bayar_piutang_jasa_perusahaan.tgl_bayar between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and bayar_piutang_jasa_perusahaan.tgl_bayar like '%"+TCari.getText()+"%' "+
+                "order by bayar_piutang_jasa_perusahaan.tgl_bayar,bayar_piutang_jasa_perusahaan.kode_perusahaan,bayar_piutang_jasa_perusahaan.no_piutang ",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

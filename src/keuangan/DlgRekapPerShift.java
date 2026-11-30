@@ -501,6 +501,168 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        switch (TabRawat.getSelectedIndex()) {
+            case 0:
+                if(tabModeRalan.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                }else if(tabModeRalan.getRowCount()!=0){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    for(int r=0;r<tabModeRalan.getRowCount();r++){
+                        Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabModeRalan.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tabModeRalan.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
+                                tabModeRalan.getValueAt(r,13).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReportqry("rptRekapPendapatanRalan.jasper","report","::[ Rekap Pendapatan Ralan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }   break;
+            case 1:
+                if(tabModeRanap.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                }else if(tabModeRanap.getRowCount()!=0){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    for(int r=0;r<tabModeRanap.getRowCount();r++){
+                        Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabModeRanap.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tabModeRanap.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
+                                tabModeRanap.getValueAt(r,17).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReportqry("rptRekapPendapatanRanap.jasper","report","::[ Rekap Pendapatan Ranap ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }   break;
+            case 2:
+                if(tabModePemasukan.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                }else if(tabModePemasukan.getRowCount()!=0){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    for(int r=0;r<tabModePemasukan.getRowCount();r++){
+                        Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabModePemasukan.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tabModePemasukan.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tabModePemasukan.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tabModePemasukan.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReportqry("rptRekapPemasukanLain.jasper","report","::[ Rekap Pemasukan Lain ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }   break;
+            case 3:
+                if(tabModeDeposit.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                }else if(tabModeDeposit.getRowCount()!=0){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    for(int r=0;r<tabModeDeposit.getRowCount();r++){
+                        Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabModeDeposit.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tabModeDeposit.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tabModeDeposit.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tabModeDeposit.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                tabModeDeposit.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                tabModeDeposit.getValueAt(r,5).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReportqry("rptRekapDeposit.jasper","report","::[ Rekap Deposit ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }   break;
+            case 4:
+                if(tabModePengeluaran.getRowCount()==0){
+                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                }else if(tabModePengeluaran.getRowCount()!=0){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                    for(int r=0;r<tabModePengeluaran.getRowCount();r++){
+                        Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabModePengeluaran.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tabModePengeluaran.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tabModePengeluaran.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tabModePengeluaran.getValueAt(r,3).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","data");
+                    }
+
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    Valid.MyReportqry("rptRekapPengeluaranHarian.jasper","report","::[ Rekap Pengeluaran Harian ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    this.setCursor(Cursor.getDefaultCursor());
+                }   break;
+            default:
+                break;
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

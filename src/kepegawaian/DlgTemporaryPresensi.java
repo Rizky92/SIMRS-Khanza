@@ -502,6 +502,37 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(! TCari.getText().trim().equals("")){
+            BtnCariActionPerformed(evt);
+        }
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
+                    "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
+                    "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
+                    "temporary_presensi.keterlambatan, ((unix_timestamp(now()) - unix_timestamp(jam_datang))/3600) as durasi,temporary_presensi.photo  from pegawai  " +
+                    "inner join temporary_presensi on pegawai.id=temporary_presensi.id " +
+                    "where  pegawai.nik like '%"+TCari.getText().trim()+"%' or " +
+                    "pegawai.nama like '%"+TCari.getText().trim()+"%' or " +
+                    "temporary_presensi.shift like '%"+TCari.getText().trim()+"%' or " +
+                    "temporary_presensi.jam_datang like '%"+TCari.getText().trim()+"%' or " +
+                    "temporary_presensi.status like '%"+TCari.getText().trim()+"%' or " +
+                    "temporary_presensi.keterlambatan like '%"+TCari.getText().trim()+"%' ",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

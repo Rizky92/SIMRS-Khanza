@@ -281,6 +281,34 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptPenjualanHarianToko.jasper","report","::[ Data Penjualan Harian Toko ]::",
+                    "select tokopenjualan.nota_jual,tokopenjualan.tgl_jual, "+
+                    "tokopenjualan.nip,petugas.nama,tokopenjualan.ongkir,tokopenjualan.total, "+
+                    "tokopenjualan.no_member,tokopenjualan.nm_member,tokopenjualan.keterangan, "+
+                    "tokopenjualan.jns_jual,tokopenjualan.ppn,tokopenjualan.nama_bayar "+
+                    "from tokopenjualan inner join petugas on tokopenjualan.nip=petugas.nip "+
+                    "where tokopenjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+                    (TCari.getText().equals("")?"":"and (tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or tokopenjualan.nip like '%"+TCari.getText()+"%' or "+
+                    "petugas.nama like '%"+TCari.getText()+"%' or tokopenjualan.no_member like '%"+TCari.getText()+"%' or tokopenjualan.nm_member like '%"+TCari.getText()+"%' or "+
+                    "tokopenjualan.keterangan like '%"+TCari.getText()+"%' or tokopenjualan.jns_jual like '%"+TCari.getText()+"%' or tokopenjualan.nama_bayar like '%"+TCari.getText()+"%' )")+
+                    "order by tokopenjualan.tgl_jual",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

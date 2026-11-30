@@ -316,6 +316,49 @@ public class TokoRiwayatBarang extends javax.swing.JDialog {
     */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptRiwayatBarangToko.jasper","report","::[ Riwayat Barang Toko / Minimarket / Koperasi ]::",
+                    "select toko_riwayat_barang.kode_brng,tokobarang.nama_brng,"+
+                    "toko_riwayat_barang.stok_awal,toko_riwayat_barang.masuk,"+
+                    "toko_riwayat_barang.keluar,toko_riwayat_barang.stok_akhir,"+
+                    "toko_riwayat_barang.posisi,toko_riwayat_barang.tanggal,"+
+                    "toko_riwayat_barang.jam,toko_riwayat_barang.petugas,"+
+                    "toko_riwayat_barang.status from toko_riwayat_barang "+
+                    "inner join tokobarang on toko_riwayat_barang.kode_brng=tokobarang.kode_brng where "+
+                    "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' order by toko_riwayat_barang.tanggal,toko_riwayat_barang.jam ",param);
+            }else{
+                Valid.MyReportqry("rptRiwayatBarangToko.jasper","report","::[ Riwayat Barang Toko / Minimarket / Koperasi ]::",
+                    "select toko_riwayat_barang.kode_brng,tokobarang.nama_brng,"+
+                    "toko_riwayat_barang.stok_awal,toko_riwayat_barang.masuk,"+
+                    "toko_riwayat_barang.keluar,toko_riwayat_barang.stok_akhir,"+
+                    "toko_riwayat_barang.posisi,toko_riwayat_barang.tanggal,"+
+                    "toko_riwayat_barang.jam,toko_riwayat_barang.petugas,"+
+                    "toko_riwayat_barang.status from toko_riwayat_barang "+
+                    "inner join tokobarang on toko_riwayat_barang.kode_brng=tokobarang.kode_brng where "+
+                    "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.kode_brng like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and tokobarang.nama_brng like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.petugas like '%"+TCari.getText().trim()+"%' or "+
+                    "toko_riwayat_barang.tanggal between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and tokobarang.nama_brng like '%"+nmbar.getText()+"%' and toko_riwayat_barang.status like '%"+TCari.getText().trim()+"%' "+
+                    "order by toko_riwayat_barang.tanggal,toko_riwayat_barang.jam ",param);
+            }
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

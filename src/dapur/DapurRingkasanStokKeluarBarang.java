@@ -824,6 +824,42 @@ public class DapurRingkasanStokKeluarBarang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));
+            param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));
+            param.put("parameter","%"+TCari.getText().trim()+"%");
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            Valid.MyReportqry("rptRingkasanStokKeluarDapur.jasper","report","::[ Laporan Ringkasan Stok Keluar Barang Dapur ]::",
+                    "select dapurdetailpengeluaran.kode_brng,dapurbarang.nama_brng,dapurdetailpengeluaran.kode_sat,kodesatuan.satuan,dapurbarang.jenis as namajenis,"+
+                    "sum(dapurdetailpengeluaran.jumlah) as jumlah,sum(dapurdetailpengeluaran.total) as total "+
+                    "from dapurpengeluaran inner join pegawai on dapurpengeluaran.nip=pegawai.nik "+
+                    "inner join dapurdetailpengeluaran on dapurpengeluaran.no_keluar=dapurdetailpengeluaran.no_keluar "+
+                    "inner join dapurbarang on dapurdetailpengeluaran.kode_brng=dapurbarang.kode_brng "+
+                    "inner join kodesatuan on dapurbarang.kode_sat=kodesatuan.kode_sat where dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurpengeluaran.no_keluar like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurpengeluaran.nip like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and pegawai.nama like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurbarang.jenis like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurdetailpengeluaran.kode_brng like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurbarang.nama_brng like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and dapurdetailpengeluaran.kode_sat like '%"+TCari.getText()+"%' or "+
+                    " dapurpengeluaran.tanggal between '"+Valid.SetTgl(Tanggal1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tanggal2.getSelectedItem()+"")+"' and dapurpengeluaran.no_keluar like '%"+NoPermintaan.getText()+"%' and dapurpengeluaran.keterangan like '%"+Keterangan.getText()+"%' and pegawai.nama like '%"+NmPeg.getText()+"%'  and dapurbarang.jenis like '%"+Jenis.getSelectedItem().toString().replaceAll("Semua","")+"%' and dapurbarang.nama_brng like '%"+nmbar.getText()+"%' and kodesatuan.satuan like '%"+TCari.getText()+"%' "+
+                    " group by dapurdetailpengeluaran.kode_brng "+order,param);
+
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -1005,6 +1005,55 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            BtnBatal.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+
+            if(TCari.getText().trim().equals("")){
+                Valid.MyReportqry("rptDataPermohonanPrivasi.jasper","report","::[ Data Permohonan Privasi Pasien ]::",
+                    "select surat_permohonan_privasi.no_surat,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,"+
+                    "reg_periksa.umurdaftar,reg_periksa.sttsumur,pasien.jk,pasien.tgl_lahir,surat_permohonan_privasi.tanggal,"+
+                    "surat_permohonan_privasi.kategori_privasi,surat_permohonan_privasi.alasan,surat_permohonan_privasi.nama_pj,"+
+                    "surat_permohonan_privasi.umur_pj,surat_permohonan_privasi.no_ktppj,surat_permohonan_privasi.jkpj,"+
+                    "surat_permohonan_privasi.alamatpj,surat_permohonan_privasi.no_telp,surat_permohonan_privasi.bertindak_atas,"+
+                    "surat_permohonan_privasi.nip,petugas.nama from surat_permohonan_privasi "+
+                    "inner join reg_periksa on surat_permohonan_privasi.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join petugas on surat_permohonan_privasi.nip=petugas.nip "+
+                    "where surat_permohonan_privasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+
+                    "order by surat_permohonan_privasi.tanggal",param);
+            }else{
+                Valid.MyReportqry("rptDataPermohonanPrivasi.jasper","report","::[ Data Permohonan Privasi Pasien ]::",
+                    "select surat_permohonan_privasi.no_surat,reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,"+
+                    "reg_periksa.umurdaftar,reg_periksa.sttsumur,pasien.jk,pasien.tgl_lahir,surat_permohonan_privasi.tanggal,"+
+                    "surat_permohonan_privasi.kategori_privasi,surat_permohonan_privasi.alasan,surat_permohonan_privasi.nama_pj,"+
+                    "surat_permohonan_privasi.umur_pj,surat_permohonan_privasi.no_ktppj,surat_permohonan_privasi.jkpj,"+
+                    "surat_permohonan_privasi.alamatpj,surat_permohonan_privasi.no_telp,surat_permohonan_privasi.bertindak_atas,"+
+                    "surat_permohonan_privasi.nip,petugas.nama from surat_permohonan_privasi "+
+                    "inner join reg_periksa on surat_permohonan_privasi.no_rawat=reg_periksa.no_rawat "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                    "inner join petugas on surat_permohonan_privasi.nip=petugas.nip "+
+                    "where surat_permohonan_privasi.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
+                    "(reg_periksa.no_rawat like '%"+TCari.getText()+"%' or pasien.no_rkm_medis like '%"+TCari.getText()+"%' or pasien.nm_pasien like '%"+TCari.getText()+"%' or "+
+                    "surat_permohonan_privasi.no_telp like '%"+TCari.getText()+"%' or surat_permohonan_privasi.nama_pj like '%"+TCari.getText()+"%' or "+
+                    "surat_permohonan_privasi.alamatpj like '%"+TCari.getText()+"%' or surat_permohonan_privasi.kategori_privasi like '%"+TCari.getText()+"%' or "+
+                    "surat_permohonan_privasi.alasan like '%"+TCari.getText()+"%' or surat_permohonan_privasi.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%') "+
+                    "order by surat_permohonan_privasi.tanggal",param);
+            }
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;

@@ -386,6 +386,51 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        /*
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        Map<String, Object> param = new HashMap<>();
+        param.put("namars",akses.getnamars());
+        param.put("alamatrs",akses.getalamatrs());
+        param.put("kotars",akses.getkabupatenrs());
+        param.put("propinsirs",akses.getpropinsirs());
+        param.put("kontakrs",akses.getkontakrs());
+        param.put("emailrs",akses.getemailrs());
+        param.put("periode",Tgl1.getSelectedItem()+" S.D. "+Tgl2.getSelectedItem());
+        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+        if(TabRawat.getSelectedIndex()==0){
+            if(tabMode.getRowCount()==0){
+                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            }else if(tabMode.getRowCount()!=0){
+                Valid.MyReportqry("rptKeuntunganBarangToko1.jasper","report","::[ Keuntungan Penjualan Barang Toko ]::",
+                    "select tokopenjualan.tgl_jual,tokopenjualan.nota_jual,toko_detail_jual.kode_brng,tokobarang.nama_brng,kodesatuan.satuan,toko_detail_jual.h_jual,toko_detail_jual.jumlah, "+
+                    "toko_detail_jual.subtotal,toko_detail_jual.dis,toko_detail_jual.bsr_dis,toko_detail_jual.tambahan,toko_detail_jual.total, toko_detail_jual.h_beli,(toko_detail_jual.h_beli * toko_detail_jual.jumlah) as total_asal, "+
+                    "(toko_detail_jual.total-(toko_detail_jual.h_beli * toko_detail_jual.jumlah)) as keuntungan "+
+                    "from tokopenjualan inner join toko_detail_jual on tokopenjualan.nota_jual=toko_detail_jual.nota_jual "+
+                    "inner join tokobarang on toko_detail_jual.kode_brng=tokobarang.kode_brng "+
+                    "inner join kodesatuan on toko_detail_jual.kode_sat=kodesatuan.kode_sat "+
+                    "where tokopenjualan.tgl_jual between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+                    (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+TCari.getText()+"%' or tokopenjualan.nota_jual like '%"+TCari.getText()+"%' or toko_detail_jual.kode_brng like '%"+TCari.getText()+"%' )")+
+                    "order by tokopenjualan.tgl_jual,tokopenjualan.nota_jual",param);
+            }
+        }else if(TabRawat.getSelectedIndex()==1){
+            if(tabMode2.getRowCount()==0){
+                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            }else if(tabMode2.getRowCount()!=0){
+                Valid.MyReportqry("rptKeuntunganBarangToko2.jasper","report","::[ Keuntungan Piutang Barang Toko ]::",
+                    "select tokopiutang.tgl_piutang,tokopiutang.nota_piutang,toko_detail_piutang.kode_brng,tokobarang.nama_brng,kodesatuan.satuan,toko_detail_piutang.h_jual,toko_detail_piutang.jumlah, "+
+                    "toko_detail_piutang.subtotal,toko_detail_piutang.dis,toko_detail_piutang.bsr_dis,toko_detail_piutang.total, toko_detail_piutang.h_beli,(toko_detail_piutang.h_beli * toko_detail_piutang.jumlah) as total_asal, "+
+                    "(toko_detail_piutang.total-(toko_detail_piutang.h_beli * toko_detail_piutang.jumlah)) as keuntungan "+
+                    "from tokopiutang inner join toko_detail_piutang on tokopiutang.nota_piutang=toko_detail_piutang.nota_piutang "+
+                    "inner join tokobarang on toko_detail_piutang.kode_brng=tokobarang.kode_brng "+
+                    "inner join kodesatuan on toko_detail_piutang.kode_sat=kodesatuan.kode_sat "+
+                    "where tokopiutang.tgl_piutang between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
+                    (TCari.getText().trim().equals("")?"":" and (tokobarang.nama_brng like '%"+TCari.getText()+"%' or tokopiutang.nota_piutang like '%"+TCari.getText()+"%' or toko_detail_piutang.kode_brng like '%"+TCari.getText()+"%' )")+
+                    "order by tokopiutang.tgl_piutang,tokopiutang.nota_piutang",param);
+            }
+        }
+
+        this.setCursor(Cursor.getDefaultCursor());
+        */
         if(ceksukses){
             JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
             return;
