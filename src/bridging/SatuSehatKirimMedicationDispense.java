@@ -6,6 +6,8 @@ package bridging;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -715,6 +717,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                             continue;
                         }
 
+                        /*
                         arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
                         signa1="1";
                         try {
@@ -732,12 +735,15 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                         } catch (Exception e) {
                             signa2="1";
                         }
+                        */
+                        double[] signa = signaSmc(tbObat.getValueAt(i,24).toString());
 
                         try{
                             //idrequest=Sequel.cariIsi("select satu_sehat_medicationrequest.id_medicationrequest from satu_sehat_medicationrequest where satu_sehat_medicationrequest.no_resep='"+tbObat.getValueAt(i,25).toString()+"' and satu_sehat_medicationrequest.kode_brng='"+tbObat.getValueAt(i,11).toString()+"'");
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"MedicationDispense\"," +
                                         "\"identifier\": [" +
@@ -830,6 +836,8 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                             "}" +
                                         "]" +
                                     "}";
+                            */
+                            json = jsonMedicationDispenseSmc(i, idpasien, iddokter, false);
                             System.out.println("URL : "+link+"/MedicationDispense");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -892,6 +900,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                             continue;
                         }
 
+                        /*
                         arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
                         signa1="1";
                         try {
@@ -909,11 +918,14 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                         } catch (Exception e) {
                             signa2="1";
                         }
+                        */
+                        double[] signa = signaSmc(tbObat.getValueAt(i,24).toString());
 
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"MedicationDispense\"," +
                                         "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
@@ -1007,6 +1019,8 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                                             "}" +
                                         "]" +
                                     "}";
+                            */
+                            json = jsonMedicationDispenseSmc(i, idpasien, iddokter, true);
                             System.out.println("URL : "+link+"/MedicationDispense/"+tbObat.getValueAt(i,26).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
@@ -1025,6 +1039,114 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             }
         });
     }//GEN-LAST:event_BtnUpdateActionPerformed
+
+    private String jsonMedicationDispenseSmc(int baris, String idpasien, String iddokter, boolean perbarui) {
+        double[] signa = signaSmc(tbObat.getValueAt(baris, 24).toString());
+        ObjectNode dispense = mapper.createObjectNode();
+        dispense.put("resourceType", "MedicationDispense");
+        if (perbarui) {
+            dispense.put("id", tbObat.getValueAt(baris, 26).toString());
+        }
+        String sistem = perbarui ? "medicationdispense" : "prescription";
+        ArrayNode identifier = dispense.putArray("identifier");
+        ObjectNode resep = identifier.addObject();
+        resep.put("system", "http://sys-ids.kemkes.go.id/" + sistem + "/" + koneksiDB.IDSATUSEHAT());
+        resep.put("use", "official");
+        resep.put("value", tbObat.getValueAt(baris, 25).toString());
+        ObjectNode item = identifier.addObject();
+        item.put("system", "http://sys-ids.kemkes.go.id/" + sistem + "-item/" + koneksiDB.IDSATUSEHAT());
+        item.put("use", "official");
+        item.put("value", tbObat.getValueAt(baris, 11).toString());
+        dispense.put("status", "completed");
+        ObjectNode category = dispense.putObject("category");
+        ObjectNode categoryCoding = category.putArray("coding").addObject();
+        categoryCoding.put("system", "http://terminology.hl7.org/fhir/CodeSystem/medicationdispense-category");
+        categoryCoding.put("code", tbObat.getValueAt(baris, 30).toString().replaceAll("Ralan", "outpatient").replaceAll("Ranap", "inpatient"));
+        categoryCoding.put("display", tbObat.getValueAt(baris, 30).toString().replaceAll("Ralan", "Outpatient").replaceAll("Ranap", "Inpatient"));
+        ObjectNode medicationReference = dispense.putObject("medicationReference");
+        medicationReference.put("reference", "Medication/" + tbObat.getValueAt(baris, 23).toString());
+        medicationReference.put("display", tbObat.getValueAt(baris, 12).toString());
+        ObjectNode subject = dispense.putObject("subject");
+        subject.put("reference", "Patient/" + idpasien);
+        subject.put("display", tbObat.getValueAt(baris, 4).toString());
+        ObjectNode context = dispense.putObject("context");
+        context.put("reference", "Encounter/" + tbObat.getValueAt(baris, 8).toString());
+        ObjectNode performer = dispense.putArray("performer").addObject();
+        ObjectNode actor = performer.putObject("actor");
+        actor.put("reference", "Practitioner/" + iddokter);
+        actor.put("display", tbObat.getValueAt(baris, 6).toString());
+        ObjectNode location = dispense.putObject("location");
+        location.put("reference", "Location/" + tbObat.getValueAt(baris, 31).toString());
+        location.put("display", tbObat.getValueAt(baris, 32).toString());
+        ObjectNode authorizingPrescription = dispense.putArray("authorizingPrescription").addObject();
+        authorizingPrescription.put("reference", "MedicationRequest/" + tbObat.getValueAt(baris, 33).toString());
+        ObjectNode quantity = dispense.putObject("quantity");
+        quantity.put("system", tbObat.getValueAt(baris, 20).toString());
+        quantity.put("code", tbObat.getValueAt(baris, 19).toString());
+        quantity.put("value", angkaSmc(tbObat.getValueAt(baris, 22).toString()));
+        dispense.put("whenPrepared", tbObat.getValueAt(baris, 21).toString().replaceAll(" ", "T") + "Z");
+        dispense.put("whenHandedOver", tbObat.getValueAt(baris, 29).toString().replaceAll(" ", "T") + "Z");
+        ObjectNode dosageInstruction = dispense.putArray("dosageInstruction").addObject();
+        dosageInstruction.put("sequence", 1);
+        dosageInstruction.put("text", tbObat.getValueAt(baris, 24).toString());
+        ObjectNode repeat = dosageInstruction.putObject("timing").putObject("repeat");
+        repeat.put("frequency", signa[1]);
+        repeat.put("period", 1);
+        repeat.put("periodUnit", "d");
+        ObjectNode route = dosageInstruction.putObject("route");
+        ObjectNode routeCoding = route.putArray("coding").addObject();
+        routeCoding.put("system", tbObat.getValueAt(baris, 17).toString());
+        routeCoding.put("code", tbObat.getValueAt(baris, 16).toString());
+        routeCoding.put("display", tbObat.getValueAt(baris, 18).toString());
+        ObjectNode doseQuantity = dosageInstruction.putArray("doseAndRate").addObject().putObject("doseQuantity");
+        doseQuantity.put("value", signa[0]);
+        doseQuantity.put("unit", tbObat.getValueAt(baris, 19).toString());
+        doseQuantity.put("system", tbObat.getValueAt(baris, 20).toString());
+        doseQuantity.put("code", tbObat.getValueAt(baris, 19).toString());
+        return dispense.toString();
+    }
+
+    private double[] signaSmc(String aturan) {
+        String[] bagian = aturan.toLowerCase().replaceAll(",", ".").replaceAll("[^0-9.]", " ").trim().split("\\s+");
+        double[] hasil = {1, 1};
+        double pertama = 0;
+        double kedua = 0;
+        int ditemukan = 0;
+        for (String token : bagian) {
+            if (!token.matches("[0-9]+(?:\\.[0-9]*)?")) {
+                continue;
+            }
+            double angka = Double.parseDouble(token);
+            if (angka <= 0) {
+                continue;
+            }
+            if (ditemukan == 0) {
+                pertama = angka;
+            } else if (ditemukan == 1) {
+                kedua = angka;
+            }
+            ditemukan++;
+            if (ditemukan == 2) {
+                break;
+            }
+        }
+        if (ditemukan == 1) {
+            hasil[1] = pertama;
+        } else if (ditemukan >= 2) {
+            hasil[0] = pertama;
+            hasil[1] = kedua;
+        }
+        return hasil;
+    }
+
+    private double angkaSmc(String teks) {
+        for (String bagian : teks.toLowerCase().replaceAll(",", ".").replaceAll("[^0-9.]", " ").trim().split("\\s+")) {
+            if (bagian.matches("[0-9]+(?:\\.[0-9]*)?")) {
+                return Double.parseDouble(bagian);
+            }
+        }
+        return 0;
+    }
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
