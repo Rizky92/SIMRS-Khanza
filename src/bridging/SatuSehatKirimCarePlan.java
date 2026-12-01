@@ -652,7 +652,6 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
 
                             root.put("intent", "plan");
                             root.put("description", tbObat.getValueAt(i, 7).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             // --- Subject ---
@@ -766,7 +765,6 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
 
                             root.put("intent", "plan");
                             root.put("description", tbObat.getValueAt(i, 7).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             ObjectNode subject = root.putObject("subject");
@@ -929,7 +927,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         false,rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
-                        rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("rtl").trim().replaceAll("(\r\n|\r|\n|\n\r)","<br>"),rs.getString("nama"),rs.getString("ktppraktisi"),
+                        rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("rtl").trim(),rs.getString("nama"),rs.getString("ktppraktisi"),
                         rs.getString("tgl_perawatan")+" "+rs.getString("jam_rawat"),rs.getString("satu_sehat_careplan"),"Ralan"
                     });
                 }
@@ -973,7 +971,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         false,rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
-                        rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("rtl").trim().replaceAll("(\r\n|\r|\n|\n\r)","<br>"),rs.getString("nama"),rs.getString("ktppraktisi"),
+                        rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("rtl").trim(),rs.getString("nama"),rs.getString("ktppraktisi"),
                         rs.getString("tgl_perawatan")+" "+rs.getString("jam_rawat"),rs.getString("satu_sehat_careplan"),"Ranap"
                     });
                 }
