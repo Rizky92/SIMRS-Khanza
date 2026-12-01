@@ -1143,9 +1143,9 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         TabPilihRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabPilihRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabPilihRawat.setName("TabPilihRawat"); // NOI18N
-        TabPilihRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabPilihRawatMouseClicked(evt);
+        TabPilihRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabPilihRawatStateChanged(evt);
             }
         });
 
@@ -1157,9 +1157,9 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         TabRawatJalan.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatJalan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatJalan.setName("TabRawatJalan"); // NOI18N
-        TabRawatJalan.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatJalanMouseClicked(evt);
+        TabRawatJalan.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatJalanStateChanged(evt);
             }
         });
 
@@ -1276,9 +1276,9 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         TabRawatInap.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatInap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatInap.setName("TabRawatInap"); // NOI18N
-        TabRawatInap.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatInapMouseClicked(evt);
+        TabRawatInap.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatInapStateChanged(evt);
             }
         });
 
@@ -2372,6 +2372,12 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         pilihRalan();
     }//GEN-LAST:event_TabRawatJalanMouseClicked
 
+    private void TabRawatJalanStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatJalanStateChanged
+        if (isShowing()) {
+            TabRawatJalanMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatJalanStateChanged
+
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
@@ -2552,6 +2558,12 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         pilihTab();
     }//GEN-LAST:event_TabPilihRawatMouseClicked
 
+    private void TabPilihRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabPilihRawatStateChanged
+        if (isShowing()) {
+            TabPilihRawatMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabPilihRawatStateChanged
+
     private void tbResepRanapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbResepRanapMouseClicked
         if(tabMode3.getRowCount()!=0){
             try {
@@ -2583,6 +2595,12 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
     private void TabRawatInapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatInapMouseClicked
         pilihRanap();
     }//GEN-LAST:event_TabRawatInapMouseClicked
+
+    private void TabRawatInapStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatInapStateChanged
+        if (isShowing()) {
+            TabRawatInapMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatInapStateChanged
 
     private void BtnSeek3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek3ActionPerformed
         DlgCariDokter dokter=new DlgCariDokter(null,false);

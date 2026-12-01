@@ -593,9 +593,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TabPilihan.setBackground(new java.awt.Color(255, 255, 254));
         TabPilihan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabPilihan.setName("TabPilihan"); // NOI18N
-        TabPilihan.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabPilihanMouseClicked(evt);
+        TabPilihan.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabPilihanStateChanged(evt);
             }
         });
 
@@ -610,9 +610,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TabTriase.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         TabTriase.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabTriase.setName("TabTriase"); // NOI18N
-        TabTriase.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabTriaseMouseClicked(evt);
+        TabTriase.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabTriaseStateChanged(evt);
             }
         });
 
@@ -1017,9 +1017,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TabSkala1dan2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         TabSkala1dan2.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSkala1dan2.setName("TabSkala1dan2"); // NOI18N
-        TabSkala1dan2.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabSkala1dan2MouseClicked(evt);
+        TabSkala1dan2.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabSkala1dan2StateChanged(evt);
             }
         });
 
@@ -1437,9 +1437,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TabSkala3dan4dan5.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         TabSkala3dan4dan5.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSkala3dan4dan5.setName("TabSkala3dan4dan5"); // NOI18N
-        TabSkala3dan4dan5.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabSkala3dan4dan5MouseClicked(evt);
+        TabSkala3dan4dan5.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabSkala3dan4dan5StateChanged(evt);
             }
         });
 
@@ -3339,6 +3339,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TabPilihanMouseClicked
 
+    private void TabPilihanStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabPilihanStateChanged
+        if (isShowing()) {
+            TabPilihanMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabPilihanStateChanged
+
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         if(this.getHeight()<620){
             ScrollTriase.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
@@ -3422,6 +3428,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             TabSkala3dan4dan5MouseClicked(null);
         }
     }//GEN-LAST:event_TabTriaseMouseClicked
+
+    private void TabTriaseStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabTriaseStateChanged
+        if (isShowing()) {
+            TabTriaseMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabTriaseStateChanged
 
     private void PrimerSuhuKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PrimerSuhuKeyPressed
         Valid.pindah(evt,PrimerKeluhanUtama,PrimerNyeri);
@@ -3606,6 +3618,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TabSkala1dan2MouseClicked
 
+    private void TabSkala1dan2StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabSkala1dan2StateChanged
+        if (isShowing()) {
+            TabSkala1dan2MouseClicked(null);
+        }
+    }//GEN-LAST:event_TabSkala1dan2StateChanged
+
     private void SekunderSuhuKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SekunderSuhuKeyPressed
         Valid.pindah(evt,SekunderAnamnesa,SekunderNyeri);
     }//GEN-LAST:event_SekunderSuhuKeyPressed
@@ -3771,6 +3789,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                 break;
         }
     }//GEN-LAST:event_TabSkala3dan4dan5MouseClicked
+
+    private void TabSkala3dan4dan5StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabSkala3dan4dan5StateChanged
+        if (isShowing()) {
+            TabSkala3dan4dan5MouseClicked(null);
+        }
+    }//GEN-LAST:event_TabSkala3dan4dan5StateChanged
 
     private void PrimerCatatanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PrimerCatatanKeyPressed
         Valid.pindah(evt,TCariPemeriksaan,PrimerTanggalTriase);

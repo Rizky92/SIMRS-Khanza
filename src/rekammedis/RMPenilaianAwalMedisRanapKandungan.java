@@ -592,9 +592,9 @@ public final class RMPenilaianAwalMedisRanapKandungan extends javax.swing.JDialo
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -2094,6 +2094,12 @@ public final class RMPenilaianAwalMedisRanapKandungan extends javax.swing.JDialo
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_TabRawatMouseClicked
+
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (isShowing()) {
+            TabRawatMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void RPSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RPSKeyPressed
         Valid.pindah2(evt,KeluhanUtama,RPK);

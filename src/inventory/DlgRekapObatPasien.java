@@ -512,9 +512,9 @@ public class DlgRekapObatPasien extends javax.swing.JDialog {
         TabRawat1.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat1.setName("TabRawat1"); // NOI18N
-        TabRawat1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawat1MouseClicked(evt);
+        TabRawat1.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawat1StateChanged(evt);
             }
         });
 
@@ -995,6 +995,12 @@ public class DlgRekapObatPasien extends javax.swing.JDialog {
             runBackground(() ->prosesCari2());
         }
     }//GEN-LAST:event_TabRawat1MouseClicked
+
+    private void TabRawat1StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawat1StateChanged
+        if (isShowing()) {
+            TabRawat1MouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawat1StateChanged
 
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
