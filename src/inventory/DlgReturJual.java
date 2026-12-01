@@ -1143,6 +1143,9 @@ public class DlgReturJual extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnMmbActionPerformed
 
     private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->cariBatch());
     }//GEN-LAST:event_JenisjualItemStateChanged
 

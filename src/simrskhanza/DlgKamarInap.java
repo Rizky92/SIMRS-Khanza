@@ -6319,6 +6319,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_DTPTglItemStateChanged
 
     private void DTPCari1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          R2.setSelected(true);
 
     }//GEN-LAST:event_DTPCari1ItemStateChanged
@@ -6340,6 +6343,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_diagnosaakhirKeyPressed
 
     private void CmbTahunItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbTahunItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          if((WindowInputKamar.isVisible()==true)&&(!TBangsal.getText().equals(""))&&(!norawat.getText().equals(""))){
              if(TIn.getText().equals("")){
                 tglmasuk=CmbTahun.getSelectedItem()+"-"+CmbBln.getSelectedItem()+"-"+CmbTgl.getSelectedItem();
@@ -7230,6 +7236,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_MnDietActionPerformed
 
     private void DTPCari3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        R3.setSelected(true);
     }//GEN-LAST:event_DTPCari3ItemStateChanged
 
@@ -9010,6 +9019,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_MnDiagnosaActionPerformed
 
     private void DTPCari4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
     }//GEN-LAST:event_DTPCari4ItemStateChanged
 
@@ -16260,6 +16272,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpan8ActionPerformed
 
     private void StatusPulangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_StatusPulangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(StatusPulang.getSelectedIndex()==2){
             NoSuratKematian.setEditable(true);
             TanggalKematian.setEnabled(true);

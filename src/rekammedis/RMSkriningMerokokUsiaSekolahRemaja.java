@@ -1803,6 +1803,9 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }//GEN-LAST:event_HasilPemeriksaanCOKeyPressed
 
     private void ApakahAndaMerokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ApakahAndaMerokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(ApakahAndaMerokok.getSelectedIndex()>1){
             JumlahRokok.setText("");
             SatuanRokok.setSelectedIndex(2);
@@ -1828,6 +1831,9 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }//GEN-LAST:event_ApakahAndaMerokokItemStateChanged
 
     private void KeinginanBerhentiMerokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KeinginanBerhentiMerokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KeinginanBerhentiMerokok.getSelectedIndex()==1){
             AlasanUtamaBerhentiMerokok.setSelectedIndex(5);
             KeteranganAlasanUtamaBerhentiMerokok.setText("");
@@ -1869,6 +1875,9 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }//GEN-LAST:event_TahuDampakKesehatanMerokokKeyPressed
 
     private void TahuDampakKesehatanMerokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TahuDampakKesehatanMerokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TahuDampakKesehatanMerokok.getSelectedIndex()==1){
             DampakKesehatanMerokok.setSelectedIndex(4);
         }else{
@@ -1921,6 +1930,9 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }//GEN-LAST:event_ApakahAndaMerokokKeyPressed
 
     private void MerokokDiPendidikanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MerokokDiPendidikanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(MerokokDiPendidikan.getSelectedIndex()==1){
             YangPalingSeringMerokokDiSekolah.setSelectedIndex(4);
             KeteranganYangPalingSeringMerokokDiSekolah.setText("");

@@ -742,6 +742,9 @@ public final class INACBGDataPersalinanIbuSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowClosed
 
     private void spesimenDiambilItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_spesimenDiambilItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (spesimenDiambil.getSelectedIndex() == 0) {
             alasanSpesimenTakDiambil.setEnabled(true);
             lokasiSpesimen.setEnabled(false);

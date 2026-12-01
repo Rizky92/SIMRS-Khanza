@@ -2414,6 +2414,9 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpan8ActionPerformed
 
     private void StatusPulangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_StatusPulangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (StatusPulang.getSelectedIndex() == 2) {
             NoSuratKematian.setEditable(true);
             TanggalKematian.setEnabled(true);
@@ -2951,6 +2954,9 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnResetPengaturanActionPerformed
 
     private void CmbPilihanAplikasiPDFItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbPilihanAplikasiPDFItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (CmbPilihanAplikasiPDF.getSelectedIndex() == 4) {
             TPathAplikasiPDF.setEditable(true);
             BtnPilihAplikasiPDF.setEnabled(true);

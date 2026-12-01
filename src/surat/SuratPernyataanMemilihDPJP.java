@@ -1418,6 +1418,9 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganDenganPasienItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganDenganPasienItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(HubunganDenganPasien.getSelectedIndex()==0){
             try {
                 ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+

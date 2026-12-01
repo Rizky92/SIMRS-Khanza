@@ -3712,26 +3712,41 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
     }//GEN-LAST:event_KeteranganDownScoreKeyPressed
 
     private void FrekuensiNapasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FrekuensiNapasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiFrekuensiNapas.setText(FrekuensiNapas.getSelectedIndex()+"");
         getNilaiDownScore();
     }//GEN-LAST:event_FrekuensiNapasItemStateChanged
 
     private void RetraksiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RetraksiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiRetraksi.setText(Retraksi.getSelectedIndex()+"");
         getNilaiDownScore();
     }//GEN-LAST:event_RetraksiItemStateChanged
 
     private void SianosisItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SianosisItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiSianosis.setText(Sianosis.getSelectedIndex()+"");
         getNilaiDownScore();
     }//GEN-LAST:event_SianosisItemStateChanged
 
     private void JalanMasukUdaraItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JalanMasukUdaraItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiJalanMasukUdara.setText(JalanMasukUdara.getSelectedIndex()+"");
         getNilaiDownScore();
     }//GEN-LAST:event_JalanMasukUdaraItemStateChanged
 
     private void GruntingItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GruntingItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiGrunting.setText(Grunting.getSelectedIndex()+"");
         getNilaiDownScore();
     }//GEN-LAST:event_GruntingItemStateChanged

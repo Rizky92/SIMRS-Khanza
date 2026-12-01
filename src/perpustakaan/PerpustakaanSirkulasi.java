@@ -1390,6 +1390,9 @@ public class PerpustakaanSirkulasi extends javax.swing.JDialog {
     }//GEN-LAST:event_TNoAKeyPressed
 
     private void tglItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_tglItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TNoI.isEditable()==true){
             isDay();
         }else if(TNoI.isEditable()==false){

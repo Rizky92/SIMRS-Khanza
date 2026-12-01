@@ -1569,6 +1569,9 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSkriningFrailtySyndromeActionPerformed
 
     private void ResistensiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ResistensiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Resistensi.getSelectedIndex()==0){
             NilaiResistensi.setText("0");
         }else{
@@ -1594,6 +1597,9 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
     }//GEN-LAST:event_KeteranganKeyPressed
 
     private void AktivitasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AktivitasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if((Aktivitas.getSelectedIndex()==0)||(Aktivitas.getSelectedIndex()==1)){
             NilaiAktivitas.setText("0");
         }else{
@@ -1607,6 +1613,9 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
     }//GEN-LAST:event_AktivitasKeyPressed
 
     private void UsahaBerjalanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_UsahaBerjalanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(UsahaBerjalan.getSelectedIndex()==0){
             NilaiUsahaBerjalan.setText("0");
         }else{
@@ -1620,6 +1629,9 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
     }//GEN-LAST:event_UsahaBerjalanKeyPressed
 
     private void BeratBadanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BeratBadanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(BeratBadan.getSelectedIndex()==0){
             NilaiBeratBadan.setText("0");
         }else{

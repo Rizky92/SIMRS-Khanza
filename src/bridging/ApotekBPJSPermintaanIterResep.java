@@ -722,6 +722,9 @@ public final class ApotekBPJSPermintaanIterResep extends javax.swing.JDialog {
     }//GEN-LAST:event_NoResepKeyPressed
 
     private void DTPBeriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPBeriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             emptTeksobat();
         }

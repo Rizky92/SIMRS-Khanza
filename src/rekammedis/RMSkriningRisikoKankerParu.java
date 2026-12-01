@@ -1513,6 +1513,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSkriningRisikoKankerParuActionPerformed
 
     private void JenisKelaminItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisKelaminItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JenisKelamin.getSelectedIndex()==0){
             NilaiJenisKelamin.setText("3");
         }else{
@@ -1526,6 +1529,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_JenisKelaminKeyPressed
 
     private void UsiaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_UsiaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiUsia.setText((3-Usia.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_UsiaItemStateChanged
@@ -1539,6 +1545,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void PernahMenderitaKankerItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PernahMenderitaKankerItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiPernahMenderitaKanker.setText((3-PernahMenderitaKanker.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_PernahMenderitaKankerItemStateChanged
@@ -1548,6 +1557,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_PernahMenderitaKankerKeyPressed
 
     private void KeluargaKankerItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KeluargaKankerItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiKeluargaKanker.setText((3-KeluargaKanker.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_KeluargaKankerItemStateChanged
@@ -1561,6 +1573,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_HasilSkriningKeyPressed
 
     private void RiwayatMerokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RiwayatMerokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiRiwayatMerokok.setText((3-RiwayatMerokok.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_RiwayatMerokokItemStateChanged
@@ -1570,6 +1585,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_RiwayatMerokokKeyPressed
 
     private void RiwayatBekerjaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RiwayatBekerjaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiRiwayatBekerja.setText((3-RiwayatBekerja.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_RiwayatBekerjaItemStateChanged
@@ -1579,6 +1597,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_RiwayatBekerjaKeyPressed
 
     private void LingkunganTinggalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LingkunganTinggalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiLingkunganTinggal.setText((3-LingkunganTinggal.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_LingkunganTinggalItemStateChanged
@@ -1588,6 +1609,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_LingkunganTinggalKeyPressed
 
     private void DalamRumahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DalamRumahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiDalamRumah.setText((3-DalamRumah.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_DalamRumahItemStateChanged
@@ -1597,6 +1621,9 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }//GEN-LAST:event_DalamRumahKeyPressed
 
     private void PernahParuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PernahParuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiPernahParu.setText((3-PernahParu.getSelectedIndex())+"");
         isTotal();
     }//GEN-LAST:event_PernahParuItemStateChanged

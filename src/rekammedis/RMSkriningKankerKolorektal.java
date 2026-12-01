@@ -1271,6 +1271,9 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
     }//GEN-LAST:event_RujukKeyPressed
 
     private void KesimpulanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KesimpulanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (Kesimpulan.getSelectedItem().toString()) {
             case "Normal":
                 KeteranganKesimpulan.setText("Tidak dicurigai kanker kolorektal");

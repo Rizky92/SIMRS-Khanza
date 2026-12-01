@@ -1928,62 +1928,107 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
     }//GEN-LAST:event_CekTroponinKeyPressed
 
     private void KontraIndikasi1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi1ItemStateChanged
 
     private void KontraIndikasi2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi2ItemStateChanged
 
     private void KontraIndikasi3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi3ItemStateChanged
 
     private void KontraIndikasi4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi4ItemStateChanged
 
     private void KontraIndikasi5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi5ItemStateChanged
 
     private void KontraIndikasi6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi6ItemStateChanged
 
     private void KontraIndikasi7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi7ItemStateChanged
 
     private void KontraIndikasi8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi8ItemStateChanged
 
     private void KontraIndikasi9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi9ItemStateChanged
 
     private void KontraIndikasi10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KontraIndikasi10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_KontraIndikasi10ItemStateChanged
 
     private void RisikoTinggi1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RisikoTinggi1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_RisikoTinggi1ItemStateChanged
 
     private void RisikoTinggi2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RisikoTinggi2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_RisikoTinggi2ItemStateChanged
 
     private void RisikoTinggi3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RisikoTinggi3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_RisikoTinggi3ItemStateChanged
 
     private void RisikoTinggi4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RisikoTinggi4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_RisikoTinggi4ItemStateChanged
 
     private void RisikoTinggi5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RisikoTinggi5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         HasilKesimpulan();
     }//GEN-LAST:event_RisikoTinggi5ItemStateChanged
 

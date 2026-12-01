@@ -802,6 +802,9 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterMouseClicked
 
     private void JeniskelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JeniskelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             runBackground(() ->tampil());
         }
@@ -892,6 +895,9 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
     }//GEN-LAST:event_NoResepKeyPressed
 
     private void DTPBeriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPBeriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             emptTeksobat();
         } catch (Exception e) {

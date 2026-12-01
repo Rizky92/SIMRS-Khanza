@@ -709,7 +709,6 @@ public final class SatuSehatKirimObservationLabPK extends javax.swing.JDialog {
                             payload.put("effectiveDateTime", tbObat.getValueAt(i, 20).toString().replace(" ", "T") + "+07:00");
                             payload.put("issued", tbObat.getValueAt(i, 6).toString().replaceAll(" ", "T") + "+07:00");
                             payload.put("valueString", tbObat.getValueAt(i, 11).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             json = mapper.writeValueAsString(payload);
@@ -825,7 +824,6 @@ public final class SatuSehatKirimObservationLabPK extends javax.swing.JDialog {
                             payload.put("effectiveDateTime", tbObat.getValueAt(i, 20).toString().replace(" ", "T") + "+07:00");
                             payload.put("issued", tbObat.getValueAt(i, 6).toString().replaceAll(" ", "T") + "+07:00");
                             payload.put("valueString", tbObat.getValueAt(i, 11).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             json = mapper.writeValueAsString(payload);
