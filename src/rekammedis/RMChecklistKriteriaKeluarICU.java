@@ -413,6 +413,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -440,6 +441,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -562,12 +564,14 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -590,6 +594,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Tanggal.setBounds(79, 40, 130, 23);
 
         jLabel23.setText("DPJP / Dokter Jaga / ICU :");
+        jLabel23.setLabelFor(KodePetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(221, 40, 160, 23);
@@ -642,6 +647,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
 
         jLabel65.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel65.setText("Tidak Lagi Memerlukan Perawatan ICU");
+        jLabel65.setLabelFor(Kriteria1);
         jLabel65.setName("jLabel65"); // NOI18N
         FormInput.add(jLabel65);
         jLabel65.setBounds(15, 80, 200, 23);
@@ -658,6 +664,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
 
         jLabel66.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel66.setText("Pasien Dalam Keadaan Terminal Yang Dengan Terapi Tidak Memberikan Hasil Yang Bermakna");
+        jLabel66.setLabelFor(Kriteria3);
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(15, 110, 460, 23);
@@ -673,6 +680,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria3.setBounds(481, 110, 80, 23);
 
         jLabel62.setText("RR > 12 Sampai < 25 x/menit :");
+        jLabel62.setLabelFor(Kriteria11);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(546, 200, 160, 23);
@@ -688,6 +696,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria11.setBounds(710, 200, 80, 23);
 
         jLabel67.setText("Kondisi Pasien Yang Menyebabkan Pasien Dirawat Di ICU Telah Teratasi :");
+        jLabel67.setLabelFor(Kriteria2);
         jLabel67.setName("jLabel67"); // NOI18N
         FormInput.add(jLabel67);
         jLabel67.setBounds(316, 80, 390, 23);
@@ -703,6 +712,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria2.setBounds(710, 80, 80, 23);
 
         jLabel63.setText("DBP < 120 mmHg :");
+        jLabel63.setLabelFor(Kriteria10);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(210, 200, 160, 23);
@@ -734,6 +744,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria5.setBounds(307, 140, 90, 23);
 
         jLabel64.setText("Pasien Meninggal :");
+        jLabel64.setLabelFor(Kriteria4);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(576, 110, 130, 23);
@@ -775,11 +786,13 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         jLabel70.setBounds(15, 200, 100, 23);
 
         jLabel69.setText("Keluarga Menghendaki Pasien Dipindahkan :");
+        jLabel69.setLabelFor(Kriteria6);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(446, 140, 260, 23);
 
         jLabel71.setText("SBP > 08 mmHg Atau 20 mmHg Di Atas SBP Pasien :");
+        jLabel71.setLabelFor(Kriteria8);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(386, 170, 320, 23);
@@ -796,6 +809,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
 
         jLabel72.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel72.setText("Nadi > 60 Atau < 100 x/menit");
+        jLabel72.setLabelFor(Kriteria7);
         jLabel72.setName("jLabel72"); // NOI18N
         FormInput.add(jLabel72);
         jLabel72.setBounds(15, 170, 160, 23);

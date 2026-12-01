@@ -283,6 +283,7 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label15.setText("Nomor J.M. :");
+        label15.setLabelFor(NoBayar);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label15);
@@ -299,6 +300,7 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
         NoBayar.setBounds(85, 10, 160, 23);
 
         label16.setText("Dokter :");
+        label16.setLabelFor(KdDokter);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -338,6 +340,7 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(53, 23));
         panelisi1.add(label11);

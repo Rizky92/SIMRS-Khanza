@@ -561,6 +561,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass10.add(jLabel6);
@@ -734,6 +735,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         jLabel5.setBounds(0, 10, 69, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(TanggalPermintaan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 40, 69, 23);
@@ -748,6 +750,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         NoPermintaan.setBounds(509, 40, 109, 23);
 
         jLabel9.setText("No.Permintaan :");
+        jLabel9.setLabelFor(NoPermintaan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(415, 40, 90, 23);
@@ -771,6 +774,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         TanggalPermintaan.setBounds(73, 40, 130, 23);
 
         jLabel39.setText("Permintaan :");
+        jLabel39.setLabelFor(Permintaan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(199, 40, 77, 23);
@@ -839,6 +843,7 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
         scrollPane1.setBounds(16, 200, 602, 63);
 
         label14.setText("Dokter Yang Konsul :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);

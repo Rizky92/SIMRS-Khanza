@@ -226,6 +226,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel11.setText("G.D. :");
+        jLabel11.setLabelFor(GDCari);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(40, 23));
         panelisi2.add(jLabel11);
@@ -236,6 +237,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         panelisi2.add(GDCari);
 
         jLabel12.setText("Resus :");
+        jLabel12.setLabelFor(ResusCari);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi2.add(jLabel12);
@@ -251,6 +253,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         panelisi2.add(ResusCari);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi2.add(label9);
@@ -299,6 +302,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         panelisi2.add(BtnAll);
 
         jLabel6.setText("Limit Data :");
+        jLabel6.setLabelFor(cmbHlm);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(jLabel6);
@@ -478,6 +482,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("No. ID :");
+        label12.setLabelFor(NoId);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -504,6 +509,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         Nama.setBounds(64, 40, 310, 23);
 
         label18.setText("Nama :");
+        label18.setLabelFor(Nama);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label18);
@@ -536,6 +542,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         Telp.setBounds(274, 10, 100, 23);
 
         label31.setText("No. KTP :");
+        label31.setLabelFor(KTP);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label31);
@@ -552,6 +559,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         KTP.setBounds(64, 70, 160, 23);
 
         jLabel8.setText("J.K. :");
+        jLabel8.setLabelFor(JK);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(220, 70, 50, 23);
@@ -567,6 +575,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         JK.setBounds(274, 70, 100, 23);
 
         jLabel9.setText("G.D. :");
+        jLabel9.setLabelFor(GD);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(380, 10, 70, 23);
@@ -594,6 +603,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         DTPLahir.setBounds(274, 100, 100, 23);
 
         jLabel13.setText("Lahir :");
+        jLabel13.setLabelFor(Lahir);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 100, 60, 23);
@@ -608,6 +618,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         Lahir.setBounds(64, 100, 206, 23);
 
         jLabel10.setText("Resus :");
+        jLabel10.setLabelFor(Resus);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(596, 10, 40, 23);
@@ -742,6 +753,7 @@ public class UTDPendonor extends javax.swing.JDialog {
         BtnKabupaten.setBounds(591, 100, 28, 23);
 
         jLabel21.setText("Alamat :");
+        jLabel21.setLabelFor(Alamat);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(380, 40, 70, 23);

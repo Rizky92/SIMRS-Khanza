@@ -375,6 +375,9 @@
                     <Component class="widget.Label" name="jLabel5">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Harga obat yang digunakan :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="cmbPengaturan"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="jLabel5" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -409,6 +412,9 @@
                     <Component class="widget.Label" name="jLabel6">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Asal harga jual obat :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="cmbHargaDasar"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -442,6 +448,9 @@
                     <Component class="widget.Label" name="jLabel7">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Sertakan PPN Pembelian :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="cmbPPN"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="jLabel7" noResource="true"/>
                       </Properties>
                       <Constraints>
@@ -519,6 +528,9 @@
                     <Component class="widget.Label" name="label44">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvipumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label44" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -551,6 +563,9 @@
                     <Component class="widget.Label" name="label45">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VVIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvvipumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label45" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -583,6 +598,9 @@
                     <Component class="widget.Label" name="label46">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Beli dari Apotek Lain(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="beliluarumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label46" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -615,6 +633,9 @@
                     <Component class="widget.Label" name="label47">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Penjualan Bebas(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="jualbebasumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label47" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -665,6 +686,9 @@
                     <Component class="widget.Label" name="label48">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Pasien/Pembeli Karyawan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="karyawanumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label48" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -679,6 +703,9 @@
                     <Component class="widget.Label" name="label49">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Jalan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ralanumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label49" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -729,6 +756,9 @@
                     <Component class="widget.Label" name="label50">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 1(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk1umum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label50" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -743,6 +773,9 @@
                     <Component class="widget.Label" name="label51">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 2(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk2umum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label51" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -793,6 +826,9 @@
                     <Component class="widget.Label" name="label52">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 3(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk3umum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label52" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -807,6 +843,9 @@
                     <Component class="widget.Label" name="label53">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas Utama(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranaputamaumum"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label53" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -915,6 +954,9 @@
                     <Component class="widget.Label" name="label35">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvip"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label35" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -947,6 +989,9 @@
                     <Component class="widget.Label" name="label34">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VVIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvvip"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label34" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -979,6 +1024,9 @@
                     <Component class="widget.Label" name="label36">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Beli dari Apotek Lain(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="beliluar"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label36" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1011,6 +1059,9 @@
                     <Component class="widget.Label" name="label38">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Penjualan Bebas(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="jualbebas"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label38" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1061,6 +1112,9 @@
                     <Component class="widget.Label" name="label39">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Pasien/Pembeli Karyawan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="karyawan"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label39" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1075,6 +1129,9 @@
                     <Component class="widget.Label" name="label37">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Jalan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ralan"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label37" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -1125,6 +1182,9 @@
                     <Component class="widget.Label" name="label40">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 1(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk1"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label40" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1139,6 +1199,9 @@
                     <Component class="widget.Label" name="label41">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 2(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk2"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label41" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1189,6 +1252,9 @@
                     <Component class="widget.Label" name="label42">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 3(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk3"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label42" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1203,6 +1269,9 @@
                     <Component class="widget.Label" name="label43">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas Utama(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranaputama"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label43" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1235,6 +1304,9 @@
                     <Component class="widget.Label" name="label20">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Jenis Barang :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="kdjns"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label20" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[65, 23]"/>
@@ -1353,6 +1425,9 @@
                     <Component class="widget.Label" name="label9">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Key Word :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="TCari"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label9" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 23]"/>
@@ -1470,6 +1545,9 @@
                     <Component class="widget.Label" name="label54">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvipperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label54" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -1502,6 +1580,9 @@
                     <Component class="widget.Label" name="label55">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas VVIP(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapvvipperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label55" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1534,6 +1615,9 @@
                     <Component class="widget.Label" name="label56">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Beli dari Apotek Lain(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="beliluarperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label56" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1566,6 +1650,9 @@
                     <Component class="widget.Label" name="label57">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Penjualan Bebas(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="jualbebasperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label57" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1616,6 +1703,9 @@
                     <Component class="widget.Label" name="label58">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan Jika Pasien/Pembeli Karyawan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="karyawanperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label58" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1630,6 +1720,9 @@
                     <Component class="widget.Label" name="label59">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Jalan(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ralanperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label59" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[82, 23]"/>
@@ -1680,6 +1773,9 @@
                     <Component class="widget.Label" name="label60">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 1(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk1perbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label60" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1694,6 +1790,9 @@
                     <Component class="widget.Label" name="label61">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 2(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk2perbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label61" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1744,6 +1843,9 @@
                     <Component class="widget.Label" name="label62">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas 3(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranapk3perbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label62" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1758,6 +1860,9 @@
                     <Component class="widget.Label" name="label63">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Keuntungan di Rawat Inap Kelas Utama(%) :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="ranaputamaperbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label63" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -1790,6 +1895,9 @@
                     <Component class="widget.Label" name="label21">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Barang/BHP/Alkes :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="kdbarang"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label21" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[65, 23]"/>
@@ -1908,6 +2016,9 @@
                     <Component class="widget.Label" name="label11">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Key Word :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="TCari1"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="label11" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 23]"/>

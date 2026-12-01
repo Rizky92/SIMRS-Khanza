@@ -456,6 +456,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -483,6 +484,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -605,12 +607,14 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -648,11 +652,13 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         SNCN.setBounds(264, 40, 120, 23);
 
         jLabel22.setText("SN/CN :");
+        jLabel22.setLabelFor(SNCN);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(210, 40, 50, 23);
 
         jLabel23.setText("Dokter Bedah :");
+        jLabel23.setLabelFor(KodeDokterBedah);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(390, 40, 91, 23);
@@ -712,11 +718,13 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         KodeDokterAnestesi.setBounds(485, 70, 97, 23);
 
         jLabel24.setText("Dokter Anestesi :");
+        jLabel24.setLabelFor(KodeDokterAnestesi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(390, 70, 91, 23);
 
         jLabel25.setText("Tindakan :");
+        jLabel25.setLabelFor(Tindakan);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 70, 75, 23);
@@ -737,6 +745,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         Identitas.setBounds(114, 120, 80, 23);
 
         jLabel51.setText("Penandaan Area Operasi :");
+        jLabel51.setLabelFor(AreaOperasi);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(510, 120, 140, 23);
@@ -778,11 +787,13 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
 
         jLabel58.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel58.setText("Resiko Aspirasi & Faktor Penyulit");
+        jLabel58.setLabelFor(ResikoAspirasi);
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
         jLabel58.setBounds(59, 150, 170, 23);
 
         jLabel62.setText("Jika Ada, Jalur IV Line :");
+        jLabel62.setLabelFor(JalurIVLine);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(510, 180, 120, 23);
@@ -863,6 +874,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         jSeparator4.setBounds(0, 270, 810, 1);
 
         jLabel28.setText("Alergi :");
+        jLabel28.setLabelFor(Alergi);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(200, 120, 60, 23);
@@ -877,6 +889,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         Alergi.setBounds(264, 120, 230, 23);
 
         jLabel29.setText("Bila Ada Resiko, Rencana Antisipasi :");
+        jLabel29.setLabelFor(AntisipasiResikoAspirasi);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(330, 150, 190, 23);
@@ -917,6 +930,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
 
         jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel59.setText("Kesiapan Alat & Obat Anestesi");
+        jLabel59.setLabelFor(KesiapanAlatAnes);
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(59, 240, 160, 23);
@@ -932,6 +946,7 @@ public final class RMSignInSebelumAnastesi extends javax.swing.JDialog {
         KesiapanAlatAnes.setBounds(219, 240, 125, 23);
 
         jLabel31.setText("Bila Tidak Lengkap, Rencana Antisipasi :");
+        jLabel31.setLabelFor(RencanaAntisipasiKesiapanAlat);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(340, 240, 210, 23);

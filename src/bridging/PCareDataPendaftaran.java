@@ -1163,6 +1163,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 12, 90, 23);
@@ -1193,6 +1194,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TNoRM.setBounds(247, 12, 110, 23);
 
         jLabel5.setText("No.Kartu :");
+        jLabel5.setLabelFor(NoKartu);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 72, 90, 23);
@@ -1204,6 +1206,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         NoKartu.setBounds(93, 72, 152, 23);
 
         jLabel22.setText("Tgl.Daftar :");
+        jLabel22.setLabelFor(TanggalDaftar);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel22);
@@ -1224,6 +1227,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TanggalDaftar.setBounds(93, 102, 95, 23);
 
         jLabel14.setText("Keluhan :");
+        jLabel14.setLabelFor(Keluhan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(354, 132, 60, 23);
@@ -1238,6 +1242,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Keluhan.setBounds(417, 132, 310, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 42, 90, 23);
@@ -1249,6 +1254,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TglLahir.setBounds(93, 42, 152, 23);
 
         jLabel18.setText("J.K.:");
+        jLabel18.setLabelFor(JK);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(504, 42, 70, 23);
@@ -1260,6 +1266,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         JK.setBounds(577, 42, 150, 23);
 
         jLabel24.setText("Peserta :");
+        jLabel24.setLabelFor(JenisPeserta);
         jLabel24.setName("jLabel24"); // NOI18N
         jLabel24.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel24);
@@ -1272,6 +1279,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         JenisPeserta.setBounds(341, 42, 150, 23);
 
         jLabel25.setText("Status :");
+        jLabel25.setLabelFor(Status);
         jLabel25.setName("jLabel25"); // NOI18N
         jLabel25.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel25);
@@ -1284,6 +1292,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Status.setBounds(341, 72, 150, 23);
 
         jLabel27.setText("Jenis Kunjungan :");
+        jLabel27.setLabelFor(JenisKunjungan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(200, 102, 108, 23);
@@ -1309,6 +1318,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Perawatan.setBounds(547, 102, 180, 23);
 
         jLabel28.setText("Perawatan :");
+        jLabel28.setLabelFor(Perawatan);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(474, 102, 70, 23);
@@ -1359,11 +1369,13 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         btnPoliTujuan.setBounds(325, 132, 28, 23);
 
         LabelPoli2.setText("Poli Tujuan :");
+        LabelPoli2.setLabelFor(KdPoliTujuan);
         LabelPoli2.setName("LabelPoli2"); // NOI18N
         FormInput.add(LabelPoli2);
         LabelPoli2.setBounds(0, 132, 90, 23);
 
         jLabel15.setText("T.B. :");
+        jLabel15.setLabelFor(TinggiBadan);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(60, 182, 40, 23);
@@ -1389,6 +1401,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BeratBadan.setBounds(103, 212, 50, 23);
 
         jLabel16.setText("B.B. :");
+        jLabel16.setLabelFor(BeratBadan);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(60, 212, 40, 23);
@@ -1399,6 +1412,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         LabelPoli3.setBounds(285, 162, 110, 23);
 
         jLabel17.setText("Sistole :");
+        jLabel17.setLabelFor(Sistole);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(302, 182, 90, 23);
@@ -1424,6 +1438,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Diastole.setBounds(395, 212, 50, 23);
 
         jLabel20.setText("Diastole :");
+        jLabel20.setLabelFor(Diastole);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(302, 212, 90, 23);
@@ -1453,6 +1468,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         jLabel37.setBounds(448, 182, 40, 23);
 
         jLabel38.setText("Respiratory Rate :");
+        jLabel38.setLabelFor(Respiratory);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(487, 162, 110, 23);
@@ -1490,6 +1506,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         Heartrate.setBounds(600, 192, 60, 23);
 
         jLabel41.setText("Heart Rate :");
+        jLabel41.setLabelFor(Heartrate);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(487, 192, 110, 23);
@@ -1507,6 +1524,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         chkSubspesialis.setBounds(7, 522, 120, 23);
 
         jLabel26.setText("Tgl.Kunjungan :");
+        jLabel26.setLabelFor(TanggalKunjungan);
         jLabel26.setName("jLabel26"); // NOI18N
         jLabel26.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel26);
@@ -1528,6 +1546,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TanggalKunjungan.setBounds(130, 272, 90, 23);
 
         LabelPoli4.setText("Kesadaran :");
+        LabelPoli4.setLabelFor(KdSadar);
         LabelPoli4.setName("LabelPoli4"); // NOI18N
         FormInput.add(LabelPoli4);
         LabelPoli4.setBounds(30, 302, 97, 23);
@@ -1563,6 +1582,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnKesadaran.setBounds(354, 302, 28, 23);
 
         jLabel30.setText("Terapi Obat :");
+        jLabel30.setLabelFor(TerapiObat);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(30, 332, 97, 23);
@@ -1578,6 +1598,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TerapiObat.setBounds(130, 332, 252, 23);
 
         LabelPoli5.setText("Status Pulang :");
+        LabelPoli5.setLabelFor(KdStatusPulang);
         LabelPoli5.setName("LabelPoli5"); // NOI18N
         FormInput.add(LabelPoli5);
         LabelPoli5.setBounds(380, 392, 94, 23);
@@ -1628,12 +1649,14 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TanggalPulang.setBounds(293, 272, 90, 23);
 
         jLabel31.setText("Tgl.Pulang :");
+        jLabel31.setLabelFor(TanggalPulang);
         jLabel31.setName("jLabel31"); // NOI18N
         jLabel31.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel31);
         jLabel31.setBounds(220, 272, 70, 23);
 
         LabelPoli6.setText("Tenaga Medis :");
+        LabelPoli6.setLabelFor(KdTenagaMedis);
         LabelPoli6.setName("LabelPoli6"); // NOI18N
         FormInput.add(LabelPoli6);
         LabelPoli6.setBounds(380, 272, 94, 23);
@@ -1669,6 +1692,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnTenagaMedis.setBounds(700, 272, 28, 23);
 
         LabelPoli7.setText("Diagnosa 1 :");
+        LabelPoli7.setLabelFor(KdDiagnosa1);
         LabelPoli7.setName("LabelPoli7"); // NOI18N
         FormInput.add(LabelPoli7);
         LabelPoli7.setBounds(380, 302, 94, 23);
@@ -1704,6 +1728,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnDiagnosa1.setBounds(700, 302, 28, 23);
 
         LabelPoli8.setText("Diagnosa 2 :");
+        LabelPoli8.setLabelFor(KdDiagnosa2);
         LabelPoli8.setName("LabelPoli8"); // NOI18N
         FormInput.add(LabelPoli8);
         LabelPoli8.setBounds(380, 332, 94, 23);
@@ -1739,6 +1764,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnDiagnosa2.setBounds(700, 332, 28, 23);
 
         LabelPoli9.setText("Diagnosa 3 :");
+        LabelPoli9.setLabelFor(KdDiagnosa3);
         LabelPoli9.setName("LabelPoli9"); // NOI18N
         FormInput.add(LabelPoli9);
         LabelPoli9.setBounds(380, 362, 94, 23);
@@ -1799,6 +1825,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnPoliInternal.setBounds(354, 582, 28, 23);
 
         jLabel32.setText("Tgl.Est Rujukan :");
+        jLabel32.setLabelFor(TanggalEstRujuk);
         jLabel32.setName("jLabel32"); // NOI18N
         jLabel32.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel32);
@@ -1815,6 +1842,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TanggalEstRujuk.setBounds(188, 492, 90, 23);
 
         LabelPoli12.setText("PPK Rujukan :");
+        LabelPoli12.setLabelFor(KdPPKRujukan);
         LabelPoli12.setName("LabelPoli12"); // NOI18N
         FormInput.add(LabelPoli12);
         LabelPoli12.setBounds(290, 492, 80, 23);
@@ -1920,6 +1948,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnSubSpesialis.setBounds(354, 522, 28, 23);
 
         LabelPoli10.setText("Sarana :");
+        LabelPoli10.setLabelFor(KdSarana);
         LabelPoli10.setName("LabelPoli10"); // NOI18N
         FormInput.add(LabelPoli10);
         LabelPoli10.setBounds(7, 552, 120, 23);
@@ -2012,11 +2041,13 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         KdSubKhusus.setBounds(477, 552, 50, 23);
 
         LabelPoli11.setText("Subspesialis :");
+        LabelPoli11.setLabelFor(KdSubKhusus);
         LabelPoli11.setName("LabelPoli11"); // NOI18N
         FormInput.add(LabelPoli11);
         LabelPoli11.setBounds(380, 552, 94, 23);
 
         jLabel33.setText("Catatan :");
+        jLabel33.setLabelFor(CatatanKhusus);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(380, 582, 94, 23);
@@ -2032,6 +2063,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         CatatanKhusus.setBounds(477, 582, 251, 23);
 
         jLabel11.setText("Suhu :");
+        jLabel11.setLabelFor(TSuhu);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(487, 222, 110, 23);
@@ -2053,6 +2085,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         jLabel44.setBounds(663, 222, 80, 23);
 
         LabelPoli13.setText("TACC :");
+        LabelPoli13.setLabelFor(KdTACC);
         LabelPoli13.setName("LabelPoli13"); // NOI18N
         FormInput.add(LabelPoli13);
         LabelPoli13.setBounds(7, 612, 120, 23);
@@ -2105,11 +2138,13 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         LingkarPerut.setBounds(218, 182, 50, 23);
 
         jLabel35.setText("L.P. :");
+        jLabel35.setLabelFor(LingkarPerut);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(175, 182, 40, 23);
 
         LabelPoli14.setText("Alergi Makanan :");
+        LabelPoli14.setLabelFor(KdAlergiMakanan);
         LabelPoli14.setName("LabelPoli14"); // NOI18N
         FormInput.add(LabelPoli14);
         LabelPoli14.setBounds(30, 422, 97, 23);
@@ -2145,6 +2180,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         btnAlergiMakanan.setBounds(354, 422, 28, 23);
 
         LabelPoli15.setText("Alergi Udara :");
+        LabelPoli15.setLabelFor(KdAlergiUdara);
         LabelPoli15.setName("LabelPoli15"); // NOI18N
         FormInput.add(LabelPoli15);
         LabelPoli15.setBounds(30, 452, 97, 23);
@@ -2180,6 +2216,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnAlergiUdara.setBounds(354, 452, 28, 23);
 
         LabelPoli16.setText("Alergi Obat :");
+        LabelPoli16.setLabelFor(KdAlergiObat);
         LabelPoli16.setName("LabelPoli16"); // NOI18N
         FormInput.add(LabelPoli16);
         LabelPoli16.setBounds(380, 422, 94, 23);
@@ -2215,6 +2252,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         BtnAlergiObat.setBounds(700, 422, 28, 23);
 
         LabelPoli17.setText("Prognosa :");
+        LabelPoli17.setLabelFor(KdPrognosa);
         LabelPoli17.setName("LabelPoli17"); // NOI18N
         FormInput.add(LabelPoli17);
         LabelPoli17.setBounds(380, 452, 94, 23);
@@ -2260,11 +2298,13 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         TerapiNonObat.setBounds(130, 362, 250, 23);
 
         jLabel48.setText("Terapi Non Obat :");
+        jLabel48.setLabelFor(TerapiNonObat);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(30, 362, 97, 23);
 
         jLabel49.setText("BMHP :");
+        jLabel49.setLabelFor(BMHP);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(30, 392, 97, 23);
@@ -2317,6 +2357,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Daftar :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel19);
@@ -2344,6 +2385,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -2421,6 +2463,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel42.setText("Tgl.Kunjungan :");
+        jLabel42.setLabelFor(DTPCari3);
         jLabel42.setName("jLabel42"); // NOI18N
         jLabel42.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass10.add(jLabel42);
@@ -2448,6 +2491,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass10.add(DTPCari4);
 
         jLabel9.setText("Key Word :");
+        jLabel9.setLabelFor(TCari1);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel9);
@@ -2525,6 +2569,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel45.setText("Tgl.Kunjungan :");
+        jLabel45.setLabelFor(DTPCari5);
         jLabel45.setName("jLabel45"); // NOI18N
         jLabel45.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass11.add(jLabel45);
@@ -2552,6 +2597,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
         panelGlass11.add(DTPCari6);
 
         jLabel12.setText("Key Word :");
+        jLabel12.setLabelFor(TCari2);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel12);

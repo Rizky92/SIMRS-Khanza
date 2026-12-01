@@ -613,6 +613,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -640,6 +641,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -727,6 +729,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -774,6 +777,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -819,6 +823,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -1054,6 +1059,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         jLabel100.setBounds(10, 70, 490, 23);
 
         jLabel17.setText("IMT(BB/TB²) :");
+        jLabel17.setLabelFor(IMT);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(310, 90, 80, 23);
@@ -1071,6 +1077,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         KlasifikasiIMT.setBounds(574, 90, 215, 23);
 
         jLabel20.setText("Klasifikasi IMT :");
+        jLabel20.setLabelFor(KlasifikasiIMT);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(470, 90, 100, 23);
@@ -1116,6 +1123,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         jLabel22.setBounds(44, 580, 150, 23);
 
         jLabel93.setText("Keterangan :");
+        jLabel93.setLabelFor(KetHasilSkrining);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(415, 580, 70, 23);
@@ -1223,6 +1231,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         BB.setBounds(68, 90, 50, 23);
 
         jLabel96.setText("Jenis Kontak TBC :");
+        jLabel96.setLabelFor(JenisKontakTBC);
         jLabel96.setName("jLabel96"); // NOI18N
         FormInput.add(jLabel96);
         jLabel96.setBounds(290, 170, 130, 23);
@@ -1406,6 +1415,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
 
         jLabel116.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel116.setText("Demam yang tidak diketahui penyebabnya");
+        jLabel116.setLabelFor(Demam);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(497, 470, 210, 23);
@@ -1433,6 +1443,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
 
         jLabel118.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel118.setText("Berkeringat malam hari tanpa kegiatan");
+        jLabel118.setLabelFor(BerkeringatMalam);
         jLabel118.setName("jLabel118"); // NOI18N
         FormInput.add(jLabel118);
         jLabel118.setBounds(497, 500, 210, 23);
@@ -1461,6 +1472,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
 
         jLabel119.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel119.setText("Gejala Penyakit Pernafasan Lainnya, Sebutkan ( Seperti pilek/flu, sakit tengorokan dll )");
+        jLabel119.setLabelFor(KetGejalaPenyakit);
         jLabel119.setName("jLabel119"); // NOI18N
         FormInput.add(jLabel119);
         jLabel119.setBounds(44, 530, 430, 23);
@@ -1492,6 +1504,7 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
         KetPernahTerdiagnosa.setBounds(210, 250, 190, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);

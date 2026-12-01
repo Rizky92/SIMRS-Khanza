@@ -386,6 +386,7 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -413,6 +414,7 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);
@@ -513,11 +515,13 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
         NoRM.setBounds(342, 10, 85, 23);
 
         jLabel3.setText("No.Rujukan :");
+        jLabel3.setLabelFor(NoRujukan);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 79, 23);
 
         jLabel13.setText("Diagnosa :");
+        jLabel13.setLabelFor(Diagnosa);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 40, 79, 23);
@@ -579,6 +583,7 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
         Scroll1.setBounds(83, 67, 540, 140);
 
         jLabel16.setText("Prosedur :");
+        jLabel16.setLabelFor(Prosedur);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 214, 79, 23);

@@ -1366,6 +1366,7 @@ public class MasterTemplatePaketMCUSMC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(label9);

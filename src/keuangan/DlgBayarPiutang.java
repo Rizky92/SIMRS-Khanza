@@ -358,6 +358,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label11);
@@ -482,6 +483,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         panelisi1.add(BtnPrint);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label9);
@@ -586,12 +588,14 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label34.setText("No.Tagihan :");
+        label34.setLabelFor(NoRawat);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label34);
         label34.setBounds(0, 10, 85, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label32);
@@ -607,6 +611,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         NoRawat.setBounds(89, 10, 208, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label36);
@@ -622,6 +627,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         Keterangan.setBounds(89, 100, 270, 23);
 
         label35.setText("Cicilan :");
+        label35.setLabelFor(Cicilan);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label35);
@@ -637,6 +643,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         Cicilan.setBounds(504, 40, 120, 23);
 
         label16.setText("Pasien :");
+        label16.setLabelFor(Kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -669,6 +676,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         Tanggal.setBounds(89, 40, 110, 23);
 
         label38.setText("Sisa Piutang :");
+        label38.setLabelFor(Sisa);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label38);
@@ -696,6 +704,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         BtnSeek.setBounds(802, 10, 28, 23);
 
         jLabel10.setText("Akun Bayar :");
+        jLabel10.setLabelFor(AkunBayar);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(400, 100, 100, 23);
@@ -710,6 +719,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         AkunBayar.setBounds(504, 100, 296, 23);
 
         jLabel11.setText("Akun Piutang :");
+        jLabel11.setLabelFor(AkunPiutang);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 70, 85, 23);
@@ -760,6 +770,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         BtnAll1.setBounds(802, 100, 28, 23);
 
         label39.setText("Diskon Bayar :");
+        label39.setLabelFor(DiskonBayar);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label39);
@@ -775,6 +786,7 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
         DiskonBayar.setBounds(710, 40, 120, 23);
 
         label37.setText("Tak Terbayar :");
+        label37.setLabelFor(TidakTerbayar);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label37);

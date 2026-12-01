@@ -795,6 +795,7 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass8.add(jLabel6);
 
@@ -1063,6 +1064,7 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel34.setText("No.Booking :");
+        jLabel34.setLabelFor(NoBokingDipilih);
         jLabel34.setPreferredSize(new java.awt.Dimension(80, 23));
         FormMenu.add(jLabel34);
 

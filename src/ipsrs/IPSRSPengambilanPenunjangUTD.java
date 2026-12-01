@@ -245,6 +245,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(77, 23));
         panelisi1.add(label10);
@@ -334,6 +335,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label17.setText("Petugas :");
+        label17.setLabelFor(Nip);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label17);
@@ -369,6 +371,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         btnPetugas.setBounds(478, 10, 28, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi3.add(label32);
@@ -394,6 +397,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         Keterangan.setBounds(83, 40, 392, 23);
 
         label39.setText("Keterangan :");
+        label39.setLabelFor(Keterangan);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi3.add(label39);

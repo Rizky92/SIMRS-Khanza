@@ -295,6 +295,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -351,6 +352,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel1.setText("Menu :");
+        jLabel1.setLabelFor(menu);
         jLabel1.setName("jLabel1"); // NOI18N
         panelGlass7.add(jLabel1);
         jLabel1.setBounds(0, 10, 90, 23);
@@ -370,6 +372,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         menu.setBounds(93, 10, 225, 23);
 
         jLabel2.setText("Field :");
+        jLabel2.setLabelFor(field);
         jLabel2.setName("jLabel2"); // NOI18N
         panelGlass7.add(jLabel2);
         jLabel2.setBounds(321, 10, 45, 23);
@@ -389,6 +392,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         field.setBounds(369, 10, 200, 23);
 
         jLabel3.setText("No. :");
+        jLabel3.setLabelFor(noTemplate);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(572, 10, 35, 23);
@@ -403,6 +407,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         noTemplate.setBounds(610, 10, 60, 23);
 
         jLabel4.setText("Dokter :");
+        jLabel4.setLabelFor(kdDokter);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 40, 90, 23);
@@ -441,6 +446,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         BtnDokter.setBounds(642, 40, 28, 23);
 
         jLabel5.setText("Nama Template :");
+        jLabel5.setLabelFor(namaTemplate);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 70, 90, 23);
@@ -455,6 +461,7 @@ public class MasterTemplateUmumSMC extends javax.swing.JDialog {
         namaTemplate.setBounds(93, 70, 577, 23);
 
         jLabel8.setText("Isi :");
+        jLabel8.setLabelFor(isiTemplate);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(0, 100, 90, 23);

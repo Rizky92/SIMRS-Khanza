@@ -419,6 +419,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -446,6 +447,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -508,6 +510,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -550,6 +553,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -595,6 +599,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         ChkKejadian.setBounds(363, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -632,6 +637,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -641,6 +647,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("Infus (ml) :");
+        jLabel12.setLabelFor(Infus);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 90, 67, 23);
@@ -667,11 +674,13 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         Minum.setBounds(337, 90, 50, 23);
 
         jLabel20.setText("Minum (ml) :");
+        jLabel20.setLabelFor(Minum);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(263, 90, 70, 23);
 
         jLabel23.setText("Tranfusi (ml) :");
+        jLabel23.setLabelFor(Tranfusi);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(125, 90, 80, 23);
@@ -694,6 +703,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         jLabel17.setBounds(14, 70, 70, 23);
 
         jLabel22.setText("NGT/Oral (ml) :");
+        jLabel22.setLabelFor(NGT);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(696, 90, 90, 23);
@@ -719,6 +729,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         Drain.setBounds(642, 90, 50, 23);
 
         jLabel24.setText("Drain (ml) :");
+        jLabel24.setLabelFor(Drain);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(568, 90, 70, 23);
@@ -734,6 +745,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         Urine.setBounds(514, 90, 50, 23);
 
         jLabel13.setText("Urine/Feses (ml) :");
+        jLabel13.setLabelFor(Urine);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(410, 90, 100, 23);
@@ -752,6 +764,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 800, 1);
 
         jLabel26.setText("IWL (ml) :");
+        jLabel26.setLabelFor(IWL);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(844, 90, 60, 23);
@@ -779,12 +792,14 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
 
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel27.setText("Keseimbangan Cairan (ml) :");
+        jLabel27.setLabelFor(Keseimbangan);
         jLabel27.setName("jLabel27"); // NOI18N
         jLabel27.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel27);
         jLabel27.setBounds(14, 120, 131, 23);
 
         jLabel29.setText("Keterangan :");
+        jLabel29.setLabelFor(Keterangan);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(388, 120, 100, 23);

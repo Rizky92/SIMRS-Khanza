@@ -89,6 +89,7 @@ public class DlgRekapKunjungan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun  :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi1.add(label11);

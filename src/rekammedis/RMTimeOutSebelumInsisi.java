@@ -491,6 +491,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -518,6 +519,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -640,12 +642,14 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -683,11 +687,13 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         SNCN.setBounds(264, 40, 120, 23);
 
         jLabel22.setText("SN/CN :");
+        jLabel22.setLabelFor(SNCN);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(210, 40, 50, 23);
 
         jLabel23.setText("Dokter Bedah :");
+        jLabel23.setLabelFor(KdDokter);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(390, 40, 91, 23);
@@ -747,11 +753,13 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         KdDokter2.setBounds(485, 70, 97, 23);
 
         jLabel24.setText("Dokter Anestesi :");
+        jLabel24.setLabelFor(KdDokter2);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(390, 70, 91, 23);
 
         jLabel25.setText("Tindakan :");
+        jLabel25.setLabelFor(Tindakan);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 70, 75, 23);
@@ -767,6 +775,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         PemberianAntibiotik.setBounds(206, 220, 80, 23);
 
         jLabel51.setText("Penandaan Area Operasi :");
+        jLabel51.setLabelFor(AreaOperasi);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(510, 120, 140, 23);
@@ -857,6 +866,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         jSeparator4.setBounds(0, 340, 810, 1);
 
         jLabel28.setText("Identitas :");
+        jLabel28.setLabelFor(VerbalIdentitas);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(57, 140, 60, 23);
@@ -892,11 +902,13 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         VerbalTindakan.setBounds(266, 140, 80, 23);
 
         jLabel30.setText("Tindakan :");
+        jLabel30.setLabelFor(VerbalTindakan);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(202, 140, 60, 23);
 
         jLabel31.setText("Area Insisi :");
+        jLabel31.setLabelFor(VerbalArea);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(349, 140, 67, 23);
@@ -918,6 +930,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         jLabel54.setBounds(40, 120, 200, 23);
 
         jLabel52.setText("Radiologi :");
+        jLabel52.setLabelFor(PenayanganRadiologi);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(93, 190, 90, 23);
@@ -933,6 +946,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         PenayanganRadiologi.setBounds(187, 190, 135, 23);
 
         jLabel55.setText("CT Scan :");
+        jLabel55.setLabelFor(PenayanganCTScan);
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
         jLabel55.setBounds(370, 190, 60, 23);
@@ -948,6 +962,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         PenayanganCTScan.setBounds(434, 190, 135, 23);
 
         jLabel56.setText("MRI :");
+        jLabel56.setLabelFor(PenayanganMRI);
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(590, 190, 60, 23);
@@ -1007,6 +1022,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         PerkiraanLama.setBounds(654, 150, 80, 23);
 
         jLabel35.setText("Perkiraan Lama Operasi :");
+        jLabel35.setLabelFor(PerkiraanLama);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(510, 150, 140, 23);
@@ -1075,6 +1091,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         TanggalSeteril.setBounds(119, 310, 90, 23);
 
         jLabel36.setText("Petunjuk Sterilisasi Telah Dikonfirmasi :");
+        jLabel36.setLabelFor(PetunjukSterilisasi);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(215, 310, 200, 23);
@@ -1090,6 +1107,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         PetunjukSterilisasi.setBounds(419, 310, 80, 23);
 
         jLabel37.setText("Verifikasi Pre Operatif Telah Dilakukan :");
+        jLabel37.setLabelFor(VerifikasiOperatif);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(495, 310, 210, 23);
@@ -1129,6 +1147,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
 
         jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel40.setText("Hal Khusus Yang Perlu Perhatian");
+        jLabel40.setLabelFor(AdaHalKhusus);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(40, 280, 170, 23);
@@ -1141,6 +1160,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
 
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel18.setText("Tanggal Steril");
+        jLabel18.setLabelFor(TanggalSeteril);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel18);

@@ -209,6 +209,7 @@ public final class DlgBangsal extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -394,6 +395,7 @@ public final class DlgBangsal extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel3.setText("Kode Kamar :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass8.add(jLabel3);
         jLabel3.setBounds(0, 12, 85, 23);
@@ -418,6 +420,7 @@ public final class DlgBangsal extends javax.swing.JDialog {
         TNm.setBounds(325, 12, 295, 23);
 
         jLabel4.setText("Nama Kamar :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass8.add(jLabel4);
         jLabel4.setBounds(230, 12, 92, 23);

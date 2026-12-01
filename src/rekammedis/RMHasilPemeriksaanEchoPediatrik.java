@@ -607,6 +607,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -643,6 +644,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         BtnDokter.setBounds(484, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -653,6 +655,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         TglLahir.setBounds(644, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
@@ -665,6 +668,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -800,6 +804,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
 
         jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel42.setText("Drainase Vena Pulmonalis");
+        jLabel42.setLabelFor(Drainase);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(16, 170, 135, 23);
@@ -841,6 +846,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         KirimanDari.setBounds(87, 80, 270, 23);
 
         jLabel32.setText("Diagnosa Klinis :");
+        jLabel32.setLabelFor(DiagnosaKlinis);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(360, 80, 90, 23);
@@ -1065,6 +1071,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
 
         jLabel66.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel66.setText("LVID dextra");
+        jLabel66.setLabelFor(LVIDdextra);
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(36, 590, 70, 23);
@@ -1086,6 +1093,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
 
         jLabel68.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel68.setText("LVID sinistra");
+        jLabel68.setLabelFor(LVIDsinistra);
         jLabel68.setName("jLabel68"); // NOI18N
         FormInput.add(jLabel68);
         jLabel68.setBounds(36, 620, 70, 23);
@@ -1271,6 +1279,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -1298,6 +1307,7 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

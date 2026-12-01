@@ -557,6 +557,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -661,6 +662,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         btnBarang.setBounds(696, 10, 28, 23);
 
         jLabel5.setText("Form Code :");
+        jLabel5.setLabelFor(FormCode);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 100, 105, 23);
@@ -675,6 +677,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         FormCode.setBounds(109, 100, 80, 23);
 
         jLabel8.setText("Numerator Code :");
+        jLabel8.setLabelFor(NumeratorCode);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 160, 105, 23);
@@ -698,11 +701,13 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         KodeBarang.setBounds(109, 10, 100, 23);
 
         jLabel9.setText("Obat/Alkes :");
+        jLabel9.setLabelFor(KodeBarang);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 105, 23);
 
         jLabel10.setText("KFA Display :");
+        jLabel10.setLabelFor(KFADisplay);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 70, 105, 23);
@@ -718,6 +723,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
 
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel11.setText("Form System :");
+        jLabel11.setLabelFor(FormSystem);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(196, 100, 69, 23);
@@ -741,17 +747,20 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         FormDisplay.setBounds(109, 130, 615, 23);
 
         jLabel12.setText("Form Display :");
+        jLabel12.setLabelFor(FormDisplay);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 130, 105, 23);
 
         jLabel13.setText("Denominator Code :");
+        jLabel13.setLabelFor(DenominatorCode);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 190, 105, 23);
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("Numerator System :");
+        jLabel14.setLabelFor(NumeratorSystem);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(188, 160, 96, 23);
@@ -785,6 +794,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
 
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel15.setText("Denominator System :");
+        jLabel15.setLabelFor(DenominatorSystem);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(188, 190, 106, 23);
@@ -799,6 +809,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         DenominatorSystem.setBounds(298, 190, 394, 23);
 
         jLabel16.setText("Route Code :");
+        jLabel16.setLabelFor(RouteCode);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 220, 105, 23);
@@ -814,6 +825,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("Route System :");
+        jLabel17.setLabelFor(RouteSystem);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(188, 220, 74, 23);
@@ -829,6 +841,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
 
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel18.setText("Route Display :");
+        jLabel18.setLabelFor(RouteDisplay);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(462, 220, 73, 23);
@@ -843,6 +856,7 @@ public final class SatuSehatMapingObatAlkesSMC extends javax.swing.JDialog {
         RouteDisplay.setBounds(539, 220, 153, 23);
 
         jLabel19.setText("KFA Code :");
+        jLabel19.setLabelFor(KFACode);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 40, 105, 23);

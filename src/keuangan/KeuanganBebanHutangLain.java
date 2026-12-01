@@ -276,6 +276,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label11);
@@ -297,6 +298,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         panelisi3.add(Tgl2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);
@@ -507,12 +509,14 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label34.setText("No.Hutang :");
+        label34.setLabelFor(NoHutang);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label34);
         label34.setBounds(0, 10, 75, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label32);
@@ -528,6 +532,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         NoHutang.setBounds(78, 10, 236, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label36);
@@ -543,6 +548,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         Keterangan.setBounds(78, 70, 470, 23);
 
         label16.setText("Pemberi Hutang :");
+        label16.setLabelFor(KdPemberiHutang);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -593,6 +599,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         BtnPemberiHutang.setBounds(762, 10, 28, 23);
 
         label17.setText("Petugas :");
+        label17.setLabelFor(KdPetugas);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label17);
@@ -623,6 +630,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         BtnPetugas.setBounds(762, 40, 28, 23);
 
         label33.setText("Tempo :");
+        label33.setLabelFor(Tempo);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label33);
@@ -648,6 +656,7 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
         NilaiHutang.setBounds(670, 70, 120, 23);
 
         label37.setText("Nilai Hutang : Rp.");
+        label37.setLabelFor(NilaiHutang);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label37);

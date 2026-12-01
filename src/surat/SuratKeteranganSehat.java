@@ -385,6 +385,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Surat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -412,6 +413,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -466,6 +468,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Keperluan :");
+        jLabel3.setLabelFor(Keperluan);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(299, 70, 70, 23);
@@ -485,6 +488,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         NoSurat.setBounds(79, 40, 150, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -524,11 +528,13 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Bb.setBounds(317, 40, 50, 23);
 
         jLabel14.setText("Berat Badan :");
+        jLabel14.setLabelFor(Bb);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(233, 40, 80, 23);
 
         jLabel15.setText("Tinggi Badan :");
+        jLabel15.setLabelFor(Tb);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(391, 40, 80, 23);
@@ -549,6 +555,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         jLabel17.setBounds(532, 40, 20, 23);
 
         jLabel18.setText("Tensi :");
+        jLabel18.setLabelFor(Tensi);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(564, 40, 40, 23);
@@ -584,11 +591,13 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Suhu.setBounds(79, 70, 40, 23);
 
         jLabel23.setText("Suhu :");
+        jLabel23.setLabelFor(Suhu);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 70, 75, 23);
 
         jLabel5.setText("No. Surat :");
+        jLabel5.setLabelFor(NoSurat);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 75, 23);
@@ -603,11 +612,13 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Tb.setBounds(475, 40, 55, 23);
 
         jLabel27.setText("Buta Warna :");
+        jLabel27.setLabelFor(CmbButaWarna);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(130, 70, 83, 23);
 
         jLabel28.setText("Kesimpulan :");
+        jLabel28.setLabelFor(CmbKesimpulan);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(527, 70, 75, 23);
@@ -652,6 +663,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         TanggalSurat.setBounds(630, 10, 90, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(TanggalSurat);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(566, 10, 60, 23);

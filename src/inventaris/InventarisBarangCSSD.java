@@ -312,6 +312,7 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -366,6 +367,7 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         label1.setText("Jenis :");
+        label1.setLabelFor(KategoriBarang);
         label1.setName("label1"); // NOI18N
         panelGlass7.add(label1);
         label1.setBounds(510, 10, 50, 23);
@@ -410,6 +412,7 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
         KategoriBarang.setBounds(563, 10, 160, 23);
 
         label2.setText("No.Inventaris :");
+        label2.setLabelFor(no_inventaris);
         label2.setName("label2"); // NOI18N
         panelGlass7.add(label2);
         label2.setBounds(0, 10, 90, 23);

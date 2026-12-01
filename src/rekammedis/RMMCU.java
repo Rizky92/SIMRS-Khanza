@@ -1015,6 +1015,7 @@ public final class RMMCU extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter P.J. :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -1051,6 +1052,7 @@ public final class RMMCU extends javax.swing.JDialog {
         BtnDokter.setBounds(358, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -1066,22 +1068,26 @@ public final class RMMCU extends javax.swing.JDialog {
         Jk.setBounds(774, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglAsuhan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
         label11.setBounds(395, 40, 57, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(740, 10, 30, 23);
 
         jLabel12.setText("Berat Badan :");
+        jLabel12.setLabelFor(BB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(407, 250, 80, 23);
@@ -1097,6 +1103,7 @@ public final class RMMCU extends javax.swing.JDialog {
         BB.setBounds(491, 250, 50, 23);
 
         jLabel15.setText("Kesadaran :");
+        jLabel15.setLabelFor(Kesadaran);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(272, 220, 80, 23);
@@ -1118,11 +1125,13 @@ public final class RMMCU extends javax.swing.JDialog {
         Nadi.setBounds(764, 220, 50, 23);
 
         jLabel17.setText("HR/Nadi :");
+        jLabel17.setLabelFor(Nadi);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(700, 220, 60, 23);
 
         jLabel18.setText("Suhu :");
+        jLabel18.setLabelFor(Suhu);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(588, 250, 40, 23);
@@ -1138,6 +1147,7 @@ public final class RMMCU extends javax.swing.JDialog {
         Suhu.setBounds(632, 250, 50, 23);
 
         jLabel22.setText("TD :");
+        jLabel22.setLabelFor(TD);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(532, 220, 30, 23);
@@ -1187,6 +1197,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel26.setBounds(44, 250, 70, 23);
 
         jLabel36.setText("Informasi didapat dari :");
+        jLabel36.setLabelFor(Informasi);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(592, 40, 130, 23);
@@ -1221,6 +1232,7 @@ public final class RMMCU extends javax.swing.JDialog {
         TglAsuhan.setBounds(456, 40, 130, 23);
 
         jLabel28.setText("Tinggi Badan :");
+        jLabel28.setLabelFor(TB);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(225, 250, 80, 23);
@@ -1243,6 +1255,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 880, 1);
 
         jLabel9.setText("Sklera :");
+        jLabel9.setLabelFor(Sklera);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(251, 510, 57, 23);
@@ -1261,6 +1274,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel54.setBounds(10, 200, 180, 23);
 
         jLabel33.setText("Supraklavikula :");
+        jLabel33.setLabelFor(Supraklavikula);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(630, 330, 90, 23);
@@ -1272,16 +1286,19 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel34.setBounds(44, 310, 121, 23);
 
         jLabel35.setText("Axilla :");
+        jLabel35.setLabelFor(Axila);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(356, 330, 60, 23);
 
         jLabel37.setText("Inguinal :");
+        jLabel37.setLabelFor(Inguinal);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(356, 360, 60, 23);
 
         jLabel39.setText("Nyeri Tekan Sinus Frontalis :");
+        jLabel39.setLabelFor(NyeriTekanSinusFrontalis);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(264, 430, 170, 23);
@@ -1336,6 +1353,7 @@ public final class RMMCU extends javax.swing.JDialog {
         KeadaanUmum.setBounds(131, 220, 100, 23);
 
         jLabel52.setText("Nyeri Tekanan Sinus Maxilaris :");
+        jLabel52.setLabelFor(NyeriTekananSinusMaxilaris);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(575, 430, 170, 23);
@@ -1347,21 +1365,25 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel41.setBounds(64, 490, 150, 23);
 
         jLabel47.setText("Cornea :");
+        jLabel47.setLabelFor(Cornea);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(437, 510, 50, 23);
 
         jLabel48.setText("Lensa :");
+        jLabel48.setLabelFor(Lensa);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(268, 540, 57, 23);
 
         jLabel49.setText("Pupil :");
+        jLabel49.setLabelFor(Pupil);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(448, 540, 50, 23);
 
         jLabel58.setText("Buta Warna :");
+        jLabel58.setLabelFor(TestButaWarna);
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
         jLabel58.setBounds(625, 510, 80, 23);
@@ -1379,6 +1401,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel59.setBounds(10, 1320, 280, 23);
 
         jLabel60.setText("Proc. Mastoideus :");
+        jLabel60.setLabelFor(NyeriMastoideus);
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(636, 620, 100, 23);
@@ -1682,11 +1705,13 @@ public final class RMMCU extends javax.swing.JDialog {
         LubangTelinga.setBounds(130, 620, 118, 23);
 
         jLabel105.setText("Alkohol :");
+        jLabel105.setLabelFor(Alkohol);
         jLabel105.setName("jLabel105"); // NOI18N
         FormInput.add(jLabel105);
         jLabel105.setBounds(456, 2220, 50, 23);
 
         jLabel63.setText("Lubang Hidung :");
+        jLabel63.setLabelFor(LubangHidung);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(330, 670, 90, 23);
@@ -1702,6 +1727,7 @@ public final class RMMCU extends javax.swing.JDialog {
         DaunTelinga.setBounds(304, 620, 114, 23);
 
         jLabel64.setText("Daun :");
+        jLabel64.setLabelFor(DaunTelinga);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(257, 620, 43, 23);
@@ -1717,6 +1743,7 @@ public final class RMMCU extends javax.swing.JDialog {
         SelaputPendengaran.setBounds(524, 620, 105, 23);
 
         jLabel65.setText("Selaput Dengar :");
+        jLabel65.setLabelFor(SelaputPendengaran);
         jLabel65.setName("jLabel65"); // NOI18N
         FormInput.add(jLabel65);
         jLabel65.setBounds(417, 620, 103, 23);
@@ -1749,11 +1776,13 @@ public final class RMMCU extends javax.swing.JDialog {
 
         jLabel31.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel31.setText("Konjungtiva");
+        jLabel31.setLabelFor(Konjungtiva);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(84, 540, 70, 23);
 
         jLabel67.setText("Tonsil :");
+        jLabel67.setLabelFor(Tonsil);
         jLabel67.setName("jLabel67"); // NOI18N
         FormInput.add(jLabel67);
         jLabel67.setBounds(456, 750, 60, 23);
@@ -1787,6 +1816,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel69.setBounds(84, 670, 162, 23);
 
         jLabel71.setText("Caries  :");
+        jLabel71.setLabelFor(Caries);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(689, 720, 63, 23);
@@ -1798,6 +1828,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel72.setBounds(84, 750, 50, 23);
 
         jLabel73.setText("Kelenjar Gondok :");
+        jLabel73.setLabelFor(KelenjarGondok);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(381, 800, 120, 23);
@@ -1859,11 +1890,13 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel74.setBounds(64, 700, 150, 23);
 
         jLabel75.setText("Faring :");
+        jLabel75.setLabelFor(Faring);
         jLabel75.setName("jLabel75"); // NOI18N
         FormInput.add(jLabel75);
         jLabel75.setBounds(252, 750, 60, 23);
 
         jLabel76.setText("Bunyi Tambahan :");
+        jLabel76.setLabelFor(BunyiTambahan);
         jLabel76.setName("jLabel76"); // NOI18N
         FormInput.add(jLabel76);
         jLabel76.setBounds(376, 900, 110, 23);
@@ -1919,16 +1952,19 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel80.setBounds(84, 800, 171, 23);
 
         jLabel81.setText("Bunyi Jantung :");
+        jLabel81.setLabelFor(BunyiJantung);
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
         jLabel81.setBounds(376, 950, 110, 23);
 
         jLabel82.setText("Vocal Fremitus :");
+        jLabel82.setLabelFor(VocalFremitus);
         jLabel82.setName("jLabel82"); // NOI18N
         FormInput.add(jLabel82);
         jLabel82.setBounds(376, 870, 110, 23);
 
         jLabel83.setText("Perkusi :");
+        jLabel83.setLabelFor(PerkusiDada);
         jLabel83.setName("jLabel83"); // NOI18N
         FormInput.add(jLabel83);
         jLabel83.setBounds(652, 870, 100, 23);
@@ -2008,11 +2044,13 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel38.setBounds(84, 430, 70, 23);
 
         jLabel86.setText("Hepar :");
+        jLabel86.setLabelFor(Hepar);
         jLabel86.setName("jLabel86"); // NOI18N
         FormInput.add(jLabel86);
         jLabel86.setBounds(630, 1030, 90, 23);
 
         jLabel87.setText("Batas :");
+        jLabel87.setLabelFor(Batas);
         jLabel87.setName("jLabel87"); // NOI18N
         FormInput.add(jLabel87);
         jLabel87.setBounds(652, 950, 100, 23);
@@ -2024,16 +2062,19 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel88.setBounds(64, 930, 100, 23);
 
         jLabel91.setText("Palpasi :");
+        jLabel91.setLabelFor(Palpasi);
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
         jLabel91.setBounds(275, 1030, 90, 23);
 
         jLabel92.setText("Limpa :");
+        jLabel92.setLabelFor(Limpa);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(630, 1060, 90, 23);
 
         jLabel93.setText("Ekstremitas Bawah :");
+        jLabel93.setLabelFor(ExtremitasBawah);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(465, 1210, 110, 23);
@@ -2045,6 +2086,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel95.setBounds(44, 1010, 97, 23);
 
         jLabel96.setText("Auskultasi :");
+        jLabel96.setLabelFor(Auskultasi);
         jLabel96.setName("jLabel96"); // NOI18N
         FormInput.add(jLabel96);
         jLabel96.setBounds(315, 1060, 90, 23);
@@ -2552,6 +2594,7 @@ public final class RMMCU extends javax.swing.JDialog {
         scrollPane18.setBounds(44, 2140, 810, 53);
 
         jLabel111.setText("Sinus :");
+        jLabel111.setLabelFor(Sinus);
         jLabel111.setName("jLabel111"); // NOI18N
         FormInput.add(jLabel111);
         jLabel111.setBounds(532, 670, 100, 23);
@@ -2619,6 +2662,7 @@ public final class RMMCU extends javax.swing.JDialog {
         BtnHasilTreadmillSmc.setBounds(14, 1740, 28, 23);
 
         jLabel27.setText("BMI(BB/TB²) :");
+        jLabel27.setLabelFor(IMT);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(720, 250, 80, 23);
@@ -2669,6 +2713,7 @@ public final class RMMCU extends javax.swing.JDialog {
         Scoliosis.setBounds(516, 1110, 100, 23);
 
         jLabel114.setText("Scoliosis :");
+        jLabel114.setLabelFor(Scoliosis);
         jLabel114.setName("jLabel114"); // NOI18N
         FormInput.add(jLabel114);
         jLabel114.setBounds(432, 1110, 80, 23);
@@ -2690,6 +2735,7 @@ public final class RMMCU extends javax.swing.JDialog {
         LP.setBounds(508, 280, 50, 23);
 
         jLabel116.setText("LP :");
+        jLabel116.setLabelFor(LP);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(454, 280, 50, 23);
@@ -2701,6 +2747,7 @@ public final class RMMCU extends javax.swing.JDialog {
         RisikoLP.setBounds(714, 280, 140, 23);
 
         jLabel117.setText("Risiko Berdasar LP :");
+        jLabel117.setLabelFor(RisikoLP);
         jLabel117.setName("jLabel117"); // NOI18N
         FormInput.add(jLabel117);
         jLabel117.setBounds(600, 280, 110, 23);
@@ -2743,6 +2790,7 @@ public final class RMMCU extends javax.swing.JDialog {
         MenggunakanKacamata.setBounds(774, 540, 80, 23);
 
         jLabel120.setText("Menggunakan Kacamata :");
+        jLabel120.setLabelFor(MenggunakanKacamata);
         jLabel120.setName("jLabel120"); // NOI18N
         FormInput.add(jLabel120);
         jLabel120.setBounds(640, 540, 130, 23);
@@ -2819,6 +2867,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel132.setBounds(0, 720, 114, 23);
 
         jLabel133.setText("Gusi :");
+        jLabel133.setLabelFor(Gusi);
         jLabel133.setName("jLabel133"); // NOI18N
         FormInput.add(jLabel133);
         jLabel133.setBounds(233, 720, 70, 23);
@@ -2844,6 +2893,7 @@ public final class RMMCU extends javax.swing.JDialog {
         Gigi.setBounds(520, 720, 114, 23);
 
         jLabel134.setText("Gigi :");
+        jLabel134.setLabelFor(Gigi);
         jLabel134.setName("jLabel134"); // NOI18N
         FormInput.add(jLabel134);
         jLabel134.setBounds(446, 720, 70, 23);
@@ -2859,6 +2909,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel136.setBounds(0, 800, 161, 23);
 
         jLabel137.setText("Luas Lapang Pandang :");
+        jLabel137.setLabelFor(LuasLapangPandang);
         jLabel137.setName("jLabel137"); // NOI18N
         FormInput.add(jLabel137);
         jLabel137.setBounds(361, 570, 130, 23);
@@ -2967,6 +3018,7 @@ public final class RMMCU extends javax.swing.JDialog {
         PenyakitKulit.setBounds(374, 1160, 480, 23);
 
         jLabel147.setText("Penyakit Kulit :");
+        jLabel147.setLabelFor(PenyakitKulit);
         jLabel147.setName("jLabel147"); // NOI18N
         FormInput.add(jLabel147);
         jLabel147.setBounds(270, 1160, 100, 23);
@@ -3271,6 +3323,7 @@ public final class RMMCU extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -3298,6 +3351,7 @@ public final class RMMCU extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

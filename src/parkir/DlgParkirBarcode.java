@@ -296,6 +296,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -368,6 +369,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode Barcode :");
+        jLabel3.setLabelFor(barcode);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 12, 90, 23);
@@ -382,6 +384,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
         barcode.setBounds(94, 12, 180, 23);
 
         jLabel5.setText("Nomer Kartu :");
+        jLabel5.setLabelFor(nomer_kartu);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(343, 12, 90, 23);

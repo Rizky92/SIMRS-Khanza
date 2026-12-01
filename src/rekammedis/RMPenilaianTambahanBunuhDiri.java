@@ -526,6 +526,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -553,6 +554,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -640,6 +642,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -687,6 +690,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -732,6 +736,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -764,6 +769,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -800,6 +806,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik1.setBounds(208, 90, 105, 23);
 
         jLabel218.setText("Skor :");
+        jLabel218.setLabelFor(SkorStatik1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(315, 90, 40, 23);
@@ -834,6 +841,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik2.setBounds(208, 120, 105, 23);
 
         jLabel222.setText("Skor :");
+        jLabel222.setLabelFor(SkorStatik2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(315, 120, 40, 23);
@@ -868,6 +876,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik3.setBounds(208, 150, 105, 23);
 
         jLabel225.setText("Skor :");
+        jLabel225.setLabelFor(SkorStatik3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(315, 150, 40, 23);
@@ -902,6 +911,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik4.setBounds(208, 180, 105, 23);
 
         jLabel228.setText("Skor :");
+        jLabel228.setLabelFor(SkorStatik4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(315, 180, 40, 23);
@@ -936,6 +946,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik5.setBounds(208, 210, 105, 23);
 
         jLabel231.setText("Skor :");
+        jLabel231.setLabelFor(SkorStatik5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(315, 210, 40, 23);
@@ -970,6 +981,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik6.setBounds(208, 240, 105, 23);
 
         jLabel234.setText("Skor :");
+        jLabel234.setLabelFor(SkorStatik6);
         jLabel234.setName("jLabel234"); // NOI18N
         FormInput.add(jLabel234);
         jLabel234.setBounds(315, 240, 40, 23);
@@ -983,6 +995,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorStatik6.setBounds(359, 240, 35, 23);
 
         jLabel235.setText("Jumlah Skor :");
+        jLabel235.setLabelFor(TotalDinamis);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(675, 300, 70, 23);
@@ -1054,6 +1067,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         FaktorStatik7.setBounds(208, 270, 105, 23);
 
         jLabel238.setText("Skor :");
+        jLabel238.setLabelFor(SkorStatik7);
         jLabel238.setName("jLabel238"); // NOI18N
         FormInput.add(jLabel238);
         jLabel238.setBounds(315, 270, 40, 23);
@@ -1075,6 +1089,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorDinamis7.setBounds(754, 270, 35, 23);
 
         jLabel239.setText("Skor :");
+        jLabel239.setLabelFor(SkorDinamis7);
         jLabel239.setName("jLabel239"); // NOI18N
         FormInput.add(jLabel239);
         jLabel239.setBounds(710, 270, 40, 23);
@@ -1088,11 +1103,13 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorDinamis6.setBounds(754, 240, 35, 23);
 
         jLabel237.setText("Skor :");
+        jLabel237.setLabelFor(SkorDinamis6);
         jLabel237.setName("jLabel237"); // NOI18N
         FormInput.add(jLabel237);
         jLabel237.setBounds(710, 240, 40, 23);
 
         jLabel233.setText("Skor :");
+        jLabel233.setLabelFor(SkorDinamis5);
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
         jLabel233.setBounds(710, 210, 40, 23);
@@ -1114,11 +1131,13 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorDinamis4.setBounds(754, 180, 35, 23);
 
         jLabel230.setText("Skor :");
+        jLabel230.setLabelFor(SkorDinamis4);
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
         jLabel230.setBounds(710, 180, 40, 23);
 
         jLabel227.setText("Skor :");
+        jLabel227.setLabelFor(SkorDinamis3);
         jLabel227.setName("jLabel227"); // NOI18N
         FormInput.add(jLabel227);
         jLabel227.setBounds(710, 150, 40, 23);
@@ -1140,6 +1159,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorDinamis2.setBounds(754, 120, 35, 23);
 
         jLabel224.setText("Skor :");
+        jLabel224.setLabelFor(SkorDinamis2);
         jLabel224.setName("jLabel224"); // NOI18N
         FormInput.add(jLabel224);
         jLabel224.setBounds(710, 120, 40, 23);
@@ -1153,6 +1173,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         SkorDinamis1.setBounds(754, 90, 35, 23);
 
         jLabel219.setText("Skor :");
+        jLabel219.setLabelFor(SkorDinamis1);
         jLabel219.setName("jLabel219"); // NOI18N
         FormInput.add(jLabel219);
         jLabel219.setBounds(710, 90, 40, 23);
@@ -1319,6 +1340,7 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         TotalStatik.setBounds(354, 300, 40, 23);
 
         jLabel246.setText("Jumlah Skor :");
+        jLabel246.setLabelFor(TotalStatik);
         jLabel246.setName("jLabel246"); // NOI18N
         FormInput.add(jLabel246);
         jLabel246.setBounds(280, 300, 70, 23);

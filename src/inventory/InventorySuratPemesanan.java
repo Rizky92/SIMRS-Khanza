@@ -379,6 +379,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Pemesanan :");
+        label15.setLabelFor(NoPemesanan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label15);
@@ -395,6 +396,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         NoPemesanan.setBounds(95, 10, 120, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label11);
@@ -416,6 +418,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         Tanggal.setBounds(279, 10, 90, 23);
 
         label13.setText("Pegawai :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -432,6 +435,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         kdsup.setBounds(95, 40, 70, 23);
 
         label16.setText("Suplier :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -486,6 +490,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
         btnPetugas.setBounds(734, 10, 28, 23);
 
         label14.setText("Departemen :");
+        label14.setLabelFor(Departemen);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);

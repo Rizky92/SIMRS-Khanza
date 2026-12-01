@@ -412,6 +412,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel8.setText("Periode :");
+        jLabel8.setLabelFor(TglPinjam1);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(52, 23));
         panelGlass9.add(jLabel8);
@@ -447,6 +448,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass9.add(TglPinjam2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -519,6 +521,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         LblTgl.setText("Tgl.Denda :");
+        LblTgl.setLabelFor(tgl);
         LblTgl.setName("LblTgl"); // NOI18N
         panelGlass7.add(LblTgl);
         LblTgl.setBounds(0, 10, 85, 23);
@@ -543,6 +546,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         tgl.setBounds(88, 10, 90, 23);
 
         label9.setText("Peminjam :");
+        label9.setLabelFor(TNoA);
         label9.setName("label9"); // NOI18N
         panelGlass7.add(label9);
         label9.setBounds(191, 10, 90, 23);
@@ -576,6 +580,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         btnAng.setBounds(670, 10, 25, 23);
 
         label1.setText("No.Inventaris :");
+        label1.setLabelFor(TNoI);
         label1.setName("label1"); // NOI18N
         panelGlass7.add(label1);
         label1.setBounds(0, 40, 85, 23);
@@ -658,6 +663,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel10.setText("Keterlambatan Peminjaman :");
+        jLabel10.setLabelFor(Keterlambatan);
         jLabel10.setName("jLabel10"); // NOI18N
         jLabel10.setPreferredSize(new java.awt.Dimension(155, 23));
         panelGlass10.add(jLabel10);
@@ -678,6 +684,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass10.add(jLabel11);
 
         jLabel12.setText("Jumlah Denda Keterlambatan : Rp.");
+        jLabel12.setLabelFor(DendaKeterlambatan);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(180, 23));
         panelGlass10.add(jLabel12);
@@ -723,6 +730,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         panelGlass11.setLayout(null);
 
         label10.setText("Jenis Denda :");
+        label10.setLabelFor(KdJenisDenda);
         label10.setName("label10"); // NOI18N
         panelGlass11.add(label10);
         label10.setBounds(0, 10, 81, 23);
@@ -782,6 +790,7 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
         jLabel14.setBounds(570, 10, 120, 23);
 
         jLabel15.setText("Keterangan :");
+        jLabel15.setLabelFor(Keterangan);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass11.add(jLabel15);

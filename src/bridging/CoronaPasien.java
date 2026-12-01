@@ -747,6 +747,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tgl.Masuk :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass7.add(jLabel15);
@@ -772,6 +773,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         panelGlass7.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass7.add(jLabel6);
@@ -853,6 +855,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Pasien :");
+        jLabel4.setLabelFor(NoRM);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 40, 110, 23);
@@ -877,11 +880,13 @@ public class CoronaPasien extends javax.swing.JDialog {
         Inisial.setBounds(114, 70, 95, 23);
 
         jLabel5.setText("Inisial :");
+        jLabel5.setLabelFor(Inisial);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 70, 110, 23);
 
         jLabel20.setText("J.K. :");
+        jLabel20.setLabelFor(KodeJK);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(209, 70, 35, 23);
@@ -914,6 +919,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnJK.setBounds(398, 70, 28, 23);
 
         jLabel7.setText("No.KTP/Paspor :");
+        jLabel7.setLabelFor(NoKTP);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(0, 10, 110, 23);
@@ -924,6 +930,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         NoKTP.setBounds(114, 10, 170, 23);
 
         jLabel11.setText("Tanggal Masuk :");
+        jLabel11.setLabelFor(TglMasuk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 130, 110, 23);
@@ -941,11 +948,13 @@ public class CoronaPasien extends javax.swing.JDialog {
         TglMasuk.setBounds(114, 130, 90, 23);
 
         jLabel12.setText("Tgl.Lahir :");
+        jLabel12.setLabelFor(TglLahir);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 100, 110, 23);
 
         jLabel21.setText("Kewarganegaraan :");
+        jLabel21.setLabelFor(KodeKewarganegaraan);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 190, 110, 23);
@@ -978,6 +987,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnKewarganegaraan.setBounds(398, 190, 28, 23);
 
         jLabel22.setText("Sumber Penularan :");
+        jLabel22.setLabelFor(KodePenularan);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 220, 110, 23);
@@ -1010,6 +1020,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnSumberPenularan.setBounds(398, 220, 28, 23);
 
         jLabel23.setText("Kecamatan :");
+        jLabel23.setLabelFor(KodeKecamatan);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(435, 40, 89, 23);
@@ -1042,6 +1053,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnKecamatan.setBounds(793, 40, 28, 23);
 
         jLabel13.setText("Tanggal Keluar :");
+        jLabel13.setLabelFor(TglKeluar);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(237, 130, 95, 23);
@@ -1059,6 +1071,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         TglKeluar.setBounds(336, 130, 90, 23);
 
         jLabel24.setText("Status Keluar :");
+        jLabel24.setLabelFor(KodeStatusKeluar);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(435, 130, 89, 23);
@@ -1091,6 +1104,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnStatusKeluar.setBounds(793, 130, 28, 23);
 
         jLabel14.setText("Tgl. Lapor :");
+        jLabel14.setLabelFor(TglLapor);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(217, 100, 70, 23);
@@ -1108,6 +1122,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         TglLapor.setBounds(291, 100, 135, 23);
 
         jLabel25.setText("Status Rawat :");
+        jLabel25.setLabelFor(KodeStatusRawat);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(435, 160, 89, 23);
@@ -1140,6 +1155,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnStatusRawat.setBounds(793, 160, 28, 23);
 
         jLabel26.setText("Status Isolasi :");
+        jLabel26.setLabelFor(KodeStatusIsolasi);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(435, 190, 89, 23);
@@ -1172,6 +1188,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnStatusIsolasi.setBounds(793, 190, 28, 23);
 
         jLabel8.setText("Email :");
+        jLabel8.setLabelFor(Email);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 160, 110, 23);
@@ -1182,6 +1199,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         Email.setBounds(114, 160, 150, 23);
 
         jLabel9.setText("No.Telp :");
+        jLabel9.setLabelFor(NoTelp);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(267, 160, 50, 23);
@@ -1192,6 +1210,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         NoTelp.setBounds(321, 160, 105, 23);
 
         jLabel16.setText("Sebab Kematian :");
+        jLabel16.setLabelFor(SebabKematian);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(435, 220, 89, 23);
@@ -1201,6 +1220,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         SebabKematian.setBounds(528, 220, 293, 23);
 
         jLabel27.setText("Kelurahan :");
+        jLabel27.setLabelFor(KodeKelurahan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(435, 10, 89, 23);
@@ -1233,6 +1253,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnKelurahan.setBounds(793, 10, 28, 23);
 
         jLabel28.setText("Kabupaten :");
+        jLabel28.setLabelFor(KodeKabupaten);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(435, 70, 89, 23);
@@ -1265,6 +1286,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         BtnKabupaten.setBounds(793, 70, 28, 23);
 
         jLabel29.setText("Propinsi :");
+        jLabel29.setLabelFor(KodePropinsi);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(435, 100, 89, 23);
@@ -1302,6 +1324,7 @@ public class CoronaPasien extends javax.swing.JDialog {
         TglLahir.setBounds(114, 100, 90, 23);
 
         jLabel30.setText("Jenis Pasien :");
+        jLabel30.setLabelFor(KodeJenisPasien);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(0, 250, 110, 23);

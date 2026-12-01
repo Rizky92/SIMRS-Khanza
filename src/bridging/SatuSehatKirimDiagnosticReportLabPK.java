@@ -408,6 +408,7 @@ public final class SatuSehatKirimDiagnosticReportLabPK extends javax.swing.JDial
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tgl.Registrasi :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(jLabel15);
@@ -433,6 +434,7 @@ public final class SatuSehatKirimDiagnosticReportLabPK extends javax.swing.JDial
         panelGlass9.add(DTPCari2);
 
         jLabel16.setText("Key Word :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel16);

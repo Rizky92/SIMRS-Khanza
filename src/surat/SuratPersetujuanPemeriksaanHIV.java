@@ -375,6 +375,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -402,6 +403,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -457,6 +459,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -491,6 +494,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 111, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -500,6 +504,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(NIP);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(170, 40, 55, 23);
@@ -532,6 +537,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         btnPetugas.setBounds(485, 40, 28, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -551,6 +557,7 @@ public final class SuratPersetujuanPemeriksaanHIV extends javax.swing.JDialog {
         Tanggal.setBounds(74, 40, 90, 23);
 
         jLabel3.setText("No. Persetujuan :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(510, 40, 100, 23);

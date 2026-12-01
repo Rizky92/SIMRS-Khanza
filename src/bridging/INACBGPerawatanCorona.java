@@ -406,6 +406,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tgl.Masuk :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass7.add(jLabel15);
@@ -431,6 +432,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         panelGlass7.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass7.add(jLabel6);
@@ -522,6 +524,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         NamaPasien.setBounds(321, 10, 497, 23);
 
         jLabel7.setText("No.Rawat :");
+        jLabel7.setLabelFor(NoRawat);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(0, 10, 72, 23);
@@ -542,6 +545,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         PemulasaranJenazah.setBounds(229, 40, 85, 23);
 
         jLabel12.setText("Dilakukan Pemulasaran Jenazah ?");
+        jLabel12.setLabelFor(PemulasaranJenazah);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 40, 225, 23);
@@ -557,11 +561,13 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         KantongJenazah.setBounds(229, 70, 85, 23);
 
         jLabel13.setText("Menggunakan Kantong Jenazah ?");
+        jLabel13.setLabelFor(KantongJenazah);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 70, 225, 23);
 
         jLabel14.setText("Menggunakan Peti Jenazah ?");
+        jLabel14.setLabelFor(PetiJenazah);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 100, 225, 23);
@@ -577,6 +583,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         PetiJenazah.setBounds(229, 100, 85, 23);
 
         jLabel16.setText("Menggunakan Plastik Erat ?");
+        jLabel16.setLabelFor(PlastikErat);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 130, 225, 23);
@@ -592,6 +599,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         PlastikErat.setBounds(229, 130, 85, 23);
 
         jLabel18.setText("Menggunakan Desinfektan Jenazah ?");
+        jLabel18.setLabelFor(DesinfektanJenazah);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 160, 225, 23);
@@ -607,6 +615,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         DesinfektanJenazah.setBounds(229, 160, 85, 23);
 
         jLabel19.setText("Menggunakan Mobil Jenazah ?");
+        jLabel19.setLabelFor(MobilJenazah);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 190, 225, 23);
@@ -632,11 +641,13 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         DesinFektanMobilJenazah.setBounds(229, 220, 85, 23);
 
         jLabel20.setText("Menggunakan Desinfektan Mobil Jenazah ?");
+        jLabel20.setLabelFor(DesinFektanMobilJenazah);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 220, 225, 23);
 
         jLabel21.setText("Status Covid/Corona :");
+        jLabel21.setLabelFor(StatusCovid);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 250, 225, 23);
@@ -652,6 +663,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         StatusCovid.setBounds(229, 250, 85, 23);
 
         jLabel8.setText("No.Jaminan/NIK/KITAS/KITAP/PASPOR/JKN :");
+        jLabel8.setLabelFor(NoJaminan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(320, 40, 309, 23);
@@ -667,6 +679,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         NoJaminan.setBounds(633, 40, 185, 23);
 
         jLabel9.setText("Jumlah Hari Penggunaan Ruang ICU Dengan Ventilator :");
+        jLabel9.setLabelFor(Episodes1);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(320, 70, 409, 23);
@@ -690,6 +703,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         Episodes2.setBounds(733, 100, 85, 23);
 
         jLabel11.setText("Jumlah Hari Penggunaan Ruang ICU Tanpa Ventilator :");
+        jLabel11.setLabelFor(Episodes2);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(320, 100, 409, 23);
@@ -704,6 +718,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         Episodes3.setBounds(733, 130, 85, 23);
 
         jLabel22.setText("Jumlah Hari Penggunaan Ruang Isolasi Tekanan Negatif Dengan Ventilator :");
+        jLabel22.setLabelFor(Episodes3);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(320, 130, 409, 23);
@@ -718,6 +733,7 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         Episodes4.setBounds(733, 160, 85, 23);
 
         jLabel23.setText("Jumlah Hari Penggunaan Ruang Isolasi Tekanan Negatif Tanpa Ventilator :");
+        jLabel23.setLabelFor(Episodes4);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(320, 160, 409, 23);
@@ -732,11 +748,13 @@ public class INACBGPerawatanCorona extends javax.swing.JDialog {
         Episodes5.setBounds(733, 190, 85, 23);
 
         jLabel24.setText("Jumlah Hari Penggunaan Ruang Isolasi Non Tekanan Negatif Dengan Ventilator :");
+        jLabel24.setLabelFor(Episodes5);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(320, 190, 409, 23);
 
         jLabel25.setText("Jumlah Hari Penggunaan Ruang Isolasi Non Tekanan Negatif Tanpa Ventilator :");
+        jLabel25.setLabelFor(Episodes6);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(320, 220, 409, 23);

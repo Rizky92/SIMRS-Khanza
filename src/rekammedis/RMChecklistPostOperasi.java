@@ -532,6 +532,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -559,6 +560,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -681,6 +683,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -720,6 +723,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         btnPetugasRuangan.setBounds(381, 330, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -766,11 +770,13 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         SNCN.setBounds(264, 40, 120, 23);
 
         jLabel22.setText("SN/CN :");
+        jLabel22.setLabelFor(SNCN);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(210, 40, 50, 23);
 
         jLabel23.setText("Dokter Bedah :");
+        jLabel23.setLabelFor(KodeDokterBedah);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(390, 40, 91, 23);
@@ -830,11 +836,13 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KodeDokterAnestesi.setBounds(485, 70, 97, 23);
 
         jLabel24.setText("Dokter Anestesi :");
+        jLabel24.setLabelFor(KodeDokterAnestesi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(390, 70, 91, 23);
 
         jLabel25.setText("Tindakan :");
+        jLabel25.setLabelFor(Tindakan);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 70, 75, 23);
@@ -880,6 +888,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         jLabel57.setBounds(56, 210, 210, 23);
 
         jLabel59.setText("Radiologi :");
+        jLabel59.setLabelFor(Radiologi);
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(66, 230, 74, 23);
@@ -904,6 +913,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KeteranganRadiologi.setBounds(247, 230, 75, 23);
 
         jLabel60.setText("EKG :");
+        jLabel60.setLabelFor(EKG);
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(329, 230, 55, 23);
@@ -928,6 +938,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         EKG.setBounds(388, 230, 100, 23);
 
         jLabel61.setText("CT Scan :");
+        jLabel61.setLabelFor(CTScan);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(329, 260, 55, 23);
@@ -952,6 +963,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KeteranganCTScan.setBounds(491, 260, 75, 23);
 
         jLabel62.setText("USG :");
+        jLabel62.setLabelFor(USG);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(66, 260, 74, 23);
@@ -976,6 +988,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KeteranganUSG.setBounds(247, 260, 75, 23);
 
         jLabel63.setText("MRI :");
+        jLabel63.setLabelFor(MRI);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(567, 230, 40, 23);
@@ -1000,6 +1013,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KeteranganMRI.setBounds(714, 230, 75, 23);
 
         jLabel26.setText("Petugas OK :");
+        jLabel26.setLabelFor(KdPetugasOK);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(423, 330, 70, 23);
@@ -1037,6 +1051,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         jLabel5.setBounds(0, 10, 75, 23);
 
         jLabel65.setText("Drain :");
+        jLabel65.setLabelFor(Drain);
         jLabel65.setName("jLabel65"); // NOI18N
         FormInput.add(jLabel65);
         jLabel65.setBounds(0, 180, 140, 23);
@@ -1076,6 +1091,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
 
         jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel28.setText("Area Luka Operasi");
+        jLabel28.setLabelFor(AreaLukaOperasi);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(56, 290, 100, 23);
@@ -1100,6 +1116,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         KateterUrine.setBounds(144, 150, 110, 23);
 
         jLabel53.setText("Kateter Urine :");
+        jLabel53.setLabelFor(KateterUrine);
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(0, 150, 140, 23);
@@ -1118,12 +1135,14 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         TanggalKateter.setBounds(401, 150, 130, 23);
 
         jLabel17.setText("Jika Ada, Tgl.Pemasangan :");
+        jLabel17.setLabelFor(TanggalKateter);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel17);
         jLabel17.setBounds(247, 150, 150, 23);
 
         jLabel54.setText(", Warna :");
+        jLabel54.setLabelFor(WarnaUrine);
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
         jLabel54.setBounds(529, 150, 52, 23);
@@ -1154,6 +1173,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         JumlahUrine.setBounds(727, 150, 45, 23);
 
         jLabel30.setText(", Jumlah :");
+        jLabel30.setLabelFor(JumlahUrine);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(653, 150, 70, 23);
@@ -1165,6 +1185,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         jLabel55.setBounds(56, 120, 100, 23);
 
         jLabel31.setText("Jika Ada, Jumlah :");
+        jLabel31.setLabelFor(JumlahDrain);
         jLabel31.setName("jLabel31"); // NOI18N
         jLabel31.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel31);
@@ -1177,6 +1198,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         jLabel32.setBounds(775, 150, 20, 23);
 
         jLabel33.setText("Letak :");
+        jLabel33.setLabelFor(LetakDrain);
         jLabel33.setName("jLabel33"); // NOI18N
         jLabel33.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel33);
@@ -1201,12 +1223,14 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         WarnaDrain.setBounds(677, 180, 112, 23);
 
         jLabel34.setText(", Warna/Produksi :");
+        jLabel34.setLabelFor(WarnaDrain);
         jLabel34.setName("jLabel34"); // NOI18N
         jLabel34.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel34);
         jLabel34.setBounds(583, 180, 90, 23);
 
         jLabel35.setText("Jenis Cairan Infus :");
+        jLabel35.setLabelFor(CairanInfus);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(256, 120, 110, 23);
@@ -1221,6 +1245,7 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
         CairanInfus.setBounds(370, 120, 150, 23);
 
         jLabel64.setText("Jaringan/Organ Tubuh PA/VC :");
+        jLabel64.setLabelFor(JaringanPA);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(525, 120, 160, 23);

@@ -1737,6 +1737,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 10));
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass1.add(jLabel3);
 
@@ -1773,6 +1774,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass1.add(BtnCari);
 
         jLabel4.setText("Tanggal :");
+        jLabel4.setLabelFor(DTPTgl);
         jLabel4.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass1.add(jLabel4);
 
@@ -1793,6 +1795,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCariTindakan);
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass8.add(label9);
         label9.setBounds(0, 10, 70, 23);
@@ -1879,6 +1882,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         BtnKeluar.setBounds(775, 180, 100, 30);
 
         jLabel9.setText("Tagihan + PPN : Rp.");
+        jLabel9.setLabelFor(TagihanPPN);
         jLabel9.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass8.add(jLabel9);
         jLabel9.setBounds(613, 10, 110, 23);
@@ -1895,6 +1899,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TagihanPPN.setBounds(725, 10, 150, 23);
 
         jLabel6.setText("Bayar : Rp.");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass8.add(jLabel6);
         jLabel6.setBounds(0, 40, 90, 23);
@@ -1955,6 +1960,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         BtnCariBayar.setBounds(850, 40, 25, 23);
 
         jLabel7.setText("Kembali : Rp.");
+        jLabel7.setLabelFor(TKembali);
         jLabel7.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass8.add(jLabel7);
         jLabel7.setBounds(0, 180, 90, 23);
@@ -2017,6 +2023,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TtlSemua.setBounds(460, 10, 150, 23);
 
         jLabel11.setText("Total Tagihan : Rp.");
+        jLabel11.setLabelFor(TtlSemua);
         jLabel11.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass8.add(jLabel11);
         jLabel11.setBounds(350, 10, 110, 23);
@@ -2042,6 +2049,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel5.setText("Dokter :");
+        jLabel5.setLabelFor(KdDok);
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 10, 70, 23);
 
@@ -2104,6 +2112,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass10.setLayout(null);
 
         jLabel13.setText("Petugas :");
+        jLabel13.setLabelFor(kdptg);
         panelGlass10.add(jLabel13);
         jLabel13.setBounds(0, 10, 70, 23);
 
@@ -2177,6 +2186,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass11.setLayout(null);
 
         jLabel14.setText("Petugas :");
+        jLabel14.setLabelFor(kdptg2);
         panelGlass11.add(jLabel14);
         jLabel14.setBounds(460, 10, 50, 23);
 
@@ -2206,6 +2216,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TPerawat2.setBounds(626, 10, 221, 23);
 
         jLabel12.setText("Dokter :");
+        jLabel12.setLabelFor(KdDok2);
         panelGlass11.add(jLabel12);
         jLabel12.setBounds(0, 10, 50, 23);
 
@@ -2291,6 +2302,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass9.setLayout(null);
 
         jLabel8.setText("Perujuk :");
+        jLabel8.setLabelFor(KdDokPerujukRad);
         panelGlass9.add(jLabel8);
         jLabel8.setBounds(0, 10, 70, 23);
 
@@ -2330,6 +2342,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         panelGlass12.setLayout(null);
 
         jLabel10.setText("Perujuk :");
+        jLabel10.setLabelFor(KdDokPerujukLab);
         panelGlass12.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
@@ -2498,6 +2511,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TBiaya.setBounds(775, 10, 100, 23);
 
         label11.setText("Biaya Registrasi Poli/Unit :");
+        label11.setLabelFor(TBiaya);
         label11.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass13.add(label11);
         label11.setBounds(612, 10, 160, 23);

@@ -433,6 +433,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Surat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -460,6 +461,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -515,6 +517,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No. Surat :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 70, 23);
@@ -529,6 +532,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         NoSurat.setBounds(74, 40, 170, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -563,6 +567,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         TNoRM.setBounds(217, 10, 113, 23);
 
         jLabel18.setText("Kategori SKBN : ");
+        jLabel18.setLabelFor(Kategori);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(511, 40, 100, 23);
@@ -587,11 +592,13 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         TanggalSurat.setBounds(379, 40, 90, 23);
 
         jLabel13.setText("Tanggal Surat :");
+        jLabel13.setLabelFor(TanggalSurat);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(285, 40, 90, 23);
 
         jLabel20.setText("Ganja / Canabis :");
+        jLabel20.setLabelFor(hasil2);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 130, 135, 23);
@@ -648,11 +655,13 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         BtnDokter.setBounds(382, 70, 28, 23);
 
         jLabel5.setText("Dokter :");
+        jLabel5.setLabelFor(KdDokter);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 70, 70, 23);
 
         jLabel22.setText("Keperluan :");
+        jLabel22.setLabelFor(Keperluan);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(423, 70, 63, 23);
@@ -668,6 +677,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         Kategori.setBounds(615, 40, 100, 23);
 
         jLabel23.setText("Opiat / Morphin :");
+        jLabel23.setLabelFor(hasil1);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 100, 135, 23);
@@ -683,16 +693,19 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         hasil2.setBounds(139, 130, 100, 23);
 
         jLabel24.setText("Amphetamin :");
+        jLabel24.setLabelFor(hasil3);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(290, 100, 95, 23);
 
         jLabel25.setText("Methamphetamin :");
+        jLabel25.setLabelFor(hasil4);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(290, 130, 95, 23);
 
         jLabel26.setText("Benzodiazepin :");
+        jLabel26.setLabelFor(hasil5);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(516, 100, 95, 23);
@@ -728,6 +741,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         hasil5.setBounds(615, 100, 100, 23);
 
         jLabel27.setText("Cocain :");
+        jLabel27.setLabelFor(hasil6);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(516, 130, 95, 23);

@@ -384,6 +384,7 @@ public final class SuratMasuk extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 4));
 
         jLabel15.setText("Terima :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass7.add(jLabel15);
@@ -409,6 +410,7 @@ public final class SuratMasuk extends javax.swing.JDialog {
         panelGlass7.add(DTPCari2);
 
         jLabel18.setText("Status Balas :");
+        jLabel18.setLabelFor(StatusBalas);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(158, 23));
         panelGlass7.add(jLabel18);
@@ -438,6 +440,7 @@ public final class SuratMasuk extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 7));
 
         jLabel14.setText("Ruang :");
+        jLabel14.setLabelFor(Ruang);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass8.add(jLabel14);
@@ -460,6 +463,7 @@ public final class SuratMasuk extends javax.swing.JDialog {
         panelGlass8.add(BtnSeek3);
 
         jLabel16.setText("Status Surat :");
+        jLabel16.setLabelFor(StatusSurat);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(125, 23));
         panelGlass8.add(jLabel16);
@@ -494,6 +498,7 @@ public final class SuratMasuk extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass5.add(jLabel6);

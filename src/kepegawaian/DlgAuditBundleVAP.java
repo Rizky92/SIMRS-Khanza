@@ -351,6 +351,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -378,6 +379,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass9.add(jLabel6);
@@ -477,6 +479,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
         Tanggal.setBounds(64, 10, 90, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -523,6 +526,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1.  Posisi kepala 30° s/d 45⁰");
+        jLabel14.setLabelFor(PosisiKepala);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(64, 40, 180, 23);
@@ -555,6 +559,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("3.  Hand Hygiene");
+        jLabel23.setLabelFor(HandHygiene);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(64, 70, 180, 23);
@@ -582,6 +587,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
 
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel20.setText("5.  Suction / Manajemen Sekresi");
+        jLabel20.setLabelFor(Suction);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(64, 100, 180, 23);
@@ -640,6 +646,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("7.  DVT Profilaksisi jika indikasi");
+        jLabel25.setLabelFor(Dvt);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(64, 130, 180, 23);
@@ -655,6 +662,7 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
         Dvt.setBounds(250, 130, 78, 23);
 
         jLabel18.setText("Ruang/Unit Diaudit :");
+        jLabel18.setLabelFor(KdRuang);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(380, 10, 110, 23);

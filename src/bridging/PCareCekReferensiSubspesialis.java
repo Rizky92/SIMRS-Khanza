@@ -214,6 +214,7 @@ public final class PCareCekReferensiSubspesialis extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel16.setText("Kode/Nama :");
+        jLabel16.setLabelFor(Subspesialis);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(75, 23));
         panelGlass6.add(jLabel16);
@@ -245,6 +246,7 @@ public final class PCareCekReferensiSubspesialis extends javax.swing.JDialog {
         panelGlass6.add(BtnCari);
 
         jLabel19.setText("Spesialis :");
+        jLabel19.setLabelFor(KdSpesialis);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass6.add(jLabel19);

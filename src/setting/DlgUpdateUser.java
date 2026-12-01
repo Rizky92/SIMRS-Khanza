@@ -411,11 +411,13 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         panelGlass5.setLayout(null);
 
         jLabel3.setText("User :");
+        jLabel3.setLabelFor(TNmUser);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass5.add(jLabel3);
         jLabel3.setBounds(4, 10, 40, 23);
 
         jLabel4.setText("Password :");
+        jLabel4.setLabelFor(TPass);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass5.add(jLabel4);
         jLabel4.setBounds(209, 10, 60, 23);
@@ -446,6 +448,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel8.setText("Key Word :");
+        jLabel8.setLabelFor(TCari);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(60, 23));
         jLabel8.setRequestFocusEnabled(false);

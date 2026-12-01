@@ -461,6 +461,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -488,6 +489,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -575,6 +577,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -622,6 +625,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -667,6 +671,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -704,6 +709,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -827,6 +833,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         KeadaanUmum.setBounds(107, 140, 130, 23);
 
         jLabel42.setText("Kesadaran :");
+        jLabel42.setLabelFor(Kesadaran);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(280, 140, 90, 23);
@@ -842,11 +849,13 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         Kesadaran.setBounds(374, 140, 150, 23);
 
         jLabel28.setText("Skala Nyeri :");
+        jLabel28.setLabelFor(SkalaNyeri);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(645, 170, 70, 23);
 
         jLabel22.setText("Tekanan Darah :");
+        jLabel22.setLabelFor(TD);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(568, 140, 90, 23);
@@ -889,6 +898,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         jLabel20.setBounds(101, 170, 50, 23);
 
         jLabel26.setText("RR :");
+        jLabel26.setLabelFor(RR);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(476, 170, 40, 23);
@@ -910,6 +920,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         jLabel25.setBounds(568, 170, 50, 23);
 
         jLabel24.setText("Suhu :");
+        jLabel24.setLabelFor(Suhu);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(186, 170, 40, 23);
@@ -931,6 +942,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         jLabel27.setBounds(278, 170, 30, 23);
 
         jLabel29.setText("SpO2 :");
+        jLabel29.setLabelFor(SPO);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(341, 170, 40, 23);
@@ -988,6 +1000,7 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         KlinisMenjelangKematian.setBounds(524, 200, 265, 23);
 
         jLabel44.setText("Tanda-tanda Klinis Menjelang Kematian :");
+        jLabel44.setLabelFor(KlinisMenjelangKematian);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(300, 200, 220, 23);

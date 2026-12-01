@@ -279,6 +279,7 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         NamaPelanggan.setBounds(166, 70, 206, 23);
 
         jLabel9.setText("P.J.Laborat :");
+        jLabel9.setLabelFor(KdPetugas);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 80, 23);
@@ -352,11 +353,13 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         BtnPetugas.setBounds(403, 10, 28, 23);
 
         jLabel15.setText("Tgl.Validasi :");
+        jLabel15.setLabelFor(TanggalValidasi);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(0, 40, 80, 23);
 
         jLabel4.setText("No.Permintaan :");
+        jLabel4.setLabelFor(TNoPermintaan);
         jLabel4.setName("jLabel4"); // NOI18N
         PanelInput.add(jLabel4);
         jLabel4.setBounds(446, 40, 90, 23);
@@ -367,11 +370,13 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         TNoPermintaan.setBounds(540, 40, 140, 23);
 
         jLabel7.setText("Pelanggan :");
+        jLabel7.setLabelFor(KodePelanggan);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 70, 80, 23);
 
         jLabel18.setText("Sampel :");
+        jLabel18.setLabelFor(KodeSampel);
         jLabel18.setName("jLabel18"); // NOI18N
         PanelInput.add(jLabel18);
         jLabel18.setBounds(385, 70, 60, 23);
@@ -387,6 +392,7 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         NamaSampel.setBounds(506, 70, 174, 23);
 
         jLabel5.setText("No.Validasi :");
+        jLabel5.setLabelFor(TNoValidasi);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(446, 10, 90, 23);
@@ -401,6 +407,7 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         TNoValidasi.setBounds(540, 10, 140, 23);
 
         jLabel6.setText("Catatan :");
+        jLabel6.setLabelFor(Catatan);
         jLabel6.setName("jLabel6"); // NOI18N
         PanelInput.add(jLabel6);
         jLabel6.setBounds(385, 100, 60, 23);
@@ -415,6 +422,7 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
         Catatan.setBounds(449, 100, 231, 23);
 
         jLabel8.setText("P.J.Verifikasi :");
+        jLabel8.setLabelFor(KodeVerifikator);
         jLabel8.setName("jLabel8"); // NOI18N
         PanelInput.add(jLabel8);
         jLabel8.setBounds(0, 100, 80, 23);

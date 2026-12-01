@@ -383,6 +383,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Surat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -410,6 +411,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -465,6 +467,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No. Surat Sakit :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 95, 23);
@@ -479,6 +482,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         NoSurat.setBounds(99, 40, 180, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 95, 23);
@@ -555,11 +559,13 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         TanggalAwal.setBounds(505, 40, 90, 23);
 
         jLabel13.setText("Hasil Rapid Test Berlaku Sejak :");
+        jLabel13.setLabelFor(TanggalAwal);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(301, 40, 200, 23);
 
         jLabel5.setText("Dokter P.J. :");
+        jLabel5.setLabelFor(KdDokter);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 70, 95, 23);
@@ -592,6 +598,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         BtnDokter.setBounds(382, 70, 28, 23);
 
         jLabel8.setText("Analis Lab :");
+        jLabel8.setLabelFor(KdPetugas);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 100, 95, 23);
@@ -624,6 +631,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         BtnPetugas.setBounds(382, 100, 28, 23);
 
         jLabel24.setText("- Rapid Test IgM SARS-Cov-19 :");
+        jLabel24.setLabelFor(IgM);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(435, 70, 160, 23);
@@ -639,6 +647,7 @@ public final class SuratKeteranganCovid extends javax.swing.JDialog {
         IgM.setBounds(599, 70, 120, 23);
 
         jLabel25.setText("- Rapid Test IgG SARS-CoV-19 :");
+        jLabel25.setLabelFor(IgG);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(435, 100, 160, 23);

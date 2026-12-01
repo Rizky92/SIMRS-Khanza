@@ -469,6 +469,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -496,6 +497,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -583,6 +585,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -630,6 +633,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -675,6 +679,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -707,6 +712,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -772,6 +778,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
 
         jLabel81.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel81.setText("3. Apakah ada keluarga yang rutin melakukan transfusi darah ?");
+        jLabel81.setLabelFor(RutinTransfusi);
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
         jLabel81.setBounds(390, 90, 320, 23);
@@ -815,6 +822,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         jLabel103.setBounds(44, 170, 100, 23);
 
         jLabel106.setText("Ikterus :");
+        jLabel106.setLabelFor(Icterus);
         jLabel106.setName("jLabel106"); // NOI18N
         FormInput.add(jLabel106);
         jLabel106.setBounds(245, 170, 50, 23);
@@ -846,6 +854,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         jLabel109.setBounds(44, 200, 100, 23);
 
         jLabel112.setText("Perut Buncit :");
+        jLabel112.setLabelFor(PerutBuncit);
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
         jLabel112.setBounds(401, 170, 90, 23);
@@ -861,6 +870,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         PerutBuncit.setBounds(495, 170, 80, 23);
 
         jLabel115.setText("Gizi Kurang/Buruk :");
+        jLabel115.setLabelFor(GiziKurang);
         jLabel115.setName("jLabel115"); // NOI18N
         FormInput.add(jLabel115);
         jLabel115.setBounds(585, 170, 120, 23);
@@ -876,6 +886,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         GiziKurang.setBounds(709, 170, 80, 23);
 
         jLabel118.setText(" Perawakan Pendek :");
+        jLabel118.setLabelFor(Pendek);
         jLabel118.setName("jLabel118"); // NOI18N
         FormInput.add(jLabel118);
         jLabel118.setBounds(232, 200, 120, 23);
@@ -891,6 +902,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         Pendek.setBounds(356, 200, 80, 23);
 
         jLabel121.setText("Hiperpigmentasi Kulit :");
+        jLabel121.setLabelFor(Hiperpigmentasi);
         jLabel121.setName("jLabel121"); // NOI18N
         FormInput.add(jLabel121);
         jLabel121.setBounds(470, 200, 130, 23);
@@ -933,6 +945,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         jLabel125.setBounds(44, 250, 80, 23);
 
         jLabel128.setText("MVC :");
+        jLabel128.setLabelFor(MVC);
         jLabel128.setName("jLabel128"); // NOI18N
         FormInput.add(jLabel128);
         jLabel128.setBounds(240, 250, 50, 23);
@@ -953,6 +966,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         MVC.setBounds(294, 250, 87, 23);
 
         jLabel131.setText("MCHC :");
+        jLabel131.setLabelFor(MCHC);
         jLabel131.setName("jLabel131"); // NOI18N
         FormInput.add(jLabel131);
         jLabel131.setBounds(398, 250, 60, 23);
@@ -983,6 +997,7 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
         DarahTepi.setBounds(659, 250, 130, 23);
 
         jLabel137.setText("Darah Tepi :");
+        jLabel137.setLabelFor(DarahTepi);
         jLabel137.setName("jLabel137"); // NOI18N
         FormInput.add(jLabel137);
         jLabel137.setBounds(565, 250, 90, 23);

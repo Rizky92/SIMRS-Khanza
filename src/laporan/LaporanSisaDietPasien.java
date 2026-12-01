@@ -322,6 +322,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel11.setText("Waktu Diet :");
+        jLabel11.setLabelFor(WaktuDiet2);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel11);
@@ -359,6 +360,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         panelGlass9.add(BtnJam2);
 
         jLabel12.setText("Bangsal :");
+        jLabel12.setLabelFor(NmBangsalCari);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(103, 23));
         panelGlass9.add(jLabel12);
@@ -392,6 +394,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass10.add(jLabel19);
@@ -419,6 +422,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         panelGlass10.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass10.add(jLabel6);
@@ -483,6 +487,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 12, 74, 23);
@@ -502,6 +507,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         TPasien.setBounds(205, 12, 290, 23);
 
         jLabel10.setText("Tanggal :");
+        jLabel10.setLabelFor(Tanggal);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 42, 74, 23);
@@ -527,6 +533,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         Tanggal.setBounds(78, 42, 101, 23);
 
         jLabel13.setText("Karbohidrat :");
+        jLabel13.setLabelFor(Karbo);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(179, 70, 100, 23);
@@ -541,6 +548,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         Karbo.setBounds(283, 70, 50, 23);
 
         jLabel14.setText("Sayur :");
+        jLabel14.setLabelFor(Sayur);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 70, 74, 23);
@@ -555,6 +563,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         Sayur.setBounds(78, 70, 50, 23);
 
         jLabel15.setText("Protein Hewani :");
+        jLabel15.setLabelFor(Hewani);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(360, 40, 110, 23);
@@ -569,6 +578,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         Hewani.setBounds(474, 40, 50, 23);
 
         jLabel16.setText("Buah :");
+        jLabel16.setLabelFor(Buah);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(390, 70, 80, 23);
@@ -583,6 +593,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
         Buah.setBounds(474, 70, 50, 23);
 
         jLabel17.setText("Protein Nabati :");
+        jLabel17.setLabelFor(Nabati);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(580, 40, 90, 23);

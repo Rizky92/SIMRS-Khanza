@@ -373,6 +373,7 @@ public final class SisruteRujukanMasukan extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel11.setText("Tanggal :");
+        jLabel11.setLabelFor(Tanggal);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(54, 23));
         panelGlass8.add(jLabel11);
@@ -383,6 +384,7 @@ public final class SisruteRujukanMasukan extends javax.swing.JDialog {
         panelGlass8.add(Tanggal);
 
         jLabel12.setText("Stts.Reg :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass8.add(jLabel12);
@@ -393,6 +395,7 @@ public final class SisruteRujukanMasukan extends javax.swing.JDialog {
         panelGlass8.add(cmbStatus);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass8.add(jLabel6);

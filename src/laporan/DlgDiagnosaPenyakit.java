@@ -308,6 +308,7 @@ public class DlgDiagnosaPenyakit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel14.setText("Tgl.Rawat :");
+        jLabel14.setLabelFor(DTPCari1);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass9.add(jLabel14);
@@ -340,6 +341,7 @@ public class DlgDiagnosaPenyakit extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(87, 23));
         panelGlass9.add(jLabel6);
@@ -379,6 +381,7 @@ public class DlgDiagnosaPenyakit extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(-2, 10, 70, 23);
@@ -404,6 +407,7 @@ public class DlgDiagnosaPenyakit extends javax.swing.JDialog {
         TPasien.setBounds(325, 10, 330, 23);
 
         jLabel17.setText("Status :");
+        jLabel17.setLabelFor(Status);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(667, 10, 50, 23);

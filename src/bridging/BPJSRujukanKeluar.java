@@ -280,6 +280,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rujuk :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass8.add(jLabel19);
@@ -390,6 +391,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -457,6 +459,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         internalFrame6.setLayout(null);
 
         jLabel30.setText("Tanggal Rujukan :");
+        jLabel30.setLabelFor(TanggalRujukKeluar);
         jLabel30.setName("jLabel30"); // NOI18N
         internalFrame6.add(jLabel30);
         jLabel30.setBounds(0, 12, 102, 23);
@@ -471,6 +474,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         TanggalRujukKeluar.setBounds(105, 12, 90, 23);
 
         jLabel12.setText("PPK Rujukan :");
+        jLabel12.setLabelFor(KdPpkRujukan1);
         jLabel12.setName("jLabel12"); // NOI18N
         internalFrame6.add(jLabel12);
         jLabel12.setBounds(0, 42, 102, 23);
@@ -505,6 +509,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         btnPPKRujukan1.setBounds(385, 42, 28, 23);
 
         jLabel31.setText("Jns.Pelayanan :");
+        jLabel31.setLabelFor(JenisPelayanan1);
         jLabel31.setName("jLabel31"); // NOI18N
         internalFrame6.add(jLabel31);
         jLabel31.setBounds(425, 42, 85, 23);
@@ -526,6 +531,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         JenisPelayanan1.setBounds(514, 42, 123, 23);
 
         jLabel32.setText("Diagnosa Rujuk :");
+        jLabel32.setLabelFor(KdPenyakit1);
         jLabel32.setName("jLabel32"); // NOI18N
         internalFrame6.add(jLabel32);
         jLabel32.setBounds(0, 72, 102, 23);
@@ -560,6 +566,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         btnDiagnosa1.setBounds(385, 72, 28, 23);
 
         LabelPoli1.setText("Poli Tujuan :");
+        LabelPoli1.setLabelFor(KdPoli1);
         LabelPoli1.setName("LabelPoli1"); // NOI18N
         internalFrame6.add(LabelPoli1);
         LabelPoli1.setBounds(425, 72, 85, 23);
@@ -594,6 +601,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         btnPoli1.setBounds(784, 72, 28, 23);
 
         jLabel33.setText("Tipe Rujukan :");
+        jLabel33.setLabelFor(TipeRujukan);
         jLabel33.setName("jLabel33"); // NOI18N
         internalFrame6.add(jLabel33);
         jLabel33.setBounds(200, 12, 80, 23);
@@ -619,6 +627,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         TipeRujukan.setBounds(283, 12, 130, 23);
 
         jLabel34.setText("Catatan :");
+        jLabel34.setLabelFor(Catatan1);
         jLabel34.setName("jLabel34"); // NOI18N
         internalFrame6.add(jLabel34);
         jLabel34.setBounds(425, 12, 85, 23);
@@ -633,6 +642,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
         Catatan1.setBounds(514, 12, 298, 23);
 
         jLabel50.setText("R.Kunjungan :");
+        jLabel50.setLabelFor(TanggalKunjungRujukan);
         jLabel50.setName("jLabel50"); // NOI18N
         internalFrame6.add(jLabel50);
         jLabel50.setBounds(638, 42, 80, 23);

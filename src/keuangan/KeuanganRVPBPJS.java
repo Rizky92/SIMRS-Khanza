@@ -430,6 +430,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label33.setText("Tgl. Validasi :");
+        label33.setLabelFor(Tanggal);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(71, 23));
         panelisi4.add(label33);
@@ -445,6 +446,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
         panelisi4.add(Tanggal);
 
         jLabel11.setText("Akun Bayar :");
+        jLabel11.setLabelFor(AkunBayar);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(73, 23));
         panelisi4.add(jLabel11);
@@ -471,6 +473,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
         panelisi4.add(BtnAll1);
 
         label19.setText("Petugas :");
+        label19.setLabelFor(KdPetugas);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(58, 23));
         panelisi4.add(label19);
@@ -589,6 +592,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label34.setText("Periode :");
+        label34.setLabelFor(DTPTgl1);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi5.add(label34);
@@ -641,6 +645,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label17);

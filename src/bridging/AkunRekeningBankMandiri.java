@@ -198,6 +198,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Akun Rekening :");
+        jLabel3.setLabelFor(kdrek);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 10, 90, 23);
@@ -230,6 +231,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         BtnPenjab.setBounds(490, 10, 28, 23);
 
         jLabel4.setText("Username :");
+        jLabel4.setLabelFor(Username);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(1, 72, 90, 23);
@@ -253,11 +255,13 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         Password.setBounds(368, 72, 150, 23);
 
         jLabel5.setText("Password :");
+        jLabel5.setLabelFor(Password);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(255, 72, 110, 23);
 
         jLabel6.setText("Client ID :");
+        jLabel6.setLabelFor(ClientID);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass7.add(jLabel6);
         jLabel6.setBounds(1, 102, 90, 23);
@@ -272,6 +276,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         ClientID.setBounds(94, 102, 150, 23);
 
         jLabel7.setText("Client Secret :");
+        jLabel7.setLabelFor(ClientSecret);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass7.add(jLabel7);
         jLabel7.setBounds(255, 102, 110, 23);
@@ -286,6 +291,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         ClientSecret.setBounds(368, 102, 150, 23);
 
         jLabel8.setText("Kode Faskes :");
+        jLabel8.setLabelFor(KodeFaskes);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(1, 132, 90, 23);
@@ -300,6 +306,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         KodeFaskes.setBounds(94, 132, 150, 23);
 
         jLabel9.setText("Akun Biaya Transaksi :");
+        jLabel9.setLabelFor(KdRekBiaya);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass7.add(jLabel9);
         jLabel9.setBounds(1, 40, 120, 23);
@@ -332,6 +339,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         BtnBiaya.setBounds(490, 40, 28, 23);
 
         jLabel10.setText("Kode MCM :");
+        jLabel10.setLabelFor(KodeMCM);
         jLabel10.setName("jLabel10"); // NOI18N
         panelGlass7.add(jLabel10);
         jLabel10.setBounds(255, 132, 110, 23);
@@ -346,6 +354,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
         KodeMCM.setBounds(368, 132, 150, 23);
 
         jLabel11.setText("No.Rekening :");
+        jLabel11.setLabelFor(NoRekening);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass7.add(jLabel11);
         jLabel11.setBounds(1, 162, 90, 23);

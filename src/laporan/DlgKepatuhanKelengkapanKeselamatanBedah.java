@@ -207,6 +207,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(label11);
@@ -228,6 +229,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
         panelGlass5.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass5.add(jLabel6);
@@ -348,6 +350,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Operator :");
+        label17.setLabelFor(nmdokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label17);
@@ -375,6 +378,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
         FormInput.add(BtnSeek2);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(nmpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label19);
@@ -402,6 +406,7 @@ public final class DlgKepatuhanKelengkapanKeselamatanBedah extends javax.swing.J
         FormInput.add(BtnSeek3);
 
         jLabel18.setText("Status :");
+        jLabel18.setLabelFor(Status);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(jLabel18);

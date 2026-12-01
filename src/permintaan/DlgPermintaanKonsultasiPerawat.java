@@ -595,6 +595,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass10.add(jLabel6);
@@ -659,6 +660,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         panelCari.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel17.setText("Tanggal :");
+        jLabel17.setLabelFor(DTPCari1);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(46, 23));
         panelCari.add(jLabel17);
@@ -770,6 +772,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         NoRM.setBounds(220, 10, 90, 23);
 
         jLabel8.setText("Tanggal & Jam :");
+        jLabel8.setLabelFor(TanggalPermintaan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(230, 40, 80, 23);
@@ -879,6 +882,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         KdDokterDikonsuli.setBounds(87, 100, 105, 23);
 
         label16.setText("Dokter :");
+        label16.setLabelFor(KdDokterDikonsuli);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label16);
@@ -891,16 +895,19 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         jLabel31.setBounds(20, 130, 125, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(NoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 84, 23);
 
         jLabel11.setText("No.Konsultasi :");
+        jLabel11.setLabelFor(NoPermintaan);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 84, 23);
 
         jLabel13.setText("Perawat :");
+        jLabel13.setLabelFor(KdPerawat);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 70, 84, 23);

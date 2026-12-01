@@ -351,6 +351,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label32.setText("Tgl. Penagihan :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(label32);
@@ -373,6 +374,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         Tanggal.setBounds(96, 40, 90, 23);
 
         label19.setText("Penjamin :");
+        label19.setLabelFor(kdpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label19);
@@ -409,6 +411,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         BtnPenjamin.setBounds(735, 10, 28, 23);
 
         label13.setText("Bagian Penagihan :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label13);
@@ -445,6 +448,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         btnPetugas.setBounds(735, 40, 28, 23);
 
         label15.setText("No.Penagihan :");
+        label15.setLabelFor(NoPenagihan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label15);
@@ -461,6 +465,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         NoPenagihan.setBounds(96, 10, 226, 23);
 
         label33.setText("Jatuh Tempo :");
+        label33.setLabelFor(TanggalTempo);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(label33);
@@ -483,6 +488,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         TanggalTempo.setBounds(96, 70, 90, 23);
 
         label23.setText("Catatan :");
+        label23.setLabelFor(Catatan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label23);
@@ -499,6 +505,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         Catatan.setBounds(453, 100, 310, 23);
 
         label24.setText("Tempo (Hari) :");
+        label24.setLabelFor(Tempo);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label24);
@@ -517,6 +524,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         Tempo.setBounds(270, 70, 52, 23);
 
         jLabel13.setText("Status :");
+        jLabel13.setLabelFor(cmbStatus);
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi4.add(jLabel13);
@@ -539,6 +547,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         cmbStatus.setBounds(237, 40, 85, 23);
 
         label20.setText("Transfer :");
+        label20.setLabelFor(NamaBank);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label20);
@@ -569,6 +578,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         NamaBank.setBounds(64, 100, 140, 23);
 
         label14.setText("Menyetujui :");
+        label14.setLabelFor(kdmenyetujui);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label14);
@@ -787,6 +797,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         BtnAll.setBounds(431, 75, 28, 23);
 
         label25.setText("Diskon (%) :");
+        label25.setLabelFor(Diskon);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label25);

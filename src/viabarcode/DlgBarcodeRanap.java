@@ -271,6 +271,7 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 2, 9));
 
         jLabel5.setText("Barcode No.Rawat :");
+        jLabel5.setLabelFor(NoRawat);
         jLabel5.setFont(new java.awt.Font("Tahoma", 0, 36)); // NOI18N
         jLabel5.setName("jLabel5"); // NOI18N
         jLabel5.setPreferredSize(new java.awt.Dimension(330, 40));
@@ -369,6 +370,7 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Key Word :");
+        label11.setLabelFor(TCariTindakan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi5.add(label11);
@@ -431,6 +433,7 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
         panelisi6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label12.setText("Key Word :");
+        label12.setLabelFor(TCariObat);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi6.add(label12);

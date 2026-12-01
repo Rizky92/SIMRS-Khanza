@@ -169,6 +169,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -354,12 +355,14 @@ public final class DlgBarcode extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         label12.setText("ID :");
+        label12.setLabelFor(Id);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass8.add(label12);
         label12.setBounds(0, 12, 45, 23);
 
         label18.setText("NIP :");
+        label18.setLabelFor(Nik);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass8.add(label18);
@@ -388,6 +391,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
         Id.setBounds(48, 12, 90, 23);
 
         label23.setText("No. Barcode :");
+        label23.setLabelFor(Bcd);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass8.add(label23);
@@ -414,6 +418,7 @@ public final class DlgBarcode extends javax.swing.JDialog {
         Nm.setBounds(373, 42, 250, 23);
 
         label22.setText("Nama Pegawai :");
+        label22.setLabelFor(Nm);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass8.add(label22);

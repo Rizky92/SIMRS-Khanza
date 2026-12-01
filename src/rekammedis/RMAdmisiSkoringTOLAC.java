@@ -491,6 +491,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -516,6 +517,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -603,6 +605,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -652,6 +655,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -697,6 +701,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Dokter :");
+        jLabel18.setLabelFor(KdDokter);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -737,6 +742,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 120, 807, 1);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -893,6 +899,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         jLabel109.setBounds(10, 230, 490, 23);
 
         jLabel13.setText("Keputusan :");
+        jLabel13.setLabelFor(Keputusan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(205, 250, 70, 23);
@@ -908,6 +915,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         Keputusan.setBounds(279, 250, 110, 23);
 
         jLabel36.setText("Keterangan :");
+        jLabel36.setLabelFor(Keterangan);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(405, 250, 80, 23);
@@ -929,6 +937,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         jLabel9.setBounds(94, 90, 70, 23);
 
         jLabel10.setText("durasi");
+        jLabel10.setLabelFor(Durasi);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(147, 90, 37, 23);
@@ -950,6 +959,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         jLabel11.setBounds(225, 90, 40, 23);
 
         jLabel12.setText("DJJ :");
+        jLabel12.setLabelFor(DJJ);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(266, 90, 38, 23);
@@ -965,6 +975,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         DJJ.setBounds(308, 90, 35, 23);
 
         jLabel14.setText("Pembukaan");
+        jLabel14.setLabelFor(VTPembukaan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(411, 90, 80, 23);
@@ -997,6 +1008,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         jLabel23.setBounds(346, 90, 70, 23);
 
         jLabel25.setText("pendataran");
+        jLabel25.setLabelFor(VTPendataran);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(539, 90, 70, 23);
@@ -1069,6 +1081,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
         NilaiFlammGeiger.setBounds(749, 200, 40, 23);
 
         jLabel32.setText("Total Skor :");
+        jLabel32.setLabelFor(NilaiFlammGeiger);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(625, 200, 120, 23);
@@ -1093,6 +1106,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
 
         jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel37.setText("Peluang VBAC");
+        jLabel37.setLabelFor(PeluangVBAC);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(30, 250, 80, 23);

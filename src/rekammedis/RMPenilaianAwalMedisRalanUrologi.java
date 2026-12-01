@@ -618,6 +618,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -659,6 +660,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         BtnDokter.setBounds(348, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -674,11 +676,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Jk.setBounds(774, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(740, 10, 30, 23);
@@ -707,6 +711,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         jSeparator1.setBounds(0, 70, 880, 1);
 
         jLabel38.setText("Anamnesis :");
+        jLabel38.setLabelFor(Anamnesis);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(570, 40, 70, 23);
@@ -741,6 +746,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         jLabel101.setBounds(10, 540, 190, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglAsuhan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -766,6 +772,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         jLabel95.setBounds(10, 290, 180, 23);
 
         jLabel9.setText("Riwayat Penyakit Keluarga :");
+        jLabel9.setLabelFor(RPK);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 140, 180, 23);
@@ -788,6 +795,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane1.setBounds(129, 90, 310, 43);
 
         jLabel30.setText("Riwayat Penyakit Sekarang :");
+        jLabel30.setLabelFor(RPS);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(440, 90, 150, 23);
@@ -810,6 +818,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane2.setBounds(594, 140, 260, 43);
 
         jLabel31.setText("Riwayat Penyakit Dahulu :");
+        jLabel31.setLabelFor(RPD);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(440, 140, 150, 23);
@@ -832,6 +841,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane4.setBounds(184, 140, 255, 43);
 
         jLabel33.setText("Keluhan Utama :");
+        jLabel33.setLabelFor(KeluhanUtama);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(0, 90, 125, 23);
@@ -864,6 +874,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Alergi.setBounds(594, 240, 260, 23);
 
         jLabel37.setText("Riwayat Alergi :");
+        jLabel37.setLabelFor(Alergi);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(470, 240, 120, 23);
@@ -876,6 +887,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         jSeparator14.setBounds(0, 370, 880, 1);
 
         jLabel40.setText("Thoraks :");
+        jLabel40.setLabelFor(Thoraks);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 390, 109, 23);
@@ -892,11 +904,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Thoraks.setBounds(113, 390, 128, 23);
 
         jLabel47.setText("Lainnya :");
+        jLabel47.setLabelFor(Lainnya);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(480, 420, 60, 23);
 
         jLabel46.setText("Abdomen :");
+        jLabel46.setLabelFor(Abdomen);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(0, 420, 109, 23);
@@ -913,6 +927,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Abdomen.setBounds(113, 420, 128, 23);
 
         jLabel49.setText("Ekstremitas :");
+        jLabel49.setLabelFor(Ekstrimitas);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(0, 450, 109, 23);
@@ -1242,11 +1257,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane6.setBounds(184, 190, 255, 43);
 
         jLabel14.setText("Riwayat Penggunaan Obat :");
+        jLabel14.setLabelFor(RPO);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 190, 180, 23);
 
         jLabel12.setText("TB :");
+        jLabel12.setLabelFor(TB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(321, 310, 30, 23);
@@ -1284,11 +1301,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Nadi.setBounds(617, 310, 50, 23);
 
         jLabel17.setText("Nadi :");
+        jLabel17.setLabelFor(Nadi);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(573, 310, 40, 23);
 
         jLabel18.setText("Suhu :");
+        jLabel18.setLabelFor(Suhu);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(445, 310, 40, 23);
@@ -1347,6 +1366,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         RR.setBounds(762, 310, 50, 23);
 
         jLabel26.setText("RR :");
+        jLabel26.setLabelFor(RR);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(718, 310, 40, 23);
@@ -1374,11 +1394,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         TB.setBounds(355, 310, 50, 23);
 
         jLabel27.setText("BB :");
+        jLabel27.setLabelFor(BB);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(200, 310, 30, 23);
 
         jLabel28.setText("Status Nutrisi :");
+        jLabel28.setLabelFor(StatusNutrisi);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(550, 340, 100, 23);
@@ -1425,11 +1447,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Keadaan.setBounds(131, 340, 118, 23);
 
         jLabel41.setText("Nyeri :");
+        jLabel41.setLabelFor(Nyeri);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(281, 340, 50, 23);
 
         jLabel32.setText("Riwayat Operasi Urologi :");
+        jLabel32.setLabelFor(RiwayatOperasiUrologi);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(0, 240, 169, 23);
@@ -1452,6 +1476,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane8.setBounds(173, 240, 266, 43);
 
         jLabel34.setText("Riwayat Kebiasaan :");
+        jLabel34.setLabelFor(RiwayatKebiasaan);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(440, 190, 150, 23);
@@ -1474,6 +1499,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         scrollPane3.setBounds(594, 190, 260, 43);
 
         jLabel50.setText("Nyeri Ketok CVA :");
+        jLabel50.setLabelFor(NyeriKetokCVA);
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
         jLabel50.setBounds(0, 480, 144, 23);
@@ -1499,11 +1525,13 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         GenitaliaEksternal.setBounds(148, 510, 308, 23);
 
         jLabel51.setText("Genitalia Eksternal :");
+        jLabel51.setLabelFor(GenitaliaEksternal);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(0, 510, 144, 23);
 
         jLabel52.setText("Colok Dubur :");
+        jLabel52.setLabelFor(ColokDubur);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(460, 390, 80, 23);
@@ -1602,6 +1630,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -1629,6 +1658,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

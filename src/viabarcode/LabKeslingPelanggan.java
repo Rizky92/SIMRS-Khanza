@@ -151,6 +151,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);
@@ -389,6 +390,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("Nomor :");
+        label12.setLabelFor(Kode);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -415,12 +417,14 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         Nama.setBounds(59, 42, 310, 23);
 
         label18.setText("Nama :");
+        label18.setLabelFor(Nama);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label18);
         label18.setBounds(0, 42, 55, 23);
 
         label26.setText("No.Telp/HP :");
+        label26.setLabelFor(Telp);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label26);
@@ -447,6 +451,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         Telp.setBounds(244, 12, 125, 23);
 
         label31.setText("Alamat :");
+        label31.setLabelFor(Alamat);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label31);
@@ -463,6 +468,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         Alamat.setBounds(59, 72, 310, 23);
 
         label29.setText("Kota :");
+        label29.setLabelFor(Kota);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label29);
@@ -489,6 +495,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         KegiatanUsaha.setBounds(520, 42, 210, 23);
 
         label27.setText("Kegiatan Usaha :");
+        label27.setLabelFor(KegiatanUsaha);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label27);
@@ -505,6 +512,7 @@ public class LabKeslingPelanggan extends javax.swing.JDialog {
         PersonalDihubungi.setBounds(520, 72, 210, 23);
 
         label28.setText("Personal Yang Dihubungi :");
+        label28.setLabelFor(PersonalDihubungi);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label28);

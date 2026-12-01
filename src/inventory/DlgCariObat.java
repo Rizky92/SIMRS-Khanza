@@ -605,6 +605,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
@@ -784,6 +785,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         LTotalTagihan.setBounds(319, 70, 80, 23);
 
         label12.setText("Tarif :");
+        label12.setLabelFor(Jeniskelas);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(label12);
@@ -820,6 +822,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         ChkNoResep.setBounds(608, 40, 100, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(DTPTgl);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel8);
@@ -887,6 +890,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         ChkJln.setBounds(361, 40, 22, 23);
 
         label21.setText("Depo :");
+        label21.setLabelFor(kdgudang);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label21);
@@ -923,18 +927,21 @@ public final class DlgCariObat extends javax.swing.JDialog {
         BtnGudang.setBounds(657, 70, 28, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(LblNoRawat);
         jLabel10.setName("jLabel10"); // NOI18N
         jLabel10.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel10);
         jLabel10.setBounds(4, 10, 65, 23);
 
         jLabel11.setText("No.RM :");
+        jLabel11.setLabelFor(TNoRM);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel11);
         jLabel11.setBounds(188, 10, 65, 23);
 
         jLabel12.setText("Nama Pasien :");
+        jLabel12.setLabelFor(TPasien);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel12);
@@ -959,6 +966,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         LblNoRawat.setBounds(72, 10, 123, 23);
 
         jLabel9.setText("Berikan obat kronis selanjutnya pada :");
+        jLabel9.setLabelFor(DTPObatKronisSelanjutnya);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(45, 23));
         FormInput.add(jLabel9);

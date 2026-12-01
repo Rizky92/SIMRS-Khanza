@@ -5453,6 +5453,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel21.setText("Kamar :");
+        jLabel21.setLabelFor(BangsalCari);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass11.add(jLabel21);
@@ -5484,6 +5485,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         panelGlass11.add(btnBangsalCari);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel6);
@@ -5671,6 +5673,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel5.setText("No. Rawat :");
+        jLabel5.setLabelFor(TNoRwCari);
         jLabel5.setName("jLabel5"); // NOI18N
         jLabel5.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass9.add(jLabel5);
@@ -5696,6 +5699,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         panelGlass9.add(TPasienCari);
 
         jLabel37.setText("Stts.Bayar :");
+        jLabel37.setLabelFor(cmbStatusBayar);
         jLabel37.setName("jLabel37"); // NOI18N
         jLabel37.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel37);

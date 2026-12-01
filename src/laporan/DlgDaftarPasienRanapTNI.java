@@ -148,6 +148,7 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi1.add(label11);
@@ -287,6 +288,7 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Satuan :");
+        label17.setLabelFor(Satuan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label17);
@@ -312,6 +314,7 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
         BtnSeek2.setBounds(277, 10, 28, 23);
 
         label20.setText("Golongan :");
+        label20.setLabelFor(Golongan);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label20);
@@ -337,6 +340,7 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
         BtnSeek4.setBounds(277, 40, 28, 23);
 
         label21.setText("Jabatan :");
+        label21.setLabelFor(Jabatan);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label21);
@@ -362,6 +366,7 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
         BtnSeek5.setBounds(602, 10, 28, 23);
 
         label22.setText("Pangkat :");
+        label22.setLabelFor(Pangkat);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label22);

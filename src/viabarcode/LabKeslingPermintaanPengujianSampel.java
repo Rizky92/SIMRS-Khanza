@@ -441,6 +441,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         AlamatPelanggan.setBounds(408, 70, 242, 23);
 
         jLabel9.setText("Sampel Diterima :");
+        jLabel9.setLabelFor(KdPetugas);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 100, 23);
@@ -514,11 +515,13 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         BtnPetugas.setBounds(413, 10, 28, 23);
 
         jLabel15.setText("Waktu Diterima :");
+        jLabel15.setLabelFor(WaktuDiterima);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(0, 40, 100, 23);
 
         jLabel4.setText("No.Permintaan :");
+        jLabel4.setLabelFor(TNoPermintaan);
         jLabel4.setName("jLabel4"); // NOI18N
         PanelInput.add(jLabel4);
         jLabel4.setBounds(446, 40, 100, 23);
@@ -542,6 +545,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         LokasiSampling.setBounds(104, 100, 230, 23);
 
         jLabel5.setText("Lokasi Sampling :");
+        jLabel5.setLabelFor(LokasiSampling);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(0, 100, 100, 23);
@@ -556,6 +560,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         DeskripsiSampling.setBounds(450, 100, 230, 23);
 
         jLabel6.setText("Deskripsi Sampel :");
+        jLabel6.setLabelFor(DeskripsiSampling);
         jLabel6.setName("jLabel6"); // NOI18N
         PanelInput.add(jLabel6);
         jLabel6.setBounds(341, 100, 105, 23);
@@ -578,11 +583,13 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         btnPelanggan.setBounds(652, 70, 28, 23);
 
         jLabel7.setText("Pelanggan :");
+        jLabel7.setLabelFor(KodePelanggan);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 70, 100, 23);
 
         jLabel16.setText("Waktu Sampling :");
+        jLabel16.setLabelFor(WaktuSampling);
         jLabel16.setName("jLabel16"); // NOI18N
         PanelInput.add(jLabel16);
         jLabel16.setBounds(446, 10, 100, 23);
@@ -595,6 +602,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         WaktuSampling.setBounds(550, 10, 130, 23);
 
         jLabel8.setText("Jenis Sampel :");
+        jLabel8.setLabelFor(JenisSampel);
         jLabel8.setName("jLabel8"); // NOI18N
         PanelInput.add(jLabel8);
         jLabel8.setBounds(0, 130, 100, 23);
@@ -618,11 +626,13 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         JmlSampel.setBounds(330, 130, 59, 23);
 
         jLabel11.setText("Jml Sampel :");
+        jLabel11.setLabelFor(JmlSampel);
         jLabel11.setName("jLabel11"); // NOI18N
         PanelInput.add(jLabel11);
         jLabel11.setBounds(246, 130, 80, 23);
 
         jLabel12.setText("Volume Sampel :");
+        jLabel12.setLabelFor(VolumeSampel);
         jLabel12.setName("jLabel12"); // NOI18N
         PanelInput.add(jLabel12);
         jLabel12.setBounds(0, 160, 100, 23);
@@ -646,6 +656,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         WadahSampel.setBounds(268, 160, 130, 23);
 
         jLabel13.setText("Wadah :");
+        jLabel13.setLabelFor(WadahSampel);
         jLabel13.setName("jLabel13"); // NOI18N
         PanelInput.add(jLabel13);
         jLabel13.setBounds(204, 160, 60, 23);
@@ -660,11 +671,13 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         KondisiWadah.setBounds(500, 160, 180, 23);
 
         jLabel14.setText("Kondisi Wadah :");
+        jLabel14.setLabelFor(KondisiWadah);
         jLabel14.setName("jLabel14"); // NOI18N
         PanelInput.add(jLabel14);
         jLabel14.setBounds(406, 160, 90, 23);
 
         jLabel17.setText("Sampling Dilakukan Oleh :");
+        jLabel17.setLabelFor(DisamplingOleh);
         jLabel17.setName("jLabel17"); // NOI18N
         PanelInput.add(jLabel17);
         jLabel17.setBounds(396, 130, 140, 23);
@@ -679,6 +692,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         DisamplingOleh.setBounds(540, 130, 140, 23);
 
         jLabel18.setText("Kode Sampel :");
+        jLabel18.setLabelFor(KodeSampel);
         jLabel18.setName("jLabel18"); // NOI18N
         PanelInput.add(jLabel18);
         jLabel18.setBounds(0, 190, 100, 23);
@@ -741,6 +755,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel19.setText("Kategori Parameter :");
+        jLabel19.setLabelFor(KategoriParameter);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(110, 23));
         panelisi5.add(jLabel19);
@@ -751,6 +766,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
         panelisi5.add(KategoriParameter);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCariPeriksa);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi5.add(label10);

@@ -327,6 +327,9 @@
                         <Component class="widget.Label" name="label14">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pengkaji 1 :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KdPetugas"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label14" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -416,6 +419,9 @@
                         <Component class="widget.Label" name="jLabel10">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="No.Rawat :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TNoRw"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel10" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -427,6 +433,9 @@
                         <Component class="widget.Label" name="label11">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Tanggal :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TglAsuhan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label11" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -441,6 +450,9 @@
                         <Component class="widget.Label" name="jLabel11">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="J.K. :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Jk"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel11" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -452,6 +464,9 @@
                         <Component class="widget.Label" name="jLabel36">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Cara Masuk :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="CaraMasuk"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel36" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -559,6 +574,9 @@
                         <Component class="widget.Label" name="label15">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pengkaji 2 :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KdPetugas2"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label15" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -573,6 +591,9 @@
                         <Component class="widget.Label" name="label16">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="DPJP :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KdDokter"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label16" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -684,6 +705,9 @@
                         <Component class="widget.Label" name="jLabel41">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Asal Pasien :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AsalPasien"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel41" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1099,6 +1123,9 @@
                         <Component class="widget.Label" name="label17">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Deperoleh Dari :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="DiperolehDari"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label17" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -1127,6 +1154,9 @@
                         <Component class="widget.Label" name="label18">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Hubungan Dengan Pasien :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="HubunganDenganPasien"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label18" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -1234,6 +1264,9 @@
                         <Component class="widget.Label" name="jLabel101">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="G"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PrenatalG"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel101" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1259,6 +1292,9 @@
                         <Component class="widget.Label" name="jLabel102">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="P"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PrenatalP"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel102" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1284,6 +1320,9 @@
                         <Component class="widget.Label" name="jLabel103">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="A"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PrenatalA"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel103" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1309,6 +1348,9 @@
                         <Component class="widget.Label" name="jLabel104">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="UK"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PrenatalUK"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel104" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1334,6 +1376,9 @@
                         <Component class="widget.Label" name="jLabel42">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Riwayat Penyakit Ibu :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="RiwayatPenyakitIbu"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel42" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1489,6 +1534,9 @@
                         <Component class="widget.Label" name="jLabel44">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Status Gizi Ibu :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="StatusGiziIbu"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel44" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1543,6 +1591,9 @@
                         <Component class="widget.Label" name="jLabel105">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="G"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="IntranatalG"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel105" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1568,6 +1619,9 @@
                         <Component class="widget.Label" name="jLabel106">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="P"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="IntranatalP"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel106" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1593,6 +1647,9 @@
                         <Component class="widget.Label" name="jLabel107">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="A"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="IntranatalA"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel107" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1629,6 +1686,9 @@
                         <Component class="widget.Label" name="label19">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Tgl.Lahir :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TglLahir"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label19" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -1643,6 +1703,9 @@
                         <Component class="widget.Label" name="label20">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kondisi Saat Lahir :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KondisiSaatLahir"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label20" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -1672,6 +1735,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Cara Persalinan"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="CaraPersalinan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel46" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1730,6 +1796,9 @@
                         <Component class="widget.Label" name="jLabel108">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="APGAR :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ApgarScore"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel108" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1755,6 +1824,9 @@
                         <Component class="widget.Label" name="label21">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Minor :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="RisikoInfeksiMinor"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label21" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -1828,6 +1900,9 @@
                         <Component class="widget.Label" name="jLabel50">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Tali Pusat :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TaliPusat"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel50" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1870,6 +1945,9 @@
                         <Component class="widget.Label" name="jLabel109">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="BB"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AntoBB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel109" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1907,6 +1985,9 @@
                         <Component class="widget.Label" name="jLabel111">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="PB"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AntoPB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel111" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -1944,6 +2025,9 @@
                         <Component class="widget.Label" name="jLabel113">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="LK"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AntoLK"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel113" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2007,6 +2091,9 @@
                         <Component class="widget.Label" name="jLabel116">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="LD"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AntoLD"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel116" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2018,6 +2105,9 @@
                         <Component class="widget.Label" name="jLabel117">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="LP"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="AntoLP"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel117" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2167,6 +2257,9 @@
                         <Component class="widget.Label" name="label22">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Letak :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="IntranatalLetak"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label22" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2288,6 +2381,9 @@
                         <Component class="widget.Label" name="jLabel119">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Frekuensi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="NutrisiFrekuensi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel119" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2311,6 +2407,9 @@
                         <Component class="widget.Label" name="label23">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="BAK :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="EliminasiBAK"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label23" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2370,6 +2469,9 @@
                         <Component class="widget.Label" name="label24">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="BAB :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="EliminasiBAB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label24" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2510,6 +2612,9 @@
                         <Component class="widget.Label" name="label25">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ada, Reaksi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ReaksiAlergiObat"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label25" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2595,6 +2700,9 @@
                         <Component class="widget.Label" name="label26">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ada, Reaksi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ReaksiAlergiMakanan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label26" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2680,6 +2788,9 @@
                         <Component class="widget.Label" name="label27">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ada, Reaksi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ReaksiAlergiLainnya"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label27" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2709,6 +2820,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Riwayat Penyakit Keluarga"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="RiwayatPenyakitKeluarga"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel66" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2881,6 +2995,9 @@
                         <Component class="widget.Label" name="label28">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ada, Reaksi Tranfusi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ReaksiTranfusiDarah"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label28" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -2941,6 +3058,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Obat-obatan Diminum"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ObatobatanDiminum"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel73" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -2998,6 +3118,9 @@
                         <Component class="widget.Label" name="jLabel75">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Merokok :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Merokok"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel75" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3028,6 +3151,9 @@
                         <Component class="widget.Label" name="jLabel124">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ya :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="JumlahMerokok"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel124" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3133,6 +3259,9 @@
                         <Component class="widget.Label" name="jLabel78">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Alkohol :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Alkohol"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel78" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3163,6 +3292,9 @@
                         <Component class="widget.Label" name="jLabel127">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ya :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="JumlahAlkohol"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel127" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3247,6 +3379,9 @@
                         <Component class="widget.Label" name="jLabel130">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Keadaan Umum :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KeadaanUmum"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel130" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3279,6 +3414,9 @@
                         <Component class="widget.Label" name="jLabel28">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="GCS(E,V,M) :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikGCS"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel28" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3304,6 +3442,9 @@
                         <Component class="widget.Label" name="jLabel22">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="TD :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikTD"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel22" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3387,6 +3528,9 @@
                         <Component class="widget.Label" name="jLabel18">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Suhu :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikSuhu"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel18" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3461,6 +3605,9 @@
                         <Component class="widget.Label" name="jLabel26">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="RR :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikRR"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel26" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3498,6 +3645,9 @@
                         <Component class="widget.Label" name="jLabel29">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="SpO2 :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikSPO"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel29" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3535,6 +3685,9 @@
                         <Component class="widget.Label" name="jLabel12">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="BB :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikBB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel12" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3572,6 +3725,9 @@
                         <Component class="widget.Label" name="jLabel15">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="TB :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikTB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel15" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3635,6 +3791,9 @@
                         <Component class="widget.Label" name="jLabel83">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Down Score :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikDownScore"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel83" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3646,6 +3805,9 @@
                         <Component class="widget.Label" name="jLabel131">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="LK :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikLK"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel131" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3709,6 +3871,9 @@
                         <Component class="widget.Label" name="jLabel135">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="LP :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="FisikLP"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel135" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3769,6 +3934,9 @@
                         <Component class="widget.Label" name="jLabel133">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Golongan Darah Bayi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GDBayi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel133" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3806,6 +3974,9 @@
                         <Component class="widget.Label" name="jLabel137">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Golongan Darah Ibu :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GDIbu"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel137" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3843,6 +4014,9 @@
                         <Component class="widget.Label" name="jLabel138">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Golongan Darah Ayah :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GDAyah"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel138" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3893,6 +4067,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Gerak Bayi"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GerakBayi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel86" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3934,6 +4111,9 @@
                         <Component class="widget.Label" name="jLabel139">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kepala :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KepalaBayi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel139" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4001,6 +4181,9 @@
                         <Component class="widget.Label" name="jLabel140">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Ubun-ubun :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Ubunubun"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel140" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4084,6 +4267,9 @@
                         <Component class="widget.Label" name="jLabel141">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kejang :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Kejang"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel141" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4188,6 +4374,9 @@
                         <Component class="widget.Label" name="jLabel142">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Tangis Bayi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TangisBayi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel142" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4287,6 +4476,9 @@
                         <Component class="widget.Label" name="jLabel143">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Sirkulasi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Sirkulasi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel143" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4353,6 +4545,9 @@
                         <Component class="widget.Label" name="jLabel144">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pulsasi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Pulsasi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel144" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4391,6 +4586,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Pola Napas"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PolaNapas"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel98" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4437,6 +4635,9 @@
                         <Component class="widget.Label" name="jLabel145">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jenis Pernapasan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="JenisPernapasan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel145" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4504,6 +4705,9 @@
                         <Component class="widget.Label" name="jLabel146">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Retraksi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Retraksi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel146" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4558,6 +4762,9 @@
                         <Component class="widget.Label" name="jLabel148">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Merintih :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Merintih"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel148" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4610,6 +4817,9 @@
                         <Component class="widget.Label" name="jLabel149">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Suara Napas :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="SuaraNapas"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel149" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4692,6 +4902,9 @@
                         <Component class="widget.Label" name="jLabel153">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Lidah :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Lidah"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel153" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4794,6 +5007,9 @@
                         <Component class="widget.Label" name="jLabel156">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Abdomen :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Abdomen"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel156" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -4901,6 +5117,9 @@
                         <Component class="widget.Label" name="jLabel159">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Warna BAB :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GastroWarnaBAB"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel159" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5007,6 +5226,9 @@
                         <Component class="widget.Label" name="jLabel162">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Warna BAK :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GastroWarnaBAK"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel162" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5066,6 +5288,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="Posisi Mata "/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PosisiMata"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel164" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5107,6 +5332,9 @@
                         <Component class="widget.Label" name="jLabel166">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kelopak Mata :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KelopakMata"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel166" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5172,6 +5400,9 @@
                         <Component class="widget.Label" name="jLabel167">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Besar Pupil :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="BesarPupil"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel167" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5241,6 +5472,9 @@
                         <Component class="widget.Label" name="jLabel170">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Sklera :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Sklera"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel170" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5345,6 +5579,9 @@
                         <Component class="widget.Label" name="jLabel173">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Penciuman :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Penciuman"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel173" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5447,6 +5684,9 @@
                         <Component class="widget.Label" name="jLabel177">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Vernic Kaseosa :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="VernicKaseosa"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel177" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5500,6 +5740,9 @@
                         <Component class="widget.Label" name="jLabel178">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Turgor :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Turgor"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel178" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5582,6 +5825,9 @@
                         <Component class="widget.Label" name="jLabel181">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kulit :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Kulit"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel181" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5635,6 +5881,9 @@
                         <Component class="widget.Label" name="jLabel182">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kriteria Risiko Dekubitas :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="RisikoDekubitas"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel182" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5764,6 +6013,9 @@
                         <Component class="widget.Label" name="jLabel187">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Lengan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Lengan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel187" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -5870,6 +6122,9 @@
                         <Component class="widget.Label" name="jLabel190">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Garis Telapak Kaki :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GarisTelapakKaki"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel190" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6000,6 +6255,9 @@
                         <Component class="widget.Label" name="jLabel193">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Menerima Kondisi Bayi Saat Ini :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="MenerimaKondisiBayi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel193" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6030,6 +6288,9 @@
                         <Component class="widget.Label" name="jLabel194">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Gangguan Jiwa Di Masa Lalu :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="GangguanJiwa"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel194" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6104,6 +6365,9 @@
                         <Component class="widget.Label" name="jLabel196">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Masalah Pernikahan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="MasalahPernikahan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel196" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6164,6 +6428,9 @@
                         <Component class="widget.Label" name="jLabel197">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pekerjaan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Pekerjaan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel197" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6212,6 +6479,9 @@
                         <Component class="widget.Label" name="jLabel199">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Nilai-nilai Kepercayaan/Budaya Yang Perlu Diperhatikan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="NilaiKepercayaan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel199" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6293,6 +6563,9 @@
                         <Component class="widget.Label" name="jLabel208">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pendidikan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Pendidikan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel208" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6318,6 +6591,9 @@
                         <Component class="widget.Label" name="jLabel209">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Tinggal Bersama :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TinggalBersama"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel209" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6382,6 +6658,9 @@
                         <Component class="widget.Label" name="jLabel210">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Respon Emosi :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ResponEmosi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel210" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6454,6 +6733,9 @@
                         <Component class="widget.Label" name="jLabel212">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pembayaran :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="Pembayaran"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel212" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6548,6 +6830,9 @@
                         <Component class="widget.Label" name="jLabel217">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Kemampuan Baca &amp; Tulis :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KemampuanBacaTulis"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel217" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6579,6 +6864,9 @@
                         <Component class="widget.Label" name="jLabel218">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Butuh Penerjamah :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="ButuhPenerjemah"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel218" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6609,6 +6897,9 @@
                         <Component class="widget.Label" name="jLabel219">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ya :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="KeteranganButuhPenerjemah"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel219" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6676,6 +6967,9 @@
                         <Component class="widget.Label" name="jLabel222">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Jika Ya :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="HambatanBelajar"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel222" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6802,6 +7096,9 @@
                         <Component class="widget.Label" name="jLabel226">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Hambatan Bahasa Isyarat :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="HambatanBahasaIsyarat"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel226" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6813,6 +7110,9 @@
                         <Component class="widget.Label" name="jLabel227">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Cara Belajar Yang Disukai :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="CaraBelajarDisukai"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel227" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6914,6 +7214,9 @@
                         <Component class="widget.Label" name="jLabel231">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pemahaman Tentang Nutrisi/Diet :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PemahamanNutrisi"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel231" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -6986,6 +7289,9 @@
                         <Component class="widget.Label" name="jLabel234">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pemahaman Tentang Perawatan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PemahamanPerawatan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel234" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -7035,6 +7341,9 @@
                         <Component class="widget.Label" name="jLabel235">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pemahaman Tentang Pengobatan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="PemahamanPengobatan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel235" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -7533,6 +7842,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="6. Efek Obat Penenang/Operasi/Anastesi"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="SkalaResiko6"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel248" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -7578,6 +7890,9 @@
                           <Properties>
                             <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="text" type="java.lang.String" value="7. Penggunaan Obat"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="SkalaResiko7"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel249" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -8016,6 +8331,9 @@
                         <Component class="widget.Label" name="label29">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Perencanaan Pulang :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TanggalPulang"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="label29" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[70, 23]"/>
@@ -8053,6 +8371,9 @@
                         <Component class="widget.Label" name="jLabel261">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Lama Rawat Rata-rata :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="LamaRatarata"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel261" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -8181,6 +8502,9 @@
                         <Component class="widget.Label" name="jLabel266">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Transportasi Yang Digunakan :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TransportasiYangDigunakan"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel266" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -8365,6 +8689,9 @@
                     <Component class="widget.Label" name="jLabel19">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Tgl.Asuhan :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="DTPCari1"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="jLabel19" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[70, 23]"/>
@@ -8420,6 +8747,9 @@
                     <Component class="widget.Label" name="jLabel6">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Key Word :"/>
+                        <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                          <ComponentRef name="TCari"/>
+                        </Property>
                         <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
                         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                           <Dimension value="[80, 23]"/>
@@ -8559,6 +8889,9 @@
                         <Component class="widget.Label" name="jLabel34">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Pasien :"/>
+                            <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                              <ComponentRef name="TNoRM1"/>
+                            </Property>
                             <Property name="name" type="java.lang.String" value="jLabel34" noResource="true"/>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                               <Dimension value="[55, 23]"/>

@@ -203,6 +203,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(69, 23));
         panelisi1.add(label10);
@@ -330,6 +331,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label21.setText("Asal Stok :");
+        label21.setLabelFor(nmasal);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label21);
@@ -360,6 +362,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         BtnSeek4.setBounds(784, 10, 28, 23);
 
         label22.setText("Jenis :");
+        label22.setLabelFor(nmjns);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(40, 23));
         FormInput.add(label22);
@@ -385,6 +388,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         BtnJenis.setBounds(217, 40, 28, 23);
 
         label23.setText("Kategori :");
+        label23.setLabelFor(nmkategori);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label23);
@@ -410,6 +414,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         BtnKategori.setBounds(496, 40, 28, 23);
 
         label24.setText("Golongan :");
+        label24.setLabelFor(nmgolongan);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label24);
@@ -435,6 +440,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         BtnGolongan.setBounds(784, 40, 28, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(115, 23));
         FormInput.add(label11);
@@ -460,6 +466,7 @@ public class DlgProyeksiJual extends javax.swing.JDialog {
         Tgl2.setBounds(187, 10, 90, 23);
 
         label12.setText("Jns.Jual :");
+        label12.setLabelFor(Jenisjual);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label12);

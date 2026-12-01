@@ -484,6 +484,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -511,6 +512,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -598,6 +600,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -640,6 +643,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -685,6 +689,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -717,6 +722,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -741,6 +747,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanAwal1.setBounds(530, 90, 160, 23);
 
         jLabel92.setText("Nilai :");
+        jLabel92.setLabelFor(NilaiPertanyaanAwal1);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(685, 90, 50, 23);
@@ -761,11 +768,13 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanAwal2.setBounds(530, 120, 160, 23);
 
         jLabel69.setText("Nilai :");
+        jLabel69.setLabelFor(NilaiPertanyaanAwal2);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(685, 120, 50, 23);
 
         jLabel73.setText("Total Skor :");
+        jLabel73.setLabelFor(TotalHasil);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(665, 370, 70, 23);
@@ -807,6 +816,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanLanjutan1.setBounds(560, 170, 130, 23);
 
         jLabel70.setText("Nilai :");
+        jLabel70.setLabelFor(NilaiPertanyaanLanjutan1);
         jLabel70.setName("jLabel70"); // NOI18N
         FormInput.add(jLabel70);
         jLabel70.setBounds(685, 170, 50, 23);
@@ -819,6 +829,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         NilaiPertanyaanLanjutan1.setBounds(739, 170, 50, 23);
 
         jLabel71.setText("Nilai :");
+        jLabel71.setLabelFor(NilaiPertanyaanLanjutan2);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(685, 200, 50, 23);
@@ -964,6 +975,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanLanjutan3.setBounds(560, 230, 130, 23);
 
         jLabel72.setText("Nilai :");
+        jLabel72.setLabelFor(NilaiPertanyaanLanjutan3);
         jLabel72.setName("jLabel72"); // NOI18N
         FormInput.add(jLabel72);
         jLabel72.setBounds(685, 230, 50, 23);
@@ -1003,6 +1015,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanLanjutan4.setBounds(560, 260, 130, 23);
 
         jLabel74.setText("Nilai :");
+        jLabel74.setLabelFor(NilaiPertanyaanLanjutan4);
         jLabel74.setName("jLabel74"); // NOI18N
         FormInput.add(jLabel74);
         jLabel74.setBounds(685, 260, 50, 23);
@@ -1042,6 +1055,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanLanjutan5.setBounds(560, 290, 130, 23);
 
         jLabel89.setText("Nilai :");
+        jLabel89.setLabelFor(NilaiPertanyaanLanjutan5);
         jLabel89.setName("jLabel89"); // NOI18N
         FormInput.add(jLabel89);
         jLabel89.setBounds(685, 290, 50, 23);
@@ -1075,6 +1089,7 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
         PertanyaanLanjutan6.setBounds(560, 320, 130, 23);
 
         jLabel91.setText("Nilai :");
+        jLabel91.setLabelFor(NilaiPertanyaanLanjutan6);
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
         jLabel91.setBounds(685, 320, 50, 23);

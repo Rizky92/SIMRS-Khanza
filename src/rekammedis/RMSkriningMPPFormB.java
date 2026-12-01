@@ -356,6 +356,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -383,6 +384,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -438,6 +440,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Tanggal Lahir :");
+        jLabel3.setLabelFor(TglLahir);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 85, 23);
@@ -453,6 +456,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         AlamatLengkap.setBounds(440, 40, 295, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 85, 23);
@@ -492,6 +496,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         TglLahir.setBounds(89, 40, 100, 23);
 
         jLabel10.setText("J.K. :");
+        jLabel10.setLabelFor(Jk);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(208, 40, 30, 23);
@@ -502,11 +507,13 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         Jk.setBounds(242, 40, 111, 23);
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(AlamatLengkap);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(366, 40, 70, 23);
 
         label14.setText("Petugas :");
+        label14.setLabelFor(KdPetugas);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -548,6 +555,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         BtnPetugas.setBounds(440, 70, 28, 23);
 
         label11.setText("Tanggal Catatan :");
+        label11.setLabelFor(TglImplementasi);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -567,6 +575,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         TglImplementasi.setBounds(595, 70, 140, 23);
 
         jLabel40.setText("Masalah :");
+        jLabel40.setLabelFor(TMasalah);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 100, 85, 23);
@@ -589,6 +598,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         scrollPane5.setBounds(89, 100, 646, 43);
 
         jLabel41.setText("Tindak Lanjut :");
+        jLabel41.setLabelFor(TTinjut);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(0, 150, 85, 23);
@@ -611,6 +621,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         scrollPane6.setBounds(89, 150, 646, 43);
 
         jLabel42.setText("Evaluasi :");
+        jLabel42.setLabelFor(TEvaluasi);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(0, 200, 85, 23);

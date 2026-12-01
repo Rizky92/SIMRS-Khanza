@@ -2260,6 +2260,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(Carialamat);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(58, 23));
         panelGlass9.add(jLabel11);
@@ -2321,6 +2322,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelGlass9.add(Tgl2);
 
         jLabel7.setText("Key Word :");
+        jLabel7.setLabelFor(TCari);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass9.add(jLabel7);
@@ -2352,6 +2354,7 @@ public class DlgPasien extends javax.swing.JDialog {
         panelGlass9.add(BtnCari);
 
         jLabel6.setText("Limit :");
+        jLabel6.setLabelFor(cmbHlm);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass9.add(jLabel6);
@@ -2390,11 +2393,13 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rekam Medis :");
+        jLabel3.setLabelFor(TNo);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(4, 12, 95, 23);
 
         jLabel4.setText("Nama Pasien :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(4, 42, 95, 23);
@@ -2428,6 +2433,7 @@ public class DlgPasien extends javax.swing.JDialog {
         TNm.setBounds(102, 42, 290, 23);
 
         jLabel8.setText("J.K. :");
+        jLabel8.setLabelFor(CmbJk);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(4, 72, 95, 23);
@@ -2443,11 +2449,13 @@ public class DlgPasien extends javax.swing.JDialog {
         CMbGd.setBounds(322, 72, 70, 23);
 
         jLabel9.setText("Gol. Darah :");
+        jLabel9.setLabelFor(CMbGd);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(247, 72, 72, 23);
 
         jLabel13.setText("Tmp/Tgl. Lahir :");
+        jLabel13.setLabelFor(TTmp);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(4, 102, 95, 23);
@@ -2469,6 +2477,7 @@ public class DlgPasien extends javax.swing.JDialog {
         DTPLahir.setBounds(292, 102, 100, 23);
 
         jLabel18.setText("Agama :");
+        jLabel18.setLabelFor(cmbAgama);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(402, 12, 90, 23);
@@ -2485,6 +2494,7 @@ public class DlgPasien extends javax.swing.JDialog {
         cmbAgama.setBounds(496, 12, 130, 23);
 
         jLabel19.setText("Stts. Nikah :");
+        jLabel19.setLabelFor(CmbStts);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(629, 12, 100, 23);
@@ -2501,11 +2511,13 @@ public class DlgPasien extends javax.swing.JDialog {
         CmbStts.setBounds(733, 12, 140, 23);
 
         jLabel20.setText("Alamat Pasien :");
+        jLabel20.setLabelFor(Alamat);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(402, 162, 90, 23);
 
         jLabel21.setText("No.Telp :");
+        jLabel21.setLabelFor(TTlp);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(402, 102, 90, 23);
@@ -2520,6 +2532,7 @@ public class DlgPasien extends javax.swing.JDialog {
         Pekerjaan.setBounds(496, 132, 150, 23);
 
         jLabel12.setText("Pekerjaan :");
+        jLabel12.setLabelFor(Pekerjaan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(402, 132, 90, 23);
@@ -2566,6 +2579,7 @@ public class DlgPasien extends javax.swing.JDialog {
         TNo.setBounds(102, 12, 160, 23);
 
         jLabel15.setText("No.KTP/SIM :");
+        jLabel15.setLabelFor(TKtp);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(659, 132, 80, 23);
@@ -2592,16 +2606,19 @@ public class DlgPasien extends javax.swing.JDialog {
         DTPDaftar.setBounds(753, 102, 93, 23);
 
         jLabel22.setText("Pertama Daftar :");
+        jLabel22.setLabelFor(DTPDaftar);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(649, 102, 100, 23);
 
         jLabel17.setText("Umur :");
+        jLabel17.setLabelFor(TUmurTh);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(4, 132, 95, 23);
 
         jLabel23.setText("Pendidikan :");
+        jLabel23.setLabelFor(CMbPnd);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(247, 132, 72, 23);
@@ -2626,6 +2643,7 @@ public class DlgPasien extends javax.swing.JDialog {
         Saudara.setBounds(102, 222, 290, 23);
 
         jLabel24.setText("Askes/Asuransi :");
+        jLabel24.setLabelFor(Kdpnj);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(402, 42, 90, 23);
@@ -2768,6 +2786,7 @@ public class DlgPasien extends javax.swing.JDialog {
         ChkDaftar.setBounds(850, 102, 23, 23);
 
         jLabel14.setText("Nama Ibu :");
+        jLabel14.setLabelFor(NmIbu);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(4, 162, 95, 23);
@@ -2782,11 +2801,13 @@ public class DlgPasien extends javax.swing.JDialog {
         NmIbu.setBounds(102, 162, 290, 23);
 
         jLabel16.setText("Png. Jawab :");
+        jLabel16.setLabelFor(CmbKeluarga);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(4, 192, 95, 23);
 
         jLabel25.setText("Nama P.J. :");
+        jLabel25.setLabelFor(Saudara);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(4, 222, 95, 23);
@@ -2801,11 +2822,13 @@ public class DlgPasien extends javax.swing.JDialog {
         PekerjaanPj.setBounds(102, 252, 290, 23);
 
         jLabel26.setText("Pekerjaan P.J. :");
+        jLabel26.setLabelFor(PekerjaanPj);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(4, 252, 95, 23);
 
         jLabel27.setText("Alamat P.J. :");
+        jLabel27.setLabelFor(AlamatPj);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(402, 252, 90, 23);
@@ -2927,6 +2950,7 @@ public class DlgPasien extends javax.swing.JDialog {
         KelurahanPj.setBounds(496, 282, 152, 23);
 
         jLabel28.setText("No.Peserta :");
+        jLabel28.setLabelFor(TNoPeserta);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(392, 72, 100, 23);
@@ -2965,6 +2989,7 @@ public class DlgPasien extends javax.swing.JDialog {
         TUmurTh.setBounds(102, 132, 35, 23);
 
         jLabel31.setText("Th");
+        jLabel31.setLabelFor(TUmurBl);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(131, 132, 20, 23);
@@ -2979,6 +3004,7 @@ public class DlgPasien extends javax.swing.JDialog {
         TUmurBl.setBounds(153, 132, 35, 23);
 
         jLabel29.setText("Bl");
+        jLabel29.setLabelFor(TUmurHr);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(178, 132, 20, 23);
@@ -2998,6 +3024,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel30.setBounds(229, 132, 20, 23);
 
         jLabel32.setText("Suku/Bangsa :");
+        jLabel32.setLabelFor(nmsukubangsa);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(4, 282, 95, 23);
@@ -3047,11 +3074,13 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnBahasa.setBounds(364, 312, 28, 23);
 
         jLabel36.setText("Bahasa Dipakai :");
+        jLabel36.setLabelFor(nmbahasa);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(4, 312, 95, 23);
 
         jLabel37.setText("Instansi Pasien :");
+        jLabel37.setLabelFor(nmperusahaan);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(402, 342, 90, 23);
@@ -3090,6 +3119,7 @@ public class DlgPasien extends javax.swing.JDialog {
         chkTNI.setBounds(4, 377, 95, 23);
 
         LabelGolonganTNI.setText("Golongan :");
+        LabelGolonganTNI.setLabelFor(nmgolongantni);
         LabelGolonganTNI.setName("LabelGolonganTNI"); // NOI18N
         FormInput.add(LabelGolonganTNI);
         LabelGolonganTNI.setBounds(4, 402, 103, 23);
@@ -3131,11 +3161,13 @@ public class DlgPasien extends javax.swing.JDialog {
         nmsatuantni.setBounds(111, 432, 250, 23);
 
         LabelSatuanTNI.setText("Kesatuan :");
+        LabelSatuanTNI.setLabelFor(nmsatuantni);
         LabelSatuanTNI.setName("LabelSatuanTNI"); // NOI18N
         FormInput.add(LabelSatuanTNI);
         LabelSatuanTNI.setBounds(4, 432, 103, 23);
 
         LabelPangkatTNI.setText("Pangkat :");
+        LabelPangkatTNI.setLabelFor(nmpangkattni);
         LabelPangkatTNI.setName("LabelPangkatTNI"); // NOI18N
         FormInput.add(LabelPangkatTNI);
         LabelPangkatTNI.setBounds(4, 462, 103, 23);
@@ -3159,6 +3191,7 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnPangkatTNI.setBounds(364, 462, 28, 23);
 
         LabelJabatanTNI.setText("Jabatan :");
+        LabelJabatanTNI.setLabelFor(nmjabatantni);
         LabelJabatanTNI.setName("LabelJabatanTNI"); // NOI18N
         FormInput.add(LabelJabatanTNI);
         LabelJabatanTNI.setBounds(4, 492, 103, 23);
@@ -3193,6 +3226,7 @@ public class DlgPasien extends javax.swing.JDialog {
         chkPolri.setBounds(425, 377, 130, 23);
 
         LabelGolonganPolri.setText("Golongan :");
+        LabelGolonganPolri.setLabelFor(nmgolonganpolri);
         LabelGolonganPolri.setName("LabelGolonganPolri"); // NOI18N
         FormInput.add(LabelGolonganPolri);
         LabelGolonganPolri.setBounds(433, 402, 133, 23);
@@ -3234,11 +3268,13 @@ public class DlgPasien extends javax.swing.JDialog {
         nmsatuanpolri.setBounds(570, 432, 273, 23);
 
         LabelSatuanPolri.setText("Kesatuan :");
+        LabelSatuanPolri.setLabelFor(nmsatuanpolri);
         LabelSatuanPolri.setName("LabelSatuanPolri"); // NOI18N
         FormInput.add(LabelSatuanPolri);
         LabelSatuanPolri.setBounds(433, 432, 133, 23);
 
         LabelPangkatPolri.setText("Pangkat :");
+        LabelPangkatPolri.setLabelFor(nmpangkatpolri);
         LabelPangkatPolri.setName("LabelPangkatPolri"); // NOI18N
         FormInput.add(LabelPangkatPolri);
         LabelPangkatPolri.setBounds(433, 462, 133, 23);
@@ -3280,6 +3316,7 @@ public class DlgPasien extends javax.swing.JDialog {
         nmjabatanpolri.setBounds(570, 492, 273, 23);
 
         LabelJabatanPolri.setText("Jabatan :");
+        LabelJabatanPolri.setLabelFor(nmjabatanpolri);
         LabelJabatanPolri.setName("LabelJabatanPolri"); // NOI18N
         FormInput.add(LabelJabatanPolri);
         LabelJabatanPolri.setBounds(433, 492, 133, 23);
@@ -3349,6 +3386,7 @@ public class DlgPasien extends javax.swing.JDialog {
         btnPropinsiPj.setBounds(845, 312, 28, 23);
 
         jLabel38.setText("Cacat Fisik :");
+        jLabel38.setLabelFor(nmcacat);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(4, 342, 95, 23);
@@ -3376,6 +3414,7 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnCacat.setBounds(364, 342, 28, 23);
 
         jLabel39.setText("Email :");
+        jLabel39.setLabelFor(EMail);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(648, 72, 60, 23);
@@ -3390,6 +3429,7 @@ public class DlgPasien extends javax.swing.JDialog {
         EMail.setBounds(712, 72, 161, 23);
 
         jLabel40.setText("NIP/NRP :");
+        jLabel40.setLabelFor(NIP);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(679, 342, 70, 23);

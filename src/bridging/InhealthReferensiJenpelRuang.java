@@ -337,6 +337,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -407,6 +408,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Tarif : Rp");
+        jLabel4.setLabelFor(Tarif);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(295, 40, 90, 23);
@@ -422,6 +424,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
         Tarif.setBounds(390, 40, 130, 23);
 
         jLabel12.setText("Kamar :");
+        jLabel12.setLabelFor(kdkamar);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass7.add(jLabel12);
         jLabel12.setBounds(1, 10, 75, 23);
@@ -463,6 +466,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
         BtnKamar.setBounds(492, 10, 28, 23);
 
         jLabel3.setText("Ruang :");
+        jLabel3.setLabelFor(NmJenisPelayanan);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 70, 75, 23);
@@ -491,6 +495,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
         NmJenisPelayanan.setBounds(79, 70, 441, 23);
 
         jLabel5.setText("Kode Jenis :");
+        jLabel5.setLabelFor(KdJenisPelayanan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(1, 40, 75, 23);

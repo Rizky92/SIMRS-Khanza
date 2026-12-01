@@ -108,6 +108,9 @@
             <Component class="widget.Label" name="jLabel4">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Jam Minimal Dihitung di Kamar :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="Jam"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel4" noResource="true"/>
               </Properties>
               <Constraints>
@@ -144,6 +147,9 @@
             <Component class="widget.Label" name="jLabel6">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Fee Perujuk Ranap : Rp"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="fee"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
               </Properties>
               <Constraints>
@@ -177,6 +183,9 @@
             <Component class="widget.Label" name="jLabel7">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Hitung Hari dari Awal Masuk :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbYes"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel7" noResource="true"/>
               </Properties>
               <Constraints>
@@ -201,6 +210,9 @@
             <Component class="widget.Label" name="jLabel8">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Aktifkan Diagnosa Akhir :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbYes2"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel8" noResource="true"/>
               </Properties>
               <Constraints>
@@ -234,6 +246,9 @@
             <Component class="widget.Label" name="jLabel9">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Biaya Ranap Gabung Bayi :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="Bayi"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel9" noResource="true"/>
               </Properties>
               <Constraints>
@@ -270,6 +285,9 @@
             <Component class="widget.Label" name="jLabel11">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Aktifkan Hapus Data Salah :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbYes3"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel11" noResource="true"/>
               </Properties>
               <Constraints>
@@ -325,6 +343,9 @@
             <Component class="widget.Label" name="jLabel12">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Aktifkan Kamar Inap di Ralan :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbYes4"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel12" noResource="true"/>
               </Properties>
               <Constraints>
@@ -336,6 +357,9 @@
             <Component class="widget.Label" name="jLabel13">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Ijinkan User Merubah Status Kamar :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbYes5"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel13" noResource="true"/>
               </Properties>
               <Constraints>

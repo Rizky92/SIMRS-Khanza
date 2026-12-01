@@ -415,12 +415,14 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label34.setText("No.Faktur :");
+        label34.setLabelFor(NoFaktur);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label34);
         label34.setBounds(0, 10, 70, 23);
 
         label32.setText("Tgl.Bayar :");
+        label32.setLabelFor(TglBayar);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
@@ -437,6 +439,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         NoFaktur.setBounds(74, 10, 191, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -457,6 +460,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         NoBukti.setBounds(610, 40, 100, 23);
 
         label35.setText("Bayar :");
+        label35.setLabelFor(BesarBayar);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label35);
@@ -473,6 +477,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         BesarBayar.setBounds(74, 70, 94, 23);
 
         label16.setText("Petugas :");
+        label16.setLabelFor(nip);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label16);
@@ -528,6 +533,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         BtnPetugas.setBounds(682, 10, 28, 23);
 
         jLabel10.setText("Akun Bayar :");
+        jLabel10.setLabelFor(AkunBayar);
         jLabel10.setName("jLabel10"); // NOI18N
         panelisi4.add(jLabel10);
         jLabel10.setBounds(294, 70, 90, 23);
@@ -556,6 +562,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         Keterangan.setBounds(388, 40, 160, 23);
 
         label39.setText("No.Bukti :");
+        label39.setLabelFor(NoBukti);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label39);
@@ -586,6 +593,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);
@@ -739,6 +747,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label33.setText("Tgl.Bayar :");
+        label33.setLabelFor(TglCari1);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi5.add(label33);
@@ -770,6 +779,7 @@ public final class KeuanganBayarPemesananAset extends javax.swing.JDialog {
         panelisi5.add(TglCari2);
 
         label19.setText("Supplier :");
+        label19.setLabelFor(kdsup);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(95, 23));
         panelisi5.add(label19);

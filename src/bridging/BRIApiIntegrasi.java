@@ -177,6 +177,7 @@ public class BRIApiIntegrasi extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Akun Rekening :");
+        jLabel3.setLabelFor(kdrek);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 10, 100, 23);
@@ -214,6 +215,7 @@ public class BRIApiIntegrasi extends javax.swing.JDialog {
         BtnPenjab.setBounds(490, 10, 28, 23);
 
         jLabel4.setText("Consumer Key :");
+        jLabel4.setLabelFor(ConsumerKey);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(1, 42, 100, 23);
@@ -237,11 +239,13 @@ public class BRIApiIntegrasi extends javax.swing.JDialog {
         ConsumerSecret.setBounds(368, 42, 150, 23);
 
         jLabel5.setText("Consumer Secret :");
+        jLabel5.setLabelFor(ConsumerSecret);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(255, 42, 110, 23);
 
         jLabel6.setText("Institution Code :");
+        jLabel6.setLabelFor(InstitutionCode);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass7.add(jLabel6);
         jLabel6.setBounds(1, 72, 100, 23);
@@ -256,6 +260,7 @@ public class BRIApiIntegrasi extends javax.swing.JDialog {
         InstitutionCode.setBounds(104, 72, 150, 23);
 
         jLabel7.setText("BRIVA No :");
+        jLabel7.setLabelFor(BrivaNo);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass7.add(jLabel7);
         jLabel7.setBounds(255, 72, 110, 23);
@@ -270,6 +275,7 @@ public class BRIApiIntegrasi extends javax.swing.JDialog {
         BrivaNo.setBounds(368, 72, 150, 23);
 
         jLabel8.setText("URL API :");
+        jLabel8.setLabelFor(UrlApi);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(1, 102, 100, 23);

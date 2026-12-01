@@ -124,6 +124,7 @@ public final class BPJSReferensiPoli extends widget.Dialog {
         panelGlass6.add(BtnKeluar);
 
         jLabel16.setText("Key word :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(110, 36));
         panelGlass6.add(jLabel16);

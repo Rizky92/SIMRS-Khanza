@@ -53,6 +53,7 @@ public class RMFotoPasienSMC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 65, 23);

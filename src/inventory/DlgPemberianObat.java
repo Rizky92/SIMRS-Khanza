@@ -448,6 +448,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel14.setText("Tgl.Beri :");
+        jLabel14.setLabelFor(DTPCari1);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(58, 23));
         panelGlass9.add(jLabel14);
@@ -474,6 +475,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel16.setText("No.RM :");
+        jLabel16.setLabelFor(TCariPasien);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass9.add(jLabel16);
@@ -513,6 +515,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -557,6 +560,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(-2, 12, 80, 23);
@@ -582,6 +586,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         TPasien.setBounds(403, 12, 425, 23);
 
         jLabel7.setText("Tgl.Beri :");
+        jLabel7.setLabelFor(DTPBeri);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(-2, 42, 80, 23);
@@ -601,6 +606,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         DTPBeri.setBounds(81, 42, 100, 23);
 
         jLabel13.setText("Obt/Alkes :");
+        jLabel13.setLabelFor(TKdOb);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(-2, 72, 80, 23);
@@ -632,6 +638,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         TNmOb.setBounds(173, 72, 288, 23);
 
         jLabel11.setText("Jam :");
+        jLabel11.setLabelFor(cmbJam);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(215, 42, 40, 23);
@@ -672,6 +679,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
         TBiayaObat.setBounds(710, 72, 118, 23);
 
         jLabel17.setText("Harga : Rp.");
+        jLabel17.setLabelFor(TBiayaObat);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(637, 72, 70, 23);

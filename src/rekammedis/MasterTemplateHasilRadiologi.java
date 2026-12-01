@@ -141,6 +141,7 @@ public class MasterTemplateHasilRadiologi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("No.Template :");
+        label12.setLabelFor(Kd);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -157,6 +158,7 @@ public class MasterTemplateHasilRadiologi extends javax.swing.JDialog {
         Kd.setBounds(89, 10, 80, 23);
 
         label18.setText("Nama Pemeriksaan :");
+        label18.setLabelFor(Nm);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label18);
@@ -242,6 +244,7 @@ public class MasterTemplateHasilRadiologi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(label9);

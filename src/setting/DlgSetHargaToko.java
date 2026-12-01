@@ -151,6 +151,7 @@ public class DlgSetHargaToko extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Keuntungan Jual Distributor (%) :");
+        jLabel3.setLabelFor(Distributor);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 10, 177, 23);
@@ -165,6 +166,7 @@ public class DlgSetHargaToko extends javax.swing.JDialog {
         Distributor.setBounds(181, 10, 40, 23);
 
         jLabel4.setText("Keuntungan Jual Grosir (%) :");
+        jLabel4.setLabelFor(Grosir);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(225, 10, 150, 23);
@@ -179,6 +181,7 @@ public class DlgSetHargaToko extends javax.swing.JDialog {
         Grosir.setBounds(379, 10, 40, 23);
 
         jLabel5.setText("Keuntungan Jual Retail (%) :");
+        jLabel5.setLabelFor(Retail);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(423, 10, 150, 23);

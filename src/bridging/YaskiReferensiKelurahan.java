@@ -137,6 +137,7 @@ public final class YaskiReferensiKelurahan extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel16.setText("Kelurahan :");
+        jLabel16.setLabelFor(Kabupaten);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel16);
@@ -168,6 +169,7 @@ public final class YaskiReferensiKelurahan extends javax.swing.JDialog {
         panelGlass6.add(BtnCari);
 
         jLabel19.setText("Kecamatan :");
+        jLabel19.setLabelFor(KdKec);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel19);

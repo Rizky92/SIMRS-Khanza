@@ -535,6 +535,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Kejadian :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -562,6 +563,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -623,6 +625,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 100, 23);
@@ -670,6 +673,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         TNoRM.setBounds(247, 10, 112, 23);
 
         jLabel16.setText("Kejadian :");
+        jLabel16.setLabelFor(Kejadian);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -685,6 +689,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Lokasi.setBounds(465, 70, 320, 23);
 
         jLabel23.setText("Lokasi :");
+        jLabel23.setLabelFor(Lokasi);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(401, 70, 60, 23);
@@ -729,6 +734,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         ChkKejadian.setBounds(392, 40, 23, 23);
 
         jLabel17.setText("Lapor :");
+        jLabel17.setLabelFor(Lapor);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel17);
@@ -787,6 +793,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         ChkLapor.setBounds(762, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 70, 100, 23);
@@ -819,6 +826,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         btnPetugas.setBounds(362, 70, 28, 23);
 
         jLabel24.setText("Unit Terkait :");
+        jLabel24.setLabelFor(UnitTerkait);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 130, 100, 23);
@@ -833,6 +841,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         UnitTerkait.setBounds(104, 130, 280, 23);
 
         jLabel25.setText("Akibat :");
+        jLabel25.setLabelFor(Akibat);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(390, 160, 91, 23);
@@ -874,6 +883,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         KodeInsiden.setBounds(104, 100, 70, 23);
 
         jLabel20.setText("Insiden :");
+        jLabel20.setLabelFor(KodeInsiden);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 100, 100, 23);
@@ -889,6 +899,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Jenis.setBounds(527, 100, 90, 23);
 
         jLabel26.setText("Identifikasi :");
+        jLabel26.setLabelFor(Identifikasi);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 190, 100, 23);
@@ -903,6 +914,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Tindakan.setBounds(104, 160, 280, 23);
 
         jLabel27.setText("Tindakan Insiden :");
+        jLabel27.setLabelFor(Tindakan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 160, 100, 23);
@@ -917,6 +929,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Identifikasi.setBounds(104, 190, 280, 23);
 
         jLabel28.setText("Tindak Lanjut :");
+        jLabel28.setLabelFor(TindakLanjut);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(390, 190, 91, 23);
@@ -940,6 +953,7 @@ public final class DlgDataInsidenKeselamatan extends javax.swing.JDialog {
         Kronologis.setBounds(485, 130, 300, 23);
 
         jLabel29.setText("Kronologis :");
+        jLabel29.setLabelFor(Kronologis);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(390, 130, 91, 23);

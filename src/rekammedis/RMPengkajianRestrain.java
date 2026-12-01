@@ -488,6 +488,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -513,6 +514,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -594,6 +596,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -618,6 +621,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 111, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -641,6 +645,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 752, 1);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -659,6 +664,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         Tanggal.setBounds(74, 40, 140, 23);
 
         jLabel23.setText("Perawat/Petugas :");
+        jLabel23.setLabelFor(KdPetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(211, 40, 120, 23);
@@ -719,6 +725,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         ReflekaCahayaKanan.setBounds(124, 130, 60, 23);
 
         jLabel29.setText("Kanan :");
+        jLabel29.setLabelFor(ReflekaCahayaKanan);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(40, 130, 80, 23);
@@ -734,6 +741,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         ReflekaCahayaKiri.setBounds(224, 130, 60, 23);
 
         jLabel30.setText("Kiri :");
+        jLabel30.setLabelFor(ReflekaCahayaKiri);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(180, 130, 40, 23);
@@ -749,6 +757,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         UkuranPupilKiri.setBounds(496, 130, 60, 23);
 
         jLabel31.setText("Kiri :");
+        jLabel31.setLabelFor(UkuranPupilKiri);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(450, 130, 42, 23);
@@ -764,6 +773,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         UkuranPupilKanan.setBounds(372, 130, 60, 23);
 
         jLabel32.setText("Kanan :");
+        jLabel32.setLabelFor(UkuranPupilKanan);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(298, 130, 70, 23);
@@ -786,6 +796,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         jLabel39.setBounds(433, 130, 30, 23);
 
         jLabel34.setText("GCS(E,V,M) :");
+        jLabel34.setLabelFor(GCS);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(589, 110, 80, 23);
@@ -829,6 +840,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         jLabel24.setBounds(207, 180, 50, 23);
 
         jLabel18.setText("Suhu :");
+        jLabel18.setLabelFor(Suhu);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(264, 180, 50, 23);
@@ -850,6 +862,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         jLabel20.setBounds(380, 180, 30, 23);
 
         jLabel25.setText("Nadi :");
+        jLabel25.setLabelFor(Nadi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(424, 180, 40, 23);
@@ -871,6 +884,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         jLabel26.setBounds(530, 180, 50, 23);
 
         jLabel27.setText("RR :");
+        jLabel27.setLabelFor(RR);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(577, 180, 50, 23);
@@ -1031,6 +1045,7 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
         SudahDijelaskan.setBounds(252, 390, 82, 23);
 
         jLabel37.setText("Keluarga Yang Menyetujui :");
+        jLabel37.setLabelFor(Keluarga);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(334, 390, 150, 23);

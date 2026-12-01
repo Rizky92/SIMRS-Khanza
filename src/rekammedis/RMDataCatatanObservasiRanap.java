@@ -405,6 +405,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -432,6 +433,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -494,6 +496,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -541,6 +544,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -586,6 +590,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -623,6 +628,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -632,6 +638,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("GCS (E,V,M) :");
+        jLabel12.setLabelFor(GCS);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 80, 23);
@@ -663,11 +670,13 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         HR.setBounds(339, 70, 40, 23);
 
         jLabel20.setText("HR :");
+        jLabel20.setLabelFor(HR);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(295, 70, 40, 23);
 
         jLabel22.setText("Suhu :");
+        jLabel22.setLabelFor(Suhu);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(570, 70, 40, 23);
@@ -683,6 +692,7 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         Suhu.setBounds(614, 70, 40, 23);
 
         jLabel23.setText("TD :");
+        jLabel23.setLabelFor(TD);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(138, 70, 40, 23);
@@ -726,11 +736,13 @@ public final class RMDataCatatanObservasiRanap extends javax.swing.JDialog {
         RR.setBounds(474, 70, 40, 23);
 
         jLabel28.setText("RR :");
+        jLabel28.setLabelFor(RR);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(430, 70, 40, 23);
 
         jLabel29.setText("SpO2 :");
+        jLabel29.setLabelFor(SPO);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(686, 70, 40, 23);

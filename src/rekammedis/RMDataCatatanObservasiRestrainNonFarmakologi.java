@@ -411,6 +411,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -438,6 +439,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -547,6 +549,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -592,6 +595,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         ChkKejadian.setBounds(363, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -629,6 +633,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -644,6 +649,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         jLabel12.setBounds(15, 150, 230, 23);
 
         jLabel29.setText("Kondisi :");
+        jLabel29.setLabelFor(Kondisi);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(515, 150, 70, 23);
@@ -665,6 +671,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         jLabel5.setBounds(15, 10, 80, 23);
 
         jLabel13.setText("Pergelangan Tangan Kiri :");
+        jLabel13.setLabelFor(TanganKiri);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 90, 175, 23);
@@ -680,11 +687,13 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         TanganKanan.setBounds(490, 90, 90, 23);
 
         jLabel14.setText("Pergelangan Tangan Kanan :");
+        jLabel14.setLabelFor(TanganKanan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(330, 90, 156, 23);
 
         jLabel15.setText("Pergelangan Kaki Kiri :");
+        jLabel15.setLabelFor(KakiKiri);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 120, 175, 23);
@@ -700,6 +709,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         KakiKiri.setBounds(179, 120, 90, 23);
 
         jLabel17.setText("Pergelangan Kaki Kanan :");
+        jLabel17.setLabelFor(KakiKanan);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(330, 120, 156, 23);
@@ -715,6 +725,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         KakiKanan.setBounds(490, 120, 90, 23);
 
         jLabel20.setText("Badan :");
+        jLabel20.setLabelFor(Badan);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(605, 90, 90, 23);
@@ -736,6 +747,7 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         jLabel22.setBounds(15, 70, 170, 23);
 
         jLabel23.setText("Edema :");
+        jLabel23.setLabelFor(Edema);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(20, 170, 69, 23);
@@ -761,11 +773,13 @@ public final class RMDataCatatanObservasiRestrainNonFarmakologi extends javax.sw
         Iritasi.setBounds(244, 170, 90, 23);
 
         jLabel24.setText("Iritasi :");
+        jLabel24.setLabelFor(Iritasi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(180, 170, 60, 23);
 
         jLabel25.setText("Sirkulasi :");
+        jLabel25.setLabelFor(Sirkulasi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(332, 170, 70, 23);

@@ -561,6 +561,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -588,6 +589,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -710,12 +712,14 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -738,6 +742,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         Tanggal.setBounds(79, 40, 130, 23);
 
         jLabel23.setText("DPJP / Dokter Jaga / IGD :");
+        jLabel23.setLabelFor(KodePetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(221, 40, 160, 23);
@@ -817,6 +822,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jLabel59.setBounds(0, 120, 86, 23);
 
         jLabel61.setText("Herpes Zoster Diseminata :");
+        jLabel61.setLabelFor(AirboneHerpes);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(535, 90, 160, 23);
@@ -844,6 +850,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         AirboneCampak.setBounds(379, 90, 90, 23);
 
         jLabel63.setText("Campak :");
+        jLabel63.setLabelFor(AirboneCampak);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(305, 90, 70, 23);
@@ -871,6 +878,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jLabel65.setBounds(40, 90, 120, 23);
 
         jLabel66.setText("Airbone Lainnya :");
+        jLabel66.setLabelFor(AirboneLainnya);
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(241, 120, 110, 23);
@@ -929,6 +937,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jLabel68.setBounds(0, 170, 96, 23);
 
         jLabel70.setText("Pertusis :");
+        jLabel70.setLabelFor(DropletPertusis);
         jLabel70.setName("jLabel70"); // NOI18N
         FormInput.add(jLabel70);
         jLabel70.setBounds(221, 170, 80, 23);
@@ -967,6 +976,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         DropletInfluenza.setBounds(97, 200, 90, 23);
 
         jLabel73.setText("Meningitis :");
+        jLabel73.setLabelFor(DropletMeningitis);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(440, 170, 70, 23);
@@ -983,6 +993,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         DropletMeningitis.setBounds(514, 170, 90, 23);
 
         jLabel75.setText("Droplet Lainnya :");
+        jLabel75.setLabelFor(DropletLainnya);
         jLabel75.setName("jLabel75"); // NOI18N
         FormInput.add(jLabel75);
         jLabel75.setBounds(237, 200, 100, 23);
@@ -999,6 +1010,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         DropletLainnya.setBounds(341, 200, 90, 23);
 
         jLabel76.setText("Difteri :");
+        jLabel76.setLabelFor(DropletDifteri);
         jLabel76.setName("jLabel76"); // NOI18N
         FormInput.add(jLabel76);
         jLabel76.setBounds(635, 170, 60, 23);
@@ -1057,6 +1069,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         KontakMDRO.setBounds(195, 250, 90, 23);
 
         jLabel80.setText("Skabies :");
+        jLabel80.setLabelFor(KontakSkabies);
         jLabel80.setName("jLabel80"); // NOI18N
         FormInput.add(jLabel80);
         jLabel80.setBounds(595, 250, 100, 23);
@@ -1074,6 +1087,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
 
         jLabel81.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel81.setText("Clostridioides Difficile");
+        jLabel81.setLabelFor(KontakClostridioides);
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
         jLabel81.setBounds(40, 280, 120, 23);
@@ -1095,6 +1109,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         KontakClostridioides.setBounds(159, 280, 90, 23);
 
         jLabel83.setText("Luka Dengan Drainase :");
+        jLabel83.setLabelFor(KontakLukaDrainase);
         jLabel83.setName("jLabel83"); // NOI18N
         FormInput.add(jLabel83);
         jLabel83.setBounds(300, 250, 170, 23);
@@ -1153,6 +1168,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jLabel85.setBounds(0, 330, 103, 23);
 
         jLabel86.setText("Riwayat Daerah Wabah :");
+        jLabel86.setLabelFor(RisikoRiwayatDaerahWabah);
         jLabel86.setName("jLabel86"); // NOI18N
         FormInput.add(jLabel86);
         jLabel86.setBounds(555, 330, 140, 23);
@@ -1169,6 +1185,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         RisikoRiwayatDaerahWabah.setBounds(699, 330, 90, 23);
 
         jLabel87.setText("Riwayat MDRO :");
+        jLabel87.setLabelFor(RisikoRiwayatMDRO);
         jLabel87.setName("jLabel87"); // NOI18N
         FormInput.add(jLabel87);
         jLabel87.setBounds(286, 330, 100, 23);
@@ -1215,6 +1232,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         jLabel57.setBounds(10, 580, 350, 23);
 
         jLabel91.setText("Keputusan :");
+        jLabel91.setLabelFor(Keputusan);
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
         jLabel91.setBounds(510, 600, 100, 23);
@@ -1241,6 +1259,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         JenisIsolasi.setBounds(110, 630, 135, 23);
 
         jLabel116.setText("Diare Infeksius :");
+        jLabel116.setLabelFor(KontakDiareInfeksius);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(283, 280, 140, 23);
@@ -1257,6 +1276,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         KontakDiareInfeksius.setBounds(427, 280, 90, 23);
 
         jLabel117.setText("Kontak Lainnya :");
+        jLabel117.setLabelFor(KontakLainnya);
         jLabel117.setName("jLabel117"); // NOI18N
         FormInput.add(jLabel117);
         jLabel117.setBounds(555, 280, 140, 23);
@@ -1273,6 +1293,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         KontakLukaDrainase.setBounds(474, 250, 90, 23);
 
         jLabel9.setText("Keterangan/Catatan :");
+        jLabel9.setLabelFor(Keterangan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(265, 630, 130, 23);
@@ -1344,6 +1365,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         RisikoHasilLabRadPositif.setBounds(371, 360, 90, 23);
 
         jLabel90.setText("Gejala Klinis Infeksi Menular :");
+        jLabel90.setLabelFor(RisikoGejalaKlinis);
         jLabel90.setName("jLabel90"); // NOI18N
         FormInput.add(jLabel90);
         jLabel90.setBounds(475, 360, 220, 23);
@@ -1361,6 +1383,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
 
         jLabel93.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel93.setText("Pasien Imunokompromis Berat Butuh Isolasi Protektif");
+        jLabel93.setLabelFor(RisikoPasienImunokompromis);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(40, 390, 270, 23);
@@ -1404,6 +1427,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         InstruksiDPJP.setBounds(208, 440, 90, 23);
 
         jLabel98.setText("Informed Consent (Persetujuan Isolasi Oleh Keluarga/Pasien) :");
+        jLabel98.setLabelFor(AdaPersetujuanTindakan);
         jLabel98.setName("jLabel98"); // NOI18N
         FormInput.add(jLabel98);
         jLabel98.setBounds(345, 440, 350, 23);
@@ -1421,6 +1445,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
 
         jLabel99.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel99.setText("Kelengkapan Jaminan (BPJS/Asuransi/Umum)");
+        jLabel99.setLabelFor(KelengkapanJaminan);
         jLabel99.setName("jLabel99"); // NOI18N
         FormInput.add(jLabel99);
         jLabel99.setBounds(40, 470, 230, 23);
@@ -1495,6 +1520,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         FasilitasCuciTangan.setBounds(699, 520, 90, 23);
 
         jLabel103.setText("Fasilitas Cuci Tangan (Wastafel, Sabun, Handrub) Siap Pakai :");
+        jLabel103.setLabelFor(FasilitasCuciTangan);
         jLabel103.setName("jLabel103"); // NOI18N
         FormInput.add(jLabel103);
         jLabel103.setBounds(385, 520, 310, 23);
@@ -1533,6 +1559,7 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
         PintuKamarOtomatis.setBounds(699, 550, 90, 23);
 
         jLabel106.setText("Pintu Kamar Penutup Otomatis Bekerja Dengan Baik :");
+        jLabel106.setLabelFor(PintuKamarOtomatis);
         jLabel106.setName("jLabel106"); // NOI18N
         FormInput.add(jLabel106);
         jLabel106.setBounds(385, 550, 310, 23);

@@ -243,6 +243,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel11.setText("Penyakit :");
+        jLabel11.setLabelFor(PenyakitCari);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(63, 23));
         panelisi3.add(jLabel11);
@@ -332,6 +333,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         panelisi3.add(BtnSimpan);
 
         jLabel12.setText("Halaman :");
+        jLabel12.setLabelFor(cmbHlm);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(jLabel12);
@@ -370,6 +372,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel3.setText("Pasien :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         jLabel3.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(jLabel3);
@@ -394,6 +397,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         FormInput.add(TPasien);
 
         jLabel7.setText("Tgl.Beri :");
+        jLabel7.setLabelFor(DTPBeri);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(jLabel7);

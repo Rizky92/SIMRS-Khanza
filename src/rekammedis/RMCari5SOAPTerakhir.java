@@ -144,6 +144,7 @@ public final class RMCari5SOAPTerakhir extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel18.setText("Status :");
+        jLabel18.setLabelFor(Status);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi3.add(jLabel18);
@@ -155,6 +156,7 @@ public final class RMCari5SOAPTerakhir extends javax.swing.JDialog {
         panelisi3.add(Status);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);

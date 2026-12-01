@@ -347,6 +347,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -378,6 +379,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -450,6 +452,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No. Surat :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(416, 40, 70, 23);
@@ -464,6 +467,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         NoSurat.setBounds(490, 40, 131, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -498,6 +502,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         TNoRM.setBounds(218, 10, 100, 23);
 
         jLabel13.setText("Tanggal :");
+        jLabel13.setLabelFor(TanggalSurat);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(262, 40, 55, 23);
@@ -509,6 +514,7 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         TanggalSurat.setBounds(321, 40, 90, 23);
 
         jLabel9.setText("Unit/Poli :");
+        jLabel9.setLabelFor(Poli);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 70, 23);

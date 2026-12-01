@@ -376,6 +376,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel14.setText("Tgl.Rawat :");
+        jLabel14.setLabelFor(DTPCari1);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass9.add(jLabel14);
@@ -402,6 +403,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel16.setText("No.RM :");
+        jLabel16.setLabelFor(TCariPasien);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass9.add(jLabel16);
@@ -441,6 +443,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -484,6 +487,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(-2, 12, 80, 23);
@@ -509,6 +513,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         TPasien.setBounds(81, 72, 360, 23);
 
         jLabel13.setText("Dokter :");
+        jLabel13.setLabelFor(Dokter);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(429, 12, 70, 23);
@@ -518,6 +523,7 @@ public class DlgDpjp extends javax.swing.JDialog {
         Tanggal.setBounds(81, 102, 140, 23);
 
         jLabel17.setText("Tgl.Rawat :");
+        jLabel17.setLabelFor(Tanggal);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(-2, 102, 80, 23);
@@ -572,11 +578,13 @@ public class DlgDpjp extends javax.swing.JDialog {
         btnTarif.setBounds(808, 12, 28, 23);
 
         jLabel4.setText("Nomer RM :");
+        jLabel4.setLabelFor(TNoRM);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(-2, 42, 80, 23);
 
         jLabel5.setText("Pasien :");
+        jLabel5.setLabelFor(TPasien);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(-2, 72, 80, 23);

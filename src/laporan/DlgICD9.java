@@ -316,6 +316,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -389,6 +390,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Kode Prosedur :");
+        jLabel3.setLabelFor(Kode);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 110, 23);
@@ -403,6 +405,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         Kode.setBounds(114, 10, 110, 23);
 
         jLabel8.setText("Deskripsi Pendek :");
+        jLabel8.setLabelFor(Pendek);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(222, 10, 110, 23);
@@ -417,6 +420,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         Pendek.setBounds(335, 10, 284, 23);
 
         jLabel9.setText("Deskripsi Panjang :");
+        jLabel9.setLabelFor(Panjang);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 110, 23);
@@ -440,6 +444,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         ScrollCiri.setBounds(114, 40, 505, 43);
 
         jLabel14.setText("Valid Code :");
+        jLabel14.setLabelFor(cmbValidCode);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 90, 110, 23);
@@ -456,6 +461,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         cmbValidCode.setBounds(114, 90, 60, 23);
 
         jLabel15.setText("ACC PDX :");
+        jLabel15.setLabelFor(cmbACCPDX);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(190, 90, 90, 23);
@@ -472,6 +478,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         cmbACCPDX.setBounds(284, 90, 60, 23);
 
         jLabel13.setText("IM :");
+        jLabel13.setLabelFor(cmbIM);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(370, 90, 50, 23);

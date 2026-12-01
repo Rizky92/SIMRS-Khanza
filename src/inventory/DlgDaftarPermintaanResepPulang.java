@@ -144,6 +144,7 @@ public class DlgDaftarPermintaanResepPulang extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label11);
@@ -165,6 +166,7 @@ public class DlgDaftarPermintaanResepPulang extends javax.swing.JDialog {
         panelisi3.add(Tgl2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi3.add(label9);

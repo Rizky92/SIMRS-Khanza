@@ -200,6 +200,7 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Pasien Masuk :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(85, 23));
         panelisi4.add(label11);
@@ -231,6 +232,7 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
         panelisi4.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(jLabel6);

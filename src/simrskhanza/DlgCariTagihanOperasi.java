@@ -1556,6 +1556,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -1572,6 +1573,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
         Tgl1.setBounds(74, 40, 100, 23);
 
         label13.setText("Pasien :");
+        label13.setLabelFor(kdmem);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -1625,6 +1627,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
         Tgl2.setBounds(200, 40, 100, 23);
 
         label15.setText("No.Rawat :");
+        label15.setLabelFor(NoRawat);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -1647,6 +1650,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);

@@ -363,6 +363,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel1.setText("Berkas");
+        jLabel1.setLabelFor(cbBerkas);
         jLabel1.setName("jLabel1"); // NOI18N
         panelFilterBerkas.add(jLabel1);
 
@@ -453,6 +454,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel4.setText("Tanggal");
+        jLabel4.setLabelFor(tglDari);
         jLabel4.setName("jLabel4"); // NOI18N
         panelFilter.add(jLabel4);
 
@@ -500,6 +502,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setText("Dokter");
+        jLabel7.setLabelFor(txtFilterDokter);
         jLabel7.setName("jLabel7"); // NOI18N
         panelFilter.add(jLabel7);
 

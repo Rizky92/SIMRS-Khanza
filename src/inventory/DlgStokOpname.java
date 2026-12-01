@@ -725,6 +725,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label11);
@@ -746,6 +747,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelisi3.add(Tgl2);
 
         label24.setText("Lokasi :");
+        label24.setLabelFor(NmGudang);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi3.add(label24);
@@ -768,6 +770,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelisi3.add(BtnKategori1);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);
@@ -929,6 +932,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelBiasa1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 10));
 
         label20.setText("Jenis :");
+        label20.setLabelFor(nmjns);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(40, 23));
         panelBiasa1.add(label20);
@@ -951,6 +955,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelBiasa1.add(BtnJenis);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(nmkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         panelBiasa1.add(label22);
@@ -973,6 +978,7 @@ public final class DlgStokOpname extends javax.swing.JDialog {
         panelBiasa1.add(BtnKategori);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(nmgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         panelBiasa1.add(label23);

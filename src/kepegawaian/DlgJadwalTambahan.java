@@ -243,6 +243,7 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -299,6 +300,7 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
         panelBiasa1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 10));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(90, 23));
         panelBiasa1.add(label11);
@@ -323,6 +325,7 @@ public class DlgJadwalTambahan extends javax.swing.JDialog {
         panelBiasa1.add(BlnCari);
 
         label12.setText("Departemen :");
+        label12.setLabelFor(Departemen);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(120, 23));
         panelBiasa1.add(label12);

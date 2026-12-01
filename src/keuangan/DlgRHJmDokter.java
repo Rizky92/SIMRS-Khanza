@@ -352,6 +352,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label11.setText("Tgl.Tindakan :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label11);
@@ -387,6 +388,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
         Tgl2.setBounds(441, 10, 90, 23);
 
         label17.setText("Dokter :");
+        label17.setLabelFor(nmdokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label17);
@@ -417,6 +419,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
         btnDokter.setBounds(467, 40, 28, 23);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(NmCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label19);

@@ -117,11 +117,13 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
         Kelurahan2.setBounds(105, 70, 350, 23);
 
         jLabel35.setText("Kelurahan :");
+        jLabel35.setLabelFor(Kelurahan2);
         jLabel35.setName("jLabel35"); // NOI18N
         panelBiasa3.add(jLabel35);
         jLabel35.setBounds(0, 70, 100, 23);
 
         jLabel36.setText("Kecamatan :");
+        jLabel36.setLabelFor(Kecamatan2);
         jLabel36.setName("jLabel36"); // NOI18N
         panelBiasa3.add(jLabel36);
         jLabel36.setBounds(0, 40, 100, 23);
@@ -169,6 +171,7 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
         Kabupaten2.setBounds(105, 10, 350, 23);
 
         jLabel37.setText("Kabupaten :");
+        jLabel37.setLabelFor(Kabupaten2);
         jLabel37.setName("jLabel37"); // NOI18N
         panelBiasa3.add(jLabel37);
         jLabel37.setBounds(0, 10, 100, 23);
@@ -180,6 +183,7 @@ public class GrafikDemografiRegistrasi extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel33.setText("Periode Kunjungan :");
+        jLabel33.setLabelFor(Tanggal1);
         jLabel33.setName("jLabel33"); // NOI18N
         jLabel33.setPreferredSize(new java.awt.Dimension(105, 23));
         panelGlass5.add(jLabel33);

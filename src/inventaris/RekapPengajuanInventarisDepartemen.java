@@ -155,6 +155,7 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(45, 23));
         panelGlass5.add(label11);
@@ -164,6 +165,7 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
         panelGlass5.add(ThnCari);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(jLabel6);

@@ -187,6 +187,7 @@ public final class LabKeslingNilaiNormalBakuMutu extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -372,11 +373,13 @@ public final class LabKeslingNilaiNormalBakuMutu extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel3.setText("Parameter :");
+        jLabel3.setLabelFor(KodeParameter);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass8.add(jLabel3);
         jLabel3.setBounds(0, 10, 80, 23);
 
         jLabel9.setText("Sampel :");
+        jLabel9.setLabelFor(KodeSampel);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass8.add(jLabel9);
         jLabel9.setBounds(0, 40, 80, 23);
@@ -456,6 +459,7 @@ public final class LabKeslingNilaiNormalBakuMutu extends javax.swing.JDialog {
         BtnParameter.setBounds(591, 10, 28, 23);
 
         jLabel10.setText("Nilai Normal :");
+        jLabel10.setLabelFor(NilaiNormal);
         jLabel10.setName("jLabel10"); // NOI18N
         panelGlass8.add(jLabel10);
         jLabel10.setBounds(0, 70, 80, 23);

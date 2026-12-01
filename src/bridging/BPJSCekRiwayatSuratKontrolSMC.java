@@ -205,6 +205,7 @@ public final class BPJSCekRiwayatSuratKontrolSMC extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel18.setText("Tanggal");
+        jLabel18.setLabelFor(JenisTgl);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass6.add(jLabel18);
@@ -230,6 +231,7 @@ public final class BPJSCekRiwayatSuratKontrolSMC extends javax.swing.JDialog {
         panelGlass6.add(BlnCari);
 
         jLabel16.setText("No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass6.add(jLabel16);

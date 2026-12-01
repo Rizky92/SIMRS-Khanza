@@ -212,6 +212,7 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Regist :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass5.add(label11);
@@ -350,6 +351,7 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Dokter :");
+        label17.setLabelFor(NmDokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(label17);
@@ -375,6 +377,7 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
         BtnDokter.setBounds(750, 10, 28, 23);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(NmCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(85, 23));
         FormInput.add(label19);
@@ -400,6 +403,7 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
         BtnCaraBayar.setBounds(300, 10, 28, 23);
 
         label20.setText("Unit/Poli :");
+        label20.setLabelFor(NmPoli);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label20);
@@ -425,6 +429,7 @@ public final class KeuanganKlaimRalan extends javax.swing.JDialog {
         NmPoli.setBounds(80, 40, 216, 23);
 
         label21.setText("Instansi Pasien :");
+        label21.setLabelFor(NmPerusahaan);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(85, 23));
         FormInput.add(label21);

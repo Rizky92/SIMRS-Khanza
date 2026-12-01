@@ -271,6 +271,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -298,6 +299,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);
@@ -666,6 +668,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         TNoRM.setBounds(217, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -702,6 +705,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         BtnDokter.setBounds(423, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -717,17 +721,20 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         Jk.setBounds(774, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 80, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglPernyataan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
         label11.setBounds(465, 40, 57, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(740, 10, 30, 23);
@@ -761,6 +768,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         TglPernyataan.setBounds(526, 40, 90, 23);
 
         jLabel9.setText("No.Pernyataan :");
+        jLabel9.setLabelFor(NoPenyataan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(630, 40, 90, 23);
@@ -788,6 +796,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         jLabel100.setBounds(10, 70, 180, 23);
 
         jLabel13.setText("Hubungan :");
+        jLabel13.setLabelFor(HubunganDenganPasien);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 90, 101, 23);
@@ -802,6 +811,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         PembuatPernyataan.setBounds(301, 90, 238, 23);
 
         jLabel37.setText("Nama :");
+        jLabel37.setLabelFor(PembuatPernyataan);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(237, 90, 60, 23);
@@ -816,11 +826,13 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         AlamatPembuatPernyataan.setBounds(105, 120, 749, 23);
 
         jLabel38.setText("Tgl.Lahir :");
+        jLabel38.setLabelFor(TanggalLahir);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(516, 90, 90, 23);
 
         jLabel39.setText("Alamat :");
+        jLabel39.setLabelFor(AlamatPembuatPernyataan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(0, 120, 101, 23);
@@ -839,6 +851,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         TanggalLahir.setBounds(610, 90, 90, 23);
 
         jLabel14.setText("J.K. :");
+        jLabel14.setLabelFor(JKPembuatPernyataan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(705, 90, 40, 23);
@@ -867,6 +880,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         jLabel101.setBounds(10, 150, 180, 23);
 
         label15.setText("Saksi II Petugas :");
+        label15.setLabelFor(KdPerawat);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
@@ -903,6 +917,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         BtnPerawat.setBounds(431, 170, 28, 23);
 
         jLabel42.setText("Saksi I Keluarga :");
+        jLabel42.setLabelFor(SaksiKeluarga);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(460, 170, 110, 23);

@@ -193,6 +193,7 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label19.setText("Penjamin :");
+        label19.setLabelFor(kdpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(64, 23));
         panelisi3.add(label19);
@@ -230,6 +231,7 @@ public final class KeuanganValidasiPenagihanPiutang extends javax.swing.JDialog 
         panelisi3.add(BtnSeek2);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi3.add(label17);

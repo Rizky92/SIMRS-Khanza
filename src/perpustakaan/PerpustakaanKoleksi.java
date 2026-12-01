@@ -350,6 +350,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -406,6 +407,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Kode Koleksi :");
+        label1.setLabelFor(KodeBuku);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 85, 23);
@@ -438,6 +440,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         Halaman.setBounds(88, 70, 80, 23);
 
         label7.setText("Tahun Terbit :");
+        label7.setLabelFor(ThnTerbit);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(170, 70, 90, 23);
@@ -452,16 +455,19 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         ISBN.setBounds(442, 40, 261, 23);
 
         label8.setText("ISBN :");
+        label8.setLabelFor(ISBN);
         label8.setName("label8"); // NOI18N
         FormInput.add(label8);
         label8.setBounds(369, 40, 70, 23);
 
         label10.setText("Nama/Judul :");
+        label10.setLabelFor(Judul);
         label10.setName("label10"); // NOI18N
         FormInput.add(label10);
         label10.setBounds(0, 40, 85, 23);
 
         label9.setText("Jml.Halaman :");
+        label9.setLabelFor(Halaman);
         label9.setName("label9"); // NOI18N
         FormInput.add(label9);
         label9.setBounds(0, 70, 85, 23);
@@ -476,6 +482,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         ThnTerbit.setBounds(264, 70, 85, 23);
 
         label19.setText("Penerbit :");
+        label19.setLabelFor(KodePenerbit);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label19);
@@ -512,6 +519,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         btnPenerbit.setBounds(351, 100, 25, 23);
 
         label20.setText("Pengarang :");
+        label20.setLabelFor(KodePengarang);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label20);
@@ -548,6 +556,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         btnPengarang.setBounds(705, 10, 25, 23);
 
         label21.setText("Kategori :");
+        label21.setLabelFor(KodeKategori);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label21);
@@ -584,6 +593,7 @@ public final class PerpustakaanKoleksi extends javax.swing.JDialog {
         btnKategori.setBounds(705, 70, 25, 23);
 
         label22.setText("Jenis :");
+        label22.setLabelFor(IdJenis);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label22);

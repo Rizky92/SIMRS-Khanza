@@ -239,6 +239,7 @@ public final class DlgLhtPiutang extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass5.add(label17);
@@ -356,6 +357,7 @@ public final class DlgLhtPiutang extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Piutang :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label11);
@@ -377,6 +379,7 @@ public final class DlgLhtPiutang extends javax.swing.JDialog {
         panelisi4.add(Tgl2);
 
         label20.setText("Status :");
+        label20.setLabelFor(StatusLunas);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi4.add(label20);
@@ -387,6 +390,7 @@ public final class DlgLhtPiutang extends javax.swing.JDialog {
         panelisi4.add(StatusLunas);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(nmpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label19);

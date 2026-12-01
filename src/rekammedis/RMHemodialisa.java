@@ -443,6 +443,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -470,6 +471,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -532,6 +534,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -579,6 +582,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -624,6 +628,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Dokter P.J. :");
+        jLabel18.setLabelFor(KdDokter);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -684,11 +689,13 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         TQD.setBounds(735, 100, 50, 23);
 
         jLabel29.setText("QB :");
+        jLabel29.setLabelFor(TQB);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(541, 100, 100, 23);
 
         jLabel25.setText("Lama :");
+        jLabel25.setLabelFor(TLama);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(111, 70, 50, 23);
@@ -700,6 +707,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         jLabel26.setBounds(208, 70, 30, 23);
 
         jLabel27.setText("Akses :");
+        jLabel27.setLabelFor(TAkses);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(111, 100, 50, 23);
@@ -719,11 +727,13 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         jLabel28.setBounds(0, 130, 115, 23);
 
         jLabel30.setText("Ureum :");
+        jLabel30.setLabelFor(TUreum);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(111, 130, 50, 23);
 
         jLabel31.setText("Hb :");
+        jLabel31.setLabelFor(THb);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(111, 160, 50, 23);
@@ -747,21 +757,25 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         THb.setBounds(165, 160, 140, 23);
 
         jLabel32.setText("HbsAg :");
+        jLabel32.setLabelFor(THbsag);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(331, 130, 60, 23);
 
         jLabel33.setText("Creatinin :");
+        jLabel33.setLabelFor(TCreatinin);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(331, 160, 60, 23);
 
         jLabel34.setText("HCV :");
+        jLabel34.setLabelFor(THCV);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(541, 160, 100, 23);
 
         jLabel35.setText("HIV :");
+        jLabel35.setLabelFor(THIV);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(541, 130, 100, 23);
@@ -821,11 +835,13 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         TTransfusi.setBounds(395, 100, 50, 23);
 
         jLabel36.setText("Dialist :");
+        jLabel36.setLabelFor(TDialist);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(331, 70, 60, 23);
 
         jLabel37.setText("Transfusi :");
+        jLabel37.setLabelFor(TTransfusi);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(331, 100, 60, 23);
@@ -843,6 +859,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         jLabel39.setBounds(758, 70, 20, 23);
 
         jLabel40.setText("Lain Lain :");
+        jLabel40.setLabelFor(TLain);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 190, 75, 23);
@@ -857,6 +874,7 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         TLain.setBounds(79, 190, 226, 23);
 
         jLabel9.setText("Diagnosa :");
+        jLabel9.setLabelFor(kdDiagnosa);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(331, 190, 60, 23);
@@ -902,11 +920,13 @@ public final class RMHemodialisa extends javax.swing.JDialog {
         TPenarikan.setBounds(645, 70, 110, 23);
 
         jLabel41.setText("Penarikan Cairan :");
+        jLabel41.setLabelFor(TPenarikan);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(541, 70, 100, 23);
 
         jLabel42.setText("QD :");
+        jLabel42.setLabelFor(TQD);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(701, 100, 30, 23);

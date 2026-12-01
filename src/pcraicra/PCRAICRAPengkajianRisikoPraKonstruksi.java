@@ -870,6 +870,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
 
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel8.setText("Siapa yang bertanggung jawab");
+        jLabel8.setLabelFor(YangBertanggungJawab);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(15, 100, 160, 23);
@@ -943,6 +944,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         jSeparator1.setBounds(0, 130, 880, 1);
 
         jLabel38.setText("Apakah dibutuhkan ICRA ?");
+        jLabel38.setLabelFor(DibutuhkanICRA);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(600, 830, 160, 23);
@@ -1101,6 +1103,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         KodeTimK3.setBounds(114, 1440, 105, 23);
 
         label15.setText("Tim K3 :");
+        label15.setLabelFor(KodeTimK3);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
@@ -1108,6 +1111,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
 
         jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel41.setText("Seperti apa aktivitas proyek yang akan dilakukan ? silahkan pilih salah satu");
+        jLabel41.setLabelFor(NamaAktivitas);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(40, 150, 450, 23);
@@ -1612,6 +1616,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
 
         jLabel49.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel49.setText("Proyek yang akan dilakukan masuk ke kelas risiko apa");
+        jLabel49.setLabelFor(KodeRisiko);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(40, 830, 270, 23);
@@ -1923,6 +1928,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         jSeparator8.setBounds(0, 1420, 880, 1);
 
         label29.setText("P.J. Proyek :");
+        label29.setLabelFor(KodePJProyek);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label29);
@@ -1964,6 +1970,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         BtnPJProyek.setBounds(418, 1470, 28, 23);
 
         label30.setText("Manajer :");
+        label30.setLabelFor(KodeManajer);
         label30.setName("label30"); // NOI18N
         label30.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label30);
@@ -2029,6 +2036,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         NamaDirektur.setBounds(629, 1470, 195, 23);
 
         label31.setText("Direktur :");
+        label31.setLabelFor(KodeDirektur);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label31);
@@ -2048,12 +2056,14 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         TanggalPengkajian.setBounds(114, 1500, 130, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(TanggalPengkajian);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label32);
         label32.setBounds(0, 1500, 110, 23);
 
         jLabel15.setText("Nomor Pengkajian Risiko Pra Konstruksi / PCRA / Persetujuan / Pengesahan :");
+        jLabel15.setLabelFor(NomorPengkajian);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(250, 1500, 400, 23);
@@ -2103,6 +2113,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -2130,6 +2141,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

@@ -331,6 +331,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(label11);
@@ -352,6 +353,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
         panelGlass5.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(jLabel6);
@@ -446,6 +448,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Poli :");
+        label17.setLabelFor(kdpoli);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label17);
@@ -528,6 +531,7 @@ public final class DlgSensusHarianRalan extends javax.swing.JDialog {
         BtnSeek3.setBounds(784, 10, 28, 23);
 
         label20.setText("Dokter :");
+        label20.setLabelFor(kddokter);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label20);

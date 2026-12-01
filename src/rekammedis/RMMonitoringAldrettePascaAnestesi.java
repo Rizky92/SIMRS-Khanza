@@ -456,6 +456,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -483,6 +484,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -570,6 +572,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -617,6 +620,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -662,6 +666,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         ChkKejadian.setBounds(366, 70, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 40, 70, 23);
@@ -694,6 +699,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         btnPetugas.setBounds(348, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -715,6 +721,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         jLabel217.setBounds(34, 120, 260, 23);
 
         jLabel219.setText("Skala :");
+        jLabel219.setLabelFor(SkalaKriteria1);
         jLabel219.setName("jLabel219"); // NOI18N
         FormInput.add(jLabel219);
         jLabel219.setBounds(250, 120, 80, 23);
@@ -735,6 +742,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         SkalaKriteria1.setBounds(334, 120, 330, 23);
 
         jLabel218.setText("Nilai :");
+        jLabel218.setLabelFor(NilaKriteria1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(675, 120, 50, 23);
@@ -752,6 +760,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         jLabel220.setBounds(34, 150, 260, 23);
 
         jLabel221.setText("Skala :");
+        jLabel221.setLabelFor(SkalaKriteria2);
         jLabel221.setName("jLabel221"); // NOI18N
         FormInput.add(jLabel221);
         jLabel221.setBounds(250, 150, 80, 23);
@@ -773,6 +782,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         SkalaKriteria2.setBounds(334, 150, 330, 23);
 
         jLabel222.setText("Nilai :");
+        jLabel222.setLabelFor(NilaKriteria2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(675, 150, 50, 23);
@@ -790,6 +800,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         jLabel223.setBounds(34, 180, 260, 23);
 
         jLabel224.setText("Skala :");
+        jLabel224.setLabelFor(SkalaKriteria3);
         jLabel224.setName("jLabel224"); // NOI18N
         FormInput.add(jLabel224);
         jLabel224.setBounds(250, 180, 80, 23);
@@ -811,6 +822,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         SkalaKriteria3.setBounds(334, 180, 330, 23);
 
         jLabel225.setText("Nilai :");
+        jLabel225.setLabelFor(NilaKriteria3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(675, 180, 50, 23);
@@ -828,6 +840,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         jLabel226.setBounds(34, 210, 260, 23);
 
         jLabel227.setText("Skala :");
+        jLabel227.setLabelFor(SkalaKriteria4);
         jLabel227.setName("jLabel227"); // NOI18N
         FormInput.add(jLabel227);
         jLabel227.setBounds(250, 210, 80, 23);
@@ -849,6 +862,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         SkalaKriteria4.setBounds(334, 210, 330, 23);
 
         jLabel228.setText("Nilai :");
+        jLabel228.setLabelFor(NilaKriteria4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(675, 210, 50, 23);
@@ -866,6 +880,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         jLabel229.setBounds(34, 240, 260, 23);
 
         jLabel230.setText("Skala :");
+        jLabel230.setLabelFor(SkalaKriteria5);
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
         jLabel230.setBounds(250, 240, 80, 23);
@@ -887,6 +902,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         SkalaKriteria5.setBounds(334, 240, 330, 23);
 
         jLabel231.setText("Nilai :");
+        jLabel231.setLabelFor(NilaKriteria5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(675, 240, 50, 23);
@@ -905,6 +921,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         TingkatSkor.setBounds(34, 270, 640, 23);
 
         jLabel235.setText("Total :");
+        jLabel235.setLabelFor(NilaiKriteriaTotal);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(675, 270, 50, 23);
@@ -1006,6 +1023,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
         KdDokter.setBounds(481, 40, 100, 23);
 
         label14.setText("Dokter Anestesi :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);

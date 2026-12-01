@@ -172,6 +172,7 @@ public final class KeuanganRingkasanHutangVendorNonMedis extends javax.swing.JDi
         panelisi1.add(LCount);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label17);

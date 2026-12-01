@@ -364,6 +364,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -391,6 +392,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);
@@ -458,11 +460,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         NmPtg.setBounds(185, 42, 221, 23);
 
         jLabel3.setText("Terima Dari :");
+        jLabel3.setLabelFor(Keterangan);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 72, 80, 23);
 
         jLabel13.setText("Petugas :");
+        jLabel13.setLabelFor(KdPtg);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 42, 80, 23);
@@ -485,6 +489,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         btnPetugas.setBounds(409, 42, 28, 23);
 
         jLabel14.setText("Ketegori :");
+        jLabel14.setLabelFor(KdKategori);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 12, 80, 23);
@@ -541,11 +546,13 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         Tanggal.setBounds(545, 10, 190, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(470, 10, 73, 23);
 
         jLabel11.setText(" Keperluan :");
+        jLabel11.setLabelFor(Keperluan);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(470, 70, 73, 23);
@@ -570,6 +577,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         Keterangan.setBounds(83, 72, 170, 23);
 
         jLabel12.setText("Pemasukan : Rp.");
+        jLabel12.setLabelFor(pemasukan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(470, 40, 93, 23);
@@ -584,6 +592,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         Nomor.setBounds(317, 72, 120, 23);
 
         jLabel4.setText("Nomor :");
+        jLabel4.setLabelFor(Nomor);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(264, 72, 50, 23);

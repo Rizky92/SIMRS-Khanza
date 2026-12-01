@@ -214,6 +214,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -316,6 +317,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label24.setText("Satuan :");
+        label24.setLabelFor(kdsat);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi4.add(label24);
@@ -355,6 +357,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         btnSatuan.setBounds(248, 10, 28, 23);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label17);
@@ -398,6 +401,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         panelisipiutang.setLayout(null);
 
         label15.setText("No.Retur :");
+        label15.setLabelFor(NoRetur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisipiutang.add(label15);
@@ -414,6 +418,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         NoRetur.setBounds(75, 10, 160, 23);
 
         label18.setText("No.Nota :");
+        label18.setLabelFor(NoNota);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisipiutang.add(label18);
@@ -430,6 +435,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         NoNota.setBounds(75, 40, 160, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(Kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisipiutang.add(label13);
@@ -465,6 +471,7 @@ public class DlgCariReturPiutang extends javax.swing.JDialog {
         btnPetugas.setBounds(734, 10, 28, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglRetur1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisipiutang.add(label11);

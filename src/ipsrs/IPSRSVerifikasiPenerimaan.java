@@ -127,6 +127,7 @@ public class IPSRSVerifikasiPenerimaan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Faktur :");
+        label15.setLabelFor(NoFaktur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -143,6 +144,7 @@ public class IPSRSVerifikasiPenerimaan extends javax.swing.JDialog {
         NoFaktur.setBounds(84, 10, 219, 23);
 
         label11.setText("Tgl.Datang :");
+        label11.setLabelFor(TglBeli1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -159,12 +161,14 @@ public class IPSRSVerifikasiPenerimaan extends javax.swing.JDialog {
         TglBeli1.setBounds(84, 40, 95, 23);
 
         label16.setText("Supplier :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(305, 10, 80, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -261,6 +265,7 @@ public class IPSRSVerifikasiPenerimaan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);

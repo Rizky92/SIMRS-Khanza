@@ -136,6 +136,7 @@ public final class DlgCariDataKonversi extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Satuan Kecil :");
+        label11.setLabelFor(KodeSatuanKecil);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi3.add(label11);
@@ -161,6 +162,7 @@ public final class DlgCariDataKonversi extends javax.swing.JDialog {
         panelisi3.add(NamaSatuanKecil);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(62, 23));
         panelisi3.add(label9);

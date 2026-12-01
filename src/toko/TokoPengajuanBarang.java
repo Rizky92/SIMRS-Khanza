@@ -229,6 +229,7 @@ public class TokoPengajuanBarang extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -325,6 +326,7 @@ public class TokoPengajuanBarang extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Pengajuan :");
+        label15.setLabelFor(NoPengajuan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label15);
@@ -341,6 +343,7 @@ public class TokoPengajuanBarang extends javax.swing.JDialog {
         NoPengajuan.setBounds(95, 10, 120, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label11);
@@ -362,12 +365,14 @@ public class TokoPengajuanBarang extends javax.swing.JDialog {
         Tanggal.setBounds(279, 10, 90, 23);
 
         label13.setText("Pegawai :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
         label13.setBounds(414, 10, 75, 23);
 
         label16.setText("Keterangan :");
+        label16.setLabelFor(Keterangan);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -403,6 +408,7 @@ public class TokoPengajuanBarang extends javax.swing.JDialog {
         btnPetugas.setBounds(764, 10, 28, 23);
 
         label14.setText("Departemen :");
+        label14.setLabelFor(Departemen);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);

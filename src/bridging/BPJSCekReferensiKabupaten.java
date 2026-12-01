@@ -149,6 +149,7 @@ public final class BPJSCekReferensiKabupaten extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel16.setText("Kabupaten :");
+        jLabel16.setLabelFor(Kabupaten);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel16);
@@ -180,6 +181,7 @@ public final class BPJSCekReferensiKabupaten extends javax.swing.JDialog {
         panelGlass6.add(BtnCari);
 
         jLabel19.setText("Propinsi :");
+        jLabel19.setLabelFor(KdProp);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass6.add(jLabel19);

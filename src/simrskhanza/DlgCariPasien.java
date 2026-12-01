@@ -236,6 +236,7 @@ public class DlgCariPasien extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(Carialamat);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(48, 23));
         panelGlass9.add(jLabel11);
@@ -258,6 +259,7 @@ public class DlgCariPasien extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel7.setText("Key Word :");
+        jLabel7.setLabelFor(TCari);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel7);
@@ -306,6 +308,7 @@ public class DlgCariPasien extends javax.swing.JDialog {
         panelGlass9.add(BtnAll);
 
         jLabel6.setText("Limit Data :");
+        jLabel6.setLabelFor(cmbHlm);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);

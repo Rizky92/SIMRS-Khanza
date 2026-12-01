@@ -447,6 +447,7 @@ public final class ApotekBPJSDaftarPelayananObat2SMC extends javax.swing.JDialog
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel18.setText("Tgl. Pelayanan :");
+        jLabel18.setLabelFor(DTPCari1);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(79, 23));
         panelGlass6.add(jLabel18);
@@ -474,6 +475,7 @@ public final class ApotekBPJSDaftarPelayananObat2SMC extends javax.swing.JDialog
         panelGlass6.add(DTPCari2);
 
         jLabel16.setText("Keyword :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel16);

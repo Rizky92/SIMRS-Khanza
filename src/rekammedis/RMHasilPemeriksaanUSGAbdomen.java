@@ -526,6 +526,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -562,6 +563,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         BtnDokter.setBounds(484, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -572,6 +574,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         TglLahir.setBounds(644, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
@@ -584,6 +587,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -603,6 +607,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         Tanggal.setBounds(594, 40, 130, 23);
 
         jLabel30.setText("Kiriman Dari :");
+        jLabel30.setLabelFor(KirimanDari);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(0, 80, 95, 23);
@@ -618,6 +623,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         KirimanDari.setBounds(99, 80, 255, 23);
 
         jLabel32.setText("Diagnosa Klinis :");
+        jLabel32.setLabelFor(DiagnosaKlinis);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(360, 80, 90, 23);
@@ -633,6 +639,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         DiagnosaKlinis.setBounds(454, 80, 270, 23);
 
         jLabel44.setText("Hepar :");
+        jLabel44.setLabelFor(Hepar);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(0, 320, 95, 23);
@@ -655,6 +662,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane17.setBounds(99, 320, 625, 63);
 
         jLabel45.setText("Esofagus :");
+        jLabel45.setLabelFor(Esofagus);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(0, 110, 95, 23);
@@ -677,6 +685,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane18.setBounds(99, 110, 625, 63);
 
         jLabel46.setText("Colon :");
+        jLabel46.setLabelFor(Colon);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(0, 180, 95, 23);
@@ -699,6 +708,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane19.setBounds(99, 180, 625, 63);
 
         jLabel47.setText("Gaster :");
+        jLabel47.setLabelFor(Gaster);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(0, 250, 95, 23);
@@ -721,6 +731,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane20.setBounds(99, 250, 625, 63);
 
         jLabel48.setText("Kesimpulan :");
+        jLabel48.setLabelFor(Kesimpulan);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(0, 740, 95, 23);
@@ -760,11 +771,13 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane22.setBounds(99, 390, 625, 63);
 
         jLabel49.setText("Gall Blader :");
+        jLabel49.setLabelFor(GallBlader);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(0, 390, 95, 23);
 
         jLabel50.setText("Lien :");
+        jLabel50.setLabelFor(Lien);
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
         jLabel50.setBounds(0, 460, 95, 23);
@@ -787,6 +800,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane23.setBounds(99, 460, 625, 63);
 
         jLabel51.setText("Pancreas :");
+        jLabel51.setLabelFor(Pancreas);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(0, 530, 95, 23);
@@ -809,6 +823,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane24.setBounds(99, 530, 625, 63);
 
         jLabel52.setText("Ginjal Dextra :");
+        jLabel52.setLabelFor(GinjalDextra);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(0, 600, 95, 23);
@@ -831,6 +846,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         scrollPane25.setBounds(99, 600, 625, 63);
 
         jLabel53.setText("Ginjal Sinistra :");
+        jLabel53.setLabelFor(GinjalSinistra);
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(0, 670, 95, 23);
@@ -888,6 +904,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -915,6 +932,7 @@ public final class RMHasilPemeriksaanUSGAbdomen extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

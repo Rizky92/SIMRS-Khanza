@@ -358,6 +358,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -385,6 +386,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass9.add(jLabel6);
@@ -484,6 +486,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
         Tanggal.setBounds(64, 10, 90, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -529,6 +532,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
         ChkKejadian.setBounds(355, 10, 23, 23);
 
         jLabel18.setText("Ruang/Unit Diaudit :");
+        jLabel18.setLabelFor(KdRuang);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(380, 10, 110, 23);
@@ -562,6 +566,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1.  Tersedia Wastafel Dan Berfungsi Dengan Baik");
+        jLabel14.setLabelFor(Audit1);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(14, 40, 270, 23);
@@ -594,6 +599,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("3.  Tersedia Tisu Kertas Di Setiap Wastafel");
+        jLabel23.setLabelFor(Audit3);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(14, 70, 270, 23);
@@ -621,6 +627,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
 
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel20.setText("7.  Ada Tempat Sampah Di Bawah Wastafel");
+        jLabel20.setLabelFor(Audit7);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(14, 130, 270, 23);
@@ -653,6 +660,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("5.  Wastafel Bebas Dari Peralatan Yang Tidak Tepat");
+        jLabel24.setLabelFor(Audit5);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(14, 100, 270, 23);
@@ -695,6 +703,7 @@ public final class DlgAuditFasilitasKebersihanTangan extends javax.swing.JDialog
 
         jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel26.setText("9.  Tersedia Poster Kebersihan Tangan");
+        jLabel26.setLabelFor(Audit9);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(14, 160, 270, 23);

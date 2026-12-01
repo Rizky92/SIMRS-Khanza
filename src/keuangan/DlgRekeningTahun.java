@@ -240,12 +240,14 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label34.setText("Rekening :");
+        label34.setLabelFor(Kd);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label34);
         label34.setBounds(0, 12, 67, 23);
 
         label32.setText("Tahun :");
+        label32.setLabelFor(Tahun);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
@@ -282,6 +284,7 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         Tahun.setBounds(530, 12, 90, 23);
 
         label33.setText("Saldo Awal : Rp");
+        label33.setLabelFor(Saldo);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label33);
@@ -310,6 +313,7 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         BtnCari7.setBounds(395, 12, 28, 23);
 
         label35.setText("Tipe :");
+        label35.setLabelFor(Tipe);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label35);
@@ -326,6 +330,7 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         Balance.setBounds(312, 42, 80, 23);
 
         label36.setText("Balance :");
+        label36.setLabelFor(Balance);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -352,6 +357,7 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

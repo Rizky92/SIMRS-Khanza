@@ -164,6 +164,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);
@@ -380,6 +381,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("Kode :");
+        label12.setLabelFor(Kode);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -406,12 +408,14 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         Nama.setBounds(108, 42, 500, 23);
 
         label18.setText("Nama Komponen :");
+        label18.setLabelFor(Nama);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label18);
         label18.setBounds(0, 42, 105, 23);
 
         label26.setText("Manajemen : Rp");
+        label26.setLabelFor(Manajemen);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label26);
@@ -429,6 +433,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         Manajemen.setBounds(173, 123, 95, 23);
 
         label31.setText("Lama(Hari) :");
+        label31.setLabelFor(Lama);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label31);
@@ -445,6 +450,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         Lama.setBounds(320, 12, 45, 23);
 
         label29.setText("KSO : Rp");
+        label29.setLabelFor(KSO);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label29);
@@ -468,6 +474,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         label19.setBounds(0, 72, 105, 23);
 
         label32.setText("Jasa Sarana : Rp");
+        label32.setLabelFor(JasaSarana);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label32);
@@ -496,12 +503,14 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         PaketBHP.setBounds(358, 93, 95, 23);
 
         label33.setText("Paket BHP : Rp");
+        label33.setLabelFor(PaketBHP);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label33);
         label33.setBounds(275, 93, 80, 23);
 
         label27.setText("Total : Rp");
+        label27.setLabelFor(Total);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label27);
@@ -519,6 +528,7 @@ public class UTDKomponenDarah extends javax.swing.JDialog {
         Total.setBounds(358, 123, 95, 23);
 
         label20.setText("Biaya Pembatalan : Rp");
+        label20.setLabelFor(Pembatalan);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label20);

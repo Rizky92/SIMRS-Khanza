@@ -350,6 +350,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Periksa :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -381,6 +382,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -436,6 +438,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No. Surat :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 70, 23);
@@ -450,6 +453,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         NoSurat.setBounds(74, 40, 141, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -484,6 +488,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         TNoRM.setBounds(218, 10, 100, 23);
 
         jLabel13.setText("Tanggal :");
+        jLabel13.setLabelFor(TanggalPeriksa);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(573, 10, 55, 23);
@@ -499,6 +504,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         HasilPeriksa.setBounds(332, 40, 105, 23);
 
         jLabel14.setText("Hasil Pemeriksaan :");
+        jLabel14.setLabelFor(HasilPeriksa);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(218, 40, 110, 23);
@@ -510,6 +516,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         TanggalPeriksa.setBounds(632, 10, 90, 23);
 
         jLabel5.setText("Keperluan :");
+        jLabel5.setLabelFor(Keperluan);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(440, 40, 68, 23);

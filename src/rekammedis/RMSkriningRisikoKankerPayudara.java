@@ -762,6 +762,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -789,6 +790,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -876,6 +878,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -918,6 +921,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -963,6 +967,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -995,6 +1000,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -1019,6 +1025,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal1.setBounds(620, 110, 80, 23);
 
         jLabel92.setText("Nilai :");
+        jLabel92.setLabelFor(NilaiFaktorAwal1);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(690, 110, 50, 23);
@@ -1039,11 +1046,13 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal2.setBounds(620, 140, 80, 23);
 
         jLabel69.setText("Nilai :");
+        jLabel69.setLabelFor(NilaiFaktorAwal2);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(690, 140, 50, 23);
 
         jLabel73.setText("Total Skor :");
+        jLabel73.setLabelFor(TotalHasil);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(670, 1210, 70, 23);
@@ -1085,6 +1094,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi1.setBounds(620, 550, 80, 23);
 
         jLabel70.setText("Nilai :");
+        jLabel70.setLabelFor(NilaiFaktorRisikoTinggi1);
         jLabel70.setName("jLabel70"); // NOI18N
         FormInput.add(jLabel70);
         jLabel70.setBounds(690, 550, 50, 23);
@@ -1097,6 +1107,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         NilaiFaktorRisikoTinggi1.setBounds(744, 550, 45, 23);
 
         jLabel71.setText("Nilai :");
+        jLabel71.setLabelFor(NilaiFaktorRisikoTinggi2);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(690, 580, 50, 23);
@@ -1229,6 +1240,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi3.setBounds(620, 610, 80, 23);
 
         jLabel72.setText("Nilai :");
+        jLabel72.setLabelFor(NilaiFaktorRisikoTinggi3);
         jLabel72.setName("jLabel72"); // NOI18N
         FormInput.add(jLabel72);
         jLabel72.setBounds(690, 610, 50, 23);
@@ -1268,6 +1280,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi4.setBounds(620, 640, 80, 23);
 
         jLabel74.setText("Nilai :");
+        jLabel74.setLabelFor(NilaiFaktorRisikoTinggi4);
         jLabel74.setName("jLabel74"); // NOI18N
         FormInput.add(jLabel74);
         jLabel74.setBounds(690, 640, 50, 23);
@@ -1307,6 +1320,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi5.setBounds(620, 670, 80, 23);
 
         jLabel89.setText("Nilai :");
+        jLabel89.setLabelFor(NilaiFaktorRisikoTinggi5);
         jLabel89.setName("jLabel89"); // NOI18N
         FormInput.add(jLabel89);
         jLabel89.setBounds(690, 670, 50, 23);
@@ -1340,6 +1354,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi6.setBounds(620, 700, 80, 23);
 
         jLabel91.setText("Nilai :");
+        jLabel91.setLabelFor(NilaiFaktorRisikoTinggi6);
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
         jLabel91.setBounds(690, 700, 50, 23);
@@ -1409,6 +1424,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal3.setBounds(620, 170, 80, 23);
 
         jLabel97.setText("Nilai :");
+        jLabel97.setLabelFor(NilaiFaktorAwal3);
         jLabel97.setName("jLabel97"); // NOI18N
         FormInput.add(jLabel97);
         jLabel97.setBounds(690, 170, 50, 23);
@@ -1448,6 +1464,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal4.setBounds(620, 200, 80, 23);
 
         jLabel103.setText("Nilai :");
+        jLabel103.setLabelFor(NilaiFaktorAwal4);
         jLabel103.setName("jLabel103"); // NOI18N
         FormInput.add(jLabel103);
         jLabel103.setBounds(690, 200, 50, 23);
@@ -1487,6 +1504,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal5.setBounds(620, 230, 80, 23);
 
         jLabel106.setText("Nilai :");
+        jLabel106.setLabelFor(NilaiFaktorAwal5);
         jLabel106.setName("jLabel106"); // NOI18N
         FormInput.add(jLabel106);
         jLabel106.setBounds(690, 230, 50, 23);
@@ -1526,6 +1544,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal6.setBounds(620, 260, 80, 23);
 
         jLabel109.setText("Nilai :");
+        jLabel109.setLabelFor(NilaiFaktorAwal6);
         jLabel109.setName("jLabel109"); // NOI18N
         FormInput.add(jLabel109);
         jLabel109.setBounds(690, 260, 50, 23);
@@ -1565,6 +1584,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal7.setBounds(620, 290, 80, 23);
 
         jLabel112.setText("Nilai :");
+        jLabel112.setLabelFor(NilaiFaktorAwal7);
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
         jLabel112.setBounds(690, 290, 50, 23);
@@ -1610,6 +1630,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal8.setBounds(620, 320, 80, 23);
 
         jLabel116.setText("Nilai :");
+        jLabel116.setLabelFor(NilaiFaktorAwal8);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(690, 320, 50, 23);
@@ -1649,6 +1670,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal9.setBounds(620, 350, 80, 23);
 
         jLabel119.setText("Nilai :");
+        jLabel119.setLabelFor(NilaiFaktorAwal9);
         jLabel119.setName("jLabel119"); // NOI18N
         FormInput.add(jLabel119);
         jLabel119.setBounds(690, 350, 50, 23);
@@ -1668,6 +1690,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         NilaiFaktorAwal10.setBounds(744, 380, 45, 23);
 
         jLabel120.setText("Nilai :");
+        jLabel120.setLabelFor(NilaiFaktorAwal10);
         jLabel120.setName("jLabel120"); // NOI18N
         FormInput.add(jLabel120);
         jLabel120.setBounds(690, 380, 50, 23);
@@ -1727,6 +1750,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal11.setBounds(620, 410, 80, 23);
 
         jLabel125.setText("Nilai :");
+        jLabel125.setLabelFor(NilaiFaktorAwal11);
         jLabel125.setName("jLabel125"); // NOI18N
         FormInput.add(jLabel125);
         jLabel125.setBounds(690, 410, 50, 23);
@@ -1766,6 +1790,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal12.setBounds(620, 440, 80, 23);
 
         jLabel128.setText("Nilai :");
+        jLabel128.setLabelFor(NilaiFaktorAwal12);
         jLabel128.setName("jLabel128"); // NOI18N
         FormInput.add(jLabel128);
         jLabel128.setBounds(690, 440, 50, 23);
@@ -1805,6 +1830,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal13.setBounds(620, 470, 80, 23);
 
         jLabel131.setText("Nilai :");
+        jLabel131.setLabelFor(NilaiFaktorAwal13);
         jLabel131.setName("jLabel131"); // NOI18N
         FormInput.add(jLabel131);
         jLabel131.setBounds(690, 470, 50, 23);
@@ -1844,6 +1870,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorAwal14.setBounds(620, 500, 80, 23);
 
         jLabel134.setText("Nilai :");
+        jLabel134.setLabelFor(NilaiFaktorAwal14);
         jLabel134.setName("jLabel134"); // NOI18N
         FormInput.add(jLabel134);
         jLabel134.setBounds(690, 500, 50, 23);
@@ -1889,6 +1916,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi7.setBounds(620, 730, 80, 23);
 
         jLabel137.setText("Nilai :");
+        jLabel137.setLabelFor(NilaiFaktorRisikoTinggi7);
         jLabel137.setName("jLabel137"); // NOI18N
         FormInput.add(jLabel137);
         jLabel137.setBounds(690, 730, 50, 23);
@@ -1928,6 +1956,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi8.setBounds(620, 760, 80, 23);
 
         jLabel140.setText("Nilai :");
+        jLabel140.setLabelFor(NilaiFaktorRisikoTinggi8);
         jLabel140.setName("jLabel140"); // NOI18N
         FormInput.add(jLabel140);
         jLabel140.setBounds(690, 760, 50, 23);
@@ -1947,6 +1976,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         NilaiFaktorRisikoTinggi9.setBounds(744, 790, 45, 23);
 
         jLabel141.setText("Nilai :");
+        jLabel141.setLabelFor(NilaiFaktorRisikoTinggi9);
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(690, 790, 50, 23);
@@ -2006,6 +2036,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi10.setBounds(620, 820, 80, 23);
 
         jLabel146.setText("Nilai :");
+        jLabel146.setLabelFor(NilaiFaktorRisikoTinggi10);
         jLabel146.setName("jLabel146"); // NOI18N
         FormInput.add(jLabel146);
         jLabel146.setBounds(690, 820, 50, 23);
@@ -2045,6 +2076,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi11.setBounds(620, 850, 80, 23);
 
         jLabel151.setText("Nilai :");
+        jLabel151.setLabelFor(NilaiFaktorRisikoTinggi11);
         jLabel151.setName("jLabel151"); // NOI18N
         FormInput.add(jLabel151);
         jLabel151.setBounds(690, 850, 50, 23);
@@ -2084,6 +2116,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi12.setBounds(620, 880, 80, 23);
 
         jLabel154.setText("Nilai :");
+        jLabel154.setLabelFor(NilaiFaktorRisikoTinggi12);
         jLabel154.setName("jLabel154"); // NOI18N
         FormInput.add(jLabel154);
         jLabel154.setBounds(690, 880, 50, 23);
@@ -2123,6 +2156,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         FaktorRisikoTinggi13.setBounds(620, 910, 80, 23);
 
         jLabel157.setText("Nilai :");
+        jLabel157.setLabelFor(NilaiFaktorRisikoTinggi13);
         jLabel157.setName("jLabel157"); // NOI18N
         FormInput.add(jLabel157);
         jLabel157.setBounds(690, 910, 50, 23);
@@ -2168,6 +2202,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan1.setBounds(620, 960, 80, 23);
 
         jLabel161.setText("Nilai :");
+        jLabel161.setLabelFor(NilaiKecurigaanKeganasan1);
         jLabel161.setName("jLabel161"); // NOI18N
         FormInput.add(jLabel161);
         jLabel161.setBounds(690, 960, 50, 23);
@@ -2207,6 +2242,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan2.setBounds(620, 990, 80, 23);
 
         jLabel164.setText("Nilai :");
+        jLabel164.setLabelFor(NilaiKecurigaanKeganasan2);
         jLabel164.setName("jLabel164"); // NOI18N
         FormInput.add(jLabel164);
         jLabel164.setBounds(690, 990, 50, 23);
@@ -2246,6 +2282,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan3.setBounds(620, 1020, 80, 23);
 
         jLabel167.setText("Nilai :");
+        jLabel167.setLabelFor(NilaiKecurigaanKeganasan3);
         jLabel167.setName("jLabel167"); // NOI18N
         FormInput.add(jLabel167);
         jLabel167.setBounds(690, 1020, 50, 23);
@@ -2291,6 +2328,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan4.setBounds(620, 1050, 80, 23);
 
         jLabel171.setText("Nilai :");
+        jLabel171.setLabelFor(NilaiKecurigaanKeganasan4);
         jLabel171.setName("jLabel171"); // NOI18N
         FormInput.add(jLabel171);
         jLabel171.setBounds(690, 1050, 50, 23);
@@ -2330,6 +2368,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan5.setBounds(620, 1080, 80, 23);
 
         jLabel174.setText("Nilai :");
+        jLabel174.setLabelFor(NilaiKecurigaanKeganasan5);
         jLabel174.setName("jLabel174"); // NOI18N
         FormInput.add(jLabel174);
         jLabel174.setBounds(690, 1080, 50, 23);
@@ -2369,6 +2408,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan6.setBounds(620, 1110, 80, 23);
 
         jLabel177.setText("Nilai :");
+        jLabel177.setLabelFor(NilaiKecurigaanKeganasan6);
         jLabel177.setName("jLabel177"); // NOI18N
         FormInput.add(jLabel177);
         jLabel177.setBounds(690, 1110, 50, 23);
@@ -2408,6 +2448,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan7.setBounds(620, 1140, 80, 23);
 
         jLabel180.setText("Nilai :");
+        jLabel180.setLabelFor(NilaiKecurigaanKeganasan7);
         jLabel180.setName("jLabel180"); // NOI18N
         FormInput.add(jLabel180);
         jLabel180.setBounds(690, 1140, 50, 23);
@@ -2447,6 +2488,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         KecurigaanKeganasan8.setBounds(620, 1170, 80, 23);
 
         jLabel183.setText("Nilai :");
+        jLabel183.setLabelFor(NilaiKecurigaanKeganasan8);
         jLabel183.setName("jLabel183"); // NOI18N
         FormInput.add(jLabel183);
         jLabel183.setBounds(690, 1170, 50, 23);
@@ -2480,6 +2522,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         jLabel185.setBounds(0, 1260, 187, 23);
 
         jLabel186.setText("Tindak Lanjut Hasil Pemeriksaan SADANIS :");
+        jLabel186.setLabelFor(TindakLanjutSadanis);
         jLabel186.setName("jLabel186"); // NOI18N
         FormInput.add(jLabel186);
         jLabel186.setBounds(419, 1260, 240, 23);
@@ -2529,6 +2572,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
         jLabel189.setBounds(0, 1310, 117, 23);
 
         jLabel190.setText("Keterangan :");
+        jLabel190.setLabelFor(Keterangan);
         jLabel190.setName("jLabel190"); // NOI18N
         FormInput.add(jLabel190);
         jLabel190.setBounds(356, 1310, 90, 23);

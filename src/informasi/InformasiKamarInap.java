@@ -172,6 +172,7 @@ public class InformasiKamarInap extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel21.setText("Kamar :");
+        jLabel21.setLabelFor(BangsalCari);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(45, 23));
         panelGlass11.add(jLabel21);
@@ -203,6 +204,7 @@ public class InformasiKamarInap extends javax.swing.JDialog {
         panelGlass11.add(btnBangsalCari);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel6);

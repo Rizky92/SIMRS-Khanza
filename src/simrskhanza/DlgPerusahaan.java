@@ -161,6 +161,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(0, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);
@@ -388,6 +389,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("Kode :");
+        label12.setLabelFor(Kd);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -406,12 +408,14 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         Nm.setBounds(79, 42, 380, 23);
 
         label18.setText("Nama :");
+        label18.setLabelFor(Nm);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label18);
         label18.setBounds(10, 42, 65, 23);
 
         label26.setText("No.Telp :");
+        label26.setLabelFor(Telp);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label26);
@@ -434,6 +438,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         Telp.setBounds(532, 42, 140, 23);
 
         label31.setText("Alamat :");
+        label31.setLabelFor(Alamat);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label31);
@@ -446,6 +451,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         Alamat.setBounds(79, 72, 380, 23);
 
         label29.setText("Kota :");
+        label29.setLabelFor(Kota);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label29);
@@ -458,6 +464,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         Kota.setBounds(532, 12, 140, 23);
 
         label27.setText("Password :");
+        label27.setLabelFor(Password);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label27);
@@ -483,6 +490,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         BtnPilihAsuransi.setBounds(183, 12, 28, 23);
 
         label28.setText("No. NPWP :");
+        label28.setLabelFor(NPWP);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label28);
@@ -495,6 +503,7 @@ public class DlgPerusahaan extends javax.swing.JDialog {
         NPWP.setBounds(750, 12, 140, 23);
 
         label30.setText("Email :");
+        label30.setLabelFor(Email);
         label30.setName("label30"); // NOI18N
         label30.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label30);

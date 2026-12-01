@@ -302,6 +302,7 @@ public class PanelInacbgSmc extends widget.panelisi {
         FormData.setLayout(null);
 
         jLabel13.setText("Diagnosa :");
+        jLabel13.setLabelFor(Diagnosa);
         FormData.add(jLabel13);
         jLabel13.setBounds(0, 10, 68, 23);
 
@@ -340,6 +341,7 @@ public class PanelInacbgSmc extends widget.panelisi {
         Scroll1.setBounds(0, 36, 790, 140);
 
         jLabel15.setText("Prosedur :");
+        jLabel15.setLabelFor(Prosedur);
         FormData.add(jLabel15);
         jLabel15.setBounds(0, 180, 68, 23);
 

@@ -104,6 +104,7 @@ public class RMRiwayatKamarPasien extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Registrasi ");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(77, 23));
         panelisi1.add(label11);
@@ -125,6 +126,7 @@ public class RMRiwayatKamarPasien extends javax.swing.JDialog {
         panelisi1.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(jLabel6);

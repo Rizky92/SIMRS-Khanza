@@ -126,6 +126,7 @@ public class InformasiAnalisaKamin extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Kamar :");
+        label17.setLabelFor(kdbangsal);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi1.add(label17);

@@ -621,6 +621,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -648,6 +649,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -723,6 +725,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Club Prolanis :");
+        jLabel4.setLabelFor(kdClub);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 81, 23);
@@ -755,6 +758,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         btnPoliRS.setBounds(459, 10, 28, 23);
 
         jLabel22.setText("Tgl.Pelayanan :");
+        jLabel22.setLabelFor(Tanggal);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel22);
@@ -775,6 +779,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         Tanggal.setBounds(620, 10, 95, 23);
 
         jLabel27.setText("Kegiatan :");
+        jLabel27.setLabelFor(Kegiatan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 40, 81, 23);
@@ -800,11 +805,13 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         Kelompok.setBounds(368, 40, 150, 23);
 
         jLabel28.setText("Kelompok :");
+        jLabel28.setLabelFor(Kelompok);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(294, 40, 70, 23);
 
         jLabel36.setText("Materi :");
+        jLabel36.setLabelFor(Materi);
         jLabel36.setName("jLabel36"); // NOI18N
         jLabel36.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel36);
@@ -829,12 +836,14 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         Pembicara.setBounds(458, 70, 257, 23);
 
         jLabel37.setText("Pembicara :");
+        jLabel37.setLabelFor(Pembicara);
         jLabel37.setName("jLabel37"); // NOI18N
         jLabel37.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel37);
         jLabel37.setBounds(367, 70, 87, 23);
 
         jLabel38.setText("Lokasi :");
+        jLabel38.setLabelFor(Lokasi);
         jLabel38.setName("jLabel38"); // NOI18N
         jLabel38.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel38);
@@ -850,6 +859,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         Lokasi.setBounds(85, 100, 257, 23);
 
         jLabel39.setText("Keterangan :");
+        jLabel39.setLabelFor(Keterangan);
         jLabel39.setName("jLabel39"); // NOI18N
         jLabel39.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel39);
@@ -865,6 +875,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
         Keterangan.setBounds(458, 100, 257, 23);
 
         jLabel40.setText("Biaya :");
+        jLabel40.setLabelFor(Biaya);
         jLabel40.setName("jLabel40"); // NOI18N
         jLabel40.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel40);

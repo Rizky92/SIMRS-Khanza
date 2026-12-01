@@ -449,6 +449,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -476,6 +477,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -580,6 +582,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -600,12 +603,14 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Alamat :");
+        jLabel16.setLabelFor(Alamat);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(Nip);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(410, 40, 60, 23);
@@ -643,6 +648,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -660,6 +666,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1. Tepat Identifikasi Pasien");
+        jLabel14.setLabelFor(ResepTepatIdentifikasiPasien);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(50, 90, 140, 23);
@@ -676,6 +683,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("2. Tepat Obat");
+        jLabel17.setLabelFor(ResepTepatObat);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(50, 150, 140, 23);
@@ -701,11 +709,13 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         KetResepTepatIdetifikasiPasien.setBounds(129, 120, 140, 23);
 
         jLabel20.setText("Keterangan :");
+        jLabel20.setLabelFor(KetResepTepatIdetifikasiPasien);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(45, 120, 80, 23);
 
         jLabel22.setText("Keterangan :");
+        jLabel22.setLabelFor(KetResepTepatObat);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(45, 180, 80, 23);
@@ -722,6 +732,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("3. Tepat Dosis");
+        jLabel23.setLabelFor(ResepTepatDosis);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(50, 210, 140, 23);
@@ -737,6 +748,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         ResepTepatDosis.setBounds(189, 210, 80, 23);
 
         jLabel26.setText("Keterangan :");
+        jLabel26.setLabelFor(KetResepTepatDosis);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(45, 240, 80, 23);
@@ -757,6 +769,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         jLabel28.setBounds(508, 100, 120, 23);
 
         jLabel29.setText("J.K. :");
+        jLabel29.setLabelFor(JK);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(337, 40, 30, 23);
@@ -769,6 +782,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("4. Tepat Cara Pemberian");
+        jLabel24.setLabelFor(ResepTepatCaraPemberian);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(50, 270, 140, 23);
@@ -784,6 +798,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         ResepTepatCaraPemberian.setBounds(189, 270, 80, 23);
 
         jLabel27.setText("Keterangan :");
+        jLabel27.setLabelFor(KetResepTepatCaraPemberian);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(45, 300, 80, 23);
@@ -882,45 +897,53 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         KetResepKontraIndikasiObat.setBounds(374, 300, 140, 23);
 
         jLabel25.setText("Keterangan :");
+        jLabel25.setLabelFor(KetResepTepatWaktuPemberian);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(290, 120, 80, 23);
 
         jLabel30.setText("Keterangan :");
+        jLabel30.setLabelFor(KetResepTidakDuplikasiObat);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(290, 180, 80, 23);
 
         jLabel31.setText("Keterangan :");
+        jLabel31.setLabelFor(KetResepInteraksiObat);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(290, 240, 80, 23);
 
         jLabel32.setText("Keterangan :");
+        jLabel32.setLabelFor(KetResepKontraIndikasiObat);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(290, 300, 80, 23);
 
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel15.setText("5. Tepat Waktu Pemberian");
+        jLabel15.setLabelFor(ResepTepatWaktuPemberian);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(295, 90, 140, 23);
 
         jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel33.setText("6. Ada Tidak Duplikasi Obat");
+        jLabel33.setLabelFor(ResepTidakDuplikasiObat);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(295, 150, 140, 23);
 
         jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel34.setText("7. Interaksi Obat");
+        jLabel34.setLabelFor(ResepInteraksiObat);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(295, 210, 140, 23);
 
         jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel35.setText("8. Kontra Indikasi Obat");
+        jLabel35.setLabelFor(ResepKontraIndikasiObat);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(295, 270, 140, 23);
@@ -932,6 +955,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel37.setText("1. Tepat Pasien");
+        jLabel37.setLabelFor(ObatTepatPasien);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(570, 120, 140, 23);
@@ -958,6 +982,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel38.setText("2. Tepat Obat");
+        jLabel38.setLabelFor(ObatTepatObat);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(570, 150, 140, 23);
@@ -974,6 +999,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel39.setText("3. Tepat Dosis");
+        jLabel39.setLabelFor(ObatTepatDosis);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(570, 180, 140, 23);
@@ -990,6 +1016,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel40.setText("4. Tepat Cara Pemberian");
+        jLabel40.setLabelFor(ObatTepatCaraPemberian);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(570, 210, 140, 23);
@@ -1006,6 +1033,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
         jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel41.setText("5. Tepat Waktu Pemberian");
+        jLabel41.setLabelFor(ObatTepatWaktuPemberian);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(570, 240, 140, 23);
@@ -1017,6 +1045,7 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         NoResep.setBounds(598, 70, 159, 23);
 
         jLabel42.setText("No.Resep :");
+        jLabel42.setLabelFor(NoResep);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(514, 70, 80, 23);

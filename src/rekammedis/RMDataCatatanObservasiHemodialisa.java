@@ -468,6 +468,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -495,6 +496,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -557,6 +559,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -604,6 +607,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -649,6 +653,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         ChkKejadian.setBounds(363, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -686,6 +691,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -695,6 +701,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("QB :");
+        jLabel12.setLabelFor(QB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 70, 23);
@@ -720,11 +727,13 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         Arteri.setBounds(307, 70, 55, 23);
 
         jLabel20.setText("Arteri :");
+        jLabel20.setLabelFor(Arteri);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(250, 70, 53, 23);
 
         jLabel22.setText("TMP :");
+        jLabel22.setLabelFor(TMP);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(473, 70, 40, 23);
@@ -740,6 +749,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         TMP.setBounds(517, 70, 55, 23);
 
         jLabel23.setText("QD :");
+        jLabel23.setLabelFor(QD);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(145, 70, 40, 23);
@@ -765,11 +775,13 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         Vena.setBounds(415, 70, 55, 23);
 
         jLabel28.setText("Vena :");
+        jLabel28.setLabelFor(Vena);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(361, 70, 50, 23);
 
         jLabel29.setText("UFR :");
+        jLabel29.setLabelFor(UFR);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(576, 70, 40, 23);
@@ -785,6 +797,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         UFR.setBounds(620, 70, 55, 23);
 
         jLabel13.setText("Tensi :");
+        jLabel13.setLabelFor(Tensi);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(675, 70, 50, 23);
@@ -800,6 +813,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         Tensi.setBounds(729, 70, 60, 23);
 
         jLabel24.setText("Nadi :");
+        jLabel24.setLabelFor(Nadi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 100, 70, 23);
@@ -815,6 +829,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         Nadi.setBounds(74, 100, 55, 23);
 
         jLabel25.setText("Suhu :");
+        jLabel25.setLabelFor(Suhu);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(150, 100, 50, 23);
@@ -830,6 +845,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         Suhu.setBounds(204, 100, 55, 23);
 
         jLabel30.setText("SpO2 :");
+        jLabel30.setLabelFor(SpO2);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(280, 100, 50, 23);
@@ -845,6 +861,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         SpO2.setBounds(334, 100, 55, 23);
 
         jLabel27.setText("Barcode HF :");
+        jLabel27.setLabelFor(BarcodeHF);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(455, 130, 70, 23);
@@ -860,6 +877,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         BarcodeHF.setBounds(529, 130, 260, 23);
 
         jLabel32.setText("RR/menit :");
+        jLabel32.setLabelFor(RR);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(416, 100, 70, 23);
@@ -875,6 +893,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         RR.setBounds(490, 100, 55, 23);
 
         jLabel31.setText("UFG :");
+        jLabel31.setLabelFor(UFG);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(566, 100, 40, 23);
@@ -890,6 +909,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         UFG.setBounds(610, 100, 60, 23);
 
         jLabel33.setText("UFV :");
+        jLabel33.setLabelFor(UFV);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(685, 100, 40, 23);
@@ -905,6 +925,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         UFV.setBounds(729, 100, 60, 23);
 
         jLabel26.setText("Tindakan :");
+        jLabel26.setLabelFor(Tindakan);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 130, 70, 23);

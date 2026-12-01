@@ -2664,6 +2664,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         BtnPasien.setBounds(390, 10, 28, 23);
 
         label20.setText("J.K. :");
+        label20.setLabelFor(Jk);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label20);
@@ -2676,6 +2677,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         Jk.setBounds(470, 10, 40, 23);
 
         label21.setText("Tempat & Tgl.Lahir :");
+        label21.setLabelFor(TempatLahir);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label21);
@@ -2700,6 +2702,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         Alamat.setBounds(64, 40, 354, 23);
 
         label23.setText("G.D. :");
+        label23.setLabelFor(GD);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label23);
@@ -2712,6 +2715,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         GD.setBounds(470, 40, 40, 23);
 
         label24.setText("Nama Ibu Kandung :");
+        label24.setLabelFor(IbuKandung);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label24);
@@ -2748,6 +2752,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         StatusNikah.setBounds(245, 70, 100, 23);
 
         label26.setText("Stts.Nikah :");
+        label26.setLabelFor(StatusNikah);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label26);
@@ -2760,12 +2765,14 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         Pendidikan.setBounds(429, 70, 80, 23);
 
         label27.setText("Pendidikan :");
+        label27.setLabelFor(Pendidikan);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label27);
         label27.setBounds(355, 70, 70, 23);
 
         label28.setText("Bahasa :");
+        label28.setLabelFor(Bahasa);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label28);
@@ -2778,6 +2785,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         Bahasa.setBounds(574, 70, 100, 23);
 
         label29.setText("Cacat Fisik :");
+        label29.setLabelFor(CacatFisik);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label29);

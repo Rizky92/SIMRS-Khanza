@@ -115,6 +115,7 @@ public final class BPJSReferensiDiagnosa extends widget.Dialog {
         panelBawah.add(BtnKeluar);
 
         jLabel16.setText("Key word :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(110, 36));
         panelBawah.add(jLabel16);

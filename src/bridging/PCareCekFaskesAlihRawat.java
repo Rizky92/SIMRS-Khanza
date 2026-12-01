@@ -175,6 +175,7 @@ public final class PCareCekFaskesAlihRawat extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel16.setText("No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel16);
@@ -264,6 +265,7 @@ public final class PCareCekFaskesAlihRawat extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel19.setText("Rujukan Khusus :");
+        jLabel19.setLabelFor(Khusus);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass7.add(jLabel19);
@@ -274,6 +276,7 @@ public final class PCareCekFaskesAlihRawat extends javax.swing.JDialog {
         panelGlass7.add(Khusus);
 
         jLabel21.setText("Tgl.Rujukan :");
+        jLabel21.setLabelFor(Tanggal);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass7.add(jLabel21);

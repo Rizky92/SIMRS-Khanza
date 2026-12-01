@@ -348,6 +348,7 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -424,6 +425,7 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("System :");
+        jLabel4.setLabelFor(PeriksaSystem);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(245, 40, 45, 23);
@@ -460,11 +462,13 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         PeriksaCode.setBounds(99, 40, 110, 23);
 
         jLabel9.setText("Code :");
+        jLabel9.setLabelFor(PeriksaCode);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 95, 23);
 
         jLabel10.setText("Display :");
+        jLabel10.setLabelFor(PeriksaDisplay);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 70, 95, 23);
@@ -488,11 +492,13 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         PeriksaSystem.setBounds(294, 40, 430, 23);
 
         jLabel11.setText("Sampel Code :");
+        jLabel11.setLabelFor(SampelCode);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 100, 95, 23);
 
         jLabel12.setText("Sampel Display :");
+        jLabel12.setLabelFor(SampelDisplay);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 130, 95, 23);
@@ -516,6 +522,7 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         SampelDisplay.setBounds(99, 130, 625, 23);
 
         jLabel5.setText("Sampel System :");
+        jLabel5.setLabelFor(SampelSystem);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(295, 100, 81, 23);
@@ -535,6 +542,7 @@ public final class SatuSehatMapingRadiologiSMC extends javax.swing.JDialog {
         NamaPemeriksaan.setBounds(245, 10, 479, 23);
 
         jLabel13.setText("Tindakan :");
+        jLabel13.setLabelFor(KodePemeriksaan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 10, 95, 23);

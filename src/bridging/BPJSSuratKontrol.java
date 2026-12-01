@@ -614,6 +614,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel6);
@@ -796,6 +797,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.SEP :");
+        jLabel4.setLabelFor(NoSEP);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(232, 10, 50, 23);
@@ -806,6 +808,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NoRawat.setBounds(94, 10, 130, 23);
 
         jLabel9.setText("Spesialis/Sub :");
+        jLabel9.setLabelFor(KdDokter);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 100, 90, 23);
@@ -835,6 +838,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         TanggalSurat.setBounds(381, 70, 95, 23);
 
         jLabel10.setText("Tanggal Surat :");
+        jLabel10.setLabelFor(TanggalSurat);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(277, 70, 100, 23);
@@ -862,6 +866,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         BtnDokter.setBounds(347, 100, 28, 23);
 
         jLabel11.setText("Unit/Poli :");
+        jLabel11.setLabelFor(KdPoli);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(394, 100, 60, 23);
@@ -894,6 +899,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         BtnPoli.setBounds(699, 100, 28, 23);
 
         jLabel14.setText("Tanggal Kontrol :");
+        jLabel14.setLabelFor(TanggalKontrol);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(491, 70, 100, 23);
@@ -912,6 +918,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         TanggalKontrol.setBounds(595, 70, 132, 23);
 
         jLabel15.setText("No.Surat :");
+        jLabel15.setLabelFor(NoSurat);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 70, 90, 23);
@@ -927,11 +934,13 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NoSurat.setBounds(94, 70, 170, 23);
 
         jLabel5.setText("No.Rawat :");
+        jLabel5.setLabelFor(NoRawat);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 90, 23);
 
         jLabel12.setText("Pasien :");
+        jLabel12.setLabelFor(NoRM);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 40, 90, 23);
@@ -952,11 +961,13 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         TglLahir.setBounds(495, 40, 95, 23);
 
         jLabel13.setText("Tgl.Lahir :");
+        jLabel13.setLabelFor(TglLahir);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(429, 40, 62, 23);
 
         jLabel16.setText("J.K. :");
+        jLabel16.setLabelFor(JK);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(588, 40, 40, 23);
@@ -967,6 +978,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         JK.setBounds(632, 40, 95, 23);
 
         jLabel17.setText("Diagnosa :");
+        jLabel17.setLabelFor(Diagnosa);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(440, 10, 65, 23);
@@ -977,6 +989,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         Diagnosa.setBounds(509, 10, 218, 23);
 
         jLabel18.setText("Status PRB :");
+        jLabel18.setLabelFor(StatusPRB);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 130, 90, 23);
@@ -1012,11 +1025,13 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         GDP.setBounds(207, 180, 50, 23);
 
         jLabel23.setText("GDP :");
+        jLabel23.setLabelFor(GDP);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(163, 180, 40, 23);
 
         jLabel24.setText("Rerata TD Diastolik :");
+        jLabel24.setLabelFor(RerataTDDiastolik);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(207, 210, 118, 23);
@@ -1026,6 +1041,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         GD2JPP.setBounds(325, 180, 50, 23);
 
         jLabel26.setText("eGFR :");
+        jLabel26.setLabelFor(eGFR);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(378, 180, 50, 23);
@@ -1035,6 +1051,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         eGFR.setBounds(432, 180, 50, 23);
 
         jLabel27.setText("TD :");
+        jLabel27.setLabelFor(TDSistolik);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(577, 180, 40, 23);
@@ -1054,6 +1071,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         TDDiastolik.setBounds(677, 180, 50, 23);
 
         jLabel29.setText("LDL :");
+        jLabel29.setLabelFor(LDL);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(487, 180, 40, 23);
@@ -1082,6 +1100,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         RerataTDDiastolik.setBounds(329, 210, 50, 23);
 
         jLabel33.setText("Jantung Koroner :");
+        jLabel33.setLabelFor(JantungKoroner);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(385, 210, 99, 23);
@@ -1093,6 +1112,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         JantungKoroner.setBounds(488, 210, 90, 23);
 
         jLabel34.setText("Stroke :");
+        jLabel34.setLabelFor(Stroke);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(583, 210, 50, 23);
@@ -1104,6 +1124,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         Stroke.setBounds(637, 210, 90, 23);
 
         jLabel35.setText("RR Istirahat :");
+        jLabel35.setLabelFor(RRIstirahat);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(593, 240, 80, 23);
@@ -1130,6 +1151,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         VaskularPerifer.setBounds(149, 240, 90, 23);
 
         jLabel38.setText("Aritmia :");
+        jLabel38.setLabelFor(Aritmia);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(245, 240, 60, 23);
@@ -1141,6 +1163,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         Aritmia.setBounds(309, 240, 90, 23);
 
         jLabel39.setText("Atrial Fibrilasi :");
+        jLabel39.setLabelFor(AtrialFibrilasi);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(405, 240, 90, 23);
@@ -1164,6 +1187,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel40.setBounds(60, 270, 130, 23);
 
         jLabel41.setText("Nyeri Dada 3 Bulan :");
+        jLabel41.setLabelFor(NyeriDada3Bulan);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(273, 270, 120, 23);
@@ -1175,6 +1199,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NyeriDada3Bulan.setBounds(397, 270, 90, 23);
 
         jLabel42.setText("GD2JPP :");
+        jLabel42.setLabelFor(GD2JPP);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(251, 180, 70, 23);
@@ -1185,6 +1210,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel43.setBounds(0, 270, 167, 23);
 
         jLabel45.setText("Sesak Napas Aktivitas :");
+        jLabel45.setLabelFor(SesakNapasAktivitas);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(493, 270, 140, 23);
@@ -1213,6 +1239,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NyeriDadaAktivitas.setBounds(169, 300, 90, 23);
 
         jLabel47.setText("Terkontrol :");
+        jLabel47.setLabelFor(Terkontrol);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(266, 300, 79, 23);
@@ -1224,6 +1251,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         Terkontrol.setBounds(349, 300, 90, 23);
 
         jLabel48.setText("Gejala 2x/Lebih Dalam Seminggu :");
+        jLabel48.setLabelFor(Gejala2xMinggu);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(443, 300, 190, 23);
@@ -1252,6 +1280,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel49.setBounds(60, 330, 130, 23);
 
         jLabel51.setText("Keterbatasan Fisik :");
+        jLabel51.setLabelFor(KeterbatasanFisik);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(244, 330, 110, 23);
@@ -1263,6 +1292,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         KeterbatasanFisik.setBounds(358, 330, 90, 23);
 
         jLabel52.setText("Skor MMRC :");
+        jLabel52.setLabelFor(SkorMMRC);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(593, 330, 80, 23);
@@ -1272,6 +1302,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         SkorMMRC.setBounds(677, 330, 50, 23);
 
         jLabel53.setText("Fungsi Paru :");
+        jLabel53.setLabelFor(FungsiParu);
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(456, 330, 80, 23);
@@ -1282,6 +1313,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
 
         jLabel54.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel54.setText("Eksaserbasi Selama 1 Tahun");
+        jLabel54.setLabelFor(Eksaserbasi1Tahun);
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
         jLabel54.setBounds(60, 360, 150, 23);
@@ -1298,6 +1330,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         Eksaserbasi1Tahun.setBounds(209, 360, 90, 23);
 
         jLabel56.setText("Mampu Beraktivitas :");
+        jLabel56.setLabelFor(MampuAktivitas);
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(306, 360, 120, 23);
@@ -1309,6 +1342,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         MampuAktivitas.setBounds(430, 360, 90, 23);
 
         jLabel57.setText("Epileptik 6 Bulan :");
+        jLabel57.setLabelFor(Epileptik6Bulan);
         jLabel57.setName("jLabel57"); // NOI18N
         FormInput.add(jLabel57);
         jLabel57.setBounds(533, 360, 100, 23);
@@ -1337,6 +1371,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel58.setBounds(60, 390, 150, 23);
 
         jLabel60.setText("Menyusui :");
+        jLabel60.setLabelFor(HamilMenyusui);
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(252, 390, 70, 23);
@@ -1348,6 +1383,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         HamilMenyusui.setBounds(326, 390, 90, 23);
 
         jLabel61.setText("Terapi Rumatan :");
+        jLabel61.setLabelFor(TerapiRumatan);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(533, 390, 100, 23);
@@ -1359,6 +1395,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         TerapiRumatan.setBounds(637, 390, 90, 23);
 
         jLabel62.setText("Remisi :");
+        jLabel62.setLabelFor(Remisi);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(416, 390, 60, 23);
@@ -1387,6 +1424,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         AsamUrat.setBounds(229, 420, 50, 23);
 
         jLabel64.setText("Asam Urat :");
+        jLabel64.setLabelFor(AsamUrat);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(145, 420, 80, 23);
@@ -1396,11 +1434,13 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         RemisiSLE.setBounds(365, 420, 50, 23);
 
         jLabel65.setText("RemisiSLE :");
+        jLabel65.setLabelFor(RemisiSLE);
         jLabel65.setName("jLabel65"); // NOI18N
         FormInput.add(jLabel65);
         jLabel65.setBounds(291, 420, 70, 23);
 
         jLabel66.setText("Hamil :");
+        jLabel66.setLabelFor(Hamil);
         jLabel66.setName("jLabel66"); // NOI18N
         FormInput.add(jLabel66);
         jLabel66.setBounds(413, 420, 60, 23);

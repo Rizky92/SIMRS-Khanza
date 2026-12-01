@@ -161,6 +161,7 @@ public class DlgPenyakitPd3i extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Penyakit :");
+        jLabel4.setLabelFor(kdpenyakit);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 12, 65, 23);

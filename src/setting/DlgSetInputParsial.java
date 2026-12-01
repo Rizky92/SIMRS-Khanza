@@ -263,6 +263,7 @@ public class DlgSetInputParsial extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -333,6 +334,7 @@ public class DlgSetInputParsial extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Cara Bayar :");
+        jLabel3.setLabelFor(kdpj);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 10, 75, 23);

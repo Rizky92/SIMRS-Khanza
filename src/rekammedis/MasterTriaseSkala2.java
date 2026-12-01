@@ -270,6 +270,7 @@ public class MasterTriaseSkala2 extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -342,11 +343,13 @@ public class MasterTriaseSkala2 extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode  :");
+        jLabel3.setLabelFor(kdskala);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 40, 82, 23);
 
         jLabel4.setText("Pengkajian :");
+        jLabel4.setLabelFor(namaskala);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(152, 40, 79, 23);
@@ -370,6 +373,7 @@ public class MasterTriaseSkala2 extends javax.swing.JDialog {
         namaskala.setBounds(235, 40, 280, 23);
 
         jLabel5.setText("Pemeriksaan :");
+        jLabel5.setLabelFor(kdpemeriksaan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 10, 82, 23);

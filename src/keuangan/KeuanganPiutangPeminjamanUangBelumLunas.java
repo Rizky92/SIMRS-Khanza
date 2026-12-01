@@ -260,6 +260,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label32.setText("Tanggal Bayar :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(label32);
@@ -275,6 +276,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
         panelisi4.add(Tanggal);
 
         jLabel11.setText("Akun Bayar :");
+        jLabel11.setLabelFor(AkunBayar);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(120, 23));
         panelisi4.add(jLabel11);
@@ -312,6 +314,7 @@ public final class KeuanganPiutangPeminjamanUangBelumLunas extends javax.swing.J
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label17);

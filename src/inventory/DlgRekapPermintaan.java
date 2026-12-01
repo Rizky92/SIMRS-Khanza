@@ -169,6 +169,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi4.add(label11);
@@ -200,6 +201,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
         panelisi4.add(Tgl2);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbarang);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -243,6 +245,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi1.add(label9);

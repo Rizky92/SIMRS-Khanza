@@ -345,6 +345,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -448,11 +449,13 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         panelGlass2.setLayout(null);
 
         jLabel3.setText("Dokter Rawat Jalan :");
+        jLabel3.setLabelFor(kddokter);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass2.add(jLabel3);
         jLabel3.setBounds(0, 12, 120, 23);
 
         jLabel4.setText("Tindakan Otomatis :");
+        jLabel4.setLabelFor(kdtindakan);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass2.add(jLabel4);
         jLabel4.setBounds(0, 42, 120, 23);
@@ -530,6 +533,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         kdtindakan.setBounds(123, 42, 100, 23);
 
         jLabel5.setText("Cara Bayar :");
+        jLabel5.setLabelFor(kdpj);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass2.add(jLabel5);
         jLabel5.setBounds(0, 72, 120, 23);
@@ -599,6 +603,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         panelGlass3.setLayout(null);
 
         jLabel8.setText("Tindakan Otomatis :");
+        jLabel8.setLabelFor(kdtindakan2);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass3.add(jLabel8);
         jLabel8.setBounds(0, 12, 120, 23);
@@ -640,6 +645,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         kdtindakan2.setBounds(123, 12, 100, 23);
 
         jLabel9.setText("Cara Bayar :");
+        jLabel9.setLabelFor(kdpj2);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass3.add(jLabel9);
         jLabel9.setBounds(0, 42, 120, 23);
@@ -689,11 +695,13 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         panelGlass4.setLayout(null);
 
         jLabel7.setText("Dokter Rawat Jalan :");
+        jLabel7.setLabelFor(kddokter3);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass4.add(jLabel7);
         jLabel7.setBounds(0, 12, 120, 23);
 
         jLabel11.setText("Tindakan Otomatis :");
+        jLabel11.setLabelFor(kdtindakan3);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass4.add(jLabel11);
         jLabel11.setBounds(0, 42, 120, 23);
@@ -771,6 +779,7 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
         kdtindakan3.setBounds(123, 42, 100, 23);
 
         jLabel12.setText("Cara Bayar :");
+        jLabel12.setLabelFor(kdpj3);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass4.add(jLabel12);
         jLabel12.setBounds(0, 72, 120, 23);

@@ -148,6 +148,7 @@ public class DlgEEksekutif extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("ID User :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 12, 59, 23);
@@ -162,6 +163,7 @@ public class DlgEEksekutif extends javax.swing.JDialog {
         TKd.setBounds(62, 12, 140, 23);
 
         jLabel4.setText("Password :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(213, 12, 74, 23);

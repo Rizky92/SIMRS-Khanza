@@ -481,6 +481,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         PanelInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         PanelInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 94, 23);
@@ -501,6 +502,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         TPasien.setBounds(330, 12, 225, 23);
 
         jLabel9.setText("Petugas :");
+        jLabel9.setLabelFor(KdPetugas);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(197, 40, 69, 23);
@@ -569,11 +571,13 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         BtnPetugas.setBounds(682, 40, 28, 23);
 
         jLabel15.setText("Tanggal Wawancara :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(261, 70, 130, 23);
 
         jLabel4.setText("No.Rekonsiliasi :");
+        jLabel4.setLabelFor(TNoRekonsialiasi);
         jLabel4.setName("jLabel4"); // NOI18N
         PanelInput.add(jLabel4);
         jLabel4.setBounds(0, 70, 94, 23);
@@ -588,6 +592,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         TNoRekonsialiasi.setBounds(98, 70, 150, 23);
 
         jLabel5.setText("Rekonsiliasi Saat :");
+        jLabel5.setLabelFor(RekonsiliasiSaat);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(346, 150, 120, 23);
@@ -604,6 +609,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         RekonsiliasiSaat.setBounds(470, 150, 160, 23);
 
         jLabel55.setText("Alergi Obat :");
+        jLabel55.setLabelFor(AlergiObat);
         jLabel55.setName("jLabel55"); // NOI18N
         PanelInput.add(jLabel55);
         jLabel55.setBounds(0, 100, 94, 23);
@@ -626,6 +632,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         scrollPane2.setBounds(98, 100, 240, 43);
 
         jLabel56.setText("Manifestasi Alergi :");
+        jLabel56.setLabelFor(ManifestasiAlergi);
         jLabel56.setName("jLabel56"); // NOI18N
         PanelInput.add(jLabel56);
         jLabel56.setBounds(346, 100, 120, 23);
@@ -648,6 +655,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         scrollPane3.setBounds(470, 100, 240, 43);
 
         jLabel6.setText("Dampak Alergi :");
+        jLabel6.setLabelFor(DampakAlergi);
         jLabel6.setName("jLabel6"); // NOI18N
         PanelInput.add(jLabel6);
         jLabel6.setBounds(0, 150, 94, 23);
@@ -664,6 +672,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         DampakAlergi.setBounds(98, 150, 90, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         PanelInput.add(jLabel8);
         jLabel8.setBounds(566, 10, 60, 23);
@@ -674,6 +683,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
         TglLahir.setBounds(630, 10, 80, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         PanelInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 94, 23);

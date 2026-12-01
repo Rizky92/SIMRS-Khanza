@@ -172,6 +172,7 @@ public final class PCareCekReferensiAlergi extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel22.setText("Jenis :");
+        jLabel22.setLabelFor(Jenis);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass6.add(jLabel22);
@@ -182,6 +183,7 @@ public final class PCareCekReferensiAlergi extends javax.swing.JDialog {
         panelGlass6.add(Jenis);
 
         jLabel16.setText("Alergi :");
+        jLabel16.setLabelFor(diagnosa);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(45, 23));
         panelGlass6.add(jLabel16);

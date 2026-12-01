@@ -258,11 +258,13 @@ public class DlgUserSmc extends javax.swing.JDialog {
         panelGlass5.setLayout(null);
 
         jLabel3.setText("Dokter/Petugas :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass5.add(jLabel3);
         jLabel3.setBounds(5, 12, 94, 23);
 
         jLabel4.setText("Password :");
+        jLabel4.setLabelFor(TPass);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass5.add(jLabel4);
         jLabel4.setBounds(449, 12, 60, 23);
@@ -336,6 +338,7 @@ public class DlgUserSmc extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         jLabel6.setRequestFocusEnabled(false);

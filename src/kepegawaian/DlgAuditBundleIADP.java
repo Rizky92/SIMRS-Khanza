@@ -339,6 +339,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -366,6 +367,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass9.add(jLabel6);
@@ -441,6 +443,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
         Tanggal.setBounds(64, 10, 90, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -486,6 +489,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
         ChkKejadian.setBounds(355, 10, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(Nip);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(380, 10, 60, 23);
@@ -535,6 +539,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("2.  APD");
+        jLabel17.setLabelFor(APD);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(320, 40, 105, 23);
@@ -583,6 +588,7 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
 
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel20.setText("5.  Perawatan Rutin");
+        jLabel20.setLabelFor(PerawatanRutin);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(320, 70, 105, 23);

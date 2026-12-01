@@ -80,6 +80,9 @@
             <Component class="widget.Label" name="jLabel13">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Dr Dituju :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="kddokter"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel13" noResource="true"/>
               </Properties>
               <Constraints>
@@ -177,6 +180,9 @@
             <Component class="widget.Label" name="jLabel19">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Unit :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="kdpoli"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel19" noResource="true"/>
               </Properties>
               <Constraints>
@@ -188,6 +194,9 @@
             <Component class="widget.Label" name="jLabel3">
               <Properties>
                 <Property name="text" type="java.lang.String" value="No.Rawat :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="TNoRw"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel3" noResource="true"/>
               </Properties>
               <Constraints>

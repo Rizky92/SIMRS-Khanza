@@ -244,6 +244,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label11.setText("Tgl.SEP :");
+        label11.setLabelFor(TglSEP1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -260,12 +261,14 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         TglSEP1.setBounds(73, 10, 110, 23);
 
         label16.setText("PPK Rujukan :");
+        label16.setLabelFor(KdPpkRujukan);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(351, 10, 99, 23);
 
         label13.setText("Diagnosa Awal :");
+        label13.setLabelFor(KdPenyakit);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -339,6 +342,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         TglSEP2.setBounds(215, 10, 110, 23);
 
         label14.setText("Poli Tujuan :");
+        label14.setLabelFor(KdPoli);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);
@@ -370,6 +374,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         btnPoli.setBounds(734, 70, 28, 23);
 
         jLabel13.setText("Pelayanan :");
+        jLabel13.setLabelFor(JenisPelayanan);
         jLabel13.setName("jLabel13"); // NOI18N
         panelisi3.add(jLabel13);
         jLabel13.setBounds(0, 40, 70, 23);
@@ -385,6 +390,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         JenisPelayanan.setBounds(73, 40, 125, 23);
 
         jLabel15.setText("Kelas :");
+        jLabel15.setLabelFor(Kelas);
         jLabel15.setName("jLabel15"); // NOI18N
         panelisi3.add(jLabel15);
         jLabel15.setBounds(202, 40, 40, 23);
@@ -400,6 +406,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         Kelas.setBounds(245, 40, 100, 23);
 
         jLabel14.setText("Status :");
+        jLabel14.setLabelFor(Status);
         jLabel14.setName("jLabel14"); // NOI18N
         panelisi3.add(jLabel14);
         jLabel14.setBounds(0, 70, 70, 23);
@@ -421,6 +428,7 @@ public class BPJSMonitoringKlaim extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label10);

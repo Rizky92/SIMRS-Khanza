@@ -415,6 +415,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(0, 5, 9));
 
         jLabel19.setText("Tgl. Surat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -442,6 +443,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -497,6 +499,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No. Surat Sakit :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 95, 23);
@@ -511,6 +514,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         NoSurat.setBounds(99, 40, 141, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 95, 23);
@@ -588,6 +592,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         jLabel16.setBounds(417, 40, 27, 23);
 
         jLabel18.setText("Lama Sakit :");
+        jLabel18.setLabelFor(LamaSakit);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(540, 40, 70, 23);
@@ -616,6 +621,7 @@ public final class SuratSakit extends javax.swing.JDialog {
         TanggalAwal.setBounds(324, 40, 90, 23);
 
         jLabel13.setText("Dari Tanggal :");
+        jLabel13.setLabelFor(TanggalAwal);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(240, 40, 80, 23);

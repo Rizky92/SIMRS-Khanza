@@ -916,6 +916,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Data Pasien :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 85, 23);
@@ -944,6 +945,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         TNoRM.setBounds(243, 10, 110, 23);
 
         jLabel22.setText("Tgl.Rujuk :");
+        jLabel22.setLabelFor(TanggalRujuk);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel22);
@@ -1004,6 +1006,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         NmFaskes.setBounds(171, 180, 170, 23);
 
         jLabel11.setText("Alasan Rujuk :");
+        jLabel11.setLabelFor(KdAlasan);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(10, 210, 90, 23);
@@ -1038,6 +1041,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         BtnAlasan.setBounds(343, 210, 28, 23);
 
         jLabel8.setText("No.KTP/NIK :");
+        jLabel8.setLabelFor(NoKTP);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 40, 85, 23);
@@ -1049,6 +1053,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         NoKTP.setBounds(89, 40, 220, 23);
 
         jLabel9.setText("No.Kartu JKN :");
+        jLabel9.setLabelFor(NoKartu);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(336, 40, 100, 23);
@@ -1065,6 +1070,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         NoKartu.setBounds(440, 40, 160, 23);
 
         jLabel13.setText("J.K. :");
+        jLabel13.setLabelFor(JK);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(635, 40, 50, 23);
@@ -1087,6 +1093,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         TglLahir.setBounds(383, 70, 120, 23);
 
         jLabel14.setText("Tgl.Lahir :");
+        jLabel14.setLabelFor(TglLahir);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(320, 70, 60, 23);
@@ -1098,6 +1105,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         TmpLahir.setBounds(89, 70, 200, 23);
 
         jLabel15.setText("Tempat Lahir :");
+        jLabel15.setLabelFor(TmpLahir);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 70, 85, 23);
@@ -1114,11 +1122,13 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Kontak.setBounds(599, 70, 140, 23);
 
         jLabel16.setText("Kontak :");
+        jLabel16.setLabelFor(Kontak);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(535, 70, 60, 23);
 
         jLabel17.setText("Alasan Lainnya :");
+        jLabel17.setLabelFor(AlasanLainnya);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(10, 240, 90, 23);
@@ -1139,6 +1149,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         AlasanLainnya.setBounds(104, 240, 267, 23);
 
         jLabel18.setText("Jenis Rujukan :");
+        jLabel18.setLabelFor(JenisRujukan);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(10, 150, 90, 23);
@@ -1154,11 +1165,13 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         JenisRujukan.setBounds(104, 150, 237, 23);
 
         jLabel20.setText("Faskes Tujuan :");
+        jLabel20.setLabelFor(KdFaskes);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(10, 180, 90, 23);
 
         jLabel23.setText("Alamat :");
+        jLabel23.setLabelFor(Alamat);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 100, 85, 23);
@@ -1170,6 +1183,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Alamat.setBounds(89, 100, 650, 23);
 
         jLabel24.setText("Diagnosa Rujuk :");
+        jLabel24.setLabelFor(KdDiagnosa);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(380, 180, 90, 23);
@@ -1204,6 +1218,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         BtnDiagnosa.setBounds(712, 180, 28, 23);
 
         jLabel25.setText("Dokter Perujuk :");
+        jLabel25.setLabelFor(KdDokter);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(380, 210, 90, 23);
@@ -1238,6 +1253,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         BtnDokter.setBounds(712, 210, 28, 23);
 
         jLabel27.setText("Petugas Perujuk :");
+        jLabel27.setLabelFor(KdPetugas);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(380, 240, 90, 23);
@@ -1278,6 +1294,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         jLabel28.setBounds(12, 130, 80, 23);
 
         jLabel29.setText("Anamnesis & Pemeriksaan Fisik :");
+        jLabel29.setLabelFor(Anamnesis);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(10, 290, 165, 23);
@@ -1293,6 +1310,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Anamnesis.setBounds(179, 290, 561, 23);
 
         jLabel36.setText("Kesadaran :");
+        jLabel36.setLabelFor(JenisKesadaran);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(10, 320, 165, 23);
@@ -1308,6 +1326,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         JenisKesadaran.setBounds(179, 320, 140, 23);
 
         jLabel37.setText("Tekanan Darah :");
+        jLabel37.setLabelFor(TekananDarah);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(336, 320, 100, 23);
@@ -1333,11 +1352,13 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         FrekuensiNadi.setBounds(680, 320, 60, 23);
 
         jLabel38.setText("Frekuensi Nadi(/menit) :");
+        jLabel38.setLabelFor(FrekuensiNadi);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(537, 320, 139, 23);
 
         jLabel39.setText("Suhu Badan(C) :");
+        jLabel39.setLabelFor(SuhuBadan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(10, 350, 165, 23);
@@ -1353,6 +1374,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         SuhuBadan.setBounds(179, 350, 90, 23);
 
         jLabel40.setText("Respirasi(/menit) :");
+        jLabel40.setLabelFor(Respirasi);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(316, 350, 120, 23);
@@ -1368,6 +1390,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Respirasi.setBounds(440, 350, 60, 23);
 
         jLabel42.setText("Tingkat Nyeri :");
+        jLabel42.setLabelFor(TingkatNyeri);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(530, 350, 90, 23);
@@ -1383,6 +1406,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         TingkatNyeri.setBounds(624, 350, 116, 23);
 
         jLabel43.setText("Keadaan Umum :");
+        jLabel43.setLabelFor(KeadaanUmum);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(10, 380, 165, 23);
@@ -1408,6 +1432,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Alergi.setBounds(580, 380, 160, 23);
 
         jLabel44.setText("Alergi :");
+        jLabel44.setLabelFor(Alergi);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(486, 380, 90, 23);
@@ -1419,6 +1444,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         jLabel45.setBounds(12, 270, 80, 23);
 
         jLabel46.setText("Laboratorium :");
+        jLabel46.setLabelFor(Laborat);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(10, 430, 90, 23);
@@ -1434,6 +1460,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Laborat.setBounds(104, 430, 636, 23);
 
         jLabel47.setText("Radiologi :");
+        jLabel47.setLabelFor(Radiologi);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(10, 460, 90, 23);
@@ -1449,6 +1476,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         Radiologi.setBounds(104, 460, 636, 23);
 
         jLabel48.setText("Terapi/Tindakan :");
+        jLabel48.setLabelFor(TerapiTindakan);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(10, 490, 90, 23);
@@ -1483,6 +1511,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         jLabel12.setBounds(12, 520, 120, 23);
 
         jLabel49.setText("Nomor Rujukan BPJS :");
+        jLabel49.setLabelFor(NoRujukanBPJS);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(10, 540, 135, 23);
@@ -1498,6 +1527,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         NoRujukanBPJS.setBounds(149, 540, 180, 23);
 
         jLabel30.setText("Pelayanan :");
+        jLabel30.setLabelFor(KdPelayanan);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(380, 540, 90, 23);
@@ -1537,6 +1567,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         jLabel50.setBounds(10, 570, 71, 23);
 
         jLabel31.setText("Rujukan :");
+        jLabel31.setLabelFor(KriteriaKdRujukan);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(10, 590, 90, 23);
@@ -1600,11 +1631,13 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         KriteriaKdKhusus.setBounds(104, 620, 65, 23);
 
         jLabel32.setText("Khusus :");
+        jLabel32.setLabelFor(KriteriaKdKhusus);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(10, 620, 90, 23);
 
         jLabel33.setText("SDM :");
+        jLabel33.setLabelFor(KriteriaKdSDM);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(10, 650, 90, 23);
@@ -1639,6 +1672,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         KriteriaBtnSDM.setBounds(343, 650, 28, 23);
 
         jLabel34.setText("Alat :");
+        jLabel34.setLabelFor(KriteriaKdAlat);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(10, 680, 90, 23);
@@ -1673,6 +1707,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         KriteriaBtnAlat.setBounds(343, 680, 28, 23);
 
         jLabel35.setText("Pelayanan :");
+        jLabel35.setLabelFor(KriteriaKdPelayanan);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(380, 590, 90, 23);
@@ -1736,11 +1771,13 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         KriteriaKdKelas.setBounds(474, 620, 65, 23);
 
         jLabel41.setText("Kelas :");
+        jLabel41.setLabelFor(KriteriaKdKelas);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(380, 620, 90, 23);
 
         jLabel51.setText("Jenis :");
+        jLabel51.setLabelFor(KriteriaKdJenis);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(380, 650, 90, 23);
@@ -1775,6 +1812,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         KriteriaBtnJenis.setBounds(712, 650, 28, 23);
 
         jLabel52.setText("Sarana :");
+        jLabel52.setLabelFor(KriteriaKdSarana);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(380, 680, 90, 23);
@@ -1824,6 +1862,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rujuk :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -1851,6 +1890,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);

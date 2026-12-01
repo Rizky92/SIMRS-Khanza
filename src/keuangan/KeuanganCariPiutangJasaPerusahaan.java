@@ -230,6 +230,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("Nomor Piutang :");
+        label15.setLabelFor(NoPiutang);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -246,12 +247,14 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         NoPiutang.setBounds(99, 10, 239, 23);
 
         label16.setText("Instansi :");
+        label16.setLabelFor(KdPerusahaan);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(315, 10, 130, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(KdPetugas);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -306,6 +309,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         BtnPetugas.setBounds(774, 40, 28, 23);
 
         label21.setText("Status :");
+        label21.setLabelFor(Status);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label21);
@@ -323,6 +327,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         TglPiutang1.setBounds(129, 40, 90, 23);
 
         label19.setText("Tanggal Piutang :");
+        label19.setLabelFor(TglPiutang1);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label19);
@@ -358,6 +363,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         TglTempo1.setBounds(129, 70, 90, 23);
 
         label20.setText("Jatuh Tempo :");
+        label20.setLabelFor(TglTempo1);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label20);
@@ -387,6 +393,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label10);

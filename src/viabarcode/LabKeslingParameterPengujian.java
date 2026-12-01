@@ -345,6 +345,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -415,6 +416,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         Kode.setBounds(50, 10, 70, 23);
 
         jLabel8.setText("Parameter :");
+        jLabel8.setLabelFor(Parameter);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(123, 10, 80, 23);
@@ -439,11 +441,13 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         JasaSarana.setBounds(102, 100, 120, 23);
 
         jLabel9.setText("Jasa Sarana : Rp.");
+        jLabel9.setLabelFor(JasaSarana);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 100, 100, 23);
 
         jLabel11.setText("Total Tarif : Rp.");
+        jLabel11.setLabelFor(TotalTarif);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(482, 100, 100, 23);
@@ -459,6 +463,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         TotalTarif.setBounds(584, 100, 120, 23);
 
         jLabel13.setText("Jasa Petugas : Rp.");
+        jLabel13.setLabelFor(JasaPetugas);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(228, 130, 130, 23);
@@ -474,6 +479,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         JasaPetugas.setBounds(359, 130, 120, 23);
 
         jLabel10.setText("Jasa P.J. Lab : Rp.");
+        jLabel10.setLabelFor(JasaPJLab);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(228, 40, 130, 23);
@@ -489,6 +495,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         JasaPJLab.setBounds(359, 40, 120, 23);
 
         jLabel14.setText("Paket BHP : Rp.");
+        jLabel14.setLabelFor(PaketBHP);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 130, 100, 23);
@@ -524,16 +531,19 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         Manajemen.setBounds(584, 70, 120, 23);
 
         jLabel15.setText("K.S.O : Rp.");
+        jLabel15.setLabelFor(KSO);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(482, 40, 100, 23);
 
         jLabel16.setText("Manajemen : Rp.");
+        jLabel16.setLabelFor(Manajemen);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(482, 70, 100, 23);
 
         jLabel12.setText("Metode Pengujian :");
+        jLabel12.setLabelFor(MetodePengujian);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(433, 10, 110, 23);
@@ -595,6 +605,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         jLabel19.setBounds(15, 70, 54, 23);
 
         jLabel20.setText("Jasa P.J. Pengujian : Rp.");
+        jLabel20.setLabelFor(JasaPJPengujian);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(228, 70, 130, 23);
@@ -610,6 +621,7 @@ public final class LabKeslingParameterPengujian extends javax.swing.JDialog {
         JasaPJPengujian.setBounds(359, 70, 120, 23);
 
         jLabel21.setText("Jasa P.J.Verifikasi : Rp.");
+        jLabel21.setLabelFor(JasaPJVerifikator);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(228, 100, 130, 23);

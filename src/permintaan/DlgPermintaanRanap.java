@@ -392,6 +392,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass10.add(jLabel6);
@@ -578,6 +579,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         DTPTgl.setBounds(528, 70, 90, 23);
 
         jLabel10.setText("Tanggal :");
+        jLabel10.setLabelFor(DTPTgl);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(454, 70, 70, 23);
@@ -588,6 +590,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         NoRM.setBounds(200, 10, 86, 23);
 
         jLabel5.setText("No.Rawat :");
+        jLabel5.setLabelFor(NoRw);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 69, 23);
@@ -598,6 +601,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         NoTelp.setBounds(73, 40, 120, 23);
 
         jLabel8.setText("No.Telp :");
+        jLabel8.setLabelFor(NoTelp);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 40, 69, 23);
@@ -608,11 +612,13 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         Poli.setBounds(459, 40, 159, 23);
 
         jLabel9.setText("Unit/Poli :");
+        jLabel9.setLabelFor(Poli);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(395, 40, 60, 23);
 
         jLabel11.setText("Dokter :");
+        jLabel11.setLabelFor(Dokter);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 70, 69, 23);
@@ -623,6 +629,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         Dokter.setBounds(73, 70, 318, 23);
 
         jLabel12.setText("Diagnosa :");
+        jLabel12.setLabelFor(Diagnosa);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 130, 69, 23);
@@ -642,6 +649,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         CaraBayar.setBounds(271, 40, 120, 23);
 
         jLabel13.setText("Cara Bayar :");
+        jLabel13.setLabelFor(CaraBayar);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(192, 40, 75, 23);
@@ -674,6 +682,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         KdKamar.setBounds(73, 100, 80, 23);
 
         jLabel20.setText("Kamar :");
+        jLabel20.setLabelFor(KdKamar);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 100, 69, 23);
@@ -693,6 +702,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         Catatan.setBounds(73, 160, 545, 23);
 
         jLabel14.setText("Catatan :");
+        jLabel14.setLabelFor(Catatan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 160, 69, 23);
@@ -715,6 +725,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         btnDiagnosa.setBounds(289, 130, 28, 23);
 
         jLabel16.setText("Alasan Dirawat :");
+        jLabel16.setLabelFor(AlasanDirawat);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(316, 130, 98, 23);

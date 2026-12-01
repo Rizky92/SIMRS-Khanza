@@ -434,6 +434,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -461,6 +462,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -549,6 +551,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -596,6 +599,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -641,6 +645,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -673,6 +678,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -694,6 +700,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel217.setBounds(34, 90, 210, 23);
 
         jLabel219.setText("Skala :");
+        jLabel219.setLabelFor(SkalaResiko1);
         jLabel219.setName("jLabel219"); // NOI18N
         FormInput.add(jLabel219);
         jLabel219.setBounds(230, 90, 80, 23);
@@ -714,6 +721,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko1.setBounds(314, 90, 330, 23);
 
         jLabel218.setText("Nilai :");
+        jLabel218.setLabelFor(NilaiResiko1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(655, 90, 70, 23);
@@ -731,6 +739,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel220.setBounds(34, 120, 220, 23);
 
         jLabel221.setText("Skala :");
+        jLabel221.setLabelFor(SkalaResiko2);
         jLabel221.setName("jLabel221"); // NOI18N
         FormInput.add(jLabel221);
         jLabel221.setBounds(230, 120, 80, 23);
@@ -751,6 +760,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko2.setBounds(314, 120, 330, 23);
 
         jLabel222.setText("Nilai :");
+        jLabel222.setLabelFor(NilaiResiko2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(655, 120, 70, 23);
@@ -768,6 +778,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel223.setBounds(34, 150, 220, 23);
 
         jLabel224.setText("Skala :");
+        jLabel224.setLabelFor(SkalaResiko3);
         jLabel224.setName("jLabel224"); // NOI18N
         FormInput.add(jLabel224);
         jLabel224.setBounds(230, 150, 80, 23);
@@ -788,6 +799,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko3.setBounds(314, 150, 330, 23);
 
         jLabel225.setText("Nilai :");
+        jLabel225.setLabelFor(NilaiResiko3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(655, 150, 70, 23);
@@ -805,6 +817,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel226.setBounds(34, 180, 220, 23);
 
         jLabel227.setText("Skala :");
+        jLabel227.setLabelFor(SkalaResiko4);
         jLabel227.setName("jLabel227"); // NOI18N
         FormInput.add(jLabel227);
         jLabel227.setBounds(230, 180, 80, 23);
@@ -825,6 +838,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko4.setBounds(314, 180, 330, 23);
 
         jLabel228.setText("Nilai :");
+        jLabel228.setLabelFor(NilaiResiko4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(655, 180, 70, 23);
@@ -842,6 +856,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel229.setBounds(55, 230, 180, 23);
 
         jLabel230.setText("Skala :");
+        jLabel230.setLabelFor(SkalaResiko5);
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
         jLabel230.setBounds(230, 230, 80, 23);
@@ -862,6 +877,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko5.setBounds(314, 230, 330, 23);
 
         jLabel231.setText("Nilai :");
+        jLabel231.setLabelFor(NilaiResiko5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(655, 230, 70, 23);
@@ -879,6 +895,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel232.setBounds(55, 260, 180, 23);
 
         jLabel233.setText("Skala :");
+        jLabel233.setLabelFor(SkalaResiko6);
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
         jLabel233.setBounds(230, 260, 80, 23);
@@ -899,6 +916,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         SkalaResiko6.setBounds(314, 260, 330, 23);
 
         jLabel234.setText("Nilai :");
+        jLabel234.setLabelFor(NilaiResiko6);
         jLabel234.setName("jLabel234"); // NOI18N
         FormInput.add(jLabel234);
         jLabel234.setBounds(655, 260, 70, 23);
@@ -996,6 +1014,7 @@ public final class RMPenilaianLanjutanRisikoJatuhLansia extends javax.swing.JDia
         jLabel236.setBounds(34, 210, 220, 23);
 
         jLabel237.setText("Total :");
+        jLabel237.setLabelFor(NilaiResikoTotal);
         jLabel237.setName("jLabel237"); // NOI18N
         FormInput.add(jLabel237);
         jLabel237.setBounds(655, 290, 70, 23);

@@ -422,6 +422,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -449,6 +450,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -504,6 +506,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -538,6 +541,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 111, 23);
 
         jLabel8.setText("Alamat :");
+        jLabel8.setLabelFor(AlamatPemohon);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(439, 120, 50, 23);
@@ -552,6 +556,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         NamaPJ.setBounds(74, 90, 170, 23);
 
         jLabel9.setText("J.K. :");
+        jLabel9.setLabelFor(JKPemohon);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 120, 70, 23);
@@ -567,6 +572,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         JKPemohon.setBounds(74, 120, 107, 23);
 
         jLabel10.setText("Nama :");
+        jLabel10.setLabelFor(NamaPJ);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 90, 70, 23);
@@ -582,6 +588,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         Hubungan.setBounds(424, 90, 107, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -591,6 +598,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(170, 40, 55, 23);
@@ -623,6 +631,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         BtnPetugas.setBounds(505, 40, 28, 23);
 
         jLabel44.setText("Umur :");
+        jLabel44.setLabelFor(UmurPJ);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(256, 90, 40, 23);
@@ -650,11 +659,13 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         Tanggal.setBounds(74, 40, 90, 23);
 
         jLabel14.setText("Kategori :");
+        jLabel14.setLabelFor(KategoriPermohonan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 170, 70, 23);
 
         jLabel3.setText("Nomor :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(539, 40, 50, 23);
@@ -669,6 +680,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         NoSurat.setBounds(593, 40, 140, 23);
 
         jLabel15.setText("No KTP :");
+        jLabel15.setLabelFor(NoKTPPemohon);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(539, 90, 50, 23);
@@ -692,17 +704,20 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         NoTelp.setBounds(290, 120, 138, 23);
 
         jLabel20.setText("Nomor Telp/HP :");
+        jLabel20.setLabelFor(NoTelp);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(196, 120, 90, 23);
 
         jLabel22.setText("Tanggal :");
+        jLabel22.setLabelFor(Tanggal);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 40, 70, 23);
 
         jLabel23.setText("Hubungan :");
+        jLabel23.setLabelFor(Hubungan);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(350, 90, 70, 23);
@@ -748,6 +763,7 @@ public final class SuratPermohonanPrivasi extends javax.swing.JDialog {
         AlasanPermohonan.setBounds(289, 170, 444, 23);
 
         jLabel25.setText("Alasan :");
+        jLabel25.setLabelFor(AlasanPermohonan);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(225, 170, 60, 23);

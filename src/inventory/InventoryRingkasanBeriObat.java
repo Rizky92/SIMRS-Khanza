@@ -377,6 +377,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label17);
@@ -408,6 +409,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         btnBarang.setBounds(774, 10, 28, 23);
 
         label24.setText("Jenis :");
+        label24.setLabelFor(kdjenis);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi4.add(label24);
@@ -449,6 +451,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -553,6 +556,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -569,12 +573,14 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         Tgl1.setBounds(64, 40, 90, 23);
 
         label16.setText("Cara/Jenis Bayar :");
+        label16.setLabelFor(kdpenjab);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(335, 10, 110, 23);
 
         label13.setText("Depo/Asal Stok :");
+        label13.setLabelFor(kddepo);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -647,6 +653,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
         Tgl2.setBounds(185, 40, 90, 23);
 
         jLabel18.setText("Status :");
+        jLabel18.setLabelFor(Status);
         jLabel18.setName("jLabel18"); // NOI18N
         panelisi3.add(jLabel18);
         jLabel18.setBounds(0, 10, 60, 23);

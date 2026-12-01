@@ -386,6 +386,7 @@ public class PanelDiagnosa extends widget.panelisi {
         FormData.setLayout(null);
 
         jLabel13.setText("Diagnosa :");
+        jLabel13.setLabelFor(Diagnosa);
         FormData.add(jLabel13);
         jLabel13.setBounds(0, 10, 68, 23);
 
@@ -444,6 +445,7 @@ public class PanelDiagnosa extends widget.panelisi {
         Scroll1.setBounds(11, 36, 810, 165);
 
         jLabel15.setText("Prosedur :");
+        jLabel15.setLabelFor(Prosedur);
         FormData.add(jLabel15);
         jLabel15.setBounds(0, 211, 68, 23);
 

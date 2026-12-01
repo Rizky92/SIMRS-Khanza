@@ -857,6 +857,7 @@ public class MasterTemplatePemeriksaanDokter extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("No.Template :");
+        label12.setLabelFor(Kd);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -896,6 +897,7 @@ public class MasterTemplatePemeriksaanDokter extends javax.swing.JDialog {
         scrollPane2.setBounds(16, 60, 700, 73);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -1740,6 +1742,7 @@ public class MasterTemplatePemeriksaanDokter extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(label9);

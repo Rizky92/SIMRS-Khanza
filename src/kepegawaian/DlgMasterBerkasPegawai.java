@@ -195,6 +195,7 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -380,6 +381,7 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel3.setText("Kode Berkas :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass8.add(jLabel3);
         jLabel3.setBounds(0, 10, 85, 23);
@@ -404,11 +406,13 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
         TNm.setBounds(88, 40, 420, 23);
 
         jLabel4.setText("Nama Berkas :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass8.add(jLabel4);
         jLabel4.setBounds(0, 40, 85, 23);
 
         jLabel9.setText("Kategori Berkas :");
+        jLabel9.setLabelFor(CmbKategori);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass8.add(jLabel9);
         jLabel9.setBounds(216, 10, 110, 23);
@@ -424,6 +428,7 @@ public final class DlgMasterBerkasPegawai extends javax.swing.JDialog {
         CmbKategori.setBounds(329, 10, 290, 23);
 
         jLabel5.setText("No.Urut :");
+        jLabel5.setLabelFor(TUrut);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass8.add(jLabel5);
         jLabel5.setBounds(506, 40, 70, 23);

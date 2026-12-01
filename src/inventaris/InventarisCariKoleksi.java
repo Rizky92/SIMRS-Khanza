@@ -271,6 +271,7 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label23.setText("Ruang :");
+        label23.setLabelFor(NmRuangan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(45, 23));
         panelGlass9.add(label23);
@@ -293,6 +294,7 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
         panelGlass9.add(btnRuang1);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);

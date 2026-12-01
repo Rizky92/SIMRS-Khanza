@@ -417,6 +417,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
@@ -528,6 +529,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel29.setText("Dokter :");
+        jLabel29.setLabelFor(KdDokter);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(16, 10, 110, 23);
@@ -554,6 +556,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         BtnDokter.setBounds(688, 10, 28, 23);
 
         jLabel30.setText("Petugas :");
+        jLabel30.setLabelFor(KdPetugas);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(16, 40, 110, 23);
@@ -596,6 +599,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         Scroll3.setBounds(16, 150, 700, 123);
 
         jLabel24.setText("Informasi Tambahan :");
+        jLabel24.setLabelFor(InformasiTambahanRadiologi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(16, 90, 110, 23);
@@ -605,6 +609,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         InformasiTambahanRadiologi.setBounds(129, 90, 587, 23);
 
         jLabel25.setText("Diagnosis Klinis :");
+        jLabel25.setLabelFor(DiagnosisKlinisRadiologi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(16, 120, 110, 23);
@@ -620,6 +625,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         jLabel26.setBounds(16, 280, 150, 23);
 
         jLabel27.setText("Informasi Tambahan :");
+        jLabel27.setLabelFor(InformasiTambahanLab);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(16, 300, 110, 23);
@@ -629,6 +635,7 @@ public final class MasterCariTemplatePaketMCUSMC extends javax.swing.JDialog {
         InformasiTambahanLab.setBounds(129, 300, 587, 23);
 
         jLabel28.setText("Diagnosis Klinis :");
+        jLabel28.setLabelFor(DiagnosisKlinisLab);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(16, 330, 110, 23);

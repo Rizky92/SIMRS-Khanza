@@ -459,6 +459,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -486,6 +487,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -608,12 +610,14 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -637,6 +641,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Tanggal.setBounds(79, 40, 130, 23);
 
         jLabel23.setText("DPJP / Dokter Jaga / IGD :");
+        jLabel23.setLabelFor(KodePetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(221, 40, 160, 23);
@@ -694,6 +699,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         jLabel53.setBounds(10, 70, 180, 23);
 
         jLabel61.setText("Membutuhkan Dukungan ≥ 1 Organ Vital : ");
+        jLabel61.setLabelFor(KriteriaUmum2);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(455, 90, 250, 23);
@@ -773,6 +779,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         jLabel91.setBounds(40, 590, 160, 23);
 
         jLabel9.setText("Keterangan/Catatan :");
+        jLabel9.setLabelFor(Keterangan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(385, 590, 130, 23);
@@ -868,6 +875,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Respirasi2.setBounds(709, 190, 80, 23);
 
         jLabel62.setText("Hipoksemia Berat (PaO₂ < 60 mmHg Dengan FiO₂ > 0,6) :");
+        jLabel62.setLabelFor(Respirasi2);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(385, 190, 320, 23);
@@ -906,6 +914,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Respirasi4.setBounds(709, 220, 80, 23);
 
         jLabel63.setText("Hiperkarbia Berat (PaCO₂ > 60 mmHg Dengan pH < 7,25) :");
+        jLabel63.setLabelFor(Respirasi4);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(385, 220, 320, 23);
@@ -918,6 +927,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
 
         jLabel74.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel74.setText("Syok Refrakter (Septik, Kardiogenik, Hipovolemik, Anafilaksis)");
+        jLabel74.setLabelFor(Kardiovaskuler1);
         jLabel74.setName("jLabel74"); // NOI18N
         FormInput.add(jLabel74);
         jLabel74.setBounds(60, 270, 310, 23);
@@ -950,6 +960,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Kardiovaskuler2.setBounds(709, 270, 80, 23);
 
         jLabel76.setText("Gagal Jantung Berat :");
+        jLabel76.setLabelFor(Kardiovaskuler2);
         jLabel76.setName("jLabel76"); // NOI18N
         FormInput.add(jLabel76);
         jLabel76.setBounds(575, 270, 130, 23);
@@ -988,6 +999,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Kardiovaskuler4.setBounds(709, 300, 80, 23);
 
         jLabel79.setText("Pasca Resusitasi Jantung Paru :");
+        jLabel79.setLabelFor(Kardiovaskuler4);
         jLabel79.setName("jLabel79"); // NOI18N
         FormInput.add(jLabel79);
         jLabel79.setBounds(525, 300, 180, 23);
@@ -1000,6 +1012,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
 
         jLabel81.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel81.setText("Trauma Kepala Berat Dengan Gangguan Hemodinamik/Napas");
+        jLabel81.setLabelFor(Neurologis1);
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
         jLabel81.setBounds(60, 350, 310, 23);
@@ -1032,6 +1045,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Neurologis2.setBounds(709, 350, 80, 23);
 
         jLabel83.setText("Kejang Berulang / Status Epileptikus :");
+        jLabel83.setLabelFor(Neurologis2);
         jLabel83.setName("jLabel83"); // NOI18N
         FormInput.add(jLabel83);
         jLabel83.setBounds(505, 350, 200, 23);
@@ -1070,6 +1084,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Neurologis4.setBounds(709, 380, 80, 23);
 
         jLabel86.setText("Edema Serebri, Perdarahan Intrakranial :");
+        jLabel86.setLabelFor(Neurologis4);
         jLabel86.setName("jLabel86"); // NOI18N
         FormInput.add(jLabel86);
         jLabel86.setBounds(475, 380, 230, 23);
@@ -1082,6 +1097,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
 
         jLabel88.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel88.setText("Pasca Operasi Mayor Dengan Risiko Komplikasi Tinggi");
+        jLabel88.setLabelFor(Bedah1);
         jLabel88.setName("jLabel88"); // NOI18N
         FormInput.add(jLabel88);
         jLabel88.setBounds(60, 430, 270, 23);
@@ -1114,6 +1130,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Bedah2.setBounds(709, 430, 80, 23);
 
         jLabel90.setText("Pasca Transplantasi Organ :");
+        jLabel90.setLabelFor(Bedah2);
         jLabel90.setName("jLabel90"); // NOI18N
         FormInput.add(jLabel90);
         jLabel90.setBounds(505, 430, 200, 23);
@@ -1180,6 +1197,7 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
         Lainlain2.setBounds(709, 510, 80, 23);
 
         jLabel98.setText("Intoksikasi Berat :");
+        jLabel98.setLabelFor(Lainlain2);
         jLabel98.setName("jLabel98"); // NOI18N
         FormInput.add(jLabel98);
         jLabel98.setBounds(505, 510, 200, 23);

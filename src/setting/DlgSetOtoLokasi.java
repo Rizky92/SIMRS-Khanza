@@ -318,6 +318,7 @@ public class DlgSetOtoLokasi extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Lokasi Stok Utama Obat :");
+        jLabel4.setLabelFor(kdbangsal);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 12, 142, 23);
@@ -359,6 +360,7 @@ public class DlgSetOtoLokasi extends javax.swing.JDialog {
         btnBangsal.setBounds(461, 12, 28, 23);
 
         jLabel5.setText("Penggunaan Stok Ranap :");
+        jLabel5.setLabelFor(cmbstok);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 42, 142, 23);
@@ -410,6 +412,7 @@ public class DlgSetOtoLokasi extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel6.setText("Poliklinik :");
+        jLabel6.setLabelFor(KodePoli);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass8.add(jLabel6);
         jLabel6.setBounds(0, 12, 75, 23);
@@ -451,6 +454,7 @@ public class DlgSetOtoLokasi extends javax.swing.JDialog {
         btnBangsal1.setBounds(481, 12, 28, 23);
 
         jLabel7.setText("Depo Obat :");
+        jLabel7.setLabelFor(KodeDepoRalan);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass8.add(jLabel7);
         jLabel7.setBounds(0, 42, 75, 23);
@@ -561,11 +565,13 @@ public class DlgSetOtoLokasi extends javax.swing.JDialog {
         KodeBangsalRanap.setBounds(98, 12, 75, 23);
 
         jLabel8.setText("Kamar/Bangsal :");
+        jLabel8.setLabelFor(KodeBangsalRanap);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass9.add(jLabel8);
         jLabel8.setBounds(0, 12, 95, 23);
 
         jLabel9.setText("Depo Obat :");
+        jLabel9.setLabelFor(KodeDepoRanap);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass9.add(jLabel9);
         jLabel9.setBounds(0, 42, 95, 23);

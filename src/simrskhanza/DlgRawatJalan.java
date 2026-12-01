@@ -1665,6 +1665,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(64, 23));
         panelGlass9.add(jLabel19);
@@ -1692,6 +1693,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel24.setText("No.RM :");
+        jLabel24.setLabelFor(TCariPasien);
         jLabel24.setName("jLabel24"); // NOI18N
         jLabel24.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel24);
@@ -1726,6 +1728,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -1793,6 +1796,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel5.setText("Dokter :");
+        jLabel5.setLabelFor(KdDok);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 10, 55, 23);
@@ -1884,6 +1888,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass10.setLayout(null);
 
         jLabel13.setText("Petugas :");
+        jLabel13.setLabelFor(kdptg);
         jLabel13.setName("jLabel13"); // NOI18N
         panelGlass10.add(jLabel13);
         jLabel13.setBounds(0, 10, 63, 23);
@@ -1975,6 +1980,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass11.setLayout(null);
 
         jLabel14.setText("Petugas :");
+        jLabel14.setLabelFor(kdptg2);
         jLabel14.setName("jLabel14"); // NOI18N
         panelGlass11.add(jLabel14);
         jLabel14.setBounds(0, 40, 65, 23);
@@ -2007,6 +2013,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPerawat2.setBounds(200, 40, 546, 23);
 
         jLabel12.setText("Dokter :");
+        jLabel12.setLabelFor(KdDok2);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass11.add(jLabel12);
         jLabel12.setBounds(0, 10, 65, 23);
@@ -2143,56 +2150,67 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass12.setLayout(null);
 
         jLabel8.setText("Subjek :");
+        jLabel8.setLabelFor(TKeluhan);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass12.add(jLabel8);
         jLabel8.setBounds(0, 70, 70, 23);
 
         jLabel7.setText("Suhu (°C) :");
+        jLabel7.setLabelFor(TSuhu);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass12.add(jLabel7);
         jLabel7.setBounds(0, 190, 70, 23);
 
         jLabel4.setText("Tensi (mmHg) :");
+        jLabel4.setLabelFor(TTensi);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass12.add(jLabel4);
         jLabel4.setBounds(130, 190, 90, 23);
 
         jLabel16.setText("Berat (Kg) :");
+        jLabel16.setLabelFor(TBerat);
         jLabel16.setName("jLabel16"); // NOI18N
         panelGlass12.add(jLabel16);
         jLabel16.setBounds(296, 190, 79, 23);
 
         jLabel18.setText("Nadi (/menit) :");
+        jLabel18.setLabelFor(TNadi);
         jLabel18.setName("jLabel18"); // NOI18N
         panelGlass12.add(jLabel18);
         jLabel18.setBounds(296, 220, 79, 23);
 
         jLabel25.setText("L.P. (Cm) :");
+        jLabel25.setLabelFor(LingkarPerut);
         jLabel25.setName("jLabel25"); // NOI18N
         panelGlass12.add(jLabel25);
         jLabel25.setBounds(450, 10, 90, 23);
 
         jLabel17.setText("TB (Cm) :");
+        jLabel17.setLabelFor(TTinggi);
         jLabel17.setName("jLabel17"); // NOI18N
         panelGlass12.add(jLabel17);
         jLabel17.setBounds(0, 220, 70, 23);
 
         jLabel9.setText("Objek :");
+        jLabel9.setLabelFor(TPemeriksaan);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass12.add(jLabel9);
         jLabel9.setBounds(0, 130, 70, 23);
 
         jLabel15.setText("Alergi :");
+        jLabel15.setLabelFor(TAlergi);
         jLabel15.setName("jLabel15"); // NOI18N
         panelGlass12.add(jLabel15);
         jLabel15.setBounds(624, 10, 70, 23);
 
         jLabel20.setText("RR (/menit) :");
+        jLabel20.setLabelFor(TRespirasi);
         jLabel20.setName("jLabel20"); // NOI18N
         panelGlass12.add(jLabel20);
         jLabel20.setBounds(130, 220, 90, 23);
 
         jLabel22.setText("GCS (E,V,M) :");
+        jLabel22.setLabelFor(TGCS);
         jLabel22.setName("jLabel22"); // NOI18N
         panelGlass12.add(jLabel22);
         jLabel22.setBounds(120, 250, 70, 23);
@@ -2216,11 +2234,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         scrollPane1.setBounds(73, 70, 360, 53);
 
         jLabel28.setText("Asesmen :");
+        jLabel28.setLabelFor(TPenilaian);
         jLabel28.setName("jLabel28"); // NOI18N
         panelGlass12.add(jLabel28);
         jLabel28.setBounds(450, 40, 90, 23);
 
         jLabel26.setText("Plan :");
+        jLabel26.setLabelFor(TindakLanjut);
         jLabel26.setName("jLabel26"); // NOI18N
         panelGlass12.add(jLabel26);
         jLabel26.setBounds(450, 100, 90, 23);
@@ -2356,6 +2376,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         scrollPane6.setBounds(543, 100, 360, 53);
 
         jLabel29.setText("Kesadaran :");
+        jLabel29.setLabelFor(cmbKesadaran);
         jLabel29.setName("jLabel29"); // NOI18N
         panelGlass12.add(jLabel29);
         jLabel29.setBounds(234, 250, 70, 23);
@@ -2372,6 +2393,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbKesadaran.setBounds(307, 250, 126, 23);
 
         jLabel37.setText("Dilakukan :");
+        jLabel37.setLabelFor(KdPeg);
         jLabel37.setName("jLabel37"); // NOI18N
         panelGlass12.add(jLabel37);
         jLabel37.setBounds(0, 10, 70, 23);
@@ -2409,11 +2431,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         Jabatan.setBounds(193, 40, 209, 23);
 
         jLabel41.setText("Profesi / Jabatan / Departemen :");
+        jLabel41.setLabelFor(Jabatan);
         jLabel41.setName("jLabel41"); // NOI18N
         panelGlass12.add(jLabel41);
         jLabel41.setBounds(0, 40, 190, 23);
 
         jLabel53.setText("Instruksi :");
+        jLabel53.setLabelFor(TInstruksi);
         jLabel53.setName("jLabel53"); // NOI18N
         panelGlass12.add(jLabel53);
         jLabel53.setBounds(450, 160, 90, 23);
@@ -2437,6 +2461,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         scrollPane7.setBounds(543, 160, 360, 53);
 
         jLabel54.setText("SpO2 (%) :");
+        jLabel54.setLabelFor(SpO2);
         jLabel54.setName("jLabel54"); // NOI18N
         panelGlass12.add(jLabel54);
         jLabel54.setBounds(0, 250, 70, 23);
@@ -2452,6 +2477,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         SpO2.setBounds(73, 250, 42, 23);
 
         jLabel56.setText("Evaluasi :");
+        jLabel56.setLabelFor(TEvaluasi);
         jLabel56.setName("jLabel56"); // NOI18N
         panelGlass12.add(jLabel56);
         jLabel56.setBounds(450, 220, 90, 23);
@@ -2585,6 +2611,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass13.setLayout(null);
 
         jLabel27.setText("Tinggi Fundus Uteri (Cm) :");
+        jLabel27.setLabelFor(TTinggi_uteri);
         jLabel27.setName("jLabel27"); // NOI18N
         panelGlass13.add(jLabel27);
         jLabel27.setBounds(0, 10, 135, 23);
@@ -2599,11 +2626,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TTinggi_uteri.setBounds(138, 10, 50, 23);
 
         jLabel30.setText("Janin :");
+        jLabel30.setLabelFor(cmbJanin);
         jLabel30.setName("jLabel30"); // NOI18N
         panelGlass13.add(jLabel30);
         jLabel30.setBounds(194, 10, 45, 23);
 
         jLabel31.setText("Letak :");
+        jLabel31.setLabelFor(TLetak);
         jLabel31.setName("jLabel31"); // NOI18N
         panelGlass13.add(jLabel31);
         jLabel31.setBounds(375, 10, 40, 23);
@@ -2618,6 +2647,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TLetak.setBounds(418, 10, 50, 23);
 
         jLabel32.setText("Bagian Bawah Panggul :");
+        jLabel32.setLabelFor(cmbPanggul);
         jLabel32.setName("jLabel32"); // NOI18N
         panelGlass13.add(jLabel32);
         jLabel32.setBounds(486, 10, 130, 23);
@@ -2688,11 +2718,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TDenominator.setBounds(548, 100, 125, 23);
 
         jLabel38.setText("Penurunan :");
+        jLabel38.setLabelFor(TPenurunan);
         jLabel38.setName("jLabel38"); // NOI18N
         panelGlass13.add(jLabel38);
         jLabel38.setBounds(267, 100, 70, 23);
 
         jLabel39.setText("Imbang Feto-Pelvik :");
+        jLabel39.setLabelFor(cmbFeto);
         jLabel39.setName("jLabel39"); // NOI18N
         panelGlass13.add(jLabel39);
         jLabel39.setBounds(673, 100, 110, 23);
@@ -2707,6 +2739,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TKualitas_mnt.setBounds(293, 40, 50, 23);
 
         jLabel40.setText("Portio Inspekulo :");
+        jLabel40.setLabelFor(TPortio);
         jLabel40.setName("jLabel40"); // NOI18N
         panelGlass13.add(jLabel40);
         jLabel40.setBounds(272, 70, 90, 23);
@@ -2723,6 +2756,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbFeto.setBounds(786, 100, 140, 23);
 
         jLabel42.setText("Denominator :");
+        jLabel42.setLabelFor(TDenominator);
         jLabel42.setName("jLabel42"); // NOI18N
         jLabel42.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass13.add(jLabel42);
@@ -2761,6 +2795,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPortio.setBounds(365, 70, 125, 23);
 
         jLabel43.setText("Kualitas (x/mnt) : ");
+        jLabel43.setLabelFor(TKualitas_mnt);
         jLabel43.setName("jLabel43"); // NOI18N
         panelGlass13.add(jLabel43);
         jLabel43.setBounds(193, 40, 100, 23);
@@ -2797,21 +2832,25 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbAlbus.setBounds(698, 40, 62, 23);
 
         jLabel45.setText("Kontraksi :");
+        jLabel45.setLabelFor(cmbKontraksi);
         jLabel45.setName("jLabel45"); // NOI18N
         panelGlass13.add(jLabel45);
         jLabel45.setBounds(0, 40, 135, 23);
 
         jLabel46.setText("Fluor Albus :");
+        jLabel46.setLabelFor(cmbAlbus);
         jLabel46.setName("jLabel46"); // NOI18N
         panelGlass13.add(jLabel46);
         jLabel46.setBounds(623, 40, 72, 23);
 
         jLabel47.setText("Vulva/Vagina :");
+        jLabel47.setLabelFor(TVulva);
         jLabel47.setName("jLabel47"); // NOI18N
         panelGlass13.add(jLabel47);
         jLabel47.setBounds(0, 70, 135, 23);
 
         jLabel44.setText("Fluksus :");
+        jLabel44.setLabelFor(cmbFluksus);
         jLabel44.setName("jLabel44"); // NOI18N
         panelGlass13.add(jLabel44);
         jLabel44.setBounds(488, 40, 58, 23);
@@ -2828,6 +2867,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbFluksus.setBounds(549, 40, 62, 23);
 
         jLabel48.setText("Dalam :");
+        jLabel48.setLabelFor(cmbDalam);
         jLabel48.setName("jLabel48"); // NOI18N
         panelGlass13.add(jLabel48);
         jLabel48.setBounds(500, 70, 47, 23);
@@ -2844,6 +2884,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbDalam.setBounds(550, 70, 95, 23);
 
         jLabel49.setText("Pembukaan :");
+        jLabel49.setLabelFor(TPembukaan);
         jLabel49.setName("jLabel49"); // NOI18N
         panelGlass13.add(jLabel49);
         jLabel49.setBounds(0, 100, 135, 23);
@@ -2867,11 +2908,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPenurunan.setBounds(340, 100, 125, 23);
 
         jLabel50.setText("Tebal/cm :");
+        jLabel50.setLabelFor(TTebal);
         jLabel50.setName("jLabel50"); // NOI18N
         panelGlass13.add(jLabel50);
         jLabel50.setBounds(646, 70, 60, 23);
 
         jLabel51.setText("Selaput Ketuban :");
+        jLabel51.setLabelFor(cmbKetuban);
         jLabel51.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         jLabel51.setName("jLabel51"); // NOI18N
         panelGlass13.add(jLabel51);
@@ -2889,6 +2932,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbArah.setBounds(806, 70, 120, 23);
 
         jLabel52.setText("Arah :");
+        jLabel52.setLabelFor(cmbArah);
         jLabel52.setName("jLabel52"); // NOI18N
         panelGlass13.add(jLabel52);
         jLabel52.setBounds(763, 70, 40, 23);
@@ -2959,6 +3003,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass14.setLayout(null);
 
         jLabel35.setText("Inspeksi :");
+        jLabel35.setLabelFor(TInspeksi);
         jLabel35.setName("jLabel35"); // NOI18N
         panelGlass14.add(jLabel35);
         jLabel35.setBounds(0, 10, 70, 23);
@@ -2982,6 +3027,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TAdnexaKanan.setBounds(510, 120, 355, 23);
 
         jLabel57.setText("Fluor Albus :");
+        jLabel57.setLabelFor(cmbFluorGine);
         jLabel57.setName("jLabel57"); // NOI18N
         panelGlass14.add(jLabel57);
         jLabel57.setBounds(206, 100, 70, 23);
@@ -2998,6 +3044,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         cmbMobilitas.setBounds(803, 60, 62, 23);
 
         jLabel60.setText("Sondage :");
+        jLabel60.setLabelFor(TSondage);
         jLabel60.setName("jLabel60"); // NOI18N
         jLabel60.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel60);
@@ -3013,16 +3060,19 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TInspekuloGine.setBounds(73, 70, 268, 23);
 
         jLabel62.setText("Vulva/Uretra/Vagina :");
+        jLabel62.setLabelFor(TInspeksiVulva);
         jLabel62.setName("jLabel62"); // NOI18N
         panelGlass14.add(jLabel62);
         jLabel62.setBounds(0, 40, 115, 23);
 
         jLabel64.setText("Inspekulo :");
+        jLabel64.setLabelFor(TInspekuloGine);
         jLabel64.setName("jLabel64"); // NOI18N
         panelGlass14.add(jLabel64);
         jLabel64.setBounds(0, 70, 70, 23);
 
         jLabel67.setText("Fluxus :");
+        jLabel67.setLabelFor(cmbFluxusGine);
         jLabel67.setName("jLabel67"); // NOI18N
         panelGlass14.add(jLabel67);
         jLabel67.setBounds(0, 100, 115, 23);
@@ -3083,12 +3133,14 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel71.setBounds(340, 120, 125, 23);
 
         jLabel72.setText("Portio :");
+        jLabel72.setLabelFor(TPortioInspekulo);
         jLabel72.setName("jLabel72"); // NOI18N
         jLabel72.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel72);
         jLabel72.setBounds(20, 160, 95, 23);
 
         jLabel73.setText("Vulva/Vagina :");
+        jLabel73.setLabelFor(TVulvaInspekulo);
         jLabel73.setName("jLabel73"); // NOI18N
         jLabel73.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel73);
@@ -3101,6 +3153,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel74.setBounds(340, 10, 110, 23);
 
         jLabel75.setText("Kanan :");
+        jLabel75.setLabelFor(TAdnexaKanan);
         jLabel75.setName("jLabel75"); // NOI18N
         jLabel75.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel75);
@@ -3116,12 +3169,14 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TVulvaInspekulo.setBounds(118, 130, 223, 23);
 
         jLabel76.setText(", Bentuk :");
+        jLabel76.setLabelFor(TBentuk);
         jLabel76.setName("jLabel76"); // NOI18N
         jLabel76.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel76);
         jLabel76.setBounds(640, 30, 50, 23);
 
         jLabel77.setText(", Mobilitas :");
+        jLabel77.setLabelFor(cmbMobilitas);
         jLabel77.setName("jLabel77"); // NOI18N
         jLabel77.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel77);
@@ -3146,6 +3201,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TBentuk.setBounds(693, 30, 173, 23);
 
         jLabel78.setText("Ukuran :");
+        jLabel78.setLabelFor(TUkuran);
         jLabel78.setName("jLabel78"); // NOI18N
         jLabel78.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel78);
@@ -3172,12 +3228,14 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TSondage.setBounds(118, 190, 223, 23);
 
         jLabel79.setText("Cavum Uteri :");
+        jLabel79.setLabelFor(TCavumUteri);
         jLabel79.setName("jLabel79"); // NOI18N
         jLabel79.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel79);
         jLabel79.setBounds(340, 60, 125, 23);
 
         jLabel80.setText("Kiri :");
+        jLabel80.setLabelFor(TAdnexaKiri);
         jLabel80.setName("jLabel80"); // NOI18N
         jLabel80.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel80);
@@ -3193,6 +3251,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TAdnexaKiri.setBounds(510, 150, 355, 23);
 
         jLabel81.setText("Cavum Douglas :");
+        jLabel81.setLabelFor(TCavumDouglas);
         jLabel81.setName("jLabel81"); // NOI18N
         jLabel81.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel81);
@@ -3217,12 +3276,14 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TUkuran.setBounds(510, 90, 217, 23);
 
         jLabel82.setText(", Nyeri Tekan :");
+        jLabel82.setLabelFor(cmbNyeriTekan);
         jLabel82.setName("jLabel82"); // NOI18N
         jLabel82.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel82);
         jLabel82.setBounds(724, 90, 76, 23);
 
         jLabel83.setText("Portio :");
+        jLabel83.setLabelFor(TPortioDalam);
         jLabel83.setName("jLabel83"); // NOI18N
         jLabel83.setPreferredSize(new java.awt.Dimension(63, 14));
         panelGlass14.add(jLabel83);
@@ -3274,6 +3335,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass15.setLayout(null);
 
         jLabel55.setText("Catatan :");
+        jLabel55.setLabelFor(Catatan);
         jLabel55.setName("jLabel55"); // NOI18N
         panelGlass15.add(jLabel55);
         jLabel55.setBounds(0, 40, 60, 23);
@@ -3297,6 +3359,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         scrollPane4.setBounds(64, 40, 713, 68);
 
         jLabel11.setText("Dokter :");
+        jLabel11.setLabelFor(KdDok3);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass15.add(jLabel11);
         jLabel11.setBounds(0, 10, 60, 23);
@@ -3359,6 +3422,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 70, 23);
@@ -3388,6 +3452,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPasien.setBounds(283, 10, 270, 23);
 
         jLabel23.setText("Tanggal :");
+        jLabel23.setLabelFor(DTPTgl);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(554, 10, 60, 23);

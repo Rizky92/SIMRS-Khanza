@@ -436,12 +436,14 @@ public final class DlgRekening extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label34.setText("Kode Rekening :");
+        label34.setLabelFor(Kd);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label34);
         label34.setBounds(0, 12, 105, 23);
 
         label32.setText("Tipe :");
+        label32.setLabelFor(Tipe);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
@@ -457,6 +459,7 @@ public final class DlgRekening extends javax.swing.JDialog {
         Kd.setBounds(108, 12, 100, 23);
 
         label36.setText("Nama Rekening :");
+        label36.setLabelFor(Nm);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -483,6 +486,7 @@ public final class DlgRekening extends javax.swing.JDialog {
         Tipe.setBounds(270, 12, 190, 23);
 
         label33.setText("Balance :");
+        label33.setLabelFor(Balan);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label33);
@@ -511,6 +515,7 @@ public final class DlgRekening extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

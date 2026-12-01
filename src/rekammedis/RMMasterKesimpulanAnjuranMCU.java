@@ -259,6 +259,7 @@ public class RMMasterKesimpulanAnjuranMCU extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -331,11 +332,13 @@ public class RMMasterKesimpulanAnjuranMCU extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kesimpulan :");
+        jLabel3.setLabelFor(Kesimpulan);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 10, 80, 23);
 
         jLabel4.setText("Anjuran :");
+        jLabel4.setLabelFor(Anjuran);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 40, 80, 23);

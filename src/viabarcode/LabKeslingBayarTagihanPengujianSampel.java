@@ -425,11 +425,13 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         ChkJln.setBounds(379, 40, 23, 23);
 
         jLabel15.setText("Tgl.Bayar :");
+        jLabel15.setLabelFor(TanggalValidasi);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(0, 40, 83, 23);
 
         jLabel4.setText("No.Permintaan :");
+        jLabel4.setLabelFor(NoPermintaan);
         jLabel4.setName("jLabel4"); // NOI18N
         PanelInput.add(jLabel4);
         jLabel4.setBounds(426, 40, 90, 23);
@@ -440,11 +442,13 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         NoPermintaan.setBounds(520, 40, 160, 23);
 
         jLabel7.setText("Pelanggan :");
+        jLabel7.setLabelFor(KodePelanggan);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 70, 83, 23);
 
         jLabel18.setText("Sampel :");
+        jLabel18.setLabelFor(KodeSampel);
         jLabel18.setName("jLabel18"); // NOI18N
         PanelInput.add(jLabel18);
         jLabel18.setBounds(405, 70, 60, 23);
@@ -460,6 +464,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         NamaSampel.setBounds(526, 70, 154, 23);
 
         jLabel5.setText("No.Bayar/Nota :");
+        jLabel5.setLabelFor(NoBayar);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(426, 10, 90, 23);
@@ -474,6 +479,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         NoBayar.setBounds(520, 10, 160, 23);
 
         jLabel6.setText("Dibayar Oleh :");
+        jLabel6.setLabelFor(DibayarOleh);
         jLabel6.setName("jLabel6"); // NOI18N
         PanelInput.add(jLabel6);
         jLabel6.setBounds(0, 10, 83, 23);
@@ -538,12 +544,14 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         TKembali.setBounds(105, 320, 225, 23);
 
         jLabel8.setText("Bayar : Rp.");
+        jLabel8.setLabelFor(TCari);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel8);
         jLabel8.setBounds(19, 40, 85, 23);
 
         jLabel9.setText("Total Tagihan : Rp.");
+        jLabel9.setLabelFor(TtlSemua);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel9);
@@ -581,6 +589,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         scrollPane3.setBounds(105, 65, 573, 250);
 
         jLabel10.setText("Kembali : Rp.");
+        jLabel10.setLabelFor(TKembali);
         jLabel10.setName("jLabel10"); // NOI18N
         jLabel10.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel10);
@@ -633,6 +642,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
         BtnAll.setBounds(653, 40, 25, 23);
 
         jLabel12.setText("Tagihan + PPN : Rp.");
+        jLabel12.setLabelFor(TagihanPPn);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel12);

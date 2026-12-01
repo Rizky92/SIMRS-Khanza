@@ -278,6 +278,7 @@ public class DlgParkirMasuk extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass10.add(jLabel6);
@@ -485,6 +486,7 @@ public class DlgParkirMasuk extends javax.swing.JDialog {
         Barcode.setBounds(76, 10, 170, 23);
 
         jLabel25.setText("Jenis :");
+        jLabel25.setLabelFor(KdJenis);
         jLabel25.setName("jLabel25"); // NOI18N
         jLabel25.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass12.add(jLabel25);

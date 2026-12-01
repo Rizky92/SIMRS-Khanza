@@ -904,6 +904,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass7.add(label11);
@@ -933,6 +934,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         panelGlass7.add(LPeriode);
 
         label12.setText("Departemen :");
+        label12.setLabelFor(Departemen);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass7.add(label12);
@@ -941,6 +943,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         panelGlass7.add(Departemen);
 
         label13.setText("Status Kerja :");
+        label13.setLabelFor(StatusKerja);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass7.add(label13);
@@ -955,6 +958,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(66, 23));
         jLabel6.setRequestFocusEnabled(false);

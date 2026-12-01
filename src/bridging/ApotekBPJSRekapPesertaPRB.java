@@ -172,6 +172,7 @@ public final class ApotekBPJSRekapPesertaPRB extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(Tahun);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass6.add(label11);
@@ -186,6 +187,7 @@ public final class ApotekBPJSRekapPesertaPRB extends javax.swing.JDialog {
         panelGlass6.add(Bulan);
 
         jLabel16.setText("Keyword :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(58, 23));
         panelGlass6.add(jLabel16);

@@ -93,6 +93,7 @@ public class DlgKirimWA extends javax.swing.JDialog {
         BtnKirim.setBounds(20, 302, 100, 30);
 
         jLabel1.setText("Pasien :");
+        jLabel1.setLabelFor(TNoRM);
         internalFrame1.add(jLabel1);
         jLabel1.setBounds(0, 32, 80, 23);
 
@@ -142,10 +143,12 @@ public class DlgKirimWA extends javax.swing.JDialog {
         jScrollPane1.setBounds(84, 122, 404, 174);
 
         jLabel2.setText("No. WA :");
+        jLabel2.setLabelFor(TNoWA);
         internalFrame1.add(jLabel2);
         jLabel2.setBounds(0, 92, 80, 23);
 
         jLabel3.setText("Tgl. / Jam :");
+        jLabel3.setLabelFor(Tgl);
         internalFrame1.add(jLabel3);
         jLabel3.setBounds(0, 62, 80, 23);
 
@@ -159,6 +162,7 @@ public class DlgKirimWA extends javax.swing.JDialog {
         ChkJln.setBounds(386, 62, 28, 23);
 
         jLabel4.setText("Pesan :");
+        jLabel4.setLabelFor(TIsiPesan);
         internalFrame1.add(jLabel4);
         jLabel4.setBounds(0, 122, 80, 23);
 

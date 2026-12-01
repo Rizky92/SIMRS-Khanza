@@ -450,6 +450,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -519,6 +520,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Kode Paket :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 96, 23);
@@ -533,6 +535,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TKd.setBounds(100, 12, 100, 23);
 
         jLabel8.setText("Nama Tnd/Prw/Tagihan :");
+        jLabel8.setLabelFor(TNm);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(206, 12, 160, 23);
@@ -557,6 +560,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOperator1.setBounds(100, 72, 122, 23);
 
         jLabel9.setText("Operator 1 : Rp");
+        jLabel9.setLabelFor(TOperator1);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 72, 96, 23);
@@ -572,11 +576,13 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAsisOperator1.setBounds(370, 72, 122, 23);
 
         jLabel12.setText("Asisten Operator 1 : Rp");
+        jLabel12.setLabelFor(TAsisOperator1);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(225, 72, 140, 23);
 
         jLabel13.setText("Alat : Rp");
+        jLabel13.setLabelFor(TAlat);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 252, 96, 23);
@@ -602,6 +608,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TSewaOK.setBounds(370, 282, 122, 23);
 
         jLabel10.setText("Sewa Ok/VK : RP");
+        jLabel10.setLabelFor(TSewaOK);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(225, 282, 140, 23);
@@ -617,11 +624,13 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAnastesi.setBounds(100, 162, 122, 23);
 
         jLabel14.setText("dr Anestesi : Rp");
+        jLabel14.setLabelFor(TAnastesi);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 162, 96, 23);
 
         jLabel15.setText("Asisten Anestesi 1 : Rp");
+        jLabel15.setLabelFor(TAsisAnastesi);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(225, 162, 140, 23);
@@ -637,6 +646,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAsisAnastesi.setBounds(370, 162, 122, 23);
 
         jLabel11.setText("Prw Luar : RP");
+        jLabel11.setLabelFor(TPerawatLuar);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(225, 312, 140, 23);
@@ -652,6 +662,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TPerawatLuar.setBounds(370, 312, 122, 23);
 
         jLabel16.setText("Total : Rp");
+        jLabel16.setLabelFor(TTotal);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(495, 312, 98, 23);
@@ -662,6 +673,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TTotal.setBounds(598, 312, 122, 23);
 
         jLabel17.setText("Operator 2 : Rp");
+        jLabel17.setLabelFor(TOperator2);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 102, 96, 23);
@@ -677,6 +689,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOperator2.setBounds(100, 102, 122, 23);
 
         jLabel18.setText("Operator 3 : Rp");
+        jLabel18.setLabelFor(TOperator3);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 132, 96, 23);
@@ -692,6 +705,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOperator3.setBounds(100, 132, 122, 23);
 
         jLabel19.setText("Asisten Operator 2 : Rp");
+        jLabel19.setLabelFor(TAsisOperator2);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(225, 102, 140, 23);
@@ -707,6 +721,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAsisOperator2.setBounds(370, 102, 122, 23);
 
         jLabel20.setText("Instrumen : Rp");
+        jLabel20.setLabelFor(TInstrumen);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 340, 96, 23);
@@ -722,6 +737,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TInstrumen.setBounds(100, 342, 122, 23);
 
         jLabel21.setText("dr Anak : Rp");
+        jLabel21.setLabelFor(TAnak);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 192, 96, 23);
@@ -737,6 +753,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAnak.setBounds(100, 192, 122, 23);
 
         jLabel22.setText("Perawat Resusitasi : Rp");
+        jLabel22.setLabelFor(TResusitas);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(225, 222, 140, 23);
@@ -752,6 +769,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TResusitas.setBounds(370, 222, 122, 23);
 
         jLabel23.setText("Bidan 1 : Rp");
+        jLabel23.setLabelFor(TBidan1);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(495, 72, 98, 23);
@@ -767,6 +785,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TBidan1.setBounds(598, 72, 122, 23);
 
         jLabel24.setText("N.M.S. : Rp");
+        jLabel24.setLabelFor(TBagianRS);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 222, 96, 23);
@@ -782,6 +801,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TBagianRS.setBounds(100, 222, 122, 23);
 
         jLabel25.setText("Akomodasi : Rp");
+        jLabel25.setLabelFor(TAkomodasi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(225, 252, 140, 23);
@@ -797,6 +817,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAkomodasi.setBounds(370, 252, 122, 23);
 
         jLabel26.setText("Onloop 1 : Rp");
+        jLabel26.setLabelFor(TOmloop1);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(495, 162, 98, 23);
@@ -812,6 +833,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOmloop1.setBounds(598, 162, 122, 23);
 
         jLabel4.setText("Kategori :");
+        jLabel4.setLabelFor(Kategori);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 42, 96, 23);
@@ -827,6 +849,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         Kategori.setBounds(100, 42, 122, 23);
 
         jLabel27.setText("Bidan 2 : Rp");
+        jLabel27.setLabelFor(TBidan2);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(495, 102, 98, 23);
@@ -842,6 +865,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TBidan2.setBounds(598, 102, 122, 23);
 
         jLabel28.setText("Bidan 3 : Rp");
+        jLabel28.setLabelFor(TBidan3);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(495, 132, 98, 23);
@@ -857,6 +881,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TBidan3.setBounds(598, 132, 122, 23);
 
         jLabel29.setText("Onloop 2 : Rp");
+        jLabel29.setLabelFor(TOmloop2);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(495, 192, 98, 23);
@@ -872,6 +897,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOmloop2.setBounds(598, 192, 122, 23);
 
         jLabel30.setText("Onloop 3 : Rp");
+        jLabel30.setLabelFor(TOmloop3);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(495, 222, 98, 23);
@@ -887,6 +913,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOmloop3.setBounds(598, 222, 122, 23);
 
         jLabel31.setText("Sarpras : Rp");
+        jLabel31.setLabelFor(TSarpras);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(270, 342, 98, 23);
@@ -902,6 +929,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TSarpras.setBounds(370, 342, 122, 23);
 
         jLabel32.setText("dr Umum : Rp");
+        jLabel32.setLabelFor(TdrUmum);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(0, 282, 96, 23);
@@ -917,6 +945,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TdrUmum.setBounds(100, 282, 122, 23);
 
         jLabel33.setText("dr Pj Anak : RP");
+        jLabel33.setLabelFor(TdrPJAnak);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(0, 312, 96, 23);
@@ -932,6 +961,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TdrPJAnak.setBounds(100, 312, 122, 23);
 
         jLabel34.setText("Bayar :");
+        jLabel34.setLabelFor(kdpnj);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(225, 42, 140, 23);
@@ -964,6 +994,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         BtnPenjab.setBounds(692, 42, 28, 23);
 
         jLabel35.setText("Asisten Operator 3 : Rp");
+        jLabel35.setLabelFor(TAsisOperator3);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(225, 132, 140, 23);
@@ -979,6 +1010,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAsisOperator3.setBounds(370, 132, 122, 23);
 
         jLabel36.setText("Asisten Anestesi 2 : Rp");
+        jLabel36.setLabelFor(TAsisAnastesi1);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(225, 192, 140, 23);
@@ -994,6 +1026,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TAsisAnastesi1.setBounds(370, 192, 122, 23);
 
         jLabel37.setText("Onloop 4 : Rp");
+        jLabel37.setLabelFor(TOmloop4);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(495, 252, 98, 23);
@@ -1009,6 +1042,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOmloop4.setBounds(598, 252, 122, 23);
 
         jLabel38.setText("Onloop 5 : Rp");
+        jLabel38.setLabelFor(TOmloop5);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(495, 282, 98, 23);
@@ -1024,6 +1058,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         TOmloop5.setBounds(598, 282, 122, 23);
 
         jLabel5.setText("Kelas :");
+        jLabel5.setLabelFor(Kelas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(495, 342, 98, 23);

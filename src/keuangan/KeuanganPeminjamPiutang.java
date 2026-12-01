@@ -210,6 +210,7 @@ public final class KeuanganPeminjamPiutang extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);
@@ -416,6 +417,7 @@ public final class KeuanganPeminjamPiutang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label34.setText("Alamat :");
+        label34.setLabelFor(AlamatPeminjam);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label34);
@@ -431,6 +433,7 @@ public final class KeuanganPeminjamPiutang extends javax.swing.JDialog {
         AlamatPeminjam.setBounds(69, 40, 548, 23);
 
         label36.setText("Peminjam :");
+        label36.setLabelFor(NmPeminjam);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label36);
@@ -446,6 +449,7 @@ public final class KeuanganPeminjamPiutang extends javax.swing.JDialog {
         NmPeminjam.setBounds(214, 10, 220, 23);
 
         label35.setText("Kode :");
+        label35.setLabelFor(KdPeminjam);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label35);
@@ -470,12 +474,14 @@ public final class KeuanganPeminjamPiutang extends javax.swing.JDialog {
         NoTelp.setBounds(502, 10, 115, 23);
 
         label38.setText("Telp :");
+        label38.setLabelFor(NoTelp);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label38);
         label38.setBounds(458, 10, 40, 23);
 
         jLabel10.setText("Rekening :");
+        jLabel10.setLabelFor(KodeRekening);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 70, 65, 23);

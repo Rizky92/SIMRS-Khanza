@@ -351,6 +351,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label17);
@@ -386,6 +387,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         BtnBarang.setBounds(774, 10, 28, 23);
 
         label24.setText("Jenis :");
+        label24.setLabelFor(kdjenis);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi4.add(label24);
@@ -431,6 +433,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -535,6 +538,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Nota :");
+        label15.setLabelFor(NoNota);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -551,6 +555,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         NoNota.setBounds(74, 10, 224, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -567,12 +572,14 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         Tgl1.setBounds(74, 40, 100, 23);
 
         label16.setText("Pasien :");
+        label16.setLabelFor(kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(385, 10, 60, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);

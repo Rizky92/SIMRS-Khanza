@@ -831,6 +831,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -856,6 +857,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -942,6 +944,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Keluhan Utama Riwayat Penyakit :");
+        jLabel4.setLabelFor(KeluhanUtama);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 160, 220, 23);
@@ -976,6 +979,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         TNoRM.setBounds(247, 10, 112, 23);
 
         jLabel25.setText("Diagnosa Sekunder 2 :");
+        jLabel25.setLabelFor(DiagnosaSekunder2);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 640, 145, 23);
@@ -990,6 +994,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         DiagnosaSekunder2.setBounds(150, 640, 520, 23);
 
         jLabel26.setText("Diagnosa Sekunder 3 :");
+        jLabel26.setLabelFor(DiagnosaSekunder3);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 670, 145, 23);
@@ -1004,6 +1009,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         DiagnosaUtama.setBounds(150, 580, 520, 23);
 
         jLabel27.setText("Diagnosa Utama :");
+        jLabel27.setLabelFor(DiagnosaUtama);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 580, 145, 23);
@@ -1018,6 +1024,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         DiagnosaSekunder3.setBounds(150, 670, 520, 23);
 
         jLabel28.setText("Diagnosa Sekunder 4 :");
+        jLabel28.setLabelFor(DiagnosaSekunder4);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(0, 700, 145, 23);
@@ -1049,11 +1056,13 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane2.setBounds(224, 160, 561, 50);
 
         jLabel5.setText("No.Rawat :");
+        jLabel5.setLabelFor(TNoRw);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 100, 23);
 
         jLabel8.setText("Pemeriksaan Fisik :");
+        jLabel8.setLabelFor(PemeriksaanFisik);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 217, 220, 23);
@@ -1076,6 +1085,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane3.setBounds(224, 217, 561, 50);
 
         jLabel9.setText("Pemeriksaan Penunjang Rad Terpenting :");
+        jLabel9.setLabelFor(PemeriksaanRad);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 331, 220, 23);
@@ -1098,6 +1108,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane4.setBounds(224, 331, 561, 50);
 
         jLabel10.setText("Pemeriksaan Penunjang Lab Terpenting :");
+        jLabel10.setLabelFor(HasilLaborat);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 388, 220, 23);
@@ -1125,6 +1136,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         jLabel29.setBounds(0, 560, 100, 23);
 
         jLabel30.setText("Diagnosa Sekunder 1 :");
+        jLabel30.setLabelFor(DiagnosaSekunder1);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(0, 610, 145, 23);
@@ -1189,6 +1201,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KodeDiagnosaSekunder4.setBounds(710, 700, 75, 23);
 
         jLabel32.setText("Prosedur Utama :");
+        jLabel32.setLabelFor(ProsedurUtama);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(0, 730, 145, 23);
@@ -1221,6 +1234,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         ProsedurSekunder1.setBounds(150, 760, 520, 23);
 
         jLabel33.setText("Prosedur Sekunder 1 :");
+        jLabel33.setLabelFor(ProsedurSekunder1);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(0, 760, 145, 23);
@@ -1235,6 +1249,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KodeProsedurSekunder1.setBounds(710, 760, 75, 23);
 
         jLabel34.setText("Prosedur Sekunder 2 :");
+        jLabel34.setLabelFor(ProsedurSekunder2);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(0, 790, 145, 23);
@@ -1276,11 +1291,13 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         ProsedurSekunder3.setBounds(150, 820, 520, 23);
 
         jLabel35.setText("Prosedur Sekunder 3 :");
+        jLabel35.setLabelFor(ProsedurSekunder3);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(0, 820, 145, 23);
 
         label14.setText("Dokter P.J. :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -1361,6 +1378,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         BtnDokter3.setBounds(192, 414, 28, 23);
 
         jLabel37.setText("Cara Keluar :");
+        jLabel37.setLabelFor(CaraKeluar);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(379, 1051, 70, 23);
@@ -1376,6 +1394,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         CaraKeluar.setBounds(453, 1051, 205, 23);
 
         jLabel36.setText("Keadaan Pulang :");
+        jLabel36.setLabelFor(Keadaan);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(0, 1051, 100, 23);
@@ -1404,6 +1423,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         BtnDokter5.setBounds(192, 243, 28, 23);
 
         jLabel15.setText("Bangsal/Kamar :");
+        jLabel15.setLabelFor(KdRuang);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(445, 40, 90, 23);
@@ -1414,6 +1434,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KdRuang.setBounds(539, 40, 75, 23);
 
         jLabel16.setText("Tanggal Masuk :");
+        jLabel16.setLabelFor(Masuk);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 100, 100, 23);
@@ -1424,6 +1445,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         Masuk.setBounds(104, 100, 80, 23);
 
         jLabel17.setText("Tanggal Keluar :");
+        jLabel17.setLabelFor(Keluar);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 130, 100, 23);
@@ -1434,6 +1456,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         Keluar.setBounds(104, 130, 80, 23);
 
         jLabel18.setText("Jam Masuk :");
+        jLabel18.setLabelFor(JamMasuk);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(185, 100, 70, 23);
@@ -1444,6 +1467,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         JamMasuk.setBounds(259, 100, 70, 23);
 
         jLabel20.setText("Jam Keluar :");
+        jLabel20.setLabelFor(JamKeluar);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(185, 130, 70, 23);
@@ -1454,6 +1478,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         JamKeluar.setBounds(259, 130, 70, 23);
 
         jLabel22.setText("Cara Bayar :");
+        jLabel22.setLabelFor(KdPj);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(445, 70, 90, 23);
@@ -1464,6 +1489,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KdPj.setBounds(539, 70, 50, 23);
 
         label15.setText("Dokter Pengirim :");
+        label15.setLabelFor(KodeDokterPengirim);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
@@ -1487,6 +1513,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         NamaDokterPengirim.setBounds(206, 70, 231, 23);
 
         jLabel23.setText("Alasan Masuk Dirawat :");
+        jLabel23.setLabelFor(Alasan);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(351, 130, 120, 23);
@@ -1501,6 +1528,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         Alasan.setBounds(475, 130, 310, 23);
 
         jLabel24.setText("Diagnosa Awal Masuk :");
+        jLabel24.setLabelFor(DiagnosaAwal);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(351, 100, 120, 23);
@@ -1515,6 +1543,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         DiagnosaAwal.setBounds(475, 100, 310, 23);
 
         jLabel12.setText("Tindakan/Operasi Selama Perawatan :");
+        jLabel12.setLabelFor(TindakanSelamaDiRS);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 445, 220, 23);
@@ -1550,6 +1579,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane7.setBounds(224, 445, 561, 50);
 
         jLabel38.setText("Alergi Obat :");
+        jLabel38.setLabelFor(Alergi);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(0, 850, 100, 23);
@@ -1564,6 +1594,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         Alergi.setBounds(104, 850, 681, 23);
 
         jLabel39.setText("Diet :");
+        jLabel39.setLabelFor(Diet);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(0, 880, 100, 23);
@@ -1578,6 +1609,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KetKeluar.setBounds(660, 1051, 125, 23);
 
         jLabel40.setText("Hasil Lab Yang Belum Selesai (Pending) :");
+        jLabel40.setLabelFor(LabBelum);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 937, 230, 23);
@@ -1613,6 +1645,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane8.setBounds(104, 880, 681, 50);
 
         jLabel41.setText("Instruksi/Anjuran Dan Edukasi (Follow Up) :");
+        jLabel41.setLabelFor(Edukasi);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(0, 994, 230, 23);
@@ -1644,6 +1677,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         KetKeadaanPulang.setBounds(236, 1051, 130, 23);
 
         jLabel42.setText("Dilanjutkan :");
+        jLabel42.setLabelFor(DIlanjutkan);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(0, 1081, 100, 23);
@@ -1680,12 +1714,14 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         Kontrol.setBounds(650, 1081, 135, 23);
 
         label13.setText("Tanggal & Jam Kontrol :");
+        label13.setLabelFor(Kontrol);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label13);
         label13.setBounds(516, 1081, 130, 23);
 
         label16.setText("Obat Pulang :");
+        label16.setLabelFor(ObatPulang);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label16);
@@ -1732,6 +1768,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane10.setBounds(234, 937, 551, 50);
 
         jLabel11.setText("Jalannya Penyakit Selama Perawatan :");
+        jLabel11.setLabelFor(JalannyaPenyakit);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 274, 220, 23);
@@ -1814,6 +1851,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         scrollPane12.setBounds(224, 502, 561, 50);
 
         jLabel13.setText("Obat-obatan Selama Perawatan :");
+        jLabel13.setLabelFor(ObatSelamaDiRS);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 502, 220, 23);

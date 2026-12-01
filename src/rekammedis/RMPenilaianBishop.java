@@ -436,6 +436,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -462,6 +463,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
 
@@ -548,6 +550,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -581,6 +584,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setText("J.K. :");
+        jLabel8.setLabelFor(JK);
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 40, 23);
 
@@ -592,6 +596,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setText("Lahir :");
+        jLabel9.setLabelFor(TglLahir);
         FormInput.add(jLabel9);
         jLabel9.setBounds(656, 10, 45, 23);
 
@@ -621,6 +626,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
         jLabel23.setName("jLabel23"); // NOI18N
         jLabel23.setText("DPJP :");
+        jLabel23.setLabelFor(KdDokter);
         FormInput.add(jLabel23);
         jLabel23.setBounds(262, 40, 70, 23);
 
@@ -661,6 +667,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 807, 1);
 
         jLabel10.setText("Pembukaan (Dilatasi) :");
+        jLabel10.setLabelFor(Pembukaan);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 90, 180, 23);
@@ -688,6 +695,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         SkorPembukaan.setBounds(337, 90, 40, 23);
 
         jLabel13.setText("Pendataran (Effacement) :");
+        jLabel13.setLabelFor(Pendataran);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 120, 180, 23);
@@ -715,6 +723,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         SkorPendataran.setBounds(337, 120, 40, 23);
 
         jLabel17.setText("Station (Penurunan Kepala) :");
+        jLabel17.setLabelFor(Station);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 150, 180, 23);
@@ -742,6 +751,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         SkorStation.setBounds(337, 150, 40, 23);
 
         jLabel20.setText("Konsistensi Serviks :");
+        jLabel20.setLabelFor(Konsistensi);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(412, 90, 180, 23);
@@ -769,6 +779,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         SkorKonsistensi.setBounds(749, 90, 40, 23);
 
         jLabel24.setText("Posisi Serviks :");
+        jLabel24.setLabelFor(Posisi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(412, 120, 180, 23);
@@ -803,6 +814,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 180, 807, 1);
 
         jLabel32.setText("Total Skor :");
+        jLabel32.setLabelFor(TotalSkor);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(605, 150, 120, 23);
@@ -815,6 +827,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         TotalSkor.setBounds(729, 150, 60, 23);
 
         jLabel33.setText("Kategori Serviks :");
+        jLabel33.setLabelFor(Kategori);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(0, 200, 125, 23);
@@ -827,6 +840,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
         Kategori.setBounds(129, 200, 120, 23);
 
         jLabel34.setText("Keterangan :");
+        jLabel34.setLabelFor(Keterangan);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(260, 200, 95, 23);
@@ -843,6 +857,7 @@ public final class RMPenilaianBishop extends javax.swing.JDialog {
 
         jLabel39.setName("jLabel39"); // NOI18N
         jLabel39.setText("Tanggal :");
+        jLabel39.setLabelFor(Tanggal);
         FormInput.add(jLabel39);
         jLabel39.setBounds(0, 40, 75, 23);
 

@@ -136,6 +136,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi1.add(label11);
@@ -157,6 +158,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         panelisi1.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(jLabel6);
@@ -286,6 +288,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Satuan :");
+        label17.setLabelFor(Satuan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label17);
@@ -311,6 +314,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         BtnSeek2.setBounds(337, 10, 28, 23);
 
         label20.setText("Golongan :");
+        label20.setLabelFor(Golongan);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label20);
@@ -336,6 +340,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         BtnSeek4.setBounds(337, 40, 28, 23);
 
         label21.setText("Jabatan :");
+        label21.setLabelFor(Jabatan);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label21);
@@ -361,6 +366,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         BtnSeek5.setBounds(782, 10, 28, 23);
 
         label22.setText("Pangkat :");
+        label22.setLabelFor(Pangkat);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label22);
@@ -386,6 +392,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         BtnSeek6.setBounds(782, 40, 28, 23);
 
         label23.setText("Dokter :");
+        label23.setLabelFor(Dokter);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label23);
@@ -411,6 +418,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
         BtnSeek7.setBounds(337, 70, 28, 23);
 
         label24.setText("Poliklinik :");
+        label24.setLabelFor(Poli);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label24);

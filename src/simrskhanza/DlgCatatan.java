@@ -83,6 +83,7 @@ public class DlgCatatan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.R.M. :");
+        jLabel3.setLabelFor(TNoRM);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 65, 23);
@@ -99,6 +100,7 @@ public class DlgCatatan extends javax.swing.JDialog {
         TPasien.setBounds(202, 10, 486, 23);
 
         jLabel9.setText("Catatan :");
+        jLabel9.setLabelFor(TCatatan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 65, 23);

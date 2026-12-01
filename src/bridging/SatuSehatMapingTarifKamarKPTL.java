@@ -311,6 +311,7 @@ public final class SatuSehatMapingTarifKamarKPTL extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -387,6 +388,7 @@ public final class SatuSehatMapingTarifKamarKPTL extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("System :");
+        jLabel4.setLabelFor(TindakanSystem);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(375, 10, 60, 23);
@@ -409,11 +411,13 @@ public final class SatuSehatMapingTarifKamarKPTL extends javax.swing.JDialog {
         btnBarang.setBounds(333, 10, 28, 23);
 
         jLabel9.setText("Kamar :");
+        jLabel9.setLabelFor(Code);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 55, 23);
 
         jLabel10.setText("Display :");
+        jLabel10.setLabelFor(Display);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 40, 55, 23);

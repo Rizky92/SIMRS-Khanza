@@ -149,6 +149,7 @@ public class DlgBahasa extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Bahasa Pasien :");
+        jLabel4.setLabelFor(Nama);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 12, 90, 23);
@@ -170,6 +171,7 @@ public class DlgBahasa extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel6);

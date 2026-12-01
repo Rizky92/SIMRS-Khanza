@@ -371,6 +371,7 @@ public final class ApotekBPJSMapingObatSMC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -426,6 +427,7 @@ public final class ApotekBPJSMapingObatSMC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Obat RS :");
+        jLabel4.setLabelFor(kdobat);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -480,11 +482,13 @@ public final class ApotekBPJSMapingObatSMC extends javax.swing.JDialog {
         btnPoliBPJS.setBounds(536, 40, 28, 23);
 
         jLabel20.setText("Obat BPJS :");
+        jLabel20.setLabelFor(KdObatBPJS);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 40, 70, 23);
 
         jLabel21.setText("Harga (Rp) :");
+        jLabel21.setLabelFor(Harga);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(0, 70, 70, 23);
@@ -500,6 +504,7 @@ public final class ApotekBPJSMapingObatSMC extends javax.swing.JDialog {
         Harga.setBounds(74, 70, 100, 23);
 
         jLabel22.setText("Restriksi :");
+        jLabel22.setLabelFor(Restriksi);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(178, 70, 50, 23);

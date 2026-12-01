@@ -152,6 +152,7 @@ public final class PCRAICRAJenisAktivitasProyek extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode Aktivitas :");
+        jLabel3.setLabelFor(KodeAktivitas);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 12, 94, 23);
@@ -166,6 +167,7 @@ public final class PCRAICRAJenisAktivitasProyek extends javax.swing.JDialog {
         KodeAktivitas.setBounds(98, 12, 60, 23);
 
         jLabel4.setText("Nama Aktivitas :");
+        jLabel4.setLabelFor(NamaAktivitas);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(177, 12, 90, 23);
@@ -287,6 +289,7 @@ public final class PCRAICRAJenisAktivitasProyek extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);

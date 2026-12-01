@@ -148,6 +148,7 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Maksimal Buku Dipinjam :");
+        jLabel4.setLabelFor(MakBuku);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 10, 155, 23);
@@ -171,11 +172,13 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
         Lama.setBounds(158, 40, 50, 23);
 
         jLabel5.setText("Maksimal Lama Peminjaman :");
+        jLabel5.setLabelFor(Lama);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 40, 155, 23);
 
         jLabel6.setText("Denda Keterlambatan Perhari : Rp.");
+        jLabel6.setLabelFor(Denda);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass7.add(jLabel6);
         jLabel6.setBounds(250, 10, 180, 23);

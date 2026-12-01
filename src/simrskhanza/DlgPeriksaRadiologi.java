@@ -463,6 +463,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         PanelInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         PanelInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 92, 23);
@@ -483,16 +484,19 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         TPasien.setBounds(372, 12, 454, 23);
 
         jLabel7.setText("Dokter P.J. :");
+        jLabel7.setLabelFor(KodePj);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 42, 92, 23);
 
         jLabel9.setText("Dokter Perujuk :");
+        jLabel9.setLabelFor(KodePerujuk);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 72, 92, 23);
 
         jLabel12.setText("Petugas :");
+        jLabel12.setLabelFor(KdPtg);
         jLabel12.setName("jLabel12"); // NOI18N
         PanelInput.add(jLabel12);
         jLabel12.setBounds(402, 42, 60, 23);
@@ -557,6 +561,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         ChkJln.setBounds(803, 72, 23, 23);
 
         jLabel16.setText("Jam :");
+        jLabel16.setLabelFor(CmbJam);
         jLabel16.setName("jLabel16"); // NOI18N
         PanelInput.add(jLabel16);
         jLabel16.setBounds(566, 72, 40, 23);
@@ -586,6 +591,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         NmPerujuk.setBounds(177, 72, 193, 23);
 
         jLabel15.setText("Tanggal :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(402, 72, 60, 23);
@@ -647,6 +653,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 4, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCariPeriksa);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(63, 23));
         panelisi5.add(label10);
@@ -747,6 +754,7 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCariBhp);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(63, 23));
         panelisi4.add(label9);
@@ -858,11 +866,13 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
         panelisi8.setLayout(null);
 
         jLabel5.setText("Informasi Tambahan :");
+        jLabel5.setLabelFor(InformasiTambahan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelisi8.add(jLabel5);
         jLabel5.setBounds(0, 10, 120, 23);
 
         jLabel6.setText("Diagnosis Klinis :");
+        jLabel6.setLabelFor(DiagnosisKlinis);
         jLabel6.setName("jLabel6"); // NOI18N
         panelisi8.add(jLabel6);
         jLabel6.setBounds(0, 40, 120, 23);

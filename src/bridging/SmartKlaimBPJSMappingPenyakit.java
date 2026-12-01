@@ -310,6 +310,7 @@ public final class SmartKlaimBPJSMappingPenyakit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -418,11 +419,13 @@ public final class SmartKlaimBPJSMappingPenyakit extends javax.swing.JDialog {
         KodePenyakit.setBounds(94, 10, 90, 23);
 
         jLabel9.setText("Kode ICD 10 :");
+        jLabel9.setLabelFor(KodePenyakit);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 90, 23);
 
         jLabel10.setText("Kode Snomed :");
+        jLabel10.setLabelFor(KodeSnomed);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 40, 90, 23);
@@ -437,6 +440,7 @@ public final class SmartKlaimBPJSMappingPenyakit extends javax.swing.JDialog {
         KodeSnomed.setBounds(94, 40, 130, 23);
 
         jLabel12.setText("Display :");
+        jLabel12.setLabelFor(Display);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 90, 23);
@@ -451,6 +455,7 @@ public final class SmartKlaimBPJSMappingPenyakit extends javax.swing.JDialog {
         Display.setBounds(94, 70, 630, 23);
 
         jLabel5.setText("System :");
+        jLabel5.setLabelFor(SnomedSystem);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(240, 40, 60, 23);

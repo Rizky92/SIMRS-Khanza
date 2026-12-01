@@ -618,6 +618,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         PanelInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         PanelInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 92, 23);
@@ -643,11 +644,13 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         jLabel11.setBounds(0, 102, 92, 23);
 
         jLabel7.setText("Dokter P.J. :");
+        jLabel7.setLabelFor(KodePj);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 42, 92, 23);
 
         jLabel9.setText("Dokter Perujuk :");
+        jLabel9.setLabelFor(KodePerujuk);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 72, 92, 23);
@@ -662,6 +665,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         Pemeriksaan.setBounds(245, 102, 519, 23);
 
         jLabel12.setText("Petugas :");
+        jLabel12.setLabelFor(KdPtg);
         jLabel12.setName("jLabel12"); // NOI18N
         PanelInput.add(jLabel12);
         jLabel12.setBounds(402, 42, 60, 23);
@@ -738,6 +742,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         ChkJln.setBounds(803, 72, 23, 23);
 
         jLabel16.setText("Jam :");
+        jLabel16.setLabelFor(CmbJam);
         jLabel16.setName("jLabel16"); // NOI18N
         PanelInput.add(jLabel16);
         jLabel16.setBounds(566, 72, 40, 23);
@@ -782,6 +787,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         Scroll1.setBounds(95, 127, 731, 110);
 
         jLabel15.setText("Tanggal :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(402, 72, 60, 23);
@@ -887,6 +893,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Detail Pemeriksaan :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass11.add(jLabel6);

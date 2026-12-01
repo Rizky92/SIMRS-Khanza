@@ -271,11 +271,13 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         panelGlass4.setLayout(null);
 
         jLabel8.setText("Cara Bayar :");
+        jLabel8.setLabelFor(kdpjRalan);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass4.add(jLabel8);
         jLabel8.setBounds(0, 42, 80, 23);
 
         jLabel12.setText("Jenis Obat :");
+        jLabel12.setLabelFor(kdjnsRalan);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass4.add(jLabel12);
         jLabel12.setBounds(0, 72, 80, 23);
@@ -331,6 +333,7 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         BtnPilihJenisObatRalan.setBounds(373, 72, 28, 23);
 
         jLabel13.setText("Poliklinik :");
+        jLabel13.setLabelFor(kdpoli);
         jLabel13.setName("jLabel13"); // NOI18N
         panelGlass4.add(jLabel13);
         jLabel13.setBounds(0, 12, 80, 23);
@@ -387,6 +390,7 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         panelGlass13.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel9.setText("Key Word :");
+        jLabel9.setLabelFor(TCariRalan);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass13.add(jLabel9);
@@ -463,11 +467,13 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         panelGlass2.setLayout(null);
 
         jLabel3.setText("Cara Bayar :");
+        jLabel3.setLabelFor(kdpjRanap);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass2.add(jLabel3);
         jLabel3.setBounds(0, 42, 80, 23);
 
         jLabel4.setText("Jenis Obat :");
+        jLabel4.setLabelFor(kdjnsRanap);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass2.add(jLabel4);
         jLabel4.setBounds(0, 72, 80, 23);
@@ -523,6 +529,7 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         BtnPilihJenisObatRanap.setBounds(373, 72, 28, 23);
 
         jLabel14.setText("Unit Kamar :");
+        jLabel14.setLabelFor(kdbangsal);
         jLabel14.setName("jLabel14"); // NOI18N
         panelGlass2.add(jLabel14);
         jLabel14.setBounds(0, 12, 80, 23);
@@ -579,6 +586,7 @@ public final class DlgSetTampilJenisObatResep extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel7.setText("Key Word :");
+        jLabel7.setLabelFor(TCariRanap);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass11.add(jLabel7);

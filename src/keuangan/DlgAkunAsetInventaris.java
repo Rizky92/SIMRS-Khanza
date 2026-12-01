@@ -288,6 +288,7 @@ public class DlgAkunAsetInventaris extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -337,6 +338,7 @@ public class DlgAkunAsetInventaris extends javax.swing.JDialog {
         panelBiasa1.setLayout(null);
 
         jLabel10.setText("Akun/Rekening/COA :");
+        jLabel10.setLabelFor(kdrek);
         jLabel10.setName("jLabel10"); // NOI18N
         panelBiasa1.add(jLabel10);
         jLabel10.setBounds(0, 42, 125, 23);
@@ -373,6 +375,7 @@ public class DlgAkunAsetInventaris extends javax.swing.JDialog {
         BtnPoli.setBounds(577, 42, 28, 23);
 
         jLabel18.setText("Jenis Aset/Inventaris :");
+        jLabel18.setLabelFor(kdjenis);
         jLabel18.setName("jLabel18"); // NOI18N
         panelBiasa1.add(jLabel18);
         jLabel18.setBounds(0, 12, 125, 23);

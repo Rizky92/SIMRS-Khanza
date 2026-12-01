@@ -833,6 +833,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         FormKelengkapanPasien.setLayout(null);
 
         jLabel3.setText("No.Rekam Medis :");
+        jLabel3.setLabelFor(TNo);
         jLabel3.setName("jLabel3"); // NOI18N
         FormKelengkapanPasien.add(jLabel3);
         jLabel3.setBounds(3, 25, 100, 23);
@@ -857,16 +858,19 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         CMbGd.setBounds(345, 55, 90, 23);
 
         jLabel9.setText("G.Darah :");
+        jLabel9.setLabelFor(CMbGd);
         jLabel9.setName("jLabel9"); // NOI18N
         FormKelengkapanPasien.add(jLabel9);
         jLabel9.setBounds(256, 55, 85, 23);
 
         jLabel13.setText("Tempat Lahir :");
+        jLabel13.setLabelFor(TTmp);
         jLabel13.setName("jLabel13"); // NOI18N
         FormKelengkapanPasien.add(jLabel13);
         jLabel13.setBounds(3, 55, 100, 23);
 
         jLabel18.setText("Agama :");
+        jLabel18.setLabelFor(cmbAgama);
         jLabel18.setName("jLabel18"); // NOI18N
         FormKelengkapanPasien.add(jLabel18);
         jLabel18.setBounds(3, 85, 100, 23);
@@ -883,6 +887,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         cmbAgama.setBounds(107, 85, 120, 23);
 
         jLabel19.setText("Stts. Nikah :");
+        jLabel19.setLabelFor(CmbStts);
         jLabel19.setName("jLabel19"); // NOI18N
         FormKelengkapanPasien.add(jLabel19);
         jLabel19.setBounds(228, 85, 65, 23);
@@ -899,11 +904,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         CmbStts.setBounds(297, 85, 138, 23);
 
         jLabel20.setText("Alamat Pasien :");
+        jLabel20.setLabelFor(Alamat);
         jLabel20.setName("jLabel20"); // NOI18N
         FormKelengkapanPasien.add(jLabel20);
         jLabel20.setBounds(430, 25, 100, 23);
 
         jLabel21.setText("No.Telp :");
+        jLabel21.setLabelFor(TTlp);
         jLabel21.setName("jLabel21"); // NOI18N
         FormKelengkapanPasien.add(jLabel21);
         jLabel21.setBounds(3, 145, 100, 23);
@@ -918,6 +925,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         Pekerjaan.setBounds(107, 115, 120, 23);
 
         jLabel12.setText("Pekerjaan :");
+        jLabel12.setLabelFor(Pekerjaan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormKelengkapanPasien.add(jLabel12);
         jLabel12.setBounds(3, 115, 100, 23);
@@ -976,11 +984,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         DTPDaftar.setBounds(345, 145, 90, 23);
 
         jLabel22.setText("Pertama Daftar :");
+        jLabel22.setLabelFor(DTPDaftar);
         jLabel22.setName("jLabel22"); // NOI18N
         FormKelengkapanPasien.add(jLabel22);
         jLabel22.setBounds(256, 145, 85, 23);
 
         jLabel24.setText("Pendidikan :");
+        jLabel24.setLabelFor(CMbPnd);
         jLabel24.setName("jLabel24"); // NOI18N
         FormKelengkapanPasien.add(jLabel24);
         jLabel24.setBounds(256, 115, 85, 23);
@@ -1042,6 +1052,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         R1.setBounds(534, 115, 46, 23);
 
         jLabel25.setText("Askes/Asuransi :");
+        jLabel25.setLabelFor(Kdpnj);
         jLabel25.setName("jLabel25"); // NOI18N
         FormKelengkapanPasien.add(jLabel25);
         jLabel25.setBounds(3, 205, 100, 23);
@@ -1171,6 +1182,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnKabupaten.setBounds(692, 85, 28, 23);
 
         jLabel14.setText("Nama Ibu :");
+        jLabel14.setLabelFor(NmIbu);
         jLabel14.setName("jLabel14"); // NOI18N
         FormKelengkapanPasien.add(jLabel14);
         jLabel14.setBounds(3, 175, 100, 23);
@@ -1190,6 +1202,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         jLabel26.setBounds(430, 115, 100, 23);
 
         jLabel27.setText("Png. Jawab :");
+        jLabel27.setLabelFor(Saudara);
         jLabel27.setName("jLabel27"); // NOI18N
         FormKelengkapanPasien.add(jLabel27);
         jLabel27.setBounds(430, 145, 100, 23);
@@ -1204,11 +1217,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         PekerjaanPj.setBounds(767, 145, 142, 23);
 
         jLabel28.setText("Pekerjaan P.J. :");
+        jLabel28.setLabelFor(PekerjaanPj);
         jLabel28.setName("jLabel28"); // NOI18N
         FormKelengkapanPasien.add(jLabel28);
         jLabel28.setBounds(680, 145, 83, 23);
 
         jLabel29.setText("Alamat P.J. :");
+        jLabel29.setLabelFor(AlamatPj);
         jLabel29.setName("jLabel29"); // NOI18N
         FormKelengkapanPasien.add(jLabel29);
         jLabel29.setBounds(430, 175, 100, 23);
@@ -1351,6 +1366,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         R6.setBounds(825, 115, 60, 23);
 
         jLabel40.setText("Suku/Bangsa :");
+        jLabel40.setLabelFor(nmsukubangsa);
         jLabel40.setName("jLabel40"); // NOI18N
         FormKelengkapanPasien.add(jLabel40);
         jLabel40.setBounds(3, 235, 100, 23);
@@ -1378,6 +1394,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnSuku.setBounds(407, 235, 28, 23);
 
         jLabel41.setText("Bahasa :");
+        jLabel41.setLabelFor(nmbahasa);
         jLabel41.setName("jLabel41"); // NOI18N
         FormKelengkapanPasien.add(jLabel41);
         jLabel41.setBounds(3, 265, 100, 23);
@@ -1405,6 +1422,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnBahasa.setBounds(407, 265, 28, 23);
 
         jLabel42.setText("Cacat Fisik :");
+        jLabel42.setLabelFor(nmcacat);
         jLabel42.setName("jLabel42"); // NOI18N
         FormKelengkapanPasien.add(jLabel42);
         jLabel42.setBounds(3, 295, 100, 23);
@@ -1432,6 +1450,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnCacat.setBounds(407, 295, 28, 23);
 
         jLabel43.setText("Instansi Pasien :");
+        jLabel43.setLabelFor(nmperusahaan);
         jLabel43.setName("jLabel43"); // NOI18N
         FormKelengkapanPasien.add(jLabel43);
         jLabel43.setBounds(430, 265, 100, 23);
@@ -1459,6 +1478,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnPerusahaan.setBounds(880, 265, 28, 23);
 
         jLabel44.setText("NIP/NRP :");
+        jLabel44.setLabelFor(NIP);
         jLabel44.setName("jLabel44"); // NOI18N
         FormKelengkapanPasien.add(jLabel44);
         jLabel44.setBounds(690, 295, 84, 23);
@@ -1473,6 +1493,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         NIP.setBounds(778, 295, 130, 23);
 
         jLabel45.setText("Email :");
+        jLabel45.setLabelFor(EMail);
         jLabel45.setName("jLabel45"); // NOI18N
         FormKelengkapanPasien.add(jLabel45);
         jLabel45.setBounds(430, 295, 100, 23);
@@ -1563,6 +1584,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         chkTNI.setBounds(10, 335, 95, 23);
 
         LabelGolonganTNI.setText("Golongan :");
+        LabelGolonganTNI.setLabelFor(nmgolongantni);
         LabelGolonganTNI.setName("LabelGolonganTNI"); // NOI18N
         FormKelengkapanPasien.add(LabelGolonganTNI);
         LabelGolonganTNI.setBounds(4, 355, 112, 23);
@@ -1609,11 +1631,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         nmsatuantni.setBounds(120, 385, 270, 23);
 
         LabelSatuanTNI.setText("Kesatuan :");
+        LabelSatuanTNI.setLabelFor(nmsatuantni);
         LabelSatuanTNI.setName("LabelSatuanTNI"); // NOI18N
         FormKelengkapanPasien.add(LabelSatuanTNI);
         LabelSatuanTNI.setBounds(4, 385, 112, 23);
 
         LabelPangkatTNI.setText("Pangkat :");
+        LabelPangkatTNI.setLabelFor(nmpangkattni);
         LabelPangkatTNI.setName("LabelPangkatTNI"); // NOI18N
         FormKelengkapanPasien.add(LabelPangkatTNI);
         LabelPangkatTNI.setBounds(4, 415, 112, 23);
@@ -1655,6 +1679,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         nmjabatantni.setBounds(120, 445, 270, 23);
 
         LabelJabatanTNI.setText("Jabatan :");
+        LabelJabatanTNI.setLabelFor(nmjabatantni);
         LabelJabatanTNI.setName("LabelJabatanTNI"); // NOI18N
         FormKelengkapanPasien.add(LabelJabatanTNI);
         LabelJabatanTNI.setBounds(4, 445, 112, 23);
@@ -1672,6 +1697,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         chkPolri.setBounds(440, 335, 130, 23);
 
         LabelGolonganPolri.setText("Golongan :");
+        LabelGolonganPolri.setLabelFor(nmgolonganpolri);
         LabelGolonganPolri.setName("LabelGolonganPolri"); // NOI18N
         FormKelengkapanPasien.add(LabelGolonganPolri);
         LabelGolonganPolri.setBounds(441, 355, 135, 23);
@@ -1713,11 +1739,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         nmsatuanpolri.setBounds(580, 385, 273, 23);
 
         LabelSatuanPolri.setText("Kesatuan :");
+        LabelSatuanPolri.setLabelFor(nmsatuanpolri);
         LabelSatuanPolri.setName("LabelSatuanPolri"); // NOI18N
         FormKelengkapanPasien.add(LabelSatuanPolri);
         LabelSatuanPolri.setBounds(441, 385, 135, 23);
 
         LabelPangkatPolri.setText("Pangkat :");
+        LabelPangkatPolri.setLabelFor(nmpangkatpolri);
         LabelPangkatPolri.setName("LabelPangkatPolri"); // NOI18N
         FormKelengkapanPasien.add(LabelPangkatPolri);
         LabelPangkatPolri.setBounds(441, 415, 135, 23);
@@ -1759,6 +1787,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         nmjabatanpolri.setBounds(580, 445, 273, 23);
 
         LabelJabatanPolri.setText("Jabatan :");
+        LabelJabatanPolri.setLabelFor(nmjabatanpolri);
         LabelJabatanPolri.setName("LabelJabatanPolri"); // NOI18N
         FormKelengkapanPasien.add(LabelJabatanPolri);
         LabelJabatanPolri.setBounds(441, 445, 135, 23);
@@ -1772,6 +1801,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         FormKelengkapanSEP.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormKelengkapanSEP.add(jLabel4);
         jLabel4.setBounds(3, 25, 100, 23);
@@ -1782,6 +1812,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         TNoRw.setBounds(107, 25, 190, 23);
 
         jLabel10.setText("PPK Pelayanan :");
+        jLabel10.setLabelFor(KdPPK);
         jLabel10.setName("jLabel10"); // NOI18N
         FormKelengkapanSEP.add(jLabel10);
         jLabel10.setBounds(486, 25, 110, 23);
@@ -1799,6 +1830,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         NmPPK.setBounds(688, 25, 220, 23);
 
         jLabel5.setText("No. Reg. :");
+        jLabel5.setLabelFor(TNoReg);
         jLabel5.setName("jLabel5"); // NOI18N
         FormKelengkapanSEP.add(jLabel5);
         jLabel5.setBounds(301, 25, 70, 23);
@@ -1813,6 +1845,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         TNoReg.setBounds(375, 25, 80, 23);
 
         jLabel23.setText("Tgl.Daftar :");
+        jLabel23.setLabelFor(TanggalDaftar);
         jLabel23.setName("jLabel23"); // NOI18N
         jLabel23.setPreferredSize(new java.awt.Dimension(55, 23));
         FormKelengkapanSEP.add(jLabel23);
@@ -1833,6 +1866,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         TanggalDaftar.setBounds(107, 85, 145, 23);
 
         jLabel15.setText("Keluhan :");
+        jLabel15.setLabelFor(Keluhan);
         jLabel15.setName("jLabel15"); // NOI18N
         FormKelengkapanSEP.add(jLabel15);
         jLabel15.setBounds(3, 115, 100, 23);
@@ -1847,6 +1881,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         Keluhan.setBounds(107, 115, 230, 23);
 
         jLabel30.setText("Jenis :");
+        jLabel30.setLabelFor(JenisKunjungan);
         jLabel30.setName("jLabel30"); // NOI18N
         FormKelengkapanSEP.add(jLabel30);
         jLabel30.setBounds(260, 85, 40, 23);
@@ -1872,6 +1907,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         Perawatan.setBounds(600, 85, 180, 23);
 
         jLabel31.setText("Perawatan :");
+        jLabel31.setLabelFor(Perawatan);
         jLabel31.setName("jLabel31"); // NOI18N
         FormKelengkapanSEP.add(jLabel31);
         jLabel31.setBounds(486, 85, 110, 23);
@@ -1926,11 +1962,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         btnPoliTujuan.setBounds(880, 55, 28, 23);
 
         LabelPoli2.setText("Poli Tujuan :");
+        LabelPoli2.setLabelFor(KdPoliTujuan);
         LabelPoli2.setName("LabelPoli2"); // NOI18N
         FormKelengkapanSEP.add(LabelPoli2);
         LabelPoli2.setBounds(486, 55, 110, 23);
 
         jLabel32.setText("T.B. :");
+        jLabel32.setLabelFor(TinggiBadan);
         jLabel32.setName("jLabel32"); // NOI18N
         FormKelengkapanSEP.add(jLabel32);
         jLabel32.setBounds(3, 165, 100, 23);
@@ -1956,6 +1994,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BeratBadan.setBounds(244, 165, 60, 23);
 
         jLabel33.setText("B.B. :");
+        jLabel33.setLabelFor(BeratBadan);
         jLabel33.setName("jLabel33"); // NOI18N
         FormKelengkapanSEP.add(jLabel33);
         jLabel33.setBounds(200, 165, 40, 23);
@@ -1966,6 +2005,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         LabelPoli3.setBounds(486, 145, 110, 23);
 
         jLabel34.setText("Sistole :");
+        jLabel34.setLabelFor(Sistole);
         jLabel34.setName("jLabel34"); // NOI18N
         FormKelengkapanSEP.add(jLabel34);
         jLabel34.setBounds(535, 165, 90, 23);
@@ -1991,6 +2031,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         Diastole.setBounds(818, 165, 60, 23);
 
         jLabel35.setText("Diastole :");
+        jLabel35.setLabelFor(Diastole);
         jLabel35.setName("jLabel35"); // NOI18N
         FormKelengkapanSEP.add(jLabel35);
         jLabel35.setBounds(744, 165, 70, 23);
@@ -2020,6 +2061,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         jLabel39.setBounds(691, 165, 40, 23);
 
         jLabel46.setText("Respiratory Rate :");
+        jLabel46.setLabelFor(Respiratory);
         jLabel46.setName("jLabel46"); // NOI18N
         FormKelengkapanSEP.add(jLabel46);
         jLabel46.setBounds(486, 115, 110, 23);
@@ -2057,11 +2099,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         Heartrate.setBounds(818, 115, 60, 23);
 
         jLabel49.setText("Heart Rate :");
+        jLabel49.setLabelFor(Heartrate);
         jLabel49.setName("jLabel49"); // NOI18N
         FormKelengkapanSEP.add(jLabel49);
         jLabel49.setBounds(744, 115, 70, 23);
 
         LabelPoli6.setText("Tenaga Medis :");
+        LabelPoli6.setLabelFor(KdTenagaMedis);
         LabelPoli6.setName("LabelPoli6"); // NOI18N
         FormKelengkapanSEP.add(LabelPoli6);
         LabelPoli6.setBounds(3, 55, 100, 23);
@@ -2101,6 +2145,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         BtnTenagaMedis.setBounds(427, 55, 28, 23);
 
         jLabel7.setText("Suhu :");
+        jLabel7.setLabelFor(TSuhu);
         jLabel7.setName("jLabel7"); // NOI18N
         FormKelengkapanSEP.add(jLabel7);
         jLabel7.setBounds(340, 115, 40, 23);
@@ -2138,6 +2183,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         LingkarPerut.setBounds(374, 165, 60, 23);
 
         jLabel51.setText("L.P. :");
+        jLabel51.setLabelFor(LingkarPerut);
         jLabel51.setName("jLabel51"); // NOI18N
         FormKelengkapanSEP.add(jLabel51);
         jLabel51.setBounds(330, 165, 40, 23);
@@ -2176,6 +2222,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass6.add(jLabel16);

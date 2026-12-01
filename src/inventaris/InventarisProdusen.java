@@ -327,6 +327,7 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -382,6 +383,7 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Kode :");
+        label1.setLabelFor(TKd);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 70, 23);
@@ -405,6 +407,7 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         TNm.setBounds(72, 40, 260, 23);
 
         label5.setText("Website :");
+        label5.setLabelFor(TWeb);
         label5.setName("label5"); // NOI18N
         FormInput.add(label5);
         label5.setBounds(380, 70, 80, 23);
@@ -428,6 +431,7 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         TTlp.setBounds(463, 10, 140, 23);
 
         label7.setText("No.Telp :");
+        label7.setLabelFor(TTlp);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(400, 10, 60, 23);
@@ -442,11 +446,13 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         TEmail.setBounds(463, 40, 250, 23);
 
         label8.setText("E-Mail :");
+        label8.setLabelFor(TEmail);
         label8.setName("label8"); // NOI18N
         FormInput.add(label8);
         label8.setBounds(380, 40, 80, 23);
 
         label9.setText("Alamat :");
+        label9.setLabelFor(TAlamat);
         label9.setName("label9"); // NOI18N
         FormInput.add(label9);
         label9.setBounds(0, 70, 70, 23);
@@ -468,6 +474,7 @@ public final class InventarisProdusen extends javax.swing.JDialog {
         scrollPane2.setBounds(72, 70, 260, 45);
 
         label10.setText("Produsen :");
+        label10.setLabelFor(TNm);
         label10.setName("label10"); // NOI18N
         FormInput.add(label10);
         label10.setBounds(0, 40, 70, 23);

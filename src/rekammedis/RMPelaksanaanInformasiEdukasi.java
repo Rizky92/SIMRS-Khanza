@@ -449,6 +449,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -476,6 +477,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -538,6 +540,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -585,6 +588,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -630,6 +634,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Kepada :");
+        jLabel18.setLabelFor(Kepada);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 150, 80, 23);
@@ -667,6 +672,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -676,6 +682,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("Keterangan :");
+        jLabel12.setLabelFor(Keterangan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 120, 80, 23);
@@ -708,6 +715,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         scrollPane1.setBounds(84, 70, 705, 43);
 
         jLabel24.setText("Materi :");
+        jLabel24.setLabelFor(Materi);
         jLabel24.setName("jLabel24"); // NOI18N
         jLabel24.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel24);
@@ -724,6 +732,7 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         Kepada.setBounds(84, 150, 95, 23);
 
         jLabel20.setText("Petugas :");
+        jLabel20.setLabelFor(NIP);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(400, 40, 70, 23);
@@ -755,11 +764,13 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         Lama.setBounds(542, 120, 50, 23);
 
         jLabel14.setText("Lama Edukasi :");
+        jLabel14.setLabelFor(Lama);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(448, 120, 90, 23);
 
         jLabel22.setText("Metode :");
+        jLabel22.setLabelFor(Metode);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(393, 150, 70, 23);
@@ -785,11 +796,13 @@ public final class RMPelaksanaanInformasiEdukasi extends javax.swing.JDialog {
         Hasil.setBounds(659, 150, 130, 23);
 
         jLabel23.setText("Hasil :");
+        jLabel23.setLabelFor(Hasil);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(585, 150, 70, 23);
 
         jLabel25.setText("Status :");
+        jLabel25.setLabelFor(Status);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(635, 120, 70, 23);

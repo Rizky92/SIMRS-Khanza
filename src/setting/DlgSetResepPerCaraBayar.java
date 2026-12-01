@@ -247,6 +247,7 @@ public final class DlgSetResepPerCaraBayar extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -303,6 +304,7 @@ public final class DlgSetResepPerCaraBayar extends javax.swing.JDialog {
         panelGlass2.setLayout(null);
 
         jLabel3.setText("Cara Bayar :");
+        jLabel3.setLabelFor(KodeBayar);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass2.add(jLabel3);
         jLabel3.setBounds(0, 12, 79, 23);
@@ -337,6 +339,7 @@ public final class DlgSetResepPerCaraBayar extends javax.swing.JDialog {
         KodeBayar.setBounds(83, 12, 100, 23);
 
         jLabel4.setText("Obat/Alkes :");
+        jLabel4.setLabelFor(KodeObat);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass2.add(jLabel4);
         jLabel4.setBounds(0, 42, 79, 23);

@@ -486,6 +486,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -511,6 +512,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -598,6 +600,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -642,6 +645,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -687,6 +691,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Dokter :");
+        jLabel18.setLabelFor(KdDokter);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -727,6 +732,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 150, 807, 1);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -743,6 +749,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jLabel27.setBounds(0, 700, 117, 23);
 
         jLabel5.setText("CTG Kontinu :");
+        jLabel5.setLabelFor(CTGContinu);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(353, 90, 80, 23);
@@ -791,6 +798,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jLabel109.setBounds(10, 230, 490, 23);
 
         jLabel13.setText("Keterangan :");
+        jLabel13.setLabelFor(Keterangan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(205, 280, 70, 23);
@@ -806,6 +814,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         LuaranPerinatal.setBounds(121, 250, 140, 23);
 
         jLabel36.setText("APGAR Score :");
+        jLabel36.setLabelFor(APGAR1);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(461, 250, 90, 23);
@@ -846,6 +855,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
 
         jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel37.setText("Luaran Perinatal");
+        jLabel37.setLabelFor(LuaranPerinatal);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(30, 250, 90, 23);
@@ -872,11 +882,13 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jLabel9.setBounds(760, 120, 50, 23);
 
         jLabel10.setText("Augmentasi :");
+        jLabel10.setLabelFor(Augmentasi);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(180, 90, 80, 23);
 
         jLabel11.setText("Cara Persalinan :");
+        jLabel11.setLabelFor(CaraPersalinan);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(515, 90, 110, 23);
@@ -903,6 +915,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jLabel22.setBounds(0, 120, 106, 23);
 
         jLabel38.setText("Lama Kala II :");
+        jLabel38.setLabelFor(LamaKala2);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(628, 120, 80, 23);
@@ -931,6 +944,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
 
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel15.setText("Ruptur Uteri");
+        jLabel15.setLabelFor(RupturUteri);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(30, 170, 70, 23);
@@ -951,6 +965,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         RupturUteri.setBounds(101, 170, 120, 23);
 
         jLabel39.setText("Jumlah Perdarahan :");
+        jLabel39.setLabelFor(JumlahPerdarahan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(233, 170, 130, 23);
@@ -972,6 +987,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         jLabel17.setBounds(425, 170, 30, 23);
 
         jLabel24.setText("Transfusi :");
+        jLabel24.setLabelFor(Tranfusi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(452, 170, 80, 23);
@@ -987,6 +1003,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         Tranfusi.setBounds(536, 170, 70, 23);
 
         jLabel25.setText("Histerektomi :");
+        jLabel25.setLabelFor(HisterokTomi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(635, 170, 80, 23);
@@ -1049,6 +1066,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         APGAR1.setBounds(555, 250, 40, 23);
 
         jLabel31.setText("HIE :");
+        jLabel31.setLabelFor(HIE);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(665, 250, 50, 23);
@@ -1095,6 +1113,7 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
         HIE.setBounds(719, 250, 70, 23);
 
         jLabel32.setText("BB Lahir :");
+        jLabel32.setLabelFor(BBLahir);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(285, 250, 70, 23);

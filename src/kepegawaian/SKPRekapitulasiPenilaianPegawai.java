@@ -335,6 +335,7 @@ public class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Rekapitulasi :");
+        label15.setLabelFor(NoPenilaian);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label15);
@@ -351,6 +352,7 @@ public class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         NoPenilaian.setBounds(101, 10, 130, 23);
 
         label11.setText("Tanggal Rekap :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label11);
@@ -372,6 +374,7 @@ public class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         Tanggal.setBounds(101, 40, 130, 23);
 
         label13.setText("Yang Menilai :");
+        label13.setLabelFor(KdPenilai);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -408,6 +411,7 @@ public class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         btnPenilai.setBounds(694, 10, 28, 23);
 
         label17.setText("Yang Dinilai :");
+        label17.setLabelFor(KdDInilai);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label17);
@@ -629,6 +633,7 @@ public class SKPRekapitulasiPenilaianPegawai extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi1.add(label10);

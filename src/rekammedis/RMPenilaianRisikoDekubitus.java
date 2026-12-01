@@ -406,6 +406,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -433,6 +434,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -520,6 +522,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -567,6 +570,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -612,6 +616,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -644,6 +649,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -660,6 +666,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         jLabel217.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel217.setText("1. Kondisi Fisik");
+        jLabel217.setLabelFor(SkalaResiko1);
         jLabel217.setName("jLabel217"); // NOI18N
         FormInput.add(jLabel217);
         jLabel217.setBounds(24, 90, 90, 23);
@@ -680,6 +687,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         SkalaResiko1.setBounds(114, 90, 160, 23);
 
         jLabel218.setText("Nilai :");
+        jLabel218.setLabelFor(NilaiResiko1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(275, 90, 40, 23);
@@ -692,6 +700,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         jLabel220.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel220.setText("2. Status Mental");
+        jLabel220.setLabelFor(SkalaResiko2);
         jLabel220.setName("jLabel220"); // NOI18N
         FormInput.add(jLabel220);
         jLabel220.setBounds(24, 120, 90, 23);
@@ -712,6 +721,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         SkalaResiko2.setBounds(114, 120, 160, 23);
 
         jLabel222.setText("Nilai :");
+        jLabel222.setLabelFor(NilaiResiko2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(275, 120, 40, 23);
@@ -724,6 +734,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         jLabel223.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel223.setText("3. Aktifitas");
+        jLabel223.setLabelFor(SkalaResiko3);
         jLabel223.setName("jLabel223"); // NOI18N
         FormInput.add(jLabel223);
         jLabel223.setBounds(24, 150, 90, 23);
@@ -744,6 +755,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         SkalaResiko3.setBounds(114, 150, 160, 23);
 
         jLabel225.setText("Nilai :");
+        jLabel225.setLabelFor(NilaiResiko3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(275, 150, 40, 23);
@@ -756,6 +768,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         jLabel226.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel226.setText("4. Mobilitas");
+        jLabel226.setLabelFor(SkalaResiko4);
         jLabel226.setName("jLabel226"); // NOI18N
         FormInput.add(jLabel226);
         jLabel226.setBounds(390, 90, 90, 23);
@@ -776,6 +789,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         SkalaResiko4.setBounds(479, 90, 225, 23);
 
         jLabel228.setText("Nilai :");
+        jLabel228.setLabelFor(NilaiResiko4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(695, 90, 50, 23);
@@ -788,6 +802,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         jLabel229.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel229.setText("5. Inkontinensia");
+        jLabel229.setLabelFor(SkalaResiko5);
         jLabel229.setName("jLabel229"); // NOI18N
         FormInput.add(jLabel229);
         jLabel229.setBounds(390, 120, 90, 23);
@@ -808,6 +823,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         SkalaResiko5.setBounds(479, 120, 225, 23);
 
         jLabel231.setText("Nilai :");
+        jLabel231.setLabelFor(NilaiResiko5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(695, 120, 50, 23);
@@ -819,6 +835,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
         NilaiResiko5.setBounds(749, 120, 40, 23);
 
         jLabel235.setText("Total :");
+        jLabel235.setLabelFor(NilaiResikoTotal);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(695, 150, 50, 23);
@@ -838,6 +855,7 @@ public final class RMPenilaianRisikoDekubitus extends javax.swing.JDialog {
 
         TingkatResiko1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         TingkatResiko1.setText("Status/Kategori");
+        TingkatResiko1.setLabelFor(Status);
         TingkatResiko1.setToolTipText("");
         TingkatResiko1.setName("TingkatResiko1"); // NOI18N
         FormInput.add(TingkatResiko1);

@@ -306,6 +306,7 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -379,6 +380,7 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Kode Insiden :");
+        jLabel3.setLabelFor(Kode);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 85, 23);
@@ -393,6 +395,7 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
         Kode.setBounds(88, 12, 100, 23);
 
         jLabel8.setText("Nama Insiden :");
+        jLabel8.setLabelFor(Nama);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(210, 12, 100, 23);
@@ -407,6 +410,7 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
         Nama.setBounds(313, 12, 294, 23);
 
         jLabel9.setText("Jenis Insiden :");
+        jLabel9.setLabelFor(Jenis);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 42, 85, 23);
@@ -422,6 +426,7 @@ public final class DlgInsidenKeselamatan extends javax.swing.JDialog {
         Jenis.setBounds(88, 42, 100, 23);
 
         jLabel10.setText("Dampak/Severity :");
+        jLabel10.setLabelFor(Dampak);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(210, 42, 100, 23);

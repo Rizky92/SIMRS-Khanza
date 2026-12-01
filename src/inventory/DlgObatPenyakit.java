@@ -355,6 +355,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel7.setText("Ktg.Penyakit :");
+        jLabel7.setLabelFor(KtgCari);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel7);
@@ -386,6 +387,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         panelGlass9.add(btnKategoriCari);
 
         jLabel11.setText("Penyakit :");
+        jLabel11.setLabelFor(PenyakitCari);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel11);
@@ -425,6 +427,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -467,11 +470,13 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
         panelGlass2.setLayout(null);
 
         jLabel3.setText("Penyakit Yang Diderita :");
+        jLabel3.setLabelFor(kdpenyakit);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass2.add(jLabel3);
         jLabel3.setBounds(-8, 12, 160, 23);
 
         jLabel4.setText("Obat/Alkes Dibutuhkan :");
+        jLabel4.setLabelFor(kdobat);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass2.add(jLabel4);
         jLabel4.setBounds(-8, 42, 160, 23);

@@ -260,6 +260,7 @@ public class LabKeslingMasterSampelBakuMutu extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -330,11 +331,13 @@ public class LabKeslingMasterSampelBakuMutu extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode Sampel :");
+        jLabel3.setLabelFor(KodeSampel);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 10, 82, 23);
 
         jLabel4.setText("Nama Sampel :");
+        jLabel4.setLabelFor(NamaSampel);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(156, 10, 100, 23);
@@ -367,6 +370,7 @@ public class LabKeslingMasterSampelBakuMutu extends javax.swing.JDialog {
         BakuMutu.setBounds(86, 40, 429, 23);
 
         jLabel5.setText("Baku Mutu :");
+        jLabel5.setLabelFor(BakuMutu);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(0, 40, 82, 23);

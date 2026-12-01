@@ -544,6 +544,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Periode :");
+        label11.setLabelFor(DTPTgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(47, 23));
         panelisi3.add(label11);
@@ -566,6 +567,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         panelisi3.add(DTPTgl2);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(KdCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label19);
@@ -593,6 +595,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         panelisi3.add(BtnCaraBayarRalanDokter);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(85, 23));
         panelisi3.add(label17);
@@ -796,6 +799,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         panelisi5.add(chkRadiologi);
 
         jLabel12.setText("Status :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi5.add(jLabel12);
@@ -814,12 +818,14 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label32.setText("Tgl. Bayar :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
         label32.setBounds(205, 10, 59, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -835,6 +841,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         NoTagihan.setBounds(78, 10, 120, 23);
 
         label16.setText("Dokter :");
+        label16.setLabelFor(KdDokter);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label16);
@@ -899,12 +906,14 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
         Keterangan.setBounds(78, 40, 281, 23);
 
         label39.setText("Nomor J.M. :");
+        label39.setLabelFor(NoTagihan);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label39);
         label39.setBounds(0, 10, 74, 23);
 
         jLabel13.setText("Akun Bayar :");
+        jLabel13.setLabelFor(AkunBayar);
         jLabel13.setName("jLabel13"); // NOI18N
         panelisi4.add(jLabel13);
         jLabel13.setBounds(363, 40, 70, 23);

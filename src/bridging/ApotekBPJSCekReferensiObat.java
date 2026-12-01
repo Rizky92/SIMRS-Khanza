@@ -154,6 +154,7 @@ public final class ApotekBPJSCekReferensiObat extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Jenis :");
+        jLabel16.setLabelFor(Jenis);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass6.add(jLabel16);
@@ -169,6 +170,7 @@ public final class ApotekBPJSCekReferensiObat extends javax.swing.JDialog {
         panelGlass6.add(Jenis);
 
         jLabel18.setText("Tanggal :");
+        jLabel18.setLabelFor(Tanggal);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel18);
@@ -179,6 +181,7 @@ public final class ApotekBPJSCekReferensiObat extends javax.swing.JDialog {
         panelGlass6.add(Tanggal);
 
         jLabel19.setText("Keyword :");
+        jLabel19.setLabelFor(Keyword);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel19);

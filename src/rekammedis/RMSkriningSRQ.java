@@ -595,6 +595,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -622,6 +623,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -709,6 +711,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -756,6 +759,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -801,6 +805,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -838,6 +843,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -1273,6 +1279,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         SRQ20.setBounds(610, 660, 90, 23);
 
         jLabel130.setText("Nilai :");
+        jLabel130.setLabelFor(NilaiSRQ1);
         jLabel130.setName("jLabel130"); // NOI18N
         FormInput.add(jLabel130);
         jLabel130.setBounds(700, 90, 40, 23);
@@ -1282,96 +1289,115 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         NilaiSRQ1.setBounds(744, 90, 45, 23);
 
         jLabel141.setText("Nilai :");
+        jLabel141.setLabelFor(NilaiSRQ2);
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(700, 120, 40, 23);
 
         jLabel142.setText("Nilai :");
+        jLabel142.setLabelFor(NilaiSRQ3);
         jLabel142.setName("jLabel142"); // NOI18N
         FormInput.add(jLabel142);
         jLabel142.setBounds(700, 150, 40, 23);
 
         jLabel143.setText("Nilai :");
+        jLabel143.setLabelFor(NilaiSRQ4);
         jLabel143.setName("jLabel143"); // NOI18N
         FormInput.add(jLabel143);
         jLabel143.setBounds(700, 180, 40, 23);
 
         jLabel144.setText("Nilai :");
+        jLabel144.setLabelFor(NilaiSRQ5);
         jLabel144.setName("jLabel144"); // NOI18N
         FormInput.add(jLabel144);
         jLabel144.setBounds(700, 210, 40, 23);
 
         jLabel145.setText("Nilai :");
+        jLabel145.setLabelFor(NilaiSRQ6);
         jLabel145.setName("jLabel145"); // NOI18N
         FormInput.add(jLabel145);
         jLabel145.setBounds(700, 240, 40, 23);
 
         jLabel146.setText("Nilai :");
+        jLabel146.setLabelFor(NilaiSRQ7);
         jLabel146.setName("jLabel146"); // NOI18N
         FormInput.add(jLabel146);
         jLabel146.setBounds(700, 270, 40, 23);
 
         jLabel147.setText("Nilai :");
+        jLabel147.setLabelFor(NilaiSRQ8);
         jLabel147.setName("jLabel147"); // NOI18N
         FormInput.add(jLabel147);
         jLabel147.setBounds(700, 300, 40, 23);
 
         jLabel148.setText("Nilai :");
+        jLabel148.setLabelFor(NilaiSRQ9);
         jLabel148.setName("jLabel148"); // NOI18N
         FormInput.add(jLabel148);
         jLabel148.setBounds(700, 330, 40, 23);
 
         jLabel149.setText("Nilai :");
+        jLabel149.setLabelFor(NilaiSRQ10);
         jLabel149.setName("jLabel149"); // NOI18N
         FormInput.add(jLabel149);
         jLabel149.setBounds(700, 360, 40, 23);
 
         jLabel150.setText("Nilai :");
+        jLabel150.setLabelFor(NilaiSRQ11);
         jLabel150.setName("jLabel150"); // NOI18N
         FormInput.add(jLabel150);
         jLabel150.setBounds(700, 390, 40, 23);
 
         jLabel151.setText("Nilai :");
+        jLabel151.setLabelFor(NilaiSRQ12);
         jLabel151.setName("jLabel151"); // NOI18N
         FormInput.add(jLabel151);
         jLabel151.setBounds(700, 420, 40, 23);
 
         jLabel152.setText("Nilai :");
+        jLabel152.setLabelFor(NilaiSRQ13);
         jLabel152.setName("jLabel152"); // NOI18N
         FormInput.add(jLabel152);
         jLabel152.setBounds(700, 450, 40, 23);
 
         jLabel153.setText("Nilai :");
+        jLabel153.setLabelFor(NilaiSRQ14);
         jLabel153.setName("jLabel153"); // NOI18N
         FormInput.add(jLabel153);
         jLabel153.setBounds(700, 480, 40, 23);
 
         jLabel154.setText("Nilai :");
+        jLabel154.setLabelFor(NilaiSRQ15);
         jLabel154.setName("jLabel154"); // NOI18N
         FormInput.add(jLabel154);
         jLabel154.setBounds(700, 510, 40, 23);
 
         jLabel155.setText("Nilai :");
+        jLabel155.setLabelFor(NilaiSRQ16);
         jLabel155.setName("jLabel155"); // NOI18N
         FormInput.add(jLabel155);
         jLabel155.setBounds(700, 540, 40, 23);
 
         jLabel156.setText("Nilai :");
+        jLabel156.setLabelFor(NilaiSRQ17);
         jLabel156.setName("jLabel156"); // NOI18N
         FormInput.add(jLabel156);
         jLabel156.setBounds(700, 570, 40, 23);
 
         jLabel157.setText("Nilai :");
+        jLabel157.setLabelFor(NilaiSRQ18);
         jLabel157.setName("jLabel157"); // NOI18N
         FormInput.add(jLabel157);
         jLabel157.setBounds(700, 600, 40, 23);
 
         jLabel158.setText("Nilai :");
+        jLabel158.setLabelFor(NilaiSRQ19);
         jLabel158.setName("jLabel158"); // NOI18N
         FormInput.add(jLabel158);
         jLabel158.setBounds(700, 630, 40, 23);
 
         jLabel159.setText("Nilai :");
+        jLabel159.setLabelFor(NilaiSRQ20);
         jLabel159.setName("jLabel159"); // NOI18N
         FormInput.add(jLabel159);
         jLabel159.setBounds(700, 660, 40, 23);
@@ -1473,6 +1499,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
         Kesimpulan.setBounds(111, 740, 678, 23);
 
         jLabel162.setText("Total Nilai SRQ :");
+        jLabel162.setLabelFor(TotalNilai);
         jLabel162.setName("jLabel162"); // NOI18N
         FormInput.add(jLabel162);
         jLabel162.setBounds(610, 690, 130, 23);
@@ -1550,18 +1577,21 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
 
         jLabel131.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel131.setText("Apakah Anda merasa sulit untuk menikmati aktivitas sehari-hari ?");
+        jLabel131.setLabelFor(SRQ11);
         jLabel131.setName("jLabel131"); // NOI18N
         FormInput.add(jLabel131);
         jLabel131.setBounds(62, 390, 550, 23);
 
         jLabel132.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel132.setText("Apakah Anda mengalami kesulitan untuk mengambil keputusan ?");
+        jLabel132.setLabelFor(SRQ12);
         jLabel132.setName("jLabel132"); // NOI18N
         FormInput.add(jLabel132);
         jLabel132.setBounds(62, 420, 550, 23);
 
         jLabel133.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel133.setText("Apakah aktivitas/tugas sehari-hari Anda terbengkalai ?");
+        jLabel133.setLabelFor(SRQ13);
         jLabel133.setName("jLabel133"); // NOI18N
         FormInput.add(jLabel133);
         jLabel133.setBounds(62, 450, 550, 23);
@@ -1574,6 +1604,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
 
         jLabel135.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel135.setText("Apakah Anda kehilangan minat terhadap banyak hal ?");
+        jLabel135.setLabelFor(SRQ15);
         jLabel135.setName("jLabel135"); // NOI18N
         FormInput.add(jLabel135);
         jLabel135.setBounds(62, 510, 550, 23);
@@ -1586,6 +1617,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
 
         jLabel137.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel137.setText("Apakah Anda mempunyai pikiran untuk mengakhiri hidup Anda ?");
+        jLabel137.setLabelFor(SRQ17);
         jLabel137.setName("jLabel137"); // NOI18N
         FormInput.add(jLabel137);
         jLabel137.setBounds(62, 570, 550, 23);

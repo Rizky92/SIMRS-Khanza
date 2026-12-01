@@ -297,6 +297,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -364,6 +365,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
         panelBiasa1.setLayout(null);
 
         jLabel10.setText("Rekening :");
+        jLabel10.setLabelFor(kdrek);
         jLabel10.setName("jLabel10"); // NOI18N
         panelBiasa1.add(jLabel10);
         jLabel10.setBounds(0, 42, 80, 23);
@@ -401,6 +403,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
         BtnPoli.setBounds(577, 42, 28, 23);
 
         jLabel8.setText("Nama Akun :");
+        jLabel8.setLabelFor(nama);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(70, 23));
         panelBiasa1.add(jLabel8);

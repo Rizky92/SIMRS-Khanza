@@ -542,6 +542,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         PanelInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         PanelInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 92, 23);
@@ -562,6 +563,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TPasien.setBounds(332, 10, 440, 23);
 
         jLabel9.setText("Dokter Perujuk :");
+        jLabel9.setLabelFor(KodePerujuk);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 92, 23);
@@ -621,6 +623,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         btnDokter.setBounds(359, 40, 28, 23);
 
         jLabel15.setText("Tanggal :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(390, 40, 67, 23);
@@ -640,6 +643,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         NmPerujuk.setBounds(177, 40, 180, 23);
 
         jLabel5.setText("Informasi Tambahan :");
+        jLabel5.setLabelFor(InformasiTambahan);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(400, 70, 130, 23);
@@ -663,6 +667,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         DiagnosisKlinis.setBounds(95, 70, 292, 23);
 
         jLabel7.setText("Indikasi/Klinis :");
+        jLabel7.setLabelFor(DiagnosisKlinis);
         jLabel7.setName("jLabel7"); // NOI18N
         PanelInput.add(jLabel7);
         jLabel7.setBounds(0, 70, 92, 23);
@@ -738,6 +743,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         BtnCari2.setBounds(744, 130, 28, 23);
 
         jLabel11.setText("Pemeriksaan :");
+        jLabel11.setLabelFor(Pemeriksaan);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass11.add(jLabel11);
         jLabel11.setBounds(0, 10, 82, 23);
@@ -779,6 +785,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         BtnCari1.setBounds(507, 10, 28, 23);
 
         jLabel4.setText("No.Permintaan :");
+        jLabel4.setLabelFor(TNoPermintaanPK);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass11.add(jLabel4);
         jLabel4.setBounds(541, 10, 98, 23);
@@ -807,6 +814,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         panelGlass12.setLayout(null);
 
         jLabel8.setText("Permintaan Pemeriksaan :");
+        jLabel8.setLabelFor(PemeriksaanPA);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass12.add(jLabel8);
@@ -841,6 +849,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         BtnCari3.setBounds(744, 130, 28, 23);
 
         jLabel13.setText("Dengan Diagnosa PA :");
+        jLabel13.setLabelFor(DiagnosaPA);
         jLabel13.setName("jLabel13"); // NOI18N
         panelGlass12.add(jLabel13);
         jLabel13.setBounds(309, 100, 120, 23);
@@ -855,6 +864,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TNoPermintaanPA.setBounds(101, 10, 130, 23);
 
         jLabel12.setText("Diperoleh Dengan :");
+        jLabel12.setLabelFor(DiperolehDengan);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass12.add(jLabel12);
         jLabel12.setBounds(450, 10, 110, 23);
@@ -869,6 +879,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         DiperolehDengan.setBounds(563, 10, 209, 23);
 
         jLabel14.setText("Lokasi Pengambilan Jaringan :");
+        jLabel14.setLabelFor(LokasiPengambilan);
         jLabel14.setName("jLabel14"); // NOI18N
         panelGlass12.add(jLabel14);
         jLabel14.setBounds(0, 40, 165, 23);
@@ -883,6 +894,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         LokasiPengambilan.setBounds(168, 40, 225, 23);
 
         jLabel16.setText("Diawetkan/Direndam Dengan :");
+        jLabel16.setLabelFor(Diawetkan);
         jLabel16.setName("jLabel16"); // NOI18N
         panelGlass12.add(jLabel16);
         jLabel16.setBounds(400, 40, 160, 23);
@@ -897,6 +909,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         Diawetkan.setBounds(563, 40, 209, 23);
 
         jLabel17.setText("Pengambilan Bahan :");
+        jLabel17.setLabelFor(TanggalBahan);
         jLabel17.setName("jLabel17"); // NOI18N
         panelGlass12.add(jLabel17);
         jLabel17.setBounds(235, 10, 120, 23);
@@ -915,6 +928,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TanggalPA.setBounds(682, 70, 90, 23);
 
         jLabel18.setText("Pernah Dilakukan PA Di :");
+        jLabel18.setLabelFor(DilakukanPA);
         jLabel18.setName("jLabel18"); // NOI18N
         panelGlass12.add(jLabel18);
         jLabel18.setBounds(0, 70, 165, 23);
@@ -929,6 +943,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         DilakukanPA.setBounds(168, 70, 400, 23);
 
         jLabel19.setText("Pada Tanggal :");
+        jLabel19.setLabelFor(TanggalPA);
         jLabel19.setName("jLabel19"); // NOI18N
         panelGlass12.add(jLabel19);
         jLabel19.setBounds(589, 70, 90, 23);
@@ -956,6 +971,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TanggalBahan.setBounds(358, 10, 90, 23);
 
         jLabel20.setText("No.Permintaan :");
+        jLabel20.setLabelFor(TNoPermintaanPA);
         jLabel20.setName("jLabel20"); // NOI18N
         panelGlass12.add(jLabel20);
         jLabel20.setBounds(0, 10, 98, 23);
@@ -970,6 +986,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         NomorPA.setBounds(168, 100, 130, 23);
 
         jLabel21.setText("Dengan Nomor PA :");
+        jLabel21.setLabelFor(NomorPA);
         jLabel21.setName("jLabel21"); // NOI18N
         panelGlass12.add(jLabel21);
         jLabel21.setBounds(25, 100, 140, 23);
@@ -1045,6 +1062,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         BtnCariMB.setBounds(744, 130, 28, 23);
 
         jLabel23.setText("Pemeriksaan :");
+        jLabel23.setLabelFor(PemeriksaanMB);
         jLabel23.setName("jLabel23"); // NOI18N
         panelGlass13.add(jLabel23);
         jLabel23.setBounds(0, 10, 82, 23);
@@ -1086,6 +1104,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         BtnCari5.setBounds(507, 10, 28, 23);
 
         jLabel24.setText("No.Permintaan :");
+        jLabel24.setLabelFor(TNoPermintaanMB);
         jLabel24.setName("jLabel24"); // NOI18N
         panelGlass13.add(jLabel24);
         jLabel24.setBounds(541, 10, 98, 23);

@@ -498,6 +498,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -534,6 +535,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         BtnDokter.setBounds(484, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -544,6 +546,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         TglLahir.setBounds(644, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
@@ -556,6 +559,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -575,6 +579,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Tanggal.setBounds(594, 40, 130, 23);
 
         jLabel31.setText("Fungsi Sistolik LV :");
+        jLabel31.setLabelFor(Sistolik);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(0, 80, 135, 23);
@@ -600,11 +605,13 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Katup.setBounds(139, 200, 585, 23);
 
         jLabel35.setText("Katup-katup :");
+        jLabel35.setLabelFor(Katup);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(0, 200, 135, 23);
 
         jLabel40.setText("Fungsi Diastolik LV :");
+        jLabel40.setLabelFor(Diastolik);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 110, 135, 23);
@@ -620,6 +627,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Diastolik.setBounds(139, 110, 585, 23);
 
         jLabel41.setText("Analisa Segmental :");
+        jLabel41.setLabelFor(AnalisaSegmental);
         jLabel41.setName("jLabel41"); // NOI18N
         jLabel41.setPreferredSize(new java.awt.Dimension(68, 14));
         FormInput.add(jLabel41);
@@ -646,11 +654,13 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Dimensi.setBounds(139, 170, 585, 23);
 
         jLabel43.setText("Dimensi Ruang Jantung :");
+        jLabel43.setLabelFor(Dimensi);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(0, 170, 135, 23);
 
         jLabel44.setText("Kesimpulan :");
+        jLabel44.setLabelFor(Kesimpulan);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(0, 320, 135, 23);
@@ -673,6 +683,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         scrollPane17.setBounds(139, 320, 585, 73);
 
         jLabel45.setText("eRAP :");
+        jLabel45.setLabelFor(Erap);
         jLabel45.setName("jLabel45"); // NOI18N
         jLabel45.setPreferredSize(new java.awt.Dimension(68, 14));
         FormInput.add(jLabel45);
@@ -689,6 +700,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Erap.setBounds(139, 260, 585, 23);
 
         jLabel42.setText("Kontaktilitas RV :");
+        jLabel42.setLabelFor(Kontraktilitas);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(0, 140, 135, 23);
@@ -704,6 +716,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         Kontraktilitas.setBounds(139, 140, 585, 23);
 
         jLabel46.setText("Lain-lain :");
+        jLabel46.setLabelFor(LainLain);
         jLabel46.setName("jLabel46"); // NOI18N
         jLabel46.setPreferredSize(new java.awt.Dimension(68, 14));
         FormInput.add(jLabel46);
@@ -755,6 +768,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -782,6 +796,7 @@ public final class RMHasilPemeriksaanEcho extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

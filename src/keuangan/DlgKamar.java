@@ -375,6 +375,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel6);
@@ -446,6 +447,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         panelCari.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 7));
 
         jLabel13.setText("Kamar :");
+        jLabel13.setLabelFor(kdbangsalcari);
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelCari.add(jLabel13);
@@ -482,6 +484,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         panelCari.add(btnKamarCari);
 
         jLabel11.setText("Stts.Kamar :");
+        jLabel11.setLabelFor(CmbCrIsi);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(85, 23));
         panelCari.add(jLabel11);
@@ -537,11 +540,13 @@ public final class DlgKamar extends javax.swing.JDialog {
         panelGlass4.setLayout(null);
 
         jLabel3.setText("Nomer Bed :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass4.add(jLabel3);
         jLabel3.setBounds(0, 12, 82, 23);
 
         jLabel4.setText("Kamar :");
+        jLabel4.setLabelFor(kd_bangsal);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass4.add(jLabel4);
         jLabel4.setBounds(0, 42, 82, 23);
@@ -566,6 +571,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         TBangsal.setBounds(158, 42, 230, 23);
 
         jLabel8.setText("Tarif/Hari : Rp.");
+        jLabel8.setLabelFor(TTarif);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass4.add(jLabel8);
         jLabel8.setBounds(184, 12, 110, 23);
@@ -580,6 +586,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         TTarif.setBounds(299, 12, 120, 23);
 
         jLabel9.setText("Stts.Kamar :");
+        jLabel9.setLabelFor(CmbStatus);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass4.add(jLabel9);
         jLabel9.setBounds(420, 12, 70, 23);
@@ -621,6 +628,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         kd_bangsal.setBounds(86, 42, 70, 23);
 
         jLabel5.setText("Kelas :");
+        jLabel5.setLabelFor(Kelas);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass4.add(jLabel5);
         jLabel5.setBounds(420, 42, 70, 23);

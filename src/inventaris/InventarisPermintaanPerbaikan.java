@@ -474,6 +474,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Nomor Permintaan :");
+        label1.setLabelFor(nopermintaan);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 120, 23);
@@ -488,6 +489,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         nopermintaan.setBounds(123, 10, 180, 23);
 
         label8.setText("Tanggal Permintaan Perbaikan :");
+        label8.setLabelFor(tgl_permintaan);
         label8.setName("label8"); // NOI18N
         FormInput.add(label8);
         label8.setBounds(373, 10, 200, 23);
@@ -538,11 +540,13 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         no_inventaris.setBounds(123, 40, 130, 23);
 
         label2.setText("Nomor Inventaris :");
+        label2.setLabelFor(no_inventaris);
         label2.setName("label2"); // NOI18N
         FormInput.add(label2);
         label2.setBounds(0, 40, 120, 23);
 
         label11.setText("Jenis :");
+        label11.setLabelFor(jenis);
         label11.setName("label11"); // NOI18N
         FormInput.add(label11);
         label11.setBounds(0, 70, 120, 23);
@@ -553,6 +557,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         jenis.setBounds(123, 70, 160, 23);
 
         label12.setText("Merk :");
+        label12.setLabelFor(merk);
         label12.setName("label12"); // NOI18N
         FormInput.add(label12);
         label12.setBounds(601, 70, 40, 23);
@@ -563,6 +568,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         merk.setBounds(644, 70, 160, 23);
 
         label9.setText("Yang Meminta :");
+        label9.setLabelFor(nip);
         label9.setName("label9"); // NOI18N
         FormInput.add(label9);
         label9.setBounds(0, 130, 120, 23);
@@ -597,6 +603,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         btnPtg.setBounds(779, 130, 25, 23);
 
         label7.setText("Deskripsi Kerusakan :");
+        label7.setLabelFor(deskripsi);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(0, 100, 120, 23);
@@ -616,6 +623,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
         kategori.setBounds(388, 70, 160, 23);
 
         label13.setText("Kategori :");
+        label13.setLabelFor(kategori);
         label13.setName("label13"); // NOI18N
         FormInput.add(label13);
         label13.setBounds(315, 70, 70, 23);

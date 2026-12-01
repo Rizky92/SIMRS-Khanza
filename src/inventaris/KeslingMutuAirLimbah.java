@@ -353,6 +353,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -380,6 +381,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -435,6 +437,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Meteran :");
+        jLabel3.setLabelFor(Meteran);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 72, 23);
@@ -449,6 +452,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         Meteran.setBounds(76, 40, 90, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(516, 10, 70, 23);
@@ -476,11 +480,13 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         Tanggal.setBounds(590, 10, 135, 23);
 
         jLabel12.setText("Harian (M³/Hr) :");
+        jLabel12.setLabelFor(JmlHarian);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(170, 40, 110, 23);
 
         jLabel5.setText("Petugas :");
+        jLabel5.setLabelFor(KdPetugas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 72, 23);
@@ -518,6 +524,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         NmPetugas.setBounds(199, 10, 273, 23);
 
         jLabel15.setText("Konsentrasi pH :");
+        jLabel15.setLabelFor(PH);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(375, 40, 90, 23);
@@ -541,11 +548,13 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         Suhu.setBounds(670, 40, 55, 23);
 
         jLabel16.setText("Konsentrasi Suhu (°C) :");
+        jLabel16.setLabelFor(Suhu);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(546, 40, 120, 23);
 
         jLabel13.setText("TDS (PPM) :");
+        jLabel13.setLabelFor(TDS);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 70, 72, 23);
@@ -560,6 +569,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         TDS.setBounds(76, 70, 55, 23);
 
         jLabel17.setText("EC (US/Cm) :");
+        jLabel17.setLabelFor(EC);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(170, 70, 110, 23);
@@ -574,6 +584,7 @@ public final class KeslingMutuAirLimbah extends javax.swing.JDialog {
         EC.setBounds(284, 70, 55, 23);
 
         jLabel18.setText("Salt (PPM) :");
+        jLabel18.setLabelFor(Salt);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(375, 70, 90, 23);

@@ -465,6 +465,7 @@ public class frmPengaduan extends javax.swing.JFrame {
         panelCari.add(Tgl2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelCari.add(label9);
 

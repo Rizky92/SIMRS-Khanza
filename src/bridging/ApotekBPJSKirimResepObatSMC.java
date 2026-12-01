@@ -507,18 +507,21 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Tgl. Pelayanan :");
+        jLabel8.setLabelFor(TglPelayanan);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel8);
         jLabel8.setBounds(212, 130, 85, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         jLabel10.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 74, 23);
 
         jLabel11.setText("No.RM :");
+        jLabel11.setLabelFor(TNoRM);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel11);
@@ -573,6 +576,7 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         TglResep.setBounds(78, 130, 130, 23);
 
         jLabel20.setText("Tgl. Resep :");
+        jLabel20.setLabelFor(TglResep);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel20);
@@ -599,11 +603,13 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         KdPoli.setBounds(402, 70, 75, 23);
 
         jLabel13.setText("Asal Poli :");
+        jLabel13.setLabelFor(KdPoli);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(344, 70, 54, 23);
 
         jLabel15.setText("Dokter DPJP :");
+        jLabel15.setLabelFor(KdDPJP);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 70, 74, 23);
@@ -629,6 +635,7 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         NmDPJP.setBounds(157, 70, 183, 23);
 
         jLabel14.setText("No. Resep :");
+        jLabel14.setLabelFor(NoResep);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 100, 74, 23);
@@ -643,16 +650,19 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         NoResep.setBounds(78, 100, 90, 23);
 
         jLabel16.setText("Iterasi :");
+        jLabel16.setLabelFor(Iterasi);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(172, 100, 50, 23);
 
         jLabel17.setText("Jenis Obat :");
+        jLabel17.setLabelFor(JenisObat);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(369, 100, 66, 23);
 
         jLabel4.setText("No.Kartu :");
+        jLabel4.setLabelFor(NoKartu);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(172, 40, 60, 23);
@@ -678,6 +688,7 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         NoSEP.setBounds(424, 40, 240, 23);
 
         jLabel18.setText("No.SEP :");
+        jLabel18.setLabelFor(NoSEP);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(370, 40, 50, 23);
@@ -693,11 +704,13 @@ public final class ApotekBPJSKirimResepObatSMC extends javax.swing.JDialog {
         Lahir.setBounds(78, 40, 90, 23);
 
         jLabel19.setText("Tgl.Lahir :");
+        jLabel19.setLabelFor(Lahir);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 40, 74, 23);
 
         jLabel21.setText("Nama Pasien :");
+        jLabel21.setLabelFor(TPasien);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(jLabel21);

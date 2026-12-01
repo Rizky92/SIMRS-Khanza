@@ -533,6 +533,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         LTotal.setBounds(94, 10, 150, 23);
 
         label14.setText("Ongkir :");
+        label14.setLabelFor(Ongkir);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(60, 26));
         panelisi5.add(label14);
@@ -545,6 +546,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         Ongkir.setBounds(339, 40, 140, 23);
 
         label19.setText("Uang Muka :");
+        label19.setLabelFor(UangMuka);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(125, 26));
         panelisi5.add(label19);
@@ -572,6 +574,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         jLabel12.setBounds(0, 40, 90, 23);
 
         jLabel13.setText("PPN Obat(%) :");
+        jLabel13.setLabelFor(PersenppnObat);
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(95, 23));
         panelisi5.add(jLabel13);
@@ -605,6 +608,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         Sisa.setBounds(652, 40, 150, 23);
 
         label31.setText("Sisa Piutang :");
+        label31.setLabelFor(Sisa);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi5.add(label31);
@@ -617,6 +621,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         panelisi21.setLayout(null);
 
         label17.setText("Aturan :");
+        label17.setLabelFor(Aturan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label17);
@@ -658,6 +663,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         satuanbar.setBounds(344, 10, 60, 23);
 
         label22.setText("Harga Brg :");
+        label22.setLabelFor(HrgJual);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label22);
@@ -687,6 +693,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         Jmljual.setBounds(519, 40, 45, 23);
 
         label25.setText("SubTotal :");
+        label25.setLabelFor(subtotal);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label25);
@@ -700,6 +707,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         subtotal.setBounds(444, 70, 120, 23);
 
         label23.setText("Stok :");
+        label23.setLabelFor(Stok);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label23);
@@ -750,6 +758,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         label27.setBounds(266, 70, 20, 23);
 
         label28.setText("Total :");
+        label28.setLabelFor(Total);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label28);
@@ -776,6 +785,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         Total.setBounds(674, 40, 128, 23);
 
         label30.setText("Diskon :");
+        label30.setLabelFor(Disc);
         label30.setName("label30"); // NOI18N
         label30.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label30);
@@ -793,6 +803,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         Disc.setBounds(674, 10, 38, 23);
 
         label21.setText("No.Batch :");
+        label21.setLabelFor(NoBatch);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label21);
@@ -809,6 +820,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         NoBatch.setBounds(70, 40, 90, 23);
 
         label33.setText("No.Faktur :");
+        label33.setLabelFor(NoFaktur);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label33);
@@ -825,6 +837,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         NoFaktur.setBounds(229, 40, 115, 23);
 
         label34.setText("Barang :");
+        label34.setLabelFor(kdbar);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi21.add(label34);
@@ -857,6 +870,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Nota :");
+        label15.setLabelFor(NoNota);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -873,6 +887,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         NoNota.setBounds(74, 10, 110, 23);
 
         label11.setText("Tgl.Piutang :");
+        label11.setLabelFor(TglJual);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -889,12 +904,14 @@ public class DlgPiutang extends javax.swing.JDialog {
         TglJual.setBounds(74, 70, 100, 23);
 
         label16.setText("Pasien :");
+        label16.setLabelFor(kdpasien);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(366, 10, 70, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -954,6 +971,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         BtnPtg.setBounds(774, 40, 28, 23);
 
         label18.setText("Catatan :");
+        label18.setLabelFor(catatan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -986,12 +1004,14 @@ public class DlgPiutang extends javax.swing.JDialog {
         Jenisjual.setBounds(240, 10, 120, 23);
 
         label12.setText("Jns.Jual :");
+        label12.setLabelFor(Jenisjual);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label12);
         label12.setBounds(177, 10, 60, 23);
 
         label20.setText("Jatuh Tempo :");
+        label20.setLabelFor(TglTempo);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label20);
@@ -1008,6 +1028,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         TglTempo.setBounds(260, 70, 100, 23);
 
         label32.setText("Lokasi :");
+        label32.setLabelFor(kdgudang);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label32);

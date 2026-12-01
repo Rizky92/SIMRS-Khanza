@@ -257,12 +257,14 @@ public class DlgRunTeks extends javax.swing.JDialog {
         panelGlass1.setLayout(null);
 
         label35.setText("Teks Berjalan :");
+        label35.setLabelFor(TTeks);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label35);
         label35.setBounds(0, 10, 88, 23);
 
         label37.setText("Display :");
+        label37.setLabelFor(EGb);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label37);

@@ -147,6 +147,7 @@ public final class BPJSDataFingerPrintPasien extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel18.setText("Tanggal :");
+        jLabel18.setLabelFor(DTPTanggal);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel18);

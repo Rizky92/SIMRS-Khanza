@@ -341,6 +341,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -368,6 +369,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -423,6 +425,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Jumlah (Kg) :");
+        jLabel3.setLabelFor(Jumlah);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 70, 80, 23);
@@ -437,6 +440,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         Jumlah.setBounds(84, 70, 70, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(516, 10, 70, 23);
@@ -464,11 +468,13 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         Tanggal.setBounds(590, 10, 135, 23);
 
         jLabel12.setText("Tujuan Penyerahan Limbah B3 :");
+        jLabel12.setLabelFor(Tujuan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(251, 40, 160, 23);
 
         jLabel5.setText("Petugas :");
+        jLabel5.setLabelFor(KdPetugas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 80, 23);
@@ -506,6 +512,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         NmPetugas.setBounds(204, 10, 268, 23);
 
         jLabel15.setText("Sisa (Kg) :");
+        jLabel15.setLabelFor(Sisa);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(161, 70, 70, 23);
@@ -520,6 +527,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         Sisa.setBounds(235, 70, 70, 23);
 
         jLabel4.setText("No.Dokumen :");
+        jLabel4.setLabelFor(NoDokumen);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 40, 80, 23);
@@ -534,6 +542,7 @@ public final class KeslingLimbahB3Medis extends javax.swing.JDialog {
         NoDokumen.setBounds(84, 40, 150, 23);
 
         jLabel13.setText("Keterangan :");
+        jLabel13.setLabelFor(Keterangan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(331, 70, 80, 23);

@@ -110,6 +110,7 @@ public class DlgSetAturanPasswordSMC extends javax.swing.JDialog {
         panelGlass5.setLayout(null);
 
         jLabel3.setText("Min. Karakter :");
+        jLabel3.setLabelFor(PanjangMinimal);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass5.add(jLabel3);
         jLabel3.setBounds(0, 10, 115, 23);
@@ -156,6 +157,7 @@ public class DlgSetAturanPasswordSMC extends javax.swing.JDialog {
         Simbol.setBounds(452, 40, 115, 23);
 
         jLabel6.setText("Ingatkan Ubah Setiap :");
+        jLabel6.setLabelFor(HariPeringatan);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass5.add(jLabel6);
         jLabel6.setBounds(0, 70, 115, 23);

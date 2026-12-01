@@ -597,6 +597,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -624,6 +625,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -711,6 +713,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -758,6 +761,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -803,6 +807,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -872,6 +877,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel22.setBounds(44, 550, 40, 23);
 
         jLabel93.setText("Skor :");
+        jLabel93.setLabelFor(SkorInterpretasi);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(130, 550, 50, 23);
@@ -921,6 +927,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jSeparator6.setBounds(0, 530, 807, 1);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -930,6 +937,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel11.setText("Tinggal Di Panti Jompo :");
+        jLabel11.setLabelFor(TinggalDiPanti);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(451, 90, 150, 23);
@@ -947,11 +955,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel9.setBounds(583, 500, 50, 23);
 
         jLabel10.setText("Umur :");
+        jLabel10.setLabelFor(Umur);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(124, 90, 50, 23);
 
         jLabel13.setText("Nilai :");
+        jLabel13.setLabelFor(NilaiUmur);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(262, 90, 50, 23);
@@ -963,6 +973,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiUmur.setBounds(316, 90, 40, 23);
 
         jLabel14.setText("Nilai :");
+        jLabel14.setLabelFor(NilaiTinggalDiPanti);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(695, 90, 50, 23);
@@ -1013,6 +1024,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel15.setBounds(44, 140, 150, 23);
 
         jLabel20.setText("Nilai :");
+        jLabel20.setLabelFor(NilaiGagalJantung);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(276, 140, 50, 23);
@@ -1024,6 +1036,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiGagalJantung.setBounds(330, 140, 40, 23);
 
         jLabel23.setText("Penyakit Hati :");
+        jLabel23.setLabelFor(PenyakitHati);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(441, 140, 150, 23);
@@ -1044,6 +1057,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         PenyakitHati.setBounds(595, 140, 100, 23);
 
         jLabel24.setText("Nilai :");
+        jLabel24.setLabelFor(NilaiPenyakitHati);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(695, 140, 50, 23);
@@ -1081,6 +1095,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel25.setBounds(44, 170, 150, 23);
 
         jLabel28.setText("Nilai :");
+        jLabel28.setLabelFor(NilaiGinjalKronis);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(262, 170, 50, 23);
@@ -1092,6 +1107,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiGinjalKronis.setBounds(316, 170, 40, 23);
 
         jLabel29.setText("Kanker (Neoplasma) :");
+        jLabel29.setLabelFor(KankerNeoplasma);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(441, 170, 150, 23);
@@ -1112,6 +1128,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         KankerNeoplasma.setBounds(595, 170, 100, 23);
 
         jLabel30.setText("Nilai :");
+        jLabel30.setLabelFor(NilaiKankerNeoplasma);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(695, 170, 50, 23);
@@ -1149,6 +1166,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         PenyakitSerebrovaskular.setBounds(177, 200, 100, 23);
 
         jLabel33.setText("Nilai :");
+        jLabel33.setLabelFor(NilaiPenyakitSerebrovaskular);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(279, 200, 50, 23);
@@ -1199,6 +1217,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel34.setBounds(44, 250, 150, 23);
 
         jLabel36.setText("Nilai :");
+        jLabel36.setLabelFor(NilaiDisorentasiMental);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(241, 250, 50, 23);
@@ -1210,6 +1229,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiDisorentasiMental.setBounds(295, 250, 40, 23);
 
         jLabel37.setText("Frekuensi Napas ≥ 30 /menit :");
+        jLabel37.setLabelFor(FrekuensiNapas);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(451, 250, 150, 23);
@@ -1230,6 +1250,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         FrekuensiNapas.setBounds(605, 250, 90, 23);
 
         jLabel38.setText("Nilai :");
+        jLabel38.setLabelFor(NilaiFrekuensiNapas);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(695, 250, 50, 23);
@@ -1267,6 +1288,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         TDSistolik.setBounds(166, 280, 90, 23);
 
         jLabel41.setText("Nilai :");
+        jLabel41.setLabelFor(NilaiTDSistolik);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(258, 280, 50, 23);
@@ -1278,6 +1300,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiTDSistolik.setBounds(312, 280, 40, 23);
 
         jLabel42.setText("Suhu < 35°C Atau ≥ 40°C :");
+        jLabel42.setLabelFor(Suhu);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(451, 280, 150, 23);
@@ -1298,6 +1321,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         Suhu.setBounds(605, 280, 90, 23);
 
         jLabel43.setText("Nilai :");
+        jLabel43.setLabelFor(NilaiSuhu);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(695, 280, 50, 23);
@@ -1335,6 +1359,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel44.setBounds(44, 310, 150, 23);
 
         jLabel46.setText("Nilai :");
+        jLabel46.setLabelFor(NilaiNadi);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(236, 310, 50, 23);
@@ -1385,6 +1410,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel47.setBounds(44, 360, 110, 23);
 
         jLabel49.setText("Nilai :");
+        jLabel49.setLabelFor(NilaipHDarah);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(227, 360, 50, 23);
@@ -1396,6 +1422,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaipHDarah.setBounds(281, 360, 40, 23);
 
         jLabel50.setText("Natrium < 130 mEq/L :");
+        jLabel50.setLabelFor(Natrium);
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
         jLabel50.setBounds(451, 360, 150, 23);
@@ -1416,6 +1443,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         Natrium.setBounds(605, 360, 90, 23);
 
         jLabel51.setText("Nilai :");
+        jLabel51.setLabelFor(NilaiNatrium);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(695, 360, 50, 23);
@@ -1453,6 +1481,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel52.setBounds(44, 390, 150, 23);
 
         jLabel54.setText("Nilai :");
+        jLabel54.setLabelFor(NilaiBUN);
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
         jLabel54.setBounds(227, 390, 50, 23);
@@ -1464,6 +1493,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiBUN.setBounds(281, 390, 40, 23);
 
         jLabel55.setText("PaO₂ < 60 mmHg / SaO₂ < 90% :");
+        jLabel55.setLabelFor(PaO);
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
         jLabel55.setBounds(371, 390, 230, 23);
@@ -1484,6 +1514,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         PaO.setBounds(605, 390, 90, 23);
 
         jLabel56.setText("Nilai :");
+        jLabel56.setLabelFor(NilaiPaO);
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(695, 390, 50, 23);
@@ -1521,6 +1552,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel57.setBounds(44, 420, 150, 23);
 
         jLabel59.setText("Nilai :");
+        jLabel59.setLabelFor(NilaiGlukosa);
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(252, 420, 50, 23);
@@ -1532,6 +1564,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         NilaiGlukosa.setBounds(306, 420, 40, 23);
 
         jLabel60.setText("Efusi Pleura (Foto Toraks) :");
+        jLabel60.setLabelFor(EfusiPleura);
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(431, 420, 170, 23);
@@ -1552,6 +1585,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         EfusiPleura.setBounds(605, 420, 90, 23);
 
         jLabel61.setText("Nilai :");
+        jLabel61.setLabelFor(NilaiEfusiPleura);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(695, 420, 50, 23);
@@ -1589,6 +1623,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel62.setBounds(44, 450, 150, 23);
 
         jLabel64.setText("Nilai :");
+        jLabel64.setLabelFor(NilaiHematokrit);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(239, 450, 50, 23);
@@ -1642,11 +1677,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         Mortalitas.setBounds(376, 550, 75, 23);
 
         jLabel94.setText("Mortalitas :");
+        jLabel94.setLabelFor(Mortalitas);
         jLabel94.setName("jLabel94"); // NOI18N
         FormInput.add(jLabel94);
         jLabel94.setBounds(302, 550, 70, 23);
 
         jLabel95.setText("Rekomendasi :");
+        jLabel95.setLabelFor(Rekomendasi);
         jLabel95.setName("jLabel95"); // NOI18N
         FormInput.add(jLabel95);
         jLabel95.setBounds(464, 550, 90, 23);

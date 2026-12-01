@@ -314,6 +314,7 @@ public final class DlgUbahNilaiLab extends javax.swing.JDialog {
         panelGlass11.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         jLabel3.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel3);
@@ -346,11 +347,13 @@ public final class DlgUbahNilaiLab extends javax.swing.JDialog {
         Tanggal.setBounds(180, 40, 100, 23);
 
         jLabel15.setText("Tanggal Keluar Hasil :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         panelGlass11.add(jLabel15);
         jLabel15.setBounds(10, 40, 166, 23);
 
         jLabel16.setText("Jam Keluar Hasil :");
+        jLabel16.setLabelFor(CmbJam);
         jLabel16.setName("jLabel16"); // NOI18N
         panelGlass11.add(jLabel16);
         jLabel16.setBounds(285, 40, 100, 23);
