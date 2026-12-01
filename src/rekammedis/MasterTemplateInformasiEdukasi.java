@@ -269,6 +269,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -346,6 +347,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         jLabel3.setBounds(2, 10, 43, 23);
 
         jLabel4.setText("Lama Edukasi :");
+        jLabel4.setLabelFor(LamaEdukasi);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(124, 10, 105, 23);
@@ -402,6 +404,7 @@ public class MasterTemplateInformasiEdukasi extends javax.swing.JDialog {
         Metode.setBounds(402, 10, 115, 23);
 
         jLabel22.setText("Metode :");
+        jLabel22.setLabelFor(Metode);
         jLabel22.setName("jLabel22"); // NOI18N
         panelGlass7.add(jLabel22);
         jLabel22.setBounds(328, 10, 70, 23);

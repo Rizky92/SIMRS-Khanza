@@ -304,6 +304,7 @@ public class DlgPengaturanAPM extends widget.Dialog {
         cariLokasiFrista.setBounds(652, 210, 45, 35);
 
         label13.setText("Jumlah untuk Farmasi :");
+        label13.setLabelFor(jumlahAntrianFarmasi);
         panel1.add(label13);
         label13.setBounds(652, 90, 201, 35);
 

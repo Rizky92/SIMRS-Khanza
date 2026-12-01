@@ -284,6 +284,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label12.setText("Tarif :");
+        label12.setLabelFor(Jeniskelas);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi1.add(label12);
@@ -304,6 +305,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
         panelisi1.add(Jeniskelas);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label9);
@@ -426,11 +428,13 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
         NmDokter.setBounds(196, 42, 240, 23);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 72, 23);
 
         jLabel13.setText("Dokter :");
+        jLabel13.setLabelFor(KdDokter);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 42, 72, 23);
@@ -453,6 +457,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
         BtnDokter.setBounds(438, 42, 28, 23);
 
         jLabel11.setText("No.Permintaan :");
+        jLabel11.setLabelFor(NoResep);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(485, 42, 90, 23);
@@ -467,6 +472,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
         NoResep.setBounds(578, 42, 130, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(DTPBeri);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 72, 72, 23);

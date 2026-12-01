@@ -472,6 +472,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Lebar Nota Rawat Jalan :");
+        jLabel4.setLabelFor(NotaRalan);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 165, 23);
@@ -493,6 +494,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel5.setBounds(222, 10, 60, 23);
 
         jLabel6.setText("Cetak Nota/Kwitansi Saat Menyimpan di Billing Rawat Jalan :");
+        jLabel6.setLabelFor(cmbYesRalan);
         jLabel6.setName("jLabel6"); // NOI18N
         FormInput.add(jLabel6);
         jLabel6.setBounds(285, 10, 300, 23);
@@ -509,6 +511,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesRalan.setBounds(588, 10, 70, 23);
 
         jLabel7.setText("Lebar Kwitansi Rawat Jalan :");
+        jLabel7.setLabelFor(KwitansiRalan);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(0, 40, 165, 23);
@@ -530,6 +533,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel8.setBounds(222, 40, 60, 23);
 
         jLabel9.setText("Lebar Nota 1 Rawat Inap :");
+        jLabel9.setLabelFor(Nota1Ranap);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 70, 165, 23);
@@ -551,6 +555,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel10.setBounds(222, 70, 60, 23);
 
         jLabel11.setText("Lebar Nota 2 Rawat Inap :");
+        jLabel11.setLabelFor(Nota2Ranap);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 100, 165, 23);
@@ -572,6 +577,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel12.setBounds(222, 100, 60, 23);
 
         jLabel13.setText("Lebar Kwitansi Rawat Inap :");
+        jLabel13.setLabelFor(KwitansiRanap);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 130, 165, 23);
@@ -593,6 +599,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel14.setBounds(222, 130, 60, 23);
 
         jLabel15.setText("Lebar Nota Apotek & UTD :");
+        jLabel15.setLabelFor(NotaApotek);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 160, 165, 23);
@@ -614,6 +621,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel16.setBounds(222, 160, 60, 23);
 
         jLabel17.setText("Lebar Nota Lab & Radiologi :");
+        jLabel17.setLabelFor(NotaLab);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 190, 165, 23);
@@ -635,6 +643,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         jLabel18.setBounds(222, 190, 60, 23);
 
         jLabel19.setText("Cetak Nota/Kwitansi Saat Menyimpan di Billing Rawat Inap :");
+        jLabel19.setLabelFor(cmbYesRanap);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(285, 40, 300, 23);
@@ -662,11 +671,13 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesRincianRalan.setBounds(588, 70, 70, 23);
 
         jLabel20.setText("Tampilkan Rincian Tindakan Dokter Ralan :");
+        jLabel20.setLabelFor(cmbYesRincianRalan);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(285, 70, 300, 23);
 
         jLabel21.setText("Tampilkan Rincian Tindakan Dokter Ranap :");
+        jLabel21.setLabelFor(cmbYesRincianRanap);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(285, 100, 300, 23);
@@ -694,6 +705,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesCentangDokterRalan.setBounds(168, 370, 70, 23);
 
         jLabel22.setText("Centang Dokter di Nota Ralan :");
+        jLabel22.setLabelFor(cmbYesCentangDokterRalan);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(null);
         FormInput.add(jLabel22);
@@ -711,12 +723,14 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesCentangDokterRanap.setBounds(168, 400, 70, 23);
 
         jLabel23.setText("Centang Dokter di Nota Ranap :");
+        jLabel23.setLabelFor(cmbYesCentangDokterRanap);
         jLabel23.setName("jLabel23"); // NOI18N
         jLabel23.setPreferredSize(null);
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 400, 165, 23);
 
         jLabel24.setText("Registrasi di Billing Ranap :");
+        jLabel24.setLabelFor(cmbYesAdministrasiRanap);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 340, 165, 23);
@@ -733,6 +747,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesAdministrasiRanap.setBounds(168, 340, 70, 23);
 
         jLabel25.setText("Tampilkan Rincian Operasi :");
+        jLabel25.setLabelFor(cmbYesRincianOperasi);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 310, 165, 23);
@@ -749,6 +764,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesRincianOperasi.setBounds(168, 310, 70, 23);
 
         jLabel26.setText("Tampilkan PPN Obat di Nota Ralan :");
+        jLabel26.setLabelFor(cmbYesPPNRalan);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(285, 130, 300, 23);
@@ -765,6 +781,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesPPNRalan.setBounds(588, 130, 70, 23);
 
         jLabel27.setText("Tampilkan PPN Obat di Nota Ranap :");
+        jLabel27.setLabelFor(cmbYesPPNRanap);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(285, 160, 300, 23);
@@ -781,6 +798,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesPPNRanap.setBounds(588, 160, 70, 23);
 
         jLabel28.setText("Tampilkan Tombol Nota di Billing Rawat Jalan :");
+        jLabel28.setLabelFor(cmbYesTombolNotaRalan);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(285, 190, 300, 23);
@@ -797,6 +815,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolNotaRalan.setBounds(588, 190, 70, 23);
 
         jLabel29.setText("Tampilkan Tombol Nota di Billing Rawat Inap :");
+        jLabel29.setLabelFor(cmbYesTombolNotaRanap);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(285, 220, 300, 23);
@@ -813,6 +832,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolNotaRanap.setBounds(588, 220, 70, 23);
 
         jLabel30.setText("Verifikasi Penjualan Obat Bebas di Kasir :");
+        jLabel30.setLabelFor(cmbYesTombolPenjualan);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(285, 250, 300, 23);
@@ -829,6 +849,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolPenjualan.setBounds(588, 250, 70, 23);
 
         jLabel39.setText("Verifikasi Penjualan Darah UTD di Kasir :");
+        jLabel39.setLabelFor(cmbYesTombolPenyerahanDarah);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(285, 280, 300, 23);
@@ -845,6 +866,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolPenyerahanDarah.setBounds(588, 280, 70, 23);
 
         jLabel40.setText("Cetak Nota/Kwitansi Saat Menyimpan di Penjualan Obat Bebas :");
+        jLabel40.setLabelFor(cmbYesCetakPenjualan);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(255, 310, 330, 23);
@@ -872,11 +894,13 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolNotaPenjualan.setBounds(588, 340, 70, 23);
 
         jLabel41.setText("Tampilkan Tombol Nota di Penjualan Obat Bebas :");
+        jLabel41.setLabelFor(cmbYesTombolNotaPenjualan);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(285, 340, 300, 23);
 
         jLabel42.setText("Centang Obat di Nota Ralan :");
+        jLabel42.setLabelFor(cmbYesCentangObatRalan);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(0, 430, 165, 23);
@@ -893,6 +917,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesCentangObatRalan.setBounds(168, 430, 70, 23);
 
         jLabel43.setText("Centang Obat di Nota Ranap :");
+        jLabel43.setLabelFor(cmbYesCentangObatRanap);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(0, 460, 165, 23);
@@ -924,11 +949,13 @@ public class DlgSetNota extends javax.swing.JDialog {
         NotaToko.setBounds(168, 220, 50, 23);
 
         jLabel45.setText("Lebar Nota Toko :");
+        jLabel45.setLabelFor(NotaToko);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(0, 220, 165, 23);
 
         jLabel46.setText("Tampilkan Tombol Nota di Penjualan Toko :");
+        jLabel46.setLabelFor(cmbYesTombolNotaPenjualanToko);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(285, 400, 300, 23);
@@ -956,11 +983,13 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesCetakPenjualanToko.setBounds(588, 370, 70, 23);
 
         jLabel47.setText("Cetak Nota/Kwitansi Saat Menyimpan di Penjualan Toko :");
+        jLabel47.setLabelFor(cmbYesCetakPenjualanToko);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(255, 370, 330, 23);
 
         jLabel48.setText("Lebar Nota Lab Kesling :");
+        jLabel48.setLabelFor(NotaLabkesling);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(0, 250, 165, 23);
@@ -996,11 +1025,13 @@ public class DlgSetNota extends javax.swing.JDialog {
         KwitansiLabKesling.setBounds(168, 280, 50, 23);
 
         jLabel51.setText("Lebar Kwitansi Lab Kesling :");
+        jLabel51.setLabelFor(KwitansiLabKesling);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(0, 280, 165, 23);
 
         jLabel52.setText("Cetak Nota/Kwitansi Saat Menyimpan di Lab Kesling :");
+        jLabel52.setLabelFor(cmbYesCetakLabKesling);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(285, 430, 300, 23);
@@ -1028,6 +1059,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         cmbYesTombolNotaLabKesling.setBounds(588, 460, 70, 23);
 
         jLabel53.setText("Tampilkan Tombol Nota di Lab Kesling :");
+        jLabel53.setLabelFor(cmbYesTombolNotaLabKesling);
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
         jLabel53.setBounds(285, 460, 300, 23);
@@ -1094,6 +1126,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         FormInput2.setLayout(null);
 
         jLabel31.setText("Nama Service/Administrasi :");
+        jLabel31.setLabelFor(NamaService);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput2.add(jLabel31);
         jLabel31.setBounds(0, 12, 150, 23);
@@ -1113,6 +1146,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         NamaService.setBounds(152, 12, 370, 23);
 
         jLabel33.setText("Besar Biaya :");
+        jLabel33.setLabelFor(BesarBiaya);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput2.add(jLabel33);
         jLabel33.setBounds(0, 42, 150, 23);
@@ -1398,6 +1432,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         FormInput3.setLayout(null);
 
         jLabel32.setText("Nama Service/Administrasi :");
+        jLabel32.setLabelFor(NamaService1);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput3.add(jLabel32);
         jLabel32.setBounds(0, 12, 150, 23);
@@ -1417,6 +1452,7 @@ public class DlgSetNota extends javax.swing.JDialog {
         NamaService1.setBounds(152, 12, 370, 23);
 
         jLabel36.setText("Besar Biaya :");
+        jLabel36.setLabelFor(BesarBiaya1);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput3.add(jLabel36);
         jLabel36.setBounds(0, 42, 150, 23);

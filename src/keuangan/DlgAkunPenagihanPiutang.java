@@ -308,6 +308,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -400,6 +401,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel10.setText("Rekening :");
+        jLabel10.setLabelFor(kdrek);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 80, 23);
@@ -442,6 +444,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
         BtnPoli.setBounds(577, 10, 28, 23);
 
         jLabel8.setText("Nama Bank :");
+        jLabel8.setLabelFor(NamaBank);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(jLabel8);
@@ -458,6 +461,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
         NamaBank.setBounds(84, 40, 521, 23);
 
         jLabel9.setText("Atas Nama :");
+        jLabel9.setLabelFor(AtasNama);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(jLabel9);
@@ -474,6 +478,7 @@ public class DlgAkunPenagihanPiutang extends javax.swing.JDialog {
         AtasNama.setBounds(84, 70, 240, 23);
 
         jLabel11.setText("No. Rekening :");
+        jLabel11.setLabelFor(NoRekening);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(jLabel11);

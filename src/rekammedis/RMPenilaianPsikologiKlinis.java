@@ -703,6 +703,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         scrollPane14.setBounds(44, 1170, 810, 53);
 
         jLabel34.setText("Keterangan Anamnesis :");
+        jLabel34.setLabelFor(KetAlloAuto);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(220, 70, 150, 23);
@@ -734,6 +735,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         Dikirimdari.setBounds(84, 100, 128, 23);
 
         jLabel56.setText("Dikirim Dari :");
+        jLabel56.setLabelFor(Dikirimdari);
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(0, 100, 80, 23);
@@ -749,6 +751,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         TujuanPemeriksaan.setBounds(744, 40, 110, 23);
 
         jLabel57.setText("Tujuan Pemeriksaan :");
+        jLabel57.setLabelFor(TujuanPemeriksaan);
         jLabel57.setName("jLabel57"); // NOI18N
         FormInput.add(jLabel57);
         jLabel57.setBounds(620, 40, 120, 23);
@@ -790,6 +793,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         TNoRM.setBounds(217, 10, 100, 23);
 
         label14.setText("Psikolog :");
+        label14.setLabelFor(KdPetugas);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -826,6 +830,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         BtnPetugas.setBounds(373, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -841,22 +846,26 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         Jk.setBounds(774, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 80, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglAsuhan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
         label11.setBounds(415, 40, 57, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(740, 10, 30, 23);
 
         jLabel36.setText("Anamnesis :");
+        jLabel36.setLabelFor(Informasi);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(0, 70, 80, 23);
@@ -980,6 +989,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         jLabel58.setBounds(0, 400, 149, 23);
 
         jLabel9.setText("Alasan :");
+        jLabel9.setLabelFor(AlasanPermasalahan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(277, 400, 50, 23);
@@ -994,6 +1004,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         AlasanPermasalahan.setBounds(331, 400, 225, 23);
 
         jLabel12.setText("Ekspektasi :");
+        jLabel12.setLabelFor(EkspektasiMasalah);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(555, 400, 70, 23);
@@ -1330,6 +1341,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel134.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel134.setText("- Orientasi Ruang/Waktu/Tempat");
+        jLabel134.setLabelFor(Orientasi);
         jLabel134.setName("jLabel134"); // NOI18N
         FormInput.add(jLabel134);
         jLabel134.setBounds(84, 980, 170, 23);
@@ -1419,6 +1431,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         jLabel138.setBounds(64, 1090, 130, 23);
 
         jLabel13.setText("Nama Tes :");
+        jLabel13.setLabelFor(NamaTes);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(290, 1090, 70, 23);
@@ -1635,12 +1648,14 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel141.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel141.setText("1.");
+        jLabel141.setLabelFor(TahapanIntevensi1);
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(44, 1520, 30, 23);
 
         jLabel142.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel142.setText("3.");
+        jLabel142.setLabelFor(TahapanIntevensi3);
         jLabel142.setName("jLabel142"); // NOI18N
         FormInput.add(jLabel142);
         jLabel142.setBounds(44, 1580, 30, 23);
@@ -1665,6 +1680,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel143.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel143.setText("2.");
+        jLabel143.setLabelFor(TahapanIntevensi2);
         jLabel143.setName("jLabel143"); // NOI18N
         FormInput.add(jLabel143);
         jLabel143.setBounds(44, 1550, 30, 23);
@@ -1689,6 +1705,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel144.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel144.setText("4.");
+        jLabel144.setLabelFor(TahapanIntevensi4);
         jLabel144.setName("jLabel144"); // NOI18N
         FormInput.add(jLabel144);
         jLabel144.setBounds(44, 1610, 30, 23);
@@ -1713,6 +1730,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel145.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel145.setText("5.");
+        jLabel145.setLabelFor(TahapanIntevensi5);
         jLabel145.setName("jLabel145"); // NOI18N
         FormInput.add(jLabel145);
         jLabel145.setBounds(44, 1640, 30, 23);
@@ -1737,6 +1755,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel146.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel146.setText("6.");
+        jLabel146.setLabelFor(TahapanIntevensi6);
         jLabel146.setName("jLabel146"); // NOI18N
         FormInput.add(jLabel146);
         jLabel146.setBounds(44, 1670, 30, 23);
@@ -1761,6 +1780,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
 
         jLabel147.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel147.setText("7.");
+        jLabel147.setLabelFor(TahapanIntevensi7);
         jLabel147.setName("jLabel147"); // NOI18N
         FormInput.add(jLabel147);
         jLabel147.setBounds(44, 1700, 30, 23);
@@ -1856,6 +1876,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -1883,6 +1904,7 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

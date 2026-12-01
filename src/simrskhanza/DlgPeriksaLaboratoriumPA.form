@@ -486,6 +486,9 @@
                 <Component class="widget.Label" name="jLabel3">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="No.Rawat :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="TNoRw"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel3" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -530,6 +533,9 @@
                 <Component class="widget.Label" name="jLabel11">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Pemeriksaan :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Pemeriksaan"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel11" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -541,6 +547,9 @@
                 <Component class="widget.Label" name="jLabel7">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Dokter P.J. :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="KodePj"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel7" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -552,6 +561,9 @@
                 <Component class="widget.Label" name="jLabel9">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Dokter Perujuk :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="KodePerujuk"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel9" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -576,6 +588,9 @@
                 <Component class="widget.Label" name="jLabel12">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Petugas :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="KdPtg"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel12" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -849,6 +864,9 @@
                 <Component class="widget.Label" name="jLabel16">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Jam :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="CmbJam"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel16" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -910,6 +928,9 @@
                 <Component class="widget.Label" name="jLabel15">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Tanggal :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Tanggal"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel15" noResource="true"/>
                   </Properties>
                   <Constraints>

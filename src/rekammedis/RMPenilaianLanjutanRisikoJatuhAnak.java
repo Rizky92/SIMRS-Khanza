@@ -429,6 +429,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -456,6 +457,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -543,6 +545,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -590,6 +593,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -635,6 +639,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -667,6 +672,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -818,6 +824,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
 
         jLabel232.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel232.setText("6. Efek Obat Penenang/Operasi/Anastesi");
+        jLabel232.setLabelFor(SkalaResiko6);
         jLabel232.setName("jLabel232"); // NOI18N
         FormInput.add(jLabel232);
         jLabel232.setBounds(34, 240, 210, 23);
@@ -851,6 +858,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
         TingkatResiko.setBounds(34, 300, 640, 23);
 
         jLabel235.setText("Total :");
+        jLabel235.setLabelFor(NilaiResikoTotal);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(675, 300, 70, 23);
@@ -930,6 +938,7 @@ public final class RMPenilaianLanjutanRisikoJatuhAnak extends javax.swing.JDialo
 
         jLabel233.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel233.setText("7. Penggunaan Obat");
+        jLabel233.setLabelFor(SkalaResiko7);
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
         jLabel233.setBounds(34, 270, 210, 23);

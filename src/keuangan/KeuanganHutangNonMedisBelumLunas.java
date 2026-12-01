@@ -458,6 +458,7 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label19.setText("Supplier :");
+        label19.setLabelFor(KodeSuplier);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label19);
@@ -495,6 +496,7 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         panelisi3.add(BtnSeek2);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi3.add(label17);
@@ -731,12 +733,14 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         panelisi4.setLayout(null);
 
         label32.setText("Tgl.Bayar :");
+        label32.setLabelFor(TglBayar);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
         label32.setBounds(167, 10, 70, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -752,6 +756,7 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         NoBukti.setBounds(78, 10, 90, 23);
 
         label16.setText("Petugas :");
+        label16.setLabelFor(KdPetugas);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label16);
@@ -796,6 +801,7 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         BtnPetugas.setBounds(722, 10, 28, 23);
 
         jLabel12.setText("Akun Bayar :");
+        jLabel12.setLabelFor(AkunBayar);
         jLabel12.setName("jLabel12"); // NOI18N
         panelisi4.add(jLabel12);
         jLabel12.setBounds(0, 40, 75, 23);
@@ -819,6 +825,7 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
         Keterangan.setBounds(428, 40, 322, 23);
 
         label39.setText("No.Bukti :");
+        label39.setLabelFor(NoBukti);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label39);

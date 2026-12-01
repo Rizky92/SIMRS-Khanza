@@ -102,6 +102,9 @@
             <Component class="widget.Label" name="jLabel3">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Akun Rekening :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="kdrek"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel3" noResource="true"/>
               </Properties>
               <Constraints>
@@ -157,6 +160,9 @@
             <Component class="widget.Label" name="jLabel4">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Consumer Key :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="ConsumerKey"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel4" noResource="true"/>
               </Properties>
               <Constraints>
@@ -194,6 +200,9 @@
             <Component class="widget.Label" name="jLabel5">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Consumer Secret :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="ConsumerSecret"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel5" noResource="true"/>
               </Properties>
               <Constraints>
@@ -205,6 +214,9 @@
             <Component class="widget.Label" name="jLabel6">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Institution Code :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="InstitutionCode"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
               </Properties>
               <Constraints>
@@ -229,6 +241,9 @@
             <Component class="widget.Label" name="jLabel7">
               <Properties>
                 <Property name="text" type="java.lang.String" value="BRIVA No :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="BrivaNo"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel7" noResource="true"/>
               </Properties>
               <Constraints>
@@ -253,6 +268,9 @@
             <Component class="widget.Label" name="jLabel8">
               <Properties>
                 <Property name="text" type="java.lang.String" value="URL API :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="UrlApi"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel8" noResource="true"/>
               </Properties>
               <Constraints>

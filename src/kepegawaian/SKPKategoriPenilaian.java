@@ -174,6 +174,7 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -359,6 +360,7 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel3.setText("Kode :");
+        jLabel3.setLabelFor(Kode);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass8.add(jLabel3);
         jLabel3.setBounds(0, 10, 60, 23);
@@ -383,11 +385,13 @@ public final class SKPKategoriPenilaian extends javax.swing.JDialog {
         Kategori.setBounds(249, 10, 370, 23);
 
         jLabel4.setText("Kategori :");
+        jLabel4.setLabelFor(Kategori);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass8.add(jLabel4);
         jLabel4.setBounds(165, 10, 80, 23);
 
         jLabel9.setText("Sasaran :");
+        jLabel9.setLabelFor(Sasaran);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass8.add(jLabel9);
         jLabel9.setBounds(0, 40, 60, 23);

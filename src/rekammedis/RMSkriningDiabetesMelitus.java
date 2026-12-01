@@ -545,6 +545,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -572,6 +573,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -659,6 +661,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -706,6 +709,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -751,6 +755,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -783,6 +788,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -1125,6 +1131,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         jLabel25.setBounds(256, 290, 30, 23);
 
         jLabel17.setText("IMT(BB/TB²) :");
+        jLabel17.setLabelFor(IMT);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(310, 290, 80, 23);
@@ -1142,6 +1149,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         KlasifikasiIMT.setBounds(569, 290, 220, 23);
 
         jLabel20.setText("Klasifikasi IMT :");
+        jLabel20.setLabelFor(KlasifikasiIMT);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(475, 290, 90, 23);
@@ -1198,6 +1206,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         jLabel26.setBounds(255, 340, 40, 23);
 
         jLabel22.setText("Keterangan Hasil Pemeriksaan GDS :");
+        jLabel22.setLabelFor(KeteranganGDS);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(295, 340, 190, 23);
@@ -1240,6 +1249,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         jLabel27.setBounds(255, 370, 40, 23);
 
         jLabel28.setText("Keterangan Hasil Pemeriksaan GDP :");
+        jLabel28.setLabelFor(KeteranganGDP);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(295, 370, 190, 23);
@@ -1273,6 +1283,7 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
         jLabel11.setBounds(0, 420, 117, 23);
 
         jLabel30.setText("Keterangan/Diskripsi Hasil :");
+        jLabel30.setLabelFor(KeteranganSkrining);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(215, 420, 160, 23);

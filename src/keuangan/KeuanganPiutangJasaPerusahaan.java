@@ -263,6 +263,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Piutang :");
+        label15.setLabelFor(NoPiutang);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label15);
@@ -279,6 +280,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         NoPiutang.setBounds(79, 10, 257, 23);
 
         label11.setText("Tanggal Piutang :");
+        label11.setLabelFor(TanggalPiutang);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label11);
@@ -300,6 +302,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         TanggalPiutang.setBounds(472, 10, 90, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(KdPetugas);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -317,6 +320,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         KdPerusahaan.setBounds(79, 40, 70, 23);
 
         label16.setText("Instansi :");
+        label16.setLabelFor(KdPerusahaan);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -372,6 +376,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         btnPetugas.setBounds(742, 40, 28, 23);
 
         label14.setText("Keterangan :");
+        label14.setLabelFor(Keterangan);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);
@@ -383,6 +388,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         Keterangan.setBounds(79, 70, 691, 23);
 
         label18.setText("Jatuh Tempo :");
+        label18.setLabelFor(JatuhTempo);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label18);
@@ -509,6 +515,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         LSubtotal.setBounds(124, 10, 157, 23);
 
         label17.setText("PPN(%) :");
+        label17.setLabelFor(PersenPPN);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 30));
         panelisi1.add(label17);
@@ -541,6 +548,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         TotalTagihan.setBounds(619, 40, 157, 23);
 
         label24.setText("Total Tagihan :");
+        label24.setLabelFor(TotalTagihan);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(60, 30));
         panelisi1.add(label24);
@@ -603,6 +611,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         BtnAll.setBounds(501, 75, 28, 23);
 
         label20.setText("Jasa Menejemen(%) :");
+        label20.setLabelFor(PersenMenejemen);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(60, 30));
         panelisi1.add(label20);
@@ -621,6 +630,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         BesarJasaMenejemen.setBounds(171, 40, 110, 23);
 
         label21.setText("DPP Nilai Lain :");
+        label21.setLabelFor(DPPLainLain);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(60, 30));
         panelisi1.add(label21);
@@ -661,6 +671,7 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
         PersenPPN.setBounds(369, 40, 45, 23);
 
         label22.setText("PPH 23(%) :");
+        label22.setLabelFor(PersenPPH);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(60, 30));
         panelisi1.add(label22);

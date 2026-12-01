@@ -395,6 +395,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Poli :");
+        jLabel19.setLabelFor(KdPoli);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(37, 23));
         panelGlass6.add(jLabel19);
@@ -422,6 +423,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
         panelGlass6.add(BtnPoli);
 
         jLabel20.setText("Tanggal :");
+        jLabel20.setLabelFor(Tanggal);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel20);

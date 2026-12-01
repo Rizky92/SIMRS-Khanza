@@ -843,6 +843,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel58.setText("Periode :");
+        jLabel58.setLabelFor(DTPCari1);
         jLabel58.setName("jLabel58"); // NOI18N
         jLabel58.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel58);
@@ -868,6 +869,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -938,6 +940,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Kondisi Tidak Aman :");
+        jLabel3.setLabelFor(KondisiTidakAman);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(425, 50, 125, 23);
@@ -952,6 +955,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         KondisiTidakAman.setBounds(554, 50, 235, 23);
 
         jLabel13.setText("Tgl.Insiden :");
+        jLabel13.setLabelFor(TglInsiden);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 60, 97, 23);
@@ -1005,6 +1009,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         JamInsiden.setBounds(194, 60, 62, 23);
 
         jLabel14.setText("Jenis Pekerjaan :");
+        jLabel14.setLabelFor(KdJenisPekerjaan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 90, 97, 23);
@@ -1037,6 +1042,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BtnJenisPekerjaan.setBounds(358, 90, 28, 23);
 
         jLabel16.setText("Tgl.Pelaporan :");
+        jLabel16.setLabelFor(TglPelaporan);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 120, 97, 23);
@@ -1085,6 +1091,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         DetikPelaporan.setBounds(324, 120, 62, 23);
 
         jLabel17.setText("Lokasi Kejadian :");
+        jLabel17.setLabelFor(KdLokasiKejadian);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 150, 97, 23);
@@ -1117,6 +1124,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnLokasiKejadian.setBounds(358, 150, 28, 23);
 
         jLabel5.setText("Kronologi :");
+        jLabel5.setLabelFor(Kronologi);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 180, 97, 23);
@@ -1172,6 +1180,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BtnPenyebab.setBounds(358, 270, 28, 23);
 
         jLabel19.setText("Korban :");
+        jLabel19.setLabelFor(NIKKorban);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 320, 97, 23);
@@ -1204,6 +1213,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnKorban.setBounds(358, 320, 28, 23);
 
         jLabel20.setText("Bidang :");
+        jLabel20.setLabelFor(Bidang);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 350, 97, 23);
@@ -1214,6 +1224,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Bidang.setBounds(101, 350, 100, 23);
 
         jLabel21.setText("Departemen :");
+        jLabel21.setLabelFor(Departemen);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(202, 350, 80, 23);
@@ -1224,6 +1235,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Departemen.setBounds(286, 350, 100, 23);
 
         jLabel22.setText("J.K. :");
+        jLabel22.setLabelFor(JK);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 380, 97, 23);
@@ -1239,11 +1251,13 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Usia.setBounds(179, 380, 40, 23);
 
         jLabel23.setText("Usia :");
+        jLabel23.setLabelFor(Usia);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(140, 380, 35, 23);
 
         jLabel24.setText("Jabatan :");
+        jLabel24.setLabelFor(Jabatan);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(220, 380, 62, 23);
@@ -1254,6 +1268,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Jabatan.setBounds(286, 380, 100, 23);
 
         jLabel25.setText("Kategori Cidera :");
+        jLabel25.setLabelFor(Kategori);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 410, 97, 23);
@@ -1270,6 +1285,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Kategori.setBounds(101, 410, 100, 23);
 
         jLabel26.setText("Lost Time :");
+        jLabel26.setLabelFor(LT);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(202, 410, 80, 23);
@@ -1284,6 +1300,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         LT.setBounds(286, 410, 50, 23);
 
         jLabel27.setText("Jenis Cidera :");
+        jLabel27.setLabelFor(KdJenisCidera);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 440, 97, 23);
@@ -1316,6 +1333,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnJenisCidera.setBounds(358, 440, 28, 23);
 
         jLabel28.setText("Jenis Luka :");
+        jLabel28.setLabelFor(KdJenisLuka);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(0, 470, 97, 23);
@@ -1348,6 +1366,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnJenisLuka.setBounds(358, 470, 28, 23);
 
         jLabel29.setText("Bagian Tubuh :");
+        jLabel29.setLabelFor(KdBagianTubuh);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(0, 500, 97, 23);
@@ -1380,11 +1399,13 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnBagianTubuh.setBounds(358, 500, 28, 23);
 
         jLabel4.setText("No. Laporan :");
+        jLabel4.setLabelFor(NoLaporan);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 30, 97, 23);
 
         jLabel30.setText("Penyebab :");
+        jLabel30.setLabelFor(KdPenyebab);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(0, 270, 97, 23);
@@ -1417,6 +1438,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         NoLaporan.setBounds(101, 30, 160, 23);
 
         jLabel11.setText("Tindakan Tidak Aman :");
+        jLabel11.setLabelFor(TindakanTidakAman);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(425, 80, 125, 23);
@@ -1431,6 +1453,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         TindakanTidakAman.setBounds(554, 80, 235, 23);
 
         jLabel12.setText("Pribadi :");
+        jLabel12.setLabelFor(Pribadi);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(425, 120, 125, 23);
@@ -1451,6 +1474,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         jLabel31.setBounds(424, 100, 120, 23);
 
         jLabel32.setText("Pekerjaan :");
+        jLabel32.setLabelFor(Pekerjaan);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(425, 150, 125, 23);
@@ -1465,6 +1489,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Pekerjaan.setBounds(554, 150, 235, 23);
 
         jLabel33.setText("Dampak :");
+        jLabel33.setLabelFor(KdDampak);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(400, 180, 100, 23);
@@ -1497,6 +1522,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BtnDampak.setBounds(761, 180, 28, 23);
 
         jLabel34.setText("Barang Bukti :");
+        jLabel34.setLabelFor(BarangBukti);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(400, 270, 100, 23);
@@ -1513,6 +1539,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BarangBukti.setBounds(504, 270, 100, 23);
 
         jLabel35.setText("Pelapor :");
+        jLabel35.setLabelFor(NIKPelapor);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(400, 210, 100, 23);
@@ -1545,6 +1572,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         btnPelapor.setBounds(761, 210, 28, 23);
 
         jLabel36.setText("Bidang :");
+        jLabel36.setLabelFor(BidangPelapor);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(400, 240, 100, 23);
@@ -1555,6 +1583,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         BidangPelapor.setBounds(504, 240, 100, 23);
 
         jLabel37.setText("Departemen :");
+        jLabel37.setLabelFor(DepartemenPelapor);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(600, 240, 85, 23);
@@ -1571,6 +1600,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         jLabel38.setBounds(410, 10, 170, 23);
 
         jLabel39.setText("Jenis :");
+        jLabel39.setLabelFor(JenisTindakan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(400, 320, 100, 23);
@@ -1587,6 +1617,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         JenisTindakan.setBounds(504, 320, 170, 23);
 
         jLabel40.setText("Rencana :");
+        jLabel40.setLabelFor(Rencana);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(400, 350, 100, 23);
@@ -1609,6 +1640,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         scrollPane2.setBounds(504, 350, 285, 50);
 
         jLabel41.setText("Target :");
+        jLabel41.setLabelFor(Target);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(400, 410, 100, 23);
@@ -1627,6 +1659,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Target.setBounds(504, 410, 90, 23);
 
         jLabel42.setText("Wewenang :");
+        jLabel42.setLabelFor(Wewenang);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(595, 410, 70, 23);
@@ -1641,6 +1674,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         Wewenang.setBounds(669, 410, 120, 23);
 
         jLabel43.setText("Catatan :");
+        jLabel43.setLabelFor(Catatan);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(400, 440, 100, 23);
@@ -1663,6 +1697,7 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
         scrollPane3.setBounds(504, 440, 285, 50);
 
         jLabel44.setText("Tim K3 :");
+        jLabel44.setLabelFor(NIKK3);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(400, 500, 100, 23);

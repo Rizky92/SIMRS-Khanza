@@ -436,6 +436,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -463,6 +464,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -518,6 +520,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -542,6 +545,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 111, 23);
 
         jLabel8.setText("Hubungan Dengan Pasien :");
+        jLabel8.setLabelFor(Hubungan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(459, 190, 160, 23);
@@ -556,6 +560,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         NamaPJ.setBounds(79, 160, 260, 23);
 
         jLabel9.setText("J.K. :");
+        jLabel9.setLabelFor(JKPJ);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 190, 75, 23);
@@ -571,6 +576,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         JKPJ.setBounds(79, 190, 110, 23);
 
         jLabel10.setText("Nama :");
+        jLabel10.setLabelFor(NamaPJ);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 160, 75, 23);
@@ -586,6 +592,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         Hubungan.setBounds(623, 190, 110, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -595,6 +602,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel44.setText("Umur (Tahun) :");
+        jLabel44.setLabelFor(UmurPJ);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(353, 160, 90, 23);
@@ -630,6 +638,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         NoPernyataan.setBounds(59, 80, 136, 23);
 
         jLabel15.setText("Nomor KTP :");
+        jLabel15.setLabelFor(NoKTP);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(509, 160, 70, 23);
@@ -653,6 +662,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         NoTelp.setBounds(300, 190, 160, 23);
 
         jLabel20.setText("Nomor Telp/HP :");
+        jLabel20.setLabelFor(NoTelp);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(200, 190, 96, 23);
@@ -672,6 +682,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 752, 1);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -691,6 +702,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         Tanggal.setBounds(74, 40, 130, 23);
 
         jLabel23.setText("Staf/Dokter/Petugas :");
+        jLabel23.setLabelFor(KodePetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(211, 40, 140, 23);
@@ -723,6 +735,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         btnPetugas.setBounds(705, 40, 28, 23);
 
         jLabel24.setText("Penolakan Anjuran :");
+        jLabel24.setLabelFor(KodePenolakan);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(211, 80, 140, 23);
@@ -769,6 +782,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         AlasanPenolakan.setBounds(113, 110, 245, 23);
 
         jLabel11.setText("Risiko Penolakan :");
+        jLabel11.setLabelFor(RisikoPenolakan);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(374, 110, 110, 23);

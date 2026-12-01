@@ -508,6 +508,7 @@ public final class DlgPerkiraanBiayaRanap extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Kamar/Bangsal :");
+        label17.setLabelFor(NmBangsal);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass5.add(label17);
@@ -535,6 +536,7 @@ public final class DlgPerkiraanBiayaRanap extends javax.swing.JDialog {
         panelGlass5.add(BtnSeek2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelGlass5.add(label9);
@@ -628,6 +630,7 @@ public final class DlgPerkiraanBiayaRanap extends javax.swing.JDialog {
         panelDiagnosa.setLayout(null);
 
         jLabel13.setText("Diagnosa :");
+        jLabel13.setLabelFor(Diagnosa);
         jLabel13.setName("jLabel13"); // NOI18N
         panelDiagnosa.add(jLabel13);
         jLabel13.setBounds(0, 10, 60, 23);

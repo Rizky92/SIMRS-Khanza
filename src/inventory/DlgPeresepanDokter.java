@@ -513,6 +513,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
@@ -560,6 +561,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         panelisi3.add(BtnAll);
 
         label12.setText("Tarif :");
+        label12.setLabelFor(Jeniskelas);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi3.add(label12);
@@ -686,11 +688,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         NmDokter.setBounds(196, 72, 230, 23);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 72, 23);
 
         jLabel13.setText("Peresep :");
+        jLabel13.setLabelFor(KdDokter);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 72, 72, 23);
@@ -712,6 +716,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         btnDokter.setBounds(428, 72, 28, 23);
 
         jLabel11.setText("No.Resep :");
+        jLabel11.setLabelFor(NoResep);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(455, 72, 70, 23);
@@ -726,6 +731,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         NoResep.setBounds(528, 72, 130, 23);
 
         jLabel8.setText("Tgl.Resep :");
+        jLabel8.setLabelFor(DTPBeri);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 42, 72, 23);

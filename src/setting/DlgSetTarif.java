@@ -158,6 +158,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         panelisi2.setLayout(null);
 
         label35.setText("Aktifkan Tarif Per Cara Bayar di Laborat : ");
+        label35.setLabelFor(YesNo5);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label35);
@@ -175,24 +176,28 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo5.setBounds(220, 130, 100, 23);
 
         label36.setText("Aktifkan Tarif Per Poli di Ralan : ");
+        label36.setLabelFor(YesNo1);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label36);
         label36.setBounds(0, 10, 220, 23);
 
         label37.setText("Aktifkan Tarif Per Cara Bayar di Ralan : ");
+        label37.setLabelFor(YesNo2);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label37);
         label37.setBounds(0, 40, 220, 23);
 
         label38.setText("Aktifkan Tarif Per Ruang di Ranap : ");
+        label38.setLabelFor(YesNo3);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label38);
         label38.setBounds(0, 70, 220, 23);
 
         label39.setText("Aktifkan Tarif Per Cara Bayar di Ranap : ");
+        label39.setLabelFor(YesNo4);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label39);
@@ -243,6 +248,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo4.setBounds(220, 100, 100, 23);
 
         label40.setText("Aktifkan Tarif Per Cara Bayar di Radiologi : ");
+        label40.setLabelFor(YesNo6);
         label40.setName("label40"); // NOI18N
         label40.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label40);
@@ -260,6 +266,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo6.setBounds(220, 160, 100, 23);
 
         label41.setText("Aktifkan Tarif Per Cara Bayar di Operasi : ");
+        label41.setLabelFor(YesNo7);
         label41.setName("label41"); // NOI18N
         label41.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label41);
@@ -288,6 +295,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo8.setBounds(540, 40, 100, 23);
 
         label42.setText("Aktifkan Tarif Per Kelas di Operasi : ");
+        label42.setLabelFor(YesNo11);
         label42.setName("label42"); // NOI18N
         label42.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label42);
@@ -305,6 +313,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo9.setBounds(540, 70, 100, 23);
 
         label43.setText("Aktifkan Tarif Per Kelas di Radiologi : ");
+        label43.setLabelFor(YesNo10);
         label43.setName("label43"); // NOI18N
         label43.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label43);
@@ -322,6 +331,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo10.setBounds(540, 100, 100, 23);
 
         label44.setText("Aktifkan Tarif Per Kelas di Laborat : ");
+        label44.setLabelFor(YesNo9);
         label44.setName("label44"); // NOI18N
         label44.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label44);
@@ -339,12 +349,14 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo11.setBounds(540, 130, 100, 23);
 
         label45.setText("Aktifkan Tarif Per Kelas di Ranap : ");
+        label45.setLabelFor(YesNo8);
         label45.setName("label45"); // NOI18N
         label45.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label45);
         label45.setBounds(325, 40, 215, 23);
 
         label46.setText("Aktifkan Per Cara Bayar di Resep Dokter : ");
+        label46.setLabelFor(YesNo12);
         label46.setName("label46"); // NOI18N
         label46.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label46);

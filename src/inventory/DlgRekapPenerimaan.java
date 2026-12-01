@@ -230,6 +230,7 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -332,6 +333,7 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label17);
@@ -363,6 +365,7 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         btnBarang.setBounds(734, 10, 28, 23);
 
         label11.setText("Tgl.Datang :");
+        label11.setLabelFor(TglBeli1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label11);
@@ -409,12 +412,14 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label16.setText("Supplier :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
         label16.setBounds(325, 10, 80, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label13);
@@ -471,6 +476,7 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         btnPetugas.setBounds(734, 40, 28, 23);
 
         label14.setText("Ind. Farmasi :");
+        label14.setLabelFor(KdIF);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -502,6 +508,7 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         btnIF.setBounds(734, 70, 28, 23);
 
         label24.setText("Jenis :");
+        label24.setLabelFor(kdJenis);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(label24);
@@ -558,12 +565,14 @@ public class DlgRekapPenerimaan extends javax.swing.JDialog {
         kdkategori.setBounds(74, 40, 53, 23);
 
         label25.setText("Kategori :");
+        label25.setLabelFor(kdkategori);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(label25);
         label25.setBounds(0, 40, 70, 23);
 
         label26.setText("Golongan :");
+        label26.setLabelFor(kdgolongan);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(68, 23));
         FormInput.add(label26);

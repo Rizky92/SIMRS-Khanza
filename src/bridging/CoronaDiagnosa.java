@@ -338,6 +338,7 @@ public class CoronaDiagnosa extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label17.setText("Pasien Teridentifikasi Corona :");
+        label17.setLabelFor(norm);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label17);
@@ -397,6 +398,7 @@ public class CoronaDiagnosa extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Kode ICD X :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(98, 23));
         panelisi1.add(label10);
@@ -476,6 +478,7 @@ public class CoronaDiagnosa extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel19.setText("Tgl.Masuk :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(jLabel19);
@@ -503,6 +506,7 @@ public class CoronaDiagnosa extends javax.swing.JDialog {
         panelisi4.add(DTPCari2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari2);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label9);

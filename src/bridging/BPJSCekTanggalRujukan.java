@@ -411,6 +411,7 @@ public final class BPJSCekTanggalRujukan extends javax.swing.JDialog {
         panelGlass5.add(Tanggal);
 
         jLabel12.setText("Status SEP :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass5.add(jLabel12);

@@ -472,6 +472,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -499,6 +500,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -586,6 +588,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -615,6 +618,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         TPasien.setBounds(336, 10, 285, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -624,6 +628,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -682,6 +687,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -747,6 +753,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         RokokDihisab.setBounds(610, 90, 90, 23);
 
         jLabel92.setText("Skor :");
+        jLabel92.setLabelFor(NilaiRokokDihisab);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(700, 90, 40, 23);
@@ -787,6 +794,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         MenyalakanRokok.setBounds(555, 120, 145, 23);
 
         jLabel69.setText("Skor :");
+        jLabel69.setLabelFor(NilaiMenyalakanRokok);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(700, 120, 40, 23);
@@ -826,6 +834,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         TidakRela.setBounds(500, 150, 200, 23);
 
         jLabel97.setText("Skor :");
+        jLabel97.setLabelFor(NilaiTidakRela);
         jLabel97.setName("jLabel97"); // NOI18N
         FormInput.add(jLabel97);
         jLabel97.setBounds(700, 150, 40, 23);
@@ -865,6 +874,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         JamPertama.setBounds(610, 180, 90, 23);
 
         jLabel109.setText("Skor :");
+        jLabel109.setLabelFor(NilaiJamPertama);
         jLabel109.setName("jLabel109"); // NOI18N
         FormInput.add(jLabel109);
         jLabel109.setBounds(700, 180, 40, 23);
@@ -910,6 +920,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         RasaIngin.setBounds(610, 210, 90, 23);
 
         jLabel112.setText("Skor :");
+        jLabel112.setLabelFor(NilaiRasaIngin);
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
         jLabel112.setBounds(700, 210, 40, 23);
@@ -955,6 +966,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         SakitBerat.setBounds(610, 240, 90, 23);
 
         jLabel116.setText("Skor :");
+        jLabel116.setLabelFor(NilaiSakitBerat);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(700, 240, 40, 23);
@@ -996,6 +1008,7 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
         Kesimpulan.setBounds(112, 290, 500, 23);
 
         jLabel73.setText("Total Skor :");
+        jLabel73.setLabelFor(TotalNilai);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(670, 290, 70, 23);

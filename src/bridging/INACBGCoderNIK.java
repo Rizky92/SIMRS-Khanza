@@ -286,6 +286,7 @@ public class INACBGCoderNIK extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -356,6 +357,7 @@ public class INACBGCoderNIK extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Coder NIK :");
+        jLabel4.setLabelFor(CoderNIK);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 42, 72, 23);
@@ -391,6 +393,7 @@ public class INACBGCoderNIK extends javax.swing.JDialog {
         NIK.setBounds(76, 12, 140, 23);
 
         jLabel3.setText("Petugas :");
+        jLabel3.setLabelFor(NIK);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 12, 72, 23);

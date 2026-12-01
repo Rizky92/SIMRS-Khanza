@@ -624,6 +624,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -660,6 +661,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         BtnDokter.setBounds(494, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -675,11 +677,13 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         Jk.setBounds(74, 40, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
@@ -692,6 +696,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglAsuhan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -751,6 +756,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel22.setText("Tensi Darah");
+        jLabel22.setLabelFor(TD);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(12, 80, 70, 23);
@@ -814,6 +820,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel25.setBounds(0, 80, 78, 23);
 
         jLabel18.setText("Nadi :");
+        jLabel18.setLabelFor(Nadi);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(236, 80, 40, 23);
@@ -835,6 +842,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel20.setBounds(343, 80, 50, 23);
 
         jLabel26.setText("Premedikasi :");
+        jLabel26.setLabelFor(Premedikasi);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(230, 300, 80, 23);
@@ -856,6 +864,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel27.setBounds(520, 80, 50, 23);
 
         jLabel28.setText("Suhu :");
+        jLabel28.setLabelFor(Suhu);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(601, 80, 40, 23);
@@ -1004,6 +1013,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel130.setBounds(44, 300, 60, 23);
 
         jLabel32.setText("RR :");
+        jLabel32.setLabelFor(RR);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(413, 80, 40, 23);
@@ -1077,6 +1087,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel135.setBounds(0, 380, 148, 23);
 
         jLabel136.setText("Oro/Nasopharing No :");
+        jLabel136.setLabelFor(NasopharingNo);
         jLabel136.setName("jLabel136"); // NOI18N
         FormInput.add(jLabel136);
         jLabel136.setBounds(390, 380, 130, 23);
@@ -1113,6 +1124,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel34.setBounds(74, 410, 80, 23);
 
         jLabel138.setText("ETT Fiksasi :");
+        jLabel138.setLabelFor(ETTFiksasi);
         jLabel138.setName("jLabel138"); // NOI18N
         FormInput.add(jLabel138);
         jLabel138.setBounds(481, 410, 80, 23);
@@ -1134,6 +1146,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel36.setBounds(708, 410, 30, 23);
 
         jLabel139.setText("ETT Jenis :");
+        jLabel139.setLabelFor(ETTJenis);
         jLabel139.setName("jLabel139"); // NOI18N
         FormInput.add(jLabel139);
         jLabel139.setBounds(265, 410, 70, 23);
@@ -1164,6 +1177,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         LMANo.setBounds(122, 440, 250, 23);
 
         jLabel141.setText("LMA Jenis :");
+        jLabel141.setLabelFor(LMAJenis);
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(370, 440, 100, 23);
@@ -1207,6 +1221,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
 
         jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel39.setText("Bronchoscopi Fiberoptik");
+        jLabel39.setLabelFor(BronchoscopiFiberoptik);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(74, 500, 130, 23);
@@ -1296,6 +1311,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel147.setBounds(74, 610, 90, 23);
 
         jLabel149.setText("Oral :");
+        jLabel149.setLabelFor(IntubasiOral);
         jLabel149.setName("jLabel149"); // NOI18N
         FormInput.add(jLabel149);
         jLabel149.setBounds(313, 610, 60, 23);
@@ -1311,6 +1327,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         IntubasiOral.setBounds(377, 610, 85, 23);
 
         jLabel150.setText("Tracheostomi :");
+        jLabel150.setLabelFor(IntubasiTracheostomi);
         jLabel150.setName("jLabel150"); // NOI18N
         FormInput.add(jLabel150);
         jLabel150.setBounds(545, 610, 90, 23);
@@ -1455,6 +1472,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         TeknikRegionalJenisJarum.setBounds(554, 830, 170, 23);
 
         jLabel46.setText("Jenis Jarum / No :");
+        jLabel46.setLabelFor(TeknikRegionalJenisJarum);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(450, 830, 100, 23);
@@ -1481,6 +1499,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         jLabel161.setBounds(74, 860, 90, 23);
 
         jLabel160.setText("Kateter Fiksasi :");
+        jLabel160.setLabelFor(TeknikRegionalKateterFiksasi);
         jLabel160.setName("jLabel160"); // NOI18N
         FormInput.add(jLabel160);
         jLabel160.setBounds(210, 860, 116, 23);
@@ -1614,6 +1633,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -1641,6 +1661,7 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

@@ -402,6 +402,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Surat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -429,6 +430,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -493,6 +495,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         NoSurat.setBounds(104, 40, 136, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 100, 23);
@@ -561,6 +564,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         jLabel16.setBounds(427, 40, 27, 23);
 
         jLabel18.setText("Lama Sakit :");
+        jLabel18.setLabelFor(LamaSakit);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(556, 40, 70, 23);
@@ -584,16 +588,19 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         TglLahir.setBounds(420, 70, 90, 23);
 
         jLabel13.setText("Tanggal Lahir :");
+        jLabel13.setLabelFor(TglLahir);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(326, 70, 90, 23);
 
         jLabel5.setText("Nomor Surat :");
+        jLabel5.setLabelFor(NoSurat);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 100, 23);
 
         jLabel8.setText("Hubungan Dengan Pasien :");
+        jLabel8.setLabelFor(cmbHubungan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(451, 100, 155, 23);
@@ -608,6 +615,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         NamaPihak2.setBounds(104, 70, 220, 23);
 
         jLabel9.setText("J.K. :");
+        jLabel9.setLabelFor(cmbJk);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 100, 100, 23);
@@ -623,11 +631,13 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         cmbJk.setBounds(104, 100, 110, 23);
 
         jLabel10.setText("Nama Pihak Ke 2 :");
+        jLabel10.setLabelFor(NamaPihak2);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 70, 100, 23);
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(AlamatPj);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 130, 100, 23);
@@ -643,6 +653,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         cmbHubungan.setBounds(610, 100, 110, 23);
 
         jLabel12.setText("Pekerjaan :");
+        jLabel12.setLabelFor(cmbPekerjaan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(219, 100, 77, 23);
@@ -657,6 +668,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         AlamatPj.setBounds(104, 130, 280, 23);
 
         jLabel14.setText("Instansi :");
+        jLabel14.setLabelFor(Instansi);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(386, 130, 70, 23);
@@ -671,6 +683,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         Instansi.setBounds(460, 130, 260, 23);
 
         jLabel15.setText("Dari Tanggal :");
+        jLabel15.setLabelFor(TanggalAwal);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(250, 40, 80, 23);
@@ -704,6 +717,7 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
         cmbPekerjaan.setBounds(300, 100, 145, 23);
 
         jLabel44.setText("Umur :");
+        jLabel44.setLabelFor(TUmurTh);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(514, 70, 50, 23);

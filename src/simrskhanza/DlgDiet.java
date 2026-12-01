@@ -257,6 +257,7 @@ public class DlgDiet extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -327,11 +328,13 @@ public class DlgDiet extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Kode Diet :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(2, 12, 75, 23);
 
         jLabel4.setText("Nama Diet :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(176, 12, 110, 23);

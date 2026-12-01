@@ -166,6 +166,7 @@ public final class ApotekBPJSRiwayatPelayananResepSMC extends javax.swing.JDialo
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 9));
 
         label2.setText("Jenis Obat :");
+        label2.setLabelFor(JenisObat);
         label2.setToolTipText("");
         label2.setName("label2"); // NOI18N
         panelGlass6.add(label2);
@@ -178,6 +179,7 @@ public final class ApotekBPJSRiwayatPelayananResepSMC extends javax.swing.JDialo
         panelGlass6.add(JenisObat);
 
         label1.setText("Berdasarkan :");
+        label1.setLabelFor(JenisTgl);
         label1.setToolTipText("");
         label1.setName("label1"); // NOI18N
         panelGlass6.add(label1);

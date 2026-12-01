@@ -164,6 +164,7 @@ public class IPSRSNilaiPenerimaanVendorNonMedisPerBulan extends javax.swing.JDia
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi1.add(label11);
@@ -173,6 +174,7 @@ public class IPSRSNilaiPenerimaanVendorNonMedisPerBulan extends javax.swing.JDia
         panelisi1.add(ThnCari);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -267,6 +269,7 @@ public class IPSRSNilaiPenerimaanVendorNonMedisPerBulan extends javax.swing.JDia
         panelisi4.setLayout(null);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label17);
@@ -302,6 +305,7 @@ public class IPSRSNilaiPenerimaanVendorNonMedisPerBulan extends javax.swing.JDia
         btnBarang.setBounds(734, 10, 28, 23);
 
         label24.setText("Jenis :");
+        label24.setLabelFor(kdjenis);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(48, 23));
         panelisi4.add(label24);

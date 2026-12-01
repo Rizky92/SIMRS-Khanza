@@ -159,6 +159,7 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("No.Template :");
+        label12.setLabelFor(Kd);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -224,12 +225,14 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
         DiagnosisPostOp.setBounds(484, 40, 202, 23);
 
         label19.setText("Diagnosis Post-operatif :");
+        label19.setLabelFor(DiagnosisPostOp);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label19);
         label19.setBounds(340, 40, 140, 23);
 
         jLabel9.setText("Dikirim PA :");
+        jLabel9.setLabelFor(DikirimPA);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(482, 70, 110, 23);
@@ -253,6 +256,7 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
         label20.setBounds(16, 40, 140, 23);
 
         label13.setText("Nama Operasi :");
+        label13.setLabelFor(NamaOperasi);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label13);
@@ -338,6 +342,7 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(label9);

@@ -222,6 +222,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(62, 23));
         panelisi1.add(label10);
@@ -352,6 +353,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Waktu Diterima :");
+        label11.setLabelFor(Tanggal1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(label11);
@@ -383,6 +385,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi4.add(Tanggal2);
 
         label17.setText("Pelanggan :");
+        label17.setLabelFor(NamaPelanggan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -424,6 +427,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label13.setText("Diterima Oleh :");
+        label13.setLabelFor(NamaPetugas);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(84, 23));
         panelisi3.add(label13);
@@ -446,6 +450,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi3.add(btnPetugas);
 
         label7.setText("Sampel :");
+        label7.setLabelFor(NamaSampel);
         label7.setName("label7"); // NOI18N
         label7.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label7);
@@ -468,6 +473,7 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
         panelisi3.add(btnSampel);
 
         label15.setText("Nomor :");
+        label15.setLabelFor(NoPermintaan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi3.add(label15);

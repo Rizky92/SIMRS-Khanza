@@ -407,6 +407,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -434,6 +435,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -489,6 +491,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("CVL :");
+        jLabel3.setLabelFor(CVL);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(447, 45, 40, 23);
@@ -518,6 +521,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         ETT.setBounds(400, 45, 40, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 71, 23);
@@ -555,6 +559,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Tanggal.setBounds(75, 40, 100, 23);
 
         jLabel12.setText("ETT :");
+        jLabel12.setLabelFor(ETT);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(362, 45, 35, 23);
@@ -570,6 +575,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         jLabel13.setText("Deku :");
+        jLabel13.setLabelFor(Deku);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 70, 71, 23);
@@ -585,6 +591,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Deku.setBounds(75, 70, 100, 23);
 
         jLabel5.setText("IVL :");
+        jLabel5.setLabelFor(IVL);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(537, 45, 40, 23);
@@ -599,6 +606,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         IVL.setBounds(580, 45, 40, 23);
 
         jLabel9.setText("UC :");
+        jLabel9.setLabelFor(UC);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(627, 45, 50, 23);
@@ -613,6 +621,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         UC.setBounds(680, 45, 40, 23);
 
         jLabel10.setText("VAP :");
+        jLabel10.setLabelFor(VAP);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(362, 80, 35, 23);
@@ -627,6 +636,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         VAP.setBounds(400, 80, 40, 23);
 
         jLabel11.setText("IAD :");
+        jLabel11.setLabelFor(IAD);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(447, 80, 40, 23);
@@ -641,6 +651,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         IAD.setBounds(490, 80, 40, 23);
 
         jLabel14.setText("Pleb :");
+        jLabel14.setLabelFor(PLEB);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(537, 80, 40, 23);
@@ -655,6 +666,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         PLEB.setBounds(580, 80, 40, 23);
 
         jLabel15.setText("ISK :");
+        jLabel15.setLabelFor(ISK);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(627, 80, 50, 23);
@@ -669,6 +681,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         ISK.setBounds(680, 80, 40, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -681,6 +694,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         jLabel17.setBounds(230, 40, 130, 23);
 
         jLabel18.setText("Sputum :");
+        jLabel18.setLabelFor(Sputum);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 100, 71, 23);
@@ -704,6 +718,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Urine.setBounds(75, 160, 240, 23);
 
         jLabel20.setText("Urine :");
+        jLabel20.setLabelFor(Urine);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 160, 71, 23);
@@ -718,6 +733,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Antibiotik.setBounds(490, 145, 230, 23);
 
         jLabel22.setText("Antibiotik :");
+        jLabel22.setLabelFor(Antibiotik);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(416, 145, 71, 23);
@@ -732,11 +748,13 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Darah.setBounds(75, 130, 240, 23);
 
         jLabel23.setText("Darah :");
+        jLabel23.setLabelFor(Darah);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 130, 71, 23);
 
         jLabel24.setText("ILO :");
+        jLabel24.setLabelFor(ILO);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(362, 110, 35, 23);
@@ -760,11 +778,13 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         HAP.setBounds(490, 110, 40, 23);
 
         jLabel25.setText("HAP :");
+        jLabel25.setLabelFor(HAP);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(447, 110, 40, 23);
 
         jLabel26.setText("Tinea :");
+        jLabel26.setLabelFor(Tania);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(537, 110, 40, 23);
@@ -779,6 +799,7 @@ public final class DlgDataHAIs extends javax.swing.JDialog {
         Tania.setBounds(580, 110, 40, 23);
 
         jLabel27.setText("Scabies :");
+        jLabel27.setLabelFor(Scabies);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(627, 110, 50, 23);

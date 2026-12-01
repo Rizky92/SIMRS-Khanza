@@ -439,6 +439,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tgl.Masuk :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(63, 23));
         panelGlass7.add(jLabel15);
@@ -464,6 +465,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         panelGlass7.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass7.add(jLabel6);
@@ -558,6 +560,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         NamaPasien.setBounds(321, 10, 497, 23);
 
         jLabel7.setText("No.Rawat :");
+        jLabel7.setLabelFor(NoRawat);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(0, 10, 72, 23);
@@ -604,6 +607,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         RiwayatSakitSebelumnya.setBounds(320, 230, 350, 23);
 
         jLabel9.setText("NIK :");
+        jLabel9.setLabelFor(NIK);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 72, 23);
@@ -614,6 +618,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         NIK.setBounds(76, 40, 141, 23);
 
         jLabel11.setText("No.Telp/HP :");
+        jLabel11.setLabelFor(NoHP);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(220, 40, 72, 23);
@@ -624,6 +629,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         NoHP.setBounds(296, 40, 110, 23);
 
         jLabel13.setText("Pekerjaan :");
+        jLabel13.setLabelFor(Pekerjaan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(408, 40, 70, 23);
@@ -639,11 +645,13 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         TglLahir.setBounds(728, 40, 90, 23);
 
         jLabel14.setText("Tgl.Lahir :");
+        jLabel14.setLabelFor(TglLahir);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(644, 40, 80, 23);
 
         jLabel16.setText("Alamat :");
+        jLabel16.setLabelFor(Alamat);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 70, 72, 23);
@@ -654,6 +662,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         Alamat.setBounds(76, 70, 557, 23);
 
         jLabel18.setText("Tgl.Skrining :");
+        jLabel18.setLabelFor(TglSkrining);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(644, 70, 80, 23);
@@ -1003,6 +1012,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         B2e.setBounds(733, 530, 85, 23);
 
         jLabel49.setText("Kesimpulan :");
+        jLabel49.setLabelFor(Kesimpulan);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(0, 560, 77, 23);
@@ -1033,11 +1043,13 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         TindakLanjut.setBounds(307, 560, 110, 23);
 
         jLabel50.setText("Tindak Lanjut :");
+        jLabel50.setLabelFor(TindakLanjut);
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
         jLabel50.setBounds(218, 560, 85, 23);
 
         jLabel51.setText("Petugas :");
+        jLabel51.setLabelFor(KdPetugas);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(411, 560, 70, 23);
@@ -1088,6 +1100,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         scrollPane5.setBounds(81, 590, 300, 110);
 
         jLabel44.setText("Hasil Lab :");
+        jLabel44.setLabelFor(HasilLaborat);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(0, 590, 77, 23);
@@ -1106,6 +1119,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
         scrollPane6.setBounds(518, 590, 300, 110);
 
         jLabel52.setText("Hasil Radiologi :");
+        jLabel52.setLabelFor(HasilRadiologi);
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
         jLabel52.setBounds(394, 590, 120, 23);

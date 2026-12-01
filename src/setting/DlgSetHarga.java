@@ -516,6 +516,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel5.setText("Harga obat yang digunakan :");
+        jLabel5.setLabelFor(cmbPengaturan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass8.add(jLabel5);
         jLabel5.setBounds(0, 12, 155, 23);
@@ -532,6 +533,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         cmbPengaturan.setBounds(159, 12, 115, 23);
 
         jLabel6.setText("Asal harga jual obat :");
+        jLabel6.setLabelFor(cmbHargaDasar);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass8.add(jLabel6);
         jLabel6.setBounds(270, 12, 120, 23);
@@ -548,6 +550,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         cmbHargaDasar.setBounds(394, 12, 120, 23);
 
         jLabel7.setText("Sertakan PPN Pembelian :");
+        jLabel7.setLabelFor(cmbPPN);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass8.add(jLabel7);
         jLabel7.setBounds(525, 12, 130, 23);
@@ -577,6 +580,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label44.setText("Keuntungan di Rawat Inap Kelas VIP(%) :");
+        label44.setLabelFor(ranapvipumum);
         label44.setName("label44"); // NOI18N
         label44.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi3.add(label44);
@@ -603,6 +607,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvipumum.setBounds(553, 10, 50, 23);
 
         label45.setText("Keuntungan di Rawat Inap Kelas VVIP(%) :");
+        label45.setLabelFor(ranapvvipumum);
         label45.setName("label45"); // NOI18N
         label45.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label45);
@@ -629,6 +634,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvvipumum.setBounds(553, 40, 50, 23);
 
         label46.setText("Keuntungan Jika Beli dari Apotek Lain(%) :");
+        label46.setLabelFor(beliluarumum);
         label46.setName("label46"); // NOI18N
         label46.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label46);
@@ -655,6 +661,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         beliluarumum.setBounds(553, 70, 50, 23);
 
         label47.setText("Keuntungan di Penjualan Bebas(%) :");
+        label47.setLabelFor(jualbebasumum);
         label47.setName("label47"); // NOI18N
         label47.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label47);
@@ -701,12 +708,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         karyawanumum.setBounds(553, 130, 50, 23);
 
         label48.setText("Keuntungan Jika Pasien/Pembeli Karyawan(%) :");
+        label48.setLabelFor(karyawanumum);
         label48.setName("label48"); // NOI18N
         label48.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label48);
         label48.setBounds(299, 130, 250, 23);
 
         label49.setText("Keuntungan di Rawat Jalan(%) :");
+        label49.setLabelFor(ralanumum);
         label49.setName("label49"); // NOI18N
         label49.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi3.add(label49);
@@ -753,12 +762,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk1umum.setBounds(233, 40, 50, 23);
 
         label50.setText("Keuntungan di Rawat Inap Kelas 1(%) :");
+        label50.setLabelFor(ranapk1umum);
         label50.setName("label50"); // NOI18N
         label50.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label50);
         label50.setBounds(0, 40, 229, 23);
 
         label51.setText("Keuntungan di Rawat Inap Kelas 2(%) :");
+        label51.setLabelFor(ranapk2umum);
         label51.setName("label51"); // NOI18N
         label51.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label51);
@@ -805,12 +816,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk3umum.setBounds(233, 100, 50, 23);
 
         label52.setText("Keuntungan di Rawat Inap Kelas 3(%) :");
+        label52.setLabelFor(ranapk3umum);
         label52.setName("label52"); // NOI18N
         label52.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label52);
         label52.setBounds(0, 100, 229, 23);
 
         label53.setText("Keuntungan di Rawat Inap Kelas Utama(%) :");
+        label53.setLabelFor(ranaputamaumum);
         label53.setName("label53"); // NOI18N
         label53.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi3.add(label53);
@@ -872,6 +885,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelisi2.setLayout(null);
 
         label35.setText("Keuntungan di Rawat Inap Kelas VIP(%) :");
+        label35.setLabelFor(ranapvip);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label35);
@@ -898,6 +912,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvip.setBounds(553, 10, 50, 23);
 
         label34.setText("Keuntungan di Rawat Inap Kelas VVIP(%) :");
+        label34.setLabelFor(ranapvvip);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label34);
@@ -924,6 +939,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvvip.setBounds(553, 40, 50, 23);
 
         label36.setText("Keuntungan Jika Beli dari Apotek Lain(%) :");
+        label36.setLabelFor(beliluar);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label36);
@@ -950,6 +966,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         beliluar.setBounds(553, 70, 50, 23);
 
         label38.setText("Keuntungan di Penjualan Bebas(%) :");
+        label38.setLabelFor(jualbebas);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label38);
@@ -996,12 +1013,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         karyawan.setBounds(553, 130, 50, 23);
 
         label39.setText("Keuntungan Jika Pasien/Pembeli Karyawan(%) :");
+        label39.setLabelFor(karyawan);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label39);
         label39.setBounds(299, 130, 250, 23);
 
         label37.setText("Keuntungan di Rawat Jalan(%) :");
+        label37.setLabelFor(ralan);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi2.add(label37);
@@ -1048,12 +1067,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk1.setBounds(233, 40, 50, 23);
 
         label40.setText("Keuntungan di Rawat Inap Kelas 1(%) :");
+        label40.setLabelFor(ranapk1);
         label40.setName("label40"); // NOI18N
         label40.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label40);
         label40.setBounds(0, 40, 229, 23);
 
         label41.setText("Keuntungan di Rawat Inap Kelas 2(%) :");
+        label41.setLabelFor(ranapk2);
         label41.setName("label41"); // NOI18N
         label41.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label41);
@@ -1100,12 +1121,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk3.setBounds(233, 100, 50, 23);
 
         label42.setText("Keuntungan di Rawat Inap Kelas 3(%) :");
+        label42.setLabelFor(ranapk3);
         label42.setName("label42"); // NOI18N
         label42.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label42);
         label42.setBounds(0, 100, 229, 23);
 
         label43.setText("Keuntungan di Rawat Inap Kelas Utama(%) :");
+        label43.setLabelFor(ranaputama);
         label43.setName("label43"); // NOI18N
         label43.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi2.add(label43);
@@ -1132,6 +1155,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranaputama.setBounds(233, 130, 50, 23);
 
         label20.setText("Jenis Barang :");
+        label20.setLabelFor(kdjns);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi2.add(label20);
@@ -1195,6 +1219,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi5.add(label9);
@@ -1267,6 +1292,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label54.setText("Keuntungan di Rawat Inap Kelas VIP(%) :");
+        label54.setLabelFor(ranapvipperbarang);
         label54.setName("label54"); // NOI18N
         label54.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi4.add(label54);
@@ -1293,6 +1319,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvipperbarang.setBounds(553, 10, 50, 23);
 
         label55.setText("Keuntungan di Rawat Inap Kelas VVIP(%) :");
+        label55.setLabelFor(ranapvvipperbarang);
         label55.setName("label55"); // NOI18N
         label55.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label55);
@@ -1319,6 +1346,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapvvipperbarang.setBounds(553, 40, 50, 23);
 
         label56.setText("Keuntungan Jika Beli dari Apotek Lain(%) :");
+        label56.setLabelFor(beliluarperbarang);
         label56.setName("label56"); // NOI18N
         label56.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label56);
@@ -1345,6 +1373,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         beliluarperbarang.setBounds(553, 70, 50, 23);
 
         label57.setText("Keuntungan di Penjualan Bebas(%) :");
+        label57.setLabelFor(jualbebasperbarang);
         label57.setName("label57"); // NOI18N
         label57.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label57);
@@ -1391,12 +1420,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         karyawanperbarang.setBounds(553, 130, 50, 23);
 
         label58.setText("Keuntungan Jika Pasien/Pembeli Karyawan(%) :");
+        label58.setLabelFor(karyawanperbarang);
         label58.setName("label58"); // NOI18N
         label58.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label58);
         label58.setBounds(299, 130, 250, 23);
 
         label59.setText("Keuntungan di Rawat Jalan(%) :");
+        label59.setLabelFor(ralanperbarang);
         label59.setName("label59"); // NOI18N
         label59.setPreferredSize(new java.awt.Dimension(82, 23));
         panelisi4.add(label59);
@@ -1443,12 +1474,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk1perbarang.setBounds(233, 40, 50, 23);
 
         label60.setText("Keuntungan di Rawat Inap Kelas 1(%) :");
+        label60.setLabelFor(ranapk1perbarang);
         label60.setName("label60"); // NOI18N
         label60.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label60);
         label60.setBounds(0, 40, 229, 23);
 
         label61.setText("Keuntungan di Rawat Inap Kelas 2(%) :");
+        label61.setLabelFor(ranapk2perbarang);
         label61.setName("label61"); // NOI18N
         label61.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label61);
@@ -1495,12 +1528,14 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranapk3perbarang.setBounds(233, 100, 50, 23);
 
         label62.setText("Keuntungan di Rawat Inap Kelas 3(%) :");
+        label62.setLabelFor(ranapk3perbarang);
         label62.setName("label62"); // NOI18N
         label62.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label62);
         label62.setBounds(0, 100, 229, 23);
 
         label63.setText("Keuntungan di Rawat Inap Kelas Utama(%) :");
+        label63.setLabelFor(ranaputamaperbarang);
         label63.setName("label63"); // NOI18N
         label63.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label63);
@@ -1527,6 +1562,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         ranaputamaperbarang.setBounds(233, 130, 50, 23);
 
         label21.setText("Barang/BHP/Alkes :");
+        label21.setLabelFor(kdbarang);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label21);
@@ -1590,6 +1626,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         panelisi6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Key Word :");
+        label11.setLabelFor(TCari1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi6.add(label11);

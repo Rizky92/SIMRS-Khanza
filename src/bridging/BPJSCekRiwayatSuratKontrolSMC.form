@@ -150,6 +150,9 @@
             <Component class="widget.Label" name="jLabel18">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Tanggal"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="JenisTgl"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel18" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[40, 23]"/>
@@ -215,6 +218,9 @@
             <Component class="widget.Label" name="jLabel16">
               <Properties>
                 <Property name="text" type="java.lang.String" value="No.Kartu :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="NoKartu"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel16" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[55, 23]"/>

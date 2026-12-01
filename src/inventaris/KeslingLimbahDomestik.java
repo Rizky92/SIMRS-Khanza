@@ -332,6 +332,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -359,6 +360,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -414,6 +416,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Jumlah(Kg) :");
+        jLabel3.setLabelFor(Jumlah);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 77, 23);
@@ -428,6 +431,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         Jumlah.setBounds(81, 40, 70, 23);
 
         jLabel8.setText("Tgl.Masuk :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(506, 10, 80, 23);
@@ -446,11 +450,13 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         TanggalAngkut.setBounds(290, 40, 135, 23);
 
         jLabel12.setText("Tgl.Pengangkutan :");
+        jLabel12.setLabelFor(TanggalAngkut);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(166, 40, 120, 23);
 
         jLabel5.setText("Petugas :");
+        jLabel5.setLabelFor(KdPetugas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 77, 23);
@@ -488,6 +494,7 @@ public final class KeslingLimbahDomestik extends javax.swing.JDialog {
         NmPetugas.setBounds(204, 10, 268, 23);
 
         jLabel15.setText(" Keterangan :");
+        jLabel15.setLabelFor(Keterangan);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(441, 40, 90, 23);

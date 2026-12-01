@@ -234,6 +234,7 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass5.add(label17);
@@ -248,6 +249,7 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
         panelGlass5.add(TCari);
 
         label19.setText("User :");
+        label19.setLabelFor(User);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass5.add(label19);
@@ -345,6 +347,7 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal Bayar :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass6.add(label11);
@@ -355,6 +358,7 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
         panelGlass6.add(Tgl1);
 
         jLabel9.setText("Shift :");
+        jLabel9.setLabelFor(CmbStatus);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass6.add(jLabel9);
@@ -365,6 +369,7 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
         panelGlass6.add(CmbStatus);
 
         label18.setText("Modal Awal :");
+        label18.setLabelFor(ModalAwal);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(130, 23));
         panelGlass6.add(label18);

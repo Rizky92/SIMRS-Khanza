@@ -526,6 +526,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -562,6 +563,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         BtnDokter.setBounds(484, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -584,6 +586,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -618,6 +621,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         KirimanDari.setBounds(88, 80, 255, 23);
 
         jLabel32.setText("Diagnosa Klinis :");
+        jLabel32.setLabelFor(DiagnosaKlinis);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(360, 80, 90, 23);
@@ -697,6 +701,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         jLabel33.setBounds(16, 110, 150, 23);
 
         jLabel34.setText("Dinding Posterior :");
+        jLabel34.setLabelFor(DindingPosterior);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(0, 130, 134, 23);
@@ -712,6 +717,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         DindingPosterior.setBounds(138, 130, 260, 23);
 
         jLabel35.setText("Arkus Faring :");
+        jLabel35.setLabelFor(ArkusFaring);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(0, 160, 134, 23);
@@ -747,11 +753,13 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         Tonsil.setBounds(464, 160, 260, 23);
 
         jLabel36.setText("Uvula :");
+        jLabel36.setLabelFor(Uvula);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(400, 130, 60, 23);
 
         jLabel37.setText("Tonsil :");
+        jLabel37.setLabelFor(Tonsil);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(400, 160, 60, 23);
@@ -763,6 +771,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         jLabel38.setBounds(16, 190, 150, 23);
 
         jLabel39.setText("Tonsil Lingual :");
+        jLabel39.setLabelFor(TonsilLingual);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(0, 210, 134, 23);
@@ -778,6 +787,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         TonsilLingual.setBounds(138, 210, 250, 23);
 
         jLabel40.setText("Valekula :");
+        jLabel40.setLabelFor(Valekula);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(400, 210, 70, 23);
@@ -793,6 +803,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         Valekula.setBounds(474, 210, 250, 23);
 
         jLabel41.setText("Sinus Piriformis :");
+        jLabel41.setLabelFor(SinusPiriformis);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(0, 240, 134, 23);
@@ -808,6 +819,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         SinusPiriformis.setBounds(138, 240, 250, 23);
 
         jLabel42.setText("Epiglotis :");
+        jLabel42.setLabelFor(Epiglitos);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(400, 240, 70, 23);
@@ -823,6 +835,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         Epiglitos.setBounds(474, 240, 250, 23);
 
         jLabel43.setText("Plika Ventrikularis :");
+        jLabel43.setLabelFor(PlikaVentrikulais);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(0, 270, 134, 23);
@@ -838,6 +851,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         PlikaVentrikulais.setBounds(138, 270, 250, 23);
 
         jLabel45.setText("Arytenoid :");
+        jLabel45.setLabelFor(Arytenoid);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(400, 270, 70, 23);
@@ -853,6 +867,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         Arytenoid.setBounds(474, 270, 250, 23);
 
         jLabel46.setText("Rima Vocalis :");
+        jLabel46.setLabelFor(RimaVocalis);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(0, 300, 134, 23);
@@ -868,6 +883,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         RimaVocalis.setBounds(138, 300, 250, 23);
 
         jLabel48.setText("Pita Suara :");
+        jLabel48.setLabelFor(PitaSuara);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(400, 300, 70, 23);
@@ -883,6 +899,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         PitaSuara.setBounds(474, 300, 250, 23);
 
         jLabel49.setText("Lain-lain :");
+        jLabel49.setLabelFor(Lainlain);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(0, 330, 134, 23);
@@ -933,6 +950,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -960,6 +978,7 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

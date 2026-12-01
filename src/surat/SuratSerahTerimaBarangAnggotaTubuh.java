@@ -437,6 +437,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Persetujuan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(92, 23));
         panelGlass9.add(jLabel19);
@@ -464,6 +465,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -519,6 +521,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -557,6 +560,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         NamaPJ.setBounds(104, 90, 190, 23);
 
         jLabel9.setText("Hubungan Dengan Pasien :");
+        jLabel9.setLabelFor(Hubungan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(265, 120, 148, 23);
@@ -572,11 +576,13 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         Hubungan.setBounds(417, 120, 110, 23);
 
         jLabel10.setText("Nama :");
+        jLabel10.setLabelFor(NamaPJ);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 90, 100, 23);
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(AlamatPj);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(310, 90, 55, 23);
@@ -601,6 +607,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         AlamatPj.setBounds(369, 90, 364, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -610,6 +617,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(170, 40, 55, 23);
@@ -642,6 +650,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         BtnPetugas.setBounds(483, 40, 28, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -667,6 +676,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         jLabel14.setBounds(16, 70, 130, 23);
 
         jLabel3.setText("No. Pernyataan :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(520, 40, 90, 23);
@@ -681,6 +691,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         NoSurat.setBounds(614, 40, 119, 23);
 
         jLabel15.setText("No.KTP/SIM :");
+        jLabel15.setLabelFor(NoKTP);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 120, 100, 23);
@@ -704,16 +715,19 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         NoTelp.setBounds(593, 120, 140, 23);
 
         jLabel20.setText("No.Telp :");
+        jLabel20.setLabelFor(NoTelp);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(529, 120, 60, 23);
 
         jLabel24.setText("Jenis :");
+        jLabel24.setLabelFor(JenisBarang);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 170, 100, 23);
 
         jLabel25.setText("Jumlah :");
+        jLabel25.setLabelFor(Jumlah);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(230, 170, 60, 23);
@@ -728,6 +742,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         Jumlah.setBounds(294, 170, 153, 23);
 
         jLabel26.setText("Uraian :");
+        jLabel26.setLabelFor(Uraian);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 200, 100, 23);
@@ -748,6 +763,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         jLabel28.setBounds(16, 150, 130, 23);
 
         jLabel29.setText("Wadah/Label :");
+        jLabel29.setLabelFor(Wadah);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(446, 170, 90, 23);
@@ -771,6 +787,7 @@ public final class SuratSerahTerimaBarangAnggotaTubuh extends javax.swing.JDialo
         Kondisi.setBounds(463, 200, 270, 23);
 
         jLabel30.setText("Kondisi :");
+        jLabel30.setLabelFor(Kondisi);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(399, 200, 60, 23);

@@ -164,6 +164,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Dokter :");
+        jLabel16.setLabelFor(Dokter);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass6.add(jLabel16);
@@ -236,6 +237,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tanggal Pelayanan :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass7.add(jLabel15);
@@ -253,6 +255,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
         panelGlass7.add(DTPCari1);
 
         jLabel14.setText("Spesialis/Subspesialis  :");
+        jLabel14.setLabelFor(KdSep);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(125, 23));
         panelGlass7.add(jLabel14);

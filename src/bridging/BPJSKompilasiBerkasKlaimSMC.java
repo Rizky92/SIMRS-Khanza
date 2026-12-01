@@ -704,6 +704,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label19.setText("Jenis Bayar :");
+        label19.setLabelFor(kodePJ);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass8.add(label19);
@@ -742,6 +743,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass8.add(BtnPenjamin);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass8.add(jLabel6);
@@ -858,6 +860,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel19.setText("Tgl. SEP :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass10.add(jLabel19);
@@ -885,6 +888,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(DTPCari2);
 
         jLabel8.setText("Status Rawat :");
+        jLabel8.setLabelFor(CmbStatusRawat);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass10.add(jLabel8);
@@ -897,6 +901,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(CmbStatusRawat);
 
         jLabel11.setText("Status Klaim :");
+        jLabel11.setLabelFor(CmbStatusKirim);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass10.add(jLabel11);

@@ -145,6 +145,7 @@ public final class BPJSCekReferensiKelasRawat extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Kelas Rawat :");
+        jLabel16.setLabelFor(Poli);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(75, 23));
         panelGlass6.add(jLabel16);

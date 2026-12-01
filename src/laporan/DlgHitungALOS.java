@@ -282,6 +282,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(53, 23));
         panelGlass5.add(label11);
@@ -303,6 +304,7 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
         panelGlass5.add(Tgl2);
 
         jLabel17.setText("Ruang :");
+        jLabel17.setLabelFor(Kamar);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(jLabel17);

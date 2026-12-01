@@ -281,6 +281,7 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Limit Data :");
+        jLabel6.setLabelFor(LimitData);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel6);
@@ -291,6 +292,7 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
         panelGlass6.add(LimitData);
 
         jLabel17.setText("Query :");
+        jLabel17.setLabelFor(TParameter);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass6.add(jLabel17);
@@ -305,6 +307,7 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
         panelGlass6.add(TParameter);
 
         jLabel16.setText("Filter :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass6.add(jLabel16);

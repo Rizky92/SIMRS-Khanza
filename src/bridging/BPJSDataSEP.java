@@ -1622,6 +1622,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 12, 90, 23);
@@ -1646,6 +1647,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         TNoRM.setBounds(247, 12, 110, 23);
 
         jLabel5.setText("No.Kartu :");
+        jLabel5.setLabelFor(NoKartu);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 72, 90, 23);
@@ -1658,6 +1660,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NoKartu.setBounds(93, 72, 152, 23);
 
         jLabel20.setText("Tgl.SEP :");
+        jLabel20.setLabelFor(TanggalSEP);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel20);
@@ -1678,6 +1681,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         TanggalSEP.setBounds(255, 102, 95, 23);
 
         jLabel22.setText("Tgl.Rujuk :");
+        jLabel22.setLabelFor(TanggalRujuk);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel22);
@@ -1698,6 +1702,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         TanggalRujuk.setBounds(93, 102, 95, 23);
 
         jLabel23.setText("No.Rujukan :");
+        jLabel23.setLabelFor(NoRujukan);
         jLabel23.setName("jLabel23"); // NOI18N
         jLabel23.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel23);
@@ -1713,6 +1718,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NoRujukan.setBounds(517, 72, 150, 23);
 
         jLabel9.setText("PPK Pelayanan :");
+        jLabel9.setLabelFor(KdPPK);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 282, 90, 23);
@@ -1747,6 +1753,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnPPKRujukan.setBounds(352, 162, 28, 23);
 
         jLabel10.setText("PPK Rujukan :");
+        jLabel10.setLabelFor(KdPpkRujukan);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 162, 90, 23);
@@ -1764,6 +1771,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NmPpkRujukan.setBounds(170, 162, 180, 23);
 
         jLabel11.setText("Diagnosa Awal :");
+        jLabel11.setLabelFor(KdPenyakit);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 192, 90, 23);
@@ -1827,16 +1835,19 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         KdPoli.setBounds(93, 222, 75, 23);
 
         LabelPoli.setText("Poli Tujuan :");
+        LabelPoli.setLabelFor(KdPoli);
         LabelPoli.setName("LabelPoli"); // NOI18N
         FormInput.add(LabelPoli);
         LabelPoli.setBounds(0, 222, 90, 23);
 
         jLabel13.setText("Jns.Pelayanan :");
+        jLabel13.setLabelFor(JenisPelayanan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 312, 90, 23);
 
         jLabel14.setText("Catatan :");
+        jLabel14.setLabelFor(Catatan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 432, 90, 23);
@@ -1867,6 +1878,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         JenisPelayanan.setBounds(93, 312, 100, 23);
 
         LabelKelas.setText("Kelas :");
+        LabelKelas.setLabelFor(Kelas);
         LabelKelas.setName("LabelKelas"); // NOI18N
         FormInput.add(LabelKelas);
         LabelKelas.setBounds(207, 312, 40, 23);
@@ -1883,6 +1895,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Kelas.setBounds(250, 312, 100, 23);
 
         jLabel16.setText("Laka Lantas :");
+        jLabel16.setLabelFor(LakaLantas);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(380, 132, 87, 23);
@@ -1903,6 +1916,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         LakaLantas.setBounds(470, 132, 127, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 42, 90, 23);
@@ -1914,6 +1928,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         TglLahir.setBounds(93, 42, 80, 23);
 
         jLabel18.setText("J.K.:");
+        jLabel18.setLabelFor(JK);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(414, 42, 40, 23);
@@ -1925,6 +1940,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         JK.setBounds(457, 42, 40, 23);
 
         jLabel24.setText("Peserta :");
+        jLabel24.setLabelFor(JenisPeserta);
         jLabel24.setName("jLabel24"); // NOI18N
         jLabel24.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel24);
@@ -1937,6 +1953,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         JenisPeserta.setBounds(241, 42, 173, 23);
 
         jLabel25.setText("Status :");
+        jLabel25.setLabelFor(Status);
         jLabel25.setName("jLabel25"); // NOI18N
         jLabel25.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel25);
@@ -1949,6 +1966,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Status.setBounds(304, 72, 130, 23);
 
         jLabel27.setText("Asal Rujukan :");
+        jLabel27.setLabelFor(AsalRujukan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(497, 42, 90, 23);
@@ -1964,6 +1982,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         AsalRujukan.setBounds(590, 42, 137, 23);
 
         jLabel15.setText("Eksekutif :");
+        jLabel15.setLabelFor(Eksekutif);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 402, 90, 23);
@@ -1979,6 +1998,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Eksekutif.setBounds(93, 402, 100, 23);
 
         LabelKelas1.setText("COB :");
+        LabelKelas1.setLabelFor(COB);
         LabelKelas1.setName("LabelKelas1"); // NOI18N
         FormInput.add(LabelKelas1);
         LabelKelas1.setBounds(207, 402, 40, 23);
@@ -1994,6 +2014,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         COB.setBounds(250, 402, 100, 23);
 
         jLabel29.setText("No.Telp :");
+        jLabel29.setLabelFor(NoTelp);
         jLabel29.setName("jLabel29"); // NOI18N
         jLabel29.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel29);
@@ -2019,11 +2040,13 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Katarak.setBounds(470, 102, 95, 23);
 
         jLabel37.setText("Katarak :");
+        jLabel37.setLabelFor(Katarak);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(380, 102, 87, 23);
 
         jLabel38.setText("Tgl :");
+        jLabel38.setLabelFor(TanggalKKL);
         jLabel38.setName("jLabel38"); // NOI18N
         jLabel38.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel38);
@@ -2045,6 +2068,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         TanggalKKL.setBounds(637, 132, 90, 23);
 
         jLabel39.setText("No.SKDP/SPRI :");
+        jLabel39.setLabelFor(NoSKDP);
         jLabel39.setName("jLabel39"); // NOI18N
         jLabel39.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel39);
@@ -2072,6 +2096,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnSPRI.setBounds(352, 132, 28, 23);
 
         LabelPoli2.setText("Dokter DPJP :");
+        LabelPoli2.setLabelFor(KdDPJP);
         LabelPoli2.setName("LabelPoli2"); // NOI18N
         FormInput.add(LabelPoli2);
         LabelPoli2.setBounds(0, 252, 90, 23);
@@ -2106,6 +2131,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnDPJP.setBounds(352, 252, 28, 23);
 
         jLabel36.setText("Keterangan :");
+        jLabel36.setLabelFor(Keterangan);
         jLabel36.setName("jLabel36"); // NOI18N
         jLabel36.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel36);
@@ -2121,6 +2147,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Keterangan.setBounds(470, 162, 115, 23);
 
         jLabel40.setText("Suplesi :");
+        jLabel40.setLabelFor(Suplesi);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(380, 192, 87, 23);
@@ -2145,12 +2172,14 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         NoSEPSuplesi.setBounds(632, 192, 65, 23);
 
         jLabel41.setText("SEP Suplesi :");
+        jLabel41.setLabelFor(NoSEPSuplesi);
         jLabel41.setName("jLabel41"); // NOI18N
         jLabel41.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel41);
         jLabel41.setBounds(561, 192, 68, 23);
 
         LabelPoli3.setText("Propinsi KLL :");
+        LabelPoli3.setLabelFor(KdPropinsi);
         LabelPoli3.setName("LabelPoli3"); // NOI18N
         FormInput.add(LabelPoli3);
         LabelPoli3.setBounds(380, 222, 87, 23);
@@ -2185,6 +2214,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnPropinsi.setBounds(699, 222, 28, 23);
 
         LabelPoli4.setText("Kabupaten KLL :");
+        LabelPoli4.setLabelFor(KdKabupaten);
         LabelPoli4.setName("LabelPoli4"); // NOI18N
         FormInput.add(LabelPoli4);
         LabelPoli4.setBounds(380, 252, 87, 23);
@@ -2219,6 +2249,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnKabupaten.setBounds(699, 252, 28, 23);
 
         LabelPoli5.setText("Kecamatan KLL :");
+        LabelPoli5.setLabelFor(KdKecamatan);
         LabelPoli5.setName("LabelPoli5"); // NOI18N
         FormInput.add(LabelPoli5);
         LabelPoli5.setBounds(380, 282, 87, 23);
@@ -2304,6 +2335,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Pembiayaan.setBounds(197, 342, 154, 23);
 
         jLabel17.setText("P.J. Naik Kelas :");
+        jLabel17.setLabelFor(PenanggungJawab);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 372, 90, 23);
@@ -2315,6 +2347,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         PenanggungJawab.setBounds(93, 372, 258, 23);
 
         jLabel42.setText("Tujuan Kunjungan :");
+        jLabel42.setLabelFor(TujuanKunjungan);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(357, 312, 110, 23);
@@ -2346,16 +2379,19 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         FlagProsedur.setBounds(470, 342, 257, 23);
 
         jLabel28.setText("Naik Kelas :");
+        jLabel28.setLabelFor(NaikKelas);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(0, 342, 90, 23);
 
         jLabel43.setText("Flag Prosedur :");
+        jLabel43.setLabelFor(FlagProsedur);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(357, 342, 110, 23);
 
         jLabel44.setText("Penunjang :");
+        jLabel44.setLabelFor(Penunjang);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(357, 372, 110, 23);
@@ -2372,6 +2408,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         Penunjang.setBounds(470, 372, 257, 23);
 
         jLabel45.setText("Asesmen Pelayanan :");
+        jLabel45.setLabelFor(AsesmenPoli);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(357, 402, 110, 23);
@@ -2387,6 +2424,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         AsesmenPoli.setBounds(470, 402, 257, 23);
 
         LabelPoli6.setText("DPJP Layanan :");
+        LabelPoli6.setLabelFor(KdDPJPLayanan);
         LabelPoli6.setName("LabelPoli6"); // NOI18N
         FormInput.add(LabelPoli6);
         LabelPoli6.setBounds(357, 430, 110, 23);
@@ -2450,6 +2488,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         btnSuplesi.setBounds(699, 192, 28, 23);
 
         jLabel55.setText("No.LP :");
+        jLabel55.setLabelFor(NoLP);
         jLabel55.setName("jLabel55"); // NOI18N
         jLabel55.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(jLabel55);
@@ -2503,6 +2542,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. SEP :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -2530,6 +2570,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -2608,6 +2649,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel51.setText("Tgl. SEP :");
+        jLabel51.setLabelFor(DTPCariInternal);
         jLabel51.setName("jLabel51"); // NOI18N
         jLabel51.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass10.add(jLabel51);
@@ -2635,6 +2677,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         panelGlass10.add(DTPCariInternal2);
 
         jLabel53.setText("Key Word :");
+        jLabel53.setLabelFor(TCariInternal);
         jLabel53.setName("jLabel53"); // NOI18N
         jLabel53.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel53);

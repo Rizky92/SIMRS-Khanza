@@ -314,6 +314,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Rekening :");
+        label17.setLabelFor(kdrek);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -363,6 +364,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         tipe.setBounds(74, 40, 70, 23);
 
         label22.setText("Saldo Awal :");
+        label22.setLabelFor(saldoawal);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label22);
@@ -375,6 +377,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         saldoawal.setBounds(370, 40, 116, 23);
 
         label25.setText("Kredit : Rp.");
+        label25.setLabelFor(kredit);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label25);
@@ -392,6 +395,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         kredit.setBounds(650, 40, 117, 23);
 
         label23.setText("Balance :");
+        label23.setLabelFor(balance);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label23);
@@ -404,6 +408,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         balance.setBounds(211, 40, 70, 23);
 
         label26.setText("Debet : Rp.");
+        label26.setLabelFor(debet);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label26);
@@ -428,6 +433,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         jSeparator3.setBounds(0, 70, 767, 1);
 
         label24.setText("Tipe :");
+        label24.setLabelFor(tipe);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label24);
@@ -449,6 +455,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Jurnal :");
+        label15.setLabelFor(NoJur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -465,6 +472,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         NoJur.setBounds(79, 10, 130, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglJurnal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -486,12 +494,14 @@ public class DlgJurnal extends javax.swing.JDialog {
         TglJurnal.setBounds(299, 10, 135, 23);
 
         label16.setText("Keterangan :");
+        label16.setLabelFor(Ktg);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(450, 10, 70, 23);
 
         label32.setText("Jenis Jurnal :");
+        label32.setLabelFor(Jenis);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi3.add(label32);
@@ -509,6 +519,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         Jenis.setBounds(299, 40, 135, 23);
 
         label18.setText("No.Bukti :");
+        label18.setLabelFor(NoBukti);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);

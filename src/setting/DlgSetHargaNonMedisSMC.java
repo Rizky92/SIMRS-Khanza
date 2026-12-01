@@ -101,6 +101,7 @@ public class DlgSetHargaNonMedisSMC extends javax.swing.JDialog {
         panelGlass5.setLayout(null);
 
         jLabel3.setText("Harga Dasar :");
+        jLabel3.setLabelFor(HargaDasar);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass5.add(jLabel3);
         jLabel3.setBounds(0, 10, 140, 23);
@@ -117,6 +118,7 @@ public class DlgSetHargaNonMedisSMC extends javax.swing.JDialog {
         HargaDasar.setBounds(143, 10, 110, 23);
 
         jLabel4.setText("Sertakan PPN Pembelian :");
+        jLabel4.setLabelFor(PPN);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass5.add(jLabel4);
         jLabel4.setBounds(0, 40, 140, 23);

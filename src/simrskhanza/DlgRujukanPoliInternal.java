@@ -104,6 +104,7 @@ public class DlgRujukanPoliInternal extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel13.setText("Dr Dituju :");
+        jLabel13.setLabelFor(kddokter);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 42, 70, 23);
@@ -163,11 +164,13 @@ public class DlgRujukanPoliInternal extends javax.swing.JDialog {
         kdpoli.setBounds(450, 42, 66, 23);
 
         jLabel19.setText("Unit :");
+        jLabel19.setLabelFor(kdpoli);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(370, 42, 77, 23);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 70, 23);

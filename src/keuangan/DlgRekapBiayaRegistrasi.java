@@ -165,6 +165,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass5.add(label11);
@@ -193,6 +194,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
         panelGlass5.add(jLabel12);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass5.add(label17);
@@ -325,6 +327,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label19.setText("Unit/Poli :");
+        label19.setLabelFor(nmpoli);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label19);
@@ -355,6 +358,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
         BtnSeek2.setBounds(242, 10, 28, 23);
 
         label20.setText("Cara Bayar :");
+        label20.setLabelFor(nmpenjab);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label20);
@@ -385,6 +389,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
         BtnSeek3.setBounds(820, 10, 28, 23);
 
         label21.setText("Dokter :");
+        label21.setLabelFor(nmdokter);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label21);

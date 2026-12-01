@@ -559,6 +559,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass8.add(label11);
@@ -590,6 +591,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass8.add(Tgl2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(112, 23));
         panelGlass8.add(label10);
@@ -768,6 +770,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel14.setText("Dokter :");
+        jLabel14.setLabelFor(CrDokter);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel14);
@@ -790,6 +793,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass9.add(BtnSeek3);
 
         jLabel16.setText("Unit/Poli :");
+        jLabel16.setLabelFor(CrPoli);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel16);
@@ -896,6 +900,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Dokter :");
+        jLabel15.setLabelFor(CrDokter2);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass10.add(jLabel15);
@@ -918,6 +923,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass10.add(BtnSeek5);
 
         jLabel17.setText("Ruang :");
+        jLabel17.setLabelFor(Kamar);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(54, 23));
         panelGlass10.add(jLabel17);
@@ -940,6 +946,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         panelGlass10.add(BtnSeek6);
 
         jLabel18.setText("Status :");
+        jLabel18.setLabelFor(cmbStatus);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass10.add(jLabel18);

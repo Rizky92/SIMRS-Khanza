@@ -255,6 +255,7 @@ public class PCarePesertaKegiatanKelompok extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(DTPCari1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass8.add(label11);
@@ -286,6 +287,7 @@ public class PCarePesertaKegiatanKelompok extends javax.swing.JDialog {
         panelGlass8.add(DTPCari2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass8.add(label10);

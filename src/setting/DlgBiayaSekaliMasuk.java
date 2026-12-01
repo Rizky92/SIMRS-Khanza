@@ -268,6 +268,7 @@ public class DlgBiayaSekaliMasuk extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -338,11 +339,13 @@ public class DlgBiayaSekaliMasuk extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Nama Biaya :");
+        jLabel3.setLabelFor(NmBiaya);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 42, 82, 23);
 
         jLabel4.setText("Tarif Harian :");
+        jLabel4.setLabelFor(BiayaHarian);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(296, 42, 100, 23);
@@ -366,6 +369,7 @@ public class DlgBiayaSekaliMasuk extends javax.swing.JDialog {
         BiayaHarian.setBounds(400, 42, 120, 23);
 
         jLabel12.setText("Kamar :");
+        jLabel12.setLabelFor(kdkamar);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass7.add(jLabel12);
         jLabel12.setBounds(0, 12, 82, 23);

@@ -202,11 +202,13 @@ public class DlgSetAksesEditSementara extends javax.swing.JDialog {
         panelGlass5.setLayout(null);
 
         jLabel3.setText("Akun :");
+        jLabel3.setLabelFor(TUser);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass5.add(jLabel3);
         jLabel3.setBounds(0, 12, 48, 23);
 
         jLabel4.setText("Akses Edit Sampai :");
+        jLabel4.setLabelFor(DTPTgl1);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass5.add(jLabel4);
         jLabel4.setBounds(0, 42, 110, 23);
@@ -267,6 +269,7 @@ public class DlgSetAksesEditSementara extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         jLabel6.setRequestFocusEnabled(false);

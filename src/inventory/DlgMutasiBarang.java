@@ -293,6 +293,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(77, 23));
         panelisi1.add(label10);
@@ -388,6 +389,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label17.setText("Dari :");
+        label17.setLabelFor(kddari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label17);
@@ -454,6 +456,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         kdke.setBounds(49, 40, 90, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi3.add(label32);
@@ -479,12 +482,14 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         Keterangan.setBounds(532, 40, 190, 23);
 
         label39.setText("Keterangan :");
+        label39.setLabelFor(Keterangan);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi3.add(label39);
         label39.setBounds(458, 40, 70, 23);
 
         label18.setText("Ke :");
+        label18.setLabelFor(kdke);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label18);

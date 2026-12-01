@@ -480,6 +480,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel39.setText("Status Kirim :");
+        jLabel39.setLabelFor(CmbStatus);
         jLabel39.setName("jLabel39"); // NOI18N
         jLabel39.setPreferredSize(new java.awt.Dimension(75, 23));
         panelGlass8.add(jLabel39);
@@ -564,6 +565,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Tgl.SEP :");
+        jLabel15.setLabelFor(DTPCari1);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(51, 23));
         panelGlass9.add(jLabel15);
@@ -589,6 +591,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel40.setText("Jenis :");
+        jLabel40.setLabelFor(CmbJenis);
         jLabel40.setName("jLabel40"); // NOI18N
         jLabel40.setPreferredSize(new java.awt.Dimension(44, 23));
         panelGlass9.add(jLabel40);
@@ -599,6 +602,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
         panelGlass9.add(CmbJenis);
 
         jLabel16.setText("Key Word :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel16);

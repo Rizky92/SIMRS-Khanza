@@ -164,6 +164,7 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass5.add(label11);
@@ -185,6 +186,7 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
         panelGlass5.add(Tgl2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(label10);

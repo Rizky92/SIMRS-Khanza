@@ -149,6 +149,7 @@ public final class ICareRiwayatPerawatanFKTP extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("NIK/No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass6.add(jLabel16);
@@ -163,6 +164,7 @@ public final class ICareRiwayatPerawatanFKTP extends javax.swing.JDialog {
         panelGlass6.add(NoKartu);
 
         LabelPoli6.setText("Kode Dokter :");
+        LabelPoli6.setLabelFor(KdDPJPLayanan);
         LabelPoli6.setName("LabelPoli6"); // NOI18N
         LabelPoli6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass6.add(LabelPoli6);

@@ -264,6 +264,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label21.setText("Asal Stok :");
+        label21.setLabelFor(nmgudang);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label21);
@@ -286,6 +287,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         panelisi3.add(BtnGudang);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
@@ -364,6 +366,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         panelisi3.add(BtnSimpan);
 
         label12.setText("Tarif :");
+        label12.setLabelFor(Jeniskelas);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(40, 23));
         panelisi3.add(label12);

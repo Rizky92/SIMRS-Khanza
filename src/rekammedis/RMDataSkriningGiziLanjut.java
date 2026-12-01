@@ -457,6 +457,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -484,6 +485,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -546,6 +548,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -593,6 +596,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -638,6 +642,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -675,6 +680,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel24.setText("Alergi :");
+        jLabel24.setLabelFor(Alergi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(430, 70, 75, 23);
@@ -689,6 +695,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         Alergi.setBounds(509, 70, 280, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -698,6 +705,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("BB :");
+        jLabel12.setLabelFor(BB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 75, 23);
@@ -719,6 +727,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         jLabel13.setBounds(142, 70, 30, 23);
 
         jLabel15.setText("TB :");
+        jLabel15.setLabelFor(TB);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(158, 70, 40, 23);
@@ -741,6 +750,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1.  Skor IMT /z Score");
+        jLabel14.setLabelFor(cmbSkor1);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(79, 100, 335, 23);
@@ -762,6 +772,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("2.  Skor kehilangan BB  yang tidak direncanakan  3-6 bulan terakhir");
+        jLabel17.setLabelFor(cmbSkor2);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(79, 130, 335, 23);
@@ -789,11 +800,13 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         Skor1.setBounds(745, 100, 44, 23);
 
         jLabel20.setText("Skor :");
+        jLabel20.setLabelFor(Skor1);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(681, 100, 60, 23);
 
         jLabel22.setText("Skor :");
+        jLabel22.setLabelFor(Skor2);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(681, 130, 60, 23);
@@ -807,6 +820,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("3.  Skor efek penyakit akut");
+        jLabel23.setLabelFor(cmbSkor3);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(79, 160, 335, 23);
@@ -827,6 +841,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         cmbSkor3.setBounds(420, 160, 260, 23);
 
         jLabel26.setText("Skor :");
+        jLabel26.setLabelFor(Skor3);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(681, 160, 60, 23);
@@ -839,6 +854,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         Skor3.setBounds(745, 160, 44, 23);
 
         jLabel27.setText("Total Skor :");
+        jLabel27.setLabelFor(TotalSkor);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 190, 75, 23);
@@ -862,6 +878,7 @@ public final class RMDataSkriningGiziLanjut extends javax.swing.JDialog {
         jLabel28.setBounds(0, 100, 75, 23);
 
         jLabel29.setText("IMT :");
+        jLabel29.setLabelFor(IMT);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(290, 70, 42, 23);

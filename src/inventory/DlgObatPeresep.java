@@ -165,6 +165,7 @@ public class DlgObatPeresep extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label21.setText("Poli/Unit :");
+        label21.setLabelFor(NmPoli);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label21);
@@ -192,6 +193,7 @@ public class DlgObatPeresep extends javax.swing.JDialog {
         panelisi4.add(BtnSeek4);
 
         label17.setText("Dokter :");
+        label17.setLabelFor(NmDokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi4.add(label17);
@@ -219,6 +221,7 @@ public class DlgObatPeresep extends javax.swing.JDialog {
         panelisi4.add(BtnDokter);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(nmpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label19);
@@ -252,6 +255,7 @@ public class DlgObatPeresep extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Resep :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label11);

@@ -156,6 +156,7 @@ public class DlgKadaluarsaBatch extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label1.setText("Kadaluarsa :");
+        label1.setLabelFor(tanggal1);
         label1.setName("label1"); // NOI18N
         label1.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi1.add(label1);
@@ -177,6 +178,7 @@ public class DlgKadaluarsaBatch extends javax.swing.JDialog {
         panelisi1.add(tanggal2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(69, 23));
         panelisi1.add(label10);

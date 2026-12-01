@@ -8292,6 +8292,9 @@
                 <Component class="widget.Label" name="jLabel21">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Kamar :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="BangsalCari"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel21" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[50, 23]"/>
@@ -8329,6 +8332,9 @@
                 <Component class="widget.Label" name="jLabel6">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Key Word :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="TCari"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[70, 23]"/>
@@ -8618,6 +8624,9 @@
             <Component class="widget.Label" name="jLabel5">
               <Properties>
                 <Property name="text" type="java.lang.String" value="No. Rawat :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="TNoRwCari"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel5" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[68, 23]"/>
@@ -8657,6 +8666,9 @@
             <Component class="widget.Label" name="jLabel37">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Stts.Bayar :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="cmbStatusBayar"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel37" noResource="true"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[90, 23]"/>

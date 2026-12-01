@@ -659,6 +659,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -725,6 +726,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Organisasi :");
+        jLabel4.setLabelFor(KodeDepartemen);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(170, 40, 74, 23);
@@ -757,6 +759,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         btnDepartemenRS.setBounds(705, 40, 28, 23);
 
         jLabel5.setText("Unit RS :");
+        jLabel5.setLabelFor(KodePoli);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 59, 23);
@@ -803,11 +806,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         Longitude.setBounds(430, 10, 120, 23);
 
         jLabel8.setText("Longitude :");
+        jLabel8.setLabelFor(Longitude);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(357, 10, 69, 23);
 
         jLabel9.setText("Latitude :");
+        jLabel9.setLabelFor(Latitude);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(549, 10, 60, 23);
@@ -822,6 +827,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         Latitude.setBounds(613, 10, 120, 23);
 
         jLabel10.setText("Altitude :");
+        jLabel10.setLabelFor(Altitude);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 40, 59, 23);
@@ -868,6 +874,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput1.setLayout(null);
 
         jLabel11.setText("Organisasi :");
+        jLabel11.setLabelFor(KodeDepartemenKamar);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput1.add(jLabel11);
         jLabel11.setBounds(170, 40, 74, 23);
@@ -900,6 +907,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         btnDepartemenKamar.setBounds(705, 40, 28, 23);
 
         jLabel12.setText("Kamar :");
+        jLabel12.setLabelFor(KodeKamar);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput1.add(jLabel12);
         jLabel12.setBounds(0, 10, 59, 23);
@@ -946,11 +954,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeKamar.setBounds(430, 10, 120, 23);
 
         jLabel13.setText("Longitude :");
+        jLabel13.setLabelFor(LongitudeKamar);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput1.add(jLabel13);
         jLabel13.setBounds(357, 10, 69, 23);
 
         jLabel14.setText("Latitude :");
+        jLabel14.setLabelFor(LatitudeKamar);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput1.add(jLabel14);
         jLabel14.setBounds(549, 10, 60, 23);
@@ -965,6 +975,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeKamar.setBounds(613, 10, 120, 23);
 
         jLabel15.setText("Altitude :");
+        jLabel15.setLabelFor(AltitudeKamar);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput1.add(jLabel15);
         jLabel15.setBounds(0, 40, 59, 23);
@@ -1011,6 +1022,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput2.setLayout(null);
 
         jLabel16.setText("Organisasi :");
+        jLabel16.setLabelFor(KodeDepartemenRuangOK);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput2.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
@@ -1057,11 +1069,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeRuangOK.setBounds(79, 10, 165, 23);
 
         jLabel18.setText("Longitude :");
+        jLabel18.setLabelFor(LongitudeRuangOK);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput2.add(jLabel18);
         jLabel18.setBounds(0, 10, 75, 23);
 
         jLabel19.setText("Latitude :");
+        jLabel19.setLabelFor(LatitudeRuangOK);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput2.add(jLabel19);
         jLabel19.setBounds(261, 10, 60, 23);
@@ -1076,6 +1090,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeRuangOK.setBounds(325, 10, 165, 23);
 
         jLabel20.setText("Altitude :");
+        jLabel20.setLabelFor(AltitudeRuangOK);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput2.add(jLabel20);
         jLabel20.setBounds(505, 10, 59, 23);
@@ -1122,6 +1137,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput3.setLayout(null);
 
         jLabel17.setText("Organisasi :");
+        jLabel17.setLabelFor(KodeDepartemenRuangLabPK);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput3.add(jLabel17);
         jLabel17.setBounds(0, 40, 75, 23);
@@ -1168,11 +1184,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeRuangLabPK.setBounds(79, 10, 165, 23);
 
         jLabel21.setText("Longitude :");
+        jLabel21.setLabelFor(LongitudeRuangLabPK);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput3.add(jLabel21);
         jLabel21.setBounds(0, 10, 75, 23);
 
         jLabel22.setText("Latitude :");
+        jLabel22.setLabelFor(LatitudeRuangLabPK);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput3.add(jLabel22);
         jLabel22.setBounds(261, 10, 60, 23);
@@ -1187,6 +1205,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeRuangLabPK.setBounds(325, 10, 165, 23);
 
         jLabel23.setText("Altitude :");
+        jLabel23.setLabelFor(AltitudeRuangLabPK);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput3.add(jLabel23);
         jLabel23.setBounds(505, 10, 59, 23);
@@ -1233,6 +1252,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput4.setLayout(null);
 
         jLabel24.setText("Organisasi :");
+        jLabel24.setLabelFor(KodeDepartemenRuangLabPA);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput4.add(jLabel24);
         jLabel24.setBounds(0, 40, 75, 23);
@@ -1279,11 +1299,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeRuangLabPA.setBounds(79, 10, 165, 23);
 
         jLabel25.setText("Longitude :");
+        jLabel25.setLabelFor(LongitudeRuangLabPA);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput4.add(jLabel25);
         jLabel25.setBounds(0, 10, 75, 23);
 
         jLabel26.setText("Latitude :");
+        jLabel26.setLabelFor(LatitudeRuangLabPA);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput4.add(jLabel26);
         jLabel26.setBounds(261, 10, 60, 23);
@@ -1298,6 +1320,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeRuangLabPA.setBounds(325, 10, 165, 23);
 
         jLabel27.setText("Altitude :");
+        jLabel27.setLabelFor(AltitudeRuangLabPA);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput4.add(jLabel27);
         jLabel27.setBounds(505, 10, 59, 23);
@@ -1344,6 +1367,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput5.setLayout(null);
 
         jLabel28.setText("Organisasi :");
+        jLabel28.setLabelFor(KodeDepartemenRuangLabMB);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput5.add(jLabel28);
         jLabel28.setBounds(0, 40, 75, 23);
@@ -1390,11 +1414,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeRuangLabMB.setBounds(79, 10, 165, 23);
 
         jLabel29.setText("Longitude :");
+        jLabel29.setLabelFor(LongitudeRuangLabMB);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput5.add(jLabel29);
         jLabel29.setBounds(0, 10, 75, 23);
 
         jLabel30.setText("Latitude :");
+        jLabel30.setLabelFor(LatitudeRuangLabMB);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput5.add(jLabel30);
         jLabel30.setBounds(261, 10, 60, 23);
@@ -1409,6 +1435,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeRuangLabMB.setBounds(325, 10, 165, 23);
 
         jLabel31.setText("Altitude :");
+        jLabel31.setLabelFor(AltitudeRuangLabMB);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput5.add(jLabel31);
         jLabel31.setBounds(505, 10, 59, 23);
@@ -1455,6 +1482,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput6.setLayout(null);
 
         jLabel32.setText("Organisasi :");
+        jLabel32.setLabelFor(KodeDepartemenRuangRadiologi);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput6.add(jLabel32);
         jLabel32.setBounds(0, 40, 75, 23);
@@ -1501,11 +1529,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeRuangRadiologi.setBounds(79, 10, 165, 23);
 
         jLabel33.setText("Longitude :");
+        jLabel33.setLabelFor(LongitudeRuangRadiologi);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput6.add(jLabel33);
         jLabel33.setBounds(0, 10, 75, 23);
 
         jLabel34.setText("Latitude :");
+        jLabel34.setLabelFor(LatitudeRuangRadiologi);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput6.add(jLabel34);
         jLabel34.setBounds(261, 10, 60, 23);
@@ -1520,6 +1550,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeRuangRadiologi.setBounds(325, 10, 165, 23);
 
         jLabel35.setText("Altitude :");
+        jLabel35.setLabelFor(AltitudeRuangRadiologi);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput6.add(jLabel35);
         jLabel35.setBounds(505, 10, 59, 23);
@@ -1566,6 +1597,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         FormInput7.setLayout(null);
 
         jLabel36.setText("Organisasi :");
+        jLabel36.setLabelFor(KodeDepartemenFarmasi);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput7.add(jLabel36);
         jLabel36.setBounds(170, 40, 74, 23);
@@ -1598,6 +1630,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         btnDepartemenFarmasi.setBounds(705, 40, 28, 23);
 
         jLabel37.setText("Farmasi :");
+        jLabel37.setLabelFor(KodeFarmasi);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput7.add(jLabel37);
         jLabel37.setBounds(0, 10, 59, 23);
@@ -1644,11 +1677,13 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LongitudeFarmasi.setBounds(430, 10, 120, 23);
 
         jLabel38.setText("Longitude :");
+        jLabel38.setLabelFor(LongitudeFarmasi);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput7.add(jLabel38);
         jLabel38.setBounds(357, 10, 69, 23);
 
         jLabel39.setText("Latitude :");
+        jLabel39.setLabelFor(LatitudeFarmasi);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput7.add(jLabel39);
         jLabel39.setBounds(549, 10, 60, 23);
@@ -1663,6 +1698,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         LatitudeFarmasi.setBounds(613, 10, 120, 23);
 
         jLabel40.setText("Altitude :");
+        jLabel40.setLabelFor(AltitudeFarmasi);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput7.add(jLabel40);
         jLabel40.setBounds(0, 40, 59, 23);

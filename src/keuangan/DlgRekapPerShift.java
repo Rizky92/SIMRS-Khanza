@@ -249,6 +249,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label12.setText("Tgl.Rekap :");
+        label12.setLabelFor(Tgl1);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass5.add(label12);
@@ -259,6 +260,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         panelGlass5.add(Tgl1);
 
         jLabel9.setText("Shift :");
+        jLabel9.setLabelFor(CmbStatus);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(jLabel9);

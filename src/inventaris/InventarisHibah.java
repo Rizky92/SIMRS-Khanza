@@ -257,6 +257,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label10);
@@ -354,6 +355,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Hibah :");
+        label15.setLabelFor(NoFaktur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -370,6 +372,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         NoFaktur.setBounds(79, 10, 130, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglBeli);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -386,6 +389,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         TglBeli.setBounds(269, 10, 90, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -398,6 +402,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         kdsup.setBounds(469, 10, 80, 23);
 
         label16.setText("Asal Hibah :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -448,6 +453,7 @@ public class InventarisHibah extends javax.swing.JDialog {
         btnPetugas.setBounds(764, 40, 28, 23);
 
         jLabel11.setText("Akun Jenis :");
+        jLabel11.setLabelFor(AkunAset);
         jLabel11.setName("jLabel11"); // NOI18N
         panelisi3.add(jLabel11);
         jLabel11.setBounds(0, 40, 75, 23);

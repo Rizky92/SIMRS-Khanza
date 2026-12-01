@@ -467,6 +467,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label19.setText("Lokasi :");
+        label19.setLabelFor(NmGudang);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi1.add(label19);
@@ -489,6 +490,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         panelisi1.add(btnBarang1);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(69, 23));
         panelisi1.add(label10);
@@ -584,6 +586,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label11.setText("Tgl.Transaksi :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(80, 23));
         panelisi4.add(label11);
@@ -609,6 +612,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         Tgl2.setBounds(257, 10, 110, 23);
 
         label20.setText("Jenis :");
+        label20.setLabelFor(nmjns);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(40, 23));
         panelisi4.add(label20);
@@ -635,6 +639,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         BtnJenis.setBounds(730, 10, 28, 23);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(nmkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label22);
@@ -660,6 +665,7 @@ public class DlgSirkulasiBarang6 extends javax.swing.JDialog {
         BtnKategori.setBounds(338, 40, 28, 23);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(nmgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label23);

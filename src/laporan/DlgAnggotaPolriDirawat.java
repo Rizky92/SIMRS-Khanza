@@ -184,6 +184,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(label11);
@@ -205,6 +206,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         panelGlass5.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass5.add(jLabel6);
@@ -325,6 +327,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Satuan :");
+        label17.setLabelFor(Satuan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label17);
@@ -350,6 +353,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         BtnSeek2.setBounds(337, 10, 28, 23);
 
         label20.setText("Golongan :");
+        label20.setLabelFor(Golongan);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label20);
@@ -375,6 +379,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         BtnSeek4.setBounds(337, 40, 28, 23);
 
         label21.setText("Jabatan :");
+        label21.setLabelFor(Jabatan);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label21);
@@ -400,6 +405,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
         BtnSeek5.setBounds(782, 10, 28, 23);
 
         label22.setText("Pangkat :");
+        label22.setLabelFor(Pangkat);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label22);

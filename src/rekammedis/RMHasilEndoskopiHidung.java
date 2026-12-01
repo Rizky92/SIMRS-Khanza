@@ -534,6 +534,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Dokter :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -570,6 +571,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         BtnDokter.setBounds(484, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -592,6 +594,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 70, 750, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -626,6 +629,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         KirimanDari.setBounds(88, 80, 255, 23);
 
         jLabel32.setText("Diagnosa Klinis :");
+        jLabel32.setLabelFor(DiagnosaKlinis);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(360, 80, 90, 23);
@@ -677,12 +681,14 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel33.setText("Hidung Kanan");
+        jLabel33.setLabelFor(HidungKanan);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(16, 110, 80, 23);
 
         jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel34.setText("- Kavum Nasi");
+        jLabel34.setLabelFor(KavumNasiKanan);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(40, 140, 90, 23);
@@ -703,6 +709,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         jLabel35.setBounds(0, 110, 91, 23);
 
         jLabel37.setText("Hidung Kiri :");
+        jLabel37.setLabelFor(HidungKiri);
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
         jLabel37.setBounds(398, 110, 90, 23);
@@ -729,6 +736,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel36.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel36.setText("- Konka Inferior");
+        jLabel36.setLabelFor(KonkaInferiorKanan);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(40, 170, 90, 23);
@@ -755,6 +763,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel39.setText("- Meatus Medius");
+        jLabel39.setLabelFor(MeatusMediusKanan);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(40, 200, 90, 23);
@@ -771,12 +780,14 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel40.setText("- Septum");
+        jLabel40.setLabelFor(SeptumKanan);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(40, 230, 90, 23);
 
         jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel41.setText("- Nasofaring");
+        jLabel41.setLabelFor(NasofaringKanan);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(40, 260, 90, 23);
@@ -793,6 +804,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel42.setText("- Lain-lain");
+        jLabel42.setLabelFor(LainlainKanan);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(40, 290, 84, 23);
@@ -809,36 +821,42 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
 
         jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel43.setText("- Kavum Nasi");
+        jLabel43.setLabelFor(KavumNasiKiri);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(440, 140, 90, 23);
 
         jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel45.setText("- Konka Inferior");
+        jLabel45.setLabelFor(KonkaInferiorKiri);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(440, 170, 90, 23);
 
         jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel46.setText("- Meatus Medius");
+        jLabel46.setLabelFor(MeatusMediusKiri);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(440, 200, 90, 23);
 
         jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel47.setText("- Septum");
+        jLabel47.setLabelFor(SeptumKiri);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(440, 230, 90, 23);
 
         jLabel48.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel48.setText("- Nasofaring");
+        jLabel48.setLabelFor(NasofaringKiri);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(440, 260, 90, 23);
 
         jLabel49.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel49.setText("- Lain-lain");
+        jLabel49.setLabelFor(LainlainKiri);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(440, 290, 84, 23);
@@ -939,6 +957,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -966,6 +985,7 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

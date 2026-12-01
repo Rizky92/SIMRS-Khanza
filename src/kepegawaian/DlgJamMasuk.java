@@ -293,6 +293,7 @@ public class DlgJamMasuk extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -360,11 +361,13 @@ public class DlgJamMasuk extends javax.swing.JDialog {
         panelBiasa1.setLayout(null);
 
         jLabel4.setText("Shift :");
+        jLabel4.setLabelFor(cmbShift);
         jLabel4.setName("jLabel4"); // NOI18N
         panelBiasa1.add(jLabel4);
         jLabel4.setBounds(0, 12, 40, 23);
 
         jLabel9.setText("Jam :");
+        jLabel9.setLabelFor(cmbJam1);
         jLabel9.setName("jLabel9"); // NOI18N
         panelBiasa1.add(jLabel9);
         jLabel9.setBounds(186, 12, 40, 23);

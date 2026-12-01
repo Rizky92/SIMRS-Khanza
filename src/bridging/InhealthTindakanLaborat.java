@@ -360,6 +360,7 @@ public final class InhealthTindakanLaborat extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -410,6 +411,7 @@ public final class InhealthTindakanLaborat extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Tindakan Laborat :");
+        jLabel4.setLabelFor(kdtindakan);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 105, 23);
@@ -442,6 +444,7 @@ public final class InhealthTindakanLaborat extends javax.swing.JDialog {
         btnPoliRS.setBounds(490, 10, 28, 23);
 
         jLabel19.setText("Kode Inhealth :");
+        jLabel19.setLabelFor(KdTindakanInhealth);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(525, 10, 85, 23);

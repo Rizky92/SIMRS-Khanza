@@ -414,6 +414,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -441,6 +442,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -496,6 +498,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -525,6 +528,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         TNoRM.setBounds(212, 10, 111, 23);
 
         jLabel8.setText("Hubungan :");
+        jLabel8.setLabelFor(Hubungan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 120, 100, 23);
@@ -539,6 +543,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         NamaPJ.setBounds(104, 90, 260, 23);
 
         jLabel9.setText("Jenis Kelamin :");
+        jLabel9.setLabelFor(JKPJ);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(235, 120, 80, 23);
@@ -554,11 +559,13 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         JKPJ.setBounds(319, 120, 110, 23);
 
         jLabel10.setText("Nama :");
+        jLabel10.setLabelFor(NamaPJ);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 90, 100, 23);
 
         jLabel11.setText("Alamat :");
+        jLabel11.setLabelFor(AlamatPj);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(260, 150, 55, 23);
@@ -583,6 +590,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         AlamatPj.setBounds(319, 150, 414, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -592,6 +600,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(170, 40, 55, 23);
@@ -624,6 +633,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         BtnPetugas.setBounds(490, 40, 28, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -643,6 +653,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         TglLahir.setBounds(643, 90, 90, 23);
 
         jLabel44.setText("Tempat/Tanggal Lahir :");
+        jLabel44.setLabelFor(TempatLahir);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(376, 90, 120, 23);
@@ -675,6 +686,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         jLabel14.setBounds(0, 70, 154, 23);
 
         jLabel3.setText("No. Permintaan :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(520, 40, 90, 23);
@@ -689,6 +701,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         NoSurat.setBounds(614, 40, 119, 23);
 
         jLabel15.setText("Nomor KTP :");
+        jLabel15.setLabelFor(NoKTP);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 150, 100, 23);
@@ -712,6 +725,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
         NoTelp.setBounds(573, 120, 160, 23);
 
         jLabel20.setText("Nomor Telp/Nomor HP :");
+        jLabel20.setLabelFor(NoTelp);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(429, 120, 140, 23);

@@ -164,6 +164,7 @@ public final class MobileJKNFKTPReferensiDokter extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(Tanggal);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel19);
@@ -177,6 +178,7 @@ public final class MobileJKNFKTPReferensiDokter extends javax.swing.JDialog {
         panelGlass6.add(Tanggal);
 
         jLabel16.setText("Kode/Nama Dokter :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass6.add(jLabel16);

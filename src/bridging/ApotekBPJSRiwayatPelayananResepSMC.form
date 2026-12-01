@@ -102,6 +102,9 @@
             <Component class="widget.Label" name="label2">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Jenis Obat :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="JenisObat"/>
+                </Property>
                 <Property name="toolTipText" type="java.lang.String" value=""/>
                 <Property name="name" type="java.lang.String" value="label2" noResource="true"/>
               </Properties>
@@ -134,6 +137,9 @@
             <Component class="widget.Label" name="label1">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Berdasarkan :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="JenisTgl"/>
+                </Property>
                 <Property name="toolTipText" type="java.lang.String" value=""/>
                 <Property name="name" type="java.lang.String" value="label1" noResource="true"/>
               </Properties>

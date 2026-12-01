@@ -167,6 +167,7 @@ public class KeuanganBubes extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         label17.setText("Rekening :");
+        label17.setLabelFor(kdrek);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -209,6 +210,7 @@ public class KeuanganBubes extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label32.setText("Tahun :");
+        label32.setLabelFor(Tahun);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(52, 23));
         panelisi1.add(label32);

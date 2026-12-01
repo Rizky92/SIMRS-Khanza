@@ -478,6 +478,7 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Nomor Permintaan :");
+        label1.setLabelFor(NoPermintaan);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 119, 23);
@@ -493,6 +494,7 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         NoPermintaan.setBounds(123, 10, 155, 23);
 
         label8.setText("Tanggal Perbaikan :");
+        label8.setLabelFor(Tanggal);
         label8.setName("label8"); // NOI18N
         FormInput.add(label8);
         label8.setBounds(600, 40, 110, 23);
@@ -539,6 +541,7 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         NoInventaris.setBounds(281, 10, 130, 23);
 
         label9.setText("Penanggung Jawab :");
+        label9.setLabelFor(NIP);
         label9.setName("label9"); // NOI18N
         FormInput.add(label9);
         label9.setBounds(0, 70, 119, 23);
@@ -578,6 +581,7 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         btnPtg.setBounds(538, 70, 25, 23);
 
         label7.setText("Uraian Kegiatan :");
+        label7.setLabelFor(UraianKegiatan);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(0, 40, 119, 23);
@@ -602,11 +606,13 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         Pelaksana.setBounds(649, 70, 155, 23);
 
         label10.setText("Pelaksana :");
+        label10.setLabelFor(Pelaksana);
         label10.setName("label10"); // NOI18N
         FormInput.add(label10);
         label10.setBounds(575, 70, 70, 23);
 
         label11.setText("Biaya :");
+        label11.setLabelFor(Biaya);
         label11.setName("label11"); // NOI18N
         FormInput.add(label11);
         label11.setBounds(0, 100, 119, 23);
@@ -630,11 +636,13 @@ public final class InventarisPerbaikan extends javax.swing.JDialog {
         Keterangan.setBounds(300, 100, 263, 23);
 
         label12.setText("Keterangan :");
+        label12.setLabelFor(Keterangan);
         label12.setName("label12"); // NOI18N
         FormInput.add(label12);
         label12.setBounds(226, 100, 70, 23);
 
         label13.setText("Status :");
+        label13.setLabelFor(Status);
         label13.setName("label13"); // NOI18N
         FormInput.add(label13);
         label13.setBounds(575, 100, 70, 23);

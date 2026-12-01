@@ -145,6 +145,7 @@ public class IPSRSStokAkhirPerTanggalSMC extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(85, 23));
         panelisi4.add(label11);
@@ -165,6 +166,7 @@ public class IPSRSStokAkhirPerTanggalSMC extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(62, 23));
         panelisi1.add(label10);

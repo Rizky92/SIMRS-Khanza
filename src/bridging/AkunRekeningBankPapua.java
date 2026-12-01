@@ -162,6 +162,7 @@ public class AkunRekeningBankPapua extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Akun Rekening :");
+        jLabel3.setLabelFor(kdrek);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 10, 95, 23);
@@ -199,6 +200,7 @@ public class AkunRekeningBankPapua extends javax.swing.JDialog {
         BtnPenjab.setBounds(490, 10, 28, 23);
 
         jLabel4.setText("Nama User :");
+        jLabel4.setLabelFor(TKd);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(1, 42, 95, 23);
@@ -222,6 +224,7 @@ public class AkunRekeningBankPapua extends javax.swing.JDialog {
         TPass.setBounds(348, 42, 170, 23);
 
         jLabel5.setText("Password :");
+        jLabel5.setLabelFor(TPass);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(285, 42, 60, 23);

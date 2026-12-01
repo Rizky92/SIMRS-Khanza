@@ -343,6 +343,7 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel4.setText("Kategori :");
+        jLabel4.setLabelFor(KdKtg);
         jLabel4.setName("jLabel4"); // NOI18N
         jLabel4.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(jLabel4);
@@ -385,6 +386,7 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
         panelisi3.add(btnKategori);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi3.add(label9);
@@ -547,6 +549,7 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
         ChkJln.setBounds(794, 10, 23, 23);
 
         jLabel5.setText("Dokter :");
+        jLabel5.setLabelFor(kddokter);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 60, 23);
@@ -579,6 +582,7 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
         btnDokter.setBounds(407, 10, 28, 23);
 
         LblPetugas.setText("Petugas :");
+        LblPetugas.setLabelFor(KdPtg2);
         LblPetugas.setName("LblPetugas"); // NOI18N
         FormInput.add(LblPetugas);
         LblPetugas.setBounds(0, 40, 60, 23);
@@ -611,6 +615,7 @@ public final class DlgCariPerawatanRanap extends javax.swing.JDialog {
         btnPetugas.setBounds(407, 40, 28, 23);
 
         jLabel6.setText("Tanggal :");
+        jLabel6.setLabelFor(DTPTgl);
         jLabel6.setName("jLabel6"); // NOI18N
         FormInput.add(jLabel6);
         jLabel6.setBounds(440, 10, 60, 23);

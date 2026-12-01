@@ -432,16 +432,19 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         noPeserta.setBounds(880, 145, 220, 40);
 
         jLabel20.setText("Tgl. SEP :");
+        jLabel20.setLabelFor(tglSEP);
         jLabel20.setPreferredSize(new java.awt.Dimension(55, 23));
         panelUtama.add(jLabel20);
         jLabel20.setBounds(745, 280, 130, 40);
 
         jLabel22.setText("Tgl. Rujukan :");
+        jLabel22.setLabelFor(tglRujukan);
         jLabel22.setPreferredSize(new java.awt.Dimension(55, 23));
         panelUtama.add(jLabel22);
         jLabel22.setBounds(745, 235, 130, 40);
 
         jLabel23.setText("No. SKDP / Surat Kontrol :");
+        jLabel23.setLabelFor(noSKDP);
         panelUtama.add(jLabel23);
         jLabel23.setBounds(5, 100, 225, 40);
 
@@ -450,6 +453,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         noRujukan.setBounds(235, 145, 455, 40);
 
         jLabel10.setText("PPK Rujukan :");
+        jLabel10.setLabelFor(kodePPKRujukan);
         panelUtama.add(jLabel10);
         jLabel10.setBounds(5, 190, 225, 40);
 
@@ -462,6 +466,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         namaPPKRujukan.setBounds(355, 190, 335, 40);
 
         jLabel11.setText("Diagnosa Awal :");
+        jLabel11.setLabelFor(kodeDiagnosa);
         panelUtama.add(jLabel11);
         jLabel11.setBounds(5, 235, 225, 40);
 
@@ -478,10 +483,12 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         namaPoli.setBounds(235, 280, 455, 40);
 
         LabelPoli.setText("Poli Tujuan :");
+        LabelPoli.setLabelFor(namaPoli);
         panelUtama.add(LabelPoli);
         LabelPoli.setBounds(5, 280, 225, 40);
 
         LabelKelas.setText("Kelas :");
+        LabelKelas.setLabelFor(kelas);
         panelUtama.add(LabelKelas);
         LabelKelas.setBounds(5, 370, 225, 40);
 
@@ -491,6 +498,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         kelas.setBounds(235, 370, 150, 40);
 
         jLabel8.setText("Data Pasien :");
+        jLabel8.setLabelFor(noRM);
         panelUtama.add(jLabel8);
         jLabel8.setBounds(5, 10, 225, 40);
 
@@ -499,6 +507,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         tglLahir.setBounds(235, 55, 140, 40);
 
         jLabel18.setText("L / P :");
+        jLabel18.setLabelFor(jk);
         panelUtama.add(jLabel18);
         jLabel18.setBounds(1160, 100, 55, 40);
 
@@ -507,6 +516,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         jk.setBounds(1220, 100, 55, 40);
 
         jLabel24.setText("Jenis Peserta :");
+        jLabel24.setLabelFor(jenisPeserta);
         jLabel24.setPreferredSize(new java.awt.Dimension(55, 23));
         panelUtama.add(jLabel24);
         jLabel24.setBounds(745, 55, 130, 40);
@@ -516,6 +526,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         jenisPeserta.setBounds(880, 55, 395, 40);
 
         jLabel25.setText("Status :");
+        jLabel25.setLabelFor(statusPeserta);
         jLabel25.setPreferredSize(new java.awt.Dimension(55, 23));
         panelUtama.add(jLabel25);
         jLabel25.setBounds(385, 55, 70, 40);
@@ -525,6 +536,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         statusPeserta.setBounds(460, 55, 230, 40);
 
         jLabel27.setText("Asal Rujukan :");
+        jLabel27.setLabelFor(asalRujukan);
         panelUtama.add(jLabel27);
         jLabel27.setBounds(745, 190, 130, 40);
 
@@ -554,10 +566,12 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         katarak.setBounds(880, 325, 220, 40);
 
         jLabel37.setText("Katarak :");
+        jLabel37.setLabelFor(katarak);
         panelUtama.add(jLabel37);
         jLabel37.setBounds(745, 325, 130, 40);
 
         LabelPoli2.setText("Dokter Tujuan :");
+        LabelPoli2.setLabelFor(namaDokter);
         panelUtama.add(LabelPoli2);
         LabelPoli2.setBounds(5, 325, 225, 40);
 
@@ -578,15 +592,18 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         cariDokter.setBounds(695, 325, 45, 40);
 
         jLabel56.setText("No. Telp :");
+        jLabel56.setLabelFor(noTelp);
         jLabel56.setPreferredSize(new java.awt.Dimension(55, 23));
         panelUtama.add(jLabel56);
         jLabel56.setBounds(745, 370, 130, 40);
 
         jLabel12.setText("Tgl. Lahir :");
+        jLabel12.setLabelFor(tglLahir);
         panelUtama.add(jLabel12);
         jLabel12.setBounds(5, 55, 225, 40);
 
         jLabel6.setText("NIK :");
+        jLabel6.setLabelFor(nik);
         panelUtama.add(jLabel6);
         jLabel6.setBounds(745, 100, 130, 40);
 
@@ -595,6 +612,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         noSKDP.setBounds(235, 100, 455, 40);
 
         jLabel26.setText("No. Rujukan :");
+        jLabel26.setLabelFor(noRujukan);
         panelUtama.add(jLabel26);
         jLabel26.setBounds(5, 145, 225, 40);
 
@@ -603,6 +621,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         nik.setBounds(880, 100, 275, 40);
 
         jLabel7.setText("No. Peserta :");
+        jLabel7.setLabelFor(noPeserta);
         panelUtama.add(jLabel7);
         jLabel7.setBounds(745, 145, 130, 40);
 
@@ -694,11 +713,13 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         panelTambahan.setLayout(null);
 
         jLabel13.setText("Jenis Pelayanan :");
+        jLabel13.setLabelFor(jenisPelayanan);
         jLabel13.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel13);
         jLabel13.setBounds(5, 10, 225, 40);
 
         jLabel42.setText("Tujuan Kunjungan :");
+        jLabel42.setLabelFor(tujuanKunjungan);
         jLabel42.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel42);
         jLabel42.setBounds(5, 55, 225, 40);
@@ -713,6 +734,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         tujuanKunjungan.setBounds(235, 55, 455, 40);
 
         jLabel43.setText("Flag Prosedur :");
+        jLabel43.setLabelFor(flagProsedur);
         jLabel43.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel43);
         jLabel43.setBounds(5, 100, 225, 40);
@@ -723,6 +745,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         flagProsedur.setBounds(235, 100, 455, 40);
 
         jLabel44.setText("Penunjang :");
+        jLabel44.setLabelFor(penunjang);
         jLabel44.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel44);
         jLabel44.setBounds(5, 145, 225, 40);
@@ -733,6 +756,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         penunjang.setBounds(235, 145, 455, 40);
 
         jLabel45.setText("Asesmen Pelayanan :");
+        jLabel45.setLabelFor(asesmenPelayanan);
         jLabel45.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel45);
         jLabel45.setBounds(5, 190, 225, 40);
@@ -742,6 +766,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         asesmenPelayanan.setBounds(235, 190, 455, 40);
 
         LabelPoli7.setText("DPJP Layanan :");
+        LabelPoli7.setLabelFor(kodeDPJPLayanan);
         LabelPoli7.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(LabelPoli7);
         LabelPoli7.setBounds(5, 235, 225, 40);
@@ -755,6 +780,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         namaDPJPLayanan.setBounds(355, 235, 335, 40);
 
         jLabel9.setText("PPK Pelayanan :");
+        jLabel9.setLabelFor(kodePPK);
         jLabel9.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel9);
         jLabel9.setBounds(5, 280, 225, 40);
@@ -768,6 +794,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         namaPPK.setBounds(355, 280, 335, 40);
 
         jLabel55.setText("Laka Lantas :");
+        jLabel55.setLabelFor(lakaLantas);
         panelTambahan.add(jLabel55);
         jLabel55.setBounds(725, 10, 150, 40);
 
@@ -788,6 +815,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         tglKLL.setBounds(1105, 10, 170, 40);
 
         jLabel36.setText("Keterangan :");
+        jLabel36.setLabelFor(keterangan);
         jLabel36.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel36);
         jLabel36.setBounds(725, 55, 150, 40);
@@ -797,6 +825,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         keterangan.setBounds(880, 55, 395, 40);
 
         jLabel40.setText("Suplesi :");
+        jLabel40.setLabelFor(suplesi);
         panelTambahan.add(jLabel40);
         jLabel40.setBounds(725, 100, 150, 40);
 
@@ -811,6 +840,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         suplesi.setBounds(880, 100, 140, 40);
 
         jLabel41.setText("No. SEP :");
+        jLabel41.setLabelFor(noSEPSuplesi);
         jLabel41.setPreferredSize(new java.awt.Dimension(55, 23));
         panelTambahan.add(jLabel41);
         jLabel41.setBounds(725, 145, 150, 40);
@@ -820,6 +850,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         noSEPSuplesi.setBounds(880, 145, 395, 40);
 
         LabelPoli3.setText("Propinsi KLL :");
+        LabelPoli3.setLabelFor(kdPropKLL);
         panelTambahan.add(LabelPoli3);
         LabelPoli3.setBounds(725, 190, 150, 40);
 
@@ -832,6 +863,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         nmPropKLL.setBounds(1000, 190, 275, 40);
 
         LabelPoli4.setText("Kabupaten KLL :");
+        LabelPoli4.setLabelFor(kdKabKLL);
         panelTambahan.add(LabelPoli4);
         LabelPoli4.setBounds(725, 235, 150, 40);
 
@@ -844,6 +876,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         nmKabKLL.setBounds(1000, 235, 275, 40);
 
         LabelPoli5.setText("Kecamatan KLL :");
+        LabelPoli5.setLabelFor(kdKecKLL);
         panelTambahan.add(LabelPoli5);
         LabelPoli5.setBounds(725, 280, 150, 40);
 
@@ -856,6 +889,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         nmKecKLL.setBounds(1000, 280, 275, 40);
 
         jLabel14.setText("Catatan :");
+        jLabel14.setLabelFor(catatan);
         panelTambahan.add(jLabel14);
         jLabel14.setBounds(725, 325, 150, 40);
 
@@ -864,6 +898,7 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
         catatan.setBounds(880, 325, 395, 40);
 
         jLabel15.setText("Jumlah Barcode :");
+        jLabel15.setLabelFor(barcode);
         panelTambahan.add(jLabel15);
         jLabel15.setBounds(5, 325, 225, 40);
 

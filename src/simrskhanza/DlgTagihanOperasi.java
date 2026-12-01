@@ -429,6 +429,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCariPaket);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi5.add(label10);
@@ -525,6 +526,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi4.add(label9);
@@ -711,6 +713,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label14.setText("Operator 1 :");
+        label14.setLabelFor(kdoperator1);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -752,6 +755,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         BtnOperator1.setBounds(376, 70, 28, 23);
 
         label11.setText("Mulai :");
+        label11.setLabelFor(tgl);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -798,6 +802,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         Detik.setBounds(733, 40, 62, 23);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 81, 23);
@@ -817,6 +822,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         TPasien.setBounds(265, 10, 535, 23);
 
         jLabel4.setText("Jenis Anasthesi :");
+        jLabel4.setLabelFor(jenis);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(249, 40, 90, 23);
@@ -831,6 +837,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         jenis.setBounds(342, 40, 92, 23);
 
         label17.setText("Ast. Operator 1 :");
+        label17.setLabelFor(kdasistoperator1);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label17);
@@ -867,6 +874,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnAsis1.setBounds(802, 70, 28, 23);
 
         label19.setText("Operator 2 :");
+        label19.setLabelFor(kdoperator2);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label19);
@@ -908,6 +916,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         BtnOperator2.setBounds(376, 100, 28, 23);
 
         label20.setText("Operator 3 :");
+        label20.setLabelFor(kdoperator3);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label20);
@@ -949,6 +958,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnOperator3.setBounds(376, 130, 28, 23);
 
         label21.setText("dr Anestesi :");
+        label21.setLabelFor(kdanestesi);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label21);
@@ -985,6 +995,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         BtnAnastesi.setBounds(376, 160, 28, 23);
 
         label22.setText("dr Anak :");
+        label22.setLabelFor(kddranak);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label22);
@@ -1051,6 +1062,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdasistoperator2.setBounds(510, 100, 100, 23);
 
         label18.setText("Ast. Operator 2 :");
+        label18.setLabelFor(kdasistoperator2);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label18);
@@ -1087,6 +1099,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdInstrumen.setBounds(84, 340, 100, 23);
 
         label23.setText("Instrumen :");
+        label23.setLabelFor(kdInstrumen);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label23);
@@ -1123,12 +1136,14 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdprwresust.setBounds(510, 220, 100, 23);
 
         label24.setText("Prw.Resusitasi :");
+        label24.setLabelFor(kdprwresust);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label24);
         label24.setBounds(406, 220, 101, 23);
 
         label26.setText("Ast. Anestesi 1 :");
+        label26.setLabelFor(kdasistanestesi);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label26);
@@ -1165,6 +1180,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         BtnAsnes.setBounds(802, 160, 28, 23);
 
         label27.setText("Bidan 1 :");
+        label27.setLabelFor(kdbidan);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label27);
@@ -1201,6 +1217,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnBidan.setBounds(376, 220, 28, 23);
 
         label28.setText("Prwat Luar :");
+        label28.setLabelFor(kdprwluar);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label28);
@@ -1237,6 +1254,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnPrwLuar.setBounds(376, 310, 28, 23);
 
         jLabel5.setText("Kategori :");
+        jLabel5.setLabelFor(Kategori);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 81, 23);
@@ -1282,12 +1300,14 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdbidan2.setBounds(84, 250, 100, 23);
 
         label29.setText("Bidan 2 :");
+        label29.setLabelFor(kdbidan2);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label29);
         label29.setBounds(0, 250, 81, 23);
 
         label30.setText("Bidan 3 :");
+        label30.setLabelFor(kdbidan3);
         label30.setName("label30"); // NOI18N
         label30.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label30);
@@ -1324,6 +1344,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnBidan3.setBounds(376, 280, 28, 23);
 
         label25.setText("Onloop 1 :");
+        label25.setLabelFor(kdonloop1);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label25);
@@ -1390,12 +1411,14 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdonloop2.setBounds(510, 280, 100, 23);
 
         label31.setText("Onloop 2 :");
+        label31.setLabelFor(kdonloop2);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label31);
         label31.setBounds(406, 280, 101, 23);
 
         label32.setText("Onloop 3 :");
+        label32.setLabelFor(kdonloop3);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label32);
@@ -1432,6 +1455,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdonloop3.setBounds(510, 310, 100, 23);
 
         label33.setText("dr Pj. Anak :");
+        label33.setLabelFor(kdpjanak);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label33);
@@ -1468,6 +1492,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btndrpjanak.setBounds(376, 370, 28, 23);
 
         label34.setText("dr Umum :");
+        label34.setLabelFor(kddrumum);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label34);
@@ -1504,6 +1529,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btndrumum.setBounds(376, 400, 28, 23);
 
         label35.setText("Ast. Operator 3 :");
+        label35.setLabelFor(kdasistoperator3);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label35);
@@ -1540,6 +1566,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnAsis4.setBounds(802, 130, 28, 23);
 
         label36.setText("Ast. Anestesi 2 :");
+        label36.setLabelFor(kdasistanestesi2);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label36);
@@ -1576,6 +1603,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         BtnAsnes1.setBounds(802, 190, 28, 23);
 
         label37.setText("Onloop 4 :");
+        label37.setLabelFor(kdonloop4);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label37);
@@ -1642,12 +1670,14 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         kdonloop5.setBounds(510, 370, 100, 23);
 
         label38.setText("Onloop 5 :");
+        label38.setLabelFor(kdonloop5);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label38);
         label38.setBounds(406, 370, 101, 23);
 
         label12.setText("Selesai :");
+        label12.setLabelFor(tgl2);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label12);
@@ -1703,11 +1733,13 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         PreOp.setBounds(148, 430, 256, 23);
 
         jLabel6.setText("Diagnosis Pre-operatif :");
+        jLabel6.setLabelFor(PreOp);
         jLabel6.setName("jLabel6"); // NOI18N
         FormInput.add(jLabel6);
         jLabel6.setBounds(0, 430, 145, 23);
 
         jLabel7.setText("Diagnosis Post-operatif :");
+        jLabel7.setLabelFor(PostOp);
         jLabel7.setName("jLabel7"); // NOI18N
         FormInput.add(jLabel7);
         jLabel7.setBounds(0, 460, 145, 23);
@@ -1722,6 +1754,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         PostOp.setBounds(148, 460, 256, 23);
 
         jLabel8.setText("Jaringan di-Eksisi / -Insisi :");
+        jLabel8.setLabelFor(Jaringan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 490, 145, 23);
@@ -1736,6 +1769,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         Jaringan.setBounds(148, 490, 256, 23);
 
         jLabel9.setText("Dikirim Pemeriksaan PA :");
+        jLabel9.setLabelFor(DikirimPA);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 520, 145, 23);
@@ -1763,6 +1797,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         scrollPane2.setBounds(510, 430, 320, 143);
 
         jLabel10.setText("Laporan Operasi :");
+        jLabel10.setLabelFor(Laporan);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(406, 430, 101, 23);
@@ -1781,6 +1816,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         btnTemplate.setBounds(479, 460, 28, 23);
 
         jLabel11.setText("Nomor Implan :");
+        jLabel11.setLabelFor(NomorImplant);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 550, 145, 23);

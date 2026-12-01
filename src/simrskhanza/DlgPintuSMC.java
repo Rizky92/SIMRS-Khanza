@@ -212,6 +212,7 @@ public final class DlgPintuSMC extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label34.setText("Kode Pintu :");
+        label34.setLabelFor(Kd);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label34);
@@ -227,6 +228,7 @@ public final class DlgPintuSMC extends javax.swing.JDialog {
         Kd.setBounds(79, 12, 100, 23);
 
         label36.setText("Nama Pintu :");
+        label36.setLabelFor(Nm);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -253,6 +255,7 @@ public final class DlgPintuSMC extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

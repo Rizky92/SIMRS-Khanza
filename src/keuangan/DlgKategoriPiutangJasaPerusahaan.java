@@ -156,6 +156,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
         panelisi4.setLayout(null);
 
         label35.setText("Kategori :");
+        label35.setLabelFor(Nm);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label35);
@@ -180,6 +181,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
         Nm.setBounds(191, 10, 415, 23);
 
         label36.setText("Kode :");
+        label36.setLabelFor(Kd);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -197,6 +199,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

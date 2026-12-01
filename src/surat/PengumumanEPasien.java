@@ -321,6 +321,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -348,6 +349,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -403,6 +405,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(516, 10, 70, 23);
@@ -421,6 +424,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
         Tanggal.setBounds(590, 10, 135, 23);
 
         jLabel5.setText("Isi Pengumuman :");
+        jLabel5.setLabelFor(Pengumuman);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 102, 23);
@@ -470,6 +474,7 @@ public final class PengumumanEPasien extends javax.swing.JDialog {
         scrollPane1.setBounds(106, 40, 619, 40);
 
         jLabel9.setText("Diposting Oleh :");
+        jLabel9.setLabelFor(KdPetugas);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 102, 23);

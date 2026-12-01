@@ -294,6 +294,7 @@ public final class KeuanganTagihanNonMedis extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label19.setText("Supplier :");
+        label19.setLabelFor(kdsup);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label19);
@@ -330,6 +331,7 @@ public final class KeuanganTagihanNonMedis extends javax.swing.JDialog {
         panelisi3.add(BtnSuplier);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi3.add(label17);
@@ -546,12 +548,14 @@ public final class KeuanganTagihanNonMedis extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label32);
         label32.setBounds(197, 10, 60, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
@@ -567,6 +571,7 @@ public final class KeuanganTagihanNonMedis extends javax.swing.JDialog {
         NoTagihan.setBounds(78, 10, 120, 23);
 
         label16.setText("Petugas :");
+        label16.setLabelFor(KdPetugas);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi4.add(label16);
@@ -625,6 +630,7 @@ public final class KeuanganTagihanNonMedis extends javax.swing.JDialog {
         Keterangan.setBounds(78, 40, 672, 23);
 
         label39.setText("No.Tagihan :");
+        label39.setLabelFor(NoTagihan);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label39);

@@ -131,6 +131,7 @@ public final class BPJSReferensiDokter extends widget.Dialog {
         panelBawah.add(BtnKeluar);
 
         jLabel14.setText("Poli :");
+        jLabel14.setLabelFor(KdPoli);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(61, 36));
         panelBawah.add(jLabel14);
@@ -174,6 +175,7 @@ public final class BPJSReferensiDokter extends widget.Dialog {
         panelBawah.add(BtnCariPoli);
 
         jLabel16.setText("Key word :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(100, 36));
         panelBawah.add(jLabel16);

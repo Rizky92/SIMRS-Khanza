@@ -892,6 +892,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel20.setText("Tgl.Peresepan :");
+        jLabel20.setLabelFor(DTPCari1);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(85, 23));
         panelisi2.add(jLabel20);
@@ -919,6 +920,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelisi2.add(DTPCari2);
 
         jLabel12.setText("Status :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi2.add(jLabel12);
@@ -929,6 +931,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelisi2.add(cmbStatus);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);
@@ -1221,6 +1224,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel14.setText("Dokter :");
+        jLabel14.setLabelFor(CrDokter);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass8.add(jLabel14);
@@ -1243,6 +1247,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelGlass8.add(BtnSeek3);
 
         jLabel16.setText("Unit :");
+        jLabel16.setLabelFor(CrPoli);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass8.add(jLabel16);
@@ -1440,6 +1445,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel15.setText("Dokter :");
+        jLabel15.setLabelFor(CrDokter2);
         jLabel15.setName("jLabel15"); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel15);
@@ -1462,6 +1468,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
         panelGlass9.add(BtnSeek5);
 
         jLabel17.setText("Ruang/Kamar :");
+        jLabel17.setLabelFor(Kamar);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel17);

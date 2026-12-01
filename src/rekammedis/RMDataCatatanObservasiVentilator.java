@@ -403,6 +403,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -430,6 +431,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -492,6 +494,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -539,6 +542,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -584,6 +588,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         ChkKejadian.setBounds(363, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -621,6 +626,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -630,6 +636,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("Mode :");
+        jLabel12.setLabelFor(Mode);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 70, 23);
@@ -645,11 +652,13 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         Pakar.setBounds(399, 70, 140, 23);
 
         jLabel20.setText("Pakar :");
+        jLabel20.setLabelFor(Pakar);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(355, 70, 40, 23);
 
         jLabel22.setText("REEF/PS :");
+        jLabel22.setLabelFor(REEFPS);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(655, 70, 70, 23);
@@ -665,6 +674,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         REEFPS.setBounds(729, 70, 60, 23);
 
         jLabel23.setText("VT :");
+        jLabel23.setLabelFor(VT);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(224, 70, 40, 23);
@@ -690,11 +700,13 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         RR.setBounds(591, 70, 60, 23);
 
         jLabel28.setText("RR :");
+        jLabel28.setLabelFor(RR);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(547, 70, 40, 23);
 
         jLabel29.setText("EE :");
+        jLabel29.setLabelFor(EE);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(0, 100, 70, 23);
@@ -720,6 +732,7 @@ public final class RMDataCatatanObservasiVentilator extends javax.swing.JDialog 
         Mode.setBounds(74, 70, 148, 23);
 
         jLabel13.setText("Keterangan :");
+        jLabel13.setLabelFor(Keterangan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(141, 100, 90, 23);

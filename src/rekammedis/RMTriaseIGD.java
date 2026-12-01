@@ -643,11 +643,13 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         scrollPane1.setBounds(97, 10, 320, 53);
 
         jLabel9.setText("Keluhan Utama :");
+        jLabel9.setLabelFor(PrimerKeluhanUtama);
         jLabel9.setName("jLabel9"); // NOI18N
         internalFrame7.add(jLabel9);
         jLabel9.setBounds(0, 10, 93, 23);
 
         jLabel24.setText("Kebutuhan Khusus :");
+        jLabel24.setLabelFor(PrimerKubutuhanKusus);
         jLabel24.setName("jLabel24"); // NOI18N
         internalFrame7.add(jLabel24);
         jLabel24.setBounds(360, 70, 119, 23);
@@ -664,6 +666,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerKubutuhanKusus.setBounds(483, 70, 202, 23);
 
         jLabel10.setText("Suhu (C) :");
+        jLabel10.setLabelFor(PrimerSuhu);
         jLabel10.setName("jLabel10"); // NOI18N
         internalFrame7.add(jLabel10);
         jLabel10.setBounds(420, 10, 59, 23);
@@ -679,6 +682,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerSuhu.setBounds(483, 10, 55, 23);
 
         jLabel16.setText("Saturasi O²(%) :");
+        jLabel16.setLabelFor(PrimerSaturasi);
         jLabel16.setName("jLabel16"); // NOI18N
         internalFrame7.add(jLabel16);
         jLabel16.setBounds(0, 70, 93, 23);
@@ -694,6 +698,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerSaturasi.setBounds(97, 70, 55, 23);
 
         jLabel25.setText("Nyeri :");
+        jLabel25.setLabelFor(PrimerNyeri);
         jLabel25.setName("jLabel25"); // NOI18N
         internalFrame7.add(jLabel25);
         jLabel25.setBounds(547, 10, 79, 23);
@@ -723,6 +728,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerNadi.setBounds(630, 40, 55, 23);
 
         jLabel26.setText("Nadi(/menit) :");
+        jLabel26.setLabelFor(PrimerNadi);
         jLabel26.setName("jLabel26"); // NOI18N
         internalFrame7.add(jLabel26);
         jLabel26.setBounds(547, 40, 79, 23);
@@ -737,6 +743,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerRespirasi.setBounds(284, 70, 55, 23);
 
         jLabel27.setText("Respirasi(/menit) :");
+        jLabel27.setLabelFor(PrimerRespirasi);
         jLabel27.setName("jLabel27"); // NOI18N
         internalFrame7.add(jLabel27);
         jLabel27.setBounds(180, 70, 100, 23);
@@ -751,6 +758,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerTensi.setBounds(483, 40, 55, 23);
 
         jLabel11.setText("Tensi :");
+        jLabel11.setLabelFor(PrimerTensi);
         jLabel11.setName("jLabel11"); // NOI18N
         internalFrame7.add(jLabel11);
         jLabel11.setBounds(420, 40, 59, 23);
@@ -763,6 +771,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         internalFrame8.setLayout(null);
 
         jLabel12.setText("Dokter/Petugas IGD :");
+        jLabel12.setLabelFor(PrimerKodePetugas);
         jLabel12.setName("jLabel12"); // NOI18N
         internalFrame8.add(jLabel12);
         jLabel12.setBounds(212, 40, 120, 23);
@@ -825,6 +834,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerTanggalTriase.setBounds(69, 40, 135, 23);
 
         jLabel29.setText("Tgl.Triase :");
+        jLabel29.setLabelFor(PrimerTanggalTriase);
         jLabel29.setName("jLabel29"); // NOI18N
         internalFrame8.add(jLabel29);
         jLabel29.setBounds(0, 40, 65, 23);
@@ -846,6 +856,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerKritis.setBounds(590, 10, 100, 23);
 
         label14.setText("Catatan :");
+        label14.setLabelFor(PrimerCatatan);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(60, 23));
         internalFrame8.add(label14);
@@ -885,6 +896,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCariPemeriksaan);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi5.add(label10);
@@ -967,6 +979,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         label11.setForeground(new java.awt.Color(170, 0, 0));
         label11.setText("Key Word :");
+        label11.setLabelFor(TCariSkala1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi6.add(label11);
@@ -1083,11 +1096,13 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         scrollPane2.setBounds(114, 10, 440, 53);
 
         jLabel13.setText("Anamnesa Singkat :");
+        jLabel13.setLabelFor(SekunderAnamnesa);
         jLabel13.setName("jLabel13"); // NOI18N
         internalFrame11.add(jLabel13);
         jLabel13.setBounds(0, 10, 110, 23);
 
         jLabel14.setText("Suhu (C) :");
+        jLabel14.setLabelFor(SekunderSuhu);
         jLabel14.setName("jLabel14"); // NOI18N
         internalFrame11.add(jLabel14);
         jLabel14.setBounds(547, 10, 79, 23);
@@ -1103,6 +1118,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderSuhu.setBounds(630, 10, 55, 23);
 
         jLabel17.setText("Saturasi O²(%) :");
+        jLabel17.setLabelFor(SekunderSaturasi);
         jLabel17.setName("jLabel17"); // NOI18N
         internalFrame11.add(jLabel17);
         jLabel17.setBounds(0, 70, 110, 23);
@@ -1118,6 +1134,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderSaturasi.setBounds(114, 70, 55, 23);
 
         jLabel31.setText("Nyeri :");
+        jLabel31.setLabelFor(SekunderNyeri);
         jLabel31.setName("jLabel31"); // NOI18N
         internalFrame11.add(jLabel31);
         jLabel31.setBounds(547, 40, 79, 23);
@@ -1147,6 +1164,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderNadi.setBounds(630, 70, 55, 23);
 
         jLabel32.setText("Nadi(/menit) :");
+        jLabel32.setLabelFor(SekunderNadi);
         jLabel32.setName("jLabel32"); // NOI18N
         internalFrame11.add(jLabel32);
         jLabel32.setBounds(547, 70, 79, 23);
@@ -1161,6 +1179,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderRespirasi.setBounds(309, 70, 55, 23);
 
         jLabel33.setText("Respirasi(/menit) :");
+        jLabel33.setLabelFor(SekunderRespirasi);
         jLabel33.setName("jLabel33"); // NOI18N
         internalFrame11.add(jLabel33);
         jLabel33.setBounds(205, 70, 100, 23);
@@ -1175,6 +1194,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderTensi.setBounds(458, 70, 55, 23);
 
         jLabel15.setText("Tensi :");
+        jLabel15.setLabelFor(SekunderTensi);
         jLabel15.setName("jLabel15"); // NOI18N
         internalFrame11.add(jLabel15);
         jLabel15.setBounds(395, 70, 59, 23);
@@ -1187,6 +1207,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         internalFrame12.setLayout(null);
 
         jLabel30.setText("Dokter/Petugas IGD :");
+        jLabel30.setLabelFor(SekunderKodePetugas);
         jLabel30.setName("jLabel30"); // NOI18N
         internalFrame12.add(jLabel30);
         jLabel30.setBounds(202, 40, 130, 23);
@@ -1246,6 +1267,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderTanggalTriase.setBounds(69, 40, 135, 23);
 
         jLabel38.setText("Tgl.Triase :");
+        jLabel38.setLabelFor(SekunderTanggalTriase);
         jLabel38.setName("jLabel38"); // NOI18N
         internalFrame12.add(jLabel38);
         jLabel38.setBounds(0, 40, 65, 23);
@@ -1266,6 +1288,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderZonaHijau.setBounds(590, 10, 100, 23);
 
         label15.setText("Catatan :");
+        label15.setLabelFor(SekunderCatatan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         internalFrame12.add(label15);
@@ -1305,6 +1328,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelisi7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label12.setText("Key Word :");
+        label12.setLabelFor(TCariPemeriksaan2);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi7.add(label12);
@@ -1387,6 +1411,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
         label13.setForeground(new java.awt.Color(200, 200, 0));
         label13.setText("Key Word :");
+        label13.setLabelFor(TCariSkala3);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi8.add(label13);
@@ -1494,6 +1519,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 89, 23);
@@ -1518,6 +1544,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TNoRM.setBounds(217, 10, 70, 23);
 
         jLabel18.setText("Tgl.Kunjungan :");
+        jLabel18.setLabelFor(TanggalKunjungan);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(0, 40, 89, 23);
@@ -1535,6 +1562,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TanggalKunjungan.setBounds(93, 40, 135, 23);
 
         jLabel20.setText("Cara Masuk :");
+        jLabel20.setLabelFor(CaraMasuk);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(236, 40, 80, 23);
@@ -1551,6 +1579,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         CaraMasuk.setBounds(320, 40, 110, 23);
 
         jLabel22.setText("Transportasi :");
+        jLabel22.setLabelFor(Transportasi);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(531, 10, 80, 23);
@@ -1567,6 +1596,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         Transportasi.setBounds(615, 10, 100, 23);
 
         jLabel23.setText("Alasan Kedatangan :");
+        jLabel23.setLabelFor(AlasanKedatangan);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(431, 40, 130, 23);
@@ -1583,6 +1613,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         AlasanKedatangan.setBounds(565, 40, 150, 23);
 
         jLabel5.setText("Macam Kasus :");
+        jLabel5.setLabelFor(KdKasus);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 70, 89, 23);
@@ -1634,6 +1665,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         KeteranganKedatangan.setBounds(520, 70, 195, 23);
 
         jLabel8.setText("Keterangan  :");
+        jLabel8.setLabelFor(KeteranganKedatangan);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(430, 70, 86, 23);
@@ -1675,6 +1707,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Triase :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel19);
@@ -1700,6 +1733,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -1773,6 +1807,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel34.setText("Pasien :");
+        jLabel34.setLabelFor(TNoRM1);
         jLabel34.setName("jLabel34"); // NOI18N
         jLabel34.setPreferredSize(new java.awt.Dimension(55, 23));
         FormMenu.add(jLabel34);

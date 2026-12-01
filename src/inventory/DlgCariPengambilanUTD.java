@@ -182,6 +182,7 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel19.setText("Tanggal Pengambilan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(120, 23));
         panelisi3.add(jLabel19);
@@ -209,6 +210,7 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
         panelisi3.add(DTPCari2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

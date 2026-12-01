@@ -403,6 +403,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label25.setText("SubTotal :");
+        label25.setLabelFor(Subtotal);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label25);
@@ -415,6 +416,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         Subtotal.setBounds(676, 40, 100, 23);
 
         label27.setText("Hrga.Retur :");
+        label27.setLabelFor(Hargaretur);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label27);
@@ -431,6 +433,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         Hargaretur.setBounds(676, 10, 100, 23);
 
         label17.setText("Barang :");
+        label17.setLabelFor(Kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -476,6 +479,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         Jmlretur.setBounds(524, 40, 50, 23);
 
         label26.setText("Jumlah Retur :");
+        label26.setLabelFor(Jmlretur);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(90, 23));
         panelisi4.add(label26);
@@ -488,6 +492,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         Satuanbar.setBounds(491, 10, 53, 23);
 
         label21.setText("No.Batch :");
+        label21.setLabelFor(NoBatch);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label21);
@@ -514,6 +519,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         NoFaktur.setBounds(244, 40, 140, 23);
 
         label23.setText("Faktur :");
+        label23.setLabelFor(NoFaktur);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label23);
@@ -528,6 +534,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         panelisiBeli.setLayout(null);
 
         label15.setText("No.Retur :");
+        label15.setLabelFor(NoRetur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label15);
@@ -544,6 +551,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         NoRetur.setBounds(74, 10, 190, 23);
 
         label18.setText("No.Nota :");
+        label18.setLabelFor(NoNota);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label18);
@@ -582,6 +590,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         Jenisjual.setBounds(74, 70, 120, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(Kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label13);
@@ -607,6 +616,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         BtnPtg.setBounds(744, 40, 28, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglRetur);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label11);
@@ -623,6 +633,7 @@ public class DlgReturJual extends javax.swing.JDialog {
         TglRetur.setBounds(251, 70, 90, 23);
 
         label16.setText("Pasien :");
+        label16.setLabelFor(kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label16);
@@ -657,12 +668,14 @@ public class DlgReturJual extends javax.swing.JDialog {
         BtnMmb.setBounds(744, 10, 28, 23);
 
         label12.setText("Jenis :");
+        label12.setLabelFor(Jenisjual);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label12);
         label12.setBounds(0, 70, 70, 23);
 
         label32.setText("Lokasi :");
+        label32.setLabelFor(kdgudang);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label32);

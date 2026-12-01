@@ -169,6 +169,7 @@ public class DlgCekStok extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label21.setText("Lokasi :");
+        label21.setLabelFor(kdgudang);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi1.add(label21);
@@ -201,6 +202,7 @@ public class DlgCekStok extends javax.swing.JDialog {
         panelisi1.add(BtnGudang);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label9);

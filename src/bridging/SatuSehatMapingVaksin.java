@@ -344,6 +344,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -420,6 +421,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Vaksin System :");
+        jLabel4.setLabelFor(VaksinSystem);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(155, 10, 90, 23);
@@ -447,6 +449,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         btnBarang.setBounds(492, 10, 28, 23);
 
         jLabel5.setText("Route Code :");
+        jLabel5.setLabelFor(RouteCode);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 81, 23);
@@ -461,6 +464,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         RouteCode.setBounds(85, 40, 70, 23);
 
         jLabel8.setText("Dose Code :");
+        jLabel8.setLabelFor(DoseCode);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 70, 81, 23);
@@ -484,11 +488,13 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         VaksinCode.setBounds(85, 10, 70, 23);
 
         jLabel9.setText("Vaksin Code :");
+        jLabel9.setLabelFor(VaksinCode);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 10, 81, 23);
 
         jLabel10.setText("Display :");
+        jLabel10.setLabelFor(VaksinDisplay);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(526, 10, 60, 23);
@@ -503,6 +509,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         VaksinDisplay.setBounds(590, 10, 140, 23);
 
         jLabel11.setText("Route System :");
+        jLabel11.setLabelFor(RouteSystem);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(155, 40, 90, 23);
@@ -526,16 +533,19 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         RouteDisplay.setBounds(590, 40, 140, 23);
 
         jLabel12.setText("Route Display :");
+        jLabel12.setLabelFor(RouteDisplay);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(490, 40, 96, 23);
 
         jLabel13.setText("Dose Unit :");
+        jLabel13.setLabelFor(DoseUnit);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(490, 70, 96, 23);
 
         jLabel14.setText("Dose System :");
+        jLabel14.setLabelFor(DoseSystem);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(155, 70, 90, 23);

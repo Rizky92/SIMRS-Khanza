@@ -587,6 +587,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Rawat :");
+        label15.setLabelFor(NoRawat);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -603,6 +604,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         NoRawat.setBounds(79, 10, 226, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -619,12 +621,14 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         Tgl1.setBounds(79, 40, 100, 23);
 
         label16.setText("Pasien :");
+        label16.setLabelFor(kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(385, 10, 60, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -712,6 +716,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -989,11 +994,13 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
         InformasiTambahan.setBounds(124, 10, 220, 23);
 
         jLabel5.setText("Informasi Tambahan :");
+        jLabel5.setLabelFor(InformasiTambahan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelisi8.add(jLabel5);
         jLabel5.setBounds(0, 10, 120, 23);
 
         jLabel6.setText("Diagnosis Klinis :");
+        jLabel6.setLabelFor(DiagnosisKlinis);
         jLabel6.setName("jLabel6"); // NOI18N
         panelisi8.add(jLabel6);
         jLabel6.setBounds(0, 40, 120, 23);

@@ -385,6 +385,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -467,16 +468,19 @@ public class DlgPasienMati extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Jam :");
+        jLabel8.setLabelFor(cmbJam);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(209, 10, 39, 23);
 
         jLabel4.setText("No.Rekam Medik :");
+        jLabel4.setLabelFor(TNoRM);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 40, 115, 23);
 
         jLabel9.setText("Keterangan :");
+        jLabel9.setLabelFor(TKtg);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 130, 115, 23);
@@ -564,16 +568,19 @@ public class DlgPasienMati extends javax.swing.JDialog {
         cmbDtk.setBounds(381, 10, 62, 23);
 
         jLabel10.setText("Tgl.Meninggal :");
+        jLabel10.setLabelFor(DTPTgl);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 115, 23);
 
         jLabel5.setText("Di :");
+        jLabel5.setLabelFor(tmptmeninggal);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(455, 10, 20, 23);
 
         jLabel11.setText("ICD-X ( Langsung ) :");
+        jLabel11.setLabelFor(icd4);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(387, 100, 110, 23);
@@ -584,16 +591,19 @@ public class DlgPasienMati extends javax.swing.JDialog {
         jLabel12.setBounds(0, 70, 115, 23);
 
         jLabel13.setText("ICD-X ( Dasar ) :");
+        jLabel13.setLabelFor(icd1);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(117, 70, 110, 23);
 
         jLabel14.setText("ICD-X ( Antara #1 ) :");
+        jLabel14.setLabelFor(icd2);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(117, 100, 110, 23);
 
         jLabel15.setText("ICD-X ( Antara #2 ) :");
+        jLabel15.setLabelFor(icd3);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(387, 70, 110, 23);
@@ -645,6 +655,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
         tmptmeninggal.setBounds(478, 10, 176, 23);
 
         jLabel16.setText("DPJP :");
+        jLabel16.setLabelFor(KdDokter);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(312, 130, 60, 23);

@@ -116,6 +116,7 @@ public class DlgBulananHAIs extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi1.add(label11);
@@ -227,6 +228,7 @@ public class DlgBulananHAIs extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Ruang :");
+        label17.setLabelFor(NmKamar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label17);

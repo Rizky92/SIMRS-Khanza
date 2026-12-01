@@ -813,6 +813,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel20.setText("Tgl.Donor :");
+        jLabel20.setLabelFor(TanggalCari1);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi2.add(jLabel20);
@@ -840,6 +841,7 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
         panelisi2.add(TanggalCari2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);

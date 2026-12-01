@@ -186,6 +186,7 @@ public final class SuratSifat extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -371,6 +372,7 @@ public final class SuratSifat extends javax.swing.JDialog {
         panelGlass8.setLayout(null);
 
         jLabel3.setText("Kode :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass8.add(jLabel3);
         jLabel3.setBounds(0, 12, 50, 23);
@@ -395,6 +397,7 @@ public final class SuratSifat extends javax.swing.JDialog {
         TNm.setBounds(295, 12, 325, 23);
 
         jLabel4.setText("Sifat :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass8.add(jLabel4);
         jLabel4.setBounds(200, 12, 92, 23);

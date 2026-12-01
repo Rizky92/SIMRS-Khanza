@@ -446,6 +446,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -473,6 +474,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -535,6 +537,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -582,6 +585,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -627,6 +631,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -664,6 +669,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -674,6 +680,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1. Pernapasan");
+        jLabel14.setLabelFor(cmbSkor1);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(40, 90, 140, 23);
@@ -696,6 +703,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("2. Saturasi Oksigen");
+        jLabel17.setLabelFor(cmbSkor2);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(40, 120, 140, 23);
@@ -725,11 +733,13 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         Skor1.setBounds(340, 90, 44, 23);
 
         jLabel20.setText("Skor :");
+        jLabel20.setLabelFor(Skor1);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(290, 90, 45, 23);
 
         jLabel22.setText("Skor :");
+        jLabel22.setLabelFor(Skor2);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(290, 120, 45, 23);
@@ -744,6 +754,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("7. Suhu");
+        jLabel23.setLabelFor(cmbSkor7);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(470, 150, 110, 23);
@@ -764,6 +775,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         cmbSkor3.setBounds(180, 150, 110, 23);
 
         jLabel26.setText("Skor :");
+        jLabel26.setLabelFor(Skor7);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(690, 150, 50, 23);
@@ -777,6 +789,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         Skor3.setBounds(340, 150, 44, 23);
 
         jLabel27.setText("Total Skor :");
+        jLabel27.setLabelFor(TotalSkor);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(0, 210, 75, 23);
@@ -817,6 +830,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("3. Penggunaan O2");
+        jLabel24.setLabelFor(cmbSkor3);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(40, 150, 140, 23);
@@ -839,6 +853,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("4. Denyut Jantung");
+        jLabel25.setLabelFor(cmbSkor4);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(40, 180, 140, 23);
@@ -861,21 +876,25 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel29.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel29.setText("5. Retraksi Dada");
+        jLabel29.setLabelFor(cmbSkor5);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(470, 90, 110, 23);
 
         jLabel30.setText("Skor :");
+        jLabel30.setLabelFor(Skor3);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(290, 150, 45, 23);
 
         jLabel31.setText("Skor :");
+        jLabel31.setLabelFor(Skor4);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(290, 180, 45, 23);
 
         jLabel32.setText("Skor :");
+        jLabel32.setLabelFor(Skor5);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(690, 90, 50, 23);
@@ -906,6 +925,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
 
         jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel33.setText("6. CRT");
+        jLabel33.setLabelFor(cmbSkor6);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(470, 120, 110, 23);
@@ -935,12 +955,14 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         Skor7.setBounds(745, 150, 44, 23);
 
         jLabel34.setText("Skor :");
+        jLabel34.setLabelFor(Skor6);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(690, 120, 50, 23);
 
         jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel35.setText("8. Warna Kulit");
+        jLabel35.setLabelFor(cmbSkor8);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(470, 180, 110, 23);
@@ -961,6 +983,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         cmbSkor8.setBounds(585, 180, 110, 23);
 
         jLabel36.setText("Skor :");
+        jLabel36.setLabelFor(Skor8);
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
         jLabel36.setBounds(690, 180, 50, 23);
@@ -974,6 +997,7 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         Skor8.setBounds(745, 180, 44, 23);
 
         jLabel41.setText("Aktifkan Code Blue :");
+        jLabel41.setLabelFor(cmbCodeBlue);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(595, 210, 110, 23);

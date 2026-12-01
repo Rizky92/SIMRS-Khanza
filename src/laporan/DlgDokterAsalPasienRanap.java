@@ -146,6 +146,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(jLabel6);
@@ -240,6 +241,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi4.add(label11);
@@ -261,6 +263,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
         panelisi4.add(Tgl2);
 
         label17.setText("Cara Bayar :");
+        label17.setLabelFor(kdpenjab);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi4.add(label17);

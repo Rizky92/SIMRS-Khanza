@@ -365,6 +365,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -421,6 +422,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Kode Barang :");
+        label1.setLabelFor(kode_brng);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 89, 23);
@@ -444,16 +446,19 @@ public final class IPSRSBarang extends javax.swing.JDialog {
         nama_brng.setBounds(93, 40, 480, 23);
 
         label7.setText("Jenis :");
+        label7.setLabelFor(kdjenis);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(386, 70, 40, 23);
 
         label10.setText("Nama Barang :");
+        label10.setLabelFor(nama_brng);
         label10.setName("label10"); // NOI18N
         FormInput.add(label10);
         label10.setBounds(0, 40, 89, 23);
 
         label19.setText("Satuan :");
+        label19.setLabelFor(kode_sat);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label19);
@@ -489,6 +494,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
         btnSatuan.setBounds(307, 70, 25, 23);
 
         label20.setText("Stok :");
+        label20.setLabelFor(stok);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label20);
@@ -516,6 +522,7 @@ public final class IPSRSBarang extends javax.swing.JDialog {
         harga.setBounds(573, 10, 150, 23);
 
         label2.setText("Harga : Rp.");
+        label2.setLabelFor(harga);
         label2.setName("label2"); // NOI18N
         FormInput.add(label2);
         label2.setBounds(479, 10, 90, 23);

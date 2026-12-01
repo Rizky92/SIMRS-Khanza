@@ -1019,6 +1019,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         NmPegawai.setBounds(300, 100, 180, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 70, 70, 23);
@@ -1039,16 +1040,19 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Jk.setBounds(74, 40, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
 
         jLabel12.setText("BB :");
+        jLabel12.setLabelFor(BB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(170, 70, 70, 23);
@@ -1156,6 +1160,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         jLabel94.setBounds(20, 550, 180, 23);
 
         jLabel38.setText("Pekerjaan :");
+        jLabel38.setLabelFor(Pekerjaan);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(360, 70, 70, 23);
@@ -1171,6 +1176,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Pekerjaan.setBounds(435, 70, 150, 23);
 
         jLabel33.setText("Penyakit Utama :");
+        jLabel33.setLabelFor(Penyakit_Utama);
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
         jLabel33.setBounds(70, 180, 120, 23);
@@ -1200,6 +1206,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         jSeparator12.setBounds(0, 272, 1270, 2);
 
         jLabel39.setText("Apakah Pasien Hamil :");
+        jLabel39.setLabelFor(Hamil);
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
         jLabel39.setBounds(70, 140, 120, 23);
@@ -1215,6 +1222,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Kesudahan.setBounds(490, 140, 130, 23);
 
         jLabel40.setText("Penyakit Lain :");
+        jLabel40.setLabelFor(PenyakitLain);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(660, 140, 127, 23);
@@ -1230,6 +1238,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Hamil.setBounds(190, 140, 130, 23);
 
         jLabel41.setText("Kesudahan :");
+        jLabel41.setLabelFor(Kesudahan);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(360, 140, 127, 23);
@@ -1245,6 +1254,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         PenyakitLain.setBounds(790, 140, 128, 23);
 
         jLabel49.setText("Kesudahan E.S.O :");
+        jLabel49.setLabelFor(TanggaKesudahan);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(580, 460, 95, 23);
@@ -1293,6 +1303,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         label11.setBounds(580, 10, 110, 23);
 
         jLabel42.setText("Apakah reaksi E.S.O yang sama timbul sewaktu obat yang dicurigai digunakan kembali :");
+        jLabel42.setLabelFor(ReaksiSama);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(410, 900, 450, 23);
@@ -1340,6 +1351,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         jLabel53.setBounds(800, 560, 90, 23);
 
         jLabel47.setText("Obat 1 :");
+        jLabel47.setLabelFor(Obat1);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(20, 590, 60, 23);
@@ -1392,6 +1404,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat1.setBounds(1200, 590, 28, 23);
 
         jLabel54.setText("Obat 2 :");
+        jLabel54.setLabelFor(Obat2);
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
         jLabel54.setBounds(20, 620, 60, 23);
@@ -1438,6 +1451,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat2.setBounds(1200, 620, 28, 23);
 
         jLabel55.setText("Obat 3 :");
+        jLabel55.setLabelFor(Obat3);
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
         jLabel55.setBounds(20, 650, 60, 23);
@@ -1484,6 +1498,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat3.setBounds(1200, 650, 28, 23);
 
         jLabel56.setText("Obat 4 :");
+        jLabel56.setLabelFor(Obat4);
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(20, 680, 60, 23);
@@ -1530,6 +1545,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat4.setBounds(1200, 680, 28, 23);
 
         jLabel57.setText("Obat 5 :");
+        jLabel57.setLabelFor(Obat5);
         jLabel57.setName("jLabel57"); // NOI18N
         FormInput.add(jLabel57);
         jLabel57.setBounds(20, 710, 60, 23);
@@ -1576,6 +1592,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat5.setBounds(1200, 710, 28, 23);
 
         jLabel58.setText("Obat 6 :");
+        jLabel58.setLabelFor(Obat6);
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
         jLabel58.setBounds(20, 740, 60, 23);
@@ -1622,6 +1639,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat6.setBounds(1200, 740, 28, 23);
 
         jLabel59.setText("Obat 7 :");
+        jLabel59.setLabelFor(Obat7);
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(20, 770, 60, 23);
@@ -1668,6 +1686,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat7.setBounds(1200, 770, 28, 23);
 
         jLabel60.setText("Obat 8 :");
+        jLabel60.setLabelFor(Obat8);
         jLabel60.setName("jLabel60"); // NOI18N
         FormInput.add(jLabel60);
         jLabel60.setBounds(20, 800, 60, 23);
@@ -1714,6 +1733,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat8.setBounds(1200, 800, 28, 23);
 
         jLabel61.setText("Obat 9 :");
+        jLabel61.setLabelFor(Obat9);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(20, 830, 60, 23);
@@ -1760,6 +1780,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         BtnObat9.setBounds(1200, 830, 28, 23);
 
         jLabel62.setText("Obat 10 :");
+        jLabel62.setLabelFor(Obat10);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(20, 860, 60, 23);
@@ -2530,6 +2551,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel243.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel243.setText("1. Apakah ada laporan efek samping obat yang serupa ?");
+        jLabel243.setLabelFor(Naranjo1);
         jLabel243.setName("jLabel243"); // NOI18N
         FormInput.add(jLabel243);
         jLabel243.setBounds(110, 970, 670, 23);
@@ -2567,6 +2589,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel244.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel244.setText("2. Apakah efek samping obat terjadi setelah pembersihan obat yang dicurigai ?");
+        jLabel244.setLabelFor(Naranjo2);
         jLabel244.setName("jLabel244"); // NOI18N
         FormInput.add(jLabel244);
         jLabel244.setBounds(110, 1000, 670, 23);
@@ -2594,6 +2617,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel245.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel245.setText("3. Apakah efek samping obat membaik setelah obat diberhentikan atau obat antagonis khusus diberikan ?");
+        jLabel245.setLabelFor(Naranjo3);
         jLabel245.setName("jLabel245"); // NOI18N
         FormInput.add(jLabel245);
         jLabel245.setBounds(110, 1030, 670, 23);
@@ -2621,6 +2645,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel246.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel246.setText("4. Apakah efek samping obat terjadi berulang kali setelah obat diberikan kembali ?");
+        jLabel246.setLabelFor(Naranjo4);
         jLabel246.setName("jLabel246"); // NOI18N
         FormInput.add(jLabel246);
         jLabel246.setBounds(110, 1060, 670, 23);
@@ -2648,6 +2673,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel247.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel247.setText("5. Apakah ada alternative lain penyebab yang dapat menjelaskan kemungkinan efek samping obat ?");
+        jLabel247.setLabelFor(Naranjo5);
         jLabel247.setName("jLabel247"); // NOI18N
         FormInput.add(jLabel247);
         jLabel247.setBounds(110, 1090, 670, 23);
@@ -2675,6 +2701,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel248.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel248.setText("6. Apakah efek samping obat muncul kembali ketika placebo diberikan ?");
+        jLabel248.setLabelFor(Naranjo6);
         jLabel248.setName("jLabel248"); // NOI18N
         FormInput.add(jLabel248);
         jLabel248.setBounds(110, 1120, 670, 23);
@@ -2702,6 +2729,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel249.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel249.setText("7. Apakah Obat yang dicurigai terdeteksi didalam darah atau cairan tubuh lainnya dengan konsentrasi yang toksik ?");
+        jLabel249.setLabelFor(Naranjo7);
         jLabel249.setName("jLabel249"); // NOI18N
         FormInput.add(jLabel249);
         jLabel249.setBounds(110, 1150, 670, 23);
@@ -2753,6 +2781,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel250.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel250.setText("9. Apakah pasien pernah mengalami efek samping obat yang sama atau dengan obat yang mirip sebelumnya ?");
+        jLabel250.setLabelFor(Naranjo8);
         jLabel250.setName("jLabel250"); // NOI18N
         FormInput.add(jLabel250);
         jLabel250.setBounds(110, 1210, 670, 23);
@@ -2795,6 +2824,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel251.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel251.setText("8. Apakah efek samping obat bertambah parah ketika dosis obat ditingkatkan atau bertambah ringan ketika obat diturunkan dosisnya ?");
+        jLabel251.setLabelFor(Naranjo9);
         jLabel251.setName("jLabel251"); // NOI18N
         FormInput.add(jLabel251);
         jLabel251.setBounds(110, 1180, 670, 23);
@@ -2822,6 +2852,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
         jLabel252.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel252.setText("10. Apakah efek samping obat dapat dikonfirmasi dengan bukti yang obyektif ?");
+        jLabel252.setLabelFor(Naranjo10);
         jLabel252.setName("jLabel252"); // NOI18N
         FormInput.add(jLabel252);
         jLabel252.setBounds(110, 1240, 670, 23);
@@ -2840,6 +2871,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         jLabel253.setBounds(20, 940, 380, 23);
 
         jLabel69.setText("Pelapor:");
+        jLabel69.setLabelFor(Profesi);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(0, 100, 70, 23);
@@ -2865,6 +2897,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Profesi.setBounds(74, 100, 130, 23);
 
         label16.setText("Asal Ruangan/ Poliklinik :");
+        label16.setLabelFor(kdRuangan);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -2915,6 +2948,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         btnPegawai.setBounds(490, 100, 28, 23);
 
         jLabel14.setText("Suku :");
+        jLabel14.setLabelFor(Suku);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(370, 40, 60, 23);
@@ -2925,6 +2959,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Suku.setBounds(435, 40, 150, 23);
 
         jLabel27.setText("Umur :");
+        jLabel27.setLabelFor(Umur);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(170, 40, 70, 23);
@@ -3036,6 +3071,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         jLabel70.setBounds(273, 560, 110, 23);
 
         jLabel15.setText("No. Laporan :");
+        jLabel15.setLabelFor(NoSurat);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(580, 40, 110, 23);
@@ -3104,6 +3140,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -3131,6 +3168,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

@@ -407,6 +407,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -434,6 +435,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -522,6 +524,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -569,6 +572,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -614,6 +618,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -651,11 +656,13 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         btnPetugas.setBounds(758, 40, 28, 23);
 
         jLabel24.setText("Asesmen :");
+        jLabel24.setLabelFor(Asesmen);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(0, 70, 75, 23);
 
         jLabel29.setText("Monitoring :");
+        jLabel29.setLabelFor(Monitoring);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(400, 70, 70, 23);
@@ -695,6 +702,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         scrollPane2.setBounds(474, 70, 312, 63);
 
         jLabel25.setText("Diagnosis :");
+        jLabel25.setLabelFor(Diagnosis);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 140, 75, 23);
@@ -717,6 +725,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         scrollPane3.setBounds(79, 140, 312, 63);
 
         jLabel30.setText("Evaluasi :");
+        jLabel30.setLabelFor(Evaluasi);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(400, 140, 70, 23);
@@ -739,6 +748,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         scrollPane4.setBounds(474, 140, 312, 63);
 
         jLabel26.setText("Intervensi :");
+        jLabel26.setLabelFor(Intervensi);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 210, 75, 23);
@@ -761,6 +771,7 @@ public final class RMCatatanADIMEGizi extends javax.swing.JDialog {
         scrollPane5.setBounds(79, 210, 312, 63);
 
         jLabel31.setText("Instruksi :");
+        jLabel31.setLabelFor(Instruksi);
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
         jLabel31.setBounds(400, 210, 70, 23);

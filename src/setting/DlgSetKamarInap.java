@@ -161,6 +161,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Jam Minimal Dihitung di Kamar :");
+        jLabel4.setLabelFor(Jam);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(2, 12, 165, 23);
@@ -181,6 +182,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         jLabel5.setBounds(224, 12, 50, 23);
 
         jLabel6.setText("Fee Perujuk Ranap : Rp");
+        jLabel6.setLabelFor(fee);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass7.add(jLabel6);
         jLabel6.setBounds(2, 42, 181, 23);
@@ -197,6 +199,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         cmbYes.setBounds(170, 102, 70, 23);
 
         jLabel7.setText("Hitung Hari dari Awal Masuk :");
+        jLabel7.setLabelFor(cmbYes);
         jLabel7.setName("jLabel7"); // NOI18N
         panelGlass7.add(jLabel7);
         jLabel7.setBounds(2, 102, 165, 23);
@@ -211,6 +214,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         fee.setBounds(186, 42, 100, 23);
 
         jLabel8.setText("Aktifkan Diagnosa Akhir :");
+        jLabel8.setLabelFor(cmbYes2);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(292, 12, 160, 23);
@@ -227,6 +231,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         cmbYes2.setBounds(455, 12, 70, 23);
 
         jLabel9.setText("Biaya Ranap Gabung Bayi :");
+        jLabel9.setLabelFor(Bayi);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass7.add(jLabel9);
         jLabel9.setBounds(2, 72, 165, 23);
@@ -247,6 +252,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         jLabel10.setBounds(224, 72, 50, 23);
 
         jLabel11.setText("Aktifkan Hapus Data Salah :");
+        jLabel11.setLabelFor(cmbYes3);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass7.add(jLabel11);
         jLabel11.setBounds(292, 42, 160, 23);
@@ -274,11 +280,13 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
         cmbYes4.setBounds(455, 72, 70, 23);
 
         jLabel12.setText("Aktifkan Kamar Inap di Ralan :");
+        jLabel12.setLabelFor(cmbYes4);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass7.add(jLabel12);
         jLabel12.setBounds(242, 72, 210, 23);
 
         jLabel13.setText("Ijinkan User Merubah Status Kamar :");
+        jLabel13.setLabelFor(cmbYes5);
         jLabel13.setName("jLabel13"); // NOI18N
         panelGlass7.add(jLabel13);
         jLabel13.setBounds(242, 102, 210, 23);

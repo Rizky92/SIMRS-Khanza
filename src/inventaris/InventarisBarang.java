@@ -354,6 +354,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -410,6 +411,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label1.setText("Kode Barang :");
+        label1.setLabelFor(kode_barang);
         label1.setName("label1"); // NOI18N
         FormInput.add(label1);
         label1.setBounds(0, 10, 90, 23);
@@ -442,6 +444,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         jml_barang.setBounds(93, 70, 80, 23);
 
         label7.setText("Tahun Produksi :");
+        label7.setLabelFor(thn_produksi);
         label7.setName("label7"); // NOI18N
         FormInput.add(label7);
         label7.setBounds(175, 70, 90, 23);
@@ -456,16 +459,19 @@ public final class InventarisBarang extends javax.swing.JDialog {
         isbn.setBounds(442, 40, 261, 23);
 
         label8.setText("Barcode SN :");
+        label8.setLabelFor(isbn);
         label8.setName("label8"); // NOI18N
         FormInput.add(label8);
         label8.setBounds(369, 40, 70, 23);
 
         label10.setText("Nama Barang :");
+        label10.setLabelFor(nama_barang);
         label10.setName("label10"); // NOI18N
         FormInput.add(label10);
         label10.setBounds(0, 40, 90, 23);
 
         label9.setText("Jml.Barang :");
+        label9.setLabelFor(jml_barang);
         label9.setName("label9"); // NOI18N
         FormInput.add(label9);
         label9.setBounds(0, 70, 90, 23);
@@ -480,6 +486,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         thn_produksi.setBounds(269, 70, 85, 23);
 
         label19.setText("Produsen :");
+        label19.setLabelFor(kode_produsen);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label19);
@@ -515,6 +522,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         btnProdusen.setBounds(356, 100, 25, 23);
 
         label20.setText("Merk :");
+        label20.setLabelFor(id_merk);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label20);
@@ -550,6 +558,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         btnMerk.setBounds(705, 10, 25, 23);
 
         label21.setText("Kategori :");
+        label21.setLabelFor(id_kategori);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label21);
@@ -585,6 +594,7 @@ public final class InventarisBarang extends javax.swing.JDialog {
         btnKategori.setBounds(705, 70, 25, 23);
 
         label22.setText("Jenis :");
+        label22.setLabelFor(id_jenis);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label22);

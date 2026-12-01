@@ -154,6 +154,7 @@ public final class AplicareCekReferensiKamar extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Kode/Nama Kelas :");
+        jLabel16.setLabelFor(Kelas);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass6.add(jLabel16);

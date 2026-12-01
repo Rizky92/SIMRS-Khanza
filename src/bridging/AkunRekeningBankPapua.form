@@ -102,6 +102,9 @@
             <Component class="widget.Label" name="jLabel3">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Akun Rekening :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="kdrek"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel3" noResource="true"/>
               </Properties>
               <Constraints>
@@ -157,6 +160,9 @@
             <Component class="widget.Label" name="jLabel4">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nama User :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="TKd"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel4" noResource="true"/>
               </Properties>
               <Constraints>
@@ -194,6 +200,9 @@
             <Component class="widget.Label" name="jLabel5">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Password :"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="TPass"/>
+                </Property>
                 <Property name="name" type="java.lang.String" value="jLabel5" noResource="true"/>
               </Properties>
               <Constraints>

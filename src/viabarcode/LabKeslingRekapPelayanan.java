@@ -307,6 +307,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label10);
@@ -409,6 +410,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal Pencarian :");
+        label11.setLabelFor(WaktuPencarian);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(104, 23));
         panelisi4.add(label11);
@@ -445,6 +447,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi4.add(Tanggal2);
 
         jLabel19.setText("Kategori Parameter :");
+        jLabel19.setLabelFor(KategoriParameter);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(130, 23));
         panelisi4.add(jLabel19);
@@ -463,6 +466,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Pelanggan :");
+        label17.setLabelFor(NamaPelanggan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label17);
@@ -485,6 +489,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi3.add(btnPelanggan);
 
         label7.setText("Sampel :");
+        label7.setLabelFor(NamaSampel);
         label7.setName("label7"); // NOI18N
         label7.setPreferredSize(new java.awt.Dimension(54, 23));
         panelisi3.add(label7);
@@ -507,6 +512,7 @@ public class LabKeslingRekapPelayanan extends javax.swing.JDialog {
         panelisi3.add(btnSampel);
 
         label13.setText("Parameter :");
+        label13.setLabelFor(NamaParameter);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(69, 23));
         panelisi3.add(label13);

@@ -193,6 +193,7 @@ public final class BPJSCekRiwayatRujukanPCare extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass6.add(jLabel16);

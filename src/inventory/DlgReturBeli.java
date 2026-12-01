@@ -379,6 +379,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label25.setText("SubTotal :");
+        label25.setLabelFor(Subtotal);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label25);
@@ -391,6 +392,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         Subtotal.setBounds(656, 40, 117, 23);
 
         label27.setText("Hrga.Retur :");
+        label27.setLabelFor(Hargaretur);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label27);
@@ -453,12 +455,14 @@ public class DlgReturBeli extends javax.swing.JDialog {
         Jmlretur.setBounds(414, 40, 55, 23);
 
         label26.setText("Jml.Retur :");
+        label26.setLabelFor(Jmlretur);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label26);
         label26.setBounds(340, 40, 70, 23);
 
         label17.setText("Barang :");
+        label17.setLabelFor(Kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -487,6 +491,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         Satuanbar.setBounds(471, 10, 53, 23);
 
         label21.setText("No.Batch :");
+        label21.setLabelFor(NoBatch);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label21);
@@ -503,6 +508,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         NoBatch.setBounds(67, 40, 100, 23);
 
         label22.setText("Kadaluwarsa :");
+        label22.setLabelFor(Kadaluwarsa);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label22);
@@ -527,6 +533,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         panelisiBeli.setLayout(null);
 
         label15.setText("No.Retur :");
+        label15.setLabelFor(NoRetur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label15);
@@ -543,6 +550,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         NoRetur.setBounds(79, 10, 210, 23);
 
         label18.setText("No.Faktur :");
+        label18.setLabelFor(NoFaktur);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label18);
@@ -559,6 +567,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         NoFaktur.setBounds(79, 40, 210, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(Kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label13);
@@ -595,6 +604,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         BtnPtg.setBounds(744, 40, 28, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglRetur);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label11);
@@ -611,6 +621,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         TglRetur.setBounds(79, 70, 110, 23);
 
         label16.setText("Supplier :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisiBeli.add(label16);
@@ -646,6 +657,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
         BtnSpl.setBounds(744, 10, 28, 23);
 
         label32.setText("Lokasi :");
+        label32.setLabelFor(kdgudang);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisiBeli.add(label32);

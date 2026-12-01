@@ -192,6 +192,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label17.setText("Rekening :");
+        label17.setLabelFor(kdrek);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label17);
@@ -235,6 +236,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         label26.setBounds(525, 10, 90, 23);
 
         label21.setText("Tipe :");
+        label21.setLabelFor(tipe);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label21);
@@ -247,6 +249,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         tipe.setBounds(74, 40, 70, 23);
 
         label23.setText("Balance :");
+        label23.setLabelFor(balance);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label23);
@@ -259,6 +262,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         balance.setBounds(211, 40, 70, 23);
 
         label22.setText("Saldo Awal :");
+        label22.setLabelFor(saldoawal);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi4.add(label22);
@@ -289,6 +293,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label10);
@@ -386,6 +391,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label15.setText("No.Jurnal :");
+        label15.setLabelFor(NoJur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label15);
@@ -400,6 +406,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi3.add(NoJur);
 
         label16.setText("No. Bukti :");
+        label16.setLabelFor(NoBukti);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label16);
@@ -414,6 +421,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi3.add(NoBukti);
 
         label11.setText("Tgl.Jurnal :");
+        label11.setLabelFor(TglJurnal1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi3.add(label11);
@@ -447,6 +455,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
         panelisi3.add(TglJurnal2);
 
         label32.setText("Jenis :");
+        label32.setLabelFor(Jenis);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi3.add(label32);

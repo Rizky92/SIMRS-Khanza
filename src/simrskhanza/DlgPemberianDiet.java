@@ -381,6 +381,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel11.setText("Waktu Diet :");
+        jLabel11.setLabelFor(WaktuDiet2);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel11);
@@ -418,6 +419,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         panelGlass9.add(BtnJam2);
 
         jLabel12.setText("Bangsal :");
+        jLabel12.setLabelFor(NmBangsalCari);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(133, 23));
         panelGlass9.add(jLabel12);
@@ -451,6 +453,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass10.add(jLabel19);
@@ -478,6 +481,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         panelGlass10.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass10.add(jLabel6);
@@ -541,6 +545,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 12, 74, 23);
@@ -555,6 +560,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         TNoRw.setBounds(78, 12, 125, 23);
 
         jLabel9.setText("Diet :");
+        jLabel9.setLabelFor(KdDiet);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(367, 42, 39, 23);
@@ -583,6 +589,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         DTPTgl.setBounds(78, 42, 90, 23);
 
         jLabel10.setText("Tanggal :");
+        jLabel10.setLabelFor(DTPTgl);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 42, 74, 23);

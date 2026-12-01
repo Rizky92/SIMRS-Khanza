@@ -355,6 +355,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         label17.setText("Komponen Darah :");
+        label17.setLabelFor(kdkomponen);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(100, 23));
         panelisi4.add(label17);
@@ -386,6 +387,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
         panelisi4.add(btnKomponen);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(97, 23));
         panelisi4.add(label10);
@@ -496,6 +498,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Penyerahan :");
+        label15.setLabelFor(nopenyerahan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -512,6 +515,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
         nopenyerahan.setBounds(98, 10, 212, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -528,12 +532,14 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
         Tgl1.setBounds(98, 40, 90, 23);
 
         label16.setText("Petugas Cross :");
+        label16.setLabelFor(KdPetugas);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
         label16.setBounds(330, 10, 100, 23);
 
         label13.setText("Petugas P.J. :");
+        label13.setLabelFor(KdPetugas2);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);

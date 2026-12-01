@@ -522,6 +522,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -537,17 +538,20 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         Jk.setBounds(774, 10, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         label11.setText("Masuk Dirawat :");
+        label11.setLabelFor(MasukDirawat);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
         label11.setBounds(0, 40, 94, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(740, 10, 30, 23);
@@ -605,6 +609,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         jLabel101.setBounds(15, 760, 220, 23);
 
         label15.setText("Perawat/Petugas :");
+        label15.setLabelFor(KdPetugas);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
@@ -641,6 +646,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         BtnPetugas.setBounds(431, 780, 28, 23);
 
         jLabel42.setText("Pasien/Keluarga :");
+        jLabel42.setLabelFor(SaksiKeluarga);
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
         jLabel42.setBounds(460, 780, 110, 23);
@@ -660,12 +666,14 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         MasukDirawat.setBounds(98, 40, 131, 23);
 
         label12.setText("Rencana Pemulangan :");
+        label12.setLabelFor(RencanaPemulangan);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label12);
         label12.setBounds(240, 40, 120, 23);
 
         jLabel40.setText("Diagnosa Medis :");
+        jLabel40.setLabelFor(DiagnosaMedis);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(453, 40, 100, 23);
@@ -680,6 +688,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         DiagnosaMedis.setBounds(557, 40, 297, 23);
 
         jLabel41.setText("Alasan Masuk / Dirawat :");
+        jLabel41.setLabelFor(AlasanMasuk);
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
         jLabel41.setBounds(0, 70, 137, 23);
@@ -700,6 +709,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         jLabel53.setBounds(15, 100, 590, 23);
 
         jLabel43.setText("Pasien & Keluarga Pasien :");
+        jLabel43.setLabelFor(PengaruhRIKeluarga);
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
         jLabel43.setBounds(0, 120, 180, 23);
@@ -724,6 +734,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         PengaruhRIKeluarga.setBounds(184, 120, 80, 23);
 
         jLabel44.setText("Pekerjaan / Sekolah :");
+        jLabel44.setLabelFor(PengaruhRIPekerjaanSekolah);
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
         jLabel44.setBounds(0, 150, 180, 23);
@@ -748,6 +759,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         KeteranganPengaruhRIPekerjaanSekolah.setBounds(268, 150, 586, 23);
 
         jLabel45.setText("Keuangan :");
+        jLabel45.setLabelFor(PengaruhRIKeuangan);
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
         jLabel45.setBounds(0, 180, 180, 23);
@@ -1062,6 +1074,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Masuk Dirawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel19);
@@ -1089,6 +1102,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

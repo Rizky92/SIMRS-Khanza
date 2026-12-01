@@ -144,6 +144,7 @@ public class DlgSetEmbalase extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Biaya Embalase Obat :");
+        jLabel4.setLabelFor(Embalase);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 12, 120, 23);
@@ -167,6 +168,7 @@ public class DlgSetEmbalase extends javax.swing.JDialog {
         Tuslah.setBounds(363, 12, 120, 23);
 
         jLabel5.setText("Biaya Tuslah Obat :");
+        jLabel5.setLabelFor(Tuslah);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(260, 12, 100, 23);

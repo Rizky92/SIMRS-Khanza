@@ -169,6 +169,7 @@ public class DlgCopyResep extends javax.swing.JDialog {
         panelisi1.add(DTPCari2);
 
         label1.setText("Key word :");
+        label1.setLabelFor(TCari);
         label1.setName("label1"); // NOI18N
         label1.setPreferredSize(new java.awt.Dimension(78, 23));
         panelisi1.add(label1);

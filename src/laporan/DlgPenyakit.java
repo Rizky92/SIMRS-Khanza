@@ -346,6 +346,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         jLabel6.setRequestFocusEnabled(false);
@@ -406,6 +407,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         panelGlass9.add(LCount);
 
         jLabel11.setText("Halaman :");
+        jLabel11.setLabelFor(cmbHlm);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel11);
@@ -428,11 +430,13 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Kode Penyakit :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 90, 23);
 
         jLabel4.setText("Kategori :");
+        jLabel4.setLabelFor(kd_ktg);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 120, 90, 23);
@@ -457,6 +461,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         TKtg.setBounds(206, 120, 374, 23);
 
         jLabel8.setText("Nama Penyakit :");
+        jLabel8.setLabelFor(TNm);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(212, 10, 110, 23);
@@ -471,6 +476,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         TNm.setBounds(326, 10, 284, 23);
 
         jLabel9.setText("Ciri-ciri :");
+        jLabel9.setLabelFor(TCiri);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 90, 23);
@@ -503,6 +509,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         TKeterangan.setBounds(94, 90, 330, 23);
 
         jLabel10.setText("Keterangan :");
+        jLabel10.setLabelFor(TKeterangan);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 90, 90, 23);
@@ -545,11 +552,13 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         cmbStatus.setBounds(480, 90, 130, 23);
 
         jLabel12.setText("Status :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(426, 90, 50, 23);
 
         jLabel13.setText("IM :");
+        jLabel13.setLabelFor(cmbIM);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(496, 150, 50, 23);
@@ -566,6 +575,7 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         cmbIM.setBounds(550, 150, 60, 23);
 
         jLabel14.setText("Valid Code :");
+        jLabel14.setLabelFor(cmbValidCode);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 150, 90, 23);
@@ -593,11 +603,13 @@ public final class DlgPenyakit extends javax.swing.JDialog {
         cmbACCPDX.setBounds(264, 150, 60, 23);
 
         jLabel15.setText("ACC PDX :");
+        jLabel15.setLabelFor(cmbACCPDX);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(170, 150, 90, 23);
 
         jLabel16.setText("Asterisk :");
+        jLabel16.setLabelFor(cmbAsterisk);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(338, 150, 80, 23);

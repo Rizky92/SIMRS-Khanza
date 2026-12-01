@@ -310,6 +310,7 @@ public class TokoInputStok extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi5.add(label9);
@@ -361,6 +362,7 @@ public class TokoInputStok extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label18.setText("Keterangan :");
+        label18.setLabelFor(catatan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -377,6 +379,7 @@ public class TokoInputStok extends javax.swing.JDialog {
         catatan.setBounds(332, 10, 310, 23);
 
         label11.setText("Tanggal Opname :");
+        label11.setLabelFor(Tgl);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);

@@ -467,6 +467,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -494,6 +495,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -556,6 +558,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 70, 23);
@@ -603,6 +606,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -648,6 +652,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         ChkKejadian.setBounds(363, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -685,6 +690,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         btnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -694,6 +700,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("Minum :");
+        jLabel12.setLabelFor(Minum);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 70, 23);
@@ -719,11 +726,13 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Tranfusi.setBounds(319, 70, 70, 23);
 
         jLabel20.setText("Transfusi :");
+        jLabel20.setLabelFor(Tranfusi);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(262, 70, 53, 23);
 
         jLabel22.setText("Wash Out :");
+        jLabel22.setLabelFor(WashOut);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(536, 70, 59, 23);
@@ -739,6 +748,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         WashOut.setBounds(599, 70, 70, 23);
 
         jLabel23.setText("Infus :");
+        jLabel23.setLabelFor(Infus);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(148, 70, 35, 23);
@@ -764,11 +774,13 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Priming.setBounds(462, 70, 70, 23);
 
         jLabel28.setText("Sisa Priming :");
+        jLabel28.setLabelFor(Priming);
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
         jLabel28.setBounds(393, 70, 65, 23);
 
         jLabel29.setText("Urine :");
+        jLabel29.setLabelFor(Urine);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(0, 100, 70, 23);
@@ -784,6 +796,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Urine.setBounds(74, 100, 80, 23);
 
         jLabel13.setText("Pendarahan :");
+        jLabel13.setLabelFor(Pendarahan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(173, 100, 67, 23);
@@ -799,6 +812,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Pendarahan.setBounds(244, 100, 80, 23);
 
         jLabel24.setText("Muntah :");
+        jLabel24.setLabelFor(Muntah);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(328, 100, 67, 23);
@@ -814,6 +828,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Muntah.setBounds(399, 100, 80, 23);
 
         jLabel26.setText("Balance :");
+        jLabel26.setLabelFor(Balance);
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
         jLabel26.setBounds(0, 130, 70, 23);
@@ -829,6 +844,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Keterangan.setBounds(229, 130, 560, 23);
 
         jLabel25.setText("UFG :");
+        jLabel25.setLabelFor(UFG);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(483, 100, 67, 23);
@@ -850,11 +866,13 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         TtlInput.setBounds(714, 70, 75, 23);
 
         jLabel27.setText("Input :");
+        jLabel27.setLabelFor(TtlInput);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(673, 70, 37, 23);
 
         jLabel30.setText("Output :");
+        jLabel30.setLabelFor(TtlOutput);
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
         jLabel30.setBounds(638, 100, 67, 23);
@@ -871,6 +889,7 @@ public final class RMDataCatatanCairanHemodialisa extends javax.swing.JDialog {
         Balance.setBounds(74, 130, 80, 23);
 
         jLabel14.setText("Keterangan :");
+        jLabel14.setLabelFor(Keterangan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(158, 130, 67, 23);

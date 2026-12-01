@@ -498,6 +498,9 @@
                 <Component class="widget.Label" name="jLabel19">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Tanggal :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="DTPCari1"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel19" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -553,6 +556,9 @@
                 <Component class="widget.Label" name="jLabel6">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Key Word :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="TCari"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel6" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[70, 23]"/>
@@ -682,6 +688,9 @@
                 <Component class="widget.Label" name="jLabel4">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Club Prolanis :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="kdClub"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel4" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -734,6 +743,9 @@
                 <Component class="widget.Label" name="jLabel22">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Tgl.Pelayanan :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Tanggal"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel22" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -774,6 +786,9 @@
                 <Component class="widget.Label" name="jLabel27">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Kegiatan :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Kegiatan"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel27" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -824,6 +839,9 @@
                 <Component class="widget.Label" name="jLabel28">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Kelompok :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Kelompok"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel28" noResource="true"/>
                   </Properties>
                   <Constraints>
@@ -835,6 +853,9 @@
                 <Component class="widget.Label" name="jLabel36">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Materi :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Materi"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel36" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -875,6 +896,9 @@
                 <Component class="widget.Label" name="jLabel37">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Pembicara :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Pembicara"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel37" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -889,6 +913,9 @@
                 <Component class="widget.Label" name="jLabel38">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Lokasi :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Lokasi"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel38" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -916,6 +943,9 @@
                 <Component class="widget.Label" name="jLabel39">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Keterangan :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Keterangan"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel39" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>
@@ -943,6 +973,9 @@
                 <Component class="widget.Label" name="jLabel40">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Biaya :"/>
+                    <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                      <ComponentRef name="Biaya"/>
+                    </Property>
                     <Property name="name" type="java.lang.String" value="jLabel40" noResource="true"/>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[55, 23]"/>

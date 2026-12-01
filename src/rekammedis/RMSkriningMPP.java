@@ -467,6 +467,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl. Skrining :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -494,6 +495,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -599,11 +601,13 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         TNoRM.setBounds(217, 10, 112, 23);
 
         jLabel5.setText("Alamat :");
+        jLabel5.setLabelFor(AlamatLengkap);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(175, 40, 70, 23);
 
         label14.setText("Petugas MPP :");
+        label14.setLabelFor(KdPetugas);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -645,6 +649,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         BtnPetugas.setBounds(585, 505, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -658,6 +663,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         JK.setBounds(74, 40, 100, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
@@ -668,6 +674,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         AlamatLengkap.setBounds(249, 40, 348, 23);
 
         label11.setText("Tgl. Skrining :");
+        label11.setLabelFor(TglSkrining);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -685,6 +692,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
         TglSkrining.setBounds(689, 40, 90, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(JK);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);

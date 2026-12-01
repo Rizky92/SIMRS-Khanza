@@ -452,6 +452,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
 
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
 
@@ -477,6 +478,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
 
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
 
@@ -563,6 +565,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -595,6 +598,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         TPasien.setBounds(303, 10, 281, 23);
 
         jLabel8.setText("J.K. :");
+        jLabel8.setLabelFor(JK);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 40, 23);
@@ -606,6 +610,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         JK.setBounds(624, 10, 74, 23);
 
         jLabel9.setText("Umur :");
+        jLabel9.setLabelFor(Umur);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(700, 10, 45, 23);
@@ -617,6 +622,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         Umur.setBounds(749, 10, 40, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
@@ -673,6 +679,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         ChkKejadian.setBounds(367, 40, 23, 23);
 
         jLabel23.setText("DPJP :");
+        jLabel23.setLabelFor(KdDokter);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(370, 40, 75, 23);
@@ -707,6 +714,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         BtnDokter.setBounds(761, 40, 28, 23);
 
         jLabel22.setText("Pelapor :");
+        jLabel22.setLabelFor(KdPetugas);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 70, 75, 23);
@@ -811,6 +819,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         KomponenDarah.setBounds(106, 245, 85, 23);
 
         jLabel15.setText("Lainnya :");
+        jLabel15.setLabelFor(KomponenLainnya);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(202, 245, 60, 23);
@@ -826,6 +835,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         KomponenLainnya.setBounds(266, 245, 170, 23);
 
         jLabel17.setText("Volume :");
+        jLabel17.setLabelFor(Volume);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(445, 245, 60, 23);
@@ -847,6 +857,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
         jLabel18.setBounds(572, 245, 25, 23);
 
         jLabel24.setText("No.Kantong :");
+        jLabel24.setLabelFor(NoKantong);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(601, 245, 72, 23);

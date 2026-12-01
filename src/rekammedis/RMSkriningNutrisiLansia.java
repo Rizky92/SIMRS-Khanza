@@ -493,6 +493,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -520,6 +521,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -607,6 +609,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -654,6 +657,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -699,6 +703,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -736,6 +741,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel24.setText("Alergi :");
+        jLabel24.setLabelFor(Alergi);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(316, 100, 50, 23);
@@ -750,6 +756,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         Alergi.setBounds(370, 100, 419, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -759,6 +766,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         jLabel12.setText("BB :");
+        jLabel12.setLabelFor(BB);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 75, 23);
@@ -780,6 +788,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         jLabel13.setBounds(126, 70, 30, 23);
 
         jLabel15.setText("TB/PB :");
+        jLabel15.setLabelFor(TBPB);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(176, 70, 50, 23);
@@ -801,6 +810,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         jLabel25.setBounds(277, 70, 30, 23);
 
         jLabel29.setText("TD :");
+        jLabel29.setLabelFor(TD);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(324, 70, 42, 23);
@@ -838,6 +848,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         HR.setBounds(538, 70, 45, 23);
 
         jLabel32.setText("HR :");
+        jLabel32.setLabelFor(HR);
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
         jLabel32.setBounds(492, 70, 42, 23);
@@ -859,11 +870,13 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         RR.setBounds(697, 70, 45, 23);
 
         jLabel34.setText("RR :");
+        jLabel34.setLabelFor(RR);
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
         jLabel34.setBounds(651, 70, 42, 23);
 
         jLabel35.setText("Suhu :");
+        jLabel35.setLabelFor(Suhu);
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
         jLabel35.setBounds(0, 100, 75, 23);
@@ -901,6 +914,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         SpO2.setBounds(230, 100, 45, 23);
 
         jLabel38.setText("SpO2 :");
+        jLabel38.setLabelFor(SpO2);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(176, 100, 50, 23);
@@ -933,6 +947,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         jLabel75.setBounds(44, 150, 310, 23);
 
         jLabel92.setText("Nilai :");
+        jLabel92.setLabelFor(Nilai1);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(675, 150, 50, 23);
@@ -959,11 +974,13 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         SG2.setBounds(410, 180, 270, 23);
 
         jLabel69.setText("Nilai :");
+        jLabel69.setLabelFor(Nilai2);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(675, 180, 50, 23);
 
         jLabel73.setText("Total Skor :");
+        jLabel73.setLabelFor(TotalHasil);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(655, 360, 70, 23);
@@ -1018,6 +1035,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         SG3.setBounds(240, 210, 440, 23);
 
         jLabel70.setText("Nilai :");
+        jLabel70.setLabelFor(Nilai3);
         jLabel70.setName("jLabel70"); // NOI18N
         FormInput.add(jLabel70);
         jLabel70.setBounds(675, 210, 50, 23);
@@ -1030,6 +1048,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         Nilai3.setBounds(729, 210, 60, 23);
 
         jLabel71.setText("Nilai :");
+        jLabel71.setLabelFor(Nilai4);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(675, 240, 50, 23);
@@ -1084,6 +1103,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         SG6.setBounds(450, 300, 230, 23);
 
         jLabel72.setText("Nilai :");
+        jLabel72.setLabelFor(Nilai5);
         jLabel72.setName("jLabel72"); // NOI18N
         FormInput.add(jLabel72);
         jLabel72.setBounds(675, 270, 50, 23);
@@ -1121,6 +1141,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         SG5.setBounds(450, 270, 230, 23);
 
         jLabel74.setText("Nilai :");
+        jLabel74.setLabelFor(Nilai6);
         jLabel74.setName("jLabel74"); // NOI18N
         FormInput.add(jLabel74);
         jLabel74.setBounds(675, 300, 50, 23);
@@ -1140,6 +1161,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
         Nilai7.setBounds(729, 330, 60, 23);
 
         jLabel76.setText("Nilai :");
+        jLabel76.setLabelFor(Nilai7);
         jLabel76.setName("jLabel76"); // NOI18N
         FormInput.add(jLabel76);
         jLabel76.setBounds(675, 330, 50, 23);
@@ -1176,6 +1198,7 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
 
         jLabel49.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel49.setText("F. Indeks Masa Tubuh (IMT)");
+        jLabel49.setLabelFor(SG6);
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
         jLabel49.setBounds(44, 300, 400, 23);

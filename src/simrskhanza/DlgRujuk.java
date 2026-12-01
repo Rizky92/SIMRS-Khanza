@@ -395,6 +395,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rujuk :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -422,6 +423,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -476,6 +478,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("No.Rujuk :");
+        jLabel3.setLabelFor(TNoRj);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 72, 23);
@@ -490,6 +493,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         TNoRj.setBounds(75, 40, 140, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(DTPRujuk);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(237, 40, 60, 23);
@@ -504,6 +508,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         TTmpRujuk.setBounds(75, 70, 312, 23);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 72, 23);
@@ -527,6 +532,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         TDiagnosa.setBounds(75, 100, 282, 23);
 
         jLabel9.setText("Diagnosa :");
+        jLabel9.setLabelFor(TDiagnosa);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 100, 72, 23);
@@ -555,6 +561,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         DTPRujuk.setBounds(300, 40, 100, 23);
 
         jLabel12.setText("Rujuk Ke :");
+        jLabel12.setLabelFor(TTmpRujuk);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 70, 72, 23);
@@ -570,6 +577,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         TNoRM.setBounds(218, 10, 120, 23);
 
         jLabel5.setText("Dokter :");
+        jLabel5.setLabelFor(KdDokter);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 130, 72, 23);
@@ -607,16 +615,19 @@ public final class DlgRujuk extends javax.swing.JDialog {
         NmDokter.setBounds(177, 130, 180, 23);
 
         jLabel13.setText(" Kategori Rujuk :");
+        jLabel13.setLabelFor(ktrujuk);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(416, 100, 90, 23);
 
         jLabel14.setText(" Ambulance :");
+        jLabel14.setLabelFor(ambulance);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(416, 130, 90, 23);
 
         jLabel15.setText(" Keterangan :");
+        jLabel15.setLabelFor(ket);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(416, 70, 90, 23);
@@ -631,6 +642,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         ket.setBounds(510, 70, 170, 23);
 
         jLabel11.setText("Jam :");
+        jLabel11.setLabelFor(CmbJam);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(417, 40, 40, 23);

@@ -340,6 +340,7 @@ public final class KeuanganPersetujuanPengajuanBiaya extends javax.swing.JDialog
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label19.setText("P.J.Terkait :");
+        label19.setLabelFor(kdpegawai);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label19);
@@ -377,6 +378,7 @@ public final class KeuanganPersetujuanPengajuanBiaya extends javax.swing.JDialog
         panelisi3.add(BtnPegawai);
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCari);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(75, 23));
         panelisi3.add(label17);

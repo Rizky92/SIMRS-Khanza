@@ -537,6 +537,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -564,6 +565,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -651,6 +653,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -698,6 +701,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -743,6 +747,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -780,6 +785,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -868,6 +874,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
 
         jLabel78.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel78.setText("Kebiasaan Makan Manis");
+        jLabel78.setLabelFor(KebiasaanMakanManis);
         jLabel78.setName("jLabel78"); // NOI18N
         FormInput.add(jLabel78);
         jLabel78.setBounds(57, 90, 180, 23);
@@ -886,6 +893,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
 
         jLabel80.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel80.setText("Aktifitas Fisik Setiap Hari");
+        jLabel80.setLabelFor(AktifitasFisik);
         jLabel80.setName("jLabel80"); // NOI18N
         FormInput.add(jLabel80);
         jLabel80.setBounds(57, 120, 180, 23);
@@ -912,6 +920,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
 
         jLabel81.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel81.setText("Istirahat Cukup");
+        jLabel81.setLabelFor(IstirahatCukup);
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
         jLabel81.setBounds(57, 150, 180, 23);
@@ -1002,6 +1011,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         jLabel100.setBounds(10, 180, 490, 23);
 
         jLabel17.setText("IMT(BB/TB²) :");
+        jLabel17.setLabelFor(IMT);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(310, 200, 80, 23);
@@ -1019,6 +1029,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         KlasifikasiIMT.setBounds(569, 200, 220, 23);
 
         jLabel20.setText("Klasifikasi IMT :");
+        jLabel20.setLabelFor(KlasifikasiIMT);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(475, 200, 90, 23);
@@ -1065,6 +1076,7 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
         StatusObesitas.setBounds(132, 280, 140, 23);
 
         jLabel93.setText("Keterangan :");
+        jLabel93.setLabelFor(Keterangan);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(275, 280, 100, 23);

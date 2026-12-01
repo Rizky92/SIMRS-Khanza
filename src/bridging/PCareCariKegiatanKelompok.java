@@ -188,6 +188,7 @@ public final class PCareCariKegiatanKelompok extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel19.setText("Bulan :");
+        jLabel19.setLabelFor(Tanggal);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass6.add(jLabel19);

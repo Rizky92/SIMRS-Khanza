@@ -635,6 +635,7 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
         panelGlass11.add(TglPinjam2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass11.add(jLabel6);

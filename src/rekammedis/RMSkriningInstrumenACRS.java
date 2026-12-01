@@ -502,6 +502,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -529,6 +530,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -616,6 +618,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -663,6 +666,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -708,6 +712,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         ChkKejadian.setBounds(368, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -745,6 +750,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -970,6 +976,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         ACRS10.setBounds(570, 360, 130, 23);
 
         jLabel130.setText("Nilai :");
+        jLabel130.setLabelFor(NilaiACRS1);
         jLabel130.setName("jLabel130"); // NOI18N
         FormInput.add(jLabel130);
         jLabel130.setBounds(700, 90, 40, 23);
@@ -979,46 +986,55 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         NilaiACRS1.setBounds(744, 90, 45, 23);
 
         jLabel141.setText("Nilai :");
+        jLabel141.setLabelFor(NilaiACRS2);
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(700, 120, 40, 23);
 
         jLabel142.setText("Nilai :");
+        jLabel142.setLabelFor(NilaiACRS3);
         jLabel142.setName("jLabel142"); // NOI18N
         FormInput.add(jLabel142);
         jLabel142.setBounds(700, 150, 40, 23);
 
         jLabel143.setText("Nilai :");
+        jLabel143.setLabelFor(NilaiACRS4);
         jLabel143.setName("jLabel143"); // NOI18N
         FormInput.add(jLabel143);
         jLabel143.setBounds(700, 180, 40, 23);
 
         jLabel144.setText("Nilai :");
+        jLabel144.setLabelFor(NilaiACRS5);
         jLabel144.setName("jLabel144"); // NOI18N
         FormInput.add(jLabel144);
         jLabel144.setBounds(700, 210, 40, 23);
 
         jLabel145.setText("Nilai :");
+        jLabel145.setLabelFor(NilaiACRS6);
         jLabel145.setName("jLabel145"); // NOI18N
         FormInput.add(jLabel145);
         jLabel145.setBounds(700, 240, 40, 23);
 
         jLabel146.setText("Nilai :");
+        jLabel146.setLabelFor(NilaiACRS7);
         jLabel146.setName("jLabel146"); // NOI18N
         FormInput.add(jLabel146);
         jLabel146.setBounds(700, 270, 40, 23);
 
         jLabel147.setText("Nilai :");
+        jLabel147.setLabelFor(NilaiACRS8);
         jLabel147.setName("jLabel147"); // NOI18N
         FormInput.add(jLabel147);
         jLabel147.setBounds(700, 300, 40, 23);
 
         jLabel148.setText("Nilai :");
+        jLabel148.setLabelFor(NilaiACRS9);
         jLabel148.setName("jLabel148"); // NOI18N
         FormInput.add(jLabel148);
         jLabel148.setBounds(700, 330, 40, 23);
 
         jLabel149.setText("Nilai :");
+        jLabel149.setLabelFor(NilaiACRS10);
         jLabel149.setName("jLabel149"); // NOI18N
         FormInput.add(jLabel149);
         jLabel149.setBounds(700, 360, 40, 23);
@@ -1061,6 +1077,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
 
         jLabel160.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel160.setText("Kesan/Kesimpulan");
+        jLabel160.setLabelFor(Kesimpulan);
         jLabel160.setName("jLabel160"); // NOI18N
         FormInput.add(jLabel160);
         jLabel160.setBounds(44, 440, 100, 23);
@@ -1080,6 +1097,7 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
         Kesimpulan.setBounds(144, 440, 645, 23);
 
         jLabel162.setText("Total Nilai ACRS :");
+        jLabel162.setLabelFor(TotalNilai);
         jLabel162.setName("jLabel162"); // NOI18N
         FormInput.add(jLabel162);
         jLabel162.setBounds(610, 390, 130, 23);

@@ -137,6 +137,7 @@ public final class BPJSRiwayatRujukanPasien extends widget.Dialog {
         panelBawah.add(BtnKeluar);
 
         jLabel16.setText("Pasien :");
+        jLabel16.setLabelFor(noPeserta);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(90, 36));
         panelBawah.add(jLabel16);

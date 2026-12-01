@@ -154,6 +154,7 @@ public final class ApotekBPJSRiwayatPelayananObatSMC extends javax.swing.JDialog
         panelisi3.setLayout(null);
 
         label18.setText("Nama Pasien :");
+        label18.setLabelFor(namaPasien);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -166,6 +167,7 @@ public final class ApotekBPJSRiwayatPelayananObatSMC extends javax.swing.JDialog
         namaPasien.setBounds(93, 10, 400, 23);
 
         label11.setText("Tgl. Lahir :");
+        label11.setLabelFor(tglLahir);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -194,6 +196,7 @@ public final class ApotekBPJSRiwayatPelayananObatSMC extends javax.swing.JDialog
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("No. Kartu :");
+        jLabel16.setLabelFor(NoKaBPJS);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(54, 23));
         panelGlass6.add(jLabel16);
@@ -225,6 +228,7 @@ public final class ApotekBPJSRiwayatPelayananObatSMC extends javax.swing.JDialog
         panelGlass6.add(BtnCari);
 
         jLabel18.setText("Tgl. :");
+        jLabel18.setLabelFor(TanggalAwal);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(30, 23));
         panelGlass6.add(jLabel18);

@@ -286,6 +286,7 @@ public class DlgParkirJenis extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -358,11 +359,13 @@ public class DlgParkirJenis extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("ID Jenis :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(0, 12, 74, 23);
 
         jLabel4.setText("Jenis Parkir :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 42, 74, 23);
@@ -386,6 +389,7 @@ public class DlgParkirJenis extends javax.swing.JDialog {
         TNm.setBounds(78, 42, 260, 23);
 
         jLabel5.setText("Biaya Parkir : Rp.");
+        jLabel5.setLabelFor(TBiaya);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(323, 12, 100, 23);
@@ -401,6 +405,7 @@ public class DlgParkirJenis extends javax.swing.JDialog {
         TBiaya.setBounds(425, 12, 83, 23);
 
         jLabel8.setText("Sistem :");
+        jLabel8.setLabelFor(Sistem);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass7.add(jLabel8);
         jLabel8.setBounds(343, 42, 60, 23);

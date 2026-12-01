@@ -428,6 +428,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 10));
 
         jLabel14.setText("J.K. :");
+        jLabel14.setLabelFor(cmbCrJk);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(40, 23));
         panelGlass9.add(jLabel14);
@@ -449,6 +450,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         panelGlass9.add(cmbCrJk);
 
         jLabel11.setText("G.D. :");
+        jLabel11.setLabelFor(CmbCrGd);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(42, 23));
         panelGlass9.add(jLabel11);
@@ -470,6 +472,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         panelGlass9.add(CmbCrGd);
 
         jLabel16.setText("Stts.Nikah :");
+        jLabel16.setLabelFor(CmbCrStts);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel16);
@@ -499,6 +502,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         panelGlass9.add(jSeparator5);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -542,11 +546,13 @@ public final class DlgPetugas extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("NIP :");
+        jLabel3.setLabelFor(TNip);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 95, 23);
 
         jLabel4.setText("Nama Petugas :");
+        jLabel4.setLabelFor(TNm);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 42, 95, 23);
@@ -580,12 +586,14 @@ public final class DlgPetugas extends javax.swing.JDialog {
         TNm.setBounds(99, 42, 320, 23);
 
         jLabel8.setText("Jenis Kelamin :");
+        jLabel8.setLabelFor(CmbJk);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 72, 95, 23);
 
         jLabel9.setBackground(new java.awt.Color(120, 30, 120));
         jLabel9.setText("Gol. Darah :");
+        jLabel9.setLabelFor(CMbGd);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(235, 72, 110, 23);
@@ -601,6 +609,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         CMbGd.setBounds(349, 72, 70, 23);
 
         jLabel13.setText("Tmp/Tgl. Lahir :");
+        jLabel13.setLabelFor(TTmp);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 102, 95, 23);
@@ -619,6 +628,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         DTPLahir.setBounds(319, 102, 100, 23);
 
         jLabel18.setText("Agama :");
+        jLabel18.setLabelFor(cmbAgama);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(431, 12, 80, 23);
@@ -635,6 +645,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         cmbAgama.setBounds(515, 12, 125, 23);
 
         jLabel19.setText("Stts. Nikah :");
+        jLabel19.setLabelFor(CmbStts);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(636, 12, 100, 23);
@@ -651,16 +662,19 @@ public final class DlgPetugas extends javax.swing.JDialog {
         CmbStts.setBounds(740, 12, 135, 23);
 
         jLabel20.setText("Alamat :");
+        jLabel20.setLabelFor(TAlmt);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(431, 42, 80, 23);
 
         jLabel21.setText("No.Telp :");
+        jLabel21.setLabelFor(TTlp);
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
         jLabel21.setBounds(431, 72, 80, 23);
 
         jLabel12.setText("Jabatan  :");
+        jLabel12.setLabelFor(KdJbtn);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(431, 102, 80, 23);
@@ -731,6 +745,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
         BtnCariPegawai.setBounds(302, 12, 28, 23);
 
         jLabel23.setText("Email :");
+        jLabel23.setLabelFor(Email);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(631, 72, 50, 23);

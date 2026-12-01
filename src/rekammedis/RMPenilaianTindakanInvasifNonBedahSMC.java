@@ -738,6 +738,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Petugas :");
+        label14.setLabelFor(kdptg);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -787,6 +788,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         BtnDokter.setBounds(574, 40, 28, 23);
 
         jLabel8.setText("Tgl. Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(644, 10, 62, 23);
@@ -814,11 +816,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         Jk.setBounds(74, 40, 93, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
@@ -831,12 +835,14 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jSeparator1.setBounds(0, 70, 880, 1);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglAsuhan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
         label11.setBounds(605, 40, 52, 23);
 
         jLabel12.setText("Diagnosa :");
+        jLabel12.setLabelFor(Diagnosa);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(0, 80, 70, 23);
@@ -852,6 +858,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         Diagnosa.setBounds(74, 80, 168, 23);
 
         jLabel13.setText("Rencana Tindakan :");
+        jLabel13.setLabelFor(RencanaTindakan);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(245, 80, 102, 23);
@@ -867,6 +874,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         RencanaTindakan.setBounds(350, 80, 168, 23);
 
         jLabel14_StatusFungsional.setText("Status Fungsional :");
+        jLabel14_StatusFungsional.setLabelFor(StatusFungsional);
         jLabel14_StatusFungsional.setName("jLabel14_StatusFungsional"); // NOI18N
         FormInput.add(jLabel14_StatusFungsional);
         jLabel14_StatusFungsional.setBounds(521, 80, 97, 23);
@@ -882,6 +890,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         StatusFungsional.setBounds(621, 80, 168, 23);
 
         jLabel15.setText("TB :");
+        jLabel15.setLabelFor(TB);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(0, 700, 93, 23);
@@ -904,6 +913,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel24.setBounds(157, 700, 40, 23);
 
         jLabel16.setText("BB :");
+        jLabel16.setLabelFor(BB);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(278, 700, 70, 23);
@@ -926,6 +936,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel17.setBounds(412, 700, 40, 23);
 
         jLabel22.setText("TD :");
+        jLabel22.setLabelFor(TD);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(0, 620, 93, 23);
@@ -948,6 +959,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel23.setBounds(157, 620, 38, 23);
 
         jLabel18.setText("Nadi :");
+        jLabel18.setLabelFor(Nadi);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(278, 590, 70, 23);
@@ -970,6 +982,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel20.setBounds(412, 590, 40, 23);
 
         jLabel25.setText("Suhu :");
+        jLabel25.setLabelFor(Suhu);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(0, 590, 93, 23);
@@ -992,6 +1005,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel26.setBounds(157, 590, 38, 23);
 
         jLabel29.setText("SpO2 :");
+        jLabel29.setLabelFor(IO2);
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
         jLabel29.setBounds(0, 650, 93, 23);
@@ -1014,6 +1028,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel35.setBounds(157, 650, 38, 23);
 
         jLabel27.setText("Pernapasan :");
+        jLabel27.setLabelFor(Pernapasan);
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
         jLabel27.setBounds(278, 620, 70, 23);
@@ -1068,6 +1083,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         scrollPane3.setBounds(60, 130, 729, 63);
 
         jLabel9.setText("Simarc :");
+        jLabel9.setLabelFor(Simarc);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 510, 158, 23);
@@ -1091,6 +1107,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         scrollPane2.setBounds(60, 250, 729, 63);
 
         jLabel51.setText("Muntah Darah :");
+        jLabel51.setLabelFor(MuntahDarah);
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
         jLabel51.setBounds(0, 370, 135, 23);
@@ -1102,6 +1119,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel96.setBounds(0, 1060, 210, 20);
 
         jLabel132.setText("Lainnya :");
+        jLabel132.setLabelFor(KetSistemPernapasan);
         jLabel132.setName("jLabel132"); // NOI18N
         FormInput.add(jLabel132);
         jLabel132.setBounds(273, 320, 55, 23);
@@ -1130,6 +1148,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel133.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel133.setText("         D. Sistem Pernapasan :");
+        jLabel133.setLabelFor(SistemPernapasan);
         jLabel133.setName("jLabel133"); // NOI18N
         FormInput.add(jLabel133);
         jLabel133.setBounds(0, 320, 139, 23);
@@ -1152,11 +1171,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel14.setBounds(0, 780, 200, 20);
 
         jLabel38.setText("Double Antiplatelet :");
+        jLabel38.setLabelFor(Antiplatelet);
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
         jLabel38.setBounds(0, 450, 158, 23);
 
         jLabel40.setText("Beta Blocker :");
+        jLabel40.setLabelFor(BetaBlocker);
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
         jLabel40.setBounds(0, 480, 158, 23);
@@ -1259,11 +1280,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel134.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel134.setText("         B. Status Psikologis :");
+        jLabel134.setLabelFor(StatusPsiko);
         jLabel134.setName("jLabel134"); // NOI18N
         FormInput.add(jLabel134);
         jLabel134.setBounds(0, 200, 126, 23);
 
         jLabel135.setText("Lainnya :");
+        jLabel135.setLabelFor(KetPsiko);
         jLabel135.setName("jLabel135"); // NOI18N
         FormInput.add(jLabel135);
         jLabel135.setBounds(273, 200, 55, 23);
@@ -1297,16 +1320,19 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel45.setBounds(285, 400, 20, 23);
 
         jLabel46.setText("Lama Penggunaan :");
+        jLabel46.setLabelFor(LamaAntiPlatelet);
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
         jLabel46.setBounds(244, 450, 104, 23);
 
         jLabel47.setText("Lama Penggunaan :");
+        jLabel47.setLabelFor(LamaBetaBlocker);
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
         jLabel47.setBounds(244, 480, 104, 23);
 
         jLabel48.setText("Lama Penggunaan :");
+        jLabel48.setLabelFor(LamaSimarc);
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
         jLabel48.setBounds(244, 510, 104, 23);
@@ -1318,6 +1344,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel53.setBounds(0, 430, 200, 20);
 
         jLabel54.setText("Radialis Kanan :");
+        jLabel54.setLabelFor(RadialisKanan);
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
         jLabel54.setBounds(258, 750, 90, 23);
@@ -1334,6 +1361,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         RadialisKanan.setBounds(351, 750, 110, 23);
 
         jLabel55.setText("Radialis Kiri :");
+        jLabel55.setLabelFor(RadialisKiri);
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
         jLabel55.setBounds(0, 750, 120, 23);
@@ -1356,11 +1384,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel56.setBounds(0, 730, 200, 20);
 
         jLabel57.setText("Pedis Kanan :");
+        jLabel57.setLabelFor(PedisKanan);
         jLabel57.setName("jLabel57"); // NOI18N
         FormInput.add(jLabel57);
         jLabel57.setBounds(258, 800, 90, 23);
 
         jLabel58.setText("Pedis Kiri :");
+        jLabel58.setLabelFor(PedisKiri);
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
         jLabel58.setBounds(0, 800, 120, 23);
@@ -1409,11 +1439,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         Nyeri.setBounds(390, 850, 140, 23);
 
         jLabel87.setText("Durasi :");
+        jLabel87.setLabelFor(NyeriLama);
         jLabel87.setName("jLabel87"); // NOI18N
         FormInput.add(jLabel87);
         jLabel87.setBounds(390, 880, 45, 23);
 
         jLabel85.setText("Skala Nyeri :");
+        jLabel85.setLabelFor(NyeriSkala);
         jLabel85.setName("jLabel85"); // NOI18N
         FormInput.add(jLabel85);
         jLabel85.setBounds(530, 850, 69, 23);
@@ -1441,6 +1473,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NyeriSkala.setBounds(602, 850, 70, 23);
 
         jLabel90.setText("Lokasi :");
+        jLabel90.setLabelFor(NyeriLokasi);
         jLabel90.setName("jLabel90"); // NOI18N
         FormInput.add(jLabel90);
         jLabel90.setBounds(390, 910, 46, 23);
@@ -1469,6 +1502,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel59.setText("         H. Riwayat Alergi :");
+        jLabel59.setLabelFor(AlergiKeterangan);
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
         jLabel59.setBounds(0, 540, 117, 23);
@@ -1480,6 +1514,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel60.setBounds(0, 350, 138, 20);
 
         jLabel61.setText("BAB :");
+        jLabel61.setLabelFor(BAB);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(283, 370, 47, 23);
@@ -1514,6 +1549,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel62.setBounds(0, 400, 136, 23);
 
         jLabel63.setText("Urine /24 Jam :");
+        jLabel63.setLabelFor(Urine24Jam);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(139, 400, 82, 23);
@@ -1531,6 +1567,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         jLabel44.setBounds(0, 830, 200, 20);
 
         jLabel92.setText("Pencetus :");
+        jLabel92.setLabelFor(NyeriPencetus);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(596, 880, 70, 23);
@@ -1547,6 +1584,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NyeriPencetus.setBounds(669, 880, 120, 23);
 
         jLabel91.setText("Kualitas :");
+        jLabel91.setLabelFor(NyeriKualitas);
         jLabel91.setName("jLabel91"); // NOI18N
         FormInput.add(jLabel91);
         jLabel91.setBounds(390, 940, 46, 23);
@@ -1563,6 +1601,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NyeriKualitas.setBounds(440, 940, 120, 23);
 
         jLabel93.setText("Penjalaran :");
+        jLabel93.setLabelFor(NyeriPenjalaran);
         jLabel93.setName("jLabel93"); // NOI18N
         FormInput.add(jLabel93);
         jLabel93.setBounds(596, 910, 70, 23);
@@ -1853,6 +1892,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel236.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel236.setText("1. Mengendalikan Rangsang BAB");
+        jLabel236.setLabelFor(SkalaResiko1);
         jLabel236.setName("jLabel236"); // NOI18N
         FormInput.add(jLabel236);
         jLabel236.setBounds(60, 1180, 302, 23);
@@ -1874,6 +1914,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         SkalaResiko1.setBounds(365, 1180, 335, 23);
 
         jLabel218.setText("Nilai :");
+        jLabel218.setLabelFor(NilaiResiko1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(703, 1180, 40, 23);
@@ -1892,6 +1933,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel220.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel220.setText("2. Mengendalikan Rangsang BAK");
+        jLabel220.setLabelFor(SkalaResiko2);
         jLabel220.setName("jLabel220"); // NOI18N
         FormInput.add(jLabel220);
         jLabel220.setBounds(60, 1210, 302, 23);
@@ -1914,6 +1956,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         SkalaResiko2.setBounds(365, 1210, 335, 23);
 
         jLabel222.setText("Nilai :");
+        jLabel222.setLabelFor(NilaiResiko2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(703, 1210, 40, 23);
@@ -1932,48 +1975,56 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
 
         jLabel223.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel223.setText("3. Membersihkan Diri (Seka, Sisir, Sikat Gigi)");
+        jLabel223.setLabelFor(SkalaResiko3);
         jLabel223.setName("jLabel223"); // NOI18N
         FormInput.add(jLabel223);
         jLabel223.setBounds(60, 1240, 302, 23);
 
         jLabel226.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel226.setText("4. Menggunakan WC (In/Out, Lepas Pakaian/Celana, Siram)");
+        jLabel226.setLabelFor(SkalaResiko4);
         jLabel226.setName("jLabel226"); // NOI18N
         FormInput.add(jLabel226);
         jLabel226.setBounds(60, 1270, 302, 23);
 
         jLabel232.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel232.setText("5. Makan");
+        jLabel232.setLabelFor(SkalaResiko5);
         jLabel232.setName("jLabel232"); // NOI18N
         FormInput.add(jLabel232);
         jLabel232.setBounds(60, 1300, 302, 23);
 
         jLabel230.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel230.setText("6. Berubah Sikap Dari Berbaring Ke Duduk");
+        jLabel230.setLabelFor(SkalaResiko6);
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
         jLabel230.setBounds(60, 1330, 302, 23);
 
         jLabel233.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel233.setText("7. Berpindah/Berjalan");
+        jLabel233.setLabelFor(SkalaResiko7);
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
         jLabel233.setBounds(60, 1360, 302, 23);
 
         jLabel243.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel243.setText("8. Mengenakan Pakaian");
+        jLabel243.setLabelFor(SkalaResiko8);
         jLabel243.setName("jLabel243"); // NOI18N
         FormInput.add(jLabel243);
         jLabel243.setBounds(60, 1390, 302, 23);
 
         jLabel244.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel244.setText("9. Naik Turun Anak Tangga");
+        jLabel244.setLabelFor(SkalaResiko9);
         jLabel244.setName("jLabel244"); // NOI18N
         FormInput.add(jLabel244);
         jLabel244.setBounds(60, 1420, 302, 23);
 
         jLabel229.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel229.setText("10. Mandi");
+        jLabel229.setLabelFor(SkalaResiko10);
         jLabel229.setName("jLabel229"); // NOI18N
         FormInput.add(jLabel229);
         jLabel229.setBounds(60, 1450, 302, 23);
@@ -2120,11 +2171,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NilaiResiko3.setBounds(746, 1240, 43, 23);
 
         jLabel225.setText("Nilai :");
+        jLabel225.setLabelFor(NilaiResiko3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(703, 1240, 40, 23);
 
         jLabel228.setText("Nilai :");
+        jLabel228.setLabelFor(NilaiResiko4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(703, 1270, 40, 23);
@@ -2154,11 +2207,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NilaiResiko5.setBounds(746, 1300, 43, 23);
 
         jLabel231.setText("Nilai :");
+        jLabel231.setLabelFor(NilaiResiko5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(703, 1300, 40, 23);
 
         jLabel234.setText("Nilai :");
+        jLabel234.setLabelFor(NilaiResiko6);
         jLabel234.setName("jLabel234"); // NOI18N
         FormInput.add(jLabel234);
         jLabel234.setBounds(703, 1330, 40, 23);
@@ -2188,11 +2243,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NilaiResiko7.setBounds(746, 1360, 43, 23);
 
         jLabel239.setText("Nilai :");
+        jLabel239.setLabelFor(NilaiResiko7);
         jLabel239.setName("jLabel239"); // NOI18N
         FormInput.add(jLabel239);
         jLabel239.setBounds(703, 1360, 40, 23);
 
         jLabel240.setText("Nilai :");
+        jLabel240.setLabelFor(NilaiResiko8);
         jLabel240.setName("jLabel240"); // NOI18N
         FormInput.add(jLabel240);
         jLabel240.setBounds(703, 1390, 40, 23);
@@ -2222,11 +2279,13 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NilaiResiko9.setBounds(746, 1420, 43, 23);
 
         jLabel241.setText("Nilai :");
+        jLabel241.setLabelFor(NilaiResiko9);
         jLabel241.setName("jLabel241"); // NOI18N
         FormInput.add(jLabel241);
         jLabel241.setBounds(703, 1420, 40, 23);
 
         jLabel242.setText("Nilai :");
+        jLabel242.setLabelFor(NilaiResiko10);
         jLabel242.setName("jLabel242"); // NOI18N
         FormInput.add(jLabel242);
         jLabel242.setBounds(703, 1450, 40, 23);
@@ -2256,6 +2315,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         NilaiResikoTotal.setBounds(746, 1480, 43, 23);
 
         jLabel235.setText("Total :");
+        jLabel235.setLabelFor(NilaiResikoTotal);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(703, 1480, 40, 23);
@@ -2328,6 +2388,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -2361,6 +2422,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);
@@ -2442,6 +2504,7 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel1.setText("Pasien :");
+        jLabel1.setLabelFor(TNoRM1);
         jLabel1.setName("jLabel1"); // NOI18N
         jLabel1.setPreferredSize(new java.awt.Dimension(55, 23));
         FormMenu.add(jLabel1);

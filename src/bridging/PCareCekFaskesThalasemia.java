@@ -179,6 +179,7 @@ public final class PCareCekFaskesThalasemia extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel22.setText("Tgl.Rujukan :");
+        jLabel22.setLabelFor(Tanggal);
         jLabel22.setName("jLabel22"); // NOI18N
         jLabel22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel22);
@@ -197,6 +198,7 @@ public final class PCareCekFaskesThalasemia extends javax.swing.JDialog {
         panelGlass6.add(Tanggal);
 
         jLabel16.setText("No.Kartu :");
+        jLabel16.setLabelFor(NoKartu);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass6.add(jLabel16);
@@ -286,6 +288,7 @@ public final class PCareCekFaskesThalasemia extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel19.setText("Subspesialis :");
+        jLabel19.setLabelFor(KdSpesialis);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(72, 23));
         panelGlass7.add(jLabel19);
@@ -313,6 +316,7 @@ public final class PCareCekFaskesThalasemia extends javax.swing.JDialog {
         panelGlass7.add(BtnPropinsi);
 
         jLabel21.setText("Rujukan Khusus :");
+        jLabel21.setLabelFor(Khusus);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(130, 23));
         panelGlass7.add(jLabel21);

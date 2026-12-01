@@ -232,6 +232,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Retur :");
+        label15.setLabelFor(NoRetur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -248,6 +249,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         NoRetur.setBounds(67, 10, 110, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -264,6 +266,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         kdmem.setBounds(459, 10, 80, 23);
 
         label16.setText("Member :");
+        label16.setLabelFor(kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -318,6 +321,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         btnPetugas.setBounds(753, 40, 28, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(TglRetur);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -339,6 +343,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         TglRetur.setBounds(254, 10, 90, 23);
 
         label18.setText("Catatan :");
+        label18.setLabelFor(Catatan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -379,6 +384,7 @@ public class TokoReturPiutang extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi1.add(label10);

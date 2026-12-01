@@ -183,6 +183,7 @@ public final class SatuSehatReferensiKFASMC extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel7.setText("Product Type :");
+        jLabel7.setLabelFor(ProductType);
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(84, 23));
         panelGlass6.add(jLabel7);
@@ -193,6 +194,7 @@ public final class SatuSehatReferensiKFASMC extends javax.swing.JDialog {
         panelGlass6.add(ProductType);
 
         jLabel16.setText("Keyword :");
+        jLabel16.setLabelFor(TCari);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel16);
@@ -224,6 +226,7 @@ public final class SatuSehatReferensiKFASMC extends javax.swing.JDialog {
         panelGlass6.add(BtnCari);
 
         jLabel6.setText("Limit Data :");
+        jLabel6.setLabelFor(LimitData);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel6);

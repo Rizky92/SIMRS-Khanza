@@ -421,6 +421,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -448,6 +449,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -520,6 +522,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(233, 10, 55, 23);
@@ -538,6 +541,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Tanggal.setBounds(292, 10, 90, 23);
 
         jLabel5.setText("Uraian :");
+        jLabel5.setLabelFor(Uraian);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 100, 95, 23);
@@ -597,6 +601,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         scrollPane1.setBounds(99, 100, 306, 42);
 
         jLabel9.setText("Diajukan Oleh :");
+        jLabel9.setLabelFor(KdPetugas);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 95, 23);
@@ -619,11 +624,13 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         scrollPane2.setBounds(464, 100, 306, 42);
 
         jLabel10.setText("Tujuan :");
+        jLabel10.setLabelFor(Tujuan);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(410, 100, 50, 23);
 
         jLabel3.setText("No.Pengajuan :");
+        jLabel3.setLabelFor(NoPengajuan);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 95, 23);
@@ -633,6 +640,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         NoPengajuan.setBounds(99, 10, 130, 23);
 
         jLabel20.setText("Urgensi :");
+        jLabel20.setLabelFor(Urgensi);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 70, 95, 23);
@@ -649,6 +657,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Urgensi.setBounds(99, 70, 115, 23);
 
         jLabel11.setText("Volume :");
+        jLabel11.setLabelFor(Jumlah);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(222, 70, 52, 23);
@@ -672,11 +681,13 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Harga.setBounds(388, 70, 120, 23);
 
         jLabel12.setText("Harga :");
+        jLabel12.setLabelFor(Harga);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(334, 70, 50, 23);
 
         jLabel13.setText("Total Pengajuan :");
+        jLabel13.setLabelFor(Total);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(516, 70, 90, 23);
@@ -687,6 +698,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Total.setBounds(610, 70, 160, 23);
 
         jLabel14.setText("Keterangan :");
+        jLabel14.setLabelFor(Keterangan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(510, 150, 80, 23);
@@ -701,6 +713,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Keterangan.setBounds(595, 150, 175, 23);
 
         jLabel15.setText("Bidang :");
+        jLabel15.setLabelFor(Bidang);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(430, 40, 50, 23);
@@ -711,6 +724,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Bidang.setBounds(484, 40, 100, 23);
 
         jLabel16.setText("Departemen :");
+        jLabel16.setLabelFor(Departemen);
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
         jLabel16.setBounds(586, 40, 80, 23);
@@ -721,6 +735,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Departemen.setBounds(670, 40, 100, 23);
 
         jLabel17.setText("P.J.Terkait :");
+        jLabel17.setLabelFor(KdPetugasPJ);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(385, 10, 70, 23);
@@ -753,6 +768,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         btnPetugasPJ.setBounds(742, 10, 28, 23);
 
         jLabel22.setText("Lokasi :");
+        jLabel22.setLabelFor(Lokasi);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(281, 150, 50, 23);
@@ -767,6 +783,7 @@ public final class KeuanganPengajuanBiaya extends javax.swing.JDialog {
         Lokasi.setBounds(335, 150, 175, 23);
 
         jLabel23.setText("Target Sasaran :");
+        jLabel23.setLabelFor(TargetSasaran);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 150, 95, 23);

@@ -181,6 +181,7 @@ public final class DlgPembayaranRanapPerhari extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass5.add(label11);
@@ -320,6 +321,7 @@ public final class DlgPembayaranRanapPerhari extends javax.swing.JDialog {
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label20.setText("Cara Bayar :");
+        label20.setLabelFor(NmCaraBayar);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label20);
@@ -342,6 +344,7 @@ public final class DlgPembayaranRanapPerhari extends javax.swing.JDialog {
         FormInput.add(BtnCaraBayar);
 
         label17.setText("Kamar/Bangsal :");
+        label17.setLabelFor(nmbangsal);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(170, 23));
         FormInput.add(label17);

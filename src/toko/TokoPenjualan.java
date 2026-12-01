@@ -304,6 +304,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         panelisi1.add(BtnSimpan);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi1.add(label9);
@@ -407,6 +408,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         LTotal.setBounds(94, 10, 160, 23);
 
         label19.setText("Bayar :");
+        label19.setLabelFor(Bayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi5.add(label19);
@@ -434,6 +436,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         LKembali.setBounds(640, 40, 170, 23);
 
         jLabel11.setText("PPN(%) :");
+        jLabel11.setLabelFor(Persenppn);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(95, 23));
         panelisi5.add(jLabel11);
@@ -473,6 +476,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         Persenppn.setBounds(340, 10, 40, 23);
 
         label21.setText("Ongkir :");
+        label21.setLabelFor(Ongkir);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi5.add(label21);
@@ -499,6 +503,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Nota :");
+        label15.setLabelFor(NoNota);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -515,6 +520,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         NoNota.setBounds(74, 10, 140, 23);
 
         label14.setText("Petugas :");
+        label14.setLabelFor(kdptg);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);
@@ -541,6 +547,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         kdptg.setBounds(449, 40, 100, 23);
 
         label16.setText("Member :");
+        label16.setLabelFor(kdmem);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -601,6 +608,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         Jenisjual.setBounds(229, 70, 120, 23);
 
         label18.setText("Catatan :");
+        label18.setLabelFor(catatan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -617,12 +625,14 @@ public class TokoPenjualan extends javax.swing.JDialog {
         catatan.setBounds(74, 40, 275, 23);
 
         label12.setText("Jns.Jual :");
+        label12.setLabelFor(Jenisjual);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label12);
         label12.setBounds(170, 70, 55, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -644,6 +654,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         Tgl.setBounds(74, 70, 95, 23);
 
         jLabel10.setText("Akun Bayar :");
+        jLabel10.setLabelFor(AkunBayar);
         jLabel10.setName("jLabel10"); // NOI18N
         panelisi3.add(jLabel10);
         jLabel10.setBounds(365, 70, 80, 23);

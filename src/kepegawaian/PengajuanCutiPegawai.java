@@ -331,6 +331,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel19);
@@ -358,6 +359,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass9.add(jLabel6);
@@ -449,6 +451,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel26.setText("Tanggal :");
+        jLabel26.setLabelFor(DTPCari3);
         jLabel26.setName("jLabel26"); // NOI18N
         jLabel26.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass11.add(jLabel26);
@@ -476,6 +479,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         panelGlass11.add(DTPCari4);
 
         jLabel10.setText("Key Word :");
+        jLabel10.setLabelFor(TCari2);
         jLabel10.setName("jLabel10"); // NOI18N
         jLabel10.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass11.add(jLabel10);
@@ -571,6 +575,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Tgl. Pengajuan :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(218, 10, 108, 23);
@@ -595,6 +600,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         Tanggal.setBounds(329, 10, 90, 23);
 
         jLabel5.setText("Alamat Tujuan :");
+        jLabel5.setLabelFor(Alamat);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(435, 10, 95, 23);
@@ -617,6 +623,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         scrollPane1.setBounds(534, 10, 235, 52);
 
         jLabel3.setText("No. Pengajuan :");
+        jLabel3.setLabelFor(NoPengajuan);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 10, 87, 23);
@@ -627,6 +634,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         NoPengajuan.setBounds(90, 10, 125, 23);
 
         jLabel20.setText("Jenis Cuti :");
+        jLabel20.setLabelFor(Urgensi);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(561, 70, 85, 23);
@@ -648,6 +656,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         Urgensi.setBounds(649, 70, 120, 23);
 
         jLabel4.setText("Keperluan :");
+        jLabel4.setLabelFor(Kepentingan);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 100, 87, 23);
@@ -677,6 +686,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         Jumlah.setBounds(360, 70, 45, 23);
 
         jLabel17.setText("P.J.Terkait :");
+        jLabel17.setLabelFor(KdPetugasPJ);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(0, 40, 87, 23);
@@ -719,6 +729,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
         btnPetugasPJ.setBounds(422, 40, 28, 23);
 
         jLabel14.setText("Dari Tanggal :");
+        jLabel14.setLabelFor(Tgl1);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 70, 87, 23);

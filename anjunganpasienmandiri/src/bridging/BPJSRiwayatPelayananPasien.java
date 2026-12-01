@@ -149,6 +149,7 @@ public final class BPJSRiwayatPelayananPasien extends widget.Dialog {
         panelBawah.add(BtnKeluar);
 
         jLabel19.setText("Periode :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(95, 36));
         panelBawah.add(jLabel19);

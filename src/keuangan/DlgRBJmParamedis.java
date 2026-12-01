@@ -252,6 +252,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
         panelisi1.add(chkRadiologi);
 
         jLabel12.setText("Status :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi1.add(jLabel12);
@@ -362,6 +363,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label11.setText("Tgl.Tindakan :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label11);
@@ -397,6 +399,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
         Tgl2.setBounds(219, 10, 95, 23);
 
         label17.setText("Paramedis :");
+        label17.setLabelFor(nmptg);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label17);
@@ -427,6 +430,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
         btnParamedis.setBounds(790, 10, 28, 23);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(NmCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label19);
@@ -452,6 +456,7 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
         BtnCaraBayarRalanDokter.setBounds(790, 40, 28, 23);
 
         label20.setText("Departemen :");
+        label20.setLabelFor(NmDepartemen);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label20);

@@ -264,6 +264,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         panelGlass1.setLayout(null);
 
         label35.setText("Faskes :");
+        label35.setLabelFor(Nm);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label35);
@@ -274,6 +275,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         Nm.setBounds(75, 10, 220, 23);
 
         label34.setText("Alamat :");
+        label34.setLabelFor(Almt);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label34);
@@ -284,6 +286,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         Almt.setBounds(75, 40, 220, 23);
 
         label36.setText("Kota :");
+        label36.setLabelFor(Kota);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label36);
@@ -294,6 +297,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         Kota.setBounds(75, 70, 220, 23);
 
         label37.setText("Aktifkan WP ?");
+        label37.setLabelFor(YesNo);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label37);
@@ -335,6 +339,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         EGb.setBounds(431, 10, 143, 23);
 
         label38.setText("Propinsi :");
+        label38.setLabelFor(Propinsi);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label38);
@@ -351,6 +356,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         YesNo.setBounds(377, 10, 50, 23);
 
         label39.setText("Kontak :");
+        label39.setLabelFor(Kontak);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label39);
@@ -361,6 +367,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         Kontak.setBounds(75, 130, 220, 23);
 
         label40.setText("Email :");
+        label40.setLabelFor(Email);
         label40.setName("label40"); // NOI18N
         label40.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label40);
@@ -382,6 +389,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         scrollPane3.setBounds(610, 40, 203, 203);
 
         label41.setText("Logo :");
+        label41.setLabelFor(ELogo);
         label41.setName("label41"); // NOI18N
         label41.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label41);
@@ -408,6 +416,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         BtnCariLogo.setBounds(785, 10, 28, 23);
 
         label42.setText("BPJS :");
+        label42.setLabelFor(kdPPKBPJS);
         label42.setName("label42"); // NOI18N
         label42.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label42);
@@ -418,6 +427,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPKBPJS.setBounds(94, 280, 110, 23);
 
         label43.setText("Inhealth :");
+        label43.setLabelFor(kdPPKInhealth);
         label43.setName("label43"); // NOI18N
         label43.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label43);
@@ -428,6 +438,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPKInhealth.setBounds(262, 280, 110, 23);
 
         label44.setText(" Kemenkes :");
+        label44.setLabelFor(kdPPKKemenkes);
         label44.setName("label44"); // NOI18N
         label44.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label44);
@@ -438,6 +449,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPKKemenkes.setBounds(440, 280, 110, 23);
 
         label13.setText("Import koding hasil bridging klaim :");
+        label13.setLabelFor(SistemImportKoding);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass1.add(label13);
@@ -450,6 +462,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         SistemImportKoding.setBounds(225, 220, 70, 23);
 
         label14.setText("Aktifkan batas edit 2x24 jam :");
+        label14.setLabelFor(BatasEdit2x24jam);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass1.add(label14);
@@ -467,6 +480,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         label45.setBounds(0, 250, 160, 23);
 
         label46.setText(" Apotek BPJS :");
+        label46.setLabelFor(kdPPKApotekOnline);
         label46.setName("label46"); // NOI18N
         label46.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label46);
@@ -477,6 +491,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPKApotekOnline.setBounds(628, 280, 110, 23);
 
         label47.setText("Cutoff Gaji :");
+        label47.setLabelFor(CutoffGaji);
         label47.setName("label47"); // NOI18N
         label47.setPreferredSize(new java.awt.Dimension(35, 23));
         panelGlass1.add(label47);

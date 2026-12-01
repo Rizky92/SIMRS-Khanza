@@ -232,6 +232,7 @@ public final class ApotekBPJSDaftarPelayananObat extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Nomor SEP Apotek :");
+        jLabel16.setLabelFor(NomorSEP);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass6.add(jLabel16);

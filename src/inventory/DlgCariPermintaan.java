@@ -291,6 +291,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label10);
@@ -393,6 +394,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         panelisi4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label7.setText("Jenis :");
+        label7.setLabelFor(nmjenis);
         label7.setName("label7"); // NOI18N
         label7.setPreferredSize(new java.awt.Dimension(40, 23));
         panelisi4.add(label7);
@@ -415,6 +417,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         panelisi4.add(btnJenis);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(nmkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label22);
@@ -437,6 +440,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         panelisi4.add(BtnKategori);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(nmgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         panelisi4.add(label23);
@@ -493,6 +497,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label15.setText("No.Permintaan :");
+        label15.setLabelFor(NoPermintaan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label15);
@@ -509,6 +514,7 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         NoPermintaan.setBounds(95, 10, 170, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -525,12 +531,14 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         Tanggal1.setBounds(95, 40, 90, 23);
 
         label16.setText("Asal Permintaan :");
+        label16.setLabelFor(KdBangsal);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
         label16.setBounds(326, 10, 110, 23);
 
         label13.setText("Pegawai :");
+        label13.setLabelFor(KdPeg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label13);
@@ -644,12 +652,14 @@ public class DlgCariPermintaan extends javax.swing.JDialog {
         kdbar.setBounds(439, 70, 90, 23);
 
         label17.setText("Barang :");
+        label17.setLabelFor(kdbar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label17);
         label17.setBounds(326, 70, 110, 23);
 
         label14.setText("Status :");
+        label14.setLabelFor(Status);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);

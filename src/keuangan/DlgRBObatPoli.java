@@ -225,6 +225,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Beri Obat :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(85, 23));
         panelisi1.add(label11);
@@ -362,6 +363,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Poli :");
+        label17.setLabelFor(nmpoli);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(37, 23));
         FormInput.add(label17);
@@ -392,6 +394,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         BtnSeek2.setBounds(199, 10, 28, 23);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(nmpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label19);
@@ -422,6 +425,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         BtnSeek3.setBounds(461, 10, 28, 23);
 
         label20.setText("Asal Stok :");
+        label20.setLabelFor(nmasal);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label20);
@@ -452,6 +456,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         BtnSeek4.setBounds(714, 10, 28, 23);
 
         label21.setText("Jenis :");
+        label21.setLabelFor(nmjns);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(40, 23));
         FormInput.add(label21);
@@ -477,6 +482,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         BtnJenis.setBounds(199, 40, 28, 23);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(nmkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label22);
@@ -502,6 +508,7 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
         BtnKategori.setBounds(461, 40, 28, 23);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(nmgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label23);

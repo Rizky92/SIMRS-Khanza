@@ -237,6 +237,7 @@ public class DlgRBJmDokter extends javax.swing.JDialog {
         panelisi1.add(chkRadiologi);
 
         jLabel12.setText("Status :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi1.add(jLabel12);
@@ -347,6 +348,7 @@ public class DlgRBJmDokter extends javax.swing.JDialog {
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tgl.Tindakan :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label11);
@@ -378,6 +380,7 @@ public class DlgRBJmDokter extends javax.swing.JDialog {
         FormInput.add(Tgl2);
 
         label17.setText("Dokter :");
+        label17.setLabelFor(nmdokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(55, 23));
         FormInput.add(label17);
@@ -405,6 +408,7 @@ public class DlgRBJmDokter extends javax.swing.JDialog {
         FormInput.add(btnDokter);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(NmCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label19);

@@ -159,6 +159,7 @@ public final class DlgLhtBiaya extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 5));
 
         label11.setText("Tgl.Tagihan :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(75, 23));
         panelGlass5.add(label11);

@@ -345,6 +345,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -372,6 +373,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass9.add(jLabel6);
@@ -447,6 +449,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
         Tanggal.setBounds(64, 10, 90, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -492,6 +495,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
         ChkKejadian.setBounds(355, 10, 23, 23);
 
         jLabel18.setText("Ruang/Unit Diaudit :");
+        jLabel18.setLabelFor(KdRuang);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(430, 10, 130, 23);
@@ -525,6 +529,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("1.  Setiap Pemberian Injeksi, Needle Langsung Dimasukkan Safety Box");
+        jLabel14.setLabelFor(SetiapInjeksiNeedleLangsungDimasukkanSafetyBox);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(14, 40, 355, 23);
@@ -541,6 +546,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
 
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel17.setText("2.  Setiap Pemasangan IV, Canula Mandrain Dimasukkan Safety Box");
+        jLabel17.setLabelFor(SetiapPemasanganIvCanulaLangsungDimasukkanSafetyBox);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(460, 40, 340, 23);
@@ -557,6 +563,7 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("3.  Setiap Benda Tajam/Jarum Dimasukkan Safety Box");
+        jLabel23.setLabelFor(SetiapBendaTajamJarumDimasukkanSafetyXox);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(14, 70, 355, 23);
@@ -598,18 +605,21 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel22.setText("4.  Safety Box Tidak Lebih Dari 3/4 Harus Sudah Diganti");
+        jLabel22.setLabelFor(SafetyBoxTigaperempatDiganti);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(460, 70, 340, 23);
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText("5.  Safety Box Dalam Keadaan Bersih");
+        jLabel24.setLabelFor(SafetyBoxKeadaanBersih);
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
         jLabel24.setBounds(14, 100, 355, 23);
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("6.  Safety Box Tetap Dalam Keadaan Tertutup Setelah Digunakan");
+        jLabel25.setLabelFor(SafteyBoxTertutupSetelahDigunakan);
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
         jLabel25.setBounds(460, 100, 340, 23);

@@ -128,6 +128,7 @@ public final class SatuSehatReferensiLOINC extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Key Word :");
+        jLabel16.setLabelFor(Keyword);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass6.add(jLabel16);

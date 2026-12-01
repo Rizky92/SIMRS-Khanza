@@ -372,6 +372,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass5.add(jLabel6);
@@ -467,6 +468,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         panelGlass6.setLayout(null);
 
         jLabel3.setText("Pegawai :");
+        jLabel3.setLabelFor(TKd);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass6.add(jLabel3);
         jLabel3.setBounds(0, 10, 60, 23);
@@ -521,11 +523,13 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         CmbKategori.setBounds(538, 10, 220, 23);
 
         jLabel9.setText("Kategori Berkas :");
+        jLabel9.setLabelFor(CmbKategori);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass6.add(jLabel9);
         jLabel9.setBounds(434, 10, 100, 23);
 
         jLabel4.setText("J.K. :");
+        jLabel4.setLabelFor(JK);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass6.add(jLabel4);
         jLabel4.setBounds(0, 40, 60, 23);
@@ -542,6 +546,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         JK.setBounds(64, 40, 60, 23);
 
         jLabel5.setText("Jabatan :");
+        jLabel5.setLabelFor(Jabatan);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass6.add(jLabel5);
         jLabel5.setBounds(434, 40, 100, 23);
@@ -558,6 +563,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         Jabatan.setBounds(538, 40, 220, 23);
 
         jLabel8.setText("Bidang :");
+        jLabel8.setLabelFor(Bidang);
         jLabel8.setName("jLabel8"); // NOI18N
         panelGlass6.add(jLabel8);
         jLabel8.setBounds(0, 70, 60, 23);
@@ -574,6 +580,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         Bidang.setBounds(64, 70, 130, 23);
 
         jLabel10.setText("Jenjang Jabatan :");
+        jLabel10.setLabelFor(JenjangJabatan);
         jLabel10.setName("jLabel10"); // NOI18N
         panelGlass6.add(jLabel10);
         jLabel10.setBounds(434, 70, 100, 23);
@@ -601,6 +608,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         Departemen.setBounds(304, 70, 132, 23);
 
         jLabel11.setText("Departemen :");
+        jLabel11.setLabelFor(Departemen);
         jLabel11.setName("jLabel11"); // NOI18N
         panelGlass6.add(jLabel11);
         jLabel11.setBounds(200, 70, 100, 23);
@@ -617,6 +625,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         Pendidikan.setBounds(240, 40, 196, 23);
 
         jLabel12.setText("Pendidikan :");
+        jLabel12.setLabelFor(Pendidikan);
         jLabel12.setName("jLabel12"); // NOI18N
         panelGlass6.add(jLabel12);
         jLabel12.setBounds(152, 40, 85, 23);

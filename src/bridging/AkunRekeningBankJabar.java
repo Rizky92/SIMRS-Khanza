@@ -157,6 +157,7 @@ public class AkunRekeningBankJabar extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel3.setText("Rekening :");
+        jLabel3.setLabelFor(kdrek);
         jLabel3.setName("jLabel3"); // NOI18N
         panelGlass7.add(jLabel3);
         jLabel3.setBounds(1, 10, 65, 23);
@@ -193,6 +194,7 @@ public class AkunRekeningBankJabar extends javax.swing.JDialog {
         BtnPenjab.setBounds(399, 10, 28, 23);
 
         jLabel4.setText("Kode :");
+        jLabel4.setLabelFor(TKd);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(431, 10, 45, 23);

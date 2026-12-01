@@ -581,6 +581,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         panelGlass10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass10.add(jLabel6);
@@ -742,6 +743,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("Pasien :");
+        jLabel4.setLabelFor(TNoRM);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 55, 23);
@@ -756,6 +758,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         TNoRM.setBounds(59, 10, 90, 23);
 
         jLabel9.setText("Dokter :");
+        jLabel9.setLabelFor(KdDokter);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(0, 40, 55, 23);
@@ -793,6 +796,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         BtnDokter.setBounds(464, 40, 28, 23);
 
         jLabel11.setText("Unit/Poli :");
+        jLabel11.setLabelFor(KdPoli);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 70, 121, 23);
@@ -825,6 +829,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         BtnPoli.setBounds(464, 70, 28, 23);
 
         jLabel14.setText("Tgl. Periksa :");
+        jLabel14.setLabelFor(TanggalPeriksa);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(506, 10, 80, 23);
@@ -857,6 +862,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         NoReg.setBounds(590, 70, 120, 23);
 
         jLabel18.setText("No. Reg :");
+        jLabel18.setLabelFor(NoReg);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(506, 70, 80, 23);
@@ -879,6 +885,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         BtnPasien.setBounds(464, 10, 28, 23);
 
         jLabel19.setText("Cara Bayar :");
+        jLabel19.setLabelFor(kdpnj);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 100, 121, 23);
@@ -916,6 +923,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         btnPenjab.setBounds(464, 100, 28, 23);
 
         jLabel20.setText("Kuota :");
+        jLabel20.setLabelFor(Kuota);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(506, 100, 80, 23);

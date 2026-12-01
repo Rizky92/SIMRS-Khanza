@@ -357,6 +357,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         PanelInput.setLayout(null);
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         PanelInput.add(jLabel3);
         jLabel3.setBounds(0, 12, 92, 23);
@@ -377,6 +378,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         TPasien.setBounds(332, 12, 300, 23);
 
         jLabel9.setText("Dokter Perujuk :");
+        jLabel9.setLabelFor(KodePerujuk);
         jLabel9.setName("jLabel9"); // NOI18N
         PanelInput.add(jLabel9);
         jLabel9.setBounds(0, 42, 92, 23);
@@ -449,11 +451,13 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         btnDokter.setBounds(604, 42, 28, 23);
 
         jLabel15.setText("Tgl.Periksa :");
+        jLabel15.setLabelFor(Tanggal);
         jLabel15.setName("jLabel15"); // NOI18N
         PanelInput.add(jLabel15);
         jLabel15.setBounds(0, 72, 92, 23);
 
         jLabel4.setText("No.Permintaan :");
+        jLabel4.setLabelFor(TNoPermintaan);
         jLabel4.setName("jLabel4"); // NOI18N
         PanelInput.add(jLabel4);
         jLabel4.setBounds(409, 72, 90, 23);
@@ -478,6 +482,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         InformasiTambahan.setBounds(212, 102, 420, 23);
 
         jLabel5.setText("Informasi Tambahan Permintaan Foto :");
+        jLabel5.setLabelFor(InformasiTambahan);
         jLabel5.setName("jLabel5"); // NOI18N
         PanelInput.add(jLabel5);
         jLabel5.setBounds(0, 102, 209, 23);
@@ -492,6 +497,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         DiagnosisKlinis.setBounds(212, 132, 420, 23);
 
         jLabel6.setText("Indikasi Pemeriksaan / Diagnosis Klinis :");
+        jLabel6.setLabelFor(DiagnosisKlinis);
         jLabel6.setName("jLabel6"); // NOI18N
         PanelInput.add(jLabel6);
         jLabel6.setBounds(0, 132, 209, 23);
@@ -515,6 +521,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCariPeriksa);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi5.add(label10);

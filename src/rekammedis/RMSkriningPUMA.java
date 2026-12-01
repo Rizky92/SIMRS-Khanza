@@ -489,6 +489,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -516,6 +517,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -645,6 +647,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         TNoRM.setBounds(212, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -690,6 +693,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         ChkKejadian.setBounds(358, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(390, 40, 70, 23);
@@ -722,6 +726,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -746,6 +751,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         JK.setBounds(590, 90, 105, 23);
 
         jLabel92.setText("Skor :");
+        jLabel92.setLabelFor(skorJk);
         jLabel92.setName("jLabel92"); // NOI18N
         FormInput.add(jLabel92);
         jLabel92.setBounds(690, 90, 50, 23);
@@ -766,11 +772,13 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         Usia.setBounds(605, 120, 90, 23);
 
         jLabel69.setText("Skor :");
+        jLabel69.setLabelFor(skorUsia);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(690, 120, 50, 23);
 
         jLabel73.setText("Total Skor :");
+        jLabel73.setLabelFor(TotalHasil);
         jLabel73.setName("jLabel73"); // NOI18N
         FormInput.add(jLabel73);
         jLabel73.setBounds(670, 380, 70, 23);
@@ -878,6 +886,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         PernahMerokok.setBounds(605, 150, 90, 23);
 
         jLabel97.setText("Skor :");
+        jLabel97.setLabelFor(skorPernahMerokok);
         jLabel97.setName("jLabel97"); // NOI18N
         FormInput.add(jLabel97);
         jLabel97.setBounds(700, 150, 40, 23);
@@ -955,6 +964,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         NafasPendek.setBounds(605, 240, 90, 23);
 
         jLabel109.setText("Skor :");
+        jLabel109.setLabelFor(skorNafas);
         jLabel109.setName("jLabel109"); // NOI18N
         FormInput.add(jLabel109);
         jLabel109.setBounds(690, 240, 50, 23);
@@ -994,6 +1004,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         Dahak.setBounds(605, 270, 90, 23);
 
         jLabel112.setText("Skor :");
+        jLabel112.setLabelFor(skordahak);
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
         jLabel112.setBounds(690, 270, 50, 23);
@@ -1039,6 +1050,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         Batuk.setBounds(605, 300, 90, 23);
 
         jLabel116.setText("Skor :");
+        jLabel116.setLabelFor(skorBatuk);
         jLabel116.setName("jLabel116"); // NOI18N
         FormInput.add(jLabel116);
         jLabel116.setBounds(690, 300, 50, 23);
@@ -1078,6 +1090,7 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
         Spirometri.setBounds(605, 330, 90, 23);
 
         jLabel119.setText("Skor :");
+        jLabel119.setLabelFor(skorSpirometri);
         jLabel119.setName("jLabel119"); // NOI18N
         FormInput.add(jLabel119);
         jLabel119.setBounds(700, 330, 40, 23);

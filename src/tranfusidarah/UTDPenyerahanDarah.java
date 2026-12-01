@@ -373,6 +373,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel17.setText("G.D.:");
+        jLabel17.setLabelFor(CmbCariGd);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(33, 23));
         panelisi1.add(jLabel17);
@@ -393,6 +394,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi1.add(CmbCariGd);
 
         jLabel13.setText("Resus :");
+        jLabel13.setLabelFor(CmbCariResus);
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(45, 23));
         panelisi1.add(jLabel13);
@@ -413,6 +415,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi1.add(CmbCariResus);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(61, 23));
         panelisi1.add(label9);
@@ -550,6 +553,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi5.add(LTotal);
 
         jLabel11.setText("PPN(%) :");
+        jLabel11.setLabelFor(Persenppn);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi5.add(jLabel11);
@@ -589,6 +593,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi5.add(TagihanPPn);
 
         label19.setText("Bayar :");
+        label19.setLabelFor(Bayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(42, 23));
         panelisi5.add(label19);
@@ -632,6 +637,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label13.setText("Key Word :");
+        label13.setLabelFor(TCariMedis);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi7.add(label13);
@@ -716,6 +722,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label17.setText("Key Word :");
+        label17.setLabelFor(TCariNonMedis);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi8.add(label17);
@@ -838,6 +845,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Penyerahan :");
+        label15.setLabelFor(nopenyerahan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -854,6 +862,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         nopenyerahan.setBounds(99, 10, 160, 23);
 
         label14.setText("Petugas P.J. :");
+        label14.setLabelFor(KdPetugasPJ);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label14);
@@ -880,6 +889,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         KdPetugasPJ.setBounds(459, 40, 100, 23);
 
         label16.setText("Petugas Cross :");
+        label16.setLabelFor(KdPetugasCross);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -934,6 +944,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         dinas.setBounds(239, 70, 90, 23);
 
         label18.setText("Keterangan :");
+        label18.setLabelFor(keterangan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -950,12 +961,14 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         keterangan.setBounds(99, 40, 230, 23);
 
         label12.setText("Dinas :");
+        label12.setLabelFor(dinas);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label12);
         label12.setBounds(191, 70, 45, 23);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(tanggal);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -972,6 +985,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         tanggal.setBounds(99, 70, 95, 23);
 
         label21.setText("Pengambil Darah :");
+        label21.setLabelFor(nmpengambil);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label21);
@@ -988,6 +1002,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         nmpengambil.setBounds(517, 70, 275, 23);
 
         label23.setText("Alamat Pengambil Darah :");
+        label23.setLabelFor(alamatpengambil);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label23);
@@ -1004,6 +1019,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         alamatpengambil.setBounds(517, 100, 275, 23);
 
         jLabel10.setText("Akun Bayar :");
+        jLabel10.setLabelFor(AkunBayar);
         jLabel10.setName("jLabel10"); // NOI18N
         panelisi3.add(jLabel10);
         jLabel10.setBounds(0, 100, 96, 23);

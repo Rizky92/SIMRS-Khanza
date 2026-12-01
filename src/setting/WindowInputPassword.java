@@ -70,6 +70,7 @@ public class WindowInputPassword extends javax.swing.JDialog {
         PassLama.setBounds(118, 30, 210, 23);
 
         jLabel9.setText("Password Lama :");
+        jLabel9.setLabelFor(PassLama);
         internalFrame6.add(jLabel9);
         jLabel9.setBounds(0, 30, 115, 23);
 
@@ -108,6 +109,7 @@ public class WindowInputPassword extends javax.swing.JDialog {
         BtnSimpanPass.setBounds(20, 130, 100, 30);
 
         jLabel10.setText("Password Baru :");
+        jLabel10.setLabelFor(Passbaru1);
         internalFrame6.add(jLabel10);
         jLabel10.setBounds(0, 60, 115, 23);
 
@@ -117,6 +119,7 @@ public class WindowInputPassword extends javax.swing.JDialog {
         Passbaru1.setBounds(118, 60, 210, 23);
 
         jLabel12.setText("Konfirmasi Password :");
+        jLabel12.setLabelFor(PassBaru2);
         internalFrame6.add(jLabel12);
         jLabel12.setBounds(0, 90, 115, 23);
 

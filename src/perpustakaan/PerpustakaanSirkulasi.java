@@ -630,6 +630,7 @@ public class PerpustakaanSirkulasi extends javax.swing.JDialog {
         panelGlass11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel21.setText("Koleksi :");
+        jLabel21.setLabelFor(InventarisCari);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass11.add(jLabel21);
@@ -662,6 +663,7 @@ public class PerpustakaanSirkulasi extends javax.swing.JDialog {
         panelGlass11.add(BtnSeek2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass11.add(jLabel6);
@@ -717,6 +719,7 @@ public class PerpustakaanSirkulasi extends javax.swing.JDialog {
         panelCari.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel17.setText("Stts.Pinjam :");
+        jLabel17.setLabelFor(StatusCari);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(77, 23));
         panelCari.add(jLabel17);

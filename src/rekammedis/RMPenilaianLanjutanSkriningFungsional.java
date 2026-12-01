@@ -469,6 +469,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -496,6 +497,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -583,6 +585,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -630,6 +633,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -675,6 +679,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -707,6 +712,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         BtnPetugas.setBounds(761, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -731,6 +737,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko1.setBounds(340, 90, 330, 23);
 
         jLabel218.setText("Nilai :");
+        jLabel218.setLabelFor(NilaiResiko1);
         jLabel218.setName("jLabel218"); // NOI18N
         FormInput.add(jLabel218);
         jLabel218.setBounds(675, 90, 50, 23);
@@ -743,6 +750,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel220.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel220.setText("2. Mengendalikan Rangsang BAK");
+        jLabel220.setLabelFor(SkalaResiko2);
         jLabel220.setName("jLabel220"); // NOI18N
         FormInput.add(jLabel220);
         jLabel220.setBounds(34, 120, 300, 23);
@@ -764,6 +772,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko2.setBounds(340, 120, 330, 23);
 
         jLabel222.setText("Nilai :");
+        jLabel222.setLabelFor(NilaiResiko2);
         jLabel222.setName("jLabel222"); // NOI18N
         FormInput.add(jLabel222);
         jLabel222.setBounds(675, 120, 50, 23);
@@ -776,6 +785,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel223.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel223.setText("3. Membersihkan Diri (Seka, Sisir, Sikat Gigi)");
+        jLabel223.setLabelFor(SkalaResiko3);
         jLabel223.setName("jLabel223"); // NOI18N
         FormInput.add(jLabel223);
         jLabel223.setBounds(34, 150, 300, 23);
@@ -796,6 +806,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko3.setBounds(340, 150, 330, 23);
 
         jLabel225.setText("Nilai :");
+        jLabel225.setLabelFor(NilaiResiko3);
         jLabel225.setName("jLabel225"); // NOI18N
         FormInput.add(jLabel225);
         jLabel225.setBounds(675, 150, 50, 23);
@@ -808,6 +819,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel226.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel226.setText("4. Menggunakan WC (In/Out, Lepas Pakaian/Celana, Siram)");
+        jLabel226.setLabelFor(SkalaResiko4);
         jLabel226.setName("jLabel226"); // NOI18N
         FormInput.add(jLabel226);
         jLabel226.setBounds(34, 180, 300, 23);
@@ -829,6 +841,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko4.setBounds(340, 180, 330, 23);
 
         jLabel228.setText("Nilai :");
+        jLabel228.setLabelFor(NilaiResiko4);
         jLabel228.setName("jLabel228"); // NOI18N
         FormInput.add(jLabel228);
         jLabel228.setBounds(675, 180, 50, 23);
@@ -841,6 +854,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel229.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel229.setText("10. Mandi");
+        jLabel229.setLabelFor(SkalaResiko10);
         jLabel229.setName("jLabel229"); // NOI18N
         FormInput.add(jLabel229);
         jLabel229.setBounds(34, 360, 300, 23);
@@ -861,6 +875,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko5.setBounds(340, 210, 330, 23);
 
         jLabel231.setText("Nilai :");
+        jLabel231.setLabelFor(NilaiResiko5);
         jLabel231.setName("jLabel231"); // NOI18N
         FormInput.add(jLabel231);
         jLabel231.setBounds(675, 210, 50, 23);
@@ -887,6 +902,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko6.setBounds(340, 240, 330, 23);
 
         jLabel234.setText("Nilai :");
+        jLabel234.setLabelFor(NilaiResiko6);
         jLabel234.setName("jLabel234"); // NOI18N
         FormInput.add(jLabel234);
         jLabel234.setBounds(675, 240, 50, 23);
@@ -898,6 +914,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         NilaiResiko6.setBounds(729, 240, 60, 23);
 
         jLabel235.setText("Total :");
+        jLabel235.setLabelFor(NilaiResikoTotal);
         jLabel235.setName("jLabel235"); // NOI18N
         FormInput.add(jLabel235);
         jLabel235.setBounds(675, 390, 50, 23);
@@ -917,12 +934,14 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel232.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel232.setText("5. Makan");
+        jLabel232.setLabelFor(SkalaResiko5);
         jLabel232.setName("jLabel232"); // NOI18N
         FormInput.add(jLabel232);
         jLabel232.setBounds(34, 210, 300, 23);
 
         jLabel236.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel236.setText("1. Mengendalikan Rangsang BAB");
+        jLabel236.setLabelFor(SkalaResiko1);
         jLabel236.setName("jLabel236"); // NOI18N
         FormInput.add(jLabel236);
         jLabel236.setBounds(34, 90, 300, 23);
@@ -943,6 +962,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko7.setBounds(340, 270, 330, 23);
 
         jLabel239.setText("Nilai :");
+        jLabel239.setLabelFor(NilaiResiko7);
         jLabel239.setName("jLabel239"); // NOI18N
         FormInput.add(jLabel239);
         jLabel239.setBounds(675, 270, 50, 23);
@@ -969,6 +989,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko8.setBounds(340, 300, 330, 23);
 
         jLabel240.setText("Nilai :");
+        jLabel240.setLabelFor(NilaiResiko8);
         jLabel240.setName("jLabel240"); // NOI18N
         FormInput.add(jLabel240);
         jLabel240.setBounds(675, 300, 50, 23);
@@ -995,6 +1016,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko9.setBounds(340, 330, 330, 23);
 
         jLabel241.setText("Nilai :");
+        jLabel241.setLabelFor(NilaiResiko9);
         jLabel241.setName("jLabel241"); // NOI18N
         FormInput.add(jLabel241);
         jLabel241.setBounds(675, 330, 50, 23);
@@ -1021,6 +1043,7 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
         SkalaResiko10.setBounds(340, 360, 330, 23);
 
         jLabel242.setText("Nilai :");
+        jLabel242.setLabelFor(NilaiResiko10);
         jLabel242.setName("jLabel242"); // NOI18N
         FormInput.add(jLabel242);
         jLabel242.setBounds(675, 360, 50, 23);
@@ -1033,24 +1056,28 @@ public final class RMPenilaianLanjutanSkriningFungsional extends javax.swing.JDi
 
         jLabel230.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel230.setText("6. Berubah Sikap Dari Berbaring Ke Duduk");
+        jLabel230.setLabelFor(SkalaResiko6);
         jLabel230.setName("jLabel230"); // NOI18N
         FormInput.add(jLabel230);
         jLabel230.setBounds(34, 240, 300, 23);
 
         jLabel233.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel233.setText("7. Berpindah/Berjalan");
+        jLabel233.setLabelFor(SkalaResiko7);
         jLabel233.setName("jLabel233"); // NOI18N
         FormInput.add(jLabel233);
         jLabel233.setBounds(34, 270, 300, 23);
 
         jLabel243.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel243.setText("8. Mengenakan Pakaian");
+        jLabel243.setLabelFor(SkalaResiko8);
         jLabel243.setName("jLabel243"); // NOI18N
         FormInput.add(jLabel243);
         jLabel243.setBounds(34, 300, 300, 23);
 
         jLabel244.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel244.setText("9. Naik Turun Anak Tangga");
+        jLabel244.setLabelFor(SkalaResiko9);
         jLabel244.setName("jLabel244"); // NOI18N
         FormInput.add(jLabel244);
         jLabel244.setBounds(34, 330, 300, 23);

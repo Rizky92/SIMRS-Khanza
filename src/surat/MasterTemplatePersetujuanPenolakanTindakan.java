@@ -430,6 +430,7 @@ public class MasterTemplatePersetujuanPenolakanTindakan extends javax.swing.JDia
         Biaya.setBounds(374, 10, 160, 23);
 
         jLabel12.setText("Perkiraan Biaya Tindakan :");
+        jLabel12.setLabelFor(Biaya);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(220, 10, 150, 23);
@@ -487,6 +488,7 @@ public class MasterTemplatePersetujuanPenolakanTindakan extends javax.swing.JDia
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(label9);

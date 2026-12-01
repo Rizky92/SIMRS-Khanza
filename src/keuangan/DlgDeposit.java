@@ -404,6 +404,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Rawat :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(67, 23));
         panelGlass9.add(jLabel19);
@@ -431,6 +432,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);
@@ -492,6 +494,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 75, 23);
@@ -530,6 +533,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         DTPTgl.setBounds(78, 40, 105, 23);
 
         jLabel10.setText("Tanggal :");
+        jLabel10.setLabelFor(DTPTgl);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 40, 75, 23);
@@ -565,6 +569,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         cmbDtk.setBounds(340, 40, 67, 23);
 
         jLabel13.setText("Petugas :");
+        jLabel13.setLabelFor(KodePetugas);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(0, 70, 75, 23);
@@ -597,6 +602,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         BtnSeekPetugas.setBounds(410, 70, 28, 23);
 
         jLabel15.setText("Besar Deposit/Titipan : Rp.");
+        jLabel15.setLabelFor(BesarDeposit);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(430, 40, 177, 23);
@@ -622,6 +628,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         ChkJln.setBounds(415, 40, 23, 23);
 
         jLabel12.setText("No.Deposit :");
+        jLabel12.setLabelFor(Nomor);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(508, 130, 80, 23);
@@ -636,6 +643,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         Nomor.setBounds(591, 130, 164, 23);
 
         jLabel11.setText("Akun Bayar :");
+        jLabel11.setLabelFor(AkunBayar);
         jLabel11.setName("jLabel11"); // NOI18N
         jLabel11.setPreferredSize(new java.awt.Dimension(120, 23));
         FormInput.add(jLabel11);
@@ -677,6 +685,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         BesarPPN.setBounds(649, 70, 106, 23);
 
         jLabel17.setText("Dibayar Pasien : Rp.");
+        jLabel17.setLabelFor(DibayarPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(487, 100, 120, 23);
@@ -708,6 +717,7 @@ public class DlgDeposit extends javax.swing.JDialog {
         Keterangan.setBounds(78, 130, 360, 23);
 
         jLabel14.setText("Keterangan :");
+        jLabel14.setLabelFor(Keterangan);
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
         jLabel14.setBounds(0, 130, 75, 23);

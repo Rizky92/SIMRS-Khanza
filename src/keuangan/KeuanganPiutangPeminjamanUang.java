@@ -267,6 +267,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi3.add(label11);
@@ -288,6 +289,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         panelisi3.add(Tgl2);
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);
@@ -498,12 +500,14 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label34.setText("No.Nota :");
+        label34.setLabelFor(NoNota);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label34);
         label34.setBounds(0, 10, 60, 23);
 
         label32.setText("Tanggal :");
+        label32.setLabelFor(Tanggal);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label32);
@@ -519,6 +523,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         NoNota.setBounds(64, 10, 236, 23);
 
         label36.setText("Keterangan :");
+        label36.setLabelFor(Keterangan);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label36);
@@ -534,6 +539,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         Keterangan.setBounds(419, 70, 180, 23);
 
         label16.setText("Peminjam :");
+        label16.setLabelFor(KdPeminjam);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -579,6 +585,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         BtnPeminjam.setBounds(762, 10, 28, 23);
 
         jLabel10.setText("Akun :");
+        jLabel10.setLabelFor(AkunBayar);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 70, 60, 23);
@@ -593,6 +600,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         AkunBayar.setBounds(64, 70, 206, 23);
 
         label17.setText("Petugas :");
+        label17.setLabelFor(KdPetugas);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label17);
@@ -623,6 +631,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         BtnPetugas.setBounds(762, 40, 28, 23);
 
         label33.setText("Tempo :");
+        label33.setLabelFor(Tempo);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label33);
@@ -648,6 +657,7 @@ public final class KeuanganPiutangPeminjamanUang extends javax.swing.JDialog {
         NominalPinjam.setBounds(680, 70, 110, 23);
 
         label37.setText("Pinjam : Rp.");
+        label37.setLabelFor(NominalPinjam);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label37);

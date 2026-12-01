@@ -168,11 +168,13 @@ public class DlgSetKeterlambatan extends javax.swing.JDialog {
         Terlambat1.setBounds(243, 12, 55, 23);
 
         jLabel5.setText("Terlambat 1 :");
+        jLabel5.setLabelFor(Terlambat1);
         jLabel5.setName("jLabel5"); // NOI18N
         panelGlass7.add(jLabel5);
         jLabel5.setBounds(160, 12, 80, 23);
 
         jLabel6.setText("Toleransi :");
+        jLabel6.setLabelFor(Toleransi);
         jLabel6.setName("jLabel6"); // NOI18N
         panelGlass7.add(jLabel6);
         jLabel6.setBounds(0, 12, 60, 23);
@@ -199,6 +201,7 @@ public class DlgSetKeterlambatan extends javax.swing.JDialog {
         Terlambat2.setBounds(425, 12, 55, 23);
 
         jLabel9.setText("Terlambat 2 :");
+        jLabel9.setLabelFor(Terlambat2);
         jLabel9.setName("jLabel9"); // NOI18N
         panelGlass7.add(jLabel9);
         jLabel9.setBounds(342, 12, 80, 23);

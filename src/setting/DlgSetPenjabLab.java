@@ -179,6 +179,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel13.setText("P.J.Laboratorium PK :");
+        jLabel13.setLabelFor(kddokter);
         jLabel13.setName("jLabel13"); // NOI18N
         panelGlass7.add(jLabel13);
         jLabel13.setBounds(0, 12, 120, 23);
@@ -210,6 +211,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         BtnDokter.setBounds(485, 12, 28, 23);
 
         jLabel14.setText("P.J.Radiologi :");
+        jLabel14.setLabelFor(kddokter2);
         jLabel14.setName("jLabel14"); // NOI18N
         panelGlass7.add(jLabel14);
         jLabel14.setBounds(0, 42, 120, 23);
@@ -241,6 +243,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         BtnDokter2.setBounds(485, 42, 28, 23);
 
         jLabel15.setText("P.J.Hemodialisa :");
+        jLabel15.setLabelFor(kddokter3);
         jLabel15.setName("jLabel15"); // NOI18N
         panelGlass7.add(jLabel15);
         jLabel15.setBounds(0, 72, 120, 23);
@@ -272,6 +275,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         BtnDokter3.setBounds(485, 72, 28, 23);
 
         jLabel16.setText("P.J.Tranfusi Darah :");
+        jLabel16.setLabelFor(kddokter4);
         jLabel16.setName("jLabel16"); // NOI18N
         panelGlass7.add(jLabel16);
         jLabel16.setBounds(0, 102, 120, 23);
@@ -303,6 +307,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         BtnDokter4.setBounds(485, 102, 28, 23);
 
         jLabel17.setText("P.J.Laboratorium PA :");
+        jLabel17.setLabelFor(kddokter5);
         jLabel17.setName("jLabel17"); // NOI18N
         panelGlass7.add(jLabel17);
         jLabel17.setBounds(0, 132, 120, 23);
@@ -334,6 +339,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
         BtnDokter5.setBounds(485, 132, 28, 23);
 
         jLabel18.setText("P.J.Laboratorium MB :");
+        jLabel18.setLabelFor(kddokter6);
         jLabel18.setName("jLabel18"); // NOI18N
         panelGlass7.add(jLabel18);
         jLabel18.setBounds(0, 162, 120, 23);

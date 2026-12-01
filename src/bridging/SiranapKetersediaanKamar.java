@@ -389,6 +389,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -444,6 +445,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel8.setText("Kapasitas/Jumlah Bed :");
+        jLabel8.setLabelFor(Kapasitas);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(228, 72, 120, 23);
@@ -459,11 +461,13 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         Kapasitas.setBounds(351, 72, 50, 23);
 
         jLabel4.setText("Ruang SIRANAP :");
+        jLabel4.setLabelFor(RuangSiranap);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 12, 97, 23);
 
         jLabel19.setText("Kamar/Ruang :");
+        jLabel19.setLabelFor(KdKamar);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 42, 97, 23);
@@ -496,6 +500,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         btnKamar.setBounds(373, 42, 28, 23);
 
         jLabel5.setText("Kelas :");
+        jLabel5.setLabelFor(Kelas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 72, 97, 23);
@@ -516,6 +521,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         Kelas.setBounds(100, 72, 120, 23);
 
         jLabel9.setText("Tersedia :");
+        jLabel9.setLabelFor(Tersedia);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(418, 42, 77, 23);
@@ -531,11 +537,13 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         Tersedia.setBounds(498, 42, 50, 23);
 
         jLabel10.setText("Tersedia Pria :");
+        jLabel10.setLabelFor(TersediaPria);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(418, 72, 77, 23);
 
         jLabel11.setText("Menunggu :");
+        jLabel11.setLabelFor(TersediaMenunggu);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(548, 42, 125, 23);
@@ -561,6 +569,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         TersediaPria.setBounds(498, 72, 50, 23);
 
         jLabel12.setText("Tersedia Wanita :");
+        jLabel12.setLabelFor(TersediaWanita);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(548, 72, 125, 23);
@@ -596,6 +605,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
         KelasSiranap.setBounds(498, 12, 228, 23);
 
         jLabel13.setText("Kelas SIRANAP :");
+        jLabel13.setLabelFor(KelasSiranap);
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
         jLabel13.setBounds(405, 12, 90, 23);

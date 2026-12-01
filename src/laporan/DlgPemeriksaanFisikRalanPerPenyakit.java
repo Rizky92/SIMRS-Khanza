@@ -98,6 +98,7 @@ public class DlgPemeriksaanFisikRalanPerPenyakit extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel4.setText("Penyakit :");
+        jLabel4.setLabelFor(kdpenyakit);
         jLabel4.setName("jLabel4"); // NOI18N
         jLabel4.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi1.add(jLabel4);
@@ -140,6 +141,7 @@ public class DlgPemeriksaanFisikRalanPerPenyakit extends javax.swing.JDialog {
         panelisi1.add(btnBangsal);
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label11);

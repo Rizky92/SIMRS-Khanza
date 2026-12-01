@@ -181,6 +181,7 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel21.setText("TKP :");
+        jLabel21.setLabelFor(Jenis);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(30, 23));
         panelGlass6.add(jLabel21);
@@ -191,6 +192,7 @@ public final class PCareCekReferensiTindakan extends javax.swing.JDialog {
         panelGlass6.add(Jenis);
 
         jLabel16.setText("Kode/Nama Tindakan :");
+        jLabel16.setLabelFor(diagnosa);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass6.add(jLabel16);

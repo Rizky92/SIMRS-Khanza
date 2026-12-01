@@ -178,6 +178,7 @@ public final class PCareCekFaskesSubspesialis extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel21.setText("Tanggal Rujukan :");
+        jLabel21.setLabelFor(Tanggal);
         jLabel21.setName("jLabel21"); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(100, 23));
         panelGlass6.add(jLabel21);
@@ -254,6 +255,7 @@ public final class PCareCekFaskesSubspesialis extends javax.swing.JDialog {
         panelGlass7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel19.setText("Subspesialis :");
+        jLabel19.setLabelFor(KdSpesialis);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(72, 23));
         panelGlass7.add(jLabel19);
@@ -281,6 +283,7 @@ public final class PCareCekFaskesSubspesialis extends javax.swing.JDialog {
         panelGlass7.add(BtnPropinsi);
 
         jLabel20.setText("Sarana :");
+        jLabel20.setLabelFor(KdSarana);
         jLabel20.setName("jLabel20"); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass7.add(jLabel20);

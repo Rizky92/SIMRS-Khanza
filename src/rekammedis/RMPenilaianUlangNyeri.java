@@ -408,6 +408,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -435,6 +436,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(jLabel6);
@@ -522,6 +524,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 80, 23);
@@ -569,6 +572,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -614,6 +618,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         ChkKejadian.setBounds(373, 40, 23, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(KdPetugas);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -646,6 +651,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         BtnPetugas.setBounds(796, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(660, 10, 60, 23);
@@ -690,6 +696,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         Nyeri.setBounds(345, 80, 130, 23);
 
         jLabel80.setText("Penyebab :");
+        jLabel80.setLabelFor(Provokes);
         jLabel80.setName("jLabel80"); // NOI18N
         FormInput.add(jLabel80);
         jLabel80.setBounds(480, 80, 60, 23);
@@ -747,6 +754,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         jLabel82.setBounds(345, 140, 55, 23);
 
         jLabel83.setText("Lokasi :");
+        jLabel83.setLabelFor(Lokasi);
         jLabel83.setName("jLabel83"); // NOI18N
         FormInput.add(jLabel83);
         jLabel83.setBounds(359, 160, 60, 23);
@@ -762,6 +770,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         Lokasi.setBounds(423, 160, 225, 23);
 
         jLabel67.setText("Menyebar :");
+        jLabel67.setLabelFor(Menyebar);
         jLabel67.setName("jLabel67"); // NOI18N
         FormInput.add(jLabel67);
         jLabel67.setBounds(661, 160, 79, 23);
@@ -799,6 +808,7 @@ public final class RMPenilaianUlangNyeri extends javax.swing.JDialog {
         SkalaNyeri.setBounds(457, 190, 70, 23);
 
         jLabel87.setText("Waktu / Durasi :");
+        jLabel87.setLabelFor(Durasi);
         jLabel87.setName("jLabel87"); // NOI18N
         FormInput.add(jLabel87);
         jLabel87.setBounds(597, 190, 90, 23);

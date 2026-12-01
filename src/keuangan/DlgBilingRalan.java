@@ -1625,6 +1625,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         panelGlass1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 10));
 
         jLabel3.setText("No.Rawat :");
+        jLabel3.setLabelFor(TNoRw);
         jLabel3.setName("jLabel3"); // NOI18N
         jLabel3.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass1.add(jLabel3);
@@ -1666,6 +1667,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         panelGlass1.add(BtnCari);
 
         jLabel4.setText("Tanggal :");
+        jLabel4.setLabelFor(DTPTgl);
         jLabel4.setName("jLabel4"); // NOI18N
         jLabel4.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass1.add(jLabel4);
@@ -1746,12 +1748,14 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         TKembali.setBounds(110, 377, 230, 23);
 
         jLabel5.setText("Bayar : Rp.");
+        jLabel5.setLabelFor(TCari);
         jLabel5.setName("jLabel5"); // NOI18N
         jLabel5.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel5);
         jLabel5.setBounds(19, 67, 90, 23);
 
         jLabel9.setText("Total Tagihan : Rp.");
+        jLabel9.setLabelFor(TtlSemua);
         jLabel9.setName("jLabel9"); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel9);
@@ -1849,6 +1853,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         chkObat.setBounds(490, 8, 90, 23);
 
         jLabel12.setText("Tagihan + PPN : Rp.");
+        jLabel12.setLabelFor(TagihanPPn);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel12);
@@ -1921,6 +1926,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         scrollPane3.setBounds(110, 92, 790, 125);
 
         jLabel6.setText("Kembali : Rp.");
+        jLabel6.setLabelFor(TKembali);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel6);
@@ -1960,6 +1966,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
         scrollPane4.setBounds(110, 247, 790, 125);
 
         jLabel16.setText("Piutang : Rp.");
+        jLabel16.setLabelFor(TCari1);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(95, 23));
         panelBayar.add(jLabel16);

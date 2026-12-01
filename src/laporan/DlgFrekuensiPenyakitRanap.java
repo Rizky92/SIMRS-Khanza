@@ -255,6 +255,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(50, 23));
         panelisi1.add(label11);
@@ -276,6 +277,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         panelisi1.add(Tgl2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(jLabel6);
@@ -455,6 +457,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label17.setText("Ruang :");
+        label17.setLabelFor(kdkamar);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label17);
@@ -496,6 +499,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         BtnSeek2.setBounds(396, 10, 28, 23);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(kdpenjab);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label19);
@@ -519,6 +523,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         nmpenjab.setBounds(165, 70, 228, 23);
 
         label20.setText("Dokter :");
+        label20.setLabelFor(kddokter);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label20);
@@ -542,6 +547,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         nmdokter.setBounds(165, 40, 228, 23);
 
         label21.setText("Kab/Kota :");
+        label21.setLabelFor(nmkabupaten);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label21);
@@ -554,6 +560,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         nmkabupaten.setBounds(539, 10, 260, 23);
 
         label22.setText("Kecamatan :");
+        label22.setLabelFor(nmkecamatan);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label22);
@@ -572,6 +579,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
         nmkelurahan.setBounds(539, 70, 260, 23);
 
         label23.setText("Kelurahan :");
+        label23.setLabelFor(nmkelurahan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(100, 23));
         FormInput.add(label23);

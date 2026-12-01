@@ -180,6 +180,7 @@ public final class DlgKategoriPemasukan extends javax.swing.JDialog {
         panelisi4.setLayout(null);
 
         label34.setText("Akun :");
+        label34.setLabelFor(KdAkun);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label34);
@@ -218,6 +219,7 @@ public final class DlgKategoriPemasukan extends javax.swing.JDialog {
         BtnAkun.setBounds(590, 12, 28, 23);
 
         label35.setText("Kategori :");
+        label35.setLabelFor(Nm);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label35);
@@ -242,12 +244,14 @@ public final class DlgKategoriPemasukan extends javax.swing.JDialog {
         Nm.setBounds(60, 42, 170, 23);
 
         label36.setText("Kode :");
+        label36.setLabelFor(Kd);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label36);
         label36.setBounds(0, 12, 58, 23);
 
         label37.setText("Kontra Akun :");
+        label37.setLabelFor(KdKontraAkun);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(35, 23));
         panelisi4.add(label37);
@@ -302,6 +306,7 @@ public final class DlgKategoriPemasukan extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label9);

@@ -151,6 +151,7 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 9));
 
         jLabel16.setText("Kecamatan :");
+        jLabel16.setLabelFor(Kabupaten);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel16);
@@ -182,6 +183,7 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
         panelGlass6.add(BtnCari);
 
         jLabel19.setText("Kabupaten :");
+        jLabel19.setLabelFor(KdKab);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass6.add(jLabel19);

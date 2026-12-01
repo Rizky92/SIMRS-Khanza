@@ -172,6 +172,7 @@ public class DlgCacatFisik extends javax.swing.JDialog {
         panelGlass7.setLayout(null);
 
         jLabel4.setText("Cacat Fisik :");
+        jLabel4.setLabelFor(Nama);
         jLabel4.setName("jLabel4"); // NOI18N
         panelGlass7.add(jLabel4);
         jLabel4.setBounds(0, 12, 80, 23);
@@ -192,6 +193,7 @@ public class DlgCacatFisik extends javax.swing.JDialog {
         panelisi3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(jLabel6);

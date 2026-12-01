@@ -109,6 +109,7 @@ public class DlgRiwayatBatch extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Datang :");
+        label11.setLabelFor(Tgl1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(55, 23));
         panelisi1.add(label11);
@@ -130,6 +131,7 @@ public class DlgRiwayatBatch extends javax.swing.JDialog {
         panelisi1.add(Tgl2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(68, 23));
         panelisi1.add(label10);

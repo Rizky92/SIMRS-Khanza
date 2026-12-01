@@ -167,6 +167,7 @@ public final class BPJSCekReferensiSpesialistikKontrol extends javax.swing.JDial
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Poli/Spesiliastik :");
+        jLabel16.setLabelFor(Poli);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass6.add(jLabel16);

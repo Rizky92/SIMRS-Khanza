@@ -194,6 +194,7 @@ public class KeuanganCariTagihanAset extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label15.setText("No.Tagihan :");
+        label15.setLabelFor(NoTagihan);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label15);
@@ -210,6 +211,7 @@ public class KeuanganCariTagihanAset extends javax.swing.JDialog {
         NoTagihan.setBounds(85, 10, 170, 23);
 
         label16.setText("Petugas :");
+        label16.setLabelFor(KdPeg);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label16);
@@ -241,6 +243,7 @@ public class KeuanganCariTagihanAset extends javax.swing.JDialog {
         btnPegawai.setBounds(884, 10, 28, 23);
 
         label14.setText("Status :");
+        label14.setLabelFor(Status);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -261,6 +264,7 @@ public class KeuanganCariTagihanAset extends javax.swing.JDialog {
         panelisi1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label11.setText("Tanggal :");
+        label11.setLabelFor(Tanggal1);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(53, 23));
         panelisi1.add(label11);
@@ -293,6 +297,7 @@ public class KeuanganCariTagihanAset extends javax.swing.JDialog {
         panelisi1.add(Tanggal2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi1.add(label10);

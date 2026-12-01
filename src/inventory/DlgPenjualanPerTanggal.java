@@ -170,6 +170,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
         panelBiasa1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 10));
 
         label20.setText("Jenis :");
+        label20.setLabelFor(nmjns);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(40, 23));
         panelBiasa1.add(label20);
@@ -192,6 +193,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
         panelBiasa1.add(BtnJenis);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(nmkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         panelBiasa1.add(label22);
@@ -214,6 +216,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
         panelBiasa1.add(BtnKategori);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(nmgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         panelBiasa1.add(label23);
@@ -242,6 +245,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(82, 23));
         panelGlass8.add(label11);
@@ -256,6 +260,7 @@ public class DlgPenjualanPerTanggal extends javax.swing.JDialog {
         panelGlass8.add(BlnCari);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass8.add(jLabel6);

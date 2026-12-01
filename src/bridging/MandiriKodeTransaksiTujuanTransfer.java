@@ -292,6 +292,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -359,6 +360,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
         FormInput.setLayout(null);
 
         jLabel4.setText("Metode Pembayaran :");
+        jLabel4.setLabelFor(KodeMetode);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 125, 23);
@@ -391,6 +393,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
         btnMetode.setBounds(590, 10, 28, 23);
 
         jLabel19.setText("Bank Tujuan Tansfer :");
+        jLabel19.setLabelFor(KodeBank);
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 40, 125, 23);
@@ -432,6 +435,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
         KodeTransaksi.setBounds(129, 70, 190, 23);
 
         jLabel20.setText("Kode Transaksi Bank :");
+        jLabel20.setLabelFor(KodeTransaksi);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(0, 70, 125, 23);

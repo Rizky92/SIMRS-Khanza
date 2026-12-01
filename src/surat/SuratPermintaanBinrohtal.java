@@ -432,6 +432,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -459,6 +460,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -514,6 +516,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel4.setText("No.Rawat :");
+        jLabel4.setLabelFor(TNoRw);
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
         jLabel4.setBounds(0, 10, 65, 23);
@@ -543,6 +546,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 111, 23);
 
         jLabel8.setText("Respon :");
+        jLabel8.setLabelFor(cmbRespon);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(0, 160, 65, 23);
@@ -567,6 +571,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         cmbRespon.setBounds(69, 160, 140, 23);
 
         jLabel17.setText("Tgl.Lahir :");
+        jLabel17.setLabelFor(LahirPasien);
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
         jLabel17.setBounds(584, 10, 60, 23);
@@ -576,6 +581,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         LahirPasien.setBounds(648, 10, 85, 23);
 
         jLabel18.setText("Petugas :");
+        jLabel18.setLabelFor(NIK);
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(205, 40, 120, 23);
@@ -608,6 +614,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         BtnPegawai.setBounds(705, 40, 28, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
@@ -627,6 +634,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         Tanggal.setBounds(69, 40, 130, 23);
 
         jLabel3.setText("Nomor :");
+        jLabel3.setLabelFor(NoSurat);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 70, 65, 23);
@@ -650,11 +658,13 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         Keterangan.setBounds(530, 160, 203, 23);
 
         jLabel20.setText("Keterangan :");
+        jLabel20.setLabelFor(Keterangan);
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
         jLabel20.setBounds(456, 160, 70, 23);
 
         jLabel22.setText("Dokter D.P.J.P :");
+        jLabel22.setLabelFor(KodeDokter);
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
         jLabel22.setBounds(205, 70, 120, 23);
@@ -717,11 +727,13 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         BtnRuang.setBounds(363, 100, 28, 23);
 
         jLabel5.setText("Ruang :");
+        jLabel5.setLabelFor(kdkamar);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 100, 65, 23);
 
         jLabel9.setText("Jenis Permintaan :");
+        jLabel9.setLabelFor(cmbJnsPermintaan);
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
         jLabel9.setBounds(419, 100, 130, 23);
@@ -737,6 +749,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         cmbJnsPermintaan.setBounds(553, 100, 180, 23);
 
         jLabel23.setText("Agama :");
+        jLabel23.setLabelFor(Agama);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(0, 130, 65, 23);
@@ -751,6 +764,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         Agama.setBounds(69, 130, 140, 23);
 
         jLabel12.setText("Pelayanan :");
+        jLabel12.setLabelFor(cmbJnsPelayanan);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(226, 130, 70, 23);

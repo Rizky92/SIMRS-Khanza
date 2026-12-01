@@ -146,6 +146,7 @@ public final class BPJSCekReferensiPascaPulang extends javax.swing.JDialog {
         panelGlass6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel16.setText("Pasca Pulang :");
+        jLabel16.setLabelFor(Poli);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass6.add(jLabel16);

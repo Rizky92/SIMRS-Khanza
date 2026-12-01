@@ -333,6 +333,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(57, 23));
         panelGlass9.add(jLabel19);
@@ -360,6 +361,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -415,6 +417,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         jLabel3.setText("Meteran :");
+        jLabel3.setLabelFor(Meteran);
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
         jLabel3.setBounds(0, 40, 62, 23);
@@ -429,6 +432,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         Meteran.setBounds(66, 40, 90, 23);
 
         jLabel8.setText("Tanggal :");
+        jLabel8.setLabelFor(Tanggal);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(516, 10, 70, 23);
@@ -456,11 +460,13 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         Tanggal.setBounds(590, 10, 135, 23);
 
         jLabel12.setText("Jumlah Harian (M³) :");
+        jLabel12.setLabelFor(JmlHarian);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(160, 40, 120, 23);
 
         jLabel5.setText("Petugas :");
+        jLabel5.setLabelFor(KdPetugas);
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 10, 62, 23);
@@ -498,6 +504,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
         NmPetugas.setBounds(189, 10, 283, 23);
 
         jLabel15.setText(" Keterangan :");
+        jLabel15.setLabelFor(Keterangan);
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
         jLabel15.setBounds(345, 40, 90, 23);

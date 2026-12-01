@@ -310,6 +310,7 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -377,6 +378,7 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
         panelBiasa1.setLayout(null);
 
         jLabel10.setText("Rekening :");
+        jLabel10.setLabelFor(kdrek);
         jLabel10.setName("jLabel10"); // NOI18N
         panelBiasa1.add(jLabel10);
         jLabel10.setBounds(0, 42, 80, 23);
@@ -414,6 +416,7 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
         BtnPoli.setBounds(577, 42, 28, 23);
 
         jLabel8.setText("Nama Akun :");
+        jLabel8.setLabelFor(nama);
         jLabel8.setName("jLabel8"); // NOI18N
         jLabel8.setPreferredSize(new java.awt.Dimension(70, 23));
         panelBiasa1.add(jLabel8);
@@ -430,6 +433,7 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
         nama.setBounds(85, 10, 210, 23);
 
         jLabel18.setText("Bayar :");
+        jLabel18.setLabelFor(kdpnj);
         jLabel18.setName("jLabel18"); // NOI18N
         panelBiasa1.add(jLabel18);
         jLabel18.setBounds(310, 12, 50, 23);

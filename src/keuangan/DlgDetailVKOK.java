@@ -461,6 +461,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
         panelGlass5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label9.setText("Tanggal :");
+        label9.setLabelFor(Tgl1);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(50, 23));
         panelGlass5.add(label9);
@@ -492,6 +493,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
         panelGlass5.add(Tgl2);
 
         label10.setText("Key Word :");
+        label10.setLabelFor(TCari);
         label10.setName("label10"); // NOI18N
         label10.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass5.add(label10);

@@ -415,6 +415,7 @@ public class DlgBarang extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);
@@ -638,6 +639,7 @@ public class DlgBarang extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("Kode Barang :");
+        label12.setLabelFor(Kd);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label12);
@@ -664,12 +666,14 @@ public class DlgBarang extends javax.swing.JDialog {
         Nm.setBounds(92, 42, 388, 23);
 
         label18.setText("Nama Barang :");
+        label18.setLabelFor(Nm);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label18);
         label18.setBounds(0, 42, 88, 23);
 
         label26.setText("Hrg Rnp Kelas 1 : Rp.");
+        label26.setLabelFor(kelas1);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label26);
@@ -696,6 +700,7 @@ public class DlgBarang extends javax.swing.JDialog {
         kelas1.setBounds(370, 282, 110, 23);
 
         label28.setText("Hrg Rnp Kelas 2 : Rp.");
+        label28.setLabelFor(kelas2);
         label28.setName("label28"); // NOI18N
         label28.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label28);
@@ -722,6 +727,7 @@ public class DlgBarang extends javax.swing.JDialog {
         kelas2.setBounds(630, 12, 110, 23);
 
         label31.setText("Kandungan :");
+        label31.setLabelFor(Letak);
         label31.setName("label31"); // NOI18N
         label31.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label31);
@@ -738,6 +744,7 @@ public class DlgBarang extends javax.swing.JDialog {
         Letak.setBounds(92, 72, 388, 23);
 
         label27.setText("Hrg Ralan : Rp.");
+        label27.setLabelFor(ralan);
         label27.setName("label27"); // NOI18N
         label27.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label27);
@@ -770,6 +777,7 @@ public class DlgBarang extends javax.swing.JDialog {
         nmsat.setBounds(154, 132, 148, 23);
 
         label19.setText("Satuan Kecil :");
+        label19.setLabelFor(kdsat);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label19);
@@ -800,6 +808,7 @@ public class DlgBarang extends javax.swing.JDialog {
         BtnSatuan.setBounds(305, 132, 25, 23);
 
         label14.setText("Stok Minimal Barang :");
+        label14.setLabelFor(stok_minimal);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(85, 23));
         FormInput.add(label14);
@@ -825,6 +834,7 @@ public class DlgBarang extends javax.swing.JDialog {
         stok_minimal.setBounds(640, 252, 100, 23);
 
         label20.setText("Jenis :");
+        label20.setLabelFor(kdjns);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label20);
@@ -861,6 +871,7 @@ public class DlgBarang extends javax.swing.JDialog {
         BtnJenis.setBounds(455, 162, 25, 23);
 
         label29.setText("Harga Beli : Rp.");
+        label29.setLabelFor(beli);
         label29.setName("label29"); // NOI18N
         label29.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label29);
@@ -887,6 +898,7 @@ public class DlgBarang extends javax.swing.JDialog {
         beli.setBounds(370, 252, 110, 23);
 
         label32.setText("Kapasitas :");
+        label32.setLabelFor(Kapasitas);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label32);
@@ -923,12 +935,14 @@ public class DlgBarang extends javax.swing.JDialog {
         kelas3.setBounds(630, 42, 110, 23);
 
         label30.setText("Hrg Rnp Kelas 3 : Rp.");
+        label30.setLabelFor(kelas3);
         label30.setName("label30"); // NOI18N
         label30.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label30);
         label30.setBounds(480, 42, 148, 23);
 
         label33.setText("Hrg Rnp Utama/BPJS : Rp.");
+        label33.setLabelFor(utama);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label33);
@@ -975,12 +989,14 @@ public class DlgBarang extends javax.swing.JDialog {
         kelasvip.setBounds(630, 102, 110, 23);
 
         label34.setText("Hrg Rnp Kelas VIP : Rp.");
+        label34.setLabelFor(kelasvip);
         label34.setName("label34"); // NOI18N
         label34.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label34);
         label34.setBounds(480, 102, 148, 23);
 
         label35.setText("Hrg Rnp Kelas VVIP : Rp.");
+        label35.setLabelFor(kelasvvip);
         label35.setName("label35"); // NOI18N
         label35.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label35);
@@ -1007,6 +1023,7 @@ public class DlgBarang extends javax.swing.JDialog {
         kelasvvip.setBounds(630, 132, 110, 23);
 
         label36.setText("Hrg Apotek Luar : Rp.");
+        label36.setLabelFor(beliluar);
         label36.setName("label36"); // NOI18N
         label36.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label36);
@@ -1053,12 +1070,14 @@ public class DlgBarang extends javax.swing.JDialog {
         jualbebas.setBounds(630, 192, 110, 23);
 
         label37.setText("Hrg Jual Obat Bebas : Rp.");
+        label37.setLabelFor(jualbebas);
         label37.setName("label37"); // NOI18N
         label37.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label37);
         label37.setBounds(479, 192, 149, 23);
 
         label38.setText("Hrg Karyawan : Rp.");
+        label38.setLabelFor(karyawan);
         label38.setName("label38"); // NOI18N
         label38.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label38);
@@ -1107,6 +1126,7 @@ public class DlgBarang extends javax.swing.JDialog {
         ChkKadaluarsa.setBounds(486, 282, 151, 23);
 
         label21.setText("I.F. :");
+        label21.setLabelFor(KdIF);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label21);
@@ -1143,6 +1163,7 @@ public class DlgBarang extends javax.swing.JDialog {
         BtnIF.setBounds(455, 12, 25, 23);
 
         label22.setText("Kategori :");
+        label22.setLabelFor(kdkategori);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label22);
@@ -1209,12 +1230,14 @@ public class DlgBarang extends javax.swing.JDialog {
         BtnGolongan.setBounds(455, 222, 25, 23);
 
         label23.setText("Golongan :");
+        label23.setLabelFor(kdgolongan);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label23);
         label23.setBounds(0, 222, 88, 23);
 
         label24.setText("Satuan Besar :");
+        label24.setLabelFor(kdsatBesar);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label24);
@@ -1251,6 +1274,7 @@ public class DlgBarang extends javax.swing.JDialog {
         BtnSatuanBesar.setBounds(305, 102, 25, 23);
 
         label39.setText("Isi :");
+        label39.setLabelFor(Isi);
         label39.setName("label39"); // NOI18N
         label39.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label39);
@@ -1287,6 +1311,7 @@ public class DlgBarang extends javax.swing.JDialog {
         dasar.setBounds(109, 252, 110, 23);
 
         label40.setText("Harga Dasar : Rp.");
+        label40.setLabelFor(dasar);
         label40.setName("label40"); // NOI18N
         label40.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label40);

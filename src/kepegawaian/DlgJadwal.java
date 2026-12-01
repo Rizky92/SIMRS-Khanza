@@ -323,6 +323,7 @@ public class DlgJadwal extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel6);
@@ -390,6 +391,7 @@ public class DlgJadwal extends javax.swing.JDialog {
         panelBiasa1.setLayout(null);
 
         jLabel3.setText("Dokter :");
+        jLabel3.setLabelFor(kddokter);
         jLabel3.setName("jLabel3"); // NOI18N
         panelBiasa1.add(jLabel3);
         jLabel3.setBounds(0, 12, 70, 23);
@@ -405,16 +407,19 @@ public class DlgJadwal extends javax.swing.JDialog {
         nmdokter.setBounds(191, 12, 397, 23);
 
         jLabel4.setText("Hari Kerja :");
+        jLabel4.setLabelFor(cmbHari);
         jLabel4.setName("jLabel4"); // NOI18N
         panelBiasa1.add(jLabel4);
         jLabel4.setBounds(0, 42, 70, 23);
 
         jLabel9.setText("Jam :");
+        jLabel9.setLabelFor(cmbJam1);
         jLabel9.setName("jLabel9"); // NOI18N
         panelBiasa1.add(jLabel9);
         jLabel9.setBounds(165, 42, 36, 23);
 
         jLabel10.setText("Poliklinik :");
+        jLabel10.setLabelFor(KdPoli);
         jLabel10.setName("jLabel10"); // NOI18N
         panelBiasa1.add(jLabel10);
         jLabel10.setBounds(145, 71, 66, 23);
@@ -555,6 +560,7 @@ public class DlgJadwal extends javax.swing.JDialog {
         BtnPoli.setBounds(591, 72, 28, 23);
 
         jLabel12.setText("Kuota :");
+        jLabel12.setLabelFor(Kuota);
         jLabel12.setName("jLabel12"); // NOI18N
         panelBiasa1.add(jLabel12);
         jLabel12.setBounds(0, 72, 70, 23);

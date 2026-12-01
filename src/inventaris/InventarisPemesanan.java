@@ -506,6 +506,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label15.setText("No.Faktur :");
+        label15.setLabelFor(NoFaktur);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label15);
@@ -522,6 +523,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         NoFaktur.setBounds(79, 10, 210, 23);
 
         label13.setText("Petugas :");
+        label13.setLabelFor(kdptg);
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label13);
@@ -538,6 +540,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         kdsup.setBounds(449, 10, 80, 23);
 
         label16.setText("Supplier :");
+        label16.setLabelFor(kdsup);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label16);
@@ -566,6 +569,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         nmptg.setBounds(531, 40, 200, 23);
 
         label11.setText("Tgl.Datang :");
+        label11.setLabelFor(TglPesan);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -587,6 +591,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         TglPesan.setBounds(78, 40, 95, 23);
 
         label22.setText("Tgl.Faktur :");
+        label22.setLabelFor(TglFaktur);
         label22.setName("label22"); // NOI18N
         label22.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label22);
@@ -613,6 +618,7 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         TglTempo.setBounds(243, 70, 95, 23);
 
         label18.setText("Jth.Tempo :");
+        label18.setLabelFor(TglTempo);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label18);
@@ -629,12 +635,14 @@ public class InventarisPemesanan extends javax.swing.JDialog {
         NoOrder.setBounds(78, 70, 95, 23);
 
         label23.setText("SP/Order :");
+        label23.setLabelFor(NoOrder);
         label23.setName("label23"); // NOI18N
         label23.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label23);
         label23.setBounds(0, 70, 75, 23);
 
         jLabel11.setText("Akun Jenis :");
+        jLabel11.setLabelFor(AkunAset);
         jLabel11.setName("jLabel11"); // NOI18N
         panelisi3.add(jLabel11);
         jLabel11.setBounds(345, 70, 100, 23);

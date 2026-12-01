@@ -416,6 +416,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tanggal :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel19);
@@ -443,6 +444,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(jLabel6);
@@ -565,12 +567,14 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         TNoRM.setBounds(222, 10, 112, 23);
 
         jLabel16.setText("Tanggal :");
+        jLabel16.setLabelFor(Tanggal);
         jLabel16.setName("jLabel16"); // NOI18N
         jLabel16.setVerifyInputWhenFocusTarget(false);
         FormInput.add(jLabel16);
         jLabel16.setBounds(0, 40, 75, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(625, 10, 60, 23);
@@ -593,6 +597,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         Tanggal.setBounds(79, 40, 130, 23);
 
         jLabel23.setText("DPJP / Dokter Jaga / HCU :");
+        jLabel23.setLabelFor(KodePetugas);
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
         jLabel23.setBounds(221, 40, 160, 23);
@@ -644,6 +649,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         jSeparator2.setBounds(0, 70, 810, 1);
 
         jLabel61.setText("MAP >= 60 mmHg :");
+        jLabel61.setLabelFor(Kriteria6);
         jLabel61.setName("jLabel61"); // NOI18N
         FormInput.add(jLabel61);
         jLabel61.setBounds(394, 140, 110, 23);
@@ -691,6 +697,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         Kriteria3.setBounds(372, 110, 80, 23);
 
         jLabel62.setText("Gangguan Sirkulasi Teratasi :");
+        jLabel62.setLabelFor(Kriteria12);
         jLabel62.setName("jLabel62"); // NOI18N
         FormInput.add(jLabel62);
         jLabel62.setBounds(546, 200, 160, 23);
@@ -706,6 +713,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         Kriteria12.setBounds(710, 200, 80, 23);
 
         jLabel67.setText("Hypertensi Emergency Teratasi / Normal :");
+        jLabel67.setLabelFor(Kriteria2);
         jLabel67.setName("jLabel67"); // NOI18N
         FormInput.add(jLabel67);
         jLabel67.setBounds(460, 80, 246, 23);
@@ -721,6 +729,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         Kriteria2.setBounds(710, 80, 80, 23);
 
         jLabel63.setText("Gagal Jantung Akut Teratasi :");
+        jLabel63.setLabelFor(Kriteria11);
         jLabel63.setName("jLabel63"); // NOI18N
         FormInput.add(jLabel63);
         jLabel63.setBounds(256, 200, 160, 23);
@@ -752,6 +761,7 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         Kriteria5.setBounds(292, 140, 90, 23);
 
         jLabel64.setText("Kesadaran Dengan GCS >= 7 :");
+        jLabel64.setLabelFor(Kriteria4);
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
         jLabel64.setBounds(546, 110, 160, 23);
@@ -793,11 +803,13 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
         jLabel70.setBounds(15, 200, 140, 23);
 
         jLabel69.setText("RR 12 - 20x/menit :");
+        jLabel69.setLabelFor(Kriteria7);
         jLabel69.setName("jLabel69"); // NOI18N
         FormInput.add(jLabel69);
         jLabel69.setBounds(596, 140, 110, 23);
 
         jLabel71.setText("Perdarahan Saluran Pencernaan Teratasi :");
+        jLabel71.setLabelFor(Kriteria9);
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
         jLabel71.setBounds(486, 170, 220, 23);

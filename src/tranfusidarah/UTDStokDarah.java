@@ -241,6 +241,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         FormInput.setLayout(null);
 
         label12.setText("No.Kantong :");
+        label12.setLabelFor(NoKantong);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label12);
@@ -257,6 +258,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         NoKantong.setBounds(88, 12, 100, 23);
 
         label18.setText("Komponen :");
+        label18.setLabelFor(KodeKomponen);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(label18);
@@ -292,6 +294,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         btnKomponen.setBounds(595, 42, 28, 23);
 
         jLabel10.setText("G.D.:");
+        jLabel10.setLabelFor(GolonganDarah);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(365, 72, 40, 23);
@@ -307,6 +310,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         GolonganDarah.setBounds(408, 72, 70, 23);
 
         jLabel11.setText("Resus :");
+        jLabel11.setLabelFor(Resus);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(221, 72, 70, 23);
@@ -333,6 +337,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         Aftap.setBounds(88, 72, 100, 23);
 
         label32.setText("Tanggal Aftap :");
+        label32.setLabelFor(Aftap);
         label32.setName("label32"); // NOI18N
         label32.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label32);
@@ -350,12 +355,14 @@ public class UTDStokDarah extends javax.swing.JDialog {
         Kadaluarsa.setBounds(88, 102, 100, 23);
 
         label33.setText("Kadaluarsa :");
+        label33.setLabelFor(Kadaluarsa);
         label33.setName("label33"); // NOI18N
         label33.setPreferredSize(new java.awt.Dimension(35, 23));
         FormInput.add(label33);
         label33.setBounds(0, 102, 85, 23);
 
         jLabel12.setText("Asal Darah :");
+        jLabel12.setLabelFor(Asal);
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
         jLabel12.setBounds(221, 102, 70, 23);
@@ -410,6 +417,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         panelCari.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 7));
 
         jLabel14.setText("Status :");
+        jLabel14.setLabelFor(CmbCrStatus);
         jLabel14.setName("jLabel14"); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(45, 23));
         panelCari.add(jLabel14);
@@ -425,6 +433,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         panelCari.add(CmbCrStatus);
 
         jLabel13.setText("Resus :");
+        jLabel13.setLabelFor(CmbCariResus);
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(43, 23));
         panelCari.add(jLabel13);
@@ -445,6 +454,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         panelCari.add(CmbCariResus);
 
         jLabel17.setText("G.D.:");
+        jLabel17.setLabelFor(CmbCariGd);
         jLabel17.setName("jLabel17"); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(37, 23));
         panelCari.add(jLabel17);
@@ -465,6 +475,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         panelCari.add(CmbCariGd);
 
         jLabel18.setText("Asal Darah :");
+        jLabel18.setLabelFor(CmbCariAsal);
         jLabel18.setName("jLabel18"); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(75, 23));
         panelCari.add(jLabel18);
@@ -515,6 +526,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
         panelisi2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi2.add(label9);

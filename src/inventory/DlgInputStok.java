@@ -678,6 +678,7 @@ public class DlgInputStok extends javax.swing.JDialog {
         panelisi5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 9));
 
         label9.setText("Key Word :");
+        label9.setLabelFor(TCari);
         label9.setName("label9"); // NOI18N
         label9.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi5.add(label9);
@@ -764,6 +765,7 @@ public class DlgInputStok extends javax.swing.JDialog {
         panelisi3.setLayout(null);
 
         label18.setText("Keterangan :");
+        label18.setLabelFor(catatan);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(60, 23));
         panelisi3.add(label18);
@@ -780,6 +782,7 @@ public class DlgInputStok extends javax.swing.JDialog {
         catatan.setBounds(114, 40, 528, 23);
 
         label11.setText("Tanggal Opname :");
+        label11.setLabelFor(Tgl);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label11);
@@ -796,6 +799,7 @@ public class DlgInputStok extends javax.swing.JDialog {
         Tgl.setBounds(114, 10, 95, 23);
 
         label21.setText("Lokasi :");
+        label21.setLabelFor(kdgudang);
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         panelisi3.add(label21);

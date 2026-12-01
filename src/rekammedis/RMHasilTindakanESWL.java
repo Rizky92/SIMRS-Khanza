@@ -463,6 +463,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         TNoRM.setBounds(207, 10, 100, 23);
 
         label14.setText("Ahli Bedah :");
+        label14.setLabelFor(KdDokter);
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -499,6 +500,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         BtnDokter.setBounds(338, 70, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
+        jLabel8.setLabelFor(TglLahir);
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
         jLabel8.setBounds(580, 10, 60, 23);
@@ -514,11 +516,13 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Jk.setBounds(74, 40, 80, 23);
 
         jLabel10.setText("No.Rawat :");
+        jLabel10.setLabelFor(TNoRw);
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 70, 23);
 
         jLabel11.setText("J.K. :");
+        jLabel11.setLabelFor(Jk);
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
         jLabel11.setBounds(0, 40, 70, 23);
@@ -531,6 +535,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         jSeparator1.setBounds(0, 100, 750, 1);
 
         label11.setText("Waktu Selesai :");
+        label11.setLabelFor(WaktuSelesai);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
@@ -550,6 +555,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         WaktuSelesai.setBounds(589, 40, 135, 23);
 
         jLabel115.setText("Uraian Tindakan :");
+        jLabel115.setLabelFor(UraianTindakan);
         jLabel115.setName("jLabel115"); // NOI18N
         FormInput.add(jLabel115);
         jLabel115.setBounds(0, 240, 100, 23);
@@ -572,6 +578,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         scrollPane20.setBounds(104, 240, 620, 93);
 
         label12.setText("Waktu Mulai :");
+        label12.setLabelFor(WaktuMulai);
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label12);
@@ -591,6 +598,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         WaktuMulai.setBounds(295, 40, 135, 23);
 
         label15.setText("Asisten :");
+        label15.setLabelFor(KdPetugas);
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
@@ -637,12 +645,14 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Diagnosa.setBounds(104, 110, 620, 23);
 
         label16.setText("Diagnosa :");
+        label16.setLabelFor(Diagnosa);
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label16);
         label16.setBounds(0, 110, 100, 23);
 
         label17.setText("Tindakan :");
+        label17.setLabelFor(Tindakan);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label17);
@@ -659,6 +669,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Tindakan.setBounds(104, 140, 620, 23);
 
         label18.setText("Obat Anastesi :");
+        label18.setLabelFor(ObatAnastesi);
         label18.setName("label18"); // NOI18N
         label18.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label18);
@@ -675,6 +686,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         ObatAnastesi.setBounds(104, 170, 620, 23);
 
         label19.setText("Obat Lain-lain :");
+        label19.setLabelFor(ObatLainLain);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label19);
@@ -759,6 +771,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Shock.setBounds(150, 440, 574, 23);
 
         label24.setText("Diintegrasi :");
+        label24.setLabelFor(Diintegrasi);
         label24.setName("label24"); // NOI18N
         label24.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label24);
@@ -796,6 +809,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         jSeparator4.setBounds(0, 470, 750, 1);
 
         label25.setText("Kekurangan :");
+        label25.setLabelFor(Kekurangan);
         label25.setName("label25"); // NOI18N
         label25.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label25);
@@ -812,6 +826,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         Kekurangan.setBounds(104, 510, 620, 23);
 
         label26.setText("Anjungan :");
+        label26.setLabelFor(Anjungan);
         label26.setName("label26"); // NOI18N
         label26.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label26);
@@ -863,6 +878,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel19.setText("Tgl.Asuhan :");
+        jLabel19.setLabelFor(DTPCari1);
         jLabel19.setName("jLabel19"); // NOI18N
         jLabel19.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel19);
@@ -890,6 +906,7 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
         panelGlass9.add(DTPCari2);
 
         jLabel6.setText("Key Word :");
+        jLabel6.setLabelFor(TCari);
         jLabel6.setName("jLabel6"); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(80, 23));
         panelGlass9.add(jLabel6);

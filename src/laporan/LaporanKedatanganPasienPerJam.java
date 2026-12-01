@@ -155,6 +155,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         panelGlass8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label11.setText("Tahun & Bulan :");
+        label11.setLabelFor(ThnCari);
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(82, 23));
         panelGlass8.add(label11);
@@ -169,6 +170,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         panelGlass8.add(BlnCari);
 
         jLabel12.setText("Stts.Daftar :");
+        jLabel12.setLabelFor(cmbStatus);
         jLabel12.setName("jLabel12"); // NOI18N
         jLabel12.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass8.add(jLabel12);
@@ -286,6 +288,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         FormInput.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         label17.setText("Dokter :");
+        label17.setLabelFor(NmDokter);
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(label17);
@@ -308,6 +311,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         FormInput.add(BtnDokterRalanDokter);
 
         label19.setText("Cara Bayar :");
+        label19.setLabelFor(NmCaraBayar);
         label19.setName("label19"); // NOI18N
         label19.setPreferredSize(new java.awt.Dimension(85, 23));
         FormInput.add(label19);
@@ -330,6 +334,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
         FormInput.add(BtnCaraBayarRalanDokter);
 
         label20.setText("Unit/Poli :");
+        label20.setLabelFor(NmPoli);
         label20.setName("label20"); // NOI18N
         label20.setPreferredSize(new java.awt.Dimension(75, 23));
         FormInput.add(label20);
