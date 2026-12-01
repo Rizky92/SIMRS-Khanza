@@ -40,7 +40,6 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import smc.satusehat.ResourceSender;
-import smc.utils.JSONSMC;
 
 /**
  *
@@ -767,8 +766,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    //"\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                                    "\"patientInstruction\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"," +
+                                                    "\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -880,8 +878,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    //"\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                                    "\"patientInstruction\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"," +
+                                                    "\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -1053,8 +1050,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    //"\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                                    "\"patientInstruction\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"," +
+                                                    "\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +
@@ -1158,8 +1154,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"dosageInstruction\": [" +
                                                 "{" +
                                                     "\"sequence\": 1," +
-                                                    //"\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                                    "\"patientInstruction\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"," +
+                                                    "\"patientInstruction\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
                                                     "\"timing\": {" +
                                                         "\"repeat\": {" +
                                                             "\"frequency\": "+signa2+"," +

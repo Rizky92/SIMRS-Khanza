@@ -40,7 +40,6 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import smc.satusehat.ResourceSender;
-import smc.utils.JSONSMC;
 
 /**
  *
@@ -683,8 +682,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                                 "}," +
                                                 "\"text\" : {" +
                                                     "\"status\" : \"additional\"," +
-                                                    //"\"div\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
-                                                    "\"div\" : \""+JSONSMC.escape(tbObat.getValueAt(i,7).toString().replaceAll("\t", " "))+"\"" +
+                                                    "\"div\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]" +
@@ -813,8 +811,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                                 "}," +
                                                 "\"text\" : {" +
                                                     "\"status\" : \"additional\" ," +
-                                                    //"\"div\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
-                                                    "\"div\" : \""+JSONSMC.escape(tbObat.getValueAt(i,7).toString().replaceAll("\t", " "))+"\"" +
+                                                    "\"div\" : \""+tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ")+"\"" +
                                                 "}" +
                                             "}" +
                                         "]" +
