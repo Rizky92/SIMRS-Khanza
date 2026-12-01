@@ -255,6 +255,8 @@ CREATE TABLE IF NOT EXISTS `dokter_ttdbasah`  (
 
 ALTER TABLE `emergency_index` MODIFY COLUMN IF EXISTS `nama_emergency` varchar(200) NULL DEFAULT NULL AFTER `kode_emergency`;
 
+ALTER TABLE `hasil_radiologi` ADD COLUMN IF NOT EXISTS `waktu_baca` datetime NULL DEFAULT NULL AFTER `hasil`;
+
 CREATE TABLE IF NOT EXISTS `idrg_diagnosa_pasien_smc`  (
   `no_sep` varchar(40) NOT NULL,
   `kode_icd10` varchar(7) NOT NULL,
