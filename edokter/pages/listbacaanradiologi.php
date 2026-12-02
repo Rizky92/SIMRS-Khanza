@@ -96,7 +96,8 @@
                 $hasil      = validTeks4($_POST["hasil"],2000);
                 if((!empty($norawat))&&(!empty($tglperiksa))&&(!empty($jam))&&(!empty($hasil))){
                     try {
-                        Tambah3("hasil_radiologi","'$norawat','$tglperiksa','$jam','$hasil'");
+                        // Tambah3("hasil_radiologi","'$norawat','$tglperiksa','$jam','$hasil'");
+                        bukainput("insert into hasil_radiologi (no_rawat, tgl_periksa, jam, hasil, waktu_baca) values ('$norawat', '$tglperiksa', '$jam', '$hasil', now())");
                         JSRedirect("index.php?act=HasilRadiologi");
                     } catch(mysqli_sql_exception $e){
                         if($e->getCode()==1062){

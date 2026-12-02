@@ -2306,9 +2306,12 @@ public final class DlgPeriksaRadiologi extends javax.swing.JDialog {
 
                 if(sukses==true){
                     if(!HasilPeriksa.getText().equals("")){
+                        /*
                         Sequel.menyimpan("hasil_radiologi","?,?,?,?", "Hasil Radiologi",4,new String[]{
                             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),HasilPeriksa.getText()
                         });
+                        */
+                        Sequel.menyimpanSmc("hasil_radiologi", "no_rawat, tgl_periksa, jam, hasil, waktu_baca", TNoRw.getText(), Valid.getTglSmc(Tanggal), Valid.getJamSmc(CmbJam, CmbMenit, CmbDetik), HasilPeriksa.getText(), Valid.getTglJamSmc(Tanggal, CmbJam, CmbMenit, CmbDetik));
                     }
 
                     if(!url.equals("")){
