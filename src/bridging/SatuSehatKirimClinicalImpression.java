@@ -667,7 +667,6 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                             payload.put("resourceType", "ClinicalImpression");
                             payload.put("status", "completed");
                             payload.put("description", tbObat.getValueAt(i, 10).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             ObjectNode subject = payload.putObject("subject");
@@ -689,7 +688,6 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                             assessor.put("reference", "Practitioner/" + iddokter);
 
                             payload.put("summary", tbObat.getValueAt(i, 11).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             ArrayNode finding = payload.putArray("finding");
@@ -782,7 +780,6 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                             payload.put("id", tbObat.getValueAt(i, 19).toString());
                             payload.put("status", "completed");
                             payload.put("description", tbObat.getValueAt(i, 10).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             ObjectNode subject = payload.putObject("subject");
@@ -804,7 +801,6 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                             assessor.put("reference", "Practitioner/" + iddokter);
 
                             payload.put("summary", tbObat.getValueAt(i, 11).toString()
-                                    .replaceAll("(\r\n|\r|\n|\n\r)", "<br>")
                                     .replaceAll("\t", " "));
 
                             ArrayNode finding = payload.putArray("finding");
