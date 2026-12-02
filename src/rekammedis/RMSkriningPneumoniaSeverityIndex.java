@@ -2065,6 +2065,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_HematokritKeyPressed
 
     private void TinggalDiPantiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TinggalDiPantiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TinggalDiPanti.getSelectedIndex()==0){
             NilaiTinggalDiPanti.setText("0");
         }else{
@@ -2074,6 +2077,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_TinggalDiPantiItemStateChanged
 
     private void GagalJantungItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GagalJantungItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(GagalJantung.getSelectedIndex()==0){
             NilaiGagalJantung.setText("0");
         }else{
@@ -2083,6 +2089,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_GagalJantungItemStateChanged
 
     private void GinjalKronisItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GinjalKronisItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(GinjalKronis.getSelectedIndex()==0){
             NilaiGinjalKronis.setText("0");
         }else{
@@ -2092,6 +2101,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_GinjalKronisItemStateChanged
 
     private void PenyakitSerebrovaskularItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PenyakitSerebrovaskularItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PenyakitSerebrovaskular.getSelectedIndex()==0){
             NilaiPenyakitSerebrovaskular.setText("0");
         }else{
@@ -2101,6 +2113,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_PenyakitSerebrovaskularItemStateChanged
 
     private void PenyakitHatiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PenyakitHatiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PenyakitHati.getSelectedIndex()==0){
             NilaiPenyakitHati.setText("0");
         }else{
@@ -2110,6 +2125,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_PenyakitHatiItemStateChanged
 
     private void KankerNeoplasmaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KankerNeoplasmaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KankerNeoplasma.getSelectedIndex()==0){
             NilaiKankerNeoplasma.setText("0");
         }else{
@@ -2119,6 +2137,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_KankerNeoplasmaItemStateChanged
 
     private void DisorentasiMentalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DisorentasiMentalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(DisorentasiMental.getSelectedIndex()==0){
             NilaiDisorentasiMental.setText("0");
         }else{
@@ -2128,6 +2149,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_DisorentasiMentalItemStateChanged
 
     private void TDSistolikItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TDSistolikItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TDSistolik.getSelectedIndex()==0){
             NilaiTDSistolik.setText("0");
         }else{
@@ -2137,6 +2161,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_TDSistolikItemStateChanged
 
     private void NadiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NadiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Nadi.getSelectedIndex()==0){
             NilaiNadi.setText("0");
         }else{
@@ -2146,6 +2173,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_NadiItemStateChanged
 
     private void FrekuensiNapasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FrekuensiNapasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FrekuensiNapas.getSelectedIndex()==0){
             NilaiFrekuensiNapas.setText("0");
         }else{
@@ -2155,6 +2185,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_FrekuensiNapasItemStateChanged
 
     private void SuhuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SuhuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Suhu.getSelectedIndex()==0){
             NilaiSuhu.setText("0");
         }else{
@@ -2164,6 +2197,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_SuhuItemStateChanged
 
     private void pHDarahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_pHDarahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(pHDarah.getSelectedIndex()==0){
             NilaipHDarah.setText("0");
         }else{
@@ -2173,6 +2209,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_pHDarahItemStateChanged
 
     private void BUNItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BUNItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(BUN.getSelectedIndex()==0){
             NilaiBUN.setText("0");
         }else{
@@ -2182,6 +2221,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_BUNItemStateChanged
 
     private void GlukosaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GlukosaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Glukosa.getSelectedIndex()==0){
             NilaiGlukosa.setText("0");
         }else{
@@ -2191,6 +2233,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_GlukosaItemStateChanged
 
     private void HematokritItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HematokritItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Hematokrit.getSelectedIndex()==0){
             NilaiHematokrit.setText("0");
         }else{
@@ -2200,6 +2245,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_HematokritItemStateChanged
 
     private void NatriumItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NatriumItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Natrium.getSelectedIndex()==0){
             NilaiNatrium.setText("0");
         }else{
@@ -2209,6 +2257,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_NatriumItemStateChanged
 
     private void PaOItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PaOItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PaO.getSelectedIndex()==0){
             NilaiPaO.setText("0");
         }else{
@@ -2218,6 +2269,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_PaOItemStateChanged
 
     private void EfusiPleuraItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_EfusiPleuraItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(EfusiPleura.getSelectedIndex()==0){
             NilaiEfusiPleura.setText("0");
         }else{

@@ -1744,6 +1744,9 @@ public class DlgPenjualan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPtgActionPerformed
 
     private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(this.isActive()==true){
            BtnCari1ActionPerformed(null);
        }
@@ -2406,6 +2409,9 @@ public class DlgPenjualan extends javax.swing.JDialog {
     }//GEN-LAST:event_ppStok1ActionPerformed
 
     private void TglItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {
@@ -2413,6 +2419,9 @@ public class DlgPenjualan extends javax.swing.JDialog {
     }//GEN-LAST:event_TglItemStateChanged
 
     private void AkunBayarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunBayarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             cariPPN();
             isKembali();

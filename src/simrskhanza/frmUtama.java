@@ -8196,6 +8196,9 @@ public class frmUtama extends javax.swing.JFrame {
     }//GEN-LAST:event_button1ActionPerformed
 
     private void cmbMenuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbMenuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTampil();
     }//GEN-LAST:event_cmbMenuItemStateChanged
 

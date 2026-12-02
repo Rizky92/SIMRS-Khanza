@@ -1049,24 +1049,36 @@ public class DlgJadwalPegawaiSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_tbJadwalKeyPressed
 
     private void cmbJenisItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbJenisItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (this.isActive() == true) {
             tampilSmc();
         }
     }//GEN-LAST:event_cmbJenisItemStateChanged
 
     private void BlnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BlnCariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (this.isActive() == true) {
             tampilSmc();
         }
     }//GEN-LAST:event_BlnCariItemStateChanged
 
     private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (this.isActive() == true) {
             tampilSmc();
         }
     }//GEN-LAST:event_ThnCariItemStateChanged
 
     private void DepartemenItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DepartemenItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (this.isActive() == true) {
             tampilSmc();
         }

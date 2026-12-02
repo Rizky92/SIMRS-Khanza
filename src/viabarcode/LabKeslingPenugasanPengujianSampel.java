@@ -978,6 +978,9 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
     }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void TanggalPenugasanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalPenugasanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

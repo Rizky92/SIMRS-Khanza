@@ -1305,6 +1305,9 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCari1KeyPressed
 
     private void AkunPiutangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunPiutangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             if(AkunPiutang.getSelectedItem()!=null){
                 if(!status.equals("obat")){

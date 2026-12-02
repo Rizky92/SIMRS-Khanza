@@ -1362,10 +1362,16 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void DTPCari2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_DTPCari2ItemStateChanged
 
     private void DTPCari1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_DTPCari1ItemStateChanged
 
@@ -1671,6 +1677,9 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
     }//GEN-LAST:event_MnGenerateSBARActionPerformed
 
     private void TanggalPermintaanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalPermintaanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         autoNomor();
     }//GEN-LAST:event_TanggalPermintaanItemStateChanged
 

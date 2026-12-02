@@ -1250,6 +1250,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_MnPenilaianDehidrasiActionPerformed
 
     private void Skala1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala1.getSelectedIndex()==0){
             Nilai1.setText("1");
         }else if(Skala1.getSelectedIndex()==1){
@@ -1265,6 +1268,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Skala1KeyPressed
 
     private void Skala2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala2.getSelectedIndex()==0){
             Nilai2.setText("1");
         }else if(Skala2.getSelectedIndex()==1){
@@ -1280,6 +1286,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Skala2KeyPressed
 
     private void Skala3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala3.getSelectedIndex()==0){
             Nilai3.setText("1");
         }else if(Skala3.getSelectedIndex()==1){
@@ -1295,6 +1304,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Skala3KeyPressed
 
     private void Skala4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala4.getSelectedIndex()==0){
             Nilai4.setText("1");
         }else if(Skala4.getSelectedIndex()==1){
@@ -1310,6 +1322,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Skala4KeyPressed
 
     private void Skala5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala5.getSelectedIndex()==0){
             Nilai5.setText("1");
         }else if(Skala5.getSelectedIndex()==1){
@@ -1325,6 +1340,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }//GEN-LAST:event_Skala5KeyPressed
 
     private void Skala6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Skala6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Skala6.getSelectedIndex()==0){
             Nilai6.setText("1");
         }else if(Skala6.getSelectedIndex()==1){

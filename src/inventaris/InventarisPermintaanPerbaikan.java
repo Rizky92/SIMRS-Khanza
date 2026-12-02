@@ -1115,6 +1115,9 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
     }//GEN-LAST:event_no_inventarisKeyPressed
 
     private void tgl_permintaanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_tgl_permintaanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.autonomorSmc(nopermintaan, "PPI", "", "permintaan_perbaikan_inventaris", "no_permintaan", 3, "0", tgl_permintaan);
     }//GEN-LAST:event_tgl_permintaanItemStateChanged
 

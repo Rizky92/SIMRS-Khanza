@@ -1240,6 +1240,9 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void DTPCari1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_DTPCari1ItemStateChanged
 
@@ -1252,6 +1255,9 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
     }//GEN-LAST:event_DTPCari2KeyPressed
 
     private void DTPCari3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
     }//GEN-LAST:event_DTPCari3ItemStateChanged
 
@@ -1260,6 +1266,9 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
     }//GEN-LAST:event_DTPCari3KeyPressed
 
     private void DTPCari4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
     }//GEN-LAST:event_DTPCari4ItemStateChanged
 

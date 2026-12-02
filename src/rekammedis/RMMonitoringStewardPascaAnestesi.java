@@ -1213,6 +1213,9 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_MnMonitoringStewardScoreActionPerformed
 
     private void SkalaKriteria1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaKriteria1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaKriteria1.getSelectedIndex()==0){
             NilaiKriteria1.setText("0");
         }else if(SkalaKriteria1.getSelectedIndex()==1){
@@ -1228,6 +1231,9 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_SkalaKriteria1KeyPressed
 
     private void SkalaKriteria2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaKriteria2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          if(SkalaKriteria2.getSelectedIndex()==0){
             NilaiKriteria2.setText("0");
         }else if(SkalaKriteria2.getSelectedIndex()==1){
@@ -1243,6 +1249,9 @@ public final class RMMonitoringStewardPascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_SkalaKriteria2KeyPressed
 
     private void SkalaKriteria3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaKriteria3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          if(SkalaKriteria3.getSelectedIndex()==0){
             NilaiKriteria3.setText("0");
         }else if(SkalaKriteria3.getSelectedIndex()==1){
