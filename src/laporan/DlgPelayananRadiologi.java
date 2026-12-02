@@ -26,7 +26,9 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.Duration;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -34,6 +36,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -51,7 +54,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private ResultSet rs;
-    private int i=0,limabelas=0,tigapuluh=0,satujam=0,lebihsatujam=0,lebihduajam=0,
+    private int limabelas=0,tigapuluh=0,satujam=0,lebihsatujam=0,lebihduajam=0,
             limabelas2=0,tigapuluh2=0,satujam2=0,lebihsatujam2=0,lebihduajam2=0,
             limabelas3=0,tigapuluh3=0,satujam3=0,lebihsatujam3=0,lebihduajam3=0;
     private double lamajam=0,lamajam2=0,lamajam3=0;
@@ -66,7 +69,8 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.","No.RM","Nama Pasien","Dokter Perujuk","No.Order","Jam Permintaan","Jam Sampel",
-            "Jam Hasil","Permintaan-Sampel(m)","Sampel-Hasil(m)","Permintaan-Hasil(m)"
+            "Jam Hasil","Permintaan-Sampel(m)","Sampel-Hasil(m)","Permintaan-Hasil(m)", "Tindakan",
+            "Jam Bacaan", "Hasil-Bacaan(m)", "Permintaan-Bacaan(m)"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -75,7 +79,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
         tbBangsal.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbBangsal.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 11; i++) {
+        for (int i = 0; i < tabMode.getColumnCount(); i++) {
             TableColumn column = tbBangsal.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(35);
@@ -99,8 +103,18 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                 column.setPreferredWidth(110);
             }else if(i==10){
                 column.setPreferredWidth(110);
+            }else if(i==11){
+                column.setPreferredWidth(135);
+            }else if(i==12){
+                column.setPreferredWidth(110);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(110);
             }
         }
+        tbBangsal.moveColumn(tabMode.findColumn("Tindakan"), tabMode.findColumn("Jam Permintaan"));
+        tbBangsal.moveColumn(tabMode.findColumn("Jam Bacaan"), tabMode.findColumn("Permintaan-Sampel(m)"));
         tbBangsal.setDefaultRenderer(Object.class, new WarnaTable());
 
         TKd.setDocument(new batasInput((byte)20).getKata(TKd));
@@ -514,7 +528,7 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
                 ps.setString(5,"%"+TCari.getText().trim()+"%");
                 ps.setString(6,"%"+TCari.getText().trim()+"%");
                 rs=ps.executeQuery();
-                i=1;lamajam=0;lamajam2=0;lamajam3=0;
+                int i=1;lamajam=0;lamajam2=0;lamajam3=0;
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
                         i,rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("nm_dokter"),
@@ -603,6 +617,225 @@ public final class DlgPelayananRadiologi extends javax.swing.JDialog {
         int row=tbBangsal.getSelectedRow();
         if(row!= -1){
             TKd.setText(tabMode.getValueAt(row,0).toString());
+        }
+    }
+
+    private void tampilSmc() {
+        if (!ceksukses) {
+            ceksukses = true;
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            tabMode.setRowCount(0);
+            new SwingWorker<Void, Object[]>() {
+                final String tgl1 = Valid.getTglSmc(Tgl1);
+                final String tgl2 = Valid.getTglSmc(Tgl2);
+                final String cari = TCari.getText().trim();
+
+                long totalMenitPermintaanSampel = 0, totalMenitSampelHasil = 0, totalMenitPermintaanHasil = 0, totalMenitHasilBaca = 0, totalMenitPermintaanBaca = 0;
+                int rentang15mPermintaanSampel = 0, rentang15mSampelHasil = 0, rentang15mPermintaanHasil = 0, rentang15mHasilBaca = 0, rentang15mPermintaanBaca = 0;
+                int rentang30mPermintaanSampel = 0, rentang30mSampelHasil = 0, rentang30mPermintaanHasil = 0, rentang30mHasilBaca = 0, rentang30mPermintaanBaca = 0;
+                int rentang60mPermintaanSampel = 0, rentang60mSampelHasil = 0, rentang60mPermintaanHasil = 0, rentang60mHasilBaca = 0, rentang60mPermintaanBaca = 0;
+                int rentang120mPermintaanSampel = 0, rentang120mSampelHasil = 0, rentang120mPermintaanHasil = 0, rentang120mHasilBaca = 0, rentang120mPermintaanBaca = 0;
+                int lebih120mPermintaanSampel = 0, lebih120mSampelHasil = 0, lebih120mPermintaanHasil = 0, lebih120mHasilBaca = 0, lebih120mPermintaanBaca = 0;
+
+                String formatDurasi(Duration durasi) {
+                    return String.format("%02d:%02d:%02d", durasi.toHours(), durasi.toMinutesPart(), durasi.toSecondsPart());
+                }
+
+                void rentangPermintaanSampel(Duration durasi) {
+                    long m = durasi.toMinutes();
+                    if (m <= 15) {
+                        ++rentang15mPermintaanSampel;
+                    } else if (m > 15 && m <= 30) {
+                        ++rentang30mPermintaanSampel;
+                    } else if (m > 30 && m <= 60) {
+                        ++rentang60mPermintaanSampel;
+                    } else if (m > 60 && m <= 120) {
+                        ++rentang120mPermintaanSampel;
+                    } else {
+                        ++lebih120mPermintaanSampel;
+                    }
+                }
+
+                void rentangSampelHasil(Duration durasi) {
+                    long m = durasi.toMinutes();
+                    if (m <= 15) {
+                        ++rentang15mSampelHasil;
+                    } else if (m > 15 && m <= 30) {
+                        ++rentang30mSampelHasil;
+                    } else if (m > 30 && m <= 60) {
+                        ++rentang60mSampelHasil;
+                    } else if (m > 60 && m <= 120) {
+                        ++rentang120mSampelHasil;
+                    } else {
+                        ++lebih120mSampelHasil;
+                    }
+                }
+                
+                void rentangPermintaanHasil(Duration durasi) {
+                    long m = durasi.toMinutes();
+                    if (m <= 15) {
+                        ++rentang15mPermintaanHasil;
+                    } else if (m > 15 && m <= 30) {
+                        ++rentang30mPermintaanHasil;
+                    } else if (m > 30 && m <= 60) {
+                        ++rentang60mPermintaanHasil;
+                    } else if (m > 60 && m <= 120) {
+                        ++rentang120mPermintaanHasil;
+                    } else {
+                        ++lebih120mPermintaanHasil;
+                    }
+                }
+                
+                void rentangHasilBaca(Duration durasi) {
+                    long m = durasi.toMinutes();
+                    if (m <= 15) {
+                        ++rentang15mHasilBaca;
+                    } else if (m > 15 && m <= 30) {
+                        ++rentang30mHasilBaca;
+                    } else if (m > 30 && m <= 60) {
+                        ++rentang60mHasilBaca;
+                    } else if (m > 60 && m <= 120) {
+                        ++rentang120mHasilBaca;
+                    } else {
+                        ++lebih120mHasilBaca;
+                    }
+                }
+                
+                void rentangPermintaanBaca(Duration durasi) {
+                    long m = durasi.toMinutes();
+                    if (m <= 15) {
+                        ++rentang15mPermintaanBaca;
+                    } else if (m > 15 && m <= 30) {
+                        ++rentang30mPermintaanBaca;
+                    } else if (m > 30 && m <= 60) {
+                        ++rentang60mPermintaanBaca;
+                    } else if (m > 60 && m <= 120) {
+                        ++rentang120mPermintaanBaca;
+                    } else {
+                        ++lebih120mPermintaanBaca;
+                    }
+                }
+
+                @Override
+                protected Void doInBackground() throws Exception {
+                    try (PreparedStatement ps = koneksi.prepareStatement(
+                        "select reg_periksa.no_rkm_medis, pasien.nm_pasien, dokter.nm_dokter, permintaan_radiologi.noorder, jns_perawatan_radiologi.nm_perawatan, " +
+                        "str_to_date(concat(permintaan_radiologi.tgl_permintaan, ' ', permintaan_radiologi.jam_permintaan)) as waktu_permintaan, str_to_date(concat(" +
+                        "permintaan_radiologi.tgl_sampel, ' ', permintaan_radiologi.jam_sampel)) as waktu_sampel, str_to_date(concat(permintaan_radiologi.tgl_hasil, " +
+                        "' ', permintaan_radiologi.jam_hasil)) as waktu_hasil, hasil_radiologi.waktu_baca from reg_periksa inner join dokter on reg_periksa.kd_dokter " +
+                        "= dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis = pasien.no_rkm_medis inner join permintaan_radiologi on reg_periksa.no_rawat " +
+                        "= permintaan_radiologi.no_rawat left join periksa_radiologi on reg_periksa.no_rawat = periksa_radiologi.no_rawat and permintaan_radiologi.tgl_hasil " +
+                        "= periksa_radiologi.tgl_periksa and permintaan_radiologi.jam_hasil = periksa_radiologi.jam left join jns_perawatan_radiologi on " +
+                        "periksa_radiologi.kd_jenis_prw = jns_perawatan_radiologi.kd_jenis_prw left join hasil_radiologi on reg_periksa.no_rawat = hasil_radiologi.no_rawat " +
+                        "and permintaan_radiologi.tgl_hasil = hasil_radiologi.tgl_periksa and permintaan_radiologi.jam_hasil = hasil_radiologi.jam where " +
+                        "permintaan_radiologi.tgl_permintaan between ? and ? and (ifnull(permintaan_radiologi.tgl_sampel, '0000-00-00')) != '0000-00-00' and " +
+                        "(ifnull(permintaan_radiologi.tgl_hasil, '0000-00-00')) != '0000-00-00' " + (cari.isBlank() ? "" : "and (permintaan_radiologi.noorder like ? or " +
+                        "dokter.nm_dokter like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or jns_perawatan_radiologi.nm_perawatan like ?) ") +
+                        "order by permintaan_radiologi.tgl_permintaan, permintaan_radiologi.jam_permintaan"
+                    )) {
+                        int p = 0;
+                        ps.setString(++p, tgl1);
+                        ps.setString(++p, tgl2);
+                        if (!cari.isBlank()) {
+                            ps.setString(++p, "%" + cari + "%");
+                            ps.setString(++p, "%" + cari + "%");
+                            ps.setString(++p, "%" + cari + "%");
+                            ps.setString(++p, "%" + cari + "%");
+                            ps.setString(++p, "%" + cari + "%");
+                        }
+                        try (ResultSet rs = ps.executeQuery()) {
+                            int i = 0;
+                            
+                            while (rs.next()) {
+                                Duration dps = Duration.between(rs.getTimestamp("waktu_permintaan").toLocalDateTime(), rs.getTimestamp("waktu_sampel").toLocalDateTime());
+                                Duration dsh = Duration.between(rs.getTimestamp("waktu_sampel").toLocalDateTime(), rs.getTimestamp("waktu_hasil").toLocalDateTime());
+                                Duration dph = Duration.between(rs.getTimestamp("waktu_permintaan").toLocalDateTime(), rs.getTimestamp("waktu_hasil").toLocalDateTime());
+                                Duration dhb = Duration.between(rs.getTimestamp("waktu_hasil").toLocalDateTime(), rs.getTimestamp("waktu_baca").toLocalDateTime());
+                                Duration dpb = Duration.between(rs.getTimestamp("waktu_permintaan").toLocalDateTime(), rs.getTimestamp("waktu_baca").toLocalDateTime());
+
+                                totalMenitPermintaanSampel += dps.toMinutes();
+                                totalMenitSampelHasil += dsh.toMinutes();
+                                totalMenitPermintaanHasil += dph.toMinutes();
+                                totalMenitHasilBaca += dhb.toMinutes();
+                                totalMenitPermintaanBaca += dpb.toMinutes();
+
+                                rentangPermintaanSampel(dps);
+                                rentangSampelHasil(dsh);
+                                rentangPermintaanHasil(dph);
+                                rentangHasilBaca(dhb);
+                                rentangPermintaanBaca(dpb);
+
+                                publish(new Object[] {
+                                    String.valueOf(++i).concat("."), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"), rs.getString("nm_dokter"), rs.getString("noorder"),
+                                    rs.getString("waktu_permintaan"), rs.getString("waktu_sampel"), rs.getString("waktu_hasil"), formatDurasi(dps), formatDurasi(dsh),
+                                    formatDurasi(dph), rs.getString("nm_perawatan"), rs.getString("waktu_baca"), formatDurasi(dhb), formatDurasi(dpb)
+                                });
+                            }
+
+                            // "No.",
+                            // "No.RM",
+                            // "Nama Pasien",
+                            // "Dokter Perujuk",
+                            // "No.Order",
+                            // "Jam Permintaan",
+                            // "Jam Sampel",
+                            // "Jam Hasil",
+                            // "Permintaan-Sampel(m)",
+                            // "Sampel-Hasil(m)",
+                            // "Permintaan-Hasil(m)",
+                            // "Tindakan",
+                            // "Jam Bacaan",
+                            // "Hasil-Bacaan(m)",
+                            // "Permintaan-Bacaan(m)"
+                            if (i > 0) {
+                                publish(new Object[] {
+                                    "", "", "Rata-rata (menit)", ": ", "", "", "", "", Valid.setAngkaSmc(totalMenitPermintaanSampel / i, 2, "0"),
+                                    Valid.setAngkaSmc(totalMenitSampelHasil / i, 2, "0"), Valid.setAngkaSmc(totalMenitPermintaanHasil / i, 2, "0"),
+                                    "", "", Valid.setAngkaSmc(totalMenitHasilBaca / i, 2, "0"), Valid.setAngkaSmc(totalMenitPermintaanBaca / i, 2, "0")
+                                });
+                                publish(new Object[] {
+                                    "", "", "0 - 15 menit", ": ", "", "", "", "", "" + rentang15mPermintaanSampel, "" + rentang15mSampelHasil,
+                                    "" + rentang15mPermintaanHasil, "", "", "" + rentang15mHasilBaca, "" + rentang15mPermintaanBaca
+                                });
+                                publish(new Object[] {
+                                    "", "", "15 - 30 menit", ": ", "", "", "", "", "" + rentang30mPermintaanSampel, "" + rentang30mSampelHasil,
+                                    "" + rentang30mPermintaanHasil, "", "", "" + rentang30mHasilBaca, "" + rentang30mPermintaanBaca
+                                });
+                                publish(new Object[] {
+                                    "", "", "30 - 60 menit", ": ", "", "", "", "", "" + rentang60mPermintaanSampel, "" + rentang60mSampelHasil,
+                                    "" + rentang60mPermintaanHasil, "", "", "" + rentang60mHasilBaca, "" + rentang60mPermintaanBaca
+                                });
+                                publish(new Object[] {
+                                    "", "", "60 - 120 menit", ": ", "", "", "", "", "" + rentang120mPermintaanSampel, "" + rentang120mSampelHasil,
+                                    "" + rentang120mPermintaanHasil, "", "", "" + rentang120mHasilBaca, "" + rentang120mPermintaanBaca
+                                });
+                                publish(new Object[] {
+                                    "", "", "> 120 menit", ": ", "", "", "", "", "" + lebih120mPermintaanSampel, "" + lebih120mSampelHasil,
+                                    "" + lebih120mPermintaanHasil, "", "", "" + lebih120mHasilBaca, "" + lebih120mPermintaanBaca
+                                });
+                            }
+                        }
+                    }
+                    return null;
+                }
+
+                @Override
+                protected void process(List<Object[]> chunks) {
+                    chunks.forEach(tabMode::addRow);
+                }
+
+                @Override
+                protected void done() {
+                    try {
+                        get();
+                    } catch (Exception e) {
+                        System.out.println("Notif : " + e);
+                    }
+                    tabMode.fireTableDataChanged();
+                    DlgPelayananRadiologi.this.setCursor(Cursor.getDefaultCursor());
+                    ceksukses = false;
+                }
+            }.execute();
         }
     }
 
