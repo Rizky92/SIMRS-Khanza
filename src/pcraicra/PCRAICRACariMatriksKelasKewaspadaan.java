@@ -57,7 +57,9 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         this.setLocation(10,2);
         setSize(900,300);
 
-        tabMode=new DefaultTableModel(null,new Object[]{"Kode Aktivitas","Tipe Aktivitas","Kode Risiko","Kelompok Risiko","Kode Waspada","Kelas Kewaspadaan","Perlu Izin"}){
+        tabMode=new DefaultTableModel(null,new Object[]{
+            "Kode Aktivitas","Tipe Aktivitas","Kode Risiko","Kelompok Risiko","Kode Waspada","Kelas Kewaspadaan","Perlu Izin"
+            }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
 
@@ -243,11 +245,11 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             tbKamar.requestFocus();
         }
-}//GEN-LAST:event_TCariKeyPressed
+    }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         runBackground(() ->tampil2());
-}//GEN-LAST:event_BtnCariActionPerformed
+    }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
@@ -255,12 +257,12 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }else{
             Valid.pindah(evt, TCari, BtnAll);
         }
-}//GEN-LAST:event_BtnCariKeyPressed
+    }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
         runBackground(() ->tampil());
-}//GEN-LAST:event_BtnAllActionPerformed
+    }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
@@ -268,7 +270,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
         }else{
             Valid.pindah(evt, BtnCari, TCari);
         }
-}//GEN-LAST:event_BtnAllKeyPressed
+    }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         dispose();
@@ -460,6 +462,20 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
             if (myObj != null) try { myObj.close(); } catch (Exception e) {}
             response = null;
             root = null;
+        }
+        LCount.setText(""+tabMode.getRowCount());
+    }
+
+    public void setKode(String KodeAktivitas) {
+        try {
+            for(int i=0;i<tbKamar.getRowCount();i++){
+                if(!tbKamar.getValueAt(i,0).toString().equals(KodeAktivitas)){
+                    tabMode.removeRow(i);
+                    i--;
+                }
+            }
+        } catch (Exception ex) {
+            System.out.println("Notifikasi : "+ex);
         }
         LCount.setText(""+tabMode.getRowCount());
     }

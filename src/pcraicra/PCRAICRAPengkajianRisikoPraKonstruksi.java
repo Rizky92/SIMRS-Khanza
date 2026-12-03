@@ -56,7 +56,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
-    private String finger="";
     private File file;
     private FileWriter fileWriter;
     private ObjectMapper mapper = new ObjectMapper();
@@ -2658,84 +2657,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
-                htmlContent = new StringBuilder();
-                htmlContent.append(
-                    "<tr class='isi'>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Pengkajian</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Nama Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Lokasi Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Mulai</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Selesai</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Pekerjaan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Penanggung Jawab Proyek(Pelaksana)</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana/Kontraktor</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Jenis Aktivitas Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Lokasi Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Penyebab Risiko Lainnya</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='67px'><b>Kode Risiko</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kelas Risiko/Pencegahan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>ICRA</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Selama Pengerjaan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Setelah Pengerjaan</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Hal-hal Yang Perlu Dimonitor Secara Khusus</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Catatan Tim PPI/K3/Lainnya</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Tim K3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Tim K3</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP P.J. Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>P.J. Proyek</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajer</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Manajer</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Direktur</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Direktur</b></td>"+
-                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tanggal Pengkajian</b></td>"+
-                    "</tr>"
-                );
-                for (i = 0; i < tabMode.getRowCount(); i++) {
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
-                        "</tr>");
-                }
-                LoadHTML.setText(
-                    "<html>"+
-                      "<table width='4440px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                       htmlContent.toString()+
-                      "</table>"+
-                    "</html>"
-                );
-
-                htmlContent=null;
-
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
@@ -2751,23 +2672,317 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
                 );
                 bg.close();
 
-                File f = new File("DataPCRAICRAPengkajianRisikoPraKonstruksi.html");
-                BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='4440px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-                Desktop.getDesktop().browse(f.toURI());
+                File f;
+                BufferedWriter bw;
+
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                switch (pilihan) {
+                    case "Laporan 1 (HTML)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Pengkajian</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Nama Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Mulai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Selesai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Pekerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Penanggung Jawab Proyek(Pelaksana)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana/Kontraktor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Jenis Aktivitas Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Penyebab Risiko Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='67px'><b>Kode Risiko</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kelas Risiko/Pencegahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>ICRA</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Selama Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Setelah Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Hal-hal Yang Perlu Dimonitor Secara Khusus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Catatan Tim PPI/K3/Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tanggal Pengkajian</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='4440px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataPCRAICRAPengkajianRisikoPraKonstruksi.html");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='4440px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 2 (WPS)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Pengkajian</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Nama Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Mulai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Selesai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Pekerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Penanggung Jawab Proyek(Pelaksana)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana/Kontraktor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Jenis Aktivitas Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Penyebab Risiko Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='67px'><b>Kode Risiko</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kelas Risiko/Pencegahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>ICRA</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Selama Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Setelah Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Hal-hal Yang Perlu Dimonitor Secara Khusus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Catatan Tim PPI/K3/Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tanggal Pengkajian</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='4440px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataPCRAICRAPengkajianRisikoPraKonstruksi.wps");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='4440px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 3 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Pengkajian</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Nama Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Mulai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Selesai</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Pekerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Penanggung Jawab Proyek(Pelaksana)</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Pelaksana/Kontraktor</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='78px'><b>Kode Aktivitas</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Jenis Aktivitas Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='220px'><b>Deskripsi Lokasi Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Penyebab Risiko Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='67px'><b>Kode Risiko</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Kelas Risiko/Pencegahan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='50px'><b>ICRA</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Selama Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Rekomendasi Setelah Pengerjaan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Hal-hal Yang Perlu Dimonitor Secara Khusus</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='250px'><b>Catatan Tim PPI/K3/Lainnya</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Tim K3</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>P.J. Proyek</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Manajer</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>NIP Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Nama Direktur</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Tanggal Pengkajian</b></td>"+
+                            "</tr>"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,27).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,28).toString()+"</td>"+
+                                "</tr>");
+                        }
+                        LoadHTML.setText(
+                            "<html>"+
+                              "<table width='4440px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                               htmlContent.toString()+
+                              "</table>"+
+                            "</html>"
+                        );
+                        htmlContent=null;
+
+                        f = new File("DataPCRAICRAPengkajianRisikoPraKonstruksi.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='4440px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGKAJIAN RISIKO PRA KONSTRUKSI/PCRA<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Pengkajian\";\"No.Proyek\";\"Nama Proyek\";\"Lokasi Proyek\";\"Mulai\";\"Selesai\";\"Deskripsi Pekerjaan\";\"Penanggung Jawab Proyek(Pelaksana)\";\"Pelaksana/Kontraktor\";\"Kode Aktivitas\";\"Jenis Aktivitas Proyek\";\"Deskripsi Lokasi Proyek\";\"Penyebab Risiko Lainnya\";\"Kode Risiko\";\"Kelas Risiko/Pencegahan\";\"ICRA\";\"Rekomendasi Selama Pengerjaan\";\"Rekomendasi Setelah Pengerjaan\";\"Hal-hal Yang Perlu Dimonitor Secara Khusus\";\"Catatan Tim PPI/K3/Lainnya\";\"NIP Tim K3\";\"Nama Tim K3\";\"NIP P.J. Proyek\";\"P.J. Proyek\";\"NIP Manajer\";\"Nama Manajer\";\"NIP Direktur\";\"Nama Direktur\";\"Tanggal Pengkajian\"\n"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\";\""+tbObat.getValueAt(i,24).toString()+"\";\""+tbObat.getValueAt(i,25).toString()+"\";\""+tbObat.getValueAt(i,26).toString()+"\";\""+tbObat.getValueAt(i,27).toString()+"\";\""+tbObat.getValueAt(i,28).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataPCRAICRAPengkajianRisikoPraKonstruksi.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
@@ -2892,7 +3107,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_BtnAktivitasActionPerformed
 
     private void BtnAktivitasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAktivitasKeyPressed
-        //Valid.pindah(evt,Monitoring,BtnSimpan);
+        Valid.pindah(evt,KontraktorPelaksana,DeskripsiLokasiProyek);
     }//GEN-LAST:event_BtnAktivitasKeyPressed
 
     private void DibutuhkanICRAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DibutuhkanICRAKeyPressed
@@ -2904,7 +3119,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_DeskripsiLokasiProyekKeyPressed
 
     private void PenyebabRisikoLainnyaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PenyebabRisikoLainnyaKeyPressed
-        Valid.pindah2(evt,TCariRisikoUtilitas,TCariPersyaratanDipenuhi);
+        Valid.pindah2(evt,TCariRisikoUtilitas,BtnRisiko);
     }//GEN-LAST:event_PenyebabRisikoLainnyaKeyPressed
 
     private void TanggalMulaiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TanggalMulaiKeyPressed
@@ -3252,9 +3467,9 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             runBackground(() ->tampilKelompokRisiko2());
         }else if((evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN)||(evt.getKeyCode()==KeyEvent.VK_TAB)){
-            //Rencana.requestFocus();
+            TCariRisikoInfeksi.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            //KetDokter.requestFocus();
+            DeskripsiLokasiProyek.requestFocus();
         }
     }//GEN-LAST:event_BtnCariKelompokRisikoKeyPressed
 
@@ -3544,7 +3759,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_BtnRisikoActionPerformed
 
     private void BtnRisikoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnRisikoKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,PenyebabRisikoLainnya,DibutuhkanICRA);
     }//GEN-LAST:event_BtnRisikoKeyPressed
 
     private void TCariTindakanPengendalianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariTindakanPengendalianKeyPressed
@@ -3609,7 +3824,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_RekomendasiSelamaPengerjaanKeyPressed
 
     private void MonotoringHalKhususKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MonotoringHalKhususKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah2(evt,RekomendasiSetelahPengerjaan,TCariPersyaratanDipenuhi);
     }//GEN-LAST:event_MonotoringHalKhususKeyPressed
 
     private void BtnTambahPersyaratanDipenuhiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahPersyaratanDipenuhiActionPerformed
@@ -3662,7 +3877,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     }//GEN-LAST:event_TCariPersyaratanDipenuhiKeyPressed
 
     private void CatatanProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CatatanProyekKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah2(evt,TCariPersyaratanDipenuhi,NomorPengkajian);
     }//GEN-LAST:event_CatatanProyekKeyPressed
 
     private void KodePJProyekKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KodePJProyekKeyPressed
@@ -4100,7 +4315,7 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         LCount.setText(""+tabMode.getRowCount());
     }
 
-    public void emptTeks() {
+    private void emptTeks() {
         NoProyek.setText("");
         NamaProyek.setText("");
         LokasiProyek.setText("");
@@ -4139,8 +4354,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
         Valid.tabelKosong(tabModePersyaratanDipenuhi);
         tampilPersyaratanDipenuhi2();
         CatatanProyek.setText("");
-        KodeTimK3.setText("");
-        NamaTimK3.setText("");
         KodePJProyek.setText("");
         NamaPJProyek.setText("");
         KodeManajer.setText("");
@@ -4179,8 +4392,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             RekomendasiSetelahPengerjaan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
             MonotoringHalKhusus.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
             CatatanProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
-            KodeTimK3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),20).toString());
-            NamaTimK3.setText(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString());
             KodePJProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),22).toString());
             NamaPJProyek.setText(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString());
             KodeManajer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),24).toString());
@@ -4568,8 +4779,6 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             Valid.tabelKosong(tabModeIdentifikasiRisikoUtilitasData);
             Valid.tabelKosong(tabModeTindakanPengendalianData);
             Valid.tabelKosong(tabModePersyaratanDipenuhiData);
-            emptTeks();
-            TabRawat.setSelectedIndex(1);
         }else{
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
         }
@@ -4677,11 +4886,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcrakelompokrisikoarea");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariKelompokRisikoArea.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariKelompokRisikoArea.getText().toLowerCase())){
+                if(TCariKelompokRisikoArea.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeKelompokRisikoArea.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariKelompokRisikoArea.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeKelompokRisikoArea.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4774,11 +4992,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikokebakaran");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoKebakaran.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoKebakaran.getText().toLowerCase())){
+                if(TCariRisikoKebakaran.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoKebakaran.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariRisikoKebakaran.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoKebakaran.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4871,11 +5098,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikoinfeksi");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoInfeksi.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoInfeksi.getText().toLowerCase())){
+                if(TCariRisikoInfeksi.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoInfeksi.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariRisikoInfeksi.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoInfeksi.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -4968,11 +5204,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikokeselamatan");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoKeselamatan.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoKeselamatan.getText().toLowerCase())){
+                if(TCariRisikoKeselamatan.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoKeselamatan.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariRisikoKeselamatan.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoKeselamatan.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5065,11 +5310,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcraidentifikasirisikoutilitas");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariRisikoUtilitas.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariRisikoUtilitas.getText().toLowerCase())){
+                if(TCariRisikoUtilitas.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeIdentifikasiRisikoUtilitas.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariRisikoUtilitas.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeIdentifikasiRisikoUtilitas.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5162,11 +5416,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcratindakanpengendalian");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariTindakanPengendalian.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariTindakanPengendalian.getText().toLowerCase())){
+                if(TCariTindakanPengendalian.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModeTindakanPengendalian.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariTindakanPengendalian.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModeTindakanPengendalian.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }
@@ -5259,11 +5522,20 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
             root = mapper.readTree(myObj);
             response = root.path("pcrapersyaratandipenuhi");
             if(response.isArray()){
-                for(JsonNode list:response){
-                    if(list.path("Kode").asText().toLowerCase().contains(TCariPersyaratanDipenuhi.getText().toLowerCase())||list.path("Nama").asText().toLowerCase().contains(TCariPersyaratanDipenuhi.getText().toLowerCase())){
+                if(TCariPersyaratanDipenuhi.getText().trim().equals("")){
+                    for(JsonNode list:response){
                         tabModePersyaratanDipenuhi.addRow(new Object[]{
                             false,list.path("Kode").asText(),list.path("Nama").asText()
                         });
+                    }
+                }else{
+                    String cari=TCariPersyaratanDipenuhi.getText().toLowerCase();
+                    for(JsonNode list:response){
+                        if(list.path("Kode").asText().toLowerCase().contains(cari)||list.path("Nama").asText().toLowerCase().contains(cari)){
+                            tabModePersyaratanDipenuhi.addRow(new Object[]{
+                                false,list.path("Kode").asText(),list.path("Nama").asText()
+                            });
+                        }
                     }
                 }
             }

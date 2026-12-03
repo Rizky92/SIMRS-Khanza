@@ -1079,7 +1079,7 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                 File f;
                 BufferedWriter bw;
 
-                pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -1229,7 +1229,81 @@ public final class RMReaksiTransfusi extends javax.swing.JDialog {
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pelapor</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl/Jam Kejadian</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosis / Ket.Klinis</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi Transfusi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Darah</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Komponen Lainnya</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Volume (cc)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No. Kantong</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Reaksi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanganan</b></td>"+
+                                "</tr>"
+                            );
+                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='3100px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataReaksiTransfusi.xls");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='3100px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA REAKSI TRANSFUSI DARAH<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();
+                            Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"J.K.\";\"Umur\";\"Kode Dokter\";\"Dokter Penanggung Jawab\";\"NIP\";\"Nama Pelapor\";\"Tgl/Jam Kejadian\";\"Diagnosis / Ket.Klinis\";\"Indikasi Transfusi\";\"Komponen Darah\";\"Komponen Lainnya\";\"Volume (cc)\";\"No. Kantong\";\"Jenis Reaksi\";\"Penanganan\"\n"

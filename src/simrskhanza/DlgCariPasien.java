@@ -88,6 +88,7 @@ public class DlgCariPasien extends javax.swing.JDialog {
              }
         };
         tbPasien.setModel(tabMode);
+        tbPasien.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbPetugas.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPetugas.getBackground()));
         tbPasien.setPreferredScrollableViewportSize(new Dimension(800,800));

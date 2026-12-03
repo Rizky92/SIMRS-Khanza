@@ -1294,7 +1294,7 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
                 File f;
                 BufferedWriter bw;
 
-                pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -1480,7 +1480,99 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
                         break;
-                    case "Laporan 3 (CSV)":
+                    case "Laporan 3 (Excel)":
+                            htmlContent = new StringBuilder();
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Lahir</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>His (x/10 mnt)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Durasi (detik)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DJJ</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembukaan (cm)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendataran (%)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kepala</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Usia Ibu</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skor Usia</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Riwayat Pervaginam</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skor Riwayat</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Indikasi SC</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skor Indikasi</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendataran Serviks</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skor Pendataran</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pembukaan Serviks</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Skor Pembukaan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total Skor</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Peluang VBAC (%)</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>"+
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
+                                "</tr>"
+                            );
+                            for (i = 0; i < tabMode.getRowCount(); i++) {
+                                htmlContent.append(
+                                    "<tr class='isi'>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,0).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,1).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,2).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,3).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,4).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,5).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,6).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,7).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,8).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,9).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,14).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,24).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,25).toString()+"</td>"+
+                                       "<td valign='top'>"+tbObat.getValueAt(i,26).toString()+"</td>"+
+                                    "</tr>");
+                            }
+                            LoadHTML.setText(
+                                "<html>"+
+                                  "<table width='2900px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                                   htmlContent.toString()+
+                                  "</table>"+
+                                "</html>"
+                            );
+                            htmlContent=null;
+
+                            f = new File("DataAdmisiSkoringTOLAC.xls");
+                            bw = new BufferedWriter(new FileWriter(f));
+                            bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='2900px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DATA ADMISI SKORING TOLAC<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                            );
+                            bw.close();
+                            Desktop.getDesktop().browse(f.toURI());
+                        break;
+                    case "Laporan 4 (CSV)":
                             htmlContent = new StringBuilder();
                             htmlContent.append(
                                 "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"Kode Dokter\";\"Nama Dokter\";\"Tanggal\";\"His (x/10 mnt)\";\"Durasi (detik)\";\"DJJ\";\"Pembukaan (cm)\";\"Pendataran (%)\";\"Kepala\";\"Usia Ibu\";\"Skor Usia\";\"Riwayat Pervaginam\";\"Skor Riwayat\";\"Indikasi SC\";\"Skor Indikasi\";\"Pendataran Serviks\";\"Skor Pendataran\";\"Pembukaan Serviks\";\"Skor Pembukaan\";\"Total Skor\";\"Peluang VBAC (%)\";\"Keputusan\";\"Keterangan\"\n"

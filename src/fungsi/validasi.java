@@ -601,7 +601,7 @@ public final class validasi {
         if (value == null) {
             return 0d;
         }
-        
+
         if (value instanceof Number) {
             return ((Number) value).doubleValue();
         }

@@ -299,7 +299,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             BufferedWriter bw;
             File f;
 
-            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)"},"Laporan 1 (HTML)");
+            String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (XLS)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("PendapatanPerAkunClosing.html");
@@ -324,14 +324,21 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (XLS)":
                     f= new File("PendapatanPerAkunClosing.xls");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("PendapatanPerAkunClosing.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("<td[^>]*>\\s*<table[^>]*>\\s*</table>\\s*</td>","<td></td>").replaceAll("<td[^>]*>\\s*<table[^>]*>\\s*<tr[^>]*>\\s*<td[^>]*>","<td>").replaceAll("\\s*</td>\\s*</tr>\\s*</table>\\s*</td>","</td>").replaceAll("\\s*</td>\\s*</tr>\\s*<tr[^>]*>\\s*<td[^>]*width=\"70%\"[^>]*>\\s*",", ").replaceAll("\\s*</td>\\s*<td[^>]*width=\"30%\"[^>]*>\\s*"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                    bw.close();
+                    Valid.panggilUrl2(f.toString());
                     break;
 
             }

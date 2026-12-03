@@ -651,7 +651,6 @@ public class TokoCariPembelian extends javax.swing.JDialog {
             Sequel.menyimpan("temporary_toko","'0','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Pembelian");
             Sequel.menyimpan("temporary_toko","'0','Jml.Total :','','','','','','','','','"+LTotal.getText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Pembelian");
 
-
             Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());

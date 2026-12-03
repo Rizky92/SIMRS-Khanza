@@ -1155,6 +1155,7 @@ public class InventoryStokAkhirFarmasiPerTanggal extends javax.swing.JDialog {
                   }
              };
              tbDokter.setModel(tabMode);
+             tbDokter.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
              for (i = 0; i < 33; i++) {
                  TableColumn column = tbDokter.getColumnModel().getColumn(i);

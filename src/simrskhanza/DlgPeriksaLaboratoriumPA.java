@@ -107,6 +107,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
         };
 
         tbPemeriksaan.setModel(tabMode);
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tampilPr();
 
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));

@@ -139,6 +139,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
             }
         };
         tbAkunBayar.setModel(tabModeAkunBayar);
+        tbAkunBayar.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAkunBayar.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbAkunBayar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -976,6 +977,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
              }
         };
         tbBilling.setModel(tabModeBilling);
+        tbBilling.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbBilling.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbBilling.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

@@ -1877,7 +1877,6 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
                                 tabMode.getValueAt(i,40).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi operasi");
             }
 
-
             Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());

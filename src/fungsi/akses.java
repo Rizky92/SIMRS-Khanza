@@ -274,7 +274,8 @@ public final class akses {
             ringkasan_hutang_vendor_inventaris=false,ringkasan_beban_hutang_lain=false,set_resep_per_cara_bayar=false,skrining_tolac=false,admisi_skoring_tolac=false,
             monitoring_tolac=false,hasil_persalinan_tolac=false,laporan_reaksi_transfusi=false,penilaian_grace_scor=false,penilaian_bishop_scor=false,profil_ringkas_rawat_jalan=false,
             hasil_usg_testis=false,hasil_usg_kepala=false,hasil_usg_mammae=false,hasil_spirometri=false,surat_pernyataan_bersedia_dirujuk=false,surat_kesediaan_menunggu_igd=false,
-            penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,pcra_icra_pengkajian_risiko_infeksi=false;
+            penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,pcra_icra_pengkajian_risiko_infeksi=false,
+            pcra_icra_item_monitoring=false,pcra_icra_monitoring=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false;
 
     private static boolean edit_hapus_spo_medis = false,
         edit_hapus_spo_nonmedis = false,
@@ -1599,6 +1600,10 @@ public final class akses {
                         akses.pcra_icra_kelas_kewaspadaan=akses.getBoolean(rs2, "pcra_icra_kelas_kewaspadaan");
                         akses.pcra_icra_matriks_kelas_kewaspadaan=akses.getBoolean(rs2, "pcra_icra_matriks_kelas_kewaspadaan");
                         akses.pcra_icra_pengkajian_risiko_infeksi=akses.getBoolean(rs2, "pcra_icra_pengkajian_risiko_infeksi");
+                        akses.pcra_icra_item_monitoring=akses.getBoolean(rs2, "pcra_icra_item_monitoring");
+                        akses.pcra_icra_monitoring=akses.getBoolean(rs2, "pcra_icra_monitoring");
+                        akses.pcra_icra_item_evaluasi=akses.getBoolean(rs2, "pcra_icra_item_evaluasi");
+                        akses.pcra_icra_evaluasi_akhir=akses.getBoolean(rs2, "pcra_icra_evaluasi_akhir");
                         try (PreparedStatement psx = koneksi.prepareStatement("select * from set_akses_edit_sementara where id_user = ? and now() < tgl_selesai")) {
                             psx.setString(1, user);
                             try (ResultSet rsx = psx.executeQuery()) {
@@ -2904,6 +2909,10 @@ public final class akses {
         akses.pcra_icra_kelas_kewaspadaan=isadmin;
         akses.pcra_icra_matriks_kelas_kewaspadaan=isadmin;
         akses.pcra_icra_pengkajian_risiko_infeksi=isadmin;
+        akses.pcra_icra_item_monitoring=isadmin;
+        akses.pcra_icra_monitoring=isadmin;
+        akses.pcra_icra_item_evaluasi=isadmin;
+        akses.pcra_icra_evaluasi_akhir=isadmin;
         akses.edit=isadmin;
         akses.tglSelesai=-1;
     }
@@ -4212,6 +4221,10 @@ public final class akses {
     public static boolean getpcra_icra_kelas_kewaspadaan(){return akses.pcra_icra_kelas_kewaspadaan;}
     public static boolean getpcra_icra_matriks_kelas_kewaspadaan(){return akses.pcra_icra_matriks_kelas_kewaspadaan;}
     public static boolean getpcra_icra_pengkajian_risiko_infeksi(){return akses.pcra_icra_pengkajian_risiko_infeksi;}
+    public static boolean getpcra_icra_item_monitoring(){return akses.pcra_icra_item_monitoring;}
+    public static boolean getpcra_icra_monitoring(){return akses.pcra_icra_monitoring;}
+    public static boolean getpcra_icra_item_evaluasi(){return akses.pcra_icra_item_evaluasi;}
+    public static boolean getpcra_icra_evaluasi_akhir(){return akses.pcra_icra_evaluasi_akhir;}
     public static boolean getakses_edit_sementara() {akses.setEdit();return akses.edit;}
     public static void resetEdit() {
         akses.edit = false;

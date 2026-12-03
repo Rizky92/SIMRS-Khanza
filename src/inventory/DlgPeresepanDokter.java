@@ -135,6 +135,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
              }
         };
         tbResep.setModel(tabModeResep);
+        tbResep.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tbPenyakit.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPenyakit.getBackground()));
         tbResep.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbResep.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -193,6 +194,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         };
 
         tbObatResepRacikan.setModel(tabModeResepRacikan);
+        tbObatResepRacikan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbObatResepRacikan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObatResepRacikan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -246,6 +248,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         };
 
         tbDetailResepObatRacikan.setModel(tabModeDetailResepRacikan);
+        tbDetailResepObatRacikan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbDetailResepObatRacikan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbDetailResepObatRacikan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 

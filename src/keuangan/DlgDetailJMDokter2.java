@@ -419,7 +419,7 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
             File f;
             BufferedWriter bw;
 
-            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Laporan Jasa Medis",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (HTML)","Laporan 3 (WPS)","Laporan 4 (WPS)","Laporan 5 (CSV)","Laporan 6 (CSV)"},"Laporan 1 (HTML)");
+            pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Laporan Jasa Medis",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (HTML)","Laporan 3 (WPS)","Laporan 4 (WPS)","Laporan 5 (Excel)","Laporan 6 (Excel)","Laporan 7 (CSV)","Laporan 8 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
@@ -762,7 +762,7 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (WPS)":
                         htmlContent = new StringBuilder();
@@ -876,9 +876,237 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
-                case "Laporan 5 (CSV)":
+                case "Laporan 5 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.Rawat</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Nomor RM</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Nama Pasien</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>&nbsp;&nbsp;Tgl.Masuk&nbsp;&nbsp;</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>&nbsp;&nbsp;Tgl.Keluar&nbsp;&nbsp;</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>DPJP</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Penindak</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Dokter Anestesi</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Dokter Anak</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Kode</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>Kategori</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Nama Unit</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Ruangan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Nama Tindakan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Frekuensi (Jumlah)</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Jasa Sarana</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Jasa Pelayanan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Tarif</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total Jasa Sarana</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total Jasa Pelayanan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Tgl.Transaksi</td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            try {
+                                js=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,15).toString()));
+                            } catch (Exception e) {
+                                js="";
+                            }
+                            try {
+                                jm=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,16).toString()));
+                            } catch (Exception e) {
+                                jm="";
+                            }
+                            try {
+                                tarif=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,17).toString()));
+                            } catch (Exception e) {
+                                tarif="";
+                            }
+                            try {
+                                totalsaranas=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,18).toString()));
+                            } catch (Exception e) {
+                                totalsaranas="";
+                            }
+                            try {
+                                totaljms=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,19).toString()));
+                            } catch (Exception e) {
+                                totaljms="";
+                            }
+                            try {
+                                totalbayars=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,20).toString()));
+                            } catch (Exception e) {
+                                totalbayars="";
+                            }
+
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,0).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,1).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,2).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,3).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,4).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,5).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,6).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,7).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,8).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,9).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,10).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,11).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,12).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,13).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,14).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='right'>"+js+"</td>"+
+                                    "<td valign='top' align='right'>"+jm+"</td>"+
+                                    "<td valign='top' align='right'>"+tarif+"</td>"+
+                                    "<td valign='top' align='right'>"+totalsaranas+"</td>"+
+                                    "<td valign='top' align='right'>"+totaljms+"</td>"+
+                                    "<td valign='top' align='right'>"+totalbayars+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,21).toString().replaceAll("'","`")+"</td>"+
+                                "</tr>"
+                            );
+                        }
+
+                        f = new File("DetailJMDokter.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write("<html>"+
+                                    "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                    "<body>"+
+                                        "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>"+
+                                        "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            htmlContent.toString()+
+                                        "</table>"+
+                                    "</body>"+
+                                 "</html>"
+                        );
+                        htmlContent=null;
+
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 6 (Excel)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "<tr class='isi'>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.Rawat</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Nomor RM</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Nama Pasien</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>&nbsp;&nbsp;Tgl.Masuk&nbsp;&nbsp;</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>&nbsp;&nbsp;Tgl.Keluar&nbsp;&nbsp;</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>DPJP</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'>Penindak</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Dokter Anestesi</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Dokter Anak</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Kode</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='6%'>Kategori</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Nama Unit</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='9%'>Ruangan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Nama Tindakan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Frekuensi (Jumlah)</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Jasa Sarana</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Jasa Pelayanan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Tarif</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total Jasa Sarana</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total Jasa Pelayanan</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='3%'>Total</td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>Tgl.Transaksi</td>"+
+                            "</tr>"
+                        );
+                        for(i=0;i<tabMode.getRowCount();i++){
+                            try {
+                                js=tabMode.getValueAt(i,15).toString();
+                            } catch (Exception e) {
+                                js="";
+                            }
+                            try {
+                                jm=tabMode.getValueAt(i,16).toString();
+                            } catch (Exception e) {
+                                jm="";
+                            }
+                            try {
+                                tarif=tabMode.getValueAt(i,17).toString();
+                            } catch (Exception e) {
+                                tarif="";
+                            }
+                            try {
+                                totalsaranas=tabMode.getValueAt(i,18).toString();
+                            } catch (Exception e) {
+                                totalsaranas="";
+                            }
+                            try {
+                                totaljms=tabMode.getValueAt(i,19).toString();
+                            } catch (Exception e) {
+                                totaljms="";
+                            }
+                            try {
+                                totalbayars=tabMode.getValueAt(i,20).toString();
+                            } catch (Exception e) {
+                                totalbayars="";
+                            }
+
+                            htmlContent.append(
+                                "<tr class='isi'>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,0).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,1).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,2).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,3).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,4).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,5).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,6).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,7).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,8).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,9).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,10).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,11).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,12).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top'>"+tabMode.getValueAt(i,13).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,14).toString().replaceAll("'","`")+"</td>"+
+                                    "<td valign='top' align='right'>"+js+"</td>"+
+                                    "<td valign='top' align='right'>"+jm+"</td>"+
+                                    "<td valign='top' align='right'>"+tarif+"</td>"+
+                                    "<td valign='top' align='right'>"+totalsaranas+"</td>"+
+                                    "<td valign='top' align='right'>"+totaljms+"</td>"+
+                                    "<td valign='top' align='right'>"+totalbayars+"</td>"+
+                                    "<td valign='top' align='center'>"+tabMode.getValueAt(i,21).toString().replaceAll("'","`")+"</td>"+
+                                "</tr>"
+                            );
+                        }
+
+                        f = new File("DetailJMDokter2.xls");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write("<html>"+
+                                    "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                    "<body>"+
+                                        "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>"+
+                                        "<table width='2000px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            htmlContent.toString()+
+                                        "</table>"+
+                                    "</body>"+
+                                 "</html>"
+                        );
+                        htmlContent=null;
+
+                        bw.close();
+                        Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 7 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "\"No.Rawat\";\"Nomor RM\";\"Nama Pasien\";\"Tgl.Masuk\";\"Tgl.Keluar\";\"DPJP\";\"Penindak\";\"Dokter Anestesi\";\"Dokter Anak\";\"Kode\";\"Kategori\";\"Nama Unit\";\"Ruangan\";\"Nama Tindakan\";\"Frekuensi (Jumlah)\";\"Jasa Sarana\";\"Jasa Pelayanan\";\"Tarif\";\"Total Jasa Sarana\";\"Total Jasa Pelayanan\";\"Total\";\"Tgl.Transaksi\"\n"
@@ -926,9 +1154,9 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
-                case "Laporan 6 (CSV)":
+                case "Laporan 8 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "No.Rawat;Nomor RM;Nama Pasien;Tgl.Masuk;Tgl.Keluar;DPJP;Penindak;Dokter Anestesi;Dokter Anak;Kode;Kategori;Nama Unit;Ruangan;Nama Tindakan;Frekuensi (Jumlah);Jasa Sarana;Jasa Pelayanan;Tarif;Total Jasa Sarana;Total Jasa Pelayanan;Total;Tgl.Transaksi\n"
@@ -976,7 +1204,7 @@ public class DlgDetailJMDokter2 extends javax.swing.JDialog {
                         htmlContent=null;
 
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        Valid.panggilUrl2(f.toString());
                     break;
             }
         } catch (Exception e) {

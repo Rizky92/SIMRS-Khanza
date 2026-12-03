@@ -89,6 +89,7 @@ public class IPSRSSuratPemesanan extends javax.swing.JDialog {
              }
         };
         tbDokter.setModel(tabMode);
+        tbDokter.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbDokter.setReplaceOnType(true);
         tabMode.addTableModelListener(e -> {
             if ((TableModelEvent.UPDATE == e.getType()) && (e.getFirstRow() == e.getLastRow()) && (TableModelEvent.ALL_COLUMNS != e.getColumn())) {
