@@ -1931,9 +1931,10 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                 runBackground(() ->tampil());
             }
         } else {
+            boolean sukses = true;
+            String pesanGagal = "";
             String namaPJ = "", alamatPJ = "", hubunganPJ = "", biayaReg = Sequel.cariIsiSmc("select poliklinik.registrasilama from poliklinik where poliklinik.kd_poli = ?", KdPoli.getText()),
                    statusDaftar = "", umurDaftar = "0", statusUmur = "Th", statusPoli = "", umurPasienRM = "", jamRegist = (JamPraktek.getText().isBlank() ? jam() : JamPraktek.getText().substring(0, 5));
-
             try (PreparedStatement ps = koneksi.prepareStatement(
                 "select pasien.namakeluarga, concat_ws(', ', pasien.alamat, kelurahan.nm_kel, kecamatan.nm_kec, kabupaten.nm_kab) as almt, pasien.keluarga, " +
                 "timestampdiff(year, pasien.tgl_lahir, ?) as tahun, timestampdiff(month, pasien.tgl_lahir, ?) - ((timestampdiff(month, pasien.tgl_lahir, ?) " +
@@ -1943,14 +1944,15 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                 "pasien join kelurahan on pasien.kd_kel = kelurahan.kd_kel join kecamatan on pasien.kd_kec = kecamatan.kd_kec join kabupaten on " +
                 "pasien.kd_kab = kabupaten.kd_kab where pasien.no_rkm_medis = ?"
             )) {
-                ps.setString(1, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(2, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(3, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(4, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(5, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(6, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(7, Valid.getTglSmc(TanggalPeriksa));
-                ps.setString(8, TNoRM.getText());
+                int p = 0;
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, Valid.getTglSmc(TanggalPeriksa));
+                ps.setString(++p, TNoRM.getText());
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         namaPJ = rs.getString("namakeluarga");
@@ -1971,32 +1973,41 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                             statusUmur = "Hr";
                         }
                         umurPasienRM = rs.getString("tahun") + " Th " + rs.getString("bulan") + " Bl " + rs.getString("hari") + " Hr";
+                    } else {
+                        sukses = false;
+                        pesanGagal = "data pasien tidak ditemukan..!!";
                     }
                 }
             } catch (Exception e) {
+                sukses = false;
+                pesanGagal = "data pasien tidak ditemukan..!!";
                 System.out.println("Notif : " + e);
             }
 
-            boolean sukses = false;
-            int i = 0, max = 5;
-            do {
-                isNomer();
-                sukses = Sequel.menyimpantfSmc("reg_periksa", null, NoReg.getText(), norawat, Valid.getTglSmc(TanggalPeriksa), jamRegist,
-                    KdDokter.getText(), TNoRM.getText(), KdPoli.getText(), namaPJ, alamatPJ, hubunganPJ, biayaReg, "Belum", statusDaftar,
-                    "Ralan", kdpnj.getText(), umurDaftar, statusUmur, "Belum bayar", statusPoli
-                );
-            } while (!sukses && i++ < max);
+            if (sukses) {
+                int i = 0, max = 10;
+                do {
+                    isNomer();
+                    sukses = Sequel.menyimpantfSmc("reg_periksa", null, NoReg.getText(), norawat, Valid.getTglSmc(TanggalPeriksa), jamRegist,
+                        KdDokter.getText(), TNoRM.getText(), KdPoli.getText(), namaPJ, alamatPJ, hubunganPJ, biayaReg, "Belum", statusDaftar,
+                        "Ralan", kdpnj.getText(), umurDaftar, statusUmur, "Belum bayar", statusPoli);
+                } while (!sukses && i++ < max);
+            }
 
             if (sukses) {
+                Sequel.mengupdateSmc("pasien", "umur = ?", "no_rkm_medis = ?", umurPasienRM, TNoRM.getText());
                 Sequel.menyimpanSmc("booking_registrasi", null, Valid.getTglSmc(TanggalBooking), jam(),
                     TNoRM.getText(), Valid.getTglSmc(TanggalPeriksa), KdDokter.getText(), KdPoli.getText(), NoReg.getText(),
                     kdpnj.getText(), "0", null, "Belum", norawat
                 );
-                Sequel.mengupdateSmc("pasien", "umur = ?", "no_rkm_medis = ?", umurPasienRM, TNoRM.getText());
                 emptTeks();
-                tampil();
+                runBackground(() ->tampil());
             } else {
-                JOptionPane.showMessageDialog(null, "Terjadi kesalahan pada saat menyimpan booking registrasi..!!", "Gagal", JOptionPane.ERROR_MESSAGE);
+                pesanGagal = "tidak dapat mengambil no. rawat baru..!!";
+            }
+
+            if (!sukses) {
+                JOptionPane.showMessageDialog(null, "Tidak dapat menyimpan booking registrasi karena " + pesanGagal, "Gagal", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
