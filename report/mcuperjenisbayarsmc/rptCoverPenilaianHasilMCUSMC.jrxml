@@ -76,28 +76,30 @@ where reg_periksa.no_rawat = $P{norawat}]]>
 			<textField>
 				<reportElement x="233" y="444" width="314" height="36" uuid="1887a0e3-d2c5-4300-aae1-b44faf7fe2d4"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="14" isBold="true"/>
+					<font fontName="Tahoma" size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="233" y="495" width="314" height="18" uuid="15e45d40-9f8b-4900-ad2f-548397830c0a"/>
+				<reportElement x="233" y="487" width="314" height="34" uuid="15e45d40-9f8b-4900-ad2f-548397830c0a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="14" isBold="true"/>
+					<font fontName="Tahoma" size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="233" y="528" width="314" height="34" uuid="fa71ae5e-9e16-49b4-891d-1138c6f63700"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="14" isBold="true"/>
+					<font fontName="Tahoma" size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nama_perusahaan}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="233" y="571" width="314" height="34" uuid="240e487d-b2f7-4fff-8dfe-c5cadbbc819a"/>
+				<reportElement x="233" y="570" width="314" height="34" uuid="240e487d-b2f7-4fff-8dfe-c5cadbbc819a"/>
 				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="14" isBold="true"/>
+					<font fontName="Tahoma" size="11" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{jabatan}]]></textFieldExpression>
 			</textField>

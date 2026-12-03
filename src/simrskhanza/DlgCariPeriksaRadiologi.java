@@ -1886,6 +1886,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
                         NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
                     });
                 }else{
+                    /*
                     Sequel.queryu2("delete from hasil_radiologi where no_rawat=? and tgl_periksa=? and jam=?",3,new String[]{
                         NoRawatDicari.getText(),TglDicari.getText(),JamDicari.getText()
                     });
@@ -1901,6 +1902,23 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
                                 runBackground(() -> tampil());
                             }
                         }
+                    }
+                    */
+                    if (Sequel.executeRawSmc("insert into hasil_radiologi (no_rawat, tgl_periksa, jam, hasil) values (?, ?, ?, ?) on duplicate key " +
+                        "update hasil = values(hasil)", NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText(), HasilPeriksa.getText().trim()
+                    )) {
+                        if (akses.getjml2() >= 1) {
+                            NmDokterPj.setText(Sequel.CariDokter(akses.getkode()));
+                            if (!NmDokterPj.getText().isBlank()) {
+                                if (Sequel.mengupdatetfSmc("periksa_radiologi", "kd_dokter = ?", "no_rawat = ? and tgl_periksa = ? and jam = ?",
+                                    akses.getkode(), NoRawatDicari.getText(), TglDicari.getText(), JamDicari.getText()
+                                )) {
+                                    runBackground(() -> tampil());
+                                }
+                            }
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Terjadi kesalahan pada saat mengupdate hasil bacaan..!!", "Gagal", JOptionPane.ERROR_MESSAGE);
                     }
                 }
                 JOptionPane.showMessageDialog(null,"Proses update selesai...!!!!");
