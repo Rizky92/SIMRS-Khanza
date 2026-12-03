@@ -2027,9 +2027,9 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -2366,9 +2366,9 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TabRawatLaborat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatLaborat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatLaborat.setPreferredSize(new java.awt.Dimension(540, 500));
-        TabRawatLaborat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatLaboratMouseClicked(evt);
+        TabRawatLaborat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatLaboratStateChanged(evt);
             }
         });
 
@@ -2403,9 +2403,9 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         TabRawatLaboratBayar.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatLaboratBayar.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatLaboratBayar.setPreferredSize(new java.awt.Dimension(540, 500));
-        TabRawatLaboratBayar.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatLaboratBayarMouseClicked(evt);
+        TabRawatLaboratBayar.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatLaboratBayarStateChanged(evt);
             }
         });
 
@@ -2729,6 +2729,12 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
             tampilbilling();
         }
     }//GEN-LAST:event_TabRawatMouseClicked
+
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (isShowing()) {
+            TabRawatMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void TCariTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariTindakanKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
@@ -3079,6 +3085,12 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_TabRawatLaboratMouseClicked
 
+    private void TabRawatLaboratStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatLaboratStateChanged
+        if (isShowing()) {
+            TabRawatLaboratMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatLaboratStateChanged
+
     private void TabRawatLaboratBayarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatLaboratBayarMouseClicked
         if(TabRawatLaboratBayar.getSelectedIndex()==0){
             tampilLaboratBayar();
@@ -3087,6 +3099,12 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         }
         tampilhapus();
     }//GEN-LAST:event_TabRawatLaboratBayarMouseClicked
+
+    private void TabRawatLaboratBayarStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatLaboratBayarStateChanged
+        if (isShowing()) {
+            TabRawatLaboratBayarMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabRawatLaboratBayarStateChanged
 
     private void Scroll13MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Scroll13MouseClicked
         // TODO add your handling code here:

@@ -480,9 +480,9 @@ public class DlgSetHarga extends javax.swing.JDialog {
         TabSetting.setForeground(new java.awt.Color(50, 50, 50));
         TabSetting.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSetting.setName("TabSetting"); // NOI18N
-        TabSetting.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabSettingMouseClicked(evt);
+        TabSetting.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabSettingStateChanged(evt);
             }
         });
 
@@ -2238,6 +2238,12 @@ public class DlgSetHarga extends javax.swing.JDialog {
             runBackground(() ->tampilpengaturanhargaperbarang());
         }
     }//GEN-LAST:event_TabSettingMouseClicked
+
+    private void TabSettingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabSettingStateChanged
+        if (isShowing()) {
+            TabSettingMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabSettingStateChanged
 
     private void tbPengaturanUmumMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbPengaturanUmumMouseClicked
         if(tabModePengaturanUmum.getRowCount()!=0){

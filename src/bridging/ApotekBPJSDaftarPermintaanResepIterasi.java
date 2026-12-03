@@ -379,9 +379,9 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -767,6 +767,12 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
             panggilPhoto();
         }
     }//GEN-LAST:event_TabDataMouseClicked
+
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (isShowing()) {
+            TabDataMouseClicked(null);
+        }
+    }//GEN-LAST:event_TabDataStateChanged
 
     /**
     * @param args the command line arguments
