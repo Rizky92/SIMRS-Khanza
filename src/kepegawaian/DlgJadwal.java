@@ -16,18 +16,14 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import java.awt.Desktop;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -42,6 +38,9 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import simrskhanza.DlgCariPoli;
 
 /**
@@ -780,12 +779,14 @@ public class DlgJadwal extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
@@ -798,7 +799,6 @@ public class DlgJadwal extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -840,7 +840,6 @@ public class DlgJadwal extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
@@ -853,7 +852,6 @@ public class DlgJadwal extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -895,7 +893,6 @@ public class DlgJadwal extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hari Kerja</b></td>"+
@@ -908,7 +905,6 @@ public class DlgJadwal extends javax.swing.JDialog {
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJadwal.getValueAt(i,3).toString()+"</td>"+
@@ -949,11 +945,11 @@ public class DlgJadwal extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode Dokter\";\"Nama Dokter\";\"Hari Kerja\";\"Jam Mulai\";\"Jam Selesai\";\"Poliklinik\";\"Kuota\"\n"
+                            "\"Kode Dokter\";\"Nama Dokter\";\"Hari Kerja\";\"Jam Mulai\";\"Jam Selesai\";\"Poliklinik\";\"Kuota\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\";\""+tbJadwal.getValueAt(i,6).toString()+"\";\""+tbJadwal.getValueAt(i,7).toString()+"\"\n"
+                                "\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\";\""+tbJadwal.getValueAt(i,4).toString()+"\";\""+tbJadwal.getValueAt(i,5).toString()+"\";\""+tbJadwal.getValueAt(i,6).toString()+"\";\""+tbJadwal.getValueAt(i,7).toString()+"\"\n"
                             );
                         }
                         f = new File("JadwalPraktekDokter.csv");

@@ -16,9 +16,6 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
@@ -47,6 +44,9 @@ import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import restore.DlgRestoreTarifOperasi;
 import simrskhanza.DlgCariCaraBayar;
 
@@ -1390,12 +1390,14 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Paket</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Operasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1435,7 +1437,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
@@ -1504,7 +1505,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Paket</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Operasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1544,7 +1544,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
@@ -1613,7 +1612,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Paket</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Operasi</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kategori</b></td>"+
@@ -1653,7 +1651,6 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
@@ -1721,11 +1718,11 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode Paket\";\"Nama Operasi\";\"Kategori\";\"Operator 1\";\"Operator 2\";\"Operator 3\";\"Asisten Op 1\";\"Asisten Op 2\";\"Asisten Op 3\";\"Instrumen\";\"dr Anestesi\";\"Asisten Anes 1\";\"Asisten Anes 2\";\"dr Anak\";\"Perawat Resus\";\"Bidan 1\";\"Bidan 2\";\"Bidan 3\";\"Perawat Luar\";\"Alat\";\"Sewa OK/VK\";\"Akomodasi\";\"N.M.S.\";\"Onloop 1\";\"Onloop 2\";\"Onloop 3\";\"Onloop 4\";\"Onloop 5\";\"Sarpras\";\"dr Pj Anak\";\"dr Umum\";\"Total\";\"Jenis Bayar\";\"Kelas\"\n"
+                            "\"Kode Paket\";\"Nama Operasi\";\"Kategori\";\"Operator 1\";\"Operator 2\";\"Operator 3\";\"Asisten Op 1\";\"Asisten Op 2\";\"Asisten Op 3\";\"Instrumen\";\"dr Anestesi\";\"Asisten Anes 1\";\"Asisten Anes 2\";\"dr Anak\";\"Perawat Resus\";\"Bidan 1\";\"Bidan 2\";\"Bidan 3\";\"Perawat Luar\";\"Alat\";\"Sewa OK/VK\";\"Akomodasi\";\"N.M.S.\";\"Onloop 1\";\"Onloop 2\";\"Onloop 3\";\"Onloop 4\";\"Onloop 5\";\"Sarpras\";\"dr Pj Anak\";\"dr Umum\";\"Total\";\"Jenis Bayar\";\"Kelas\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,14).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,15).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,16).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,17).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,18).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,19).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,20).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,21).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,22).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,23).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,24).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,25).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,26).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,27).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,28).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,29).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,30).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,31).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,32).toString()))+"\";\""+tbJnsPerawatan.getValueAt(i,33).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,34).toString()+"\"\n"
+                                "\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,13).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,14).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,15).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,16).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,17).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,18).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,19).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,20).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,21).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,22).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,23).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,24).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,25).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,26).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,27).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,28).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,29).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,30).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,31).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,32).toString()))+"\";\""+tbJnsPerawatan.getValueAt(i,33).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,34).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPaketOperasi.csv");

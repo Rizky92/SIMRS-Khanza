@@ -925,6 +925,9 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
@@ -982,6 +985,7 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
 
@@ -1041,6 +1045,7 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
 
@@ -1100,6 +1105,7 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
 

@@ -245,6 +245,9 @@ public class DutaParkingRekapKeluar extends javax.swing.JDialog {
                 BufferedWriter bw;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         f = new File("RekapParkir.html");
@@ -262,7 +265,7 @@ public class DutaParkingRekapKeluar extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
-                        Valid.panggilUrl2(f.toString());
+                        Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         f = new File("RekapParkir.wps");

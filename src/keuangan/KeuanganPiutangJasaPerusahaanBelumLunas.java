@@ -10,9 +10,6 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -34,6 +31,9 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 
 /**
  *
@@ -520,12 +520,14 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
@@ -541,7 +543,6 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
@@ -586,7 +587,6 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
@@ -602,7 +602,6 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
@@ -647,7 +646,6 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Piutang</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
@@ -663,7 +661,6 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbBangsal.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbBangsal.getValueAt(i,3).toString()+"</td>"+
@@ -707,11 +704,11 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"No.Piutang\";\"Tgl.Piutang\";\"Kode\";\"Instansi/Perusahaan\";\"Keterangan\";\"Total Piutang\";\"Cicilan\";\"Sisa Piutang\";\"Jatuh Tempo\";\"Bayar\"\n"
+                            "\"No.Piutang\";\"Tgl.Piutang\";\"Kode\";\"Instansi/Perusahaan\";\"Keterangan\";\"Total Piutang\";\"Cicilan\";\"Sisa Piutang\";\"Jatuh Tempo\";\"Bayar\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"\"\n"
+                                "\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,8).toString()))+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbBangsal.getValueAt(i,10).toString()))+"\"\n"
                             );
                         }
                         f = new File("RekapPiutangJasaBelumlunas.csv");

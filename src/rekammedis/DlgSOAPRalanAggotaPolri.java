@@ -471,6 +471,9 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
             BufferedWriter bw;
 
             String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("SOAPRalanAnggotaPolri.html");
@@ -504,7 +507,7 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (Excel)":
                     f = new File("SOAPRalanAnggotaPolri.xls");
@@ -521,14 +524,14 @@ public class DlgSOAPRalanAggotaPolri extends javax.swing.JDialog {
                                 "</table>")
                     );
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (CSV)":
                     f = new File("SOAPRalanAnggotaPolri.csv");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
                     bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
+                    Valid.panggilUrl2(f.toString());
                     break;
             }
         } catch (Exception e) {

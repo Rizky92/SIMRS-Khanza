@@ -3,9 +3,6 @@ import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import fungsi.validasi;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -29,6 +26,9 @@ import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import simrskhanza.DlgGolonganTNI;
 import simrskhanza.DlgJabatanTNI;
 import simrskhanza.DlgPangkatTNI;
@@ -470,6 +470,9 @@ public class DlgDaftarPasienRanapTNI extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();

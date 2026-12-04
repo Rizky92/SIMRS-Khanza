@@ -1185,7 +1185,10 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                 BufferedWriter bw;
                 StringBuilder htmlContent;
 
-                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)"},"Laporan 1 (HTML)");
+                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
@@ -1214,7 +1217,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU</b></td>").append(
                             "</tr>"
                         );
 
@@ -1273,6 +1276,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -1302,7 +1306,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU</b></td>").append(
                             "</tr>"
                         );
 
@@ -1361,7 +1365,8 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
@@ -1390,7 +1395,7 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keputusan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan/Catatan</b></td>").append(
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>").append(
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU").append(
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/PICU</b></td>").append(
                             "</tr>"
                         );
 
@@ -1449,7 +1454,25 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
                                     "</table>")
                         );
                         bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        LoadHTML.setText("");
+                        Valid.panggilUrl2(f.toString());
+                        break;
+                    case "Laporan 4 (CSV)":
+                        htmlContent = new StringBuilder();
+                        htmlContent.append(
+                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Tidak Ada Tanda Gagal Napas Akut\";\"Saturasi O₂ Stabil Tanpa Ventilator Mekanik Atau O₂ Nasal < 2 L/menit\";\"Status Kesadaran Stabil (Sesuai Baseline, GCS ≥ 13/Tidak Ada Penurunan Akut)\";\"Tidak Ada Perdarahan Aktif/Syok\";\"Tidak Membutuhkan Vasopressor / Inotropik\";\"Tanda Vital Stabil (HR, RR, Nadi, TD, Suhu)\";\"Tidak Lagi Membutuhkan Monitoring Invasif\";\"Tidak Membutuhkan Terapi Intensif Berkelanjutan\";\"Nyeri Terkontrol\";\"Kebutuhan Cairan & Nutrisi Dapat Dipenuhi Secara Oral / Enteral / IV Standar\";\"Rencana Kontrol/Tindakan Lanjutan Tercatat\";\"Orang Tua/Wali Mendapat Edukasi Kondisi & Rencana Perawatan\";\"Konsultasi Dengan Tim Terkait Sudah Dilakukan\";\"Rencana Terapi Jelas Untuk Rawat Ruang Biasa\";\"Keputusan\";\"Keterangan/Catatan\";\"NIP/Kode Dokter\";\"DPJP/Dokter Jaga/PICU\"\n"
+                        );
+                        for (i = 0; i < tabMode.getRowCount(); i++) {
+                            htmlContent.append(
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\";\""+tbObat.getValueAt(i,19).toString()+"\";\""+tbObat.getValueAt(i,20).toString()+"\";\""+tbObat.getValueAt(i,21).toString()+"\";\""+tbObat.getValueAt(i,22).toString()+"\";\""+tbObat.getValueAt(i,23).toString()+"\"\n"
+                            );
+                        }
+                        f = new File("DataChecklistKriteriaKeluarPICU.csv");
+                        bw = new BufferedWriter(new FileWriter(f));
+                        bw.write(htmlContent.toString());
+                        bw.close();
+                        htmlContent=null;
+                        Valid.panggilUrl2(f.toString());
                         break;
                 }
             }catch(Exception e){

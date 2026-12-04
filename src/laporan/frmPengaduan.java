@@ -12,9 +12,6 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -40,6 +37,9 @@ import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 
 /**
  *
@@ -757,12 +757,14 @@ public class frmPengaduan extends javax.swing.JFrame {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -774,7 +776,6 @@ public class frmPengaduan extends javax.swing.JFrame {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPengaduan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,3).toString()+"</td>"+
@@ -815,7 +816,6 @@ public class frmPengaduan extends javax.swing.JFrame {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -827,7 +827,6 @@ public class frmPengaduan extends javax.swing.JFrame {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPengaduan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,3).toString()+"</td>"+
@@ -868,7 +867,6 @@ public class frmPengaduan extends javax.swing.JFrame {
                         htmlContent = new StringBuilder();
                         htmlContent.append(
                             "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Id</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
@@ -880,7 +878,6 @@ public class frmPengaduan extends javax.swing.JFrame {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPengaduan.getValueAt(i,0).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,1).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,2).toString()+"</td>"+
                                     "<td valign='top'>"+tbPengaduan.getValueAt(i,3).toString()+"</td>"+
@@ -920,11 +917,11 @@ public class frmPengaduan extends javax.swing.JFrame {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Id\";\"Tanggal\";\"No.RM\";\"Nama Pasien\";\"Pesan\";\"Balasan\"\n"
+                            "\"Id\";\"Tanggal\";\"No.RM\";\"Nama Pasien\";\"Pesan\";\"Balasan\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbPengaduan.getValueAt(i,0).toString()+"\";\""+tbPengaduan.getValueAt(i,1).toString()+"\";\""+tbPengaduan.getValueAt(i,2).toString()+"\";\""+tbPengaduan.getValueAt(i,3).toString()+"\";\""+tbPengaduan.getValueAt(i,4).toString()+"\";\""+tbPengaduan.getValueAt(i,5).toString()+"\";\""+tbPengaduan.getValueAt(i,6).toString()+"\"\n"
+                                "\""+tbPengaduan.getValueAt(i,1).toString()+"\";\""+tbPengaduan.getValueAt(i,2).toString()+"\";\""+tbPengaduan.getValueAt(i,3).toString()+"\";\""+tbPengaduan.getValueAt(i,4).toString()+"\";\""+tbPengaduan.getValueAt(i,5).toString()+"\";\""+tbPengaduan.getValueAt(i,6).toString()+"\"\n"
                             );
                         }
                         f = new File("DataPengaduan.csv");
