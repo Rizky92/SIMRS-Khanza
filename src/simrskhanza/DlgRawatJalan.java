@@ -246,6 +246,7 @@ import surat.SuratKontrol;
  * @author dosen
  */
 public final class DlgRawatJalan extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabModeDr,tabModePr,tabModeDrPr,
             tabModePemeriksaan,tabModeObstetri,tabModeGinekologi,
             TabModeTindakan,TabModeTindakan2,TabModeTindakan3,TabModeCatatan;
@@ -1696,6 +1697,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel24.setPreferredSize(new java.awt.Dimension(55, 23));
         panelGlass9.add(jLabel24);
 
+        TCariPasien.setEditable(false);
         TCariPasien.setName("TCariPasien"); // NOI18N
         TCariPasien.setPreferredSize(new java.awt.Dimension(140, 23));
         panelGlass9.add(TCariPasien);
@@ -11199,6 +11201,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     private widget.Button BtnPengkajianInvasifNonBedahSmc, BtnCariTemplatePaketMCUSmc;
 
     private void tampilDr() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModeDr);
         try{
             ps=koneksi.prepareStatement("select rawat_jl_dr.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -11209,21 +11212,32 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                    "inner join rawat_jl_dr on rawat_jl_dr.no_rawat=reg_periksa.no_rawat "+
                    "inner join jns_perawatan on rawat_jl_dr.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                    "inner join dokter on rawat_jl_dr.kd_dokter=dokter.kd_dokter "+
-                   "where rawat_jl_dr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   //"where rawat_jl_dr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   "where rawat_jl_dr.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                    (TCari.getText().trim().equals("")?"":"and (rawat_jl_dr.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                    "jns_perawatan.nm_perawatan like ? or rawat_jl_dr.kd_dokter like ? or dokter.nm_dokter like ? )")+
                    " order by rawat_jl_dr.no_rawat,rawat_jl_dr.tgl_perawatan,rawat_jl_dr.jam_rawat desc");
             try {
                 ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps.setString(9,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
@@ -11264,6 +11278,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilPr() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModePr);
         try{
             ps2=koneksi.prepareStatement("select rawat_jl_pr.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -11274,21 +11289,32 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                    "inner join rawat_jl_pr on rawat_jl_pr.no_rawat=reg_periksa.no_rawat "+
                    "inner join jns_perawatan on rawat_jl_pr.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                    "inner join petugas on rawat_jl_pr.nip=petugas.nip "+
-                   "where rawat_jl_pr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   //"where rawat_jl_pr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   "where rawat_jl_pr.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                    (TCari.getText().trim().equals("")?"":"and (rawat_jl_pr.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                    "jns_perawatan.nm_perawatan like ? or rawat_jl_pr.nip like ? or petugas.nama like ?) ")+
                    "order by rawat_jl_pr.no_rawat,rawat_jl_pr.tgl_perawatan,rawat_jl_pr.jam_rawat desc");
             try{
                 ps2.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps2.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps2.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps2.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps2.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps2.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps2.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps2.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps2.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps2.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps2.setString(9,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps2.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps2.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps2.executeQuery();
                 while(rs.next()){
@@ -11332,6 +11358,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilDrPr() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModeDrPr);
         try{
             ps3=koneksi.prepareStatement("select rawat_jl_drpr.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -11343,7 +11370,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                    "inner join jns_perawatan on rawat_jl_drpr.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
                    "inner join dokter on rawat_jl_drpr.kd_dokter=dokter.kd_dokter "+
                    "inner join petugas on rawat_jl_drpr.nip=petugas.nip "+
-                   "where rawat_jl_drpr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   //"where rawat_jl_drpr.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                   "where rawat_jl_drpr.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                    (TCari.getText().trim().equals("")?"":"and (rawat_jl_drpr.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                    "jns_perawatan.nm_perawatan like ? or rawat_jl_drpr.kd_dokter like ? or dokter.nm_dokter like ? or "+
                    "rawat_jl_drpr.nip like ? or petugas.nama like ?)")+
@@ -11351,16 +11379,28 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             try{
                 ps3.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps3.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps3.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps3.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps3.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps3.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(9,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(10,"%"+TCari.getText().trim()+"%");
-                    ps3.setString(11,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(10,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps3.setString(11,"%"+TCari.getText().trim()+"%");
+                    ps3.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps3.executeQuery();
                 while(rs.next()){
@@ -12270,6 +12310,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilPemeriksaan() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModePemeriksaan);
         try{
             ps4=koneksi.prepareStatement("select pemeriksaan_ralan.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -12281,23 +12322,36 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                     "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pemeriksaan_ralan on pemeriksaan_ralan.no_rawat=reg_periksa.no_rawat "+
                     "inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik where  "+
-                    "pemeriksaan_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    //"pemeriksaan_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    "pemeriksaan_ralan.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                     (TCari.getText().trim().equals("")?"":"and (pemeriksaan_ralan.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                     "pemeriksaan_ralan.alergi like ? or pemeriksaan_ralan.keluhan like ? or pemeriksaan_ralan.penilaian like ? or "+
                     "pemeriksaan_ralan.pemeriksaan like ? or pegawai.nama like ?) ")+"order by pemeriksaan_ralan.no_rawat,pemeriksaan_ralan.tgl_perawatan,pemeriksaan_ralan.jam_rawat desc");
             try{
                 ps4.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps4.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps4.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps4.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps4.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps4.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(9,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(10,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(11,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(10,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(11,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps4.executeQuery();
                 while(rs.next()){
@@ -12328,6 +12382,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilCatatan() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(TabModeCatatan);
         try{
             ps4=koneksi.prepareStatement("select catatan_perawatan.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -12335,21 +12390,32 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                     "catatan_perawatan.catatan from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join catatan_perawatan on catatan_perawatan.no_rawat=reg_periksa.no_rawat "+
                     "inner join dokter on catatan_perawatan.kd_dokter=dokter.kd_dokter "+
-                    "where catatan_perawatan.tanggal between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    //"where catatan_perawatan.tanggal between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    "where catatan_perawatan.tanggal between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                     (TCari.getText().trim().equals("")?"":"and (catatan_perawatan.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or  "+
                     "catatan_perawatan.catatan like ? or catatan_perawatan.kd_dokter like ? or dokter.nm_dokter like ?) ")+
                     "order by catatan_perawatan.no_rawat,catatan_perawatan.tanggal,catatan_perawatan.jam desc");
             try{
                 ps4.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps4.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps4.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps4.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps4.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps4.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps4.setString(9,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps4.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps4.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps4.executeQuery();
                 while(rs.next()){
@@ -12418,6 +12484,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilPemeriksaanObstetri() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModeObstetri);
         try{
             ps5=koneksi.prepareStatement("select pemeriksaan_obstetri_ralan.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -12428,21 +12495,32 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                     "pemeriksaan_obstetri_ralan.penurunan, pemeriksaan_obstetri_ralan.denominator, pemeriksaan_obstetri_ralan.ketuban, pemeriksaan_obstetri_ralan.feto " +
                     "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pemeriksaan_obstetri_ralan on pemeriksaan_obstetri_ralan.no_rawat=reg_periksa.no_rawat where  "+
-                    "pemeriksaan_obstetri_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    //"pemeriksaan_obstetri_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    "pemeriksaan_obstetri_ralan.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                     (TCari.getText().trim().equals("")?"":"and (pemeriksaan_obstetri_ralan.no_rawat like ? or reg_periksa.no_rkm_medis like ? or pasien.nm_pasien like ? or  "+
                     "pemeriksaan_obstetri_ralan.tinggi_uteri like ? or pemeriksaan_obstetri_ralan.janin like ? or pemeriksaan_obstetri_ralan.letak like ?) ")+
                     "order by pemeriksaan_obstetri_ralan.no_rawat,pemeriksaan_obstetri_ralan.tgl_perawatan,pemeriksaan_obstetri_ralan.jam_rawat desc");
             try {
                 ps5.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps5.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps5.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps5.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps5.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps5.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps5.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps5.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps5.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps5.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps5.setString(9,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps5.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps5.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps5.executeQuery();
                 while(rs.next()) {
@@ -12519,7 +12597,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         };
 
-        new Timer(250, taskPerformer).start();
+        timerJam = new Timer(250, taskPerformer);
+        timerJam.start();
     }
 
     private void jam(){
@@ -12574,7 +12653,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void setNoRm(String norwt,Date tgl1,Date tgl2,String kodedokter, String namadokter) {
@@ -12623,6 +12703,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
 
     private void tampilPemeriksaanGinekologi() {
+        String norm=TCariPasien.getText().trim();
         Valid.tabelKosong(tabModeGinekologi);
         try{
             ps6=koneksi.prepareStatement("select pemeriksaan_ginekologi_ralan.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -12633,7 +12714,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                     "pemeriksaan_ginekologi_ralan.cavum_douglas " +
                     "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pemeriksaan_ginekologi_ralan on pemeriksaan_ginekologi_ralan.no_rawat=reg_periksa.no_rawat "+
-                    "where pemeriksaan_ginekologi_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    //"where pemeriksaan_ginekologi_ralan.tgl_perawatan between ? and ? and reg_periksa.no_rkm_medis like ? "+
+                    "where pemeriksaan_ginekologi_ralan.tgl_perawatan between ? and ? "+(norm.isEmpty()?"":"and reg_periksa.no_rkm_medis = ? ")+
                     (TCari.getText().trim().equals("")?"":"and (pemeriksaan_ginekologi_ralan.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                     "pasien.nm_pasien like ? or  pemeriksaan_ginekologi_ralan.inspeksi like ? or pemeriksaan_ginekologi_ralan.inspeksi_vulva like ? or "+
                     "pemeriksaan_ginekologi_ralan.inspekulo_gine like ?) ")+
@@ -12641,14 +12723,24 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             try {
                 ps6.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps6.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                ps6.setString(3,"%"+TCariPasien.getText()+"%");
+                //ps6.setString(3,"%"+TCariPasien.getText()+"%");
+                int p=3;
+                if(!norm.isEmpty()){
+                    ps6.setString(p++,norm);
+                }
                 if(!TCari.getText().trim().equals("")){
-                    ps6.setString(4,"%"+TCari.getText().trim()+"%");
-                    ps6.setString(5,"%"+TCari.getText().trim()+"%");
-                    ps6.setString(6,"%"+TCari.getText().trim()+"%");
-                    ps6.setString(7,"%"+TCari.getText().trim()+"%");
-                    ps6.setString(8,"%"+TCari.getText().trim()+"%");
-                    ps6.setString(9,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(6,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(7,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(8,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
+                    //ps6.setString(9,"%"+TCari.getText().trim()+"%");
+                    ps6.setString(p++,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps6.executeQuery();
                 while(rs.next()) {
@@ -15061,7 +15153,21 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
 
     @Override
     public void dispose() {
+        if (panelDiagnosa1 != null) {
+            panelDiagnosa1.tutup();
+        }
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }
