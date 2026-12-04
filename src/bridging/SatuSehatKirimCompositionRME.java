@@ -43,7 +43,7 @@ import org.springframework.http.MediaType;
  * @author dosen
  */
 public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
-    private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalKeperawatanFisioterapi;
+    private final DefaultTableModel tabModeIGDPrimer,tabModeIGDSekunder,tabModeAwalKeperawatanIGD,tabModeAwalKeperawatanRalan,tabModeAwalKeperawatanGigi,tabModeAwalKeperawatanBayi,tabModeAwalKeperawatanKandungan,tabModeAwalKeperawatanPsikiatri,tabModeAwalKeperawatanGeriatri,tabModeAwalFisioterapi;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
@@ -313,9 +313,10 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 "ID Observation Tekanan Intrakranial","Pupil","ID Observation Pupil","Neurosensorik/Muskuloskeletal","ID Observation Neurosensorik","Integumen","ID Observation Integumen","Turgor Kulit","ID Observation Turgor Kulit","Edema","ID Observation Edema",
                 "Mukosa Mulut","ID Observation Mukosa Mulut","Perdarahan","Jml Perdarahan (cc)","Warna Perdarahan","ID Observation Perdarahan","Intoksikasi","ID Observation Intoksikasi","Frekuensi BAB","x/","Konsistensi BAB","Warna BAB","Frekuensi BAK","x/","Warna BAK","Lain-lain BAK","ID Observation Eliminasi",
                 "Kondisi Psikologis","ID Observation Kondisi Psikologis","Gangguan Jiwa Di Masa Lalu","ID Observation Gangguan Jiwa","Adakah Perilaku","Dilaporkan Ke","Sebutkan","ID Observation Perilaku","Hubungan Pasien Dengan Anggota Keluarga","ID Observation Hubungan Keluarga",
-                "Tinggal Dengan","Ket. Tinggal Dengan","ID Observation Tinggal Dengan","Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","ID Observation Budaya","Pendidikan PJ","Ket. Pendidikan PJ","ID Observation Pendidikan PJ","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada","ID Observation Edukasi",
-                "Kemampuan Aktifitas Sehari-hari","ID Observation Kemampuan Aktifitas","Aktifitas","ID Observation Aktifitas","Alat bantu","Ket. Alat bantu","ID Observation Alat Bantu","Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas","Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri",
-                "Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor","ID Observation Resiko Jatuh","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
+                "Tinggal Dengan","Keterangan Tinggal Dengan","ID Observation Tinggal Dengan","Nilai-nilai Kebudayaan","Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya","Pendidikan PJ","Keterangan Pendidikan PJ","ID Observation Pendidikan PJ","Edukasi Diberikan Kepada",
+                "Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi","Kemampuan Aktifitas Sehari-hari","ID Observation Kemampuan Aktifitas","Aktifitas","ID Observation Aktifitas","Alat bantu","Keterangan Alat bantu","ID Observation Alat Bantu","Tingkat Nyeri","Provokes",
+                "Keterangan Provokes","Kualitas","Keterangan Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C",
+                "Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Keterangan Lapor","ID Observation Resiko Jatuh","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -588,22 +589,13 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbAwalKeperawatanIGD.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanRalan=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","GCS","ID Observation GCS","BB","ID Observation BB","TB",
-                "ID Observation TB","BMI","ID Observation BMI","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Dahulu",
-                "ID Observation RPD","Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi",
-                "ID Observation Alergi","Alat Bantu","Ket. Alat Bantu","ID Observation Alat Bantu","Prothesa","Ket. Prothesa",
-                "ID Observation Prothesa","ADL","ID Observation ADL","Status Psikologis","Ket. Psikologis","ID Observation Psikologis",
-                "Hubungan Keluarga","ID Observation Hubungan Keluarga","Tinggal Dengan","Ket. Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi",
-                "ID Observation Ekonomi","Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada",
-                "ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter",
-                "Ket. Lapor","ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2",
-                "Total Skor Gizi","ID Observation Skrining Gizi","Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas",
-                "Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang",
-                "Ket. Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya",
-                "ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
+                "ID Observation Suhu","GCS","ID Observation GCS","BB","ID Observation BB","TB","ID Observation TB","BMI","ID Observation BMI","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penyakit Keluarga",
+                "ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","Alat Bantu","Keterangan Alat Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Prothesa","ID Observation Prothesa","ADL","ID Observation ADL",
+                "Status Psikologis","Keterangan Psikologis","ID Observation Psikologis","Hubungan Keluarga","ID Observation Hubungan Keluarga","Tinggal Dengan","Keterangan Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan",
+                "Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter",
+                "Keterangan Lapor","ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Total Skor Gizi","ID Observation Skrining Gizi","Tingkat Nyeri","Provokes","Keterangan Provokes","Kualitas","Keterangan Kualitas","Lokasi","Menyebar",
+                "Skala Nyeri","Durasi","Nyeri Hilang","Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -835,333 +827,1855 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         tbAwalKeperawatanRalan.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanGigi=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","BB","ID Observation BB","TB","ID Observation TB","BMI",
-                "ID Observation BMI","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit","Ket. Riwayat Penyakit","ID Observation RPD",
-                "Alergi","ID Observation Alergi","Riwayat Perawatan Gigi","Ket. Riwayat Perawatan Gigi","ID Observation Riwayat Perawatan Gigi","Kebiasaan Sikat Gigi",
-                "ID Observation Kebiasaan Sikat Gigi","Kebiasaan Lain","Ket. Kebiasaan Lain","ID Observation Kebiasaan Lain","Obat Yang Diminum Saat Ini","ID Observation RPO",
-                "Alat Bantu","Ket. Alat Bantu","ID Observation Alat Bantu","Prothesa","Ket. Prothesa","ID Observation Prothesa",
-                "Status Psikologis","Ket. Psikologis","ID Observation Psikologis","Hubungan Keluarga","ID Observation Hubungan Keluarga","Tinggal Dengan",
-                "Ket. Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan",
-                "ID Observation Budaya","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada","ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B",
-                "Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor","ID Observation Resiko Jatuh","Tingkat Nyeri",
-                "Lokasi","Skala Nyeri","Durasi","Frekuensi","Nyeri Hilang","Ket. Hilang Nyeri",
-                "Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Kebersihan Mulut","Mukosa Mulut","Karies",
-                "Karang Gigi","Gingiva","Palatum","ID Observation Pemeriksaan Mulut","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya",
-                "ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
+                "ID Observation Suhu","BB","ID Observation BB","TB","ID Observation TB","BMI","ID Observation BMI","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit","Keterangan Riwayat Penyakit","ID Observation RPD","Alergi","ID Observation Alergi",
+                "Riwayat Perawatan Gigi","Keterangan Riwayat Perawatan Gigi","ID Observation Riwayat Perawatan Gigi","Kebiasaan Sikat Gigi","ID Observation Kebiasaan Sikat Gigi","Kebiasaan Lain","Keterangan Kebiasaan Lain","ID Observation Kebiasaan Lain",
+                "Obat Yang Diminum Saat Ini","ID Observation RPO","Alat Bantu","Keterangan Alat Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Prothesa","ID Observation Prothesa","Status Psikologis","Keterangan Psikologis","ID Observation Psikologis",
+                "Hubungan Keluarga","ID Observation Hubungan Keluarga","Tinggal Dengan","Keterangan Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan","Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya",
+                "Edukasi Diberikan Kepada","Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Keterangan Lapor","ID Observation Resiko Jatuh",
+                "Tingkat Nyeri","Lokasi","Skala Nyeri","Durasi","Frekuensi","Nyeri Hilang","Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Kebersihan Mulut","Mukosa Mulut","Karies","Karang Gigi","Gingiva","Palatum","ID Observation Pemeriksaan Mulut",
+                "Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
         tbAwalKeperawatanGigi.setModel(tabModeAwalKeperawatanGigi);
         tbAwalKeperawatanGigi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanGigi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanGigi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanGigi={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,180,215,
-            110,215,110,180,215,110,215,110,180,215,
-            110,215,110,180,215,110,180,215,110,180,
-            215,110,215,110,180,215,110,215,110,180,
-            215,110,180,215,110,110,110,110,110,180,
-            215,110,110,110,110,110,110,180,110,110,
-            215,110,110,110,110,110,110,215,180,215,
-            215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanGigi.length; i++) {
-            tbAwalKeperawatanGigi.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanGigi[i]);
+        for (i = 0; i < 91; i++) {
+            TableColumn column = tbAwalKeperawatanGigi.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(110);
+            }else if(i==31){
+                column.setPreferredWidth(215);
+            }else if(i==32){
+                column.setPreferredWidth(110);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(215);
+            }else if(i==40){
+                column.setPreferredWidth(110);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }else if(i==42){
+                column.setPreferredWidth(110);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(110);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(215);
+            }else if(i==48){
+                column.setPreferredWidth(110);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(215);
+            }else if(i==51){
+                column.setPreferredWidth(110);
+            }else if(i==52){
+                column.setPreferredWidth(215);
+            }else if(i==53){
+                column.setPreferredWidth(110);
+            }else if(i==54){
+                column.setPreferredWidth(180);
+            }else if(i==55){
+                column.setPreferredWidth(215);
+            }else if(i==56){
+                column.setPreferredWidth(110);
+            }else if(i==57){
+                column.setPreferredWidth(215);
+            }else if(i==58){
+                column.setPreferredWidth(110);
+            }else if(i==59){
+                column.setPreferredWidth(180);
+            }else if(i==60){
+                column.setPreferredWidth(215);
+            }else if(i==61){
+                column.setPreferredWidth(110);
+            }else if(i==62){
+                column.setPreferredWidth(180);
+            }else if(i==63){
+                column.setPreferredWidth(215);
+            }else if(i==64){
+                column.setPreferredWidth(110);
+            }else if(i==65){
+                column.setPreferredWidth(110);
+            }else if(i==66){
+                column.setPreferredWidth(110);
+            }else if(i==67){
+                column.setPreferredWidth(110);
+            }else if(i==68){
+                column.setPreferredWidth(110);
+            }else if(i==69){
+                column.setPreferredWidth(180);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }else if(i==71){
+                column.setPreferredWidth(110);
+            }else if(i==72){
+                column.setPreferredWidth(110);
+            }else if(i==73){
+                column.setPreferredWidth(110);
+            }else if(i==74){
+                column.setPreferredWidth(110);
+            }else if(i==75){
+                column.setPreferredWidth(110);
+            }else if(i==76){
+                column.setPreferredWidth(110);
+            }else if(i==77){
+                column.setPreferredWidth(180);
+            }else if(i==78){
+                column.setPreferredWidth(110);
+            }else if(i==79){
+                column.setPreferredWidth(110);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(110);
+            }else if(i==82){
+                column.setPreferredWidth(110);
+            }else if(i==83){
+                column.setPreferredWidth(110);
+            }else if(i==84){
+                column.setPreferredWidth(110);
+            }else if(i==85){
+                column.setPreferredWidth(110);
+            }else if(i==86){
+                column.setPreferredWidth(110);
+            }else if(i==87){
+                column.setPreferredWidth(215);
+            }else if(i==88){
+                column.setPreferredWidth(180);
+            }else if(i==89){
+                column.setPreferredWidth(215);
+            }else if(i==90){
+                column.setPreferredWidth(215);
+            }
         }
         tbAwalKeperawatanGigi.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanBayi=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","GCS","ID Observation GCS","BB","ID Observation BB","TB",
-                "ID Observation TB","Lingkar Perut","ID Observation Lingkar Perut","Lingkar Kepala","ID Observation Lingkar Kepala","Lingkar Dada",
-                "ID Observation Lingkar Dada","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penyakit Keluarga",
-                "ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","Anak Ke",
-                "Dari Saudara","ID Observation Urutan Anak","Cara Lahir","Ket. Cara Lahir","Umur Kelahiran","Kelainan Bawaan",
-                "Ket. Kelainan Bawaan","ID Observation Riwayat Kelahiran","Usia Tengkurap","Usia Duduk","Usia Berdiri","Usia Gigi Pertama",
-                "Usia Berjalan","Usia Bicara","Usia Membaca","Usia Menulis","Gangguan Emosi","ID Observation Tumbuh Kembang",
-                "Alat Bantu","Ket. Alat Bantu","ID Observation Alat Bantu","Prothesa","Ket. Prothesa","ID Observation Prothesa",
-                "ADL","ID Observation ADL","Status Psikologis","Ket. Psikologis","ID Observation Psikologis","Hubungan Keluarga",
-                "ID Observation Hubungan Keluarga","Pengasuh","Ket. Pengasuh","ID Observation Pengasuh","Ekonomi","ID Observation Ekonomi",
-                "Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada","ID Observation Edukasi",
-                "Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor",
-                "ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Skrining Gizi 3",
-                "Nilai 3","Skrining Gizi 4","Nilai 4","Total Skor Gizi","ID Observation Skrining Gizi","Wajah",
-                "Nilai Wajah","Kaki","Nilai Kaki","Aktifitas","Nilai Aktifitas","Menangis",
-                "Nilai Menangis","Bersuara","Nilai Bersuara","Total Skor Nyeri","Tingkat Nyeri","Lokasi",
-                "Durasi","Frekuensi","Nyeri Hilang","Ket. Hilang Nyeri","Lapor Ke Dokter","Jam Lapor",
-                "ID Observation Nyeri","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu","ID Observation Suhu",
+                "GCS","ID Observation GCS","BB","ID Observation BB","TB","ID Observation TB","Lingkar Perut","ID Observation Lingkar Perut","Lingkar Kepala","ID Observation Lingkar Kepala","Lingkar Dada","ID Observation Lingkar Dada","Keluhan Utama","ID Observation Keluhan Utama",
+                "Riwayat Penyakit Dahulu","ID Observation RPD","Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","Anak Ke","Dari Saudara","ID Observation Urutan Anak",
+                "Cara Lahir","Keterangan Cara Lahir","Umur Kelahiran","Kelainan Bawaan","Keterangan Kelainan Bawaan","ID Observation Riwayat Kelahiran","Usia Tengkurap","Usia Duduk","Usia Berdiri","Usia Gigi Pertama","Usia Berjalan","Usia Bicara","Usia Membaca","Usia Menulis","Gangguan Emosi","ID Observation Tumbuh Kembang",
+                "Alat Bantu","Keterangan Alat Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Prothesa","ID Observation Prothesa","ADL","ID Observation ADL","Status Psikologis","Keterangan Psikologis","ID Observation Psikologis","Hubungan Keluarga","ID Observation Hubungan Keluarga",
+                "Pengasuh","Keterangan Pengasuh","ID Observation Pengasuh","Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan","Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi",
+                "Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Keterangan Lapor","ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Skrining Gizi 3","Nilai 3","Skrining Gizi 4","Nilai 4","Total Skor Gizi","ID Observation Skrining Gizi",
+                "Wajah","Nilai Wajah","Kaki","Nilai Kaki","Aktifitas","Nilai Aktifitas","Menangis","Nilai Menangis","Bersuara","Nilai Bersuara","Total Skor Nyeri","Tingkat Nyeri","Lokasi","Durasi","Frekuensi","Nyeri Hilang","Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri",
+                "Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
-              @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+             @Override public boolean isCellEditable(int rowIndex, int colIndex){
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
         tbAwalKeperawatanBayi.setModel(tabModeAwalKeperawatanBayi);
         tbAwalKeperawatanBayi.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanBayi.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanBayi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanBayi={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,110,215,110,180,110,110,180,215,
-            110,110,110,110,110,110,110,110,110,215,
-            110,180,215,110,180,215,110,215,110,180,
-            215,110,215,110,180,215,110,215,110,180,
-            215,110,180,215,110,110,110,110,110,180,
-            215,110,110,110,110,110,110,110,110,110,
-            215,110,110,110,110,110,110,110,110,110,
-            110,110,110,110,110,110,110,180,110,110,
-            215,180,215,215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanBayi.length; i++) {
-            tbAwalKeperawatanBayi.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanBayi[i]);
+        for (i = 0; i < 124; i++) {
+            TableColumn column = tbAwalKeperawatanBayi.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(110);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(110);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(215);
+            }else if(i==39){
+                column.setPreferredWidth(110);
+            }else if(i==40){
+                column.setPreferredWidth(215);
+            }else if(i==41){
+                column.setPreferredWidth(110);
+            }else if(i==42){
+                column.setPreferredWidth(110);
+            }else if(i==43){
+                column.setPreferredWidth(215);
+            }else if(i==44){
+                column.setPreferredWidth(110);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(110);
+            }else if(i==47){
+                column.setPreferredWidth(110);
+            }else if(i==48){
+                column.setPreferredWidth(180);
+            }else if(i==49){
+                column.setPreferredWidth(215);
+            }else if(i==50){
+                column.setPreferredWidth(110);
+            }else if(i==51){
+                column.setPreferredWidth(110);
+            }else if(i==52){
+                column.setPreferredWidth(110);
+            }else if(i==53){
+                column.setPreferredWidth(110);
+            }else if(i==54){
+                column.setPreferredWidth(110);
+            }else if(i==55){
+                column.setPreferredWidth(110);
+            }else if(i==56){
+                column.setPreferredWidth(110);
+            }else if(i==57){
+                column.setPreferredWidth(110);
+            }else if(i==58){
+                column.setPreferredWidth(110);
+            }else if(i==59){
+                column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(110);
+            }else if(i==61){
+                column.setPreferredWidth(180);
+            }else if(i==62){
+                column.setPreferredWidth(215);
+            }else if(i==63){
+                column.setPreferredWidth(110);
+            }else if(i==64){
+                column.setPreferredWidth(180);
+            }else if(i==65){
+                column.setPreferredWidth(215);
+            }else if(i==66){
+                column.setPreferredWidth(110);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(110);
+            }else if(i==69){
+                column.setPreferredWidth(180);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }else if(i==71){
+                column.setPreferredWidth(110);
+            }else if(i==72){
+                column.setPreferredWidth(215);
+            }else if(i==73){
+                column.setPreferredWidth(110);
+            }else if(i==74){
+                column.setPreferredWidth(180);
+            }else if(i==75){
+                column.setPreferredWidth(215);
+            }else if(i==76){
+                column.setPreferredWidth(110);
+            }else if(i==77){
+                column.setPreferredWidth(215);
+            }else if(i==78){
+                column.setPreferredWidth(110);
+            }else if(i==79){
+                column.setPreferredWidth(180);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(110);
+            }else if(i==82){
+                column.setPreferredWidth(180);
+            }else if(i==83){
+                column.setPreferredWidth(215);
+            }else if(i==84){
+                column.setPreferredWidth(110);
+            }else if(i==85){
+                column.setPreferredWidth(110);
+            }else if(i==86){
+                column.setPreferredWidth(110);
+            }else if(i==87){
+                column.setPreferredWidth(110);
+            }else if(i==88){
+                column.setPreferredWidth(110);
+            }else if(i==89){
+                column.setPreferredWidth(180);
+            }else if(i==90){
+                column.setPreferredWidth(215);
+            }else if(i==91){
+                column.setPreferredWidth(110);
+            }else if(i==92){
+                column.setPreferredWidth(110);
+            }else if(i==93){
+                column.setPreferredWidth(110);
+            }else if(i==94){
+                column.setPreferredWidth(110);
+            }else if(i==95){
+                column.setPreferredWidth(110);
+            }else if(i==96){
+                column.setPreferredWidth(110);
+            }else if(i==97){
+                column.setPreferredWidth(110);
+            }else if(i==98){
+                column.setPreferredWidth(110);
+            }else if(i==99){
+                column.setPreferredWidth(110);
+            }else if(i==100){
+                column.setPreferredWidth(215);
+            }else if(i==101){
+                column.setPreferredWidth(110);
+            }else if(i==102){
+                column.setPreferredWidth(110);
+            }else if(i==103){
+                column.setPreferredWidth(110);
+            }else if(i==104){
+                column.setPreferredWidth(110);
+            }else if(i==105){
+                column.setPreferredWidth(110);
+            }else if(i==106){
+                column.setPreferredWidth(110);
+            }else if(i==107){
+                column.setPreferredWidth(110);
+            }else if(i==108){
+                column.setPreferredWidth(110);
+            }else if(i==109){
+                column.setPreferredWidth(110);
+            }else if(i==110){
+                column.setPreferredWidth(110);
+            }else if(i==111){
+                column.setPreferredWidth(110);
+            }else if(i==112){
+                column.setPreferredWidth(110);
+            }else if(i==113){
+                column.setPreferredWidth(110);
+            }else if(i==114){
+                column.setPreferredWidth(110);
+            }else if(i==115){
+                column.setPreferredWidth(110);
+            }else if(i==116){
+                column.setPreferredWidth(110);
+            }else if(i==117){
+                column.setPreferredWidth(180);
+            }else if(i==118){
+                column.setPreferredWidth(110);
+            }else if(i==119){
+                column.setPreferredWidth(110);
+            }else if(i==120){
+                column.setPreferredWidth(215);
+            }else if(i==121){
+                column.setPreferredWidth(180);
+            }else if(i==122){
+                column.setPreferredWidth(215);
+            }else if(i==123){
+                column.setPreferredWidth(215);
+            }
         }
         tbAwalKeperawatanBayi.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanKandungan=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","GCS","ID Observation GCS","BB","ID Observation BB","TB",
-                "ID Observation TB","LILA","ID Observation LILA","BMI","ID Observation BMI","Keluhan Utama",
-                "ID Observation Keluhan Utama","TFU","ID Observation TFU","BJJ","Ket. BJJ","ID Observation BJJ",
-                "TBJ","Letak","Presentasi","Penurunan","HIS","Kekuatan",
-                "Lamanya","Portio","Serviks","Ketuban","Hodge","Panggul",
-                "ID Observation Pemeriksaan Obstetri","Inspekulo","Ket. Inspekulo","CTG","Ket. CTG","USG",
-                "Ket. USG","Lab","Ket. Lab","Lakmus","Ket. Lakmus","ID Observation Pemeriksaan Penunjang",
-                "Umur Menarche","Lama Haid","Banyaknya","Haid Terakhir","Siklus","Ket. Siklus",
-                "Ket. Siklus 1","ID Observation Riwayat Menstruasi","Status Menikah","Kali","Usia 1","Ket. 1",
-                "Usia 2","Ket. 2","Usia 3","Ket. 3","ID Observation Riwayat Perkawinan","HPHT",
-                "ID Observation HPHT","Usia Kehamilan","ID Observation Usia Kehamilan","TP","ID Observation TP","Imunisasi",
-                "Ket. Imunisasi","ID Observation Imunisasi","G","P (Para)","A","Hidup",
-                "ID Observation GPA","Riwayat Ginekologi","ID Observation Ginekologi","Obat/Vitamin","Ket. Obat/Vitamin","Merokok",
-                "Ket. Merokok","Alkohol","Ket. Alkohol","Obat Tidur/Narkoba","ID Observation Kebiasaan","KB",
-                "Ket. KB","Komplikasi KB","Ket. Komplikasi","Berhenti KB","Alasan","ID Observation KB",
-                "Alat Bantu","Ket. Alat Bantu","ID Observation Alat Bantu","Prothesa","Ket. Prothesa","ID Observation Prothesa",
-                "ADL","ID Observation ADL","Status Psikologis","Ket. Psikologis","ID Observation Psikologis","Hubungan Keluarga",
-                "ID Observation Hubungan Keluarga","Tinggal Dengan","Ket. Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi","ID Observation Ekonomi",
-                "Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada","ID Observation Edukasi",
-                "Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Ket. Lapor",
-                "ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Total Skor Gizi",
-                "ID Observation Skrining Gizi","Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas","Ket. Kualitas",
-                "Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri",
-                "Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Masalah Keperawatan","ID Condition Masalah","Rencana Tindakan Keperawatan",
-                "ID Careplan Tindakan","ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD","ID Observation TD","Nadi","ID Observation Nadi","RR","ID Observation RR",
+                "Suhu","ID Observation Suhu","GCS","ID Observation GCS","BB","ID Observation BB","TB","ID Observation TB","LILA","ID Observation LILA","BMI","ID Observation BMI","Keluhan Utama","ID Observation Keluhan Utama","TFU","ID Observation TFU",
+                "BJJ","Keterangan BJJ","ID Observation BJJ","TBJ","Letak","Presentasi","Penurunan","HIS","Kekuatan","Lamanya","Portio","Serviks","Ketuban","Hodge","Panggul","ID Observation Pemeriksaan Obstetri","Inspekulo","Keterangan Inspekulo","CTG",
+                "Keterangan CTG","USG","Keterangan USG","Lab","Keterangan Lab","Lakmus","Keterangan Lakmus","ID Observation Pemeriksaan Penunjang","Umur Menarche","Lama Haid","Banyaknya","Haid Terakhir","Siklus","Keterangan Siklus","Keterangan Siklus 1",
+                "ID Observation Riwayat Menstruasi","Status Menikah","Kali","Usia 1","Keterangan 1","Usia 2","Keterangan 2","Usia 3","Keterangan 3","ID Observation Riwayat Perkawinan","HPHT","ID Observation HPHT","Usia Kehamilan","ID Observation Usia Kehamilan",
+                "TP","ID Observation TP","Imunisasi","Keterangan Imunisasi","ID Observation Imunisasi","G","P (Para)","A","Hidup","ID Observation GPA","Riwayat Ginekologi","ID Observation Ginekologi","Obat/Vitamin","Keterangan Obat/Vitamin","Merokok",
+                "Keterangan Merokok","Alkohol","Keterangan Alkohol","Obat Tidur/Narkoba","ID Observation Kebiasaan","KB","Keterangan KB","Komplikasi KB","Keterangan Komplikasi","Berhenti KB","Alasan","ID Observation KB",
+                "Alat Bantu","Keterangan Alat Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Prothesa","ID Observation Prothesa","ADL","ID Observation ADL","Status Psikologis","Keterangan Psikologis","ID Observation Psikologis",
+                "Hubungan Keluarga","ID Observation Hubungan Keluarga","Tinggal Dengan","Keterangan Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan","Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya",
+                "Edukasi Diberikan Kepada","Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Keterangan Lapor","ID Observation Resiko Jatuh",
+                "Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Total Skor Gizi","ID Observation Skrining Gizi","Tingkat Nyeri","Provokes","Keterangan Provokes","Kualitas","Keterangan Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang",
+                "Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Masalah Keperawatan","ID Condition Masalah","Rencana Tindakan Keperawatan","ID Careplan Tindakan","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
         tbAwalKeperawatanKandungan.setModel(tabModeAwalKeperawatanKandungan);
         tbAwalKeperawatanKandungan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbAwalKeperawatanKandungan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanKandungan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanKandungan={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,180,215,110,110,110,110,
-            110,110,110,110,110,180,110,110,215,110,
-            180,110,180,110,180,110,180,110,180,215,
-            110,110,110,110,110,180,180,215,110,110,
-            110,180,110,180,110,180,215,110,215,110,
-            215,110,215,110,180,215,110,110,110,110,
-            215,110,215,110,180,110,180,110,180,110,
-            215,110,180,110,180,110,110,215,110,180,
-            215,110,180,215,110,215,110,180,215,110,
-            215,110,180,215,110,215,110,180,215,110,
-            180,215,110,110,110,110,110,180,215,110,
-            110,110,110,110,215,110,110,180,110,180,
-            110,110,110,110,110,180,110,110,215,180,
-            215,180,215,215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanKandungan.length; i++) {
-            tbAwalKeperawatanKandungan.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanKandungan[i]);
+        for (i = 0; i < 164; i++) {
+            TableColumn column = tbAwalKeperawatanKandungan.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(110);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(110);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(215);
+            }else if(i==36){
+                column.setPreferredWidth(110);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(110);
+            }else if(i==39){
+                column.setPreferredWidth(110);
+            }else if(i==40){
+                column.setPreferredWidth(110);
+            }else if(i==41){
+                column.setPreferredWidth(110);
+            }else if(i==42){
+                column.setPreferredWidth(110);
+            }else if(i==43){
+                column.setPreferredWidth(110);
+            }else if(i==44){
+                column.setPreferredWidth(110);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(110);
+            }else if(i==47){
+                column.setPreferredWidth(110);
+            }else if(i==48){
+                column.setPreferredWidth(215);
+            }else if(i==49){
+                column.setPreferredWidth(110);
+            }else if(i==50){
+                column.setPreferredWidth(180);
+            }else if(i==51){
+                column.setPreferredWidth(110);
+            }else if(i==52){
+                column.setPreferredWidth(180);
+            }else if(i==53){
+                column.setPreferredWidth(110);
+            }else if(i==54){
+                column.setPreferredWidth(180);
+            }else if(i==55){
+                column.setPreferredWidth(110);
+            }else if(i==56){
+                column.setPreferredWidth(180);
+            }else if(i==57){
+                column.setPreferredWidth(110);
+            }else if(i==58){
+                column.setPreferredWidth(180);
+            }else if(i==59){
+                column.setPreferredWidth(215);
+            }else if(i==60){
+                column.setPreferredWidth(110);
+            }else if(i==61){
+                column.setPreferredWidth(110);
+            }else if(i==62){
+                column.setPreferredWidth(110);
+            }else if(i==63){
+                column.setPreferredWidth(110);
+            }else if(i==64){
+                column.setPreferredWidth(110);
+            }else if(i==65){
+                column.setPreferredWidth(180);
+            }else if(i==66){
+                column.setPreferredWidth(180);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(110);
+            }else if(i==69){
+                column.setPreferredWidth(110);
+            }else if(i==70){
+                column.setPreferredWidth(110);
+            }else if(i==71){
+                column.setPreferredWidth(180);
+            }else if(i==72){
+                column.setPreferredWidth(110);
+            }else if(i==73){
+                column.setPreferredWidth(180);
+            }else if(i==74){
+                column.setPreferredWidth(110);
+            }else if(i==75){
+                column.setPreferredWidth(180);
+            }else if(i==76){
+                column.setPreferredWidth(215);
+            }else if(i==77){
+                column.setPreferredWidth(110);
+            }else if(i==78){
+                column.setPreferredWidth(215);
+            }else if(i==79){
+                column.setPreferredWidth(110);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(110);
+            }else if(i==82){
+                column.setPreferredWidth(215);
+            }else if(i==83){
+                column.setPreferredWidth(110);
+            }else if(i==84){
+                column.setPreferredWidth(180);
+            }else if(i==85){
+                column.setPreferredWidth(215);
+            }else if(i==86){
+                column.setPreferredWidth(110);
+            }else if(i==87){
+                column.setPreferredWidth(110);
+            }else if(i==88){
+                column.setPreferredWidth(110);
+            }else if(i==89){
+                column.setPreferredWidth(110);
+            }else if(i==90){
+                column.setPreferredWidth(215);
+            }else if(i==91){
+                column.setPreferredWidth(110);
+            }else if(i==92){
+                column.setPreferredWidth(215);
+            }else if(i==93){
+                column.setPreferredWidth(110);
+            }else if(i==94){
+                column.setPreferredWidth(180);
+            }else if(i==95){
+                column.setPreferredWidth(110);
+            }else if(i==96){
+                column.setPreferredWidth(180);
+            }else if(i==97){
+                column.setPreferredWidth(110);
+            }else if(i==98){
+                column.setPreferredWidth(180);
+            }else if(i==99){
+                column.setPreferredWidth(110);
+            }else if(i==100){
+                column.setPreferredWidth(215);
+            }else if(i==101){
+                column.setPreferredWidth(110);
+            }else if(i==102){
+                column.setPreferredWidth(180);
+            }else if(i==103){
+                column.setPreferredWidth(110);
+            }else if(i==104){
+                column.setPreferredWidth(180);
+            }else if(i==105){
+                column.setPreferredWidth(110);
+            }else if(i==106){
+                column.setPreferredWidth(110);
+            }else if(i==107){
+                column.setPreferredWidth(215);
+            }else if(i==108){
+                column.setPreferredWidth(110);
+            }else if(i==109){
+                column.setPreferredWidth(180);
+            }else if(i==110){
+                column.setPreferredWidth(215);
+            }else if(i==111){
+                column.setPreferredWidth(110);
+            }else if(i==112){
+                column.setPreferredWidth(180);
+            }else if(i==113){
+                column.setPreferredWidth(215);
+            }else if(i==114){
+                column.setPreferredWidth(110);
+            }else if(i==115){
+                column.setPreferredWidth(215);
+            }else if(i==116){
+                column.setPreferredWidth(110);
+            }else if(i==117){
+                column.setPreferredWidth(180);
+            }else if(i==118){
+                column.setPreferredWidth(215);
+            }else if(i==119){
+                column.setPreferredWidth(110);
+            }else if(i==120){
+                column.setPreferredWidth(215);
+            }else if(i==121){
+                column.setPreferredWidth(110);
+            }else if(i==122){
+                column.setPreferredWidth(180);
+            }else if(i==123){
+                column.setPreferredWidth(215);
+            }else if(i==124){
+                column.setPreferredWidth(110);
+            }else if(i==125){
+                column.setPreferredWidth(215);
+            }else if(i==126){
+                column.setPreferredWidth(110);
+            }else if(i==127){
+                column.setPreferredWidth(180);
+            }else if(i==128){
+                column.setPreferredWidth(215);
+            }else if(i==129){
+                column.setPreferredWidth(110);
+            }else if(i==130){
+                column.setPreferredWidth(180);
+            }else if(i==131){
+                column.setPreferredWidth(215);
+            }else if(i==132){
+                column.setPreferredWidth(110);
+            }else if(i==133){
+                column.setPreferredWidth(110);
+            }else if(i==134){
+                column.setPreferredWidth(110);
+            }else if(i==135){
+                column.setPreferredWidth(110);
+            }else if(i==136){
+                column.setPreferredWidth(110);
+            }else if(i==137){
+                column.setPreferredWidth(180);
+            }else if(i==138){
+                column.setPreferredWidth(215);
+            }else if(i==139){
+                column.setPreferredWidth(110);
+            }else if(i==140){
+                column.setPreferredWidth(110);
+            }else if(i==141){
+                column.setPreferredWidth(110);
+            }else if(i==142){
+                column.setPreferredWidth(110);
+            }else if(i==143){
+                column.setPreferredWidth(110);
+            }else if(i==144){
+                column.setPreferredWidth(215);
+            }else if(i==145){
+                column.setPreferredWidth(110);
+            }else if(i==146){
+                column.setPreferredWidth(110);
+            }else if(i==147){
+                column.setPreferredWidth(180);
+            }else if(i==148){
+                column.setPreferredWidth(110);
+            }else if(i==149){
+                column.setPreferredWidth(180);
+            }else if(i==150){
+                column.setPreferredWidth(110);
+            }else if(i==151){
+                column.setPreferredWidth(110);
+            }else if(i==152){
+                column.setPreferredWidth(110);
+            }else if(i==153){
+                column.setPreferredWidth(110);
+            }else if(i==154){
+                column.setPreferredWidth(110);
+            }else if(i==155){
+                column.setPreferredWidth(180);
+            }else if(i==156){
+                column.setPreferredWidth(110);
+            }else if(i==157){
+                column.setPreferredWidth(110);
+            }else if(i==158){
+                column.setPreferredWidth(215);
+            }else if(i==159){
+                column.setPreferredWidth(180);
+            }else if(i==160){
+                column.setPreferredWidth(215);
+            }else if(i==161){
+                column.setPreferredWidth(180);
+            }else if(i==162){
+                column.setPreferredWidth(215);
+            }else if(i==163){
+                column.setPreferredWidth(215);
+            }
         }
         tbAwalKeperawatanKandungan.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanPsikiatri=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Keluhan Utama",
-                "ID Observation Keluhan Utama","Sakit Sejak","Keluhan","Berobat","Hasil Pengobatan","ID Observation Rkd",
-                "Putus Obat","Ket. Putus Obat","Ekonomi","Ket. Masalah Ekonomi","Masalah Fisik","Ket. Masalah Fisik",
-                "Masalah Psikososial","Ket. Masalah Psikososial","ID Observation Fp","Rh Keluarga","Ket. Rh Keluarga","ID Observation Rh Keluarga",
-                "Resiko Bunuh Diri","Ide","Ket. Rbd Ide","Rencana","Ket. Rbd Rencana","Alat",
-                "Ket. Rbd Alat","Percobaan","Ket. Rbd Percobaan","Keinginan","Ket. Rbd Keinginan","ID Observation Bunuh Diri",
-                "Penggunaan","Ket. Rpo Penggunaan","Efek Samping","Ket. Rpo Efek Samping","ID Observation Rpo","Napza",
-                "Ket. Rpo Napza","Ket. Lama Pemakaian","Ket. Cara Pemakaian","Ket. Latar Belakang Pemakaian","Penggunaan Obat Lainnya","Ket. Penggunaan Obat Lainnya",
-                "Ket. Alasan Penggunaan","ID Observation Napza","Alergi Obat","Ket. Alergi Obat","ID Observation Alergi","Merokok",
-                "Ket. Merokok","ID Observation Merokok","Minum Kopi","Ket. Minum Kopi","ID Observation Kopi","TD",
-                "ID Observation TD","Nadi","ID Observation Nadi","GCS","ID Observation GCS","RR",
-                "ID Observation RR","Suhu","ID Observation Suhu","BB","ID Observation BB","TB",
-                "ID Observation TB","BMI","ID Observation BMI","Keluhan Fisik","Ket. Keluhan Fisik","ID Observation Keluhan Fisik",
-                "Skala Nyeri","Durasi","Nyeri","Provokes","Ket. Provokes","Quality",
-                "Ket. Quality","Lokasi","Menyebar","Pada Dokter","Ket. Dokter","Nyeri Hilang",
-                "Ket. Nyeri","ID Observation Nyeri","Lapor Status Nutrisi","Ket. Lapor Status Nutrisi","Sg1","Nilai1",
-                "Sg2","Nilai2","Total Hasil","ID Observation Skrining Gizi","Resikojatuh","Bjm",
-                "Msa","Hasil","Lapor","Ket. Lapor","ID Observation Resiko Jatuh","Mandi",
-                "Berpakaian","Makan","Bak","Bab","ID Observation Adl","Hobi",
-                "Ket. Adl Hobi","Sosialisasi","Ket. Adl Sosialisasi","Kegiatan","Ket. Adl Kegiatan","ID Observation Aktivitas",
-                "Penampilan","Alam Perasaan","Pembicaraan","Afek","Aktifitas Motorik","Gangguan Ringan",
-                "ID Observation Penampilan","Proses Pikir","Orientasi","Tingkat Kesadaran Orientasi","Memori","Interaksi",
-                "Konsentrasi","ID Observation Kognitif","Persepsi","Ket. Sk Persepsi","Isi Pikir","Waham",
-                "Ket. Sk Waham","Daya Tilik Diri","Ket. Sk Daya Tilik Diri","ID Observation Persepsi","Pembelajaran","Ket. Kk Pembelajaran",
-                "Ket. Kk Pembelajaran Lainnya","Penerjamah","Ket. Kk Penerjamah Lainnya","Bahasa Isyarat","Kebutuhan Edukasi","Ket. Kk Kebutuhan Edukasi",
-                "ID Observation Edukasi","Rencana Keperawatan Lainnya","ID Careplan Rencana Kep Lainnya","ID Composition"
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Keluhan Utama","ID Observation Keluhan Utama","Sakit Sejak","Keluhan","Berobat","Hasil Pengobatan","ID Observation Rkd",
+                "Putus Obat","Keterangan Putus Obat","Ekonomi","Keterangan Masalah Ekonomi","Masalah Fisik","Keterangan Masalah Fisik","Masalah Psikososial","Keterangan Masalah Psikososial","ID Observation Fp","Rh Keluarga","Keterangan Rh Keluarga","ID Observation Rh Keluarga",
+                "Resiko Bunuh Diri","Ide","Keterangan Rbd Ide","Rencana","Keterangan Rbd Rencana","Alat","Keterangan Rbd Alat","Percobaan","Keterangan Rbd Percobaan","Keinginan","Keterangan Rbd Keinginan","ID Observation Bunuh Diri","Penggunaan","Keterangan Rpo Penggunaan",
+                "Efek Samping","Keterangan Rpo Efek Samping","ID Observation Rpo","Napza","Keterangan Rpo Napza","Keterangan Lama Pemakaian","Keterangan Cara Pemakaian","Keterangan Latar Belakang Pemakaian","Penggunaan Obat Lainnya","Keterangan Penggunaan Obat Lainnya",
+                "Keterangan Alasan Penggunaan","ID Observation Napza","Alergi Obat","Keterangan Alergi Obat","ID Observation Alergi","Merokok","Keterangan Merokok","ID Observation Merokok","Minum Kopi","Keterangan Minum Kopi","ID Observation Kopi","TD","ID Observation TD",
+                "Nadi","ID Observation Nadi","GCS","ID Observation GCS","RR","ID Observation RR","Suhu","ID Observation Suhu","BB","ID Observation BB","TB","ID Observation TB","BMI","ID Observation BMI","Keluhan Fisik","Keterangan Keluhan Fisik","ID Observation Keluhan Fisik",
+                "Skala Nyeri","Durasi","Nyeri","Provokes","Keterangan Provokes","Quality","Keterangan Quality","Lokasi","Menyebar","Pada Dokter","Keterangan Dokter","Nyeri Hilang","Keterangan Nyeri","ID Observation Nyeri","Lapor Status Nutrisi","Keterangan Lapor Status Nutrisi",
+                "Sg1","Nilai1","Sg2","Nilai2","Total Hasil","ID Observation Skrining Gizi","Resikojatuh","Bjm","Msa","Hasil","Lapor","Keterangan Lapor","ID Observation Resiko Jatuh","Mandi","Berpakaian","Makan","Bak","Bab","ID Observation Adl","Hobi","Keterangan Adl Hobi",
+                "Sosialisasi","Keterangan Adl Sosialisasi","Kegiatan","Keterangan Adl Kegiatan","ID Observation Aktivitas","Penampilan","Alam Perasaan","Pembicaraan","Afek","Aktifitas Motorik","Gangguan Ringan","ID Observation Penampilan","Proses Pikir","Orientasi",
+                "Tingkat Kesadaran Orientasi","Memori","Interaksi","Konsentrasi","ID Observation Kognitif","Persepsi","Keterangan Sk Persepsi","Isi Pikir","Waham","Keterangan Sk Waham","Daya Tilik Diri","Keterangan Sk Daya Tilik Diri","ID Observation Persepsi","Pembelajaran",
+                "Keterangan Kk Pembelajaran","Keterangan Kk Pembelajaran Lainnya","Penerjamah","Keterangan Kk Penerjamah Lainnya","Bahasa Isyarat","Kebutuhan Edukasi","Keterangan Kk Kebutuhan Edukasi","ID Observation Edukasi","Rencana Keperawatan Lainnya",
+                "ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
         tbAwalKeperawatanPsikiatri.setModel(tabModeAwalKeperawatanPsikiatri);
         tbAwalKeperawatanPsikiatri.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanPsikiatri.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanPsikiatri={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,110,110,110,215,110,180,
-            110,180,180,180,180,180,215,110,180,215,
-            110,110,180,180,180,110,180,110,180,110,
-            180,215,110,180,110,180,215,110,180,180,
-            180,180,110,180,180,215,110,180,215,110,
-            180,215,110,180,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,180,215,110,110,110,110,180,110,
-            180,110,110,110,180,110,180,215,110,180,
-            110,110,110,110,110,215,110,110,110,110,
-            110,180,215,110,110,110,110,110,215,110,
-            180,110,180,110,180,215,110,110,110,110,
-            110,110,215,110,110,110,110,110,110,215,
-            110,180,110,110,180,110,180,215,110,180,
-            180,110,180,110,110,180,215,180,215,215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanPsikiatri.length; i++) {
-            tbAwalKeperawatanPsikiatri.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanPsikiatri[i]);
+        for (i = 0; i < 160; i++) {
+            TableColumn column = tbAwalKeperawatanPsikiatri.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(110);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(110);
+            }else if(i==17){
+                column.setPreferredWidth(215);
+            }else if(i==18){
+                column.setPreferredWidth(110);
+            }else if(i==19){
+                column.setPreferredWidth(180);
+            }else if(i==20){
+                column.setPreferredWidth(110);
+            }else if(i==21){
+                column.setPreferredWidth(180);
+            }else if(i==22){
+                column.setPreferredWidth(180);
+            }else if(i==23){
+                column.setPreferredWidth(180);
+            }else if(i==24){
+                column.setPreferredWidth(180);
+            }else if(i==25){
+                column.setPreferredWidth(180);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(180);
+            }else if(i==29){
+                column.setPreferredWidth(215);
+            }else if(i==30){
+                column.setPreferredWidth(110);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(180);
+            }else if(i==33){
+                column.setPreferredWidth(180);
+            }else if(i==34){
+                column.setPreferredWidth(180);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(180);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(110);
+            }else if(i==40){
+                column.setPreferredWidth(180);
+            }else if(i==41){
+                column.setPreferredWidth(215);
+            }else if(i==42){
+                column.setPreferredWidth(110);
+            }else if(i==43){
+                column.setPreferredWidth(180);
+            }else if(i==44){
+                column.setPreferredWidth(110);
+            }else if(i==45){
+                column.setPreferredWidth(180);
+            }else if(i==46){
+                column.setPreferredWidth(215);
+            }else if(i==47){
+                column.setPreferredWidth(110);
+            }else if(i==48){
+                column.setPreferredWidth(180);
+            }else if(i==49){
+                column.setPreferredWidth(180);
+            }else if(i==50){
+                column.setPreferredWidth(180);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(110);
+            }else if(i==53){
+                column.setPreferredWidth(180);
+            }else if(i==54){
+                column.setPreferredWidth(180);
+            }else if(i==55){
+                column.setPreferredWidth(215);
+            }else if(i==56){
+                column.setPreferredWidth(110);
+            }else if(i==57){
+                column.setPreferredWidth(180);
+            }else if(i==58){
+                column.setPreferredWidth(215);
+            }else if(i==59){
+                column.setPreferredWidth(110);
+            }else if(i==60){
+                column.setPreferredWidth(180);
+            }else if(i==61){
+                column.setPreferredWidth(215);
+            }else if(i==62){
+                column.setPreferredWidth(110);
+            }else if(i==63){
+                column.setPreferredWidth(180);
+            }else if(i==64){
+                column.setPreferredWidth(215);
+            }else if(i==65){
+                column.setPreferredWidth(110);
+            }else if(i==66){
+                column.setPreferredWidth(215);
+            }else if(i==67){
+                column.setPreferredWidth(110);
+            }else if(i==68){
+                column.setPreferredWidth(215);
+            }else if(i==69){
+                column.setPreferredWidth(110);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }else if(i==71){
+                column.setPreferredWidth(110);
+            }else if(i==72){
+                column.setPreferredWidth(215);
+            }else if(i==73){
+                column.setPreferredWidth(110);
+            }else if(i==74){
+                column.setPreferredWidth(215);
+            }else if(i==75){
+                column.setPreferredWidth(110);
+            }else if(i==76){
+                column.setPreferredWidth(215);
+            }else if(i==77){
+                column.setPreferredWidth(110);
+            }else if(i==78){
+                column.setPreferredWidth(215);
+            }else if(i==79){
+                column.setPreferredWidth(110);
+            }else if(i==80){
+                column.setPreferredWidth(215);
+            }else if(i==81){
+                column.setPreferredWidth(110);
+            }else if(i==82){
+                column.setPreferredWidth(180);
+            }else if(i==83){
+                column.setPreferredWidth(215);
+            }else if(i==84){
+                column.setPreferredWidth(110);
+            }else if(i==85){
+                column.setPreferredWidth(110);
+            }else if(i==86){
+                column.setPreferredWidth(110);
+            }else if(i==87){
+                column.setPreferredWidth(110);
+            }else if(i==88){
+                column.setPreferredWidth(180);
+            }else if(i==89){
+                column.setPreferredWidth(110);
+            }else if(i==90){
+                column.setPreferredWidth(180);
+            }else if(i==91){
+                column.setPreferredWidth(110);
+            }else if(i==92){
+                column.setPreferredWidth(110);
+            }else if(i==93){
+                column.setPreferredWidth(110);
+            }else if(i==94){
+                column.setPreferredWidth(180);
+            }else if(i==95){
+                column.setPreferredWidth(110);
+            }else if(i==96){
+                column.setPreferredWidth(180);
+            }else if(i==97){
+                column.setPreferredWidth(215);
+            }else if(i==98){
+                column.setPreferredWidth(110);
+            }else if(i==99){
+                column.setPreferredWidth(180);
+            }else if(i==100){
+                column.setPreferredWidth(110);
+            }else if(i==101){
+                column.setPreferredWidth(110);
+            }else if(i==102){
+                column.setPreferredWidth(110);
+            }else if(i==103){
+                column.setPreferredWidth(110);
+            }else if(i==104){
+                column.setPreferredWidth(110);
+            }else if(i==105){
+                column.setPreferredWidth(215);
+            }else if(i==106){
+                column.setPreferredWidth(110);
+            }else if(i==107){
+                column.setPreferredWidth(110);
+            }else if(i==108){
+                column.setPreferredWidth(110);
+            }else if(i==109){
+                column.setPreferredWidth(110);
+            }else if(i==110){
+                column.setPreferredWidth(110);
+            }else if(i==111){
+                column.setPreferredWidth(180);
+            }else if(i==112){
+                column.setPreferredWidth(215);
+            }else if(i==113){
+                column.setPreferredWidth(110);
+            }else if(i==114){
+                column.setPreferredWidth(110);
+            }else if(i==115){
+                column.setPreferredWidth(110);
+            }else if(i==116){
+                column.setPreferredWidth(110);
+            }else if(i==117){
+                column.setPreferredWidth(110);
+            }else if(i==118){
+                column.setPreferredWidth(215);
+            }else if(i==119){
+                column.setPreferredWidth(110);
+            }else if(i==120){
+                column.setPreferredWidth(180);
+            }else if(i==121){
+                column.setPreferredWidth(110);
+            }else if(i==122){
+                column.setPreferredWidth(180);
+            }else if(i==123){
+                column.setPreferredWidth(110);
+            }else if(i==124){
+                column.setPreferredWidth(180);
+            }else if(i==125){
+                column.setPreferredWidth(215);
+            }else if(i==126){
+                column.setPreferredWidth(110);
+            }else if(i==127){
+                column.setPreferredWidth(110);
+            }else if(i==128){
+                column.setPreferredWidth(110);
+            }else if(i==129){
+                column.setPreferredWidth(110);
+            }else if(i==130){
+                column.setPreferredWidth(110);
+            }else if(i==131){
+                column.setPreferredWidth(110);
+            }else if(i==132){
+                column.setPreferredWidth(215);
+            }else if(i==133){
+                column.setPreferredWidth(110);
+            }else if(i==134){
+                column.setPreferredWidth(110);
+            }else if(i==135){
+                column.setPreferredWidth(110);
+            }else if(i==136){
+                column.setPreferredWidth(110);
+            }else if(i==137){
+                column.setPreferredWidth(110);
+            }else if(i==138){
+                column.setPreferredWidth(110);
+            }else if(i==139){
+                column.setPreferredWidth(215);
+            }else if(i==140){
+                column.setPreferredWidth(110);
+            }else if(i==141){
+                column.setPreferredWidth(180);
+            }else if(i==142){
+                column.setPreferredWidth(110);
+            }else if(i==143){
+                column.setPreferredWidth(110);
+            }else if(i==144){
+                column.setPreferredWidth(180);
+            }else if(i==145){
+                column.setPreferredWidth(110);
+            }else if(i==146){
+                column.setPreferredWidth(180);
+            }else if(i==147){
+                column.setPreferredWidth(215);
+            }else if(i==148){
+                column.setPreferredWidth(110);
+            }else if(i==149){
+                column.setPreferredWidth(180);
+            }else if(i==150){
+                column.setPreferredWidth(180);
+            }else if(i==151){
+                column.setPreferredWidth(110);
+            }else if(i==152){
+                column.setPreferredWidth(180);
+            }else if(i==153){
+                column.setPreferredWidth(110);
+            }else if(i==154){
+                column.setPreferredWidth(110);
+            }else if(i==155){
+                column.setPreferredWidth(180);
+            }else if(i==156){
+                column.setPreferredWidth(215);
+            }else if(i==157){
+                column.setPreferredWidth(180);
+            }else if(i==158){
+                column.setPreferredWidth(215);
+            }else if(i==159){
+                column.setPreferredWidth(215);
+            }
         }
         tbAwalKeperawatanPsikiatri.setDefaultRenderer(Object.class, new WarnaTable());
 
         tabModeAwalKeperawatanGeriatri=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD",
-                "ID Observation Td","Nadi","ID Observation Nadi","RR","ID Observation Rr","Suhu",
-                "ID Observation Suhu","GCS","ID Observation Gcs","BB","ID Observation Bb","TB",
-                "ID Observation Tb","BMI","ID Observation Bmi","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Dahulu",
-                "ID Observation RPD","Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi",
-                "ID Observation Alergi","Alat Bantu","Ket. Alat Bantu","ID Observation Alat Bantu","Prothesa","Ket. Prothesa",
-                "ID Observation Prothesa","ADL","ID Observation Adl","Status Psikologis","Ket. Psikologis","ID Observation Psikologis",
-                "Hubungan Keluarga","ID Observation Hubungan","Tinggal Dengan","Ket. Tinggal Dengan","ID Observation Tinggal Dengan","Ekonomi",
-                "ID Observation Ekonomi","Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada",
-                "ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter",
-                "Ket. Lapor","ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2",
-                "Total Skor Gizi","ID Observation Skrining Gizi","Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas",
-                "Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang",
-                "Ket. Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Edukasi Kemampuan Bacatulis","Edukasi Kebutuhan Penerjemah",
-                "Edukasi Keterangan Kebutuhan Penerjemah","Edukasi Hambatan","Edukasi Hambatan Kategori","Edukasi Keterangan Hambatan","Edukasi Cara Bicara","Edukasi Bahasa Isyarat",
-                "Edukasi Menerima Informasi","Edukasi Keterangan Menerima Informasi","Edukasi Metode Belajar","ID Observation Kebutuhan Edukasi","Frailty Berat Badan","Frailty Berat Badan Nilai",
-                "Frailty Aktifitas Fisik","Frailty Aktifitas Fisik Nilai","Frailty Kelelahan","Frailty Kelelahan Nilai","Frailty Kekuatan","Frailty Kekuatan Nilai",
-                "Frailty Waktu Berjalan","Frailty Waktu Berjalan Nilai","Frailty Nilai Total","Frailty Status","ID Observation Frailty","Rencana Keperawatan Lainnya",
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","TD","ID Observation Td","Nadi","ID Observation Nadi","RR","ID Observation Rr",
+                "Suhu","ID Observation Suhu","GCS","ID Observation Gcs","BB","ID Observation Bb","TB","ID Observation Tb","BMI","ID Observation Bmi","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Dahulu","ID Observation RPD",
+                "Riwayat Penyakit Keluarga","ID Observation RPK","Riwayat Penggunaan Obat","ID Observation RPO","Alergi","ID Observation Alergi","Alat Bantu","Keterangan Alat Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Prothesa",
+                "ID Observation Prothesa","ADL","ID Observation Adl","Status Psikologis","Keterangan Psikologis","ID Observation Psikologis","Hubungan Keluarga","ID Observation Hubungan","Tinggal Dengan","Keterangan Tinggal Dengan","ID Observation Tinggal Dengan",
+                "Ekonomi","ID Observation Ekonomi","Nilai-nilai Kebudayaan","Keterangan Nilai-nilai Kebudayaan","ID Observation Budaya","Edukasi Diberikan Kepada","Keterangan Edukasi Diberikan Kepada","ID Observation Edukasi","Cara Berjalan A","Cara Berjalan B",
+                "Cara Berjalan C","Hasil Pengkajian Resiko Jatuh","Lapor Dokter","Keterangan Lapor","ID Observation Resiko Jatuh","Skrining Gizi 1","Nilai 1","Skrining Gizi 2","Nilai 2","Total Skor Gizi","ID Observation Skrining Gizi","Tingkat Nyeri",
+                "Provokes","Keterangan Provokes","Kualitas","Keterangan Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Keterangan Hilang Nyeri","Lapor Ke Dokter","Jam Lapor","ID Observation Nyeri","Edukasi Kemampuan Bacatulis",
+                "Edukasi Kebutuhan Penerjemah","Edukasi Keterangan Kebutuhan Penerjemah","Edukasi Hambatan","Edukasi Hambatan Kategori","Edukasi Keterangan Hambatan","Edukasi Cara Bicara","Edukasi Bahasa Isyarat","Edukasi Menerima Informasi",
+                "Edukasi Keterangan Menerima Informasi","Edukasi Metode Belajar","ID Observation Kebutuhan Edukasi","Frailty Berat Badan","Frailty Berat Badan Nilai","Frailty Aktifitas Fisik","Frailty Aktifitas Fisik Nilai","Frailty Kelelahan",
+                "Frailty Kelelahan Nilai","Frailty Kekuatan","Frailty Kekuatan Nilai","Frailty Waktu Berjalan","Frailty Waktu Berjalan Nilai","Frailty Nilai Total","Frailty Status","ID Observation Frailty","Rencana Keperawatan Lainnya",
                 "ID Careplan Rencana Kep Lainnya","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
         tbAwalKeperawatanGeriatri.setModel(tabModeAwalKeperawatanGeriatri);
         tbAwalKeperawatanGeriatri.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAwalKeperawatanGeriatri.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanGeriatri={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,215,110,180,215,
-            110,180,215,110,215,110,180,215,110,215,
-            110,180,215,110,215,110,180,215,110,180,
-            215,110,110,110,110,110,180,215,110,110,
-            110,110,110,215,110,110,180,110,180,110,
-            110,110,110,110,180,110,110,215,110,110,
-            110,110,110,110,110,110,110,110,110,215,
-            110,110,110,110,110,110,110,110,110,110,
-            110,110,215,180,215,215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanGeriatri.length; i++) {
-            tbAwalKeperawatanGeriatri.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanGeriatri[i]);
+        for (i = 0; i < 116; i++) {
+            TableColumn column = tbAwalKeperawatanGeriatri.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(215);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(110);
+            }else if(i==30){
+                column.setPreferredWidth(215);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(215);
+            }else if(i==33){
+                column.setPreferredWidth(110);
+            }else if(i==34){
+                column.setPreferredWidth(215);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(215);
+            }else if(i==40){
+                column.setPreferredWidth(110);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(215);
+            }else if(i==43){
+                column.setPreferredWidth(110);
+            }else if(i==44){
+                column.setPreferredWidth(215);
+            }else if(i==45){
+                column.setPreferredWidth(110);
+            }else if(i==46){
+                column.setPreferredWidth(180);
+            }else if(i==47){
+                column.setPreferredWidth(215);
+            }else if(i==48){
+                column.setPreferredWidth(110);
+            }else if(i==49){
+                column.setPreferredWidth(215);
+            }else if(i==50){
+                column.setPreferredWidth(110);
+            }else if(i==51){
+                column.setPreferredWidth(180);
+            }else if(i==52){
+                column.setPreferredWidth(215);
+            }else if(i==53){
+                column.setPreferredWidth(110);
+            }else if(i==54){
+                column.setPreferredWidth(215);
+            }else if(i==55){
+                column.setPreferredWidth(110);
+            }else if(i==56){
+                column.setPreferredWidth(180);
+            }else if(i==57){
+                column.setPreferredWidth(215);
+            }else if(i==58){
+                column.setPreferredWidth(110);
+            }else if(i==59){
+                column.setPreferredWidth(180);
+            }else if(i==60){
+                column.setPreferredWidth(215);
+            }else if(i==61){
+                column.setPreferredWidth(110);
+            }else if(i==62){
+                column.setPreferredWidth(110);
+            }else if(i==63){
+                column.setPreferredWidth(110);
+            }else if(i==64){
+                column.setPreferredWidth(110);
+            }else if(i==65){
+                column.setPreferredWidth(110);
+            }else if(i==66){
+                column.setPreferredWidth(180);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(110);
+            }else if(i==69){
+                column.setPreferredWidth(110);
+            }else if(i==70){
+                column.setPreferredWidth(110);
+            }else if(i==71){
+                column.setPreferredWidth(110);
+            }else if(i==72){
+                column.setPreferredWidth(110);
+            }else if(i==73){
+                column.setPreferredWidth(215);
+            }else if(i==74){
+                column.setPreferredWidth(110);
+            }else if(i==75){
+                column.setPreferredWidth(110);
+            }else if(i==76){
+                column.setPreferredWidth(180);
+            }else if(i==77){
+                column.setPreferredWidth(110);
+            }else if(i==78){
+                column.setPreferredWidth(180);
+            }else if(i==79){
+                column.setPreferredWidth(110);
+            }else if(i==80){
+                column.setPreferredWidth(110);
+            }else if(i==81){
+                column.setPreferredWidth(110);
+            }else if(i==82){
+                column.setPreferredWidth(110);
+            }else if(i==83){
+                column.setPreferredWidth(110);
+            }else if(i==84){
+                column.setPreferredWidth(180);
+            }else if(i==85){
+                column.setPreferredWidth(110);
+            }else if(i==86){
+                column.setPreferredWidth(110);
+            }else if(i==87){
+                column.setPreferredWidth(215);
+            }else if(i==88){
+                column.setPreferredWidth(110);
+            }else if(i==89){
+                column.setPreferredWidth(110);
+            }else if(i==90){
+                column.setPreferredWidth(110);
+            }else if(i==91){
+                column.setPreferredWidth(110);
+            }else if(i==92){
+                column.setPreferredWidth(110);
+            }else if(i==93){
+                column.setPreferredWidth(110);
+            }else if(i==94){
+                column.setPreferredWidth(110);
+            }else if(i==95){
+                column.setPreferredWidth(110);
+            }else if(i==96){
+                column.setPreferredWidth(110);
+            }else if(i==97){
+                column.setPreferredWidth(110);
+            }else if(i==98){
+                column.setPreferredWidth(110);
+            }else if(i==99){
+                column.setPreferredWidth(215);
+            }else if(i==100){
+                column.setPreferredWidth(110);
+            }else if(i==101){
+                column.setPreferredWidth(110);
+            }else if(i==102){
+                column.setPreferredWidth(110);
+            }else if(i==103){
+                column.setPreferredWidth(110);
+            }else if(i==104){
+                column.setPreferredWidth(110);
+            }else if(i==105){
+                column.setPreferredWidth(110);
+            }else if(i==106){
+                column.setPreferredWidth(110);
+            }else if(i==107){
+                column.setPreferredWidth(110);
+            }else if(i==108){
+                column.setPreferredWidth(110);
+            }else if(i==109){
+                column.setPreferredWidth(110);
+            }else if(i==110){
+                column.setPreferredWidth(110);
+            }else if(i==111){
+                column.setPreferredWidth(110);
+            }else if(i==112){
+                column.setPreferredWidth(215);
+            }else if(i==113){
+                column.setPreferredWidth(180);
+            }else if(i==114){
+                column.setPreferredWidth(215);
+            }else if(i==115){
+                column.setPreferredWidth(215);
+            }
         }
         tbAwalKeperawatanGeriatri.setDefaultRenderer(Object.class, new WarnaTable());
 
-        tabModeAwalKeperawatanFisioterapi=new DefaultTableModel(null,new String[]{
-                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter",
-                "Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Keluhan Utama",
-                "ID Observation Keluhan Utama","Riwayat Penyakit Sekarang","ID Observation Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu","ID Observation Riwayat Penyakit Dahulu","TD",
-                "ID Observation TD","HR","ID Observation HR","RR","ID Observation RR","Suhu",
-                "ID Observation Suhu","Nyeri Tekan","Nyeri Gerak","Nyeri Diam","ID Observation Nyeri","Palpasi",
-                "Luas Gerak Sendi","Kekuatan Otot","Statis","Dinamis","Kognitif","Auskultasi",
-                "ID Observation Pemeriksaan Fisio","Alat Bantu","Ket. Bantu","ID Observation Alat Bantu","Prothesa","Ket. Pro",
-                "ID Observation Prothesa","Deformitas","Ket. Deformitas","ID Observation Deformitas","Resikojatuh","Ket. Resikojatuh",
-                "ID Observation Resiko Jatuh","ADL","Lainlain Fungsional","ID Observation ADL","Keterangan Fisik","ID Observation Keterangan Fisik",
-                "Pemeriksaan Musculoskeletal","Pemeriksaan Neuromuscular","Pemeriksaan Cardiopulmonal","Pemeriksaan Integument","ID Observation Pemeriksaan","Pengukuran Musculoskeletal",
-                "Pengukuran Neuromuscular","Pengukuran Cardiopulmonal","Pengukuran Integument","ID Observation Pengukuran","Penunjang","ID Observation Penunjang",
-                "Diagnosis Fisioterapi","ID Condition Diagnosis","Rencana Terapi","ID Careplan Rencana Terapi","ID Composition"
+        tabModeAwalFisioterapi=new DefaultTableModel(null,new String[]{
+                "P","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","ID Encounter","Petugas","No.KTP Praktisi","Tanggal","Informasi","ID Observation Informasi","Keluhan Utama","ID Observation Keluhan Utama","Riwayat Penyakit Sekarang","ID Observation Riwayat Penyakit Sekarang",
+                "Riwayat Penyakit Dahulu","ID Observation Riwayat Penyakit Dahulu","TD","ID Observation TD","HR","ID Observation HR","RR","ID Observation RR","Suhu","ID Observation Suhu","Nyeri Tekan","Nyeri Gerak","Nyeri Diam","ID Observation Nyeri","Palpasi","Luas Gerak Sendi",
+                "Kekuatan Otot","Statis","Dinamis","Kognitif","Auskultasi","ID Observation Pemeriksaan Fisio","Alat Bantu","Keterangan Bantu","ID Observation Alat Bantu","Prothesa","Keterangan Pro","ID Observation Prothesa","Deformitas","Keterangan Deformitas","ID Observation Deformitas",
+                "Resikojatuh","Keterangan Resikojatuh","ID Observation Resiko Jatuh","ADL","Lainlain Fungsional","ID Observation ADL","Keterangan Fisik","ID Observation Keterangan Fisik","Pemeriksaan Musculoskeletal","Pemeriksaan Neuromuscular","Pemeriksaan Cardiopulmonal",
+                "Pemeriksaan Integument","ID Observation Pemeriksaan","Pengukuran Musculoskeletal","Pengukuran Neuromuscular","Pengukuran Cardiopulmonal","Pengukuran Integument","ID Observation Pengukuran","Penunjang","ID Observation Penunjang","Diagnosis Fisioterapi","ID Condition Diagnosis",
+                "Rencana Terapi","ID Careplan Rencana Terapi","ID Composition"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
-                return colIndex==0;
-              }
-              @Override
-              public Class getColumnClass(int columnIndex) {
-                return columnIndex==0?java.lang.Boolean.class:java.lang.String.class;
-              }
+                boolean a = false;
+                if (colIndex==0) {
+                    a=true;
+                }
+                return a;
+             }
+             Class[] types = new Class[] {
+                 java.lang.Boolean.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class
+             };
+             @Override
+             public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+             }
         };
-        tbAwalKeperawatanFisioterapi.setModel(tabModeAwalKeperawatanFisioterapi);
-        tbAwalKeperawatanFisioterapi.setPreferredScrollableViewportSize(new Dimension(500,500));
-        tbAwalKeperawatanFisioterapi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        tbAwalFisioterapi.setModel(tabModeAwalFisioterapi);
+        tbAwalFisioterapi.setPreferredScrollableViewportSize(new Dimension(500,500));
+        tbAwalFisioterapi.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        int[] lebarKolomAwalKeperawatanFisioterapi={
-            20,105,70,160,110,215,160,110,115,110,
-            215,110,215,110,215,110,215,110,215,110,
-            215,110,215,110,215,110,110,110,215,110,
-            110,110,110,110,110,110,215,110,180,215,
-            110,180,215,110,180,215,110,180,215,110,
-            110,215,180,215,110,110,110,110,215,110,
-            110,110,110,215,110,215,110,215,180,215,
-            215
-        };
-        for (i = 0; i < lebarKolomAwalKeperawatanFisioterapi.length; i++) {
-            tbAwalKeperawatanFisioterapi.getColumnModel().getColumn(i).setPreferredWidth(lebarKolomAwalKeperawatanFisioterapi[i]);
+        for (i = 0; i < 71; i++) {
+            TableColumn column = tbAwalFisioterapi.getColumnModel().getColumn(i);
+            if(i==0){
+                column.setPreferredWidth(20);
+            }else if(i==1){
+                column.setPreferredWidth(105);
+            }else if(i==2){
+                column.setPreferredWidth(70);
+            }else if(i==3){
+                column.setPreferredWidth(160);
+            }else if(i==4){
+                column.setPreferredWidth(110);
+            }else if(i==5){
+                column.setPreferredWidth(215);
+            }else if(i==6){
+                column.setPreferredWidth(160);
+            }else if(i==7){
+                column.setPreferredWidth(110);
+            }else if(i==8){
+                column.setPreferredWidth(115);
+            }else if(i==9){
+                column.setPreferredWidth(110);
+            }else if(i==10){
+                column.setPreferredWidth(215);
+            }else if(i==11){
+                column.setPreferredWidth(110);
+            }else if(i==12){
+                column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(110);
+            }else if(i==14){
+                column.setPreferredWidth(215);
+            }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
+                column.setPreferredWidth(215);
+            }else if(i==17){
+                column.setPreferredWidth(110);
+            }else if(i==18){
+                column.setPreferredWidth(215);
+            }else if(i==19){
+                column.setPreferredWidth(110);
+            }else if(i==20){
+                column.setPreferredWidth(215);
+            }else if(i==21){
+                column.setPreferredWidth(110);
+            }else if(i==22){
+                column.setPreferredWidth(215);
+            }else if(i==23){
+                column.setPreferredWidth(110);
+            }else if(i==24){
+                column.setPreferredWidth(215);
+            }else if(i==25){
+                column.setPreferredWidth(110);
+            }else if(i==26){
+                column.setPreferredWidth(110);
+            }else if(i==27){
+                column.setPreferredWidth(110);
+            }else if(i==28){
+                column.setPreferredWidth(215);
+            }else if(i==29){
+                column.setPreferredWidth(110);
+            }else if(i==30){
+                column.setPreferredWidth(110);
+            }else if(i==31){
+                column.setPreferredWidth(110);
+            }else if(i==32){
+                column.setPreferredWidth(110);
+            }else if(i==33){
+                column.setPreferredWidth(110);
+            }else if(i==34){
+                column.setPreferredWidth(110);
+            }else if(i==35){
+                column.setPreferredWidth(110);
+            }else if(i==36){
+                column.setPreferredWidth(215);
+            }else if(i==37){
+                column.setPreferredWidth(110);
+            }else if(i==38){
+                column.setPreferredWidth(180);
+            }else if(i==39){
+                column.setPreferredWidth(215);
+            }else if(i==40){
+                column.setPreferredWidth(110);
+            }else if(i==41){
+                column.setPreferredWidth(180);
+            }else if(i==42){
+                column.setPreferredWidth(215);
+            }else if(i==43){
+                column.setPreferredWidth(110);
+            }else if(i==44){
+                column.setPreferredWidth(180);
+            }else if(i==45){
+                column.setPreferredWidth(215);
+            }else if(i==46){
+                column.setPreferredWidth(110);
+            }else if(i==47){
+                column.setPreferredWidth(180);
+            }else if(i==48){
+                column.setPreferredWidth(215);
+            }else if(i==49){
+                column.setPreferredWidth(110);
+            }else if(i==50){
+                column.setPreferredWidth(110);
+            }else if(i==51){
+                column.setPreferredWidth(215);
+            }else if(i==52){
+                column.setPreferredWidth(180);
+            }else if(i==53){
+                column.setPreferredWidth(215);
+            }else if(i==54){
+                column.setPreferredWidth(110);
+            }else if(i==55){
+                column.setPreferredWidth(110);
+            }else if(i==56){
+                column.setPreferredWidth(110);
+            }else if(i==57){
+                column.setPreferredWidth(110);
+            }else if(i==58){
+                column.setPreferredWidth(215);
+            }else if(i==59){
+                column.setPreferredWidth(110);
+            }else if(i==60){
+                column.setPreferredWidth(110);
+            }else if(i==61){
+                column.setPreferredWidth(110);
+            }else if(i==62){
+                column.setPreferredWidth(110);
+            }else if(i==63){
+                column.setPreferredWidth(215);
+            }else if(i==64){
+                column.setPreferredWidth(110);
+            }else if(i==65){
+                column.setPreferredWidth(215);
+            }else if(i==66){
+                column.setPreferredWidth(110);
+            }else if(i==67){
+                column.setPreferredWidth(215);
+            }else if(i==68){
+                column.setPreferredWidth(180);
+            }else if(i==69){
+                column.setPreferredWidth(215);
+            }else if(i==70){
+                column.setPreferredWidth(215);
+            }
         }
-        tbAwalKeperawatanFisioterapi.setDefaultRenderer(Object.class, new WarnaTable());
+        tbAwalFisioterapi.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
@@ -1331,9 +2845,9 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         ChkAccorAwalKeperawatanGeriatri = new widget.CekBox();
         ScrollHTMLAwalKeperawatanGeriatri = new widget.ScrollPane();
         LoadHTMLAwalKeperawatanGeriatri = new widget.editorpane();
-        internalAwalKeperawatanFisioterapi = new widget.InternalFrame();
-        ScrollAwalKeperawatanFisioterapi = new widget.ScrollPane();
-        tbAwalKeperawatanFisioterapi = new widget.Table();
+        internalAwalFisioterapi = new widget.InternalFrame();
+        ScrollAwalFisioterapi = new widget.ScrollPane();
+        tbAwalFisioterapi = new widget.Table();
         Scroll9 = new widget.ScrollPane();
         tbLP = new widget.Table();
 
@@ -1494,7 +3008,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -1506,7 +3020,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass9.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -2115,21 +3629,21 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
 
         TabRawat.addTab("Awal Keperawatan Ralan Geriatri", internalAwalKeperawatanGeriatri);
 
-        internalAwalKeperawatanFisioterapi.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        internalAwalKeperawatanFisioterapi.setName("internalAwalKeperawatanFisioterapi"); // NOI18N
-        internalAwalKeperawatanFisioterapi.setLayout(new java.awt.BorderLayout(1, 1));
+        internalAwalFisioterapi.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        internalAwalFisioterapi.setName("internalAwalFisioterapi"); // NOI18N
+        internalAwalFisioterapi.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ScrollAwalKeperawatanFisioterapi.setComponentPopupMenu(jPopupMenu1);
-        ScrollAwalKeperawatanFisioterapi.setName("ScrollAwalKeperawatanFisioterapi"); // NOI18N
-        ScrollAwalKeperawatanFisioterapi.setOpaque(true);
+        ScrollAwalFisioterapi.setComponentPopupMenu(jPopupMenu1);
+        ScrollAwalFisioterapi.setName("ScrollAwalFisioterapi"); // NOI18N
+        ScrollAwalFisioterapi.setOpaque(true);
 
-        tbAwalKeperawatanFisioterapi.setComponentPopupMenu(jPopupMenu1);
-        tbAwalKeperawatanFisioterapi.setName("tbAwalKeperawatanFisioterapi"); // NOI18N
-        ScrollAwalKeperawatanFisioterapi.setViewportView(tbAwalKeperawatanFisioterapi);
+        tbAwalFisioterapi.setComponentPopupMenu(jPopupMenu1);
+        tbAwalFisioterapi.setName("tbAwalFisioterapi"); // NOI18N
+        ScrollAwalFisioterapi.setViewportView(tbAwalFisioterapi);
 
-        internalAwalKeperawatanFisioterapi.add(ScrollAwalKeperawatanFisioterapi, java.awt.BorderLayout.CENTER);
+        internalAwalFisioterapi.add(ScrollAwalFisioterapi, java.awt.BorderLayout.CENTER);
 
-        TabRawat.addTab("Pengkajian Awal Fisioterapi", internalAwalKeperawatanFisioterapi);
+        TabRawat.addTab("Pengkajian Awal Fisioterapi", internalAwalFisioterapi);
 
         Scroll9.setComponentPopupMenu(jPopupMenu1);
         Scroll9.setName("Scroll9"); // NOI18N
@@ -2159,97 +3673,191 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        widget.Table tabel=null;
+        String judul="";
+        String namaFile="";
         switch (TabRawat.getSelectedIndex()) {
             case 0:
-                try{
-                    StringBuilder htmlContent= new StringBuilder();
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Lanjut</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pulang</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Suhu (°C)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Petugas/Dokter/Praktisi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Praktisi</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Observation Suhu</b></td>"+
-                        "</tr>"
-                    );
-                    for (i = 0; i < tabModeIGDPrimer.getRowCount(); i++) {
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,1).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,2).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,3).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,4).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,5).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,6).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,7).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,8).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,9).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,10).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,11).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,12).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,13).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,14).toString()+"</td>"+
-                                "<td valign='top'>"+tbIGDPrimer.getValueAt(i,15).toString()+"</td>"+
-                            "</tr>");
-                    }
-                    LoadHTML.setText(
-                        "<html>"+
-                          "<table width='1500px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                           htmlContent.toString()+
-                          "</table>"+
-                        "</html>"
-                    );
-                    htmlContent=null;
-
-                    File g = new File("file2.css");
-                    BufferedWriter bg = new BufferedWriter(new FileWriter(g));
-                    bg.write(
-                        ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
-                        ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                        ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
-                        ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
-                        ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
-                        ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
-                        ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
-                    );
-                    bg.close();
-
-                    File f = new File("DataSatuSehatObservationTTVSuhu.html");
-                    BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                "<table width='1500px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi2'>"+
-                                        "<td valign='top' align='center'>"+
-                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION-TTV SUHU TUBUH<br><br></font>"+
-                                        "</td>"+
-                                   "</tr>"+
-                                "</table>")
-                    );
-                    bw.close();
-                    Desktop.getDesktop().browse(f.toURI());
-                }catch(Exception e){
-                    System.out.println("Notifikasi : "+e);
-                }
+                tabel=tbIGDPrimer;
+                judul="TRIASE IGD PRIMER";
+                namaFile="DataSatuSehatCompositionRMETriaseIGDPrimer";
+                break;
+            case 1:
+                tabel=tbIGDSekunder;
+                judul="TRIASE IGD SEKUNDER";
+                namaFile="DataSatuSehatCompositionRMETriaseIGDSekunder";
+                break;
+            case 2:
+                tabel=tbAwalKeperawatanIGD;
+                judul="AWAL KEPERAWATAN IGD";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanIGD";
+                break;
+            case 3:
+                tabel=tbAwalKeperawatanRalan;
+                judul="AWAL KEPERAWATAN RALAN";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalan";
+                break;
+            case 4:
+                tabel=tbAwalKeperawatanGigi;
+                judul="AWAL KEPERAWATAN RALAN GIGI";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalanGigi";
+                break;
+            case 5:
+                tabel=tbAwalKeperawatanBayi;
+                judul="AWAL KEPERAWATAN RALAN BAYI";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalanBayi";
+                break;
+            case 6:
+                tabel=tbAwalKeperawatanKandungan;
+                judul="AWAL KEPERAWATAN RALAN KANDUNGAN";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalanKandungan";
+                break;
+            case 7:
+                tabel=tbAwalKeperawatanPsikiatri;
+                judul="AWAL KEPERAWATAN RALAN PSIKIATRI";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalanPsikiatri";
+                break;
+            case 8:
+                tabel=tbAwalKeperawatanGeriatri;
+                judul="AWAL KEPERAWATAN RALAN GERIATRI";
+                namaFile="DataSatuSehatCompositionRMEAwalKeperawatanRalanGeriatri";
+                break;
+            case 9:
+                tabel=tbAwalFisioterapi;
+                judul="PENGKAJIAN AWAL FISIOTERAPI";
+                namaFile="DataSatuSehatCompositionRMEPengkajianAwalFisioterapi";
                 break;
             default:
                 break;
+        }
+        if(tabel==null){
+            JOptionPane.showMessageDialog(null,"Maaf, tab ini tidak memiliki data untuk dicetak...!!!!");
+            return;
+        }
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try{
+            int jumlahKolom=tabel.getColumnCount();
+            int lebar=Math.max(1500,jumlahKolom*100);
+            StringBuilder htmlContent= new StringBuilder();
+            htmlContent.append("<tr class='isi'>");
+            for(int kolom=1;kolom<jumlahKolom;kolom++){
+                htmlContent.append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>").append(tabel.getColumnName(kolom)).append("</b></td>");
+            }
+            htmlContent.append("</tr>");
+            for(int baris=0;baris<tabel.getRowCount();baris++){
+                htmlContent.append("<tr class='isi'>");
+                for(int kolom=1;kolom<jumlahKolom;kolom++){
+                    Object nilai=tabel.getValueAt(baris,kolom);
+                    htmlContent.append("<td valign='top'>").append(nilai==null?"":nilai.toString()).append("</td>");
+                }
+                htmlContent.append("</tr>");
+            }
+            LoadHTML.setText(
+                "<html>"+
+                  "<table width='"+lebar+"px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                   htmlContent.toString()+
+                  "</table>"+
+                "</html>"
+            );
+            htmlContent=null;
+
+            File g = new File("file2.css");
+            BufferedWriter bg = new BufferedWriter(new FileWriter(g));
+            bg.write(
+                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
+                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
+                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
+                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
+                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
+                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
+                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
+            );
+            bg.close();
+
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File(namaFile+".html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                            "<table width='"+lebar+"px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                "<tr class='isi2'>"+
+                                    "<td valign='top' align='center'>"+
+                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT COMPOSITION RME<br>"+judul+"<br><br></font>"+
+                                    "</td>"+
+                               "</tr>"+
+                            "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File(namaFile+".wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                            "<table width='"+lebar+"px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                "<tr class='isi2'>"+
+                                    "<td valign='top' align='center'>"+
+                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT COMPOSITION RME<br>"+judul+"<br><br></font>"+
+                                    "</td>"+
+                               "</tr>"+
+                            "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File(namaFile+".xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
+                            "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                            "<table width='"+lebar+"px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                "<tr class='isi2'>"+
+                                    "<td valign='top' align='center'>"+
+                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                        "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT COMPOSITION RME<br>"+judul+"<br><br></font>"+
+                                    "</td>"+
+                               "</tr>"+
+                            "</table>")
+                    );
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File(namaFile+".csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                    bw.close();
+                    LoadHTML.setText("");
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                default:
+                    LoadHTML.setText("");
+                    break;
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
@@ -2300,7 +3908,7 @@ KirimTriaseIGDSekunder();
         }else if(TabRawat.getSelectedIndex()==8){
             KirimAwalKeperawatanGeriatri();
         }else if(TabRawat.getSelectedIndex()==9){
-            KirimAwalKeperawatanFisioterapi();
+            KirimAwalFisioterapi();
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -2343,8 +3951,8 @@ KirimTriaseIGDSekunder();
                     tbAwalKeperawatanGeriatri.setValueAt(true,i,0);
                 }   break;
             case 9:
-                for(i=0;i<tbAwalKeperawatanFisioterapi.getRowCount();i++){
-                    tbAwalKeperawatanFisioterapi.setValueAt(true,i,0);
+                for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
+                    tbAwalFisioterapi.setValueAt(true,i,0);
                 }   break;
             default:
                 break;
@@ -2390,8 +3998,8 @@ KirimTriaseIGDSekunder();
                     tbAwalKeperawatanGeriatri.setValueAt(false,i,0);
                 }   break;
             case 9:
-                for(i=0;i<tbAwalKeperawatanFisioterapi.getRowCount();i++){
-                    tbAwalKeperawatanFisioterapi.setValueAt(false,i,0);
+                for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
+                    tbAwalFisioterapi.setValueAt(false,i,0);
                 }   break;
             default:
                 break;
@@ -2437,7 +4045,7 @@ KirimTriaseIGDSekunder();
                 runBackground(() ->tampilAwalKeperawatanGeriatri());
                 break;
             case 9:
-                runBackground(() ->tampilAwalKeperawatanFisioterapi());
+                runBackground(() ->tampilAwalFisioterapi());
                 break;
             default:
                 break;
@@ -2559,7 +4167,7 @@ KirimTriaseIGDSekunder();
         }else if(TabRawat.getSelectedIndex()==8){
             UpdateAwalKeperawatanGeriatri();
         }else if(TabRawat.getSelectedIndex()==9){
-            UpdateAwalKeperawatanFisioterapi();
+            UpdateAwalFisioterapi();
         }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
@@ -2782,67 +4390,67 @@ KirimTriaseIGDSekunder();
     private widget.Button BtnKirim;
     private widget.Button BtnPrint;
     private widget.Button BtnUpdate;
-    private widget.CekBox ChkAccorAwalKeperawatanIGD;
-    private widget.CekBox ChkAccorAwalKeperawatanRalan;
-    private widget.CekBox ChkAccorAwalKeperawatanGigi;
     private widget.CekBox ChkAccorAwalKeperawatanBayi;
+    private widget.CekBox ChkAccorAwalKeperawatanGeriatri;
+    private widget.CekBox ChkAccorAwalKeperawatanGigi;
+    private widget.CekBox ChkAccorAwalKeperawatanIGD;
     private widget.CekBox ChkAccorAwalKeperawatanKandungan;
     private widget.CekBox ChkAccorAwalKeperawatanPsikiatri;
-    private widget.CekBox ChkAccorAwalKeperawatanGeriatri;
+    private widget.CekBox ChkAccorAwalKeperawatanRalan;
     private widget.CekBox ChkAccorIGDPrimer;
     private widget.CekBox ChkAccorIGDSekunder;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
-    private widget.editorpane LoadHTMLAwalKeperawatanIGD;
-    private widget.editorpane LoadHTMLAwalKeperawatanRalan;
-    private widget.editorpane LoadHTMLAwalKeperawatanGigi;
     private widget.editorpane LoadHTMLAwalKeperawatanBayi;
+    private widget.editorpane LoadHTMLAwalKeperawatanGeriatri;
+    private widget.editorpane LoadHTMLAwalKeperawatanGigi;
+    private widget.editorpane LoadHTMLAwalKeperawatanIGD;
     private widget.editorpane LoadHTMLAwalKeperawatanKandungan;
     private widget.editorpane LoadHTMLAwalKeperawatanPsikiatri;
-    private widget.editorpane LoadHTMLAwalKeperawatanGeriatri;
+    private widget.editorpane LoadHTMLAwalKeperawatanRalan;
     private widget.editorpane LoadHTMLIGDPrimer;
     private widget.editorpane LoadHTMLIGDSekunder;
-    private widget.PanelBiasa PanelAccorAwalKeperawatanIGD;
-    private widget.PanelBiasa PanelAccorAwalKeperawatanRalan;
-    private widget.PanelBiasa PanelAccorAwalKeperawatanGigi;
     private widget.PanelBiasa PanelAccorAwalKeperawatanBayi;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanGeriatri;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanGigi;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanIGD;
     private widget.PanelBiasa PanelAccorAwalKeperawatanKandungan;
     private widget.PanelBiasa PanelAccorAwalKeperawatanPsikiatri;
-    private widget.PanelBiasa PanelAccorAwalKeperawatanGeriatri;
+    private widget.PanelBiasa PanelAccorAwalKeperawatanRalan;
     private widget.PanelBiasa PanelAccorIGDPrimer;
     private widget.PanelBiasa PanelAccorIGDSekunder;
     private widget.ScrollPane Scroll9;
-    private widget.ScrollPane ScrollAwalKeperawatanIGD;
-    private widget.ScrollPane ScrollAwalKeperawatanRalan;
-    private widget.ScrollPane ScrollAwalKeperawatanGigi;
+    private widget.ScrollPane ScrollAwalFisioterapi;
     private widget.ScrollPane ScrollAwalKeperawatanBayi;
+    private widget.ScrollPane ScrollAwalKeperawatanGeriatri;
+    private widget.ScrollPane ScrollAwalKeperawatanGigi;
+    private widget.ScrollPane ScrollAwalKeperawatanIGD;
     private widget.ScrollPane ScrollAwalKeperawatanKandungan;
     private widget.ScrollPane ScrollAwalKeperawatanPsikiatri;
-    private widget.ScrollPane ScrollAwalKeperawatanGeriatri;
-    private widget.ScrollPane ScrollAwalKeperawatanFisioterapi;
-    private widget.ScrollPane ScrollHTMLAwalKeperawatanIGD;
-    private widget.ScrollPane ScrollHTMLAwalKeperawatanRalan;
-    private widget.ScrollPane ScrollHTMLAwalKeperawatanGigi;
+    private widget.ScrollPane ScrollAwalKeperawatanRalan;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanBayi;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanGeriatri;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanGigi;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanIGD;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanKandungan;
     private widget.ScrollPane ScrollHTMLAwalKeperawatanPsikiatri;
-    private widget.ScrollPane ScrollHTMLAwalKeperawatanGeriatri;
+    private widget.ScrollPane ScrollHTMLAwalKeperawatanRalan;
     private widget.ScrollPane ScrollHTMLIGDPrimer;
     private widget.ScrollPane ScrollHTMLIGDSekunder;
     private widget.ScrollPane ScrollIGDPrimer;
     private widget.ScrollPane ScrollIGDSekunder;
     private widget.TextBox TCari;
     private widget.TabPane TabRawat;
-    private widget.InternalFrame internalAwalKeperawatanIGD;
-    private widget.InternalFrame internalAwalKeperawatanRalan;
-    private widget.InternalFrame internalAwalKeperawatanGigi;
+    private widget.InternalFrame internalAwalFisioterapi;
     private widget.InternalFrame internalAwalKeperawatanBayi;
+    private widget.InternalFrame internalAwalKeperawatanGeriatri;
+    private widget.InternalFrame internalAwalKeperawatanGigi;
+    private widget.InternalFrame internalAwalKeperawatanIGD;
     private widget.InternalFrame internalAwalKeperawatanKandungan;
     private widget.InternalFrame internalAwalKeperawatanPsikiatri;
-    private widget.InternalFrame internalAwalKeperawatanGeriatri;
-    private widget.InternalFrame internalAwalKeperawatanFisioterapi;
+    private widget.InternalFrame internalAwalKeperawatanRalan;
     private widget.InternalFrame internalFRame;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalTriaseIGDPrimer;
@@ -2857,14 +4465,14 @@ KirimTriaseIGDSekunder();
     private widget.panelisi panelGlass9;
     private widget.MenuItem ppBersihkan;
     private widget.MenuItem ppPilihSemua;
-    private widget.Table tbAwalKeperawatanIGD;
-    private widget.Table tbAwalKeperawatanRalan;
-    private widget.Table tbAwalKeperawatanGigi;
+    private widget.Table tbAwalFisioterapi;
     private widget.Table tbAwalKeperawatanBayi;
+    private widget.Table tbAwalKeperawatanGeriatri;
+    private widget.Table tbAwalKeperawatanGigi;
+    private widget.Table tbAwalKeperawatanIGD;
     private widget.Table tbAwalKeperawatanKandungan;
     private widget.Table tbAwalKeperawatanPsikiatri;
-    private widget.Table tbAwalKeperawatanGeriatri;
-    private widget.Table tbAwalKeperawatanFisioterapi;
+    private widget.Table tbAwalKeperawatanRalan;
     private widget.Table tbIGDPrimer;
     private widget.Table tbIGDSekunder;
     private widget.Table tbLP;
@@ -4598,8 +6206,8 @@ KirimTriaseIGDSekunder();
         }
     }
 
-    private void tampilAwalKeperawatanFisioterapi() {
-        Valid.tabelKosong(tabModeAwalKeperawatanFisioterapi);
+    private void tampilAwalFisioterapi() {
+        Valid.tabelKosong(tabModeAwalFisioterapi);
         try{
             ps=koneksi.prepareStatement(
                "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.nama,"+
@@ -4637,7 +6245,7 @@ KirimTriaseIGDSekunder();
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    tabModeAwalKeperawatanFisioterapi.addRow(new Object[]{
+                    tabModeAwalFisioterapi.addRow(new Object[]{
                         false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("id_encounter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("tanggal"),
                         rs.getString("informasi"),rs.getString("id_observation_informasi"),rs.getString("keluhan_utama"),rs.getString("id_observation_keluhan_utama"),
                         rs.getString("rps"),rs.getString("id_observation_rps"),rs.getString("rpd"),rs.getString("id_observation_rpd"),
@@ -4670,7 +6278,7 @@ KirimTriaseIGDSekunder();
         }catch(Exception e){
             System.out.println("Notifikasi Pengkajian Awal Fisioterapi : "+e);
         }
-        LCount.setText(""+tabModeAwalKeperawatanFisioterapi.getRowCount());
+        LCount.setText(""+tabModeAwalFisioterapi.getRowCount());
     }
 
     private void KirimTriaseIGDPrimer() {
@@ -16741,7 +18349,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanRalan.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanRalan.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanRalan.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanRalan.getValueAt(i,65).toString()+(tbAwalKeperawatanRalan.getValueAt(i,66).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,66).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanRalan.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanRalan.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanRalan.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanRalan.getValueAt(i,65).toString()+(tbAwalKeperawatanRalan.getValueAt(i,66).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,66).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -18685,7 +20293,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanRalan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanRalan.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanRalan.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanRalan.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanRalan.getValueAt(i,65).toString()+(tbAwalKeperawatanRalan.getValueAt(i,66).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,66).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanRalan.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanRalan.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanRalan.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanRalan.getValueAt(i,65).toString()+(tbAwalKeperawatanRalan.getValueAt(i,66).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,66).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanRalan.getValueAt(i,67).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -20755,7 +22363,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGigi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGigi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGigi.getValueAt(i,64).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGigi.getValueAt(i,65).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGigi.getValueAt(i,66).toString()+", Hasil : "+tbAwalKeperawatanGigi.getValueAt(i,67).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGigi.getValueAt(i,68).toString()+(tbAwalKeperawatanGigi.getValueAt(i,69).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanGigi.getValueAt(i,69).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGigi.getValueAt(i,64).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGigi.getValueAt(i,65).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGigi.getValueAt(i,66).toString()+", Hasil : "+tbAwalKeperawatanGigi.getValueAt(i,67).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGigi.getValueAt(i,68).toString()+(tbAwalKeperawatanGigi.getValueAt(i,69).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanGigi.getValueAt(i,69).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -22697,7 +24305,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGigi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGigi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGigi.getValueAt(i,64).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGigi.getValueAt(i,65).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGigi.getValueAt(i,66).toString()+", Hasil : "+tbAwalKeperawatanGigi.getValueAt(i,67).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGigi.getValueAt(i,68).toString()+(tbAwalKeperawatanGigi.getValueAt(i,69).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanGigi.getValueAt(i,69).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGigi.getValueAt(i,64).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGigi.getValueAt(i,65).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGigi.getValueAt(i,66).toString()+", Hasil : "+tbAwalKeperawatanGigi.getValueAt(i,67).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGigi.getValueAt(i,68).toString()+(tbAwalKeperawatanGigi.getValueAt(i,69).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanGigi.getValueAt(i,69).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanGigi.getValueAt(i,70).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -25095,7 +26703,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanBayi.getValueAt(i,84).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanBayi.getValueAt(i,85).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanBayi.getValueAt(i,86).toString()+", Hasil : "+tbAwalKeperawatanBayi.getValueAt(i,87).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanBayi.getValueAt(i,88).toString()+(tbAwalKeperawatanBayi.getValueAt(i,89).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanBayi.getValueAt(i,89).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanBayi.getValueAt(i,84).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanBayi.getValueAt(i,85).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanBayi.getValueAt(i,86).toString()+", Hasil : "+tbAwalKeperawatanBayi.getValueAt(i,87).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanBayi.getValueAt(i,88).toString()+(tbAwalKeperawatanBayi.getValueAt(i,89).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanBayi.getValueAt(i,89).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -27343,7 +28951,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanBayi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanBayi.getValueAt(i,84).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanBayi.getValueAt(i,85).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanBayi.getValueAt(i,86).toString()+", Hasil : "+tbAwalKeperawatanBayi.getValueAt(i,87).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanBayi.getValueAt(i,88).toString()+(tbAwalKeperawatanBayi.getValueAt(i,89).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanBayi.getValueAt(i,89).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanBayi.getValueAt(i,84).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanBayi.getValueAt(i,85).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanBayi.getValueAt(i,86).toString()+", Hasil : "+tbAwalKeperawatanBayi.getValueAt(i,87).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanBayi.getValueAt(i,88).toString()+(tbAwalKeperawatanBayi.getValueAt(i,89).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanBayi.getValueAt(i,89).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanBayi.getValueAt(i,90).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -30136,7 +31744,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanKandungan.getValueAt(i,132).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanKandungan.getValueAt(i,133).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanKandungan.getValueAt(i,134).toString()+", Hasil : "+tbAwalKeperawatanKandungan.getValueAt(i,135).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanKandungan.getValueAt(i,136).toString()+(tbAwalKeperawatanKandungan.getValueAt(i,137).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanKandungan.getValueAt(i,137).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanKandungan.getValueAt(i,132).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanKandungan.getValueAt(i,133).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanKandungan.getValueAt(i,134).toString()+", Hasil : "+tbAwalKeperawatanKandungan.getValueAt(i,135).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanKandungan.getValueAt(i,136).toString()+(tbAwalKeperawatanKandungan.getValueAt(i,137).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanKandungan.getValueAt(i,137).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -32629,7 +34237,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanKandungan.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanKandungan.getValueAt(i,132).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanKandungan.getValueAt(i,133).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanKandungan.getValueAt(i,134).toString()+", Hasil : "+tbAwalKeperawatanKandungan.getValueAt(i,135).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanKandungan.getValueAt(i,136).toString()+(tbAwalKeperawatanKandungan.getValueAt(i,137).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanKandungan.getValueAt(i,137).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanKandungan.getValueAt(i,132).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanKandungan.getValueAt(i,133).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanKandungan.getValueAt(i,134).toString()+", Hasil : "+tbAwalKeperawatanKandungan.getValueAt(i,135).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanKandungan.getValueAt(i,136).toString()+(tbAwalKeperawatanKandungan.getValueAt(i,137).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanKandungan.getValueAt(i,137).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanKandungan.getValueAt(i,138).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -34571,7 +36179,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Resiko Jatuh : "+tbAwalKeperawatanRalan.getValueAt(i,106).toString()+", "+"BJM : "+tbAwalKeperawatanRalan.getValueAt(i,107).toString()+", "+"MSA : "+tbAwalKeperawatanRalan.getValueAt(i,108).toString()+", "+"Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,109).toString()+", "+"Dilaporkan Ke Dokter : "+tbAwalKeperawatanRalan.getValueAt(i,110).toString()+", "+"Ket. Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,111).toString()+"\"" +
+                                        "\"valueString\": \""+"Resiko Jatuh : "+tbAwalKeperawatanRalan.getValueAt(i,106).toString()+", "+"BJM : "+tbAwalKeperawatanRalan.getValueAt(i,107).toString()+", "+"MSA : "+tbAwalKeperawatanRalan.getValueAt(i,108).toString()+", "+"Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,109).toString()+", "+"Dilaporkan Ke Dokter : "+tbAwalKeperawatanRalan.getValueAt(i,110).toString()+", "+"Keterangan Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,111).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -36723,7 +38331,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanPsikiatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Resiko Jatuh : "+tbAwalKeperawatanRalan.getValueAt(i,106).toString()+", "+"BJM : "+tbAwalKeperawatanRalan.getValueAt(i,107).toString()+", "+"MSA : "+tbAwalKeperawatanRalan.getValueAt(i,108).toString()+", "+"Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,109).toString()+", "+"Dilaporkan Ke Dokter : "+tbAwalKeperawatanRalan.getValueAt(i,110).toString()+", "+"Ket. Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,111).toString()+"\"" +
+                                        "\"valueString\": \""+"Resiko Jatuh : "+tbAwalKeperawatanRalan.getValueAt(i,106).toString()+", "+"BJM : "+tbAwalKeperawatanRalan.getValueAt(i,107).toString()+", "+"MSA : "+tbAwalKeperawatanRalan.getValueAt(i,108).toString()+", "+"Hasil : "+tbAwalKeperawatanRalan.getValueAt(i,109).toString()+", "+"Dilaporkan Ke Dokter : "+tbAwalKeperawatanRalan.getValueAt(i,110).toString()+", "+"Keterangan Lapor : "+tbAwalKeperawatanRalan.getValueAt(i,111).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanPsikiatri.getValueAt(i,112).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -39025,7 +40633,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGeriatri.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGeriatri.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGeriatri.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanGeriatri.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGeriatri.getValueAt(i,65).toString()+(tbAwalKeperawatanGeriatri.getValueAt(i,66).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanGeriatri.getValueAt(i,66).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGeriatri.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGeriatri.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGeriatri.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanGeriatri.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGeriatri.getValueAt(i,65).toString()+(tbAwalKeperawatanGeriatri.getValueAt(i,66).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanGeriatri.getValueAt(i,66).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -41132,7 +42740,7 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanGeriatri.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGeriatri.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGeriatri.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGeriatri.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanGeriatri.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGeriatri.getValueAt(i,65).toString()+(tbAwalKeperawatanGeriatri.getValueAt(i,66).toString().equals("")?"":", Ket. Lapor : "+tbAwalKeperawatanGeriatri.getValueAt(i,66).toString())+"\"" +
+                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanGeriatri.getValueAt(i,61).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanGeriatri.getValueAt(i,62).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanGeriatri.getValueAt(i,63).toString()+", Hasil : "+tbAwalKeperawatanGeriatri.getValueAt(i,64).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanGeriatri.getValueAt(i,65).toString()+(tbAwalKeperawatanGeriatri.getValueAt(i,66).toString().equals("")?"":", Keterangan Lapor : "+tbAwalKeperawatanGeriatri.getValueAt(i,66).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanGeriatri.getValueAt(i,67).toString()+"");
                             System.out.println("Request JSON : "+json);
@@ -41743,17 +43351,17 @@ KirimTriaseIGDSekunder();
         }
     }
 
-    private void KirimAwalKeperawatanFisioterapi() {
-        for(i=0;i<tbAwalKeperawatanFisioterapi.getRowCount();i++){
-            if(tbAwalKeperawatanFisioterapi.getValueAt(i,0).toString().equals("true")&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,4).toString().equals(""))&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,7).toString().equals(""))){
+    private void KirimAwalFisioterapi() {
+        for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
+            if(tbAwalFisioterapi.getValueAt(i,0).toString().equals("true")&&(!tbAwalFisioterapi.getValueAt(i,4).toString().equals(""))&&(!tbAwalFisioterapi.getValueAt(i,7).toString().equals(""))){
                 try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbAwalKeperawatanFisioterapi.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbAwalKeperawatanFisioterapi.getValueAt(i,4).toString());
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbAwalFisioterapi.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbAwalFisioterapi.getValueAt(i,4).toString());
                     StringBuilder masalahbuilder = new StringBuilder();
                     StringBuilder rencanabuilder = new StringBuilder();
 
                     //Informasi
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,10).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -41791,11 +43399,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Informasi didapat dari : "+tbAwalKeperawatanFisioterapi.getValueAt(i,9).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Informasi didapat dari : "+tbAwalFisioterapi.getValueAt(i,9).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -41806,9 +43414,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_informasi=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,10);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,10);
                                 }
                             }
                         }catch(Exception e){
@@ -41817,7 +43425,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Keluhan Utama
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,12).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -41855,11 +43463,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,11).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,11).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,11).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -41870,9 +43478,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_keluhan_utama=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,12);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,12);
                                 }
                             }
                         }catch(Exception e){
@@ -41881,7 +43489,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Riwayat Penyakit Sekarang
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,14).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -41919,11 +43527,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,13).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,13).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,13).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,13).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -41934,9 +43542,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_rps=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,14);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,14);
                                 }
                             }
                         }catch(Exception e){
@@ -41945,7 +43553,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Riwayat Penyakit Dahulu
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,16).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -41983,11 +43591,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,15).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,15).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,15).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,15).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -41998,9 +43606,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_rpd=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,16);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,16);
                                 }
                             }
                         }catch(Exception e){
@@ -42009,8 +43617,8 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Tekanan Darah
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,17).toString().replaceAll("[^0-9]","").equals("")){
-                        arrSplit = tbAwalKeperawatanFisioterapi.getValueAt(i,17).toString().split("/");
+                    if(tbAwalFisioterapi.getValueAt(i,18).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,17).toString().replaceAll("[^0-9]","").equals("")){
+                        arrSplit = tbAwalFisioterapi.getValueAt(i,17).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
@@ -42064,10 +43672,10 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
                                             "{" +
                                                 "\"code\" : {" +
@@ -42114,9 +43722,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_td=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,18);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,18);
                                 }
                             }
                         }catch(Exception e){
@@ -42125,7 +43733,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Nadi
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,20).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42163,12 +43771,12 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"/min\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"/min\""+
@@ -42183,9 +43791,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_hr=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,20);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,20);
                                 }
                             }
                         }catch(Exception e){
@@ -42194,7 +43802,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Respirasi
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,22).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42232,12 +43840,12 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"/min\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"/min\""+
@@ -42252,9 +43860,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_rr=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,22);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,22);
                                 }
                             }
                         }catch(Exception e){
@@ -42263,7 +43871,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Suhu
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,24).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","").equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42301,12 +43909,12 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"degree Celsius\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"Cel\""+
@@ -42321,9 +43929,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_suhu=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,24);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,24);
                                 }
                             }
                         }catch(Exception e){
@@ -42332,7 +43940,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pengkajian Nyeri
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,28).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42370,11 +43978,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Nyeri Tekan : "+tbAwalKeperawatanFisioterapi.getValueAt(i,25).toString()+", Nyeri Gerak : "+tbAwalKeperawatanFisioterapi.getValueAt(i,26).toString()+", Nyeri Diam : "+tbAwalKeperawatanFisioterapi.getValueAt(i,27).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Nyeri Tekan : "+tbAwalFisioterapi.getValueAt(i,25).toString()+", Nyeri Gerak : "+tbAwalFisioterapi.getValueAt(i,26).toString()+", Nyeri Diam : "+tbAwalFisioterapi.getValueAt(i,27).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42385,9 +43993,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_nyeri=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,28);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,28);
                                 }
                             }
                         }catch(Exception e){
@@ -42396,7 +44004,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Fisioterapi
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,36).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42434,11 +44042,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Palpasi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,29).toString()+", Luas Gerak Sendi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,30).toString()+", Kekuatan Otot : "+tbAwalKeperawatanFisioterapi.getValueAt(i,31).toString()+", Statis : "+tbAwalKeperawatanFisioterapi.getValueAt(i,32).toString()+", Dinamis : "+tbAwalKeperawatanFisioterapi.getValueAt(i,33).toString()+", Kognitif : "+tbAwalKeperawatanFisioterapi.getValueAt(i,34).toString()+", Auskultasi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,35).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Palpasi : "+tbAwalFisioterapi.getValueAt(i,29).toString()+", Luas Gerak Sendi : "+tbAwalFisioterapi.getValueAt(i,30).toString()+", Kekuatan Otot : "+tbAwalFisioterapi.getValueAt(i,31).toString()+", Statis : "+tbAwalFisioterapi.getValueAt(i,32).toString()+", Dinamis : "+tbAwalFisioterapi.getValueAt(i,33).toString()+", Kognitif : "+tbAwalFisioterapi.getValueAt(i,34).toString()+", Auskultasi : "+tbAwalFisioterapi.getValueAt(i,35).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42449,9 +44057,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_pemeriksaan_fisio=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,36);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,36);
                                 }
                             }
                         }catch(Exception e){
@@ -42460,7 +44068,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Alat Bantu
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,39).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42498,11 +44106,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,37).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,38).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,38).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,37).toString()+(tbAwalFisioterapi.getValueAt(i,38).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,38).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42513,9 +44121,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_alat_bantu=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,39);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,39);
                                 }
                             }
                         }catch(Exception e){
@@ -42524,7 +44132,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Prothesa
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,42).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42562,11 +44170,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,40).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,41).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,41).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,40).toString()+(tbAwalFisioterapi.getValueAt(i,41).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,41).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42577,9 +44185,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_prothesa=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,42);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,42);
                                 }
                             }
                         }catch(Exception e){
@@ -42588,7 +44196,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Deformitas
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,45).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42626,11 +44234,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,43).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,44).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,44).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,43).toString()+(tbAwalFisioterapi.getValueAt(i,44).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,44).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42641,9 +44249,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_deformitas=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,45);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,45);
                                 }
                             }
                         }catch(Exception e){
@@ -42652,7 +44260,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Resiko Jatuh
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,48).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42690,11 +44298,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,46).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,47).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,47).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,46).toString()+(tbAwalFisioterapi.getValueAt(i,47).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,47).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42705,9 +44313,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_resiko_jatuh=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,48);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,48);
                                 }
                             }
                         }catch(Exception e){
@@ -42716,7 +44324,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //ADL
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,51).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42754,11 +44362,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,49).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,50).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,50).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,49).toString()+(tbAwalFisioterapi.getValueAt(i,50).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,50).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42769,9 +44377,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_adl=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,51);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,51);
                                 }
                             }
                         }catch(Exception e){
@@ -42780,7 +44388,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Keterangan Fisik
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,53).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42818,11 +44426,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,52).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,52).toString()).replace("\n"," ").replace("\r","")+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,52).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,52).toString()).replace("\n"," ").replace("\r","")+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42833,9 +44441,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_ket_fisik=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,53);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,53);
                                 }
                             }
                         }catch(Exception e){
@@ -42844,7 +44452,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Sistem
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,58).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42882,11 +44490,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,54).toString()+", Neuromuscular : "+tbAwalKeperawatanFisioterapi.getValueAt(i,55).toString()+", Cardiopulmonal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,56).toString()+", Integument : "+tbAwalKeperawatanFisioterapi.getValueAt(i,57).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalFisioterapi.getValueAt(i,54).toString()+", Neuromuscular : "+tbAwalFisioterapi.getValueAt(i,55).toString()+", Cardiopulmonal : "+tbAwalFisioterapi.getValueAt(i,56).toString()+", Integument : "+tbAwalFisioterapi.getValueAt(i,57).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42897,9 +44505,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_pemeriksaan=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,58);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,58);
                                 }
                             }
                         }catch(Exception e){
@@ -42908,7 +44516,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pengukuran Sistem
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,63).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -42946,11 +44554,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,59).toString()+", Neuromuscular : "+tbAwalKeperawatanFisioterapi.getValueAt(i,60).toString()+", Cardiopulmonal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,61).toString()+", Integument : "+tbAwalKeperawatanFisioterapi.getValueAt(i,62).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalFisioterapi.getValueAt(i,59).toString()+", Neuromuscular : "+tbAwalFisioterapi.getValueAt(i,60).toString()+", Cardiopulmonal : "+tbAwalFisioterapi.getValueAt(i,61).toString()+", Integument : "+tbAwalFisioterapi.getValueAt(i,62).toString()+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -42961,9 +44569,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_pengukuran=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,63);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,63);
                                 }
                             }
                         }catch(Exception e){
@@ -42972,7 +44580,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Penunjang
-                    if(tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString().equals("")){
+                    if(tbAwalFisioterapi.getValueAt(i,65).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -43010,11 +44618,11 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,64).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,64).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,64).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,64).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -43025,9 +44633,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_observation_penunjang=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,65);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,65);
                                 }
                             }
                         }catch(Exception e){
@@ -43036,7 +44644,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Rencana Keperawatan Lainnya
-                    if((tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")||tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-"))&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))){
+                    if((tbAwalFisioterapi.getValueAt(i,69).toString().equals("")||tbAwalFisioterapi.getValueAt(i,69).toString().equals("-"))&&(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -43046,7 +44654,7 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Keperawatan Lainnya\"," +
-                                        "\"description\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
+                                        "\"description\": \""+tbAwalFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -43062,13 +44670,13 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {"+
-                                            "\"reference\": \"Encounter/" + tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString() + "\""+
+                                            "\"reference\": \"Encounter/" + tbAwalFisioterapi.getValueAt(i,5).toString() + "\""+
                                         "}," +
                                         "\"author\": {"+
                                             "\"reference\": \"Practitioner/" + iddokter + "\""+
                                         "}," +
                                         "\"period\": {"+
-                                            "\"start\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                            "\"start\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
                                         "}" +
                                    "}";
                             System.out.println("URL : "+link+"/CarePlan");
@@ -43080,9 +44688,9 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_careplan_rencana_terapi=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,69);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,69);
                                 }
                             }
                         }catch(Exception e){
@@ -43091,7 +44699,7 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Masalah Keperawatan
-                    if((tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")||tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-"))&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))){
+                    if((tbAwalFisioterapi.getValueAt(i,67).toString().equals("")||tbAwalFisioterapi.getValueAt(i,67).toString().equals("-"))&&(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -43119,15 +44727,15 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"code\": {" +
-                                            "\"text\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().replace("\"", "'")+"\"" +
+                                            "\"text\": \""+tbAwalFisioterapi.getValueAt(i,66).toString().replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"recordedDate\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recordedDate\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"recorder\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
@@ -43141,42 +44749,42 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_condition_diagnosis=?",2,new String[]{
-                                        response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                        response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                     })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(), i,67);
+                                    tbAwalFisioterapi.setValueAt(response.asText(), i,67);
                                 }
                             }
                         }catch(Exception e){
                             System.out.println("Notifikasi Masalah Keperawatan : "+e);
                         }
                     }
-                    if((!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString()).append("\"},");
+                    if((!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalFisioterapi.getValueAt(i,67).toString()).append("\"},");
                     }
 
                     //Composition Awal Fisioterapi
-                    if((!(!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))||(!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-")))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString().equals("")&&(!(!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))||(!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")))&&tbAwalKeperawatanFisioterapi.getValueAt(i,70).toString().equals("")){
+                    if((!(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))||(!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")))&&!tbAwalFisioterapi.getValueAt(i,10).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,12).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,14).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,16).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,28).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,36).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,39).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,42).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,45).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,48).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,51).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,53).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,58).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,63).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,65).toString().equals("")&&(!(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))||(!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")))&&tbAwalFisioterapi.getValueAt(i,70).toString().equals("")){
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,18).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,20).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,22).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,22).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,24).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
                                 iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()).append("\"},");
+                            if((!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalFisioterapi.getValueAt(i,69).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
@@ -43206,55 +44814,55 @@ KirimTriaseIGDSekunder();
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
                                         "\"author\": [" +
                                             "{" +
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"date\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"date\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"title\": \"Pengkajian Awal Fisioterapi\"," +
                                         "\"section\": [" +
                                             "{" +
                                                 "\"title\": \"Anamnesa & Riwayat\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,16).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             iyembuilder.toString()+
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Fisioterapi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,36).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Status Fungsional\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,39).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,45).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,48).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,51).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan & Pengukuran\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,53).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,58).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,63).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Penunjang\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,65).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
@@ -43270,10 +44878,10 @@ KirimTriaseIGDSekunder();
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.mengedittf("penilaian_fisioterapi","no_rawat=?","id_composition=?",2,new String[]{
-                                    response.asText(),tbAwalKeperawatanFisioterapi.getValueAt(i,1).toString()
+                                    response.asText(),tbAwalFisioterapi.getValueAt(i,1).toString()
                                 })==true){
-                                    tbAwalKeperawatanFisioterapi.setValueAt(response.asText(),i,70);
-                                    tbAwalKeperawatanFisioterapi.setValueAt(false,i,0);
+                                    tbAwalFisioterapi.setValueAt(response.asText(),i,70);
+                                    tbAwalFisioterapi.setValueAt(false,i,0);
                                 }
                             }
                             iyembuilder=null;
@@ -43292,24 +44900,24 @@ KirimTriaseIGDSekunder();
         }
     }
 
-    private void UpdateAwalKeperawatanFisioterapi() {
-        for(i=0;i<tbAwalKeperawatanFisioterapi.getRowCount();i++){
-            if(tbAwalKeperawatanFisioterapi.getValueAt(i,0).toString().equals("true")&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,4).toString().equals(""))&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,7).toString().equals(""))){
+    private void UpdateAwalFisioterapi() {
+        for(i=0;i<tbAwalFisioterapi.getRowCount();i++){
+            if(tbAwalFisioterapi.getValueAt(i,0).toString().equals("true")&&(!tbAwalFisioterapi.getValueAt(i,4).toString().equals(""))&&(!tbAwalFisioterapi.getValueAt(i,7).toString().equals(""))){
                 try {
-                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbAwalKeperawatanFisioterapi.getValueAt(i,7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbAwalKeperawatanFisioterapi.getValueAt(i,4).toString());
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbAwalFisioterapi.getValueAt(i,7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbAwalFisioterapi.getValueAt(i,4).toString());
                     StringBuilder masalahbuilder = new StringBuilder();
                     StringBuilder rencanabuilder = new StringBuilder();
 
                     //Informasi
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,10).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,10).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43341,16 +44949,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Informasi didapat dari : "+tbAwalKeperawatanFisioterapi.getValueAt(i,9).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Informasi didapat dari : "+tbAwalFisioterapi.getValueAt(i,9).toString()+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,10).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,10).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Informasi : "+e);
@@ -43358,14 +44966,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Keluhan Utama
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,12).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,12).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43397,16 +45005,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,11).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,11).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,11).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,11).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,12).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,12).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Keluhan Utama : "+e);
@@ -43414,14 +45022,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Riwayat Penyakit Sekarang
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,14).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,14).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43453,16 +45061,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,13).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,13).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,13).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,13).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,14).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,14).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Penyakit Sekarang : "+e);
@@ -43470,14 +45078,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Riwayat Penyakit Dahulu
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,16).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,16).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43509,16 +45117,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,15).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,15).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,15).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,15).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,16).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Riwayat Penyakit Dahulu : "+e);
@@ -43526,8 +45134,8 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Tekanan Darah
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")){
-                        arrSplit = tbAwalKeperawatanFisioterapi.getValueAt(i,17).toString().split("/");
+                    if(!tbAwalFisioterapi.getValueAt(i,18).toString().equals("")){
+                        arrSplit = tbAwalFisioterapi.getValueAt(i,17).toString().split("/");
                         sistole="0";
                         try {
                             if(!arrSplit[0].equals("")){
@@ -43550,7 +45158,7 @@ KirimTriaseIGDSekunder();
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,18).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43582,10 +45190,10 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"component\" : ["+
                                             "{" +
                                                 "\"code\" : {" +
@@ -43623,10 +45231,10 @@ KirimTriaseIGDSekunder();
                                             "}"+
                                         "]" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,18).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,18).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Tekanan Darah : "+e);
@@ -43634,14 +45242,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Nadi
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,20).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,20).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43673,21 +45281,21 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,19).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"/min\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"/min\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,20).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,20).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Nadi : "+e);
@@ -43695,14 +45303,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Respirasi
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,22).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,22).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43734,21 +45342,21 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,21).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"/min\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"/min\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,22).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,22).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Respirasi : "+e);
@@ -43756,14 +45364,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Suhu
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,24).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,24).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43795,21 +45403,21 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"valueQuantity\": {"+
-                                            "\"value\": " + tbAwalKeperawatanFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
+                                            "\"value\": " + tbAwalFisioterapi.getValueAt(i,23).toString().replaceAll(",", ".").replaceAll("[^0-9.]","") + ","+
                                             "\"unit\": \"degree Celsius\","+
                                             "\"system\": \"http://unitsofmeasure.org\","+
                                             "\"code\": \"Cel\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,24).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,24).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Suhu : "+e);
@@ -43817,14 +45425,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pengkajian Nyeri
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,28).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,28).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43856,16 +45464,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Nyeri Tekan : "+tbAwalKeperawatanFisioterapi.getValueAt(i,25).toString()+", Nyeri Gerak : "+tbAwalKeperawatanFisioterapi.getValueAt(i,26).toString()+", Nyeri Diam : "+tbAwalKeperawatanFisioterapi.getValueAt(i,27).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Nyeri Tekan : "+tbAwalFisioterapi.getValueAt(i,25).toString()+", Nyeri Gerak : "+tbAwalFisioterapi.getValueAt(i,26).toString()+", Nyeri Diam : "+tbAwalFisioterapi.getValueAt(i,27).toString()+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,28).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,28).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pengkajian Nyeri : "+e);
@@ -43873,14 +45481,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Fisioterapi
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,36).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,36).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43912,16 +45520,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Palpasi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,29).toString()+", Luas Gerak Sendi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,30).toString()+", Kekuatan Otot : "+tbAwalKeperawatanFisioterapi.getValueAt(i,31).toString()+", Statis : "+tbAwalKeperawatanFisioterapi.getValueAt(i,32).toString()+", Dinamis : "+tbAwalKeperawatanFisioterapi.getValueAt(i,33).toString()+", Kognitif : "+tbAwalKeperawatanFisioterapi.getValueAt(i,34).toString()+", Auskultasi : "+tbAwalKeperawatanFisioterapi.getValueAt(i,35).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Palpasi : "+tbAwalFisioterapi.getValueAt(i,29).toString()+", Luas Gerak Sendi : "+tbAwalFisioterapi.getValueAt(i,30).toString()+", Kekuatan Otot : "+tbAwalFisioterapi.getValueAt(i,31).toString()+", Statis : "+tbAwalFisioterapi.getValueAt(i,32).toString()+", Dinamis : "+tbAwalFisioterapi.getValueAt(i,33).toString()+", Kognitif : "+tbAwalFisioterapi.getValueAt(i,34).toString()+", Auskultasi : "+tbAwalFisioterapi.getValueAt(i,35).toString()+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,36).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,36).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pemeriksaan Fisioterapi : "+e);
@@ -43929,14 +45537,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Alat Bantu
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,39).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,39).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -43968,16 +45576,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,37).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,38).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,38).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,37).toString()+(tbAwalFisioterapi.getValueAt(i,38).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,38).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,39).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,39).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Alat Bantu : "+e);
@@ -43985,14 +45593,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Prothesa
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,42).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,42).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44024,16 +45632,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,40).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,41).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,41).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,40).toString()+(tbAwalFisioterapi.getValueAt(i,41).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,41).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,42).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,42).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Prothesa : "+e);
@@ -44041,14 +45649,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Deformitas
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,45).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,45).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44080,16 +45688,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,43).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,44).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,44).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,43).toString()+(tbAwalFisioterapi.getValueAt(i,44).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,44).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,45).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,45).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Deformitas : "+e);
@@ -44097,14 +45705,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Resiko Jatuh
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,48).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,48).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44136,16 +45744,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,46).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,47).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,47).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,46).toString()+(tbAwalFisioterapi.getValueAt(i,47).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,47).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,48).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,48).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Resiko Jatuh : "+e);
@@ -44153,14 +45761,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //ADL
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,51).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,51).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44192,16 +45800,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,49).toString()+(tbAwalKeperawatanFisioterapi.getValueAt(i,50).toString().equals("")?"":", "+tbAwalKeperawatanFisioterapi.getValueAt(i,50).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+tbAwalFisioterapi.getValueAt(i,49).toString()+(tbAwalFisioterapi.getValueAt(i,50).toString().equals("")?"":", "+tbAwalFisioterapi.getValueAt(i,50).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,51).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,51).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi ADL : "+e);
@@ -44209,14 +45817,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Keterangan Fisik
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,53).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,53).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44248,16 +45856,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,52).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,52).toString()).replace("\n"," ").replace("\r","")+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,52).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,52).toString()).replace("\n"," ").replace("\r","")+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,53).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,53).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Keterangan Fisik : "+e);
@@ -44265,14 +45873,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Sistem
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,58).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,58).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44304,16 +45912,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,54).toString()+", Neuromuscular : "+tbAwalKeperawatanFisioterapi.getValueAt(i,55).toString()+", Cardiopulmonal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,56).toString()+", Integument : "+tbAwalKeperawatanFisioterapi.getValueAt(i,57).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalFisioterapi.getValueAt(i,54).toString()+", Neuromuscular : "+tbAwalFisioterapi.getValueAt(i,55).toString()+", Cardiopulmonal : "+tbAwalFisioterapi.getValueAt(i,56).toString()+", Integument : "+tbAwalFisioterapi.getValueAt(i,57).toString()+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,58).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,58).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pemeriksaan Sistem : "+e);
@@ -44321,14 +45929,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pengukuran Sistem
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,63).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,63).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44360,16 +45968,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,59).toString()+", Neuromuscular : "+tbAwalKeperawatanFisioterapi.getValueAt(i,60).toString()+", Cardiopulmonal : "+tbAwalKeperawatanFisioterapi.getValueAt(i,61).toString()+", Integument : "+tbAwalKeperawatanFisioterapi.getValueAt(i,62).toString()+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+"Musculoskeletal : "+tbAwalFisioterapi.getValueAt(i,59).toString()+", Neuromuscular : "+tbAwalFisioterapi.getValueAt(i,60).toString()+", Cardiopulmonal : "+tbAwalFisioterapi.getValueAt(i,61).toString()+", Integument : "+tbAwalFisioterapi.getValueAt(i,62).toString()+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,63).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,63).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pengukuran Sistem : "+e);
@@ -44377,14 +45985,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Pemeriksaan Penunjang
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString().equals("")){
+                    if(!tbAwalFisioterapi.getValueAt(i,65).toString().equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Observation\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,65).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"category\": [" +
                                             "{" +
@@ -44416,16 +46024,16 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"effectiveDateTime\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"issued\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+(tbAwalKeperawatanFisioterapi.getValueAt(i,64).toString().equals("")?"-":tbAwalKeperawatanFisioterapi.getValueAt(i,64).toString())+"\"" +
+                                        "\"effectiveDateTime\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"issued\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"valueString\": \""+(tbAwalFisioterapi.getValueAt(i,64).toString().equals("")?"-":tbAwalFisioterapi.getValueAt(i,64).toString())+"\"" +
                                    "}";
-                            System.out.println("URL : "+link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString()+"");
+                            System.out.println("URL : "+link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,65).toString()+"");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Observation/"+tbAwalFisioterapi.getValueAt(i,65).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Pemeriksaan Penunjang : "+e);
@@ -44433,18 +46041,18 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Rencana Keperawatan Lainnya
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))){
+                    if(!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")&&(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"CarePlan\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,69).toString()+"\"," +
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Keperawatan Lainnya\"," +
-                                        "\"description\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
+                                        "\"description\": \""+tbAwalFisioterapi.getValueAt(i,68).toString().replace("\"", "'")+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -44460,19 +46068,19 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"encounter\": {"+
-                                            "\"reference\": \"Encounter/" + tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString() + "\""+
+                                            "\"reference\": \"Encounter/" + tbAwalFisioterapi.getValueAt(i,5).toString() + "\""+
                                         "}," +
                                         "\"author\": {"+
                                             "\"reference\": \"Practitioner/" + iddokter + "\""+
                                         "}," +
                                         "\"period\": {"+
-                                            "\"start\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
+                                            "\"start\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\""+
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/CarePlan/"+tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString());
+                            System.out.println("URL : "+link+"/CarePlan/"+tbAwalFisioterapi.getValueAt(i,69).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/CarePlan/"+tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/CarePlan/"+tbAwalFisioterapi.getValueAt(i,69).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Rencana Keperawatan : "+e);
@@ -44480,14 +46088,14 @@ KirimTriaseIGDSekunder();
                     }
 
                     //Masalah Keperawatan
-                    if(!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-")&&(!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))){
+                    if(!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")&&(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Condition\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,67).toString()+"\"," +
                                         "\"clinicalStatus\": {" +
                                             "\"coding\": [" +
                                                 "{" +
@@ -44509,55 +46117,55 @@ KirimTriaseIGDSekunder();
                                             "}" +
                                         "]," +
                                         "\"code\": {" +
-                                            "\"text\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().replace("\"", "'")+"\"" +
+                                            "\"text\": \""+tbAwalFisioterapi.getValueAt(i,66).toString().replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
-                                        "\"recordedDate\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"recordedDate\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"recorder\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                         "}" +
                                    "}";
-                            System.out.println("URL : "+link+"/Condition/"+tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString());
+                            System.out.println("URL : "+link+"/Condition/"+tbAwalFisioterapi.getValueAt(i,67).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Condition/"+tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.getRest().exchange(link+"/Condition/"+tbAwalFisioterapi.getValueAt(i,67).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                         }catch(Exception e){
                             System.out.println("Notifikasi Masalah Keperawatan : "+e);
                         }
                     }
-                    if((!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-")){
-                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString()).append("\"},");
+                    if((!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")){
+                        masalahbuilder.append("{\"reference\": \"Condition/").append(tbAwalFisioterapi.getValueAt(i,67).toString()).append("\"},");
                     }
 
                     //Composition Awal Fisioterapi
-                    if((!(!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,66).toString().equals("-"))||(!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,67).toString().equals("-")))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString().equals("")&&(!(!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))||(!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,70).toString().equals("")){
+                    if((!(!tbAwalFisioterapi.getValueAt(i,66).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,66).toString().equals("-"))||(!tbAwalFisioterapi.getValueAt(i,67).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,67).toString().equals("-")))&&!tbAwalFisioterapi.getValueAt(i,10).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,12).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,14).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,16).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,28).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,36).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,39).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,42).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,45).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,48).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,51).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,53).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,58).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,63).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,65).toString().equals("")&&(!(!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))||(!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")))&&!tbAwalFisioterapi.getValueAt(i,70).toString().equals("")){
                         try{
                             StringBuilder iyembuilder = new StringBuilder();
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,18).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,18).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,18).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,20).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,20).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,20).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,22).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,22).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,22).toString()).append("\"},");
                             }
-                            if(!tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString().equals("")){
-                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,24).toString()).append("\"},");
+                            if(!tbAwalFisioterapi.getValueAt(i,24).toString().equals("")){
+                                iyembuilder.append("{\"reference\": \"Observation/").append(tbAwalFisioterapi.getValueAt(i,24).toString()).append("\"},");
                             }
                             if(iyembuilder.length()>0){
                                 iyembuilder.setLength(iyembuilder.length()-1);
                                 iyembuilder.insert(0,"{\"title\": \"Tanda Vital\",\"code\": {\"coding\": [{\"system\": \"http://loinc.org\",\"code\": \"8716-3\",\"display\": \"Vital signs\"}]},\"entry\": [").append("]},");
                             }
                             StringBuilder iyembuilder2 = new StringBuilder();
-                            if((!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString().equals("-")){
-                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalKeperawatanFisioterapi.getValueAt(i,69).toString()).append("\"},");
+                            if((!tbAwalFisioterapi.getValueAt(i,68).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,68).toString().equals("-"))&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("")&&!tbAwalFisioterapi.getValueAt(i,69).toString().equals("-")){
+                                rencanabuilder.append("{\"reference\": \"CarePlan/").append(tbAwalFisioterapi.getValueAt(i,69).toString()).append("\"},");
                             }
                             if(rencanabuilder.length()>0){
                                 rencanabuilder.setLength(rencanabuilder.length()-1);
@@ -44573,7 +46181,7 @@ KirimTriaseIGDSekunder();
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                             json = "{" +
                                         "\"resourceType\": \"Composition\"," +
-                                        "\"id\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,70).toString()+"\"," +
+                                        "\"id\": \""+tbAwalFisioterapi.getValueAt(i,70).toString()+"\"," +
                                         "\"status\": \"final\"," +
                                         "\"type\": {" +
                                             "\"coding\": [" +
@@ -44588,67 +46196,67 @@ KirimTriaseIGDSekunder();
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
-                                            "\"reference\": \"Encounter/"+tbAwalKeperawatanFisioterapi.getValueAt(i,5).toString()+"\"" +
+                                            "\"reference\": \"Encounter/"+tbAwalFisioterapi.getValueAt(i,5).toString()+"\"" +
                                         "}," +
                                         "\"author\": [" +
                                             "{" +
                                                 "\"reference\": \"Practitioner/"+iddokter+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"date\": \""+tbAwalKeperawatanFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
+                                        "\"date\": \""+tbAwalFisioterapi.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"title\": \"Pengkajian Awal Fisioterapi\"," +
                                         "\"section\": [" +
                                             "{" +
                                                 "\"title\": \"Anamnesa & Riwayat\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,10).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,12).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,14).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,16).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,10).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,12).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,14).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,16).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             iyembuilder.toString()+
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Fisioterapi\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,28).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,36).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,28).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,36).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Status Fungsional\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,39).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,42).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,45).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,48).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,51).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,39).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,42).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,45).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,48).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,51).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan & Pengukuran\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,53).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,58).toString()+"\"}," +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,63).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,53).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,58).toString()+"\"}," +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,63).toString()+"\"}" +
                                                 "]" +
                                             "}" + "," +
                                             "{" +
                                                 "\"title\": \"Pemeriksaan Penunjang\"," +
                                                 "\"entry\": [" +
-                                                    "{\"reference\": \"Observation/"+tbAwalKeperawatanFisioterapi.getValueAt(i,65).toString()+"\"}" +
+                                                    "{\"reference\": \"Observation/"+tbAwalFisioterapi.getValueAt(i,65).toString()+"\"}" +
                                                 "]" +
                                             "}"+
                                             (iyembuilder3.length()>0?","+iyembuilder3.toString():"")+
                                             (iyembuilder2.length()>0?","+iyembuilder2.toString():"")+
                                         "]" +
                                     "}";
-                            System.out.println("URL : "+link+"/Composition/"+tbAwalKeperawatanFisioterapi.getValueAt(i,70).toString());
+                            System.out.println("URL : "+link+"/Composition/"+tbAwalFisioterapi.getValueAt(i,70).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Composition/"+tbAwalKeperawatanFisioterapi.getValueAt(i,70).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
+                            json=api.getRest().exchange(link+"/Composition/"+tbAwalFisioterapi.getValueAt(i,70).toString(),HttpMethod.PUT,requestEntity,String.class).getBody();
                             System.out.println("Result JSON : "+json);
-                            tbAwalKeperawatanFisioterapi.setValueAt(false,i,0);
+                            tbAwalFisioterapi.setValueAt(false,i,0);
                             iyembuilder=null;
                             iyembuilder2=null;
                             iyembuilder3=null;

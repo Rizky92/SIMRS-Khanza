@@ -452,7 +452,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.html");
+                            f = new File("RincianPiutangPasien.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -463,7 +463,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -541,7 +541,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.wps");
+                            f = new File("RincianPiutangPasien.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -552,7 +552,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -630,7 +630,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.xls");
+                            f = new File("RincianPiutangPasien.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write("<html>"+
                                         "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
@@ -641,7 +641,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>RINCIAN PIUTANG PASIEN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -667,7 +667,7 @@ public final class KeuanganRincianPiutangPasien extends javax.swing.JDialog {
                                 );
                             }
 
-                            f = new File("PiutangRalan.csv");
+                            f = new File("RincianPiutangPasien.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             htmlContent=null;

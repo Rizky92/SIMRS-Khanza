@@ -846,7 +846,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.html");
+                                f = new File("DetailTindakanVKOK.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -856,12 +856,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1005,7 +1006,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.wps");
+                                f = new File("DetailTindakanVKOK.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1015,12 +1016,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1164,7 +1166,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.xls");
+                                f = new File("DetailTindakanVKOK.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1174,12 +1176,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1193,7 +1196,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "\""+tbOperasi.getValueAt(i,0).toString()+"\";\""+tbOperasi.getValueAt(i,1).toString()+"\";\""+tbOperasi.getValueAt(i,2).toString()+"\";\""+tbOperasi.getValueAt(i,3).toString()+"\";\""+tbOperasi.getValueAt(i,4).toString()+"\";\""+tbOperasi.getValueAt(i,5).toString()+"\";\""+tbOperasi.getValueAt(i,6).toString()+"\";\""+tbOperasi.getValueAt(i,7).toString()+"\";\""+tbOperasi.getValueAt(i,8).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,9).toString()))+"\";\""+tbOperasi.getValueAt(i,10).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,11).toString()))+"\";\""+tbOperasi.getValueAt(i,12).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,13).toString()))+"\";\""+tbOperasi.getValueAt(i,14).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,15).toString()))+"\";\""+tbOperasi.getValueAt(i,16).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,17).toString()))+"\";\""+tbOperasi.getValueAt(i,18).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,19).toString()))+"\";\""+tbOperasi.getValueAt(i,20).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,21).toString()))+"\";\""+tbOperasi.getValueAt(i,22).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,23).toString()))+"\";\""+tbOperasi.getValueAt(i,24).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,25).toString()))+"\";\""+tbOperasi.getValueAt(i,26).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,27).toString()))+"\";\""+tbOperasi.getValueAt(i,28).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,29).toString()))+"\";\""+tbOperasi.getValueAt(i,30).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,31).toString()))+"\";\""+tbOperasi.getValueAt(i,32).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,33).toString()))+"\";\""+tbOperasi.getValueAt(i,34).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,35).toString()))+"\";\""+tbOperasi.getValueAt(i,36).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,37).toString()))+"\";\""+tbOperasi.getValueAt(i,38).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,39).toString()))+"\";\""+tbOperasi.getValueAt(i,40).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,41).toString()))+"\";\""+tbOperasi.getValueAt(i,42).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,43).toString()))+"\";\""+tbOperasi.getValueAt(i,44).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,45).toString()))+"\";\""+tbOperasi.getValueAt(i,46).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,47).toString()))+"\";\""+tbOperasi.getValueAt(i,48).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,49).toString()))+"\";\""+tbOperasi.getValueAt(i,50).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,51).toString()))+"\";\""+tbOperasi.getValueAt(i,52).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,53).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,54).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,55).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,56).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,57).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,58).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi.getValueAt(i,59).toString()))+"\"\n"
                                     );
                                 }
-                                f = new File("DetailTindakanOperasi.csv");
+                                f = new File("DetailTindakanVKOK.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();
@@ -1388,7 +1391,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.html");
+                                f = new File("DetailTindakanVKOK.html");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1398,12 +1401,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Desktop.getDesktop().browse(f.toURI());
                                 break;
 
@@ -1547,7 +1551,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.wps");
+                                f = new File("DetailTindakanVKOK.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1557,12 +1561,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1706,7 +1711,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                 );
                                 htmlContent=null;
 
-                                f = new File("DetailTindakanOperasi.xls");
+                                f = new File("DetailTindakanVKOK.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1716,12 +1721,13 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN OPERASI<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>DETAIL TINDAKAN VK & OK<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>")
                                 );
                                 bw.close();
+                                LoadHTML.setText("");
                                 Valid.panggilUrl2(f.toString());
                                 break;
 
@@ -1735,7 +1741,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                                         "\""+tbOperasi1.getValueAt(i,0).toString()+"\";\""+tbOperasi1.getValueAt(i,1).toString()+"\";\""+tbOperasi1.getValueAt(i,2).toString()+"\";\""+tbOperasi1.getValueAt(i,3).toString()+"\";\""+tbOperasi1.getValueAt(i,4).toString()+"\";\""+tbOperasi1.getValueAt(i,5).toString()+"\";\""+tbOperasi1.getValueAt(i,6).toString()+"\";\""+tbOperasi1.getValueAt(i,7).toString()+"\";\""+tbOperasi1.getValueAt(i,8).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,9).toString()))+"\";\""+tbOperasi1.getValueAt(i,10).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,11).toString()))+"\";\""+tbOperasi1.getValueAt(i,12).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,13).toString()))+"\";\""+tbOperasi1.getValueAt(i,14).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,15).toString()))+"\";\""+tbOperasi1.getValueAt(i,16).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,17).toString()))+"\";\""+tbOperasi1.getValueAt(i,18).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,19).toString()))+"\";\""+tbOperasi1.getValueAt(i,20).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,21).toString()))+"\";\""+tbOperasi1.getValueAt(i,22).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,23).toString()))+"\";\""+tbOperasi1.getValueAt(i,24).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,25).toString()))+"\";\""+tbOperasi1.getValueAt(i,26).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,27).toString()))+"\";\""+tbOperasi1.getValueAt(i,28).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,29).toString()))+"\";\""+tbOperasi1.getValueAt(i,30).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,31).toString()))+"\";\""+tbOperasi1.getValueAt(i,32).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,33).toString()))+"\";\""+tbOperasi1.getValueAt(i,34).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,35).toString()))+"\";\""+tbOperasi1.getValueAt(i,36).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,37).toString()))+"\";\""+tbOperasi1.getValueAt(i,38).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,39).toString()))+"\";\""+tbOperasi1.getValueAt(i,40).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,41).toString()))+"\";\""+tbOperasi1.getValueAt(i,42).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,43).toString()))+"\";\""+tbOperasi1.getValueAt(i,44).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,45).toString()))+"\";\""+tbOperasi1.getValueAt(i,46).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,47).toString()))+"\";\""+tbOperasi1.getValueAt(i,48).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,49).toString()))+"\";\""+tbOperasi1.getValueAt(i,50).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,51).toString()))+"\";\""+tbOperasi1.getValueAt(i,52).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,53).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,54).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,55).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,56).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,57).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,58).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbOperasi1.getValueAt(i,59).toString()))+"\"\n"
                                     );
                                 }
-                                f = new File("DetailTindakanOperasi.csv");
+                                f = new File("DetailTindakanVKOK.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
                                 bw.write(htmlContent.toString());
                                 bw.close();

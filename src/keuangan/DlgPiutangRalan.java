@@ -506,7 +506,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -517,6 +517,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
                         break;
@@ -586,7 +587,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -597,6 +598,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;
@@ -666,7 +668,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -677,6 +679,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;
@@ -695,6 +698,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;

@@ -374,6 +374,7 @@ public final class DlgRl34 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -439,6 +440,7 @@ public final class DlgRl34 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -504,6 +506,7 @@ public final class DlgRl34 extends javax.swing.JDialog {
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 

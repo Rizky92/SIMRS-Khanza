@@ -603,7 +603,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("AkunBayar.html");
+                        f = new File("AkunBayarHutang.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -613,12 +613,13 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>AKUN BAYAR<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>AKUN BAYAR HUTANG<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -649,7 +650,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("AkunBayar.wps");
+                        f = new File("AkunBayarHutang.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -659,12 +660,13 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>AKUN BAYAR<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>AKUN BAYAR HUTANG<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -695,7 +697,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("AkunBayar.xls");
+                        f = new File("AkunBayarHutang.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -705,12 +707,13 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>AKUN BAYAR<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>AKUN BAYAR HUTANG<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -723,7 +726,7 @@ public class DlgAkunBayarHutang extends javax.swing.JDialog {
                                 "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+tbJadwal.getValueAt(i,1).toString()+"\";\""+tbJadwal.getValueAt(i,2).toString()+"\";\""+tbJadwal.getValueAt(i,3).toString()+"\"\n"
                             );
                         }
-                        f = new File("AkunBayar.csv");
+                        f = new File("AkunBayarHutang.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();

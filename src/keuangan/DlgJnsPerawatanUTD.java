@@ -905,7 +905,7 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTarifRadiologi.html");
+                        f = new File("DataTarifPelayananUnitTransfusiDarah.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -915,12 +915,13 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA TARIF RADIOLOGI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA TARIF PELAYANAN UNIT TRANSFUSI DARAH<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
@@ -967,7 +968,7 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTarifRadiologi.wps");
+                        f = new File("DataTarifPelayananUnitTransfusiDarah.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -977,12 +978,13 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA TARIF RADIOLOGI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA TARIF PELAYANAN UNIT TRANSFUSI DARAH<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
@@ -1029,7 +1031,7 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DataTarifRadiologi.xls");
+                        f = new File("DataTarifPelayananUnitTransfusiDarah.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -1039,12 +1041,13 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA TARIF RADIOLOGI<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA TARIF PELAYANAN UNIT TRANSFUSI DARAH<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -1057,7 +1060,7 @@ public final class DlgJnsPerawatanUTD extends javax.swing.JDialog {
                                 "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,10).toString()))+"\";\""+tbJnsPerawatan.getValueAt(i,11).toString()+"\"\n"
                             );
                         }
-                        f = new File("DataTarifRadiologi.csv");
+                        f = new File("DataTarifPelayananUnitTransfusiDarah.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();

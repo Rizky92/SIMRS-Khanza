@@ -412,7 +412,7 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("PenyakitMenularRawatInap.html");
+                            f = new File("PenyakitTidakMenularRawatInap.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -422,12 +422,13 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>PENYAKIT MENULAR RAWAT INAP<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>PENYAKIT TIDAK MENULAR RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -491,7 +492,7 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("PenyakitMenularRawatInap.wps");
+                            f = new File("PenyakitTidakMenularRawatInap.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -501,12 +502,13 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>PENYAKIT MENULAR RAWAT INAP<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>PENYAKIT TIDAK MENULAR RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -570,7 +572,7 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("PenyakitMenularRawatInap.xls");
+                            f = new File("PenyakitTidakMenularRawatInap.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -580,12 +582,13 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>PENYAKIT MENULAR RAWAT INAP<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>PENYAKIT TIDAK MENULAR RAWAT INAP<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -599,7 +602,7 @@ public final class DlgDkkPenyakitTidakMenularRanap extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\";\""+tbBangsal.getValueAt(i,15).toString()+"\";\""+tbBangsal.getValueAt(i,16).toString()+"\";\""+tbBangsal.getValueAt(i,17).toString()+"\";\""+tbBangsal.getValueAt(i,18).toString()+"\";\""+tbBangsal.getValueAt(i,19).toString()+"\"\n"
                                 );
                             }
-                            f = new File("PenyakitMenularRawatInap.csv");
+                            f = new File("PenyakitTidakMenularRawatInap.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();

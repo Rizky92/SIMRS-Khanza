@@ -383,7 +383,7 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.html");
+                            f = new File("LaporanLamaPelayananLaboratoriumPatologiKlinis.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -393,12 +393,13 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM PATOLOGI KLINIS<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -444,7 +445,7 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.wps");
+                            f = new File("LaporanLamaPelayananLaboratoriumPatologiKlinis.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -454,12 +455,13 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM PATOLOGI KLINIS<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -505,7 +507,7 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanLamaPelayananLaboratorium.xls");
+                            f = new File("LaporanLamaPelayananLaboratoriumPatologiKlinis.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -515,12 +517,13 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN LAMA PELAYANAN LABORATORIUM PATOLOGI KLINIS<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -534,7 +537,7 @@ public final class DlgPelayananLab extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\"\n"
                                 );
                             }
-                            f = new File("LaporanLamaPelayananLaboratorium.csv");
+                            f = new File("LaporanLamaPelayananLaboratoriumPatologiKlinis.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();

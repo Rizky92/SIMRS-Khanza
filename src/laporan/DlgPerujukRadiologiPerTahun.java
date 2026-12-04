@@ -345,7 +345,7 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapPerujukLaboratoriumPerTahun.html");
+                            f = new File("LaporanRekapPerujukRadiologiPerTahun.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -355,12 +355,13 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Desktop.getDesktop().browse(f.toURI());
                             break;
 
@@ -414,7 +415,7 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapPerujukLaboratoriumPerTahun.wps");
+                            f = new File("LaporanRekapPerujukRadiologiPerTahun.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -424,12 +425,13 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -483,7 +485,7 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                             );
                             htmlContent=null;
 
-                            f = new File("LaporanRekapPerujukLaboratoriumPerTahun.xls");
+                            f = new File("LaporanRekapPerujukRadiologiPerTahun.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                         "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -493,12 +495,13 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                                                     "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                     akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                     akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK LABORATORIUM PER TAHUN<br><br></font>"+
+                                                    "<font size='2' face='Tahoma'>LAPORAN REKAP PERUJUK RADIOLOGI PER TAHUN<br><br></font>"+
                                                 "</td>"+
                                            "</tr>"+
                                         "</table>")
                             );
                             bw.close();
+                            LoadHTML.setText("");
                             Valid.panggilUrl2(f.toString());
                             break;
 
@@ -512,7 +515,7 @@ public final class DlgPerujukRadiologiPerTahun extends javax.swing.JDialog {
                                     "\""+tbBangsal.getValueAt(i,0).toString()+"\";\""+tbBangsal.getValueAt(i,1).toString()+"\";\""+tbBangsal.getValueAt(i,2).toString()+"\";\""+tbBangsal.getValueAt(i,3).toString()+"\";\""+tbBangsal.getValueAt(i,4).toString()+"\";\""+tbBangsal.getValueAt(i,5).toString()+"\";\""+tbBangsal.getValueAt(i,6).toString()+"\";\""+tbBangsal.getValueAt(i,7).toString()+"\";\""+tbBangsal.getValueAt(i,8).toString()+"\";\""+tbBangsal.getValueAt(i,9).toString()+"\";\""+tbBangsal.getValueAt(i,10).toString()+"\";\""+tbBangsal.getValueAt(i,11).toString()+"\";\""+tbBangsal.getValueAt(i,12).toString()+"\";\""+tbBangsal.getValueAt(i,13).toString()+"\";\""+tbBangsal.getValueAt(i,14).toString()+"\"\n"
                                 );
                             }
-                            f = new File("LaporanRekapPerujukLaboratoriumPerTahun.csv");
+                            f = new File("LaporanRekapPerujukRadiologiPerTahun.csv");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
                             bw.close();

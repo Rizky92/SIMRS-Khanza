@@ -670,7 +670,7 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
             String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
-                    f = new File("rl4b.html");
+                    f = new File("DemografiUmurKunjungan.html");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -688,7 +688,7 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
                     Desktop.getDesktop().browse(f.toURI());
                     break;
                 case "Laporan 2 (WPS)":
-                    f = new File("rl4b.wps");
+                    f = new File("DemografiUmurKunjungan.wps");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -706,7 +706,7 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
                     Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (Excel)":
-                    f = new File("rl4b.xls");
+                    f = new File("DemografiUmurKunjungan.xls");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                 "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -724,7 +724,7 @@ public class DlgDemografiUmurKunjungan extends javax.swing.JDialog {
                     Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 4 (CSV)":
-                    f = new File("rl4b.csv");
+                    f = new File("DemografiUmurKunjungan.csv");
                     bw = new BufferedWriter(new FileWriter(f));
                     bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                     bw.close();

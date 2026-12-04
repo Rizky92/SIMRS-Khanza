@@ -5905,7 +5905,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DetailTindakanRalanYangDitanganiDokterPetugas.html");
+                        f = new File("RingkasanTindakanRalanYangDitanganiDokterPetugas.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -5915,7 +5915,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DETAIL TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>RINGKASAN TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -5966,7 +5966,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DetailTindakanRalanYangDitanganiDokterPetugas.wps");
+                        f = new File("RingkasanTindakanRalanYangDitanganiDokterPetugas.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -5976,7 +5976,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DETAIL TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>RINGKASAN TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -6027,7 +6027,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                         );
                         htmlContent=null;
 
-                        f = new File("DetailTindakanRalanYangDitanganiDokterPetugas.xls");
+                        f = new File("RingkasanTindakanRalanYangDitanganiDokterPetugas.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
@@ -6037,7 +6037,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DETAIL TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>RINGKASAN TINDAKAN RALAN YANG DITANGANI DOKTER & PETUGAS<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -6056,7 +6056,7 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
                                 "\""+tbRalanDokterParamedis.getValueAt(i,0).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,1).toString()+"\";\""+tbRalanDokterParamedis.getValueAt(i,2).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbRalanDokterParamedis.getValueAt(i,9).toString()))+"\";\""+tbRalanDokterParamedis.getValueAt(i,10).toString()+"\"\n"
                             );
                         }
-                        f = new File("DetailTindakanRalanYangDitanganiDokterPetugas.csv");
+                        f = new File("RingkasanTindakanRalanYangDitanganiDokterPetugas.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(htmlContent.toString());
                         bw.close();
