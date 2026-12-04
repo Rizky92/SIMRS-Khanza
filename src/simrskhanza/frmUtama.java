@@ -874,11 +874,13 @@ import parkir.DlgParkirBarcode;
 import parkir.DlgParkirJenis;
 import parkir.DlgParkirMasuk;
 import pcraicra.PCRAICRAEvaluasiAkhir;
+import pcraicra.PCRAICRAEvaluasiAkhirRisikoInfeksi;
 import pcraicra.PCRAICRAIdentifikasiRisikoInfeksi;
 import pcraicra.PCRAICRAIdentifikasiRisikoKebakaran;
 import pcraicra.PCRAICRAIdentifikasiRisikoKeselamatan;
 import pcraicra.PCRAICRAIdentifikasiRisikoUtilitas;
 import pcraicra.PCRAICRAItemEvaluasi;
+import pcraicra.PCRAICRAItemEvaluasiInfeksi;
 import pcraicra.PCRAICRAItemMonitoringInfeksi;
 import pcraicra.PCRAICRAJenisAktivitasProyek;
 import pcraicra.PCRAICRAKelasKewaspadaan;
@@ -23215,7 +23217,7 @@ public class frmUtama extends javax.swing.JFrame {
     private void btnPCRAICRAItemEvaluasiActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
-        PCRAICRAItemEvaluasi form=new PCRAICRAItemEvaluasi(this,false);
+        PCRAICRAItemEvaluasiInfeksi form=new PCRAICRAItemEvaluasiInfeksi(this,false);
         form.emptTeks();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
@@ -23227,7 +23229,7 @@ public class frmUtama extends javax.swing.JFrame {
     private void btnPCRAICRAEvaluasiAkhirActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
-        PCRAICRAEvaluasiAkhir form=new PCRAICRAEvaluasiAkhir(this,false);
+        PCRAICRAEvaluasiAkhirRisikoInfeksi form=new PCRAICRAEvaluasiAkhirRisikoInfeksi(this,false);
         form.setTampil();
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
@@ -51243,7 +51245,7 @@ public class frmUtama extends javax.swing.JFrame {
         btnPCRAICRAMatriksKelasKewaspadaan.addActionListener(this::btnPCRAICRAMatriksKelasKewaspadaanActionPerformed);
 
         btnPCRAICRAItemEvaluasi = new widget.ButtonBig();
-        btnPCRAICRAItemEvaluasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/checklist_pencil-o.png")));
+        btnPCRAICRAItemEvaluasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/item_evaluasi_icra.png")));
         btnPCRAICRAItemEvaluasi.setText("Item Evaluasi ICRA");
         btnPCRAICRAItemEvaluasi.setIconTextGap(0);
         btnPCRAICRAItemEvaluasi.setName("btnPCRAICRAItemEvaluasi");
@@ -51251,7 +51253,7 @@ public class frmUtama extends javax.swing.JFrame {
         btnPCRAICRAItemEvaluasi.addActionListener(this::btnPCRAICRAItemEvaluasiActionPerformed);
 
         btnPCRAICRAEvaluasiAkhir = new widget.ButtonBig();
-        btnPCRAICRAEvaluasiAkhir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/2570321_business_checklist_company_economic_finance_icon.png")));
+        btnPCRAICRAEvaluasiAkhir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/evaluasi_akhir_icra.png")));
         btnPCRAICRAEvaluasiAkhir.setText("Evaluasi Akhir Pengendalian Infeksi/ICRA");
         btnPCRAICRAEvaluasiAkhir.setIconTextGap(0);
         btnPCRAICRAEvaluasiAkhir.setName("btnPCRAICRAEvaluasiAkhir");
