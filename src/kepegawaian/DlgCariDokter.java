@@ -400,6 +400,58 @@ public final class DlgCariDokter extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
+        /*
+        Valid.tabelKosong(tabMode);
+        try {
+            file=new File("./cache/dokter.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            StringBuilder iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                "select dokter.kd_dokter,dokter.nm_dokter,dokter.jk,dokter.tmp_lahir, "+
+                "dokter.tgl_lahir,dokter.gol_drh,dokter.agama,dokter.almt_tgl,dokter.no_telp, "+
+                "dokter.stts_nikah,spesialis.nm_sps,dokter.alumni,dokter.no_ijn_praktek "+
+                "from dokter inner join spesialis on dokter.kd_sps=spesialis.kd_sps "+
+                "where dokter.status='1' order by dokter.nm_dokter");
+            try{
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString(1),rs.getString(2),rs.getString(3),
+                        rs.getString(4),rs.getString(5),rs.getString(6),
+                        rs.getString(7),rs.getString(8),rs.getString(9),
+                        rs.getString(10),rs.getString(11),rs.getString(12),
+                        rs.getString(13)
+                    });
+                    iyembuilder.append("{\"KodeDokter\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaDokter\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"JK\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"TmpLahir\":\"").append(rs.getString(4).replaceAll("\"","")).append("\",\"TglLahir\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"GD\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Agama\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"AlamatTinggal\":\"").append(rs.getString(8).replaceAll("\"","")).append("\",\"NoTelp\":\"").append(String.valueOf(rs.getString(9)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SttsNikah\":\"").append(String.valueOf(rs.getString(10)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Spesialis\":\"").append(String.valueOf(rs.getString(11)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Alumni\":\"").append(rs.getString(12).replaceAll("\"","")).append("\",\"NoIjinPraktek\":\"").append(String.valueOf(rs.getString(13)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            }finally{
+                if( rs != null ){
+                    rs.close();
+                }
+
+                if( ps != null ){
+                    ps.close();
+                }
+            }
+
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+                fileWriter.write("{\"dokter\":["+iyembuilder+"]}");
+                fileWriter.flush();
+            }
+
+            fileWriter.close();
+            iyembuilder=null;
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        } finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+        LCount.setText(""+tabMode.getRowCount());
+        */
         if (!this.noRawat.isBlank()) {
             tampilDPJP(this.noRawat);
         } else {

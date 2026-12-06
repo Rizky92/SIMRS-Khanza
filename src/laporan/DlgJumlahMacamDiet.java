@@ -283,6 +283,14 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='65' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama/Macam Diet</b></td>"+
@@ -433,17 +441,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                         f = new File("RekapJumlahMacamDietYangDilayaniGizi.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7150px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -452,6 +450,14 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='65' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama/Macam Diet</b></td>"+
@@ -602,17 +608,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                         f = new File("RekapJumlahMacamDietYangDilayaniGizi.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7150px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -621,6 +617,14 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='65' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama/Macam Diet</b></td>"+
@@ -771,17 +775,7 @@ public class DlgJumlahMacamDiet extends javax.swing.JDialog {
                         f = new File("RekapJumlahMacamDietYangDilayaniGizi.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7150px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>REKAP JUMLAH MACAM DIET YANG DILAYANI GIZI<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");

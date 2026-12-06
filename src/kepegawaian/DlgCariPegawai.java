@@ -374,6 +374,53 @@ public final class DlgCariPegawai extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
+        /*
+        Valid.tabelKosong(tabMode);
+        try{
+            file=new File("./cache/pegawai.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            StringBuilder iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select pegawai.nik,pegawai.nama,pegawai.jk,pegawai.jbtn,pegawai.jnj_jabatan,pegawai.departemen,pegawai.bidang,pegawai.stts_wp,pegawai.stts_kerja,"+
+                 "pegawai.npwp,pegawai.pendidikan,pegawai.tmp_lahir,pegawai.tgl_lahir,pegawai.alamat,pegawai.kota,pegawai.mulai_kerja,pegawai.ms_kerja,"+
+                 "pegawai.indexins,pegawai.bpd,pegawai.rekening,pegawai.stts_aktif,pegawai.wajibmasuk,pegawai.mulai_kontrak,pegawai.no_ktp from pegawai "+
+                 "where pegawai.stts_aktif<>'KELUAR' order by pegawai.id ASC ");
+            try {
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                       rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getString(9),rs.getString(10),
+                       rs.getString(11),rs.getString(12),rs.getString(13),rs.getString(14),rs.getString(15),rs.getString(16),rs.getString(17),rs.getString(18),rs.getString(19),rs.getString(20),
+                       rs.getString(21),rs.getString(22),rs.getString(23),rs.getString(24)
+                    });
+                    iyembuilder.append("{\"NIP\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(rs.getString(2).replaceAll("\"","")).append("\",\"JK\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Jabatan\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeJenjang\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Departemen\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Bidang\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Status\":\"").append(String.valueOf(rs.getString(8)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"StatusKaryawan\":\"").append(String.valueOf(rs.getString(9)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NPWP\":\"").append(String.valueOf(rs.getString(10)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Pendidikan\":\"").append(String.valueOf(rs.getString(11)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"TmpLahir\":\"").append(String.valueOf(rs.getString(12)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"TglLahir\":\"").append(String.valueOf(rs.getString(13)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Alamat\":\"").append(rs.getString(14).replaceAll("\"","")).append("\",\"Kota\":\"").append(rs.getString(15).replaceAll("\"","")).append("\",\"MulaiKerja\":\"").append(String.valueOf(rs.getString(16)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeMsKerja\":\"").append(String.valueOf(rs.getString(17)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeIndex\":\"").append(String.valueOf(rs.getString(18)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BPD\":\"").append(String.valueOf(rs.getString(19)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Rekening\":\"").append(String.valueOf(rs.getString(20)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"SttsAktif\":\"").append(String.valueOf(rs.getString(21)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"WajibMasuk\":\"").append(String.valueOf(rs.getString(22)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"MulaiKontrak\":\"").append(String.valueOf(rs.getString(23)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoKTP\":\"").append(String.valueOf(rs.getString(24)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Note : "+e);
+            }finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+                fileWriter.write("{\"pegawai\":["+iyembuilder+"]}");
+                fileWriter.flush();
+            }
+
+            fileWriter.close();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+        LCount.setText(""+tabMode.getRowCount());
+        */
         Valid.tabelKosong(tabMode);
         try {
             File file = new File("./cache/pegawai.iyem");

@@ -446,6 +446,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='8' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
@@ -460,14 +468,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,4),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,5),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,6),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,7),"")))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -482,17 +490,7 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         f = new File("RBObatPercaraBayar.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -501,6 +499,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='8' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
@@ -515,14 +521,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,4),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,5),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,6),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,7),"")))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -537,17 +543,7 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         f = new File("RBObatPercaraBayar.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -556,6 +552,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
+                            "<tr class='isi2'>"+
+                                "<td valign='top' colspan='8' align='center'>"+
+                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                    "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
+                                "</td>"+
+                            "</tr>"+
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Bayar</b></td>"+
@@ -570,14 +574,14 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
                                 "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbDokter.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,0),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,1),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,2),"")+"</td>"+
+                                    "<td valign='top'>"+Objects.toString(tbDokter.getValueAt(i,3),"")+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,4),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,5),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,6),"")))+"</td>"+
+                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,7),"")))+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -592,17 +596,7 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         f = new File("RBObatPercaraBayar.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>RB OBAT PERCARA BAYAR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -615,7 +609,7 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbDokter.getValueAt(i,0).toString()+"\";\""+tbDokter.getValueAt(i,1).toString()+"\";\""+tbDokter.getValueAt(i,2).toString()+"\";\""+tbDokter.getValueAt(i,3).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))+"\"\n"
+                                "\""+Objects.toString(tbDokter.getValueAt(i,0),"")+"\";\""+Objects.toString(tbDokter.getValueAt(i,1),"")+"\";\""+Objects.toString(tbDokter.getValueAt(i,2),"")+"\";\""+Objects.toString(tbDokter.getValueAt(i,3),"")+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,4),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,5),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,6),"")))+"\";\""+Valid.SetAngka(Valid.SetAngka(Objects.toString(tbDokter.getValueAt(i,7),"")))+"\"\n"
                             );
                         }
                         f = new File("RBObatPercaraBayar.csv");
@@ -631,33 +625,33 @@ public class DlgRBObatPercaraBayar extends javax.swing.JDialog {
                         for(i=0;i<tabMode.getRowCount();i++){
                             jumlah="";
                             try {
-                                jumlah=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,4).toString()));
+                                jumlah=Valid.SetAngka(Double.parseDouble(Objects.toString(tabMode.getValueAt(i,4),"")));
                             } catch (Exception e) {
                                 jumlah="";
                             }
                             total="";
                             try {
-                                total=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,5).toString()));
+                                total=Valid.SetAngka(Double.parseDouble(Objects.toString(tabMode.getValueAt(i,5),"")));
                             } catch (Exception e) {
                                 total="";
                             }
                             emb="";
                             try {
-                                emb=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,6).toString()));
+                                emb=Valid.SetAngka(Double.parseDouble(Objects.toString(tabMode.getValueAt(i,6),"")));
                             } catch (Exception e) {
                                 emb="";
                             }
                             tsl="";
                             try {
-                                tsl=Valid.SetAngka(Double.parseDouble(tabMode.getValueAt(i,7).toString()));
+                                tsl=Valid.SetAngka(Double.parseDouble(Objects.toString(tabMode.getValueAt(i,7),"")));
                             } catch (Exception e) {
                                 tsl="";
                             }
                             Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString().replaceAll("'","`")+"','"+
-                                            tabMode.getValueAt(i,1).toString().replaceAll("'","`")+"','"+
-                                            tabMode.getValueAt(i,2).toString().replaceAll("'","`")+"','"+
-                                            tabMode.getValueAt(i,3).toString().replaceAll("'","`")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`")+"','"+
+                                            Objects.toString(tabMode.getValueAt(i,3),"").replaceAll("'","`")+"','"+
                                             jumlah+"','"+total+"','"+emb+"','"+tsl+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Obat Perpenjab Poli");
                         }
 

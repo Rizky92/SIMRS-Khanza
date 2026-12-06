@@ -1091,6 +1091,14 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                 case "Laporan 1 (HTML)":
                                     htmlContent = new StringBuilder();
                                     htmlContent.append(
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' colspan='15' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
+                                            "</td>"+
+                                        "</tr>"+
                                         "<tr class='isi'>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
@@ -1141,17 +1149,7 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                     f = new File("TransaksiPenjualanBarang.html");
                                     bw = new BufferedWriter(new FileWriter(f));
                                     bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                                "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                    "<tr class='isi2'>"+
-                                                        "<td valign='top' align='center'>"+
-                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
-                                                        "</td>"+
-                                                   "</tr>"+
-                                                "</table>")
+                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                     );
                                     bw.close();
                                     LoadHTMLCetak.setText("");
@@ -1160,6 +1158,14 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                 case "Laporan 2 (WPS)":
                                     htmlContent = new StringBuilder();
                                     htmlContent.append(
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' colspan='15' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
+                                            "</td>"+
+                                        "</tr>"+
                                         "<tr class='isi'>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
@@ -1210,17 +1216,7 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                     f = new File("TransaksiPenjualanBarang.wps");
                                     bw = new BufferedWriter(new FileWriter(f));
                                     bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                                "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                    "<tr class='isi2'>"+
-                                                        "<td valign='top' align='center'>"+
-                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
-                                                        "</td>"+
-                                                   "</tr>"+
-                                                "</table>")
+                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                     );
                                     bw.close();
                                     LoadHTMLCetak.setText("");
@@ -1229,6 +1225,14 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                 case "Laporan 3 (Excel)":
                                     htmlContent = new StringBuilder();
                                     htmlContent.append(
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' colspan='15' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
+                                            "</td>"+
+                                        "</tr>"+
                                         "<tr class='isi'>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Nota</b></td>"+
                                             "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>"+
@@ -1279,17 +1283,7 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                                     f = new File("TransaksiPenjualanBarang.xls");
                                     bw = new BufferedWriter(new FileWriter(f));
                                     bw.write(LoadHTMLCetak.getText().replaceAll("<head>","<head>"+
-                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                                "<table width='1650px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                                    "<tr class='isi2'>"+
-                                                        "<td valign='top' align='center'>"+
-                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                            "<font size='2' face='Tahoma'>TRANSAKSI PENJUALAN BARANG<br><br></font>"+
-                                                        "</td>"+
-                                                   "</tr>"+
-                                                "</table>")
+                                                "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                                     );
                                     bw.close();
                                     LoadHTMLCetak.setText("");
@@ -1369,23 +1363,79 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                         );
                         bg.close();
 
-                        File f = new File("LaporanPenjualan.html");
-                        BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head>"+
-                                "<link href=\"filepenjualan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                    "<tr class='isi2'>"+
-                                        "<td valign='top' align='center'>"+
-                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                            "<font size='2' face='Tahoma'>Data Penjualan Obat Bebas Periode "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
-                                        "</td>"+
-                                   "</tr>"+
-                                "</table>")
-                        );
-                        bw.close();
-                        Desktop.getDesktop().browse(f.toURI());
+                        File f;
+                        BufferedWriter bw;
+
+                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
+                        switch (pilihan) {
+                            case "Laporan 1 (HTML)":
+                                f = new File("LaporanPenjualan.html");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML1.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"filepenjualan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>Data Penjualan Obat Bebas Periode "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                                );
+                                bw.close();
+                                Desktop.getDesktop().browse(f.toURI());
+                                break;
+                            case "Laporan 2 (WPS)":
+                                f = new File("LaporanPenjualan.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML1.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"filepenjualan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>Data Penjualan Obat Bebas Periode "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                                );
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 3 (Excel)":
+                                f = new File("LaporanPenjualan.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML1.getText().replaceAll("<head>","<head>"+
+                                        "<link href=\"filepenjualan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                            "<tr class='isi2'>"+
+                                                "<td valign='top' align='center'>"+
+                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                    "<font size='2' face='Tahoma'>Data Penjualan Obat Bebas Periode "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                "</td>"+
+                                           "</tr>"+
+                                        "</table>")
+                                );
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 4 (CSV)":
+                                f = new File("LaporanPenjualan.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML1.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                        }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -2628,7 +2678,7 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
                  AkunBayar.removeAllItems();
                  while(rs.next()){
                      AkunBayar.addItem(rs.getString(1).replaceAll("\"",""));
-                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(rs.getString(2)).append("\",\"PPN\":\"").append(rs.getDouble(3)).append("\"},");
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PPN\":\"").append(rs.getDouble(3)).append("\"},");
                  }
              }catch (Exception e) {
                  System.out.println("Notifikasi : "+e);

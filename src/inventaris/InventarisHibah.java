@@ -1033,7 +1033,7 @@ public class InventarisHibah extends javax.swing.JDialog {
                  AkunAset.removeAllItems();
                  while(rs.next()){
                      AkunAset.addItem(rs.getString(1).replaceAll("\"",""));
-                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(rs.getString(2)).append("\"},");
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                  }
              }catch (Exception e) {
                  System.out.println("Notifikasi : "+e);

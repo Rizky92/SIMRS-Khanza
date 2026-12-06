@@ -5650,6 +5650,45 @@ public class DlgBilingRalan extends javax.swing.JDialog {
     }
 
     private void tampilAkunBayar() {
+        /*
+        try{
+             Valid.tabelKosong(tabModeAkunBayar);
+             file=new File("./cache/akunbayar.iyem");
+             file.createNewFile();
+             fileWriter = new FileWriter(file);
+             StringBuilder iyembuilder = new StringBuilder();
+             psakunbayar=koneksi.prepareStatement("select * from akun_bayar");
+             try{
+                 rsakunbayar=psakunbayar.executeQuery();
+                 while(rsakunbayar.next()){
+                     tabModeAkunBayar.addRow(new Object[]{rsakunbayar.getString(1),rsakunbayar.getString(2),"",rsakunbayar.getDouble(3),""});
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rsakunbayar.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rsakunbayar.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PPN\":\"").append(rsakunbayar.getDouble(3)).append("\"},");
+                 }
+             }catch (Exception e) {
+                 System.out.println("Notifikasi : "+e);
+             } finally{
+                 if(rsakunbayar != null){
+                     rsakunbayar.close();
+                 }
+                 if(psakunbayar != null){
+                     psakunbayar.close();
+                 }
+             }
+
+             if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+                fileWriter.write("{\"akunbayar\":["+iyembuilder+"]}");
+                fileWriter.flush();
+             }
+
+             fileWriter.close();
+             iyembuilder=null;
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        } finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+        */
         try {
             Valid.tabelKosong(tabModeAkunBayar);
             File file = new File("./cache/akunbayar.iyem");
@@ -5722,6 +5761,43 @@ public class DlgBilingRalan extends javax.swing.JDialog {
     }
 
     private void tampilAkunBayar3() {
+        /*
+         try{
+             file=new File("./cache/akunbayar.iyem");
+             file.createNewFile();
+             fileWriter = new FileWriter(file);
+             StringBuilder iyembuilder = new StringBuilder();
+             psakunbayar=koneksi.prepareStatement("select * from akun_bayar");
+             try{
+                 rsakunbayar=psakunbayar.executeQuery();
+                 while(rsakunbayar.next()){
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rsakunbayar.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rsakunbayar.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PPN\":\"").append(rsakunbayar.getDouble(3)).append("\"},");
+                 }
+             }catch (Exception e) {
+                 System.out.println("Notifikasi : "+e);
+             } finally{
+                 if(rsakunbayar != null){
+                     rsakunbayar.close();
+                 }
+                 if(psakunbayar != null){
+                     psakunbayar.close();
+                 }
+             }
+
+             if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+                fileWriter.write("{\"akunbayar\":["+iyembuilder+"]}");
+                fileWriter.flush();
+             }
+
+             fileWriter.close();
+             iyembuilder=null;
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        } finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+        */
         try {
             File file = new File("./cache/akunbayar.iyem");
             file.createNewFile();
@@ -5794,7 +5870,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
                 rsakunpiutang=psakunpiutang.executeQuery();
                 while(rsakunpiutang.next()){
                     tabModeAkunPiutang.addRow(new Object[]{rsakunpiutang.getString(1),rsakunpiutang.getString(2),rsakunpiutang.getString(3),"",DTPTgl.getSelectedItem().toString().substring(0,10)});
-                    iyembuilder.append("{\"NamaAkun\":\"").append(rsakunpiutang.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(rsakunpiutang.getString(2)).append("\",\"KdPJ\":\"").append(rsakunpiutang.getString(3)).append("\"},");
+                    iyembuilder.append("{\"NamaAkun\":\"").append(rsakunpiutang.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rsakunpiutang.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KdPJ\":\"").append(String.valueOf(rsakunpiutang.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             }catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -5895,7 +5971,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
              try{
                  rsakunpiutang=psakunpiutang.executeQuery();
                  while(rsakunpiutang.next()){
-                     iyembuilder.append("{\"NamaAkun\":\"").append(rsakunpiutang.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(rsakunpiutang.getString(2)).append("\",\"KdPJ\":\"").append(rsakunpiutang.getString(3)).append("\"},");
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rsakunpiutang.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rsakunpiutang.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KdPJ\":\"").append(String.valueOf(rsakunpiutang.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                  }
              }catch (Exception e) {
                  System.out.println("Notifikasi : "+e);

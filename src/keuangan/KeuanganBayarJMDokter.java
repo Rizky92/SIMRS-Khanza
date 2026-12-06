@@ -2227,7 +2227,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
                  AkunBayar.removeAllItems();
                  while(rs.next()){
                      AkunBayar.addItem(rs.getString(1).replaceAll("\"",""));
-                     iyem=iyem+"{\"NamaAkun\":\""+rs.getString(1).replaceAll("\"","")+"\",\"KodeRek\":\""+rs.getString(2)+"\"},";
+                     iyem=iyem+"{\"NamaAkun\":\""+rs.getString(1).replaceAll("\"","")+"\",\"KodeRek\":\""+String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")+"\"},";
                  }
              }catch (Exception e) {
                  System.out.println("Notifikasi : "+e);

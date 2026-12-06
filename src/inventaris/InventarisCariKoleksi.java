@@ -33,6 +33,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -583,13 +584,75 @@ public final class InventarisCariKoleksi extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     public void tampil() {
+        /*
+        try {
+            file=new File("./cache/inventariskoleksi.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            StringBuilder iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select inventaris.no_inventaris,inventaris_barang.kode_barang, inventaris_barang.nama_barang, "+
+                        "inventaris_produsen.nama_produsen, inventaris_merk.nama_merk, inventaris_barang.thn_produksi, inventaris_barang.isbn,"+
+                        "inventaris_kategori.nama_kategori, inventaris_jenis.nama_jenis,inventaris.asal_barang,inventaris.tgl_pengadaan,"+
+                        "inventaris.harga,inventaris.status_barang,inventaris_ruang.nama_ruang,inventaris.no_rak,inventaris.no_box "+
+                        "from inventaris inner join inventaris_barang on inventaris_barang.kode_barang=inventaris.kode_barang "+
+                        "inner join inventaris_produsen on inventaris_barang.kode_produsen=inventaris_produsen.kode_produsen "+
+                        "inner join inventaris_ruang on inventaris.id_ruang=inventaris_ruang.id_ruang "+
+                        "inner join inventaris_jenis on inventaris_barang.id_jenis=inventaris_jenis.id_jenis "+
+                        "inner join inventaris_kategori on inventaris_barang.id_kategori=inventaris_kategori.id_kategori "+
+                        "inner join inventaris_merk on inventaris_barang.id_merk=inventaris_merk.id_merk "+
+                        "order by inventaris_barang.kode_barang,inventaris.no_inventaris");
+             Valid.tabelKosong(tabMode);
+             try{
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("no_inventaris"),rs.getString("kode_barang"),rs.getString("nama_barang"),rs.getString("nama_produsen"),
+                        rs.getString("nama_merk"),rs.getString("thn_produksi").substring(0,4),rs.getString("isbn"),rs.getString("nama_kategori"),
+                        rs.getString("nama_jenis"),rs.getString("asal_barang"),rs.getString("tgl_pengadaan"),Valid.SetAngka(rs.getDouble("harga")),
+                        rs.getString("status_barang"),rs.getString("nama_ruang"),rs.getString("no_rak"),rs.getString("no_box")
+                    });
+                    iyembuilder.append("{\"NoInventaris\":\"").append(String.valueOf(rs.getString("no_inventaris")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeBarang\":\"").append(String.valueOf(rs.getString("kode_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NamaBarang\":\"").append(String.valueOf(rs.getString("nama_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Produsen\":\"").append(String.valueOf(rs.getString("nama_produsen")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Merk\":\"").append(String.valueOf(rs.getString("nama_merk")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"ThnProduksi\":\"").append(rs.getString("thn_produksi").substring(0,4)).
+                                append("\",\"BarcodeSN\":\"").append(String.valueOf(rs.getString("isbn")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kategori\":\"").append(String.valueOf(rs.getString("nama_kategori")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"Jenis\":\"").append(String.valueOf(rs.getString("nama_jenis")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"AsalBarang\":\"").append(String.valueOf(rs.getString("asal_barang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"TglPengadaan\":\"").append(String.valueOf(rs.getString("tgl_pengadaan")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Harga\":\"").append(Valid.SetAngka(rs.getDouble("harga"))).
+                                append("\",\"SttsBarang\":\"").append(String.valueOf(rs.getString("status_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Ruang\":\"").append(String.valueOf(rs.getString("nama_ruang")).replace("\\","\\\\").replace("\"","\\\"")).
+                                append("\",\"NoRak\":\"").append(String.valueOf(rs.getString("no_rak")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NoBox\":\"").append(String.valueOf(rs.getString("no_box")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
+                }
+            }catch(Exception e){
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+                fileWriter.write("{\"inventariskoleksi\":["+iyembuilder+"]}");
+                fileWriter.flush();
+            }
+
+            fileWriter.close();
+            iyembuilder=null;
+            LCount.setText(tabMode.getRowCount()+"");
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        } finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+        }
+        */
         Valid.tabelKosong(tabMode);
         try {
             File file = new File("./cache/inventariskoleksi.iyem");
             file.createNewFile();
             try (
                 FileWriter fw = new FileWriter(file);
-                ResultSet rs = koneksi.createStatement().executeQuery(
+                Statement st = koneksi.createStatement();
+                ResultSet rs = st.executeQuery(
                     "select i.no_inventaris, b.kode_barang, b.nama_barang, p.nama_produsen, m.nama_merk, b.thn_produksi, b.isbn, k.nama_kategori, " +
                     "j.nama_jenis, i.asal_barang, i.tgl_pengadaan, i.harga, i.status_barang, r.nama_ruang, i.no_rak, i.no_box from inventaris i " +
                     "join inventaris_barang b on i.kode_barang = b.kode_barang join inventaris_produsen p on b.kode_produsen = p.kode_produsen join " +
