@@ -109,6 +109,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         NAMAPJBPJS = Sequel.cariIsiSmc("select penjab.png_jawab from penjab where penjab.kd_pj = ?", KODEPJBPJS),
         KODEPPKBPJS = Sequel.cariIsiSmc("select setting.kode_ppk from setting limit 1") + "%";
     private RMRiwayatPerawatan resume = null;
+    private RMRiwayatPerawatan riwayatEkspor = null;
     private INACBGDataPersalinanIbuSMC lahir = null;
     private WebEngine engineKlaim, engineBerkasDigital;
     private String finger = "", tanggalExport = "",
@@ -2448,8 +2449,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 resume.toFront();
                 return;
             }
-            resume.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
+            resume.setVisible(true);
         }
     }//GEN-LAST:event_btnRiwayatPasienActionPerformed
 
@@ -4897,11 +4898,11 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }
 
     private void exportRiwayatPasien(final String urutan, final boolean ada, final int row) throws Exception {
-        if (resume == null) {
-            resume = new RMRiwayatPerawatan(null, false);
+        if (riwayatEkspor == null || !riwayatEkspor.isDisplayable()) {
+            riwayatEkspor = new RMRiwayatPerawatan(null, false);
         }
         try {
-            resume.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
+            riwayatEkspor.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
         } catch (Exception e) {
             throw new KompilasiException("Riwayat Pasien", urutan, tbKompilasi.getValueAt(row, 2).toString(), e);
         }

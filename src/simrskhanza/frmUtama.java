@@ -1303,6 +1303,10 @@ public class frmUtama extends javax.swing.JFrame {
     private final java.util.List<Window> dialogTersembunyi = new java.util.ArrayList<>();
     private final java.util.Map<Window, Point> posisiDialogModal = new java.util.HashMap<>();
     private Window dialogAktifSebelumnya;
+    private final java.util.Map<Window, Dimension> acuanDialogSmc = new java.util.WeakHashMap<>();
+    private Dimension ukuranPanelUtamaSmc;
+    private javax.swing.Timer timerDialogSmc;
+    private boolean dialogPindahSmc = false;
     private PreparedStatement ps;
     private ResultSet rs;
     private final Properties prop = new Properties();
@@ -10642,6 +10646,7 @@ public class frmUtama extends javax.swing.JFrame {
     }//GEN-LAST:event_btnPiutangBelumLunasActionPerformed
 
     private void formComponentMoved(java.awt.event.ComponentEvent evt) {//GEN-FIRST:event_formComponentMoved
+        /*
         Window[] wins = Window.getWindows();
         for (Window win : wins) {
             if (win instanceof JDialog) {
@@ -10649,6 +10654,9 @@ public class frmUtama extends javax.swing.JFrame {
                 win.toFront();
             }
         }
+        */
+        dialogPindahSmc = true;
+        jadwalkanSesuaikanDialogSmc();
 
         setToolbar();
     }//GEN-LAST:event_formComponentMoved
@@ -50807,6 +50815,124 @@ public class frmUtama extends javax.swing.JFrame {
         btnSetHargaNonMedisSMC.setName("btnSetHargaNonMedisSMC");
         btnSetHargaNonMedisSMC.setPreferredSize(new java.awt.Dimension(200, 90));
         btnSetHargaNonMedisSMC.addActionListener(this::btnSetHargaNonMedisSMCActionPerformed);
+
+        timerDialogSmc = new javax.swing.Timer(200, e -> sesuaikanDialogSmc());
+        timerDialogSmc.setRepeats(false);
+
+        PanelUtama.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                jadwalkanSesuaikanDialogSmc();
+            }
+        });
+
+        addWindowStateListener(e -> {
+            if ((e.getOldState() & Frame.ICONIFIED) != 0 && (e.getNewState() & Frame.ICONIFIED) == 0) {
+                SwingUtilities.invokeLater(this::jadwalkanSesuaikanDialogSmc);
+            }
+        });
+    }
+
+    private void jadwalkanSesuaikanDialogSmc() {
+        if (timerDialogSmc != null) {
+            timerDialogSmc.restart();
+        }
+    }
+
+    private void sesuaikanDialogSmc() {
+        if ((getExtendedState() & Frame.ICONIFIED) != 0 || !PanelUtama.isShowing()) {
+            return;
+        }
+
+        Dimension panel = PanelUtama.getSize();
+        if (panel.width <= 0 || panel.height <= 0) {
+            return;
+        }
+
+        Dimension lama = ukuranPanelUtamaSmc == null ? panel : ukuranPanelUtamaSmc;
+        boolean pindah = dialogPindahSmc;
+        Window aktif = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();
+        java.util.List<Window> daftar = new java.util.ArrayList<>();
+        java.util.Map<Window, java.awt.Rectangle> batasLama = new java.util.HashMap<>();
+        java.util.Map<Window, Dimension> acuanPanel = new java.util.HashMap<>();
+        for (Window win : Window.getWindows()) {
+            if (!(win instanceof JDialog) || !win.isDisplayable()) {
+                continue;
+            }
+
+            if (dialogTersembunyi.contains(win)) {
+                acuanDialogSmc.putIfAbsent(win, lama);
+                continue;
+            }
+
+            Dimension acuan = acuanDialogSmc.remove(win);
+            if (!win.isVisible()) {
+                continue;
+            }
+
+            if (acuan != null) {
+                acuanPanel.put(win, acuan);
+            }
+            daftar.add(win);
+            batasLama.put(win, win.getBounds());
+        }
+
+        daftar.sort(java.util.Comparator.comparingLong(win -> -luasSmc(batasLama.get(win))));
+        for (Window win : daftar) {
+            java.awt.Rectangle batas = batasLama.get(win);
+            Window wadah = null;
+            for (Window lain : daftar) {
+                java.awt.Rectangle batasLain = batasLama.get(lain);
+                if (lain != win && !batasLain.equals(batas) && batasLain.contains(batas)
+                        && (wadah == null || luasSmc(batasLain) < luasSmc(batasLama.get(wadah)))) {
+                    wadah = lain;
+                }
+            }
+
+            Dimension acuan, target;
+            java.awt.Component tengah;
+            if (wadah == null) {
+                acuan = acuanPanel.getOrDefault(win, lama);
+                target = panel;
+                tengah = PanelUtama;
+            } else {
+                acuan = batasLama.get(wadah).getSize();
+                target = wadah.getSize();
+                tengah = wadah;
+            }
+
+            Dimension ukuran = batas.getSize();
+            int lebar = ukuran.width, tinggi = ukuran.height;
+            int selisihLebar = acuan.width - ukuran.width, selisihTinggi = acuan.height - ukuran.height;
+            if (selisihLebar >= 0 && selisihLebar <= 80) {
+                lebar = target.width - selisihLebar;
+            }
+            if (selisihTinggi >= 0 && selisihTinggi <= 80) {
+                tinggi = target.height - selisihTinggi;
+            }
+            lebar = Math.max(1, Math.min(lebar, target.width));
+            tinggi = Math.max(1, Math.min(tinggi, target.height));
+
+            boolean berubah = lebar != ukuran.width || tinggi != ukuran.height;
+            if (berubah) {
+                win.setSize(lebar, tinggi);
+                win.validate();
+            }
+            if (pindah || berubah || !acuan.equals(target) || (wadah != null && !batasLama.get(wadah).equals(wadah.getBounds()))) {
+                win.setLocationRelativeTo(tengah);
+            }
+        }
+
+        if (pindah && aktif instanceof JDialog && aktif.isVisible() && !dialogTersembunyi.contains(aktif)) {
+            aktif.toFront();
+        }
+
+        dialogPindahSmc = false;
+        ukuranPanelUtamaSmc = panel;
+    }
+
+    private long luasSmc(java.awt.Rectangle batas) {
+        return (long) batas.width * batas.height;
     }
 
     private void cekPeringatanPasswordSmc() {
