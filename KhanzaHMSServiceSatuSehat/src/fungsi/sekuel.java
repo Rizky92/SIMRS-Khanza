@@ -45,7 +45,6 @@ import javax.swing.JTextField;
 /*
 import uz.ncipro.calendar.JDateTimePicker;
 */
-import widget.DateTimePickerSMC;
 
 /**
  *
@@ -1051,7 +1050,8 @@ public final class sekuel {
         }
     }
 
-    public void cariIsi(String sql,DateTimePickerSMC dtp){
+    /*
+    public void cariIsi(String sql,JDateTimePicker dtp){
         try {
             ps=connect.prepareStatement(sql);
             try{
@@ -1080,6 +1080,7 @@ public final class sekuel {
             System.out.println("Notifikasi : "+e);
         }
     }
+    */
 
     public void cariIsi(String sql,JTextField txt){
         try {
