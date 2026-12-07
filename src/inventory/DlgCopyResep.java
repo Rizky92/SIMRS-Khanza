@@ -28,7 +28,8 @@ public class DlgCopyResep extends javax.swing.JDialog {
     private ResultSet rs,rs2,rs3;
     private String aktifkanparsial="no",norm="",kddokter="",kode_pj="",norawat="",status="",TAMPILKANCOPYRESEPDOKTERLAIN="no", kodeunit = "";
     private int jmlparsial=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form

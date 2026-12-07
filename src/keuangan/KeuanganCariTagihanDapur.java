@@ -39,7 +39,8 @@ public class KeuanganCariTagihanDapur extends javax.swing.JDialog {
     private String notagihan="",tanggal="",status="",petugas="",cari="";
     private double nilaitagihan=0,totaltagihan=0;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

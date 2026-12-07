@@ -26,7 +26,8 @@ public class DlgRL13KetersediaanTempatTidur extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int tersedia=0,terpakai=0,totaltersedia=0,totalterpakai=0;
 

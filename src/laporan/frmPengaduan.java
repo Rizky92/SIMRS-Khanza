@@ -53,7 +53,8 @@ public class frmPengaduan extends javax.swing.JFrame {
     private boolean aktif=false;
     private String nol_detik,detik,alarm="",nopengaduan="";
     private BackgroundMusic music;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /**
      * Creates new form frmPengaduan

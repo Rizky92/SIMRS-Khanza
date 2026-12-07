@@ -36,7 +36,8 @@ public class DlgDaruratStok extends javax.swing.JDialog {
     private ResultSet rs,rsstok;
     private double stok=0;
     private String aktifkanbatch="no";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /**

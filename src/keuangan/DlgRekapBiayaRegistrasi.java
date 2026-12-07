@@ -56,7 +56,8 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
     private double totalbiaya=0;
     private int i,baris=0,no=0,sesuai=0,x=0,y=0;
     private String carabayardicari="",diagnosa="",kddiangnosa="",pilihan="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

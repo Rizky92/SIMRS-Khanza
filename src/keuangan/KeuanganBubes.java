@@ -40,7 +40,8 @@ public class KeuanganBubes extends javax.swing.JDialog {
     private double saldoakhir = 0,saldoawal=0,tampawal=0,mk=0,md=0;
     private int bulanint=0;
     private String saldoakhirfix="",saldoawalfix="",bulanstring="",sql="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

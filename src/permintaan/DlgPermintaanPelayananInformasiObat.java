@@ -60,7 +60,8 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
     private BackgroundMusic music;
     private DlgCariPetugas petugas;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
 

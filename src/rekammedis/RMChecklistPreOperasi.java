@@ -60,7 +60,8 @@ public final class RMChecklistPreOperasi extends javax.swing.JDialog {
     private String finger="",finger2="";
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

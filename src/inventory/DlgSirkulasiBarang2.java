@@ -50,7 +50,8 @@ public class DlgSirkulasiBarang2 extends javax.swing.JDialog {
     private ResultSet rs,rs2;
     private String lokasi="",tglopname="";
     private String qrystok="",aktifkanbatch="no";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /**

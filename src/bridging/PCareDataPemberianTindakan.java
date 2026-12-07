@@ -46,7 +46,8 @@ public class PCareDataPemberianTindakan extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private int i,a;
     private PreparedStatement ps;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private ResultSet rs;
     private double ttljmdokter=0,ttljmperawat=0,ttlkso=0,ttljasasarana=0,ttlbhp=0,ttlmenejemen=0,ttlpendapatan=0;

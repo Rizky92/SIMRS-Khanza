@@ -57,7 +57,8 @@ public final class DlgPenyakit extends javax.swing.JDialog {
     private ResultSet rs,rs2;
     private double jumlah=0,x=0,i=0;
     private int z=0,j=0,mulai=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
      * @param parent

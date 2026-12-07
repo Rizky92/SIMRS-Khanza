@@ -54,7 +54,8 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
     private ResultSet rs;
     private String norawatibu="";
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

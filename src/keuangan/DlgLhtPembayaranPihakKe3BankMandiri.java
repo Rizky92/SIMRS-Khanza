@@ -51,7 +51,8 @@ public final class DlgLhtPembayaranPihakKe3BankMandiri extends javax.swing.JDial
     private javax.swing.JFileChooser jfc = new JFileChooser();
     private JsonNode root;
     private ObjectMapper mapper = new ObjectMapper();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

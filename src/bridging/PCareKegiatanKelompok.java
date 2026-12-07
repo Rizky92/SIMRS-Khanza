@@ -87,7 +87,8 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
     private ApiPcare api=new ApiPcare();
     private DlgPasien pasien=new DlgPasien(null,false);
     private double total=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
 

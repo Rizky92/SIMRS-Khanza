@@ -32,7 +32,8 @@ public class DlgHarianKlasifikasiPasienRanap extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private final Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private ResultSet rs;
     private int i=0,minimal=0,partial=0,total=0,jmlminimal,jmlpartial,jmltotal;

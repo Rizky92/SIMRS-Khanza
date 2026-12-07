@@ -42,7 +42,8 @@ public class DlgRBObatPoli extends javax.swing.JDialog {
     private PreparedStatement pspoli,psdokter,psobat;
     private ResultSet rspoli,rsdokter,rsobat;
     private int i=0,a=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double jmlbiaya=0,ttlbiaya=0,jmlembalase=0,ttlembalase=0,jmltuslah=0,ttltuslah=0,jmltotal=0,ttltotal=0;
 

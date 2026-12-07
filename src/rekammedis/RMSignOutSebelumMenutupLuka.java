@@ -59,7 +59,8 @@ public final class RMSignOutSebelumMenutupLuka extends javax.swing.JDialog {
     private DlgCariDokter dokter;
     private String finger="",finger2="",finger3="";
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

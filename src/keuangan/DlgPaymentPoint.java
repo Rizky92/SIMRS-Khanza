@@ -51,7 +51,8 @@ public final class DlgPaymentPoint extends javax.swing.JDialog {
     private double all=0,pagi=0,siang=0,sore=0,malam=0;
     private int i;
     private String tanggal2="",nonota="",petugas="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

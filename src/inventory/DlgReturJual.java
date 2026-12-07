@@ -48,7 +48,8 @@ public class DlgReturJual extends javax.swing.JDialog {
     private String formvalid="";
     private String aktifkanbatch="no",norawat="";
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

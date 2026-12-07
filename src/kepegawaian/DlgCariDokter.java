@@ -49,7 +49,8 @@ public final class DlgCariDokter extends javax.swing.JDialog {
     private final validasi Valid = new validasi();
     private final ObjectMapper mapper = new ObjectMapper();
     private String noRawat = "";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /**

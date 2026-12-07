@@ -54,7 +54,8 @@ public class DapurHibah extends javax.swing.JDialog {
     private JsonNode response;
     private FileReader myObj;
     private riwayatdapur Trackbarang=new riwayatdapur();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

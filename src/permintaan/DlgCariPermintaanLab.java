@@ -77,7 +77,8 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
     private BackgroundMusic music;
     private Date now;
     private boolean aktif=false,semua, VALIDASIULANGHASILPERMINTAANLABPK = koneksiDB.VALIDASIULANGHASILPERMINTAAN("labpk");
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private ApiLICA lica=new ApiLICA();
     private ApiSOFTMEDIX softmedix=new ApiSOFTMEDIX();

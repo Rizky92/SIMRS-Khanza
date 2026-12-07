@@ -49,7 +49,8 @@ public final class DlgPembayaranPerAKunBayar extends javax.swing.JDialog {
     private String status="",tanggal2="",nopemasukanlain="",nonota="",petugas="",norawatjalan="",norawatinap="",notajual="",nodeposit="",notakesling="";
     private String[] akunbayar;
     private double[] totalbayar;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

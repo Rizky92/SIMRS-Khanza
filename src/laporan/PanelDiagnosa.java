@@ -45,7 +45,8 @@ public class PanelDiagnosa extends widget.panelisi {
     private boolean[] pilih;
     private boolean GUNAKANDIAGNOSAEKLAIM = koneksiDB.GUNAKANDIAGNOSAEKLAIM();
     public String norawat="",status="",norm="",tanggal1="",tanggal2="",keyword="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /**
      * Creates new form panelDiagnosa

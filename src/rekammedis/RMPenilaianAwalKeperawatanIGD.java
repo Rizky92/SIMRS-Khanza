@@ -60,7 +60,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private DlgCariPetugas petugas;
     private MasterMasalahKeperawatanIGD masalahkeperawatan;
     private MasterRencanaKeperawatanIGD rencanakeperawatan;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean[] pilih;
     private String[] kode,masalah;

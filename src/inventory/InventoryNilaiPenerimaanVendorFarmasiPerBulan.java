@@ -42,7 +42,8 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                   desember=0,totaldesember=0;
     private int i=0;
     private String nip="",kodeindustri="",kodejenis="",kodebarang="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

@@ -85,6 +85,7 @@ public class koneksiDB {
             dataSource.setPassword(EnkripsiAES.decrypt(prop.getProperty("PAS")));
             // dataSource.setCachePreparedStatements(true);
             dataSource.setUseCompression(true);
+            dataSource.setStatementInterceptors(PelacakQuerySMC.class.getName());
         }
     }
 

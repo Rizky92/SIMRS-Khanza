@@ -58,7 +58,8 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
     private String TANGGALMUNDUR="yes";
     private DlgCariPetugas petugas;
     private DlgCariDokter dokter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
     /** Creates new form DlgRujuk

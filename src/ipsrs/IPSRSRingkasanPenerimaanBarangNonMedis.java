@@ -39,7 +39,8 @@ public class IPSRSRingkasanPenerimaanBarangNonMedis extends javax.swing.JDialog 
     private PreparedStatement ps;
     private ResultSet rs;
     private double tagihan=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String order="order by ipsrsbarang.nama_brng";
     private int i;

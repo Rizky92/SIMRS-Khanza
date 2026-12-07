@@ -59,7 +59,8 @@ public final class DlgHarian extends javax.swing.JDialog {
     private String masuk="",pulang="",pilih="";
     private String[] id;
     private String[] tgl;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     int no=0,i=0,toleransi=0,terlambat1=0,terlambat2=0;

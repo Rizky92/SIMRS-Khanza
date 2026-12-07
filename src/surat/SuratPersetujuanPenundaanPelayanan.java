@@ -57,7 +57,8 @@ public final class SuratPersetujuanPenundaanPelayanan extends javax.swing.JDialo
     private int i=0;
     private DlgCariPetugas petugas;
     private DlgCariDokter dokter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String finger="",lokasifile="";

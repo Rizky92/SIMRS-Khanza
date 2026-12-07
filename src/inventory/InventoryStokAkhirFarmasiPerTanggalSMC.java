@@ -54,7 +54,7 @@ public class InventoryStokAkhirFarmasiPerTanggalSMC extends javax.swing.JDialog 
     private Date date = null;
     private StringBuilder htmlContent;
     private int i = 0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /**

@@ -43,7 +43,8 @@ public class DapurPermintaan extends javax.swing.JDialog {
     private int jml=0,i=0,row=0,index=0;
     private String[] jumlah,kodebarang,namabarang,satuan,jenis,keterangan;
     private WarnaTable2 warna=new WarnaTable2();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean sukses=true;
     private File file;

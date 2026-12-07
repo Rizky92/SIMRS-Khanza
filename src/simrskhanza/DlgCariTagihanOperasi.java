@@ -51,7 +51,8 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
     private DlgCariDokter dokter;
     private DlgCariPasien member;
     private ResultSet rs,rs2;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean sukses=true;
     private double ttljmdokter=0,ttljmpetugas=0,ttlpendapatan=0,ttlbhp=0;

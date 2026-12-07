@@ -58,7 +58,8 @@ public final class InventarisPemeliharaan extends javax.swing.JDialog {
     private DlgCariPetugas petugas;
     private boolean semua;
     private double total;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgJnsPerawatan

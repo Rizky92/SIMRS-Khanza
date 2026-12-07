@@ -57,7 +57,8 @@ public final class SuratPulangAtasPermintaanSendiri extends javax.swing.JDialog 
     private ResultSet rs;
     private int i=0;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private Date lahir;
     private LocalDate today=LocalDate.now();

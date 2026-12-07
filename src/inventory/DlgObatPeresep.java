@@ -44,7 +44,8 @@ public class DlgObatPeresep extends javax.swing.JDialog {
     private DlgCariCaraBayar carabayar;
     private DlgCariPoli poli;
     private String  No="",Kode="",Nama="",Jml="",Satuan="",Harga="",Subtotal="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

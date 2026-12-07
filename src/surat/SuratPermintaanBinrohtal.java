@@ -57,7 +57,8 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
     private DlgCariBangsal kamar;
     private StringBuilder htmlContent;
     private String finger="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     public SuratPermintaanBinrohtal(java.awt.Frame parent, boolean modal) {

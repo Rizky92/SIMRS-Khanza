@@ -29,7 +29,8 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
     private ResultSet rs;
     private String[] kodecari,kodebayar;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int kolom=0,jumlahcari=0,jumlahcarabayar=0,total=0,i=0;
 

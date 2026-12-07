@@ -38,7 +38,8 @@ public class KeuanganJasaTindakan extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double subjasasarana=0,subjasamedis=0,subjasamenejemen=0,subbhp=0,subtotal=0,
                    ttljasasarana=0,ttljasamedis=0,ttljasamenejemen=0,ttlbhp=0,ttltotal=0,

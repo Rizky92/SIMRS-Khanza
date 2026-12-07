@@ -59,7 +59,8 @@ public final class UTDDonor extends javax.swing.JDialog {
     private ResultSet rs,rs2,rstranfusi;
     private Connection koneksi=koneksiDB.condb();
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int jml=0,i=0,row=0,index=0;
     private String[] kodebarang,namabarang,jumlah,satuan,stokasal,hbeli,total;

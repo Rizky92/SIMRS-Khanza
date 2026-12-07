@@ -71,7 +71,8 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
     private JsonNode nameNode;
     private JsonNode response;
     private String requestJson="",user="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar

@@ -44,7 +44,8 @@ public final class DlgCariDataKonversi extends javax.swing.JDialog {
     private sekuel Sequel=new sekuel();
     private PreparedStatement ps;
     private ResultSet rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
      *@param parent

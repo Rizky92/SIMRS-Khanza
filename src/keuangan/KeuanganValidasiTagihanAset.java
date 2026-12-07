@@ -47,7 +47,8 @@ public final class KeuanganValidasiTagihanAset extends javax.swing.JDialog {
     private int i;
     private double sisahutang=0,bayar=0;
     private String carisuplier="",cari="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

@@ -41,7 +41,8 @@ import javax.swing.text.html.StyleSheet;
 public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private final Connection koneksi=koneksiDB.condb();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;

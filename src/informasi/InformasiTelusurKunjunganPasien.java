@@ -46,7 +46,8 @@ public final class InformasiTelusurKunjunganPasien extends javax.swing.JDialog {
     private ResultSet rs,rs2;
     private int i;
     private String kddpjp="",dpjp="",kdpenyakit="",namapenyakit="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar

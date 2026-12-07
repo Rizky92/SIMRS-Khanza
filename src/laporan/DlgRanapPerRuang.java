@@ -53,7 +53,8 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0,jmlpasien=0,ttljmlpasien=0,jmlhari=0,ttljmlhari=0;
     /** Creates new form DlgLhtBiaya

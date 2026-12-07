@@ -42,7 +42,8 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
     private int i=0;
     private File file;
     private FileWriter fileWriter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

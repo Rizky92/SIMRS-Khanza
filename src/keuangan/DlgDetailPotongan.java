@@ -35,7 +35,8 @@ public class DlgDetailPotongan extends javax.swing.JDialog {
     private int i=0,a=0;
     private double jumlah;
     private String jml="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

@@ -57,7 +57,8 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
     private int i=0,pilihan=0;
     private DlgCariPetugas petugas;
     private DlgCariDokter dokter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String finger="",finger2="";
     private StringBuilder htmlContent;

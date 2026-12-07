@@ -50,7 +50,8 @@ public final class TokoPenjualanHarian extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private double ttlppn,ttlongkir,ttlbayar;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

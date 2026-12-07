@@ -58,7 +58,8 @@ public final class PCRAICRAPengkajianRisikoPraKonstruksi extends javax.swing.JDi
     private PreparedStatement ps,pscari;
     private ResultSet rs,rscari;
     private int i=0,jml=0,index=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String finger="";

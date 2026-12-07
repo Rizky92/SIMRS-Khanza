@@ -64,7 +64,8 @@ public final class KeuanganRingkasanTindakan extends javax.swing.JDialog {
             biaya_dokter_umum=0;
     private DateFormat format=new SimpleDateFormat("yyyy-MM-dd");
     private int item=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

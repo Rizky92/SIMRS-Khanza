@@ -39,7 +39,8 @@ public class IPSRSRingkasanReturBeliBarangNonMedis extends javax.swing.JDialog {
     private ResultSet rs;
     private int i;
     private double tagihan=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String carifaktur,carisuplier,caripetugas,carijenis,caribarang;
     private String order="order by ipsrsbarang.nama_brng";

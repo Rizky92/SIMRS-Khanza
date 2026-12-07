@@ -41,7 +41,8 @@ public class InventoryRingkasanReturJualBarangMedis extends javax.swing.JDialog 
     private String tanggal="",noret="",ptg="",sat="",bar="",nonot="";
     private String order="order by databarang.nama_brng";
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

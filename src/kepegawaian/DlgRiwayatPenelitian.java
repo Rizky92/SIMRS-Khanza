@@ -59,7 +59,8 @@ import javax.swing.event.DocumentEvent;
 public class DlgRiwayatPenelitian extends javax.swing.JDialog {
     private final JFXPanel jfxPanel = new JFXPanel();
     private WebEngine engine;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     private final JLabel lblStatus = new JLabel();

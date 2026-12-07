@@ -50,7 +50,8 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
             bagian_rs=0,biaya_omloop=0,biaya_omloop2=0,biaya_omloop3=0,
             biaya_omloop4=0,biaya_omloop5=0,biayasarpras=0,biaya_dokter_pjanak=0,
             biaya_dokter_umum=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

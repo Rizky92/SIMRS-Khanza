@@ -47,7 +47,8 @@ public class DlgRBJmParamedis extends javax.swing.JDialog {
             rsbiayaasisten_operator2,rsbiayaasisten_operator3,rsperiksaradiologi,rsbiayainstrumen,rsbiayaperawaat_resusitas,
             rsbiayaasisten_anestesi,rsbiayaasisten_anestesi2,rsbiayabidan,rsbiayabidan2,rsbiayabidan3,rsbiayaperawat_luar,
             rsdetaillab,rsomloop,rsomloop2,rsomloop3,rsomloop4,rsomloop5;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

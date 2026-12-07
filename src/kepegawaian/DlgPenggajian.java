@@ -58,7 +58,8 @@ public class DlgPenggajian extends javax.swing.JDialog {
     // private final JProgressBar progressBar = new JProgressBar();
     private final Properties prop = new Properties();
     private final validasi Valid=new validasi();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     public DlgPenggajian(java.awt.Frame parent, boolean modal) {

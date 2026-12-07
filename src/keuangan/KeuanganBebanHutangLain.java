@@ -70,7 +70,8 @@ public final class KeuanganBebanHutangLain extends javax.swing.JDialog {
     private FileReader myObj;
     private DlgCariPetugas petugas;
     private double total=0,sisahutang=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgPenyakit

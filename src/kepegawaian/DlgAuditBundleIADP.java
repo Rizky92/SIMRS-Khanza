@@ -52,7 +52,8 @@ public final class DlgAuditBundleIADP extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double handhygiene=0,apd=0,skin_antiseptik=0,lokasi_iv=0,perawatan_rutin=0,pembagi=0,
                    nahandhygiene=0,naapd=0,naskin_antiseptik=0,nalokasi_iv=0,naperawatan_rutin=0,

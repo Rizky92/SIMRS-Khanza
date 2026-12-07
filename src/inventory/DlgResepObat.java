@@ -73,7 +73,8 @@ public final class DlgResepObat extends javax.swing.JDialog {
     private int i=0,getno=0;
     private DateFormat format=new SimpleDateFormat("yyyy-MM-dd");
     private String TANGGALMUNDUR="yes",norawat="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private final DlgKirimWA kirimWA = new DlgKirimWA(null, false);
 

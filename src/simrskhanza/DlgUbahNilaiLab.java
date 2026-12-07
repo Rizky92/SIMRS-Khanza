@@ -62,7 +62,8 @@ public final class DlgUbahNilaiLab extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private String tanggal="",jam="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private ApiBIOSYS biosys = new ApiBIOSYS();
     private String vendorlis = "";

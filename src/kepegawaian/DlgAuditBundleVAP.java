@@ -51,7 +51,8 @@ public final class DlgAuditBundleVAP extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double posisi_kepala=0,pengkajian_setiap_hari=0,hand_hygiene=0,oral_hygiene=0,suction_manajemen_sekresi=0,profilaksis_peptic_ulcer=0,dvt_profiklasisi=0,penggunaan_apd_sesuai=0,pembagi=0,
                    naposisi_kepala=0,napengkajian_setiap_hari=0,nahand_hygiene=0,naoral_hygiene=0,nasuction_manajemen_sekresi=0,naprofilaksis_peptic_ulcer=0,nadvt_profiklasisi=0,napenggunaan_apd_sesuai=0,

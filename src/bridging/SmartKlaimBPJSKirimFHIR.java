@@ -69,7 +69,8 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
     private JsonNode response;
     private JsonNode nameNode;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private RMRiwayatPerawatan resume;
 

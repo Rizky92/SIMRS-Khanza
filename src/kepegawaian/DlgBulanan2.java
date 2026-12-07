@@ -52,7 +52,8 @@ public final class DlgBulanan2 extends javax.swing.JDialog {
     private String say="";
     private int i=0;
     private String pilih="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgBangsal
      * @param parent

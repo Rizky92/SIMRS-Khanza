@@ -39,7 +39,8 @@ public class DlgRBKSO extends javax.swing.JDialog {
             psranapdrpr,psranapdr,psdetaillab,psperiksaradiologi;
     private ResultSet rs,rsralanpr,rsralandrpr,rsralandr,rsperiksalab,rsranappr,rsranapdrpr,
             rsranapdr,rsdetaillab,rsperiksaradiologi;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

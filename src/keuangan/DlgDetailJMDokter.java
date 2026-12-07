@@ -54,7 +54,8 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
     private String jml="",biaya="",jm="",uangrs="",bhp="",tarif="",tanggal="",kamar="",penjab="",norm="",pasien="",pilihancarabayar="",norawatbayi="";
     private boolean kelas=false,ranapgabung=false;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

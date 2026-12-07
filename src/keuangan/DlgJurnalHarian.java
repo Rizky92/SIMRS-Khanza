@@ -27,7 +27,6 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
-import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -40,7 +39,9 @@ public class DlgJurnalHarian extends javax.swing.JDialog {
     private ResultSet rs;
     private PreparedStatement ps;
     private String tanggal1="",tanggal2="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
+    private final fungsi.PembatalQuerySMC pembatalSmc = new fungsi.PembatalQuerySMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi
@@ -828,7 +829,7 @@ public class DlgJurnalHarian extends javax.swing.JDialog {
             ttlkredit = 0;
             debet.setText("0");
             kredit.setText("0");
-            new SwingWorker<Void, Object[]>() {
+            new fungsi.SwingWorkerSMC<Void, Object[]>(pembatalSmc) {
                 final String tgl1 = Valid.getTglSmc(TglJurnal1);
                 final String tgl2 = Valid.getTglSmc(TglJurnal2);
                 final String nojurnal = NoJur.getText().trim();
@@ -837,7 +838,7 @@ public class DlgJurnalHarian extends javax.swing.JDialog {
                 final String cari = TCari.getText().trim();
 
                 @Override
-                protected Void doInBackground() throws Exception {
+                protected Void kerjakan() throws Exception {
                     try (PreparedStatement ps = koneksi.prepareStatement(
                         "select j.no_jurnal, j.no_bukti, j.tgl_jurnal, j.keterangan, dj.kd_rek, dj.debet, dj.kredit, r.nm_rek, j.jam_jurnal from jurnal j join " +
                         "detailjurnal dj on j.no_jurnal = dj.no_jurnal join rekening r on dj.kd_rek = r.kd_rek where j.tgl_jurnal between ? and ? " +
@@ -961,6 +962,7 @@ public class DlgJurnalHarian extends javax.swing.JDialog {
 
     @Override
     public void dispose() {
+        pembatalSmc.batalkan();
         executor.shutdownNow();
         super.dispose();
     }

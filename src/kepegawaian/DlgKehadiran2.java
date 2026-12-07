@@ -58,7 +58,8 @@ public class DlgKehadiran2 extends javax.swing.JDialog {
                    sqlps2="select rekap_presensi.shift from rekap_presensi where rekap_presensi.id=? and  rekap_presensi.jam_datang like ? ";
     private Date date = null;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgJadwal

@@ -56,7 +56,8 @@ public final class LabKeslingVerifikasiPengujianSampel extends javax.swing.JDial
     private JsonNode response;
     private FileReader myObj;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     public boolean berhasil=false;
 

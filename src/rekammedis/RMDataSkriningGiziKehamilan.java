@@ -63,7 +63,8 @@ public final class RMDataSkriningGiziKehamilan extends javax.swing.JDialog {
     private DlgCariPetugas petugas;
     private String finger="";
     private String TANGGALMUNDUR="yes";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

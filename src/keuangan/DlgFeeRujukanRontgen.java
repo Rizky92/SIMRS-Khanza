@@ -38,7 +38,8 @@ public class DlgFeeRujukanRontgen extends javax.swing.JDialog {
     private PreparedStatement pstanggal,psradiologi,psusg;
     private ResultSet rstanggal,rsradiologi,rsusg;
     private String sfeeradiologi="",sfeeusg="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

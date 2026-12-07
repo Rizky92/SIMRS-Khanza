@@ -48,7 +48,8 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
             hargadasar=Sequel.cariIsi("select set_harga_obat.hargadasar from set_harga_obat"),
             pakaippn=Sequel.cariIsi("select set_harga_obat.ppn from set_harga_obat");
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

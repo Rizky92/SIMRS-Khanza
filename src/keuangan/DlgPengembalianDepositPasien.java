@@ -51,7 +51,8 @@ public final class DlgPengembalianDepositPasien extends javax.swing.JDialog {
     private int i;
     private String petugas="";
     private double all=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

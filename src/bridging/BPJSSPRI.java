@@ -70,7 +70,8 @@ public class BPJSSPRI extends javax.swing.JDialog {
     private JsonNode response;
     private String link="",requestJson="",URL="",user="",utc="";
     private ApiBPJS api=new ApiBPJS();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgPemberianInfus

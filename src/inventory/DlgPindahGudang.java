@@ -58,7 +58,8 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
     private double nilaitotal=0;
     private String aktifkanbatch="no",DEPOAKTIFOBAT="";
     private boolean sukses=false;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
      * @param parent

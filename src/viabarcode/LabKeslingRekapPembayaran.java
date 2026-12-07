@@ -44,7 +44,8 @@ public class LabKeslingRekapPembayaran extends javax.swing.JDialog {
     private boolean berhasil=false;
     private String Suspen_Piutang_Pelayanan_Lab_Kesling;
     private Jurnal jur=new Jurnal();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

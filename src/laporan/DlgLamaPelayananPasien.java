@@ -31,7 +31,8 @@ public class DlgLamaPelayananPasien extends javax.swing.JDialog {
     private String resepdikirim="",resepdivalidasi="",dilayanipoli="";
     private StringBuilder htmlContent;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double ttlJRsdSB=0,ttlJRsdBP=0,JRsdDP=0,ttlJRsdDP=0,JRsdRDk=0,ttlJRsdRDk=0,JRsdRDv=0,ttlJRsdRDv=0,ttlJRsdTB=0,ttlSBsdBP=0,ttlSBsdDP=0,SBsdDP=0,ttlSBsdRDk=0,SBsdRDk=0,
             ttlSBsdRDv=0,SBsdRDv=0,ttlSBsdTB=0,BPsdDP=0,ttlBPsdDP=0,BPsdRDk=0,ttlBPsdRDk=0,BPsdRDv=0,ttlBPsdRDv=0,ttlBPsdTB=0,DPsdRDk=0,ttlDPsdRDk=0,DPsdRDv=0,ttlDPsdRDv=0,

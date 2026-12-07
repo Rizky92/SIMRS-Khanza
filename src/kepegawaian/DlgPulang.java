@@ -45,7 +45,8 @@ public final class DlgPulang extends javax.swing.JDialog {
     private ResultSet rs;
     private String say=" rekap_presensi.jam_datang like '%"+Sequel.cariString("select current_date()")+"%' and rekap_presensi.durasi!='' ";
     private String[] primary;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgBangsal

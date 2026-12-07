@@ -65,7 +65,8 @@ public final class DlgRekeningTahun extends javax.swing.JDialog {
     private DecimalFormat dfNominalSmc = new DecimalFormat("#,##0.##");
     private double md = 0,mk = 0,saldoakhir=0;
     private String asalform="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private DlgRekening rekening;
     /** Creates new form DlgPenyakit
