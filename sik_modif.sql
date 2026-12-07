@@ -46,6 +46,10 @@ CREATE TABLE IF NOT EXISTS `antripintu_smc`  (
 
 ALTER TABLE `asuhan_gizi` ADD COLUMN IF NOT EXISTS `alergi_ayam` enum('Ya','Tidak') NULL DEFAULT NULL AFTER `nip`;
 
+ALTER TABLE `asuhan_gizi` DROP FOREIGN KEY IF EXISTS `asuhan_gizi_ibfk_2`;
+
+ALTER TABLE `asuhan_gizi` ADD CONSTRAINT `asuhan_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `bayar_piutang` MODIFY COLUMN IF EXISTS `no_rawat` varchar(40) NOT NULL AFTER `catatan`;
 
 ALTER TABLE `billing` DROP INDEX IF EXISTS `noindex`;
@@ -53,6 +57,10 @@ ALTER TABLE `billing` DROP INDEX IF EXISTS `noindex`;
 ALTER TABLE `booking_operasi` ADD COLUMN IF NOT EXISTS `catatan` varchar(500) NULL DEFAULT NULL AFTER `kd_ruang_ok`;
 
 ALTER TABLE `booking_operasi` ADD INDEX IF NOT EXISTS `booking_operasi_catatan_IDX`(`catatan`) USING BTREE;
+
+ALTER TABLE `booking_operasi` DROP FOREIGN KEY IF EXISTS `booking_operasi_ibfk_3`;
+
+ALTER TABLE `booking_operasi` ADD CONSTRAINT `booking_operasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `booking_registrasi` ADD COLUMN IF NOT EXISTS `no_rawat` varchar(17) NULL DEFAULT NULL AFTER `status`;
 
@@ -65,6 +73,10 @@ ALTER TABLE `booking_registrasi` ADD INDEX IF NOT EXISTS `tanggal_booking`(`tang
 ALTER TABLE `booking_registrasi` ADD INDEX IF NOT EXISTS `tanggal_periksa`(`tanggal_periksa`) USING BTREE;
 
 ALTER TABLE `booking_registrasi` ADD INDEX IF NOT EXISTS `no_rawat`(`no_rawat`) USING BTREE;
+
+ALTER TABLE `booking_registrasi` DROP FOREIGN KEY IF EXISTS `booking_registrasi_ibfk_1`;
+
+ALTER TABLE `booking_registrasi` ADD CONSTRAINT `booking_registrasi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `bridging_apotek_bpjs`  (
   `no_sjp` varchar(40) NOT NULL,
@@ -140,6 +152,26 @@ CREATE TABLE IF NOT EXISTS `bridging_sep_manual`  (
   PRIMARY KEY (`no_sep`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
+ALTER TABLE `catatan_adime_gizi` DROP FOREIGN KEY IF EXISTS `catatan_adime_gizi_ibfk_2`;
+
+ALTER TABLE `catatan_adime_gizi` ADD CONSTRAINT `catatan_adime_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_anestesi_sedasi_ibfk_2`;
+
+ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_anestesi_sedasi_ibfk_3`;
+
+ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip_perawat_anestesi`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_anestesi_sedasi_ibfk_4`;
+
+ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_anestesi_sedasi_ibfk_5`;
+
+ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ttl_input` varchar(10) NULL DEFAULT '0' AFTER `nip`;
 
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ufg` varchar(10) NULL DEFAULT '0' AFTER `ttl_input`;
@@ -147,6 +179,26 @@ ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ufg` varchar(
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ttl_output` varchar(10) NULL DEFAULT '0' AFTER `ufg`;
 
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `balance` varchar(10) NULL DEFAULT '0' AFTER `ttl_output`;
+
+ALTER TABLE `catatan_cairan_hemodialisa` DROP FOREIGN KEY IF EXISTS `catatan_cairan_hemodialisa_ibfk_2`;
+
+ALTER TABLE `catatan_cairan_hemodialisa` ADD CONSTRAINT `catatan_cairan_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_cek_gds` DROP FOREIGN KEY IF EXISTS `catatan_cek_gds_ibfk_2`;
+
+ALTER TABLE `catatan_cek_gds` ADD CONSTRAINT `catatan_cek_gds_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_infus_ralan` DROP FOREIGN KEY IF EXISTS `catatan_infus_ralan_ibfk_2`;
+
+ALTER TABLE `catatan_infus_ralan` ADD CONSTRAINT `catatan_infus_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_keperawatan_ralan` DROP FOREIGN KEY IF EXISTS `catatan_keperawatan_ralan_ibfk_2`;
+
+ALTER TABLE `catatan_keperawatan_ralan` ADD CONSTRAINT `catatan_keperawatan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `catatan_keperawatan_ranap_ibfk_2`;
+
+ALTER TABLE `catatan_keperawatan_ranap` ADD CONSTRAINT `catatan_keperawatan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `catatan_keseimbangan_cairan` MODIFY COLUMN IF EXISTS `infus` double NOT NULL DEFAULT 0 AFTER `jam_rawat`;
 
@@ -164,9 +216,157 @@ ALTER TABLE `catatan_keseimbangan_cairan` MODIFY COLUMN IF EXISTS `iwl` double N
 
 ALTER TABLE `catatan_keseimbangan_cairan` MODIFY COLUMN IF EXISTS `keseimbangan` double NOT NULL DEFAULT 0 AFTER `iwl`;
 
+ALTER TABLE `catatan_keseimbangan_cairan` DROP FOREIGN KEY IF EXISTS `catatan_keseimbangan_cairan_ibfk_2`;
+
+ALTER TABLE `catatan_keseimbangan_cairan` ADD CONSTRAINT `catatan_keseimbangan_cairan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_bayi` DROP FOREIGN KEY IF EXISTS `catatan_observasi_bayi_ibfk_1`;
+
+ALTER TABLE `catatan_observasi_bayi` ADD CONSTRAINT `catatan_observasi_bayi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_chbp` DROP FOREIGN KEY IF EXISTS `catatan_observasi_chbp_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_chbp` ADD CONSTRAINT `catatan_observasi_chbp_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `catatan_observasi_hemodialisa` ADD COLUMN IF NOT EXISTS `rr` varchar(10) NULL DEFAULT NULL AFTER `nip`;
 
 ALTER TABLE `catatan_observasi_hemodialisa` ADD COLUMN IF NOT EXISTS `ufv` varchar(10) NULL DEFAULT NULL AFTER `rr`;
+
+ALTER TABLE `catatan_observasi_hemodialisa` DROP FOREIGN KEY IF EXISTS `catatan_observasi_hemodialisa_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_hemodialisa` ADD CONSTRAINT `catatan_observasi_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_igd` DROP FOREIGN KEY IF EXISTS `catatan_observasi_igd_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_igd` ADD CONSTRAINT `catatan_observasi_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_induksi_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_observasi_induksi_persalinan_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_induksi_persalinan` ADD CONSTRAINT `catatan_observasi_induksi_persalinan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ranap` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_ranap` ADD CONSTRAINT `catatan_observasi_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ranap_kebidanan` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_kebidanan_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_ranap_kebidanan` ADD CONSTRAINT `catatan_observasi_ranap_kebidanan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ranap_postpartum` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_postpartum_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_ranap_postpartum` ADD CONSTRAINT `catatan_observasi_ranap_postpartum_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_restrain_nonfarma` DROP FOREIGN KEY IF EXISTS `catatan_observasi_restrain_nonfarma_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_restrain_nonfarma` ADD CONSTRAINT `catatan_observasi_restrain_nonfarma_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ruang_ok` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ruang_ok_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_ruang_ok` ADD CONSTRAINT `catatan_observasi_ruang_ok_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ventilator` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ventilator_ibfk_2`;
+
+ALTER TABLE `catatan_observasi_ventilator` ADD CONSTRAINT `catatan_observasi_ventilator_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_pengkajian_paska_operasi` DROP FOREIGN KEY IF EXISTS `catatan_pengkajian_paska_operasi_ibfk_2`;
+
+ALTER TABLE `catatan_pengkajian_paska_operasi` ADD CONSTRAINT `catatan_pengkajian_paska_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_perawatan` DROP FOREIGN KEY IF EXISTS `catatan_perawatan_ibfk_2`;
+
+ALTER TABLE `catatan_perawatan` ADD CONSTRAINT `catatan_perawatan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_persalinan_ibfk_2`;
+
+ALTER TABLE `catatan_persalinan` ADD CONSTRAINT `catatan_persalinan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_persalinan_ibfk_3`;
+
+ALTER TABLE `catatan_persalinan` ADD CONSTRAINT `catatan_persalinan_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kesiapan_anestesi` DROP FOREIGN KEY IF EXISTS `checklist_kesiapan_anestesi_ibfk_1`;
+
+ALTER TABLE `checklist_kesiapan_anestesi` ADD CONSTRAINT `checklist_kesiapan_anestesi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kesiapan_anestesi` DROP FOREIGN KEY IF EXISTS `checklist_kesiapan_anestesi_ibfk_2`;
+
+ALTER TABLE `checklist_kesiapan_anestesi` ADD CONSTRAINT `checklist_kesiapan_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_hcu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_hcu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_keluar_hcu` ADD CONSTRAINT `checklist_kriteria_keluar_hcu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_icu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_icu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_keluar_icu` ADD CONSTRAINT `checklist_kriteria_keluar_icu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_isolasi` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_isolasi_ibfk_2`;
+
+ALTER TABLE `checklist_kriteria_keluar_isolasi` ADD CONSTRAINT `checklist_kriteria_keluar_isolasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_nicu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_nicu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_keluar_nicu` ADD CONSTRAINT `checklist_kriteria_keluar_nicu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_picu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_picu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_keluar_picu` ADD CONSTRAINT `checklist_kriteria_keluar_picu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_hcu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_hcu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_masuk_hcu` ADD CONSTRAINT `checklist_kriteria_masuk_hcu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_icu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_icu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_masuk_icu` ADD CONSTRAINT `checklist_kriteria_masuk_icu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_isolasi` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_isolasi_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_masuk_isolasi` ADD CONSTRAINT `checklist_kriteria_masuk_isolasi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_nicu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_nicu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_masuk_nicu` ADD CONSTRAINT `checklist_kriteria_masuk_nicu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_picu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_picu_ibfk_1`;
+
+ALTER TABLE `checklist_kriteria_masuk_picu` ADD CONSTRAINT `checklist_kriteria_masuk_picu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pemberian_fibrinolitik` DROP FOREIGN KEY IF EXISTS `checklist_pemberian_fibrinolitik_ibfk_2`;
+
+ALTER TABLE `checklist_pemberian_fibrinolitik` ADD CONSTRAINT `checklist_pemberian_fibrinolitik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_operasi_ibfk_2`;
+
+ALTER TABLE `checklist_post_operasi` ADD CONSTRAINT `checklist_post_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_operasi_ibfk_3`;
+
+ALTER TABLE `checklist_post_operasi` ADD CONSTRAINT `checklist_post_operasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip_perawat_anestesi`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_operasi_ibfk_4`;
+
+ALTER TABLE `checklist_post_operasi` ADD CONSTRAINT `checklist_post_operasi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_operasi_ibfk_5`;
+
+ALTER TABLE `checklist_post_operasi` ADD CONSTRAINT `checklist_post_operasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_2`;
+
+ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_petugas_ruangan`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_3`;
+
+ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_4`;
+
+ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_5`;
+
+ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `dapurdetailpengeluaran` ADD PRIMARY KEY IF NOT EXISTS (`no_keluar`, `kode_brng`) USING BTREE;
 
@@ -189,6 +389,14 @@ ALTER TABLE `dapursuplier` MODIFY COLUMN IF EXISTS `kota` varchar(50) NULL DEFAU
 ALTER TABLE `dapursuplier` MODIFY COLUMN IF EXISTS `no_telp` varchar(20) NULL DEFAULT NULL AFTER `kota`;
 
 ALTER TABLE `dapursuplier` MODIFY COLUMN IF EXISTS `nama_bank` varchar(50) NULL DEFAULT NULL AFTER `no_telp`;
+
+ALTER TABLE `data_triase_igdprimer` DROP FOREIGN KEY IF EXISTS `data_triase_igdprimer_ibfk_2`;
+
+ALTER TABLE `data_triase_igdprimer` ADD CONSTRAINT `data_triase_igdprimer_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `data_triase_igdsekunder` DROP FOREIGN KEY IF EXISTS `data_triase_igdsekunder_ibfk_1`;
+
+ALTER TABLE `data_triase_igdsekunder` ADD CONSTRAINT `data_triase_igdsekunder_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `datasuplier` MODIFY COLUMN IF EXISTS `alamat` varchar(100) NULL DEFAULT NULL AFTER `nama_suplier`;
 
@@ -242,6 +450,10 @@ ALTER TABLE `detail_piutang_pasien` ADD INDEX IF NOT EXISTS `detail_piutang_pasi
 
 ALTER TABLE `detailjurnal` ADD INDEX IF NOT EXISTS `detailjurnal_no_jurnal_kd_rek_idx`(`no_jurnal`, `kd_rek`) USING BTREE;
 
+ALTER TABLE `deteksi_dini_corona` DROP FOREIGN KEY IF EXISTS `deteksi_dini_corona_ibfk_2`;
+
+ALTER TABLE `deteksi_dini_corona` ADD CONSTRAINT `deteksi_dini_corona_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `dokter` MODIFY COLUMN IF EXISTS `nm_dokter` varchar(80) NULL DEFAULT NULL AFTER `kd_dokter`;
 
 ALTER TABLE `dokter` MODIFY COLUMN IF EXISTS `almt_tgl` varchar(100) NULL DEFAULT NULL AFTER `agama`;
@@ -253,7 +465,103 @@ CREATE TABLE IF NOT EXISTS `dokter_ttdbasah`  (
   CONSTRAINT `dokter_ttdbasah_ibfk_1` FOREIGN KEY (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
+ALTER TABLE `dpjp_ranap` DROP FOREIGN KEY IF EXISTS `dpjp_ranap_ibfk_2`;
+
+ALTER TABLE `dpjp_ranap` ADD CONSTRAINT `dpjp_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `edukasi_pasien_keluarga_rj` DROP FOREIGN KEY IF EXISTS `edukasi_pasien_keluarga_rj_ibfk_2`;
+
+ALTER TABLE `edukasi_pasien_keluarga_rj` ADD CONSTRAINT `edukasi_pasien_keluarga_rj_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `emergency_index` MODIFY COLUMN IF EXISTS `nama_emergency` varchar(200) NULL DEFAULT NULL AFTER `kode_emergency`;
+
+ALTER TABLE `follow_up_dbd` DROP FOREIGN KEY IF EXISTS `follow_up_dbd_ibfk_2`;
+
+ALTER TABLE `follow_up_dbd` ADD CONSTRAINT `follow_up_dbd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_endoskopi_faring_laring` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_faring_laring_ibfk_2`;
+
+ALTER TABLE `hasil_endoskopi_faring_laring` ADD CONSTRAINT `hasil_endoskopi_faring_laring_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_endoskopi_hidung` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_hidung_ibfk_2`;
+
+ALTER TABLE `hasil_endoskopi_hidung` ADD CONSTRAINT `hasil_endoskopi_hidung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_endoskopi_telinga` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_telinga_ibfk_2`;
+
+ALTER TABLE `hasil_endoskopi_telinga` ADD CONSTRAINT `hasil_endoskopi_telinga_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_echo` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_echo_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_echo` ADD CONSTRAINT `hasil_pemeriksaan_echo_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_echo_pediatrik` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_echo_pediatrik_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_echo_pediatrik` ADD CONSTRAINT `hasil_pemeriksaan_echo_pediatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_ekg` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_ekg_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_ekg` ADD CONSTRAINT `hasil_pemeriksaan_ekg_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_oct` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_oct_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_oct` ADD CONSTRAINT `hasil_pemeriksaan_oct_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_slit_lamp` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_slit_lamp_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_slit_lamp` ADD CONSTRAINT `hasil_pemeriksaan_slit_lamp_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_spirometri` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_spirometri_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_spirometri` ADD CONSTRAINT `hasil_pemeriksaan_spirometri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_treadmill` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_treadmill_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_treadmill` ADD CONSTRAINT `hasil_pemeriksaan_treadmill_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg` ADD CONSTRAINT `hasil_pemeriksaan_usg_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_abdomen` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_abdomen_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_abdomen` ADD CONSTRAINT `hasil_pemeriksaan_usg_abdomen_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_gynecologi_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` ADD CONSTRAINT `hasil_pemeriksaan_usg_gynecologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_kepala` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_kepala_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_kepala` ADD CONSTRAINT `hasil_pemeriksaan_usg_kepala_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_mammae` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_mammae_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_mammae` ADD CONSTRAINT `hasil_pemeriksaan_usg_mammae_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_neonatus` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_neonatus_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_neonatus` ADD CONSTRAINT `hasil_pemeriksaan_usg_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_testis` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_testis_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_testis` ADD CONSTRAINT `hasil_pemeriksaan_usg_testis_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_urologi` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_urologi_ibfk_2`;
+
+ALTER TABLE `hasil_pemeriksaan_usg_urologi` ADD CONSTRAINT `hasil_pemeriksaan_usg_urologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_tindakan_eswl` DROP FOREIGN KEY IF EXISTS `hasil_tindakan_eswl_ibfk_2`;
+
+ALTER TABLE `hasil_tindakan_eswl` ADD CONSTRAINT `hasil_tindakan_eswl_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_tindakan_eswl` DROP FOREIGN KEY IF EXISTS `hasil_tindakan_eswl_ibfk_3`;
+
+ALTER TABLE `hasil_tindakan_eswl` ADD CONSTRAINT `hasil_tindakan_eswl_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hemodialisa` DROP FOREIGN KEY IF EXISTS `hemodialisa_ibfk_3`;
+
+ALTER TABLE `hemodialisa` ADD CONSTRAINT `hemodialisa_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `idrg_diagnosa_pasien_smc`  (
   `no_sep` varchar(40) NOT NULL,
@@ -501,6 +809,18 @@ ALTER TABLE `industrifarmasi` MODIFY COLUMN IF EXISTS `alamat` varchar(200) NULL
 
 ALTER TABLE `industrifarmasi` MODIFY COLUMN IF EXISTS `kota` varchar(30) NULL DEFAULT NULL AFTER `alamat`;
 
+ALTER TABLE `insiden_keselamatan_pasien` DROP FOREIGN KEY IF EXISTS `insiden_keselamatan_pasien_ibfk_3`;
+
+ALTER TABLE `insiden_keselamatan_pasien` ADD CONSTRAINT `insiden_keselamatan_pasien_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `intervensi_nyeri_farmakologi` DROP FOREIGN KEY IF EXISTS `intervensi_nyeri_farmakologi_ibfk_2`;
+
+ALTER TABLE `intervensi_nyeri_farmakologi` ADD CONSTRAINT `intervensi_nyeri_farmakologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `intervensi_nyeri_nonfarmakologi` DROP FOREIGN KEY IF EXISTS `intervensi_nyeri_nonfarmakologi_ibfk_2`;
+
+ALTER TABLE `intervensi_nyeri_nonfarmakologi` ADD CONSTRAINT `intervensi_nyeri_nonfarmakologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `ipsrsdetailpengeluaran` ADD PRIMARY KEY IF NOT EXISTS (`no_keluar`, `kode_brng`) USING BTREE;
 
 ALTER TABLE `ipsrsdetailpengeluaran` DROP FOREIGN KEY IF EXISTS `ipsrsdetailpengeluaran_ibfk_4`;
@@ -684,6 +1004,10 @@ ALTER TABLE `jadwal_pegawai_smc` ADD CONSTRAINT `jadwal_pegawai_smc_ibfk_2` FORE
 
 ALTER TABLE `jadwal_tambahan_smc` ADD CONSTRAINT `jadwal_tambahan_smc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kode_shift`) REFERENCES `jam_masuk_smc` (`kode_shift`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `jawaban_pio_apoteker` DROP FOREIGN KEY IF EXISTS `jawaban_pio_apoteker_ibfk_1`;
+
+ALTER TABLE `jawaban_pio_apoteker` ADD CONSTRAINT `jawaban_pio_apoteker_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `jns_perawatan_inap` MODIFY COLUMN IF EXISTS `nm_perawatan` varchar(200) NULL DEFAULT NULL AFTER `kd_jenis_prw`;
 
 CREATE TABLE IF NOT EXISTS `jns_perawatan_radiologi_modality_smc`  (
@@ -696,7 +1020,75 @@ CREATE TABLE IF NOT EXISTS `jns_perawatan_radiologi_modality_smc`  (
 
 ALTER TABLE `jurnal` DROP INDEX IF EXISTS `no_jurnal`;
 
+ALTER TABLE `konseling_farmasi` DROP FOREIGN KEY IF EXISTS `konseling_farmasi_ibfk_2`;
+
+ALTER TABLE `konseling_farmasi` ADD CONSTRAINT `konseling_farmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `konsultasi_medik` DROP FOREIGN KEY IF EXISTS `konsultasi_medik_ibfk_2`;
+
+ALTER TABLE `konsultasi_medik` ADD CONSTRAINT `konsultasi_medik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `konsultasi_medik` DROP FOREIGN KEY IF EXISTS `konsultasi_medik_ibfk_3`;
+
+ALTER TABLE `konsultasi_medik` ADD CONSTRAINT `konsultasi_medik_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_dikonsuli`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `konsultasi_perawat` DROP FOREIGN KEY IF EXISTS `konsultasi_perawat_ibfk_2`;
+
+ALTER TABLE `konsultasi_perawat` ADD CONSTRAINT `konsultasi_perawat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `konsultasi_perawat` DROP FOREIGN KEY IF EXISTS `konsultasi_perawat_ibfk_3`;
+
+ALTER TABLE `konsultasi_perawat` ADD CONSTRAINT `konsultasi_perawat_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_dikonsuli`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_1`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`operator1`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_2`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`operator2`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_3`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_4`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`asisten_operator`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_5`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`penata_anestesi`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_6`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_6` FOREIGN KEY IF NOT EXISTS (`onloop`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_7`;
+
+ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_7` FOREIGN KEY IF NOT EXISTS (`nip_recovery_room`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_meso` DROP FOREIGN KEY IF EXISTS `laporan_meso_ibfk_2`;
+
+ALTER TABLE `laporan_meso` ADD CONSTRAINT `laporan_meso_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `laporan_tindakan` ADD COLUMN IF NOT EXISTS `waktu_selesai` datetime NULL DEFAULT NULL AFTER `kesimpulan`;
+
+ALTER TABLE `laporan_tindakan` DROP FOREIGN KEY IF EXISTS `laporan_tindakan_ibfk_2`;
+
+ALTER TABLE `laporan_tindakan` ADD CONSTRAINT `laporan_tindakan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `laporan_tindakan` DROP FOREIGN KEY IF EXISTS `laporan_tindakan_ibfk_3`;
+
+ALTER TABLE `laporan_tindakan` ADD CONSTRAINT `laporan_tindakan_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` DROP FOREIGN KEY IF EXISTS `layanan_kedokteran_fisik_rehabilitasi_ibfk_2`;
+
+ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` ADD CONSTRAINT `layanan_kedokteran_fisik_rehabilitasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `layanan_program_kfr` DROP FOREIGN KEY IF EXISTS `layanan_program_kfr_ibfk_3`;
+
+ALTER TABLE `layanan_program_kfr` ADD CONSTRAINT `layanan_program_kfr_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `lis_orderlab`  (
   `vendor` varchar(20) NOT NULL,
@@ -758,7 +1150,127 @@ CREATE TABLE IF NOT EXISTS `mapping_user_bridginglab`  (
 
 ALTER TABLE `master_berkas_digital` ADD COLUMN IF NOT EXISTS `include_kompilasi_berkas` tinyint(1) NOT NULL DEFAULT 1 AFTER `nama`;
 
+ALTER TABLE `monitoring_asuhan_gizi` DROP FOREIGN KEY IF EXISTS `monitoring_asuhan_gizi_ibfk_2`;
+
+ALTER TABLE `monitoring_asuhan_gizi` ADD CONSTRAINT `monitoring_asuhan_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `monitoring_efek_samping_obat` DROP FOREIGN KEY IF EXISTS `monitoring_efek_samping_obat_ibfk_2`;
+
+ALTER TABLE `monitoring_efek_samping_obat` ADD CONSTRAINT `monitoring_efek_samping_obat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `monitoring_reaksi_tranfusi` DROP FOREIGN KEY IF EXISTS `monitoring_reaksi_tranfusi_ibfk_2`;
+
+ALTER TABLE `monitoring_reaksi_tranfusi` ADD CONSTRAINT `monitoring_reaksi_tranfusi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `mpp_evaluasi` DROP FOREIGN KEY IF EXISTS `mpp_evaluasi_ibfk_2`;
+
+ALTER TABLE `mpp_evaluasi` ADD CONSTRAINT `mpp_evaluasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `mpp_evaluasi` DROP FOREIGN KEY IF EXISTS `mpp_evaluasi_ibfk_3`;
+
+ALTER TABLE `mpp_evaluasi` ADD CONSTRAINT `mpp_evaluasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `mpp_evaluasi` DROP FOREIGN KEY IF EXISTS `mpp_evaluasi_ibfk_4`;
+
+ALTER TABLE `mpp_evaluasi` ADD CONSTRAINT `mpp_evaluasi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_konsulan`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `mpp_evaluasi_catatan` DROP FOREIGN KEY IF EXISTS `mpp_evaluasi_catatan_ibfk_2`;
+
+ALTER TABLE `mpp_evaluasi_catatan` ADD CONSTRAINT `mpp_evaluasi_catatan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `mpp_skrining` DROP FOREIGN KEY IF EXISTS `mpp_skrining_ibfk_2`;
+
+ALTER TABLE `mpp_skrining` ADD CONSTRAINT `mpp_skrining_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `obat_racikan` ADD COLUMN IF NOT EXISTS `tgl_kadaluarsa` date NULL DEFAULT NULL after `keterangan`;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_32`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_32` FOREIGN KEY IF NOT EXISTS (`operator1`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_33`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_33` FOREIGN KEY IF NOT EXISTS (`operator2`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_34`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_34` FOREIGN KEY IF NOT EXISTS (`operator3`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_35`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_35` FOREIGN KEY IF NOT EXISTS (`asisten_operator1`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_36`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_36` FOREIGN KEY IF NOT EXISTS (`asisten_operator2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_37`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_37` FOREIGN KEY IF NOT EXISTS (`instrumen`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_38`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_38` FOREIGN KEY IF NOT EXISTS (`dokter_anak`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_39`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_39` FOREIGN KEY IF NOT EXISTS (`perawaat_resusitas`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_41`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_41` FOREIGN KEY IF NOT EXISTS (`asisten_anestesi`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_42`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_42` FOREIGN KEY IF NOT EXISTS (`bidan`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_43`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_43` FOREIGN KEY IF NOT EXISTS (`perawat_luar`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_45`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_45` FOREIGN KEY IF NOT EXISTS (`bidan2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_46`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_46` FOREIGN KEY IF NOT EXISTS (`bidan3`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_47`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_47` FOREIGN KEY IF NOT EXISTS (`omloop`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_48`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_48` FOREIGN KEY IF NOT EXISTS (`omloop2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_49`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_49` FOREIGN KEY IF NOT EXISTS (`omloop3`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_50`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_50` FOREIGN KEY IF NOT EXISTS (`dokter_pjanak`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_51`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_51` FOREIGN KEY IF NOT EXISTS (`dokter_umum`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_52`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_52` FOREIGN KEY IF NOT EXISTS (`asisten_operator3`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_53`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_53` FOREIGN KEY IF NOT EXISTS (`asisten_anestesi2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_54`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_54` FOREIGN KEY IF NOT EXISTS (`omloop4`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `operasi` DROP FOREIGN KEY IF EXISTS `operasi_ibfk_55`;
+
+ALTER TABLE `operasi` ADD CONSTRAINT `operasi_ibfk_55` FOREIGN KEY IF NOT EXISTS (`omloop5`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `pasien` MODIFY COLUMN IF EXISTS `nm_pasien` varchar(60) NULL DEFAULT NULL AFTER `no_rkm_medis`;
 
@@ -769,6 +1281,10 @@ ALTER TABLE `pasien` MODIFY COLUMN IF EXISTS `nm_ibu` varchar(60) NOT NULL AFTER
 ALTER TABLE `pasien` ADD INDEX IF NOT EXISTS `tgl_daftar`(`tgl_daftar`) USING BTREE;
 
 ALTER TABLE `pasien` ADD INDEX IF NOT EXISTS `tgl_lahir`(`tgl_lahir`) USING BTREE;
+
+ALTER TABLE `pasien_bayi` DROP FOREIGN KEY IF EXISTS `pasien_bayi_ibfk_2`;
+
+ALTER TABLE `pasien_bayi` ADD CONSTRAINT `pasien_bayi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`penolong`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `pasien_bayi_gambar_smc`  (
   `no_rkm_medis` varchar(15) NOT NULL,
@@ -782,6 +1298,26 @@ ALTER TABLE `pegawai` ADD COLUMN IF NOT EXISTS `agama` varchar(12) NULL DEFAULT 
 ALTER TABLE `pegawai` MODIFY COLUMN IF EXISTS `nama` varchar(100) NOT NULL AFTER `nik`;
 
 ALTER TABLE `pegawai` MODIFY COLUMN IF EXISTS `alamat` varchar(150) NOT NULL AFTER `tgl_lahir`;
+
+ALTER TABLE `pelaksanaan_informasi_edukasi` DROP FOREIGN KEY IF EXISTS `pelaksanaan_informasi_edukasi_ibfk_2`;
+
+ALTER TABLE `pelaksanaan_informasi_edukasi` ADD CONSTRAINT `pelaksanaan_informasi_edukasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemantauan_ews_neonatus` DROP FOREIGN KEY IF EXISTS `pemantauan_ews_neonatus_ibfk_1`;
+
+ALTER TABLE `pemantauan_ews_neonatus` ADD CONSTRAINT `pemantauan_ews_neonatus_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemantauan_meows_obstetri` DROP FOREIGN KEY IF EXISTS `pemantauan_meows_obstetri_ibfk_1`;
+
+ALTER TABLE `pemantauan_meows_obstetri` ADD CONSTRAINT `pemantauan_meows_obstetri_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemantauan_pews_anak` DROP FOREIGN KEY IF EXISTS `pemantauan_pews_anak_ibfk_2`;
+
+ALTER TABLE `pemantauan_pews_anak` ADD CONSTRAINT `pemantauan_pews_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemantauan_pews_dewasa` DROP FOREIGN KEY IF EXISTS `pemantauan_pews_dewasa_ibfk_1`;
+
+ALTER TABLE `pemantauan_pews_dewasa` ADD CONSTRAINT `pemantauan_pews_dewasa_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `pemeriksaan_ginekologi_ralan` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
@@ -820,7 +1356,23 @@ ALTER TABLE `pemeriksaan_obstetri_ranap` ADD INDEX IF NOT EXISTS `tgl_perawatan`
 
 ALTER TABLE `pemeriksaan_ralan` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
+ALTER TABLE `pemeriksaan_ralan` DROP FOREIGN KEY IF EXISTS `pemeriksaan_ralan_ibfk_2`;
+
+ALTER TABLE `pemeriksaan_ralan` ADD CONSTRAINT `pemeriksaan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `pemeriksaan_ranap` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
+
+ALTER TABLE `pemeriksaan_ranap` DROP FOREIGN KEY IF EXISTS `pemeriksaan_ranap_ibfk_2`;
+
+ALTER TABLE `pemeriksaan_ranap` ADD CONSTRAINT `pemeriksaan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `peminjaman_berkas` DROP FOREIGN KEY IF EXISTS `peminjaman_berkas_ibfk_2`;
+
+ALTER TABLE `peminjaman_berkas` ADD CONSTRAINT `peminjaman_berkas_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penatalaksanaan_terapi_okupasi` DROP FOREIGN KEY IF EXISTS `penatalaksanaan_terapi_okupasi_ibfk_2`;
+
+ALTER TABLE `penatalaksanaan_terapi_okupasi` ADD CONSTRAINT `penatalaksanaan_terapi_okupasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `pengajuan_cuti` ADD COLUMN IF NOT EXISTS `tmt_kerja` date NOT NULL AFTER `tanggal_akhir`;
 
@@ -868,17 +1420,29 @@ ALTER TABLE `pengeluaran_harian` MODIFY COLUMN IF EXISTS `keterangan` varchar(25
 
 ALTER TABLE `pengkajian_restrain` MODIFY COLUMN IF EXISTS `restrain_farmakologi` text NULL DEFAULT NULL AFTER `restrain_non_farmakologi_keterangan`;
 
+ALTER TABLE `pengkajian_restrain` DROP FOREIGN KEY IF EXISTS `pengkajian_restrain_ibfk_2`;
+
+ALTER TABLE `pengkajian_restrain` ADD CONSTRAINT `pengkajian_restrain_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum('-','Istirahat','Medengar Musik','Minum Obat','Tidak ada nyeri','Lain-lain') NOT NULL AFTER `frekuensi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `palatum`;
 
+ALTER TABLE `penilaian_awal_keperawatan_gigi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_gigi_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_gigi` ADD CONSTRAINT `penilaian_awal_keperawatan_gigi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_igd` MODIFY COLUMN IF EXISTS `provokes` enum('-','Proses Penyakit','Benturan','Lain-lain') NOT NULL AFTER `nyeri`;
 
 ALTER TABLE `penilaian_awal_keperawatan_igd` MODIFY COLUMN IF EXISTS `quality` enum('-','Seperti Tertusuk','Berdenyut','Teriris','Tertindih','Tertiban','Lain-lain') NOT NULL AFTER `ket_provokes`;
 
 ALTER TABLE `penilaian_awal_keperawatan_igd` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum('-','Istirahat','Medengar Musik','Minum Obat') NOT NULL AFTER `durasi`;
+
+ALTER TABLE `penilaian_awal_keperawatan_igd` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_igd_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_igd` ADD CONSTRAINT `penilaian_awal_keperawatan_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `panggul`;
 
@@ -891,6 +1455,10 @@ ALTER TABLE `penilaian_awal_keperawatan_kebidanan` MODIFY COLUMN IF EXISTS `nyer
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan` MODIFY COLUMN IF EXISTS `masalah` text NOT NULL AFTER `ket_dokter`;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan` MODIFY COLUMN IF EXISTS `tindakan` text NOT NULL AFTER `masalah`;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` MODIFY COLUMN IF EXISTS `keluhan` text NOT NULL AFTER `cara_masuk`;
 
@@ -910,6 +1478,18 @@ ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` MODIFY COLUMN IF EXISTS
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `masalah`;
 
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip1`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_3`;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_4`;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_mata` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_mata` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `keluhan_utama`;
@@ -928,6 +1508,10 @@ ALTER TABLE `penilaian_awal_keperawatan_mata` MODIFY COLUMN IF EXISTS `nyeri_hil
 
 ALTER TABLE `penilaian_awal_keperawatan_mata` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `oftalmoskopikiri`;
 
+ALTER TABLE `penilaian_awal_keperawatan_mata` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_mata_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_mata` ADD CONSTRAINT `penilaian_awal_keperawatan_mata_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `keluhan_utama`;
@@ -944,6 +1528,10 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan` MODIFY COLUMN IF EXISTS `nyeri_hi
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `ket_dokter`;
 
+ALTER TABLE `penilaian_awal_keperawatan_ralan` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `ld`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `keluhan_utama`;
@@ -953,6 +1541,10 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `rpk
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `rpo` text NOT NULL AFTER `rpk`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `ket_dokter`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_bayi_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_bayi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
@@ -970,6 +1562,10 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` MODIFY COLUMN IF EXISTS 
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `fraily_phenotype_status`;
 
+ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_geriatri_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `informasi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `rkd_keluhan` text NOT NULL AFTER `rkd_sakit_sejak`;
@@ -981,6 +1577,10 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum('-','Istirahat','Medengar Musik','Minum Obat') NOT NULL AFTER `ket_dokter`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `rencana` text NOT NULL AFTER `ket_kk_kebutuhan_edukasi`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_psikiatri_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `cara_masuk`;
 
@@ -1000,6 +1600,18 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap` MODIFY COLUMN IF EXISTS `penilaia
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap` MODIFY COLUMN IF EXISTS `rencana` text NULL DEFAULT NULL AFTER `skrining_gizi_jam_diketahui_dietisen`;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip1`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_ibfk_3`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_ibfk_4`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `tiba_diruang_rawat`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `rps`;
@@ -1012,11 +1624,39 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `per
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `rencana` text NULL DEFAULT NULL AFTER `transportasi_digunakan`;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_bayi_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip1`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_bayi_ibfk_3`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_bayi_ibfk_4`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan_dengan_pasien`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` MODIFY COLUMN IF EXISTS `perawatan_lanjutan_dirumah` text NOT NULL AFTER `kondisi_klinis_pulang`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` MODIFY COLUMN IF EXISTS `rencana` text NULL DEFAULT NULL AFTER `transportasi_digunakan`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip1`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_ibfk_3`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip2`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_ibfk_4`;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_medis_gigi_mulut` DROP FOREIGN KEY IF EXISTS `penilaian_awal_medis_gigi_mulut_ibfk_2`;
+
+ALTER TABLE `penilaian_awal_medis_gigi_mulut` ADD CONSTRAINT `penilaian_awal_medis_gigi_mulut_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `pemeriksaan_fisik_lainnya` text NULL DEFAULT NULL AFTER `keterangan_denyut_femoral`;
 
@@ -1026,7 +1666,15 @@ ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `diagnosa` text 
 
 ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `tatalaksana` text NULL DEFAULT NULL AFTER `diagnosa`;
 
+ALTER TABLE `penilaian_bayi_baru_lahir` DROP FOREIGN KEY IF EXISTS `penilaian_bayi_baru_lahir_ibfk_2`;
+
+ALTER TABLE `penilaian_bayi_baru_lahir` ADD CONSTRAINT `penilaian_bayi_baru_lahir_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_dehidrasi` MODIFY COLUMN IF EXISTS `hasil_penilaian` text NULL DEFAULT NULL AFTER `penilaian_totalnilai`;
+
+ALTER TABLE `penilaian_dehidrasi` DROP FOREIGN KEY IF EXISTS `penilaian_dehidrasi_ibfk_2`;
+
+ALTER TABLE `penilaian_dehidrasi` ADD CONSTRAINT `penilaian_dehidrasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_fisioterapi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `informasi`;
 
@@ -1056,31 +1704,67 @@ ALTER TABLE `penilaian_fisioterapi` MODIFY COLUMN IF EXISTS `diagnosis_fisio` te
 
 ALTER TABLE `penilaian_fisioterapi` MODIFY COLUMN IF EXISTS `rencana_terapi` text NOT NULL AFTER `diagnosis_fisio`;
 
+ALTER TABLE `penilaian_fisioterapi` DROP FOREIGN KEY IF EXISTS `penilaian_fisioterapi_ibfk_2`;
+
+ALTER TABLE `penilaian_fisioterapi` ADD CONSTRAINT `penilaian_fisioterapi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_korban_kekerasan` MODIFY COLUMN IF EXISTS `kekerasan_yang_dialami` text NULL DEFAULT NULL AFTER `hubungan_orang_terdekat`;
 
 ALTER TABLE `penilaian_korban_kekerasan` MODIFY COLUMN IF EXISTS `dampak_kekerasan` text NULL DEFAULT NULL AFTER `yang_melakukan_kekerasan`;
 
 ALTER TABLE `penilaian_korban_kekerasan` MODIFY COLUMN IF EXISTS `tanda_tanda_didapatkan` text NULL DEFAULT NULL AFTER `dampak_kekerasan`;
 
+ALTER TABLE `penilaian_korban_kekerasan` DROP FOREIGN KEY IF EXISTS `penilaian_korban_kekerasan_ibfk_2`;
+
+ALTER TABLE `penilaian_korban_kekerasan` ADD CONSTRAINT `penilaian_korban_kekerasan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_humptydumpty_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_anak_ibfk_2`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhmorse_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
 
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_dewasa_ibfk_2`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuh_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_geriatri_ibfk_1`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_geriatri_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhmorse_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
 
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_lansia_ibfk_1`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_lansia_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhedmonson_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_psikiatri_ibfk_2`;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_lanjutan_skrining_fungsional` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_skrining_fungsional_ibfk_2`;
+
+ALTER TABLE `penilaian_lanjutan_skrining_fungsional` ADD CONSTRAINT `penilaian_lanjutan_skrining_fungsional_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_level_kecemasan_ranap_anak` DROP FOREIGN KEY IF EXISTS `penilaian_level_kecemasan_ranap_anak_ibfk_2`;
+
+ALTER TABLE `penilaian_level_kecemasan_ranap_anak` ADD CONSTRAINT `penilaian_level_kecemasan_ranap_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_mcu` MODIFY COLUMN IF EXISTS `proc_mastoideus` enum('Tidak Ada','Ada','Normal','Tidak Normal','-') NOT NULL AFTER `selaput_pendengaran`;
 
@@ -1092,7 +1776,15 @@ ALTER TABLE `penilaian_mcu` MODIFY COLUMN IF EXISTS `auskultasi` enum('Normal','
 
 ALTER TABLE `penilaian_mcu` MODIFY COLUMN IF EXISTS `costovertebral` enum('Tidak Ada','Ada','Ada Di Kiri','Ada Di Kanan','-') NOT NULL AFTER `limpa`;
 
+ALTER TABLE `penilaian_mcu` DROP FOREIGN KEY IF EXISTS `penilaian_mcu_ibfk_2`;
+
+ALTER TABLE `penilaian_mcu` ADD CONSTRAINT `penilaian_mcu_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_hemodialisa` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `anti_hcv`;
+
+ALTER TABLE `penilaian_medis_hemodialisa` DROP FOREIGN KEY IF EXISTS `penilaian_medis_hemodialisa_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_hemodialisa` ADD CONSTRAINT `penilaian_medis_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1105,6 +1797,10 @@ ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `rpk` text NOT NULL AF
 ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `rpo` text NOT NULL AFTER `rpk`;
 
 ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `diagnosis` text NOT NULL AFTER `lab`;
+
+ALTER TABLE `penilaian_medis_igd` DROP FOREIGN KEY IF EXISTS `penilaian_medis_igd_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_igd` ADD CONSTRAINT `penilaian_medis_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1120,6 +1816,10 @@ ALTER TABLE `penilaian_medis_ralan` MODIFY COLUMN IF EXISTS `diagnosis` text NOT
 
 ALTER TABLE `penilaian_medis_ralan` MODIFY COLUMN IF EXISTS `konsulrujuk` text NOT NULL AFTER `tata`;
 
+ALTER TABLE `penilaian_medis_ralan` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan` ADD CONSTRAINT `penilaian_medis_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1133,6 +1833,10 @@ ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `rpo` text NOT 
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `diagnosis` text NOT NULL AFTER `penunjang`;
 
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `konsul` text NOT NULL AFTER `tata`;
+
+ALTER TABLE `penilaian_medis_ralan_anak` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_anak_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_anak` ADD CONSTRAINT `penilaian_medis_ralan_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1161,6 +1865,10 @@ ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `terapi` text 
 ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `tindakan` text NOT NULL AFTER `terapi`;
 
 ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
+
+ALTER TABLE `penilaian_medis_ralan_bedah` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_bedah_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_bedah` ADD CONSTRAINT `penilaian_medis_ralan_bedah_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_bedah_mulut` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1192,6 +1900,10 @@ ALTER TABLE `penilaian_medis_ralan_bedah_mulut` MODIFY COLUMN IF EXISTS `tindaka
 
 ALTER TABLE `penilaian_medis_ralan_bedah_mulut` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
 
+ALTER TABLE `penilaian_medis_ralan_bedah_mulut` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_bedah_mulut_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_bedah_mulut` ADD CONSTRAINT `penilaian_medis_ralan_bedah_mulut_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `gejala_menyertai` text NULL DEFAULT NULL AFTER `keluhan_utama`;
@@ -1221,6 +1933,10 @@ ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXI
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `rencana_target` text NULL DEFAULT NULL AFTER `instruksi_medis`;
 
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `edukasi` text NULL DEFAULT NULL AFTER `fisik_pulang_rr`;
+
+ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_gawat_darurat_psikiatri_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` ADD CONSTRAINT `penilaian_medis_ralan_gawat_darurat_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_geriatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1254,6 +1970,14 @@ ALTER TABLE `penilaian_medis_ralan_geriatri` MODIFY COLUMN IF EXISTS `tindakan` 
 
 ALTER TABLE `penilaian_medis_ralan_geriatri` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
 
+ALTER TABLE `penilaian_medis_ralan_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_geriatri_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_geriatri` ADD CONSTRAINT `penilaian_medis_ralan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_jantung` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_jantung_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_jantung` ADD CONSTRAINT `penilaian_medis_ralan_jantung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1267,6 +1991,10 @@ ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `rpo` text
 ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `diagnosis` text NOT NULL AFTER `lab`;
 
 ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `konsul` text NOT NULL AFTER `tata`;
+
+ALTER TABLE `penilaian_medis_ralan_kandungan` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_kandungan_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_kandungan` ADD CONSTRAINT `penilaian_medis_ralan_kandungan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1294,6 +2022,10 @@ ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` MODIFY COLUMN IF EXISTS `tin
 
 ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
 
+ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_kulitdankelamin_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` ADD CONSTRAINT `penilaian_medis_ralan_kulitdankelamin_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1307,6 +2039,10 @@ ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `diagnosis` tex
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `diagnosisbdg` text NOT NULL AFTER `diagnosis`;
 
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
+
+ALTER TABLE `penilaian_medis_ralan_mata` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_mata_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_mata` ADD CONSTRAINT `penilaian_medis_ralan_mata_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_neurologi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1336,6 +2072,10 @@ ALTER TABLE `penilaian_medis_ralan_neurologi` MODIFY COLUMN IF EXISTS `tindakan`
 
 ALTER TABLE `penilaian_medis_ralan_neurologi` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
 
+ALTER TABLE `penilaian_medis_ralan_neurologi` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_neurologi_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_neurologi` ADD CONSTRAINT `penilaian_medis_ralan_neurologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1364,6 +2104,10 @@ ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `tindakan`
 
 ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
 
+ALTER TABLE `penilaian_medis_ralan_orthopedi` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_orthopedi_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_orthopedi` ADD CONSTRAINT `penilaian_medis_ralan_orthopedi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1391,6 +2135,10 @@ ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `terapi` text N
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `tindakan` text NOT NULL AFTER `terapi`;
 
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
+
+ALTER TABLE `penilaian_medis_ralan_paru` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_paru_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_paru` ADD CONSTRAINT `penilaian_medis_ralan_paru_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1421,6 +2169,10 @@ ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `tera
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `tindakan` text NOT NULL AFTER `terapi`;
 
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tindakan`;
+
+ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_penyakit_dalam_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` ADD CONSTRAINT `penilaian_medis_ralan_penyakit_dalam_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ralan_psikiatrik` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1464,6 +2216,10 @@ ALTER TABLE `penilaian_medis_ralan_psikiatrik` MODIFY COLUMN IF EXISTS `tata` te
 
 ALTER TABLE `penilaian_medis_ralan_psikiatrik` MODIFY COLUMN IF EXISTS `konsulrujuk` text NOT NULL AFTER `tata`;
 
+ALTER TABLE `penilaian_medis_ralan_psikiatrik` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_psikiatrik_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_psikiatrik` ADD CONSTRAINT `penilaian_medis_ralan_psikiatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `rps` text NULL DEFAULT NULL AFTER `keluhan_utama`;
@@ -1480,6 +2236,10 @@ ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `penunja
 
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `edukasi` text NULL DEFAULT NULL AFTER `terapi_lainnya`;
 
+ALTER TABLE `penilaian_medis_ralan_rehab_medik` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_rehab_medik_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_rehab_medik` ADD CONSTRAINT `penilaian_medis_ralan_rehab_medik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
 
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `rps`;
@@ -1491,6 +2251,14 @@ ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `diagnosis` text
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `diagnosisbanding` text NOT NULL AFTER `diagnosis`;
 
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tatalaksana`;
+
+ALTER TABLE `penilaian_medis_ralan_tht` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_tht_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_tht` ADD CONSTRAINT `penilaian_medis_ralan_tht_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_urologi` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_urologi_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ralan_urologi` ADD CONSTRAINT `penilaian_medis_ralan_urologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ranap` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1506,6 +2274,14 @@ ALTER TABLE `penilaian_medis_ranap` MODIFY COLUMN IF EXISTS `diagnosis` text NOT
 
 ALTER TABLE `penilaian_medis_ranap` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tata`;
 
+ALTER TABLE `penilaian_medis_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ranap` ADD CONSTRAINT `penilaian_medis_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ranap_jantung` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_jantung_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ranap_jantung` ADD CONSTRAINT `penilaian_medis_ranap_jantung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1519,6 +2295,10 @@ ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `rpo` text
 ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `diagnosis` text NOT NULL AFTER `lab`;
 
 ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tata`;
+
+ALTER TABLE `penilaian_medis_ranap_kandungan` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_kandungan_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ranap_kandungan` ADD CONSTRAINT `penilaian_medis_ranap_kandungan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_medis_ranap_neonatus` MODIFY COLUMN IF EXISTS `pemeriksaan_regional` text NOT NULL AFTER `kelainan_lainnya`;
 
@@ -1534,6 +2314,14 @@ ALTER TABLE `penilaian_medis_ranap_neonatus` MODIFY COLUMN IF EXISTS `tata` text
 
 ALTER TABLE `penilaian_medis_ranap_neonatus` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `tata`;
 
+ALTER TABLE `penilaian_medis_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_neonatus_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ranap_neonatus` ADD CONSTRAINT `penilaian_medis_ranap_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ranap_psikiatrik` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_psikiatrik_ibfk_2`;
+
+ALTER TABLE `penilaian_medis_ranap_psikiatrik` ADD CONSTRAINT `penilaian_medis_ranap_psikiatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `riwayat_penyakit_keluhan` text NULL DEFAULT NULL AFTER `kebutuhan_ruang_perawatan`;
 
 ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `riwayat_penyakit_keluarga` text NULL DEFAULT NULL AFTER `riwayat_penyakit_keluhan`;
@@ -1543,6 +2331,10 @@ ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `riwayat_
 ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `diagnosa_utama` text NULL DEFAULT NULL AFTER `riwayat_pengobatan`;
 
 ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `diagnosa_tambahan` text NULL DEFAULT NULL AFTER `diagnosa_utama`;
+
+ALTER TABLE `penilaian_pasien_imunitas_rendah` DROP FOREIGN KEY IF EXISTS `penilaian_pasien_imunitas_rendah_ibfk_2`;
+
+ALTER TABLE `penilaian_pasien_imunitas_rendah` ADD CONSTRAINT `penilaian_pasien_imunitas_rendah_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_pasien_keracunan` MODIFY COLUMN IF EXISTS `keluhan` text NULL DEFAULT NULL AFTER `keterangan_tempat_kejadian`;
 
@@ -1556,6 +2348,10 @@ ALTER TABLE `penilaian_pasien_keracunan` MODIFY COLUMN IF EXISTS `pemeriksaan_pe
 
 ALTER TABLE `penilaian_pasien_keracunan` MODIFY COLUMN IF EXISTS `penatalaksanaan_diberikan` text NULL DEFAULT NULL AFTER `pemeriksaan_penunjang`;
 
+ALTER TABLE `penilaian_pasien_keracunan` DROP FOREIGN KEY IF EXISTS `penilaian_pasien_keracunan_ibfk_2`;
+
+ALTER TABLE `penilaian_pasien_keracunan` ADD CONSTRAINT `penilaian_pasien_keracunan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `keluhan_yang_dirasakan_saat_ini` text NULL DEFAULT NULL AFTER `kebutuhan_ruang_rawat`;
 
 ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `riwayat_penyakit_keluarga` text NULL DEFAULT NULL AFTER `keluhan_yang_dirasakan_saat_ini`;
@@ -1566,6 +2362,10 @@ ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `diagnos
 
 ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `diagnosa_tambahan` text NULL DEFAULT NULL AFTER `diagnosa_utama`;
 
+ALTER TABLE `penilaian_pasien_penyakit_menular` DROP FOREIGN KEY IF EXISTS `penilaian_pasien_penyakit_menular_ibfk_2`;
+
+ALTER TABLE `penilaian_pasien_penyakit_menular` ADD CONSTRAINT `penilaian_pasien_penyakit_menular_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `diagnosa` text NOT NULL AFTER `tanggal`;
 
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `diagnosa`;
@@ -1573,6 +2373,14 @@ ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `rps` text NOT N
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `rps`;
 
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `kebutuhan_spiritual_pasien` text NULL DEFAULT NULL AFTER `tanda_klinis_menjelang_kematian`;
+
+ALTER TABLE `penilaian_pasien_terminal` DROP FOREIGN KEY IF EXISTS `penilaian_pasien_terminal_ibfk_2`;
+
+ALTER TABLE `penilaian_pasien_terminal` ADD CONSTRAINT `penilaian_pasien_terminal_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_pre_anestesi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_anestesi_ibfk_2`;
+
+ALTER TABLE `penilaian_pre_anestesi` ADD CONSTRAINT `penilaian_pre_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `perencanaan` text NULL DEFAULT NULL AFTER `asesmen`;
 
@@ -1583,6 +2391,10 @@ ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `intubasi_keterangan
 ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `teknik_regional_obat_obatan` text NULL DEFAULT NULL AFTER `teknik_regional_kateter_viksasi`;
 
 ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `teknik_regional_komplikasi` text NULL DEFAULT NULL AFTER `teknik_regional_obat_obatan`;
+
+ALTER TABLE `penilaian_pre_induksi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_induksi_ibfk_2`;
+
+ALTER TABLE `penilaian_pre_induksi` ADD CONSTRAINT `penilaian_pre_induksi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_pre_operasi` MODIFY COLUMN IF EXISTS `ringkasan_klinik` text NULL DEFAULT NULL AFTER `kd_dokter`;
 
@@ -1598,7 +2410,15 @@ ALTER TABLE `penilaian_pre_operasi` MODIFY COLUMN IF EXISTS `hal_hal_yang_perlud
 
 ALTER TABLE `penilaian_pre_operasi` MODIFY COLUMN IF EXISTS `terapi_pre_operasi` text NULL DEFAULT NULL AFTER `hal_hal_yang_perludi_persiapkan`;
 
+ALTER TABLE `penilaian_pre_operasi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_operasi_ibfk_2`;
+
+ALTER TABLE `penilaian_pre_operasi` ADD CONSTRAINT `penilaian_pre_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_psikologi` MODIFY COLUMN IF EXISTS `ciri_menyolok` text NOT NULL AFTER `penggunaan_kata`;
+
+ALTER TABLE `penilaian_psikologi` DROP FOREIGN KEY IF EXISTS `penilaian_psikologi_ibfk_2`;
+
+ALTER TABLE `penilaian_psikologi` ADD CONSTRAINT `penilaian_psikologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_psikologi_klinis` MODIFY COLUMN IF EXISTS `ket_anamnesis` text NULL DEFAULT NULL AFTER `tujuan_pemeriksaan`;
 
@@ -1620,11 +2440,39 @@ ALTER TABLE `penilaian_psikologi_klinis` MODIFY COLUMN IF EXISTS `rencana_interv
 
 ALTER TABLE `penilaian_psikologi_klinis` MODIFY COLUMN IF EXISTS `evaluasi` text NULL DEFAULT NULL AFTER `target_terapi7`;
 
+ALTER TABLE `penilaian_psikologi_klinis` DROP FOREIGN KEY IF EXISTS `penilaian_psikologi_klinis_ibfk_2`;
+
+ALTER TABLE `penilaian_psikologi_klinis` ADD CONSTRAINT `penilaian_psikologi_klinis_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_risiko_dekubitus` DROP FOREIGN KEY IF EXISTS `penilaian_risiko_dekubitus_ibfk_2`;
+
+ALTER TABLE `penilaian_risiko_dekubitus` ADD CONSTRAINT `penilaian_risiko_dekubitus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_risiko_jatuh_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_risiko_jatuh_neonatus_ibfk_2`;
+
+ALTER TABLE `penilaian_risiko_jatuh_neonatus` ADD CONSTRAINT `penilaian_risiko_jatuh_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
+
+ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_beresiko_melarikan_diri_ibfk_2`;
+
+ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` ADD CONSTRAINT `penilaian_tambahan_beresiko_melarikan_diri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_tambahan_bunuh_diri` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
 
+ALTER TABLE `penilaian_tambahan_bunuh_diri` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_bunuh_diri_ibfk_2`;
+
+ALTER TABLE `penilaian_tambahan_bunuh_diri` ADD CONSTRAINT `penilaian_tambahan_bunuh_diri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_tambahan_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_geriatri_ibfk_2`;
+
+ALTER TABLE `penilaian_tambahan_geriatri` ADD CONSTRAINT `penilaian_tambahan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
+
+ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_perilaku_kekerasan_ibfk_2`;
+
+ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` ADD CONSTRAINT `penilaian_tambahan_perilaku_kekerasan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_terapi_wicara` MODIFY COLUMN IF EXISTS `diagnosa_terapi_wicara` text NULL DEFAULT NULL AFTER `tanggal`;
 
@@ -1660,11 +2508,19 @@ ALTER TABLE `penilaian_terapi_wicara` MODIFY COLUMN IF EXISTS `edukasi` text NOT
 
 ALTER TABLE `penilaian_terapi_wicara` MODIFY COLUMN IF EXISTS `tindak_lanjut` text NOT NULL AFTER `edukasi`;
 
+ALTER TABLE `penilaian_terapi_wicara` DROP FOREIGN KEY IF EXISTS `penilaian_terapi_wicara_ibfk_2`;
+
+ALTER TABLE `penilaian_terapi_wicara` ADD CONSTRAINT `penilaian_terapi_wicara_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `provokes` enum('-','Proses Penyakit','Benturan','Lain-lain') NOT NULL AFTER `nyeri`;
 
 ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `quality` enum('-','Seperti Tertusuk','Berdenyut','Teriris','Tertindih','Tertiban','Lain-lain') NOT NULL AFTER `ket_provokes`;
 
 ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum('-','Istirahat','Medengar Musik','Minum Obat') NOT NULL AFTER `durasi`;
+
+ALTER TABLE `penilaian_ulang_nyeri` DROP FOREIGN KEY IF EXISTS `penilaian_ulang_nyeri_ibfk_2`;
+
+ALTER TABLE `penilaian_ulang_nyeri` ADD CONSTRAINT `penilaian_ulang_nyeri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penjab` ADD COLUMN IF NOT EXISTS `email` varchar(50) NOT NULL DEFAULT '' AFTER `no_telp`;
 
@@ -1675,6 +2531,50 @@ ALTER TABLE `penjab` MODIFY COLUMN IF EXISTS `png_jawab` varchar(50) NOT NULL AF
 ALTER TABLE `penjab` MODIFY COLUMN IF EXISTS `nama_perusahaan` varchar(100) NOT NULL AFTER `png_jawab`;
 
 ALTER TABLE `penyakit` MODIFY COLUMN IF EXISTS `deskripsi_panjang` varchar(300) NULL DEFAULT NULL AFTER `kd_penyakit`;
+
+ALTER TABLE `perencanaan_pemulangan` DROP FOREIGN KEY IF EXISTS `perencanaan_pemulangan_ibfk_2`;
+
+ALTER TABLE `perencanaan_pemulangan` ADD CONSTRAINT `perencanaan_pemulangan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_binrohtal` DROP FOREIGN KEY IF EXISTS `permintaan_binrohtal_ibfk_3`;
+
+ALTER TABLE `permintaan_binrohtal` ADD CONSTRAINT `permintaan_binrohtal_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_binrohtal` DROP FOREIGN KEY IF EXISTS `permintaan_binrohtal_ibfk_5`;
+
+ALTER TABLE `permintaan_binrohtal` ADD CONSTRAINT `permintaan_binrohtal_ibfk_5` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_lab` DROP FOREIGN KEY IF EXISTS `permintaan_lab_ibfk_2`;
+
+ALTER TABLE `permintaan_lab` ADD CONSTRAINT `permintaan_lab_ibfk_2` FOREIGN KEY IF NOT EXISTS (`dokter_perujuk`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_labmb` DROP FOREIGN KEY IF EXISTS `permintaan_labmb_ibfk_1`;
+
+ALTER TABLE `permintaan_labmb` ADD CONSTRAINT `permintaan_labmb_ibfk_1` FOREIGN KEY IF NOT EXISTS (`dokter_perujuk`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_labpa` DROP FOREIGN KEY IF EXISTS `permintaan_labpa_ibfk_1`;
+
+ALTER TABLE `permintaan_labpa` ADD CONSTRAINT `permintaan_labpa_ibfk_1` FOREIGN KEY IF NOT EXISTS (`dokter_perujuk`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_radiologi` DROP FOREIGN KEY IF EXISTS `permintaan_radiologi_ibfk_3`;
+
+ALTER TABLE `permintaan_radiologi` ADD CONSTRAINT `permintaan_radiologi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`dokter_perujuk`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_resep_pulang` DROP FOREIGN KEY IF EXISTS `permintaan_resep_pulang_ibfk_2`;
+
+ALTER TABLE `permintaan_resep_pulang` ADD CONSTRAINT `permintaan_resep_pulang_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `permintaan_stok_obat_pasien` DROP FOREIGN KEY IF EXISTS `permintaan_stok_obat_pasien_ibfk_2`;
+
+ALTER TABLE `permintaan_stok_obat_pasien` ADD CONSTRAINT `permintaan_stok_obat_pasien_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `persetujuan_penundaan_pelayanan` DROP FOREIGN KEY IF EXISTS `persetujuan_penundaan_pelayanan_ibfk_2`;
+
+ALTER TABLE `persetujuan_penundaan_pelayanan` ADD CONSTRAINT `persetujuan_penundaan_pelayanan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `persetujuan_penundaan_pelayanan` DROP FOREIGN KEY IF EXISTS `persetujuan_penundaan_pelayanan_ibfk_3`;
+
+ALTER TABLE `persetujuan_penundaan_pelayanan` ADD CONSTRAINT `persetujuan_penundaan_pelayanan_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `perusahaan_pasien` ADD COLUMN IF NOT EXISTS `email` varchar(50) NULL DEFAULT NULL AFTER `no_telp`;
 
@@ -1749,9 +2649,25 @@ ALTER TABLE `reg_periksa` MODIFY COLUMN IF EXISTS `stts` enum('Belum','Sudah','B
 
 ALTER TABLE `reg_periksa` ADD INDEX IF NOT EXISTS `tgl_registrasi`(`tgl_registrasi`) USING BTREE;
 
+ALTER TABLE `reg_periksa` DROP FOREIGN KEY IF EXISTS `reg_periksa_ibfk_4`;
+
+ALTER TABLE `reg_periksa` ADD CONSTRAINT `reg_periksa_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `rekap_presensi` MODIFY COLUMN IF EXISTS `shift` enum('Pagi', 'Pagi2', 'Pagi3', 'Pagi4', 'Pagi5', 'Pagi6', 'Pagi7', 'Pagi8', 'Pagi9', 'Pagi10', 'Siang', 'Siang2', 'Siang3', 'Siang4', 'Siang5', 'Siang6', 'Siang7', 'Siang8', 'Siang9', 'Siang10', 'Malam', 'Malam2', 'Malam3', 'Malam4', 'Malam5', 'Malam6', 'Malam7', 'Malam8', 'Malam9', 'Malam10', 'Midle Pagi1', 'Midle Pagi2', 'Midle Pagi3', 'Midle Pagi4', 'Midle Pagi5', 'Midle Pagi6', 'Midle Pagi7', 'Midle Pagi8', 'Midle Pagi9', 'Midle Pagi10', 'Midle Siang1', 'Midle Siang2', 'Midle Siang3', 'Midle Siang4', 'Midle Siang5', 'Midle Siang6', 'Midle Siang7', 'Midle Siang8', 'Midle Siang9', 'Midle Siang10', 'Midle Malam1', 'Midle Malam2', 'Midle Malam3', 'Midle Malam4', 'Midle Malam5', 'Midle Malam6', 'Midle Malam7', 'Midle Malam8', 'Midle Malam9', 'Midle Malam10', 'Pagi11', 'Pagi12', 'Pagi13', 'Pagi14', 'Pagi15', 'Pagi16', 'Pagi17', 'Pagi18', 'Pagi19', 'Pagi20', 'Pagi21', 'Pagi22', 'Pagi23', 'Pagi24', 'Pagi25', 'Pagi26', 'Pagi27', 'Pagi28', 'Pagi29', 'Pagi30', 'Pagi31', 'Pagi32', 'Pagi33', 'Pagi34', 'Pagi35', 'Pagi36', 'Pagi37', 'Pagi38', 'Pagi39', 'Pagi40', 'Siang11', 'Siang12', 'Siang13', 'Siang14', 'Siang15', 'Siang16', 'Siang17', 'Siang18', 'Siang19', 'Siang20', 'Siang21', 'Siang22', 'Siang23', 'Siang24', 'Siang25', 'Siang26', 'Siang27', 'Siang28', 'Siang29', 'Siang30', 'Siang31', 'Siang32', 'Siang33', 'Siang34', 'Siang35', 'Siang36', 'Siang37', 'Siang38', 'Siang39', 'Siang40', 'Malam11', 'Malam12', 'Malam13', 'Malam14', 'Malam15', 'Malam16', 'Malam17', 'Malam18', 'Malam19', 'Malam20', 'Malam21', 'Malam22', 'Malam23', 'Malam24', 'Malam25', 'Malam26', 'Malam27', 'Malam28', 'Malam29', 'Malam30', 'Malam31', 'Malam32', 'Malam33', 'Malam34', 'Malam35', 'Malam36', 'Malam37', 'Malam38', 'Malam39', 'Malam40', 'Midle Pagi11', 'Midle Pagi12', 'Midle Pagi13', 'Midle Pagi14', 'Midle Pagi15', 'Midle Pagi16', 'Midle Pagi17', 'Midle Pagi18', 'Midle Pagi19', 'Midle Pagi20', 'Midle Pagi21', 'Midle Pagi22', 'Midle Pagi23', 'Midle Pagi24', 'Midle Pagi25', 'Midle Pagi26', 'Midle Pagi27', 'Midle Pagi28', 'Midle Pagi29', 'Midle Pagi30', 'Midle Pagi31', 'Midle Pagi32', 'Midle Pagi33', 'Midle Pagi34', 'Midle Pagi35', 'Midle Pagi36', 'Midle Pagi37', 'Midle Pagi38', 'Midle Pagi39', 'Midle Pagi40', 'Midle Siang11', 'Midle Siang12', 'Midle Siang13', 'Midle Siang14', 'Midle Siang15', 'Midle Siang16', 'Midle Siang17', 'Midle Siang18', 'Midle Siang19', 'Midle Siang20', 'Midle Siang21', 'Midle Siang22', 'Midle Siang23', 'Midle Siang24', 'Midle Siang25', 'Midle Siang26', 'Midle Siang27', 'Midle Siang28', 'Midle Siang29', 'Midle Siang30', 'Midle Siang31', 'Midle Siang32', 'Midle Siang33', 'Midle Siang34', 'Midle Siang35', 'Midle Siang36', 'Midle Siang37', 'Midle Siang38', 'Midle Siang39', 'Midle Siang40', 'Midle Malam11', 'Midle Malam12', 'Midle Malam13', 'Midle Malam14', 'Midle Malam15', 'Midle Malam16', 'Midle Malam17', 'Midle Malam18', 'Midle Malam19', 'Midle Malam20', 'Midle Malam21', 'Midle Malam22', 'Midle Malam23', 'Midle Malam24', 'Midle Malam25', 'Midle Malam26', 'Midle Malam27', 'Midle Malam28', 'Midle Malam29', 'Midle Malam30', 'Midle Malam31', 'Midle Malam32', 'Midle Malam33', 'Midle Malam34', 'Midle Malam35', 'Midle Malam36', 'Midle Malam37', 'Midle Malam38', 'Midle Malam39', 'Midle Malam40') NOT NULL;
 
+ALTER TABLE `rekonsiliasi_obat` DROP FOREIGN KEY IF EXISTS `rekonsiliasi_obat_ibfk_2`;
+
+ALTER TABLE `rekonsiliasi_obat` ADD CONSTRAINT `rekonsiliasi_obat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `rekonsiliasi_obat_konfirmasi` DROP FOREIGN KEY IF EXISTS `rekonsiliasi_obat_konfirmasi_ibfk_2`;
+
+ALTER TABLE `rekonsiliasi_obat_konfirmasi` ADD CONSTRAINT `rekonsiliasi_obat_konfirmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `resep_dokter` ADD INDEX IF NOT EXISTS resep_dokter_ibfk_3 (`no_resep`, `kode_brng`) USING BTREE;
+
+ALTER TABLE `resep_luar` DROP FOREIGN KEY IF EXISTS `resep_luar_ibfk_2`;
+
+ALTER TABLE `resep_luar` ADD CONSTRAINT `resep_luar_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `resep_obat` ADD COLUMN IF NOT EXISTS `nama_template` varchar(100) NULL DEFAULT NULL AFTER `jam_penyerahan`;
 
@@ -1760,6 +2676,10 @@ ALTER TABLE `resep_obat` ADD INDEX IF NOT EXISTS `idx_resep_obat_peresepan_statu
 ALTER TABLE `resep_obat` ADD INDEX IF NOT EXISTS `idx_peresepan_desc`(`tgl_peresepan`, `jam_peresepan`) USING BTREE;
 
 ALTER TABLE `resep_obat` ADD INDEX IF NOT EXISTS `idx_nama_template`(`nama_template`) USING BTREE;
+
+ALTER TABLE `resep_obat` DROP FOREIGN KEY IF EXISTS `resep_obat_ibfk_4`;
+
+ALTER TABLE `resep_obat` ADD CONSTRAINT `resep_obat_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `resiko_kerja` MODIFY COLUMN IF EXISTS `nama_resiko` varchar(200) NULL DEFAULT NULL AFTER `kode_resiko`;
 
@@ -1781,6 +2701,10 @@ ALTER TABLE `resume_pasien` MODIFY COLUMN IF EXISTS `prosedur_sekunder2` varchar
 
 ALTER TABLE `resume_pasien` MODIFY COLUMN IF EXISTS `prosedur_sekunder3` varchar(200) NOT NULL AFTER `kd_prosedur_sekunder2`;
 
+ALTER TABLE `resume_pasien` DROP FOREIGN KEY IF EXISTS `resume_pasien_ibfk_2`;
+
+ALTER TABLE `resume_pasien` ADD CONSTRAINT `resume_pasien_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `diagnosa_utama` varchar(200) NOT NULL AFTER `obat_di_rs`;
 
 ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `diagnosa_sekunder` varchar(200) NOT NULL AFTER `kd_diagnosa_utama`;
@@ -1799,11 +2723,31 @@ ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `prosedur_sekunder2` v
 
 ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `prosedur_sekunder3` varchar(200) NOT NULL AFTER `kd_prosedur_sekunder2`;
 
+ALTER TABLE `resume_pasien_ranap` DROP FOREIGN KEY IF EXISTS `resume_pasien_ranap_ibfk_2`;
+
+ALTER TABLE `resume_pasien_ranap` ADD CONSTRAINT `resume_pasien_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `returjual` DROP FOREIGN KEY IF EXISTS `returjual_ibfk_6`;
+
+ALTER TABLE `returjual` ADD CONSTRAINT `returjual_ibfk_6` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `riwayat_barang_medis` MODIFY COLUMN IF EXISTS `keterangan` varchar(500) NOT NULL AFTER `no_faktur`;
 
 ALTER TABLE `riwayat_barang_medis` ADD INDEX IF NOT EXISTS `riwayat_barang_medis_ibfk_2`(`tanggal`) USING BTREE;
 
 ALTER TABLE `riwayat_barang_medis` ADD INDEX IF NOT EXISTS `riwayat_barang_medis_ibfk_3`(`kode_brng`, `kd_bangsal`, `tanggal` DESC, `jam` DESC) USING BTREE;
+
+ALTER TABLE `rujuk` DROP FOREIGN KEY IF EXISTS `rujuk_ibfk_1`;
+
+ALTER TABLE `rujuk` ADD CONSTRAINT `rujuk_ibfk_1` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `rujukan_internal_poli` DROP FOREIGN KEY IF EXISTS `rujukan_internal_poli_ibfk_2`;
+
+ALTER TABLE `rujukan_internal_poli` ADD CONSTRAINT `rujukan_internal_poli_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `rujukanranap_dokter_rs` DROP FOREIGN KEY IF EXISTS `rujukanranap_dokter_rs_ibfk_1`;
+
+ALTER TABLE `rujukanranap_dokter_rs` ADD CONSTRAINT `rujukanranap_dokter_rs_ibfk_1` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `saran_kesan_lab` MODIFY COLUMN IF EXISTS `saran` varchar(1000) NULL DEFAULT NULL AFTER `jam`;
 
@@ -1981,6 +2925,198 @@ ALTER TABLE `setting` ADD COLUMN IF NOT EXISTS `kode_ppkapotek` varchar(15) NULL
 
 ALTER TABLE `setting` ADD COLUMN IF NOT EXISTS `tgl_cutoff_gaji` tinyint(2) UNSIGNED NULL DEFAULT NULL AFTER `kode_ppkapotek`;
 
+ALTER TABLE `signin_sebelum_anestesi` DROP FOREIGN KEY IF EXISTS `signin_sebelum_anestesi_ibfk_2`;
+
+ALTER TABLE `signin_sebelum_anestesi` ADD CONSTRAINT `signin_sebelum_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signin_sebelum_anestesi` DROP FOREIGN KEY IF EXISTS `signin_sebelum_anestesi_ibfk_3`;
+
+ALTER TABLE `signin_sebelum_anestesi` ADD CONSTRAINT `signin_sebelum_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signin_sebelum_anestesi` DROP FOREIGN KEY IF EXISTS `signin_sebelum_anestesi_ibfk_4`;
+
+ALTER TABLE `signin_sebelum_anestesi` ADD CONSTRAINT `signin_sebelum_anestesi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signout_sebelum_menutup_luka` DROP FOREIGN KEY IF EXISTS `signout_sebelum_menutup_luka_ibfk_2`;
+
+ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menutup_luka_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signout_sebelum_menutup_luka` DROP FOREIGN KEY IF EXISTS `signout_sebelum_menutup_luka_ibfk_3`;
+
+ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menutup_luka_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signout_sebelum_menutup_luka` DROP FOREIGN KEY IF EXISTS `signout_sebelum_menutup_luka_ibfk_4`;
+
+ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menutup_luka_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skdp_bpjs` DROP FOREIGN KEY IF EXISTS `skdp_bpjs_ibfk_2`;
+
+ALTER TABLE `skdp_bpjs` ADD CONSTRAINT `skdp_bpjs_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_aldrette_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_aldrette_pasca_anestesi_ibfk_2`;
+
+ALTER TABLE `skor_aldrette_pasca_anestesi` ADD CONSTRAINT `skor_aldrette_pasca_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_aldrette_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_aldrette_pasca_anestesi_ibfk_3`;
+
+ALTER TABLE `skor_aldrette_pasca_anestesi` ADD CONSTRAINT `skor_aldrette_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_bromage_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_bromage_pasca_anestesi_ibfk_2`;
+
+ALTER TABLE `skor_bromage_pasca_anestesi` ADD CONSTRAINT `skor_bromage_pasca_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_bromage_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_bromage_pasca_anestesi_ibfk_3`;
+
+ALTER TABLE `skor_bromage_pasca_anestesi` ADD CONSTRAINT `skor_bromage_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_steward_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_steward_pasca_anestesi_ibfk_2`;
+
+ALTER TABLE `skor_steward_pasca_anestesi` ADD CONSTRAINT `skor_steward_pasca_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_steward_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_steward_pasca_anestesi_ibfk_3`;
+
+ALTER TABLE `skor_steward_pasca_anestesi` ADD CONSTRAINT `skor_steward_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_adiksi_nikotin` DROP FOREIGN KEY IF EXISTS `skrining_adiksi_nikotin_ibfk_2`;
+
+ALTER TABLE `skrining_adiksi_nikotin` ADD CONSTRAINT `skrining_adiksi_nikotin_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_anemia` DROP FOREIGN KEY IF EXISTS `skrining_anemia_ibfk_2`;
+
+ALTER TABLE `skrining_anemia` ADD CONSTRAINT `skrining_anemia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_curb65` DROP FOREIGN KEY IF EXISTS `skrining_curb65_ibfk_2`;
+
+ALTER TABLE `skrining_curb65` ADD CONSTRAINT `skrining_curb65_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_diabetes_melitus` DROP FOREIGN KEY IF EXISTS `skrining_diabetes_melitus_ibfk_2`;
+
+ALTER TABLE `skrining_diabetes_melitus` ADD CONSTRAINT `skrining_diabetes_melitus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_frailty_syndrome` DROP FOREIGN KEY IF EXISTS `skrining_frailty_syndrome_ibfk_2`;
+
+ALTER TABLE `skrining_frailty_syndrome` ADD CONSTRAINT `skrining_frailty_syndrome_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_gizi` DROP FOREIGN KEY IF EXISTS `skrining_gizi_ibfk_2`;
+
+ALTER TABLE `skrining_gizi` ADD CONSTRAINT `skrining_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_gizi_kehamilan` DROP FOREIGN KEY IF EXISTS `skrining_gizi_kehamilan_ibfk_2`;
+
+ALTER TABLE `skrining_gizi_kehamilan` ADD CONSTRAINT `skrining_gizi_kehamilan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_hipertensi` DROP FOREIGN KEY IF EXISTS `skrining_hipertensi_ibfk_2`;
+
+ALTER TABLE `skrining_hipertensi` ADD CONSTRAINT `skrining_hipertensi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_indra_pendengaran` DROP FOREIGN KEY IF EXISTS `skrining_indra_pendengaran_ibfk_2`;
+
+ALTER TABLE `skrining_indra_pendengaran` ADD CONSTRAINT `skrining_indra_pendengaran_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_acrs` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_acrs_ibfk_2`;
+
+ALTER TABLE `skrining_instrumen_acrs` ADD CONSTRAINT `skrining_instrumen_acrs_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_amt` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_amt_ibfk_2`;
+
+ALTER TABLE `skrining_instrumen_amt` ADD CONSTRAINT `skrining_instrumen_amt_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_esat` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_esat_ibfk_2`;
+
+ALTER TABLE `skrining_instrumen_esat` ADD CONSTRAINT `skrining_instrumen_esat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_sdq` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_sdq_ibfk_2`;
+
+ALTER TABLE `skrining_instrumen_sdq` ADD CONSTRAINT `skrining_instrumen_sdq_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_srq` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_srq_ibfk_2`;
+
+ALTER TABLE `skrining_instrumen_srq` ADD CONSTRAINT `skrining_instrumen_srq_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kanker_kolorektal` DROP FOREIGN KEY IF EXISTS `skrining_kanker_kolorektal_ibfk_2`;
+
+ALTER TABLE `skrining_kanker_kolorektal` ADD CONSTRAINT `skrining_kanker_kolorektal_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kekerasan_pada_perempuan` DROP FOREIGN KEY IF EXISTS `skrining_kekerasan_pada_perempuan_ibfk_2`;
+
+ALTER TABLE `skrining_kekerasan_pada_perempuan` ADD CONSTRAINT `skrining_kekerasan_pada_perempuan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_balita` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_balita_ibfk_2`;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_balita` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_balita_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_dewasa` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_dewasa_ibfk_2`;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_dewasa` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_lansia` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_lansia_ibfk_2`;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_lansia` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_lansia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_remaja` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_remaja_ibfk_2`;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_remaja` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_remaja_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_penglihatan` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_penglihatan_ibfk_2`;
+
+ALTER TABLE `skrining_kesehatan_penglihatan` ADD CONSTRAINT `skrining_kesehatan_penglihatan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_nutrisi_anak` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_anak_ibfk_2`;
+
+ALTER TABLE `skrining_nutrisi_anak` ADD CONSTRAINT `skrining_nutrisi_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_nutrisi_dewasa` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_dewasa_ibfk_2`;
+
+ALTER TABLE `skrining_nutrisi_dewasa` ADD CONSTRAINT `skrining_nutrisi_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_nutrisi_lansia` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_lansia_ibfk_2`;
+
+ALTER TABLE `skrining_nutrisi_lansia` ADD CONSTRAINT `skrining_nutrisi_lansia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_obesitas` DROP FOREIGN KEY IF EXISTS `skrining_obesitas_ibfk_2`;
+
+ALTER TABLE `skrining_obesitas` ADD CONSTRAINT `skrining_obesitas_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_perilaku_merokok_sekolah_remaja` DROP FOREIGN KEY IF EXISTS `skrining_perilaku_merokok_sekolah_remaja_ibfk_2`;
+
+ALTER TABLE `skrining_perilaku_merokok_sekolah_remaja` ADD CONSTRAINT `skrining_perilaku_merokok_sekolah_remaja_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_pneumonia_severity_index` DROP FOREIGN KEY IF EXISTS `skrining_pneumonia_severity_index_ibfk_2`;
+
+ALTER TABLE `skrining_pneumonia_severity_index` ADD CONSTRAINT `skrining_pneumonia_severity_index_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_puma` DROP FOREIGN KEY IF EXISTS `skrining_puma_ibfk_2`;
+
+ALTER TABLE `skrining_puma` ADD CONSTRAINT `skrining_puma_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_rawat_jalan` DROP FOREIGN KEY IF EXISTS `skrining_rawat_jalan_ibfk_2`;
+
+ALTER TABLE `skrining_rawat_jalan` ADD CONSTRAINT `skrining_rawat_jalan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_risiko_kanker_paru` DROP FOREIGN KEY IF EXISTS `skrining_risiko_kanker_paru_ibfk_2`;
+
+ALTER TABLE `skrining_risiko_kanker_paru` ADD CONSTRAINT `skrining_risiko_kanker_paru_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_risiko_kanker_payudara` DROP FOREIGN KEY IF EXISTS `skrining_risiko_kanker_payudara_ibfk_2`;
+
+ALTER TABLE `skrining_risiko_kanker_payudara` ADD CONSTRAINT `skrining_risiko_kanker_payudara_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_risiko_kanker_serviks` DROP FOREIGN KEY IF EXISTS `skrining_risiko_kanker_serviks_ibfk_2`;
+
+ALTER TABLE `skrining_risiko_kanker_serviks` ADD CONSTRAINT `skrining_risiko_kanker_serviks_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_tbc` DROP FOREIGN KEY IF EXISTS `skrining_tbc_ibfk_2`;
+
+ALTER TABLE `skrining_tbc` ADD CONSTRAINT `skrining_tbc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_thalassemia` DROP FOREIGN KEY IF EXISTS `skrining_thalassemia_ibfk_2`;
+
+ALTER TABLE `skrining_thalassemia` ADD CONSTRAINT `skrining_thalassemia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_tolac` DROP FOREIGN KEY IF EXISTS `skrining_tolac_ibfk_2`;
+
+ALTER TABLE `skrining_tolac` ADD CONSTRAINT `skrining_tolac_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 CREATE TABLE IF NOT EXISTS `smc_master_masalah_keperawatan`  (
   `menu` varchar(50) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
@@ -2066,7 +3202,7 @@ CREATE TABLE IF NOT EXISTS `smc_pengkajian_tindakan_invasif_non_bedah`  (
   PRIMARY KEY (`no_rawat`) USING BTREE,
   INDEX `nip`(`nip`) USING BTREE,
   CONSTRAINT `smc_pengkajian_tindakan_invasif_non_bedah_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `smc_pengkajian_tindakan_invasif_non_bedah_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `smc_pengkajian_tindakan_invasif_non_bedah_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
 CREATE TABLE IF NOT EXISTS `smc_pengkajian_tindakan_invasif_non_bedah_masalah` (
@@ -2104,6 +3240,22 @@ ALTER TABLE `stts_kerja` ADD COLUMN IF NOT EXISTS `max_menit` int NOT NULL DEFAU
 
 ALTER TABLE `stts_kerja` ADD COLUMN IF NOT EXISTS `bebas_scanlog` enum('Tidak','Ya') NOT NULL DEFAULT 'Tidak' AFTER `max_menit`;
 
+ALTER TABLE `surat_bebas_tbc` DROP FOREIGN KEY IF EXISTS `surat_bebas_tbc_ibfk_2`;
+
+ALTER TABLE `surat_bebas_tbc` ADD CONSTRAINT `surat_bebas_tbc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_kesediaan_menunggu_igd` DROP FOREIGN KEY IF EXISTS `surat_kesediaan_menunggu_igd_ibfk_2`;
+
+ALTER TABLE `surat_kesediaan_menunggu_igd` ADD CONSTRAINT `surat_kesediaan_menunggu_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_keterangan_covid` DROP FOREIGN KEY IF EXISTS `surat_keterangan_covid_ibfk_2`;
+
+ALTER TABLE `surat_keterangan_covid` ADD CONSTRAINT `surat_keterangan_covid_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_keterangan_covid` DROP FOREIGN KEY IF EXISTS `surat_keterangan_covid_ibfk_3`;
+
+ALTER TABLE `surat_keterangan_covid` ADD CONSTRAINT `surat_keterangan_covid_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
 ALTER TABLE `surat_keterangan_rawat_inap` ADD COLUMN IF NOT EXISTS `kd_dokter` varchar(20) NOT NULL AFTER `tanggalakhir`;
 
 ALTER TABLE `surat_keterangan_rawat_inap` ADD COLUMN IF NOT EXISTS `lamasakit` varchar(20) NULL DEFAULT NULL AFTER `kd_dokter`;
@@ -2113,6 +3265,74 @@ ALTER TABLE `surat_keterangan_rawat_inap` ADD CONSTRAINT `surat_keterangan_rawat
 ALTER TABLE `surat_keterangan_rawat_inap` ADD INDEX IF NOT EXISTS `surat_keterangan_rawat_inap_dokter_FK`(`kd_dokter`) USING BTREE;
 
 ALTER TABLE `surat_keterangan_sehat` MODIFY COLUMN IF EXISTS `butawarna` enum('Ya','Tidak','-') NOT NULL AFTER `suhu`;
+
+ALTER TABLE `surat_pengajuan_cuti_pasien` DROP FOREIGN KEY IF EXISTS `surat_pengajuan_cuti_pasien_ibfk_2`;
+
+ALTER TABLE `surat_pengajuan_cuti_pasien` ADD CONSTRAINT `surat_pengajuan_cuti_pasien_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_pengajuan_cuti_pasien` DROP FOREIGN KEY IF EXISTS `surat_pengajuan_cuti_pasien_ibfk_3`;
+
+ALTER TABLE `surat_pengajuan_cuti_pasien` ADD CONSTRAINT `surat_pengajuan_cuti_pasien_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_penolakan_anjuran_medis` DROP FOREIGN KEY IF EXISTS `surat_penolakan_anjuran_medis_ibfk_3`;
+
+ALTER TABLE `surat_penolakan_anjuran_medis` ADD CONSTRAINT `surat_penolakan_anjuran_medis_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_penolakan_resusitasi` DROP FOREIGN KEY IF EXISTS `surat_penolakan_resusitasi_ibfk_2`;
+
+ALTER TABLE `surat_penolakan_resusitasi` ADD CONSTRAINT `surat_penolakan_resusitasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_penolakan_resusitasi` DROP FOREIGN KEY IF EXISTS `surat_penolakan_resusitasi_ibfk_3`;
+
+ALTER TABLE `surat_penolakan_resusitasi` ADD CONSTRAINT `surat_penolakan_resusitasi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_perlindungan_dari_kekerasan` DROP FOREIGN KEY IF EXISTS `surat_perlindungan_dari_kekerasan_ibfk_2`;
+
+ALTER TABLE `surat_perlindungan_dari_kekerasan` ADD CONSTRAINT `surat_perlindungan_dari_kekerasan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_permintaan_second_opinion` DROP FOREIGN KEY IF EXISTS `surat_permintaan_second_opinion_ibfk_2`;
+
+ALTER TABLE `surat_permintaan_second_opinion` ADD CONSTRAINT `surat_permintaan_second_opinion_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_permintaan_second_opinion` DROP FOREIGN KEY IF EXISTS `surat_permintaan_second_opinion_ibfk_3`;
+
+ALTER TABLE `surat_permintaan_second_opinion` ADD CONSTRAINT `surat_permintaan_second_opinion_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_permohonan_privasi` DROP FOREIGN KEY IF EXISTS `surat_permohonan_privasi_ibfk_2`;
+
+ALTER TABLE `surat_permohonan_privasi` ADD CONSTRAINT `surat_permohonan_privasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_pernyataan_bersedia_dirujuk` DROP FOREIGN KEY IF EXISTS `surat_pernyataan_bersedia_dirujuk_ibfk_2`;
+
+ALTER TABLE `surat_pernyataan_bersedia_dirujuk` ADD CONSTRAINT `surat_pernyataan_bersedia_dirujuk_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_pernyataan_pasien_umum` DROP FOREIGN KEY IF EXISTS `surat_pernyataan_pasien_umum_ibfk_2`;
+
+ALTER TABLE `surat_pernyataan_pasien_umum` ADD CONSTRAINT `surat_pernyataan_pasien_umum_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_persetujuan_pemeriksaan_hiv` DROP FOREIGN KEY IF EXISTS `surat_persetujuan_pemeriksaan_hiv_ibfk_2`;
+
+ALTER TABLE `surat_persetujuan_pemeriksaan_hiv` ADD CONSTRAINT `surat_persetujuan_pemeriksaan_hiv_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_persetujuan_rawat_inap` DROP FOREIGN KEY IF EXISTS `surat_persetujuan_rawat_inap_ibfk_2`;
+
+ALTER TABLE `surat_persetujuan_rawat_inap` ADD CONSTRAINT `surat_persetujuan_rawat_inap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_persetujuan_umum` DROP FOREIGN KEY IF EXISTS `surat_persetujuan_umum_ibfk_2`;
+
+ALTER TABLE `surat_persetujuan_umum` ADD CONSTRAINT `surat_persetujuan_umum_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_pulang_atas_permintaan_sendiri` DROP FOREIGN KEY IF EXISTS `surat_pulang_atas_permintaan_sendiri_ibfk_2`;
+
+ALTER TABLE `surat_pulang_atas_permintaan_sendiri` ADD CONSTRAINT `surat_pulang_atas_permintaan_sendiri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_serah_terima_barang_anggota_tubuh` DROP FOREIGN KEY IF EXISTS `surat_serah_terima_barang_anggota_tubuh_ibfk_2`;
+
+ALTER TABLE `surat_serah_terima_barang_anggota_tubuh` ADD CONSTRAINT `surat_serah_terima_barang_anggota_tubuh_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `surat_skbn` DROP FOREIGN KEY IF EXISTS `surat_skbn_ibfk_2`;
+
+ALTER TABLE `surat_skbn` ADD CONSTRAINT `surat_skbn_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `suratsakitpihak2` MODIFY COLUMN IF EXISTS `hubungan` enum('Suami','Istri','Anak','Ayah','Ibu','Saudara','Keponakan') NOT NULL AFTER `alamat`;
 
@@ -2144,6 +3364,10 @@ CREATE TABLE IF NOT EXISTS `tampjurnal_smc`  (
   `ip` varchar(25) NOT NULL,
   PRIMARY KEY (`kd_rek`, `user_id`, `ip`) USING HASH
 ) ENGINE = MEMORY CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Fixed;
+
+ALTER TABLE `telaah_farmasi` DROP FOREIGN KEY IF EXISTS `telaah_farmasi_ibfk_2`;
+
+ALTER TABLE `telaah_farmasi` ADD CONSTRAINT `telaah_farmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `tempinacbg`  (
   `coder_nik` varchar(20) NOT NULL,
@@ -2366,6 +3590,18 @@ ALTER TABLE `temporary_radiologi` DROP INDEX IF EXISTS `no`;
 ALTER TABLE `temporary_resep` DROP INDEX IF EXISTS `no`;
 
 ALTER TABLE `temporary2` DROP INDEX IF EXISTS `no`;
+
+ALTER TABLE `timeout_sebelum_insisi` DROP FOREIGN KEY IF EXISTS `timeout_sebelum_insisi_ibfk_2`;
+
+ALTER TABLE `timeout_sebelum_insisi` ADD CONSTRAINT `timeout_sebelum_insisi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `timeout_sebelum_insisi` DROP FOREIGN KEY IF EXISTS `timeout_sebelum_insisi_ibfk_3`;
+
+ALTER TABLE `timeout_sebelum_insisi` ADD CONSTRAINT `timeout_sebelum_insisi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_anestesi`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `timeout_sebelum_insisi` DROP FOREIGN KEY IF EXISTS `timeout_sebelum_insisi_ibfk_4`;
+
+ALTER TABLE `timeout_sebelum_insisi` ADD CONSTRAINT `timeout_sebelum_insisi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `trackersql` ADD INDEX IF NOT EXISTS `trackersql_tanggal_IDX`(`tanggal`) USING BTREE;
 
@@ -2722,5 +3958,21 @@ CREATE TABLE IF NOT EXISTS `user_password_smc`  (
   `tgl_ubah` datetime NOT NULL,
   PRIMARY KEY (`id_user`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+ALTER TABLE `utd_cekal_darah` DROP FOREIGN KEY IF EXISTS `utd_cekal_darah_ibfk_2`;
+
+ALTER TABLE `utd_cekal_darah` ADD CONSTRAINT `utd_cekal_darah_ibfk_2` FOREIGN KEY IF NOT EXISTS (`petugas_pemusnahan`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `utd_donor` DROP FOREIGN KEY IF EXISTS `utd_donor_ibfk_1`;
+
+ALTER TABLE `utd_donor` ADD CONSTRAINT `utd_donor_ibfk_1` FOREIGN KEY IF NOT EXISTS (`petugas_aftap`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `utd_donor` DROP FOREIGN KEY IF EXISTS `utd_donor_ibfk_2`;
+
+ALTER TABLE `utd_donor` ADD CONSTRAINT `utd_donor_ibfk_2` FOREIGN KEY IF NOT EXISTS (`petugas_u_saring`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `utd_pemisahan_komponen` DROP FOREIGN KEY IF EXISTS `utd_pemisahan_komponen_ibfk_2`;
+
+ALTER TABLE `utd_pemisahan_komponen` ADD CONSTRAINT `utd_pemisahan_komponen_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 SET FOREIGN_KEY_CHECKS=1;
