@@ -52,7 +52,8 @@ public final class DlgKegiatanFarmasi extends javax.swing.JDialog {
     private int i=0;
     private double itempengadaan=0,jmlitempengadaan=0,itemtersedia=0,jmlitemtersedia=0;
     private String qrystok="",aktifkanbatch="no";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgLhtBiaya
      * @param parent

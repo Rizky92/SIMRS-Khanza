@@ -54,7 +54,8 @@ public class SuratKontrol extends javax.swing.JDialog {
     private final String URUTNOREG = koneksiDB.URUTNOREG(), JADWALDOKTERDIREGISTRASI = koneksiDB.JADWALDOKTERDIREGISTRASI();
     private final boolean JADIKANBOOKINGSURATKONTROL = koneksiDB.JADIKANBOOKINGSURATKONTROL().equals("yes"),
         BOOKINGLANGSUNGREGISTRASI = koneksiDB.BOOKINGLANGSUNGREGISTRASI();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
 

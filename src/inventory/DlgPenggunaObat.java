@@ -41,7 +41,8 @@ public class DlgPenggunaObat extends javax.swing.JDialog {
     private int i=0;
     private double jmlobat=0;
     private String noresep="",dokter="",sqlsub="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

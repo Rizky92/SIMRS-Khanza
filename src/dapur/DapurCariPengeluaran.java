@@ -44,7 +44,8 @@ public class DapurCariPengeluaran extends javax.swing.JDialog {
     private double tagihan=0,ttltagihan=0,total=0;
     private int i=0;
     private boolean sukses=false;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

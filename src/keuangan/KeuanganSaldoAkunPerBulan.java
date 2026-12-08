@@ -37,7 +37,8 @@ public class KeuanganSaldoAkunPerBulan extends javax.swing.JDialog {
             kreditseptember,saldoakhirseptember=0,debetoktober=0,kreditoktober=0,saldoakhiroktober=0,
             debetnovember=0,kreditnovember=0,saldoakhirnovember=0,debetdesember=0,kreditdesember=0,
             saldoakhirdesember=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

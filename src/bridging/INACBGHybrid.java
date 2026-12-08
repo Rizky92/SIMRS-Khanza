@@ -76,7 +76,8 @@ public class INACBGHybrid extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private String URL="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private RMRiwayatPerawatan resume;
     private DlgBilingRalan dlgbil;

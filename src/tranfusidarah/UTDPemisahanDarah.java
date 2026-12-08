@@ -45,7 +45,8 @@ public class UTDPemisahanDarah extends javax.swing.JDialog {
     private boolean[] pilih;
     private String[] kodebarang,namabarang,jumlah,satuan,stokasal,hbeli,total;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String aktifkan="",
             sqlpscekmedis="select utd_penggunaan_medis_pemisahan_komponen.kode_brng,databarang.nama_brng,utd_penggunaan_medis_pemisahan_komponen.jml,utd_penggunaan_medis_pemisahan_komponen.harga,"+

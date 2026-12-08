@@ -60,7 +60,8 @@ public final class DlgPembayaranRanap extends javax.swing.JDialog {
     private String sqlps2="select sum(billing.totalbiaya) from billing where billing.no_rawat=? and billing.status=? ",pilihan="",tampilkan="Semua",Keterangan="Belum Bayar";
     private StringBuilder htmlContent;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

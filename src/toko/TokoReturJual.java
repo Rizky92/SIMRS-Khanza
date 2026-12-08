@@ -32,7 +32,8 @@ import keuangan.Jurnal;
 public class TokoReturJual extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private validasi Valid=new validasi();
     private riwayattoko Trackbarang=new riwayattoko();

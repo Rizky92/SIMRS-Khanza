@@ -47,7 +47,8 @@ public final class DlgCekEntryRalan extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0,kamarinap=0,ttlkamarinap=0,ttlregistrasi=0,
             tnddokter=0,ttltnddokter=0,tndpetugas=0,ttltndpetugas=0,

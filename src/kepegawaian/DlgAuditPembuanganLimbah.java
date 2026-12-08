@@ -52,7 +52,8 @@ public final class DlgAuditPembuanganLimbah extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double pemisahan_limbah_oleh_penghasil_limbah=0,limbah_infeksius_dimasukkan_kantong_kuning=0,limbah_noninfeksius_dimasukkan_kantong_hitam=0,
                 limbah_tigaperempat_diikat=0,limbah_segera_dibawa_kepembuangan_sementara=0,kotak_sampah_dalam_kondisi_bersih=0,pembagi=0,

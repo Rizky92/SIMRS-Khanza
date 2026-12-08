@@ -55,7 +55,8 @@ public final class DlgKategoriPengeluaran extends javax.swing.JDialog {
     private ResultSet rs;
     private String asalform="",akun="",kontrakun="";
     private int pilihan=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgPenyakit

@@ -48,7 +48,8 @@ public class IPSRSCariPemesanan extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private boolean sukses=false;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

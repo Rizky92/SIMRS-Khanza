@@ -50,7 +50,8 @@ public final class DlgRl36 extends javax.swing.JDialog {
     private PreparedStatement ps,pscari;
     private ResultSet rs,rscari;
     private int i=0,khusus=0,besar=0,sedang=0,kecil;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

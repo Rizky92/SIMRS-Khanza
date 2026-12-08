@@ -47,7 +47,8 @@ public final class DlgAuditBundleISK extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double pemasangan_sesuai_indikasi=0,hand_hygiene=0,menggunakan_apd_yang_tepat=0,pemasangan_menggunakan_alat_steril=0,segera_dilepas_setelah_tidak_diperlukan=0,pengisian_balon_sesuai_petunjuk=0,fiksasi_kateter_dengan_plester=0,urinebag_menggantung_tidak_menyentuh_lantai=0,pembagi=0,
                    napemasangan_sesuai_indikasi=0,nahand_hygiene=0,namenggunakan_apd_yang_tepat=0,napemasangan_menggunakan_alat_steril=0,nasegera_dilepas_setelah_tidak_diperlukan=0,napengisian_balon_sesuai_petunjuk=0,nafiksasi_kateter_dengan_plester=0,naurinebag_menggantung_tidak_menyentuh_lantai=0,

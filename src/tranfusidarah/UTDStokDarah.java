@@ -42,7 +42,8 @@ public class UTDStokDarah extends javax.swing.JDialog {
     private int i;
     private Calendar cal;
     private SimpleDateFormat sdf;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

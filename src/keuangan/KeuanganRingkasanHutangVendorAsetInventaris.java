@@ -40,7 +40,8 @@ public final class KeuanganRingkasanHutangVendorAsetInventaris extends javax.swi
     private int i;
     private String tanggaldatang="",tanggaltempo="";
     private double sisahutang=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgLhtBiaya
      * @param parent

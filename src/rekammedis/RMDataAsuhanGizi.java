@@ -58,7 +58,8 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private int i=0,umur=0;
     private String finger="";
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String alergi_telur, alergi_susu_sapi, alergi_kacang, alergi_gluten, alergi_udang, alergi_ikan, alergi_hazelnut, alergi_ayam,sttsumur="";
     private String TANGGALMUNDUR="yes";

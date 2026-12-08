@@ -47,7 +47,8 @@ public final class KeuanganPersetujuanPengajuanBiaya extends javax.swing.JDialog
     private ResultSet rs;
     private int i;
     private double belumdisetujui=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

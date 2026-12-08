@@ -66,7 +66,8 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
     private boolean sukses=true;
     private String nopengajuanbiaya="",akun="",kontrakun="";
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String Host_to_Host_Bank_Mandiri="",Akun_Biaya_Mandiri="",kodemcm="",norekening="";
 

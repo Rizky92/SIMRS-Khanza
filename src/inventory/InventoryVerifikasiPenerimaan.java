@@ -38,7 +38,8 @@ public class InventoryVerifikasiPenerimaan extends javax.swing.JDialog {
     private double h_pesan=0,subtotal=0,dis=0,besardis=0,total=0,index=0,jumlah2=0,sisipantotal1=0,sisipanpotongan=0,
             sisipantotal2=0,indextotal=0,jmltotaltagihan=0,jmlsisipan=0,jmlharikirim=0,jmlindextotal=0;
     private int i=0,jmlfaktur=0,faktursisipan=0,jmli=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

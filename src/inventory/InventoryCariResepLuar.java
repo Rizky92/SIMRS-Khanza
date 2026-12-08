@@ -57,7 +57,8 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
     private String rincianobat="",finger="";
     private int i=0,pilihan=0;
     private DateFormat format=new SimpleDateFormat("yyyy-MM-dd");
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgResepObat

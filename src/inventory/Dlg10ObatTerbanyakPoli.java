@@ -54,7 +54,8 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
     private ResultSet rspoli,rsobat,rspenjab;
     private int i=0,a=0,c;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

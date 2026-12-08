@@ -41,7 +41,8 @@ public class DlgRBJS extends javax.swing.JDialog {
     private ResultSet rs,rsralanpr,rsralandrpr,rsralandr,rsperiksalab,rsranappr,rsranapdrpr,
             rsranapdr,rsbiayaalat,rsdetaillab,rsperiksaradiologi,rsbiayasewaok,
             rsakomodasi,rsbiayasarpras;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

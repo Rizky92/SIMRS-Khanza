@@ -43,7 +43,8 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
     private int i=0,no=1;
     private double pendapatan=0,subtotalpendapatan=0,subtotalmedis=0,subtotalnonmedis=0;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean sukses=false;
     private String verifikasi_penyerahan_darah_di_kasir=Sequel.cariIsi(

@@ -30,7 +30,8 @@ public class DlgHarianHAIs extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private final Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private ResultSet rs;
     private int i=0,deku=0,urine=0,sputum=0,darah=0,antibiotik=0,jmlETT,jmlCVL,

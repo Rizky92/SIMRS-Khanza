@@ -42,7 +42,8 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
     private double totaltagihan=0;
     private boolean sukses=true,rincian=false;
     private Jurnal jur=new Jurnal();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private File file;
     private FileWriter fileWriter;

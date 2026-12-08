@@ -31,7 +31,8 @@ public class DlgKlasifikasiPasienPerBangsal extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0,jmlpasien=0,pasien=0,Minimal=0,Partial=0,Total=0,jmlMinimal=0,jmlPartial=0,jmlTotal=0;
 

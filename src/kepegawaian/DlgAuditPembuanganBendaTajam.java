@@ -52,7 +52,8 @@ public final class DlgAuditPembuanganBendaTajam extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double setiap_injeksi_needle_langsung_dimasukkan_safety_box=0,setiap_pemasangan_iv_canula_langsung_dimasukkan_safety_box=0,setiap_benda_tajam_jarum_dimasukkan_safety_box=0,
                 safety_box_tigaperempat_diganti=0,safety_box_keadaan_bersih=0,nasetiap_injeksi_needle_langsung_dimasukkan_safety_box=0,nasetiap_pemasangan_iv_canula_langsung_dimasukkan_safety_box=0,

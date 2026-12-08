@@ -63,7 +63,8 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
     private StringBuilder htmlContent;
     private String[] arrSplit;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar

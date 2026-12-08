@@ -57,7 +57,8 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
     private DlgCariPegawai pegawai;
     private StringBuilder htmlContent;
     private String finger="",lokasifile="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     public SuratPenolakanAnjuranMedis(java.awt.Frame parent, boolean modal) {

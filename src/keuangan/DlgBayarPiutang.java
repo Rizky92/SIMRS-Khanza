@@ -71,7 +71,8 @@ public final class DlgBayarPiutang extends javax.swing.JDialog {
     private JsonNode response;
     private FileReader myObj;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
      * @param parent

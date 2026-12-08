@@ -41,7 +41,8 @@ public class DlgDataSasaranUsiaLansia extends javax.swing.JDialog {
     private ResultSet rs;
     private String querydokter,querypoli,querycarabayar,querykabupaten,querykecamatan,querykelurahan,jan,feb,mar,apr,mei,jun,jul,agu,sep,okt,nov,des,queryalamat,querycari;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

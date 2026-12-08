@@ -47,7 +47,8 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
     private PreparedStatement ps,ps2,ps3;
     private ResultSet rs,rs2,rs3;
     private BackgroundMusic music;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private Date now;
     private boolean aktif=false,semua, VALIDASIULANGHASILPERMINTAANLABMB = koneksiDB.VALIDASIULANGHASILPERMINTAAN("labmb");

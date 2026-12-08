@@ -52,7 +52,8 @@ public final class DlgAuditPenangananDarah extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double menggunakan_apd_waktu_membuang_darah=0,komponen_darah_tidak_ada_dilantai=0,membuang_darah_pada_tempat_ditentukan=0,
                 pembersihan_areal_tumbahan_darah=0,apd_dibuang_di_limbah_infeksius=0,melakukan_kebersihan_tangan_setelah_prosedur=0,

@@ -33,7 +33,8 @@ public class DlgRekapPermintaanDiet extends javax.swing.JDialog {
     private String tanggal="01",stringk1="",stringk2="",stringk3="",stringutama="",stringvip="",stringvvip="";
     private String[] kodebayar,carabayar;
     private int[] totalk1,totalk2,totalk3,totalutama,totalvip,totalvvip;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

@@ -51,7 +51,8 @@ public final class DlgAuditKepatuhanAPD extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0;
     private double topi=0,pembagi=0,masker=0,kacamata=0,sarungtangan=0,apron=0,sepatu=0,natopi=0,namasker=0,nakacamata=0,nasarungtangan=0,naapron=0,nasepatu=0,ttltopi=0,ttlmasker=0,ttlkacamata=0,ttlsarungtangan=0,ttlapron=0,ttlsepatu=0,ttlpenilaian=0;

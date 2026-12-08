@@ -58,7 +58,8 @@ public final class SuratKeluar extends javax.swing.JDialog {
     private final Properties prop = new Properties();
     private WebEngine engine;
     private validasi Valid=new validasi();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgLhtBiaya
      * @param parent

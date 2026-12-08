@@ -74,7 +74,8 @@ public class DlgBookingPeriksa extends javax.swing.JFrame {
     private String[] arrSplit;
     private String kelurahan="",kecamatan="",kabupaten="",propinsi="",kdkel="",kdkec="",kdkab="",kdprop="",
                    aktifjadwal="",URUTNOREG="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean sukses=true;
 

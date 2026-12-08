@@ -51,7 +51,8 @@ public final class DlgAuditBundlePLABSI extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double sebelum_melakukan_hand_hygiene=0,menggunakan_apd_lengkap=0,lokasi_pemasangan_sesuai=0,alat_yang_digunakan_steril=0,pembersihan_kulit=0,setelah_melakukan_hand_hygiene=0,perawatan_dressing_infus=0,spoit_yang_digunakan_disposible=0,memberi_tanggal_dan_jam_pemasangan_infus=0,set_infus_setiap_72jam=0,pembagi=0,
                    nasebelum_melakukan_hand_hygiene=0,namenggunakan_apd_lengkap=0,nalokasi_pemasangan_sesuai=0,naalat_yang_digunakan_steril=0,napembersihan_kulit=0,nasetelah_melakukan_hand_hygiene=0,naperawatan_dressing_infus=0,naspoit_yang_digunakan_disposible=0,namemberi_tanggal_dan_jam_pemasangan_infus=0,naset_infus_setiap_72jam=0,

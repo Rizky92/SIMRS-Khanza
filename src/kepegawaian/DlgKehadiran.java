@@ -49,7 +49,8 @@ public final class DlgKehadiran extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String hadir="0",siang="0",malam="0",tepatwaktu="0",toleransi="0",
             terlambat1="0",terlambat2="0",terlambat3="0",pagi="0",keterlambatan="0",durasi="0";

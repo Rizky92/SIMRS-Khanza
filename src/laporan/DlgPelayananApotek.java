@@ -53,7 +53,8 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
             limabelas3=0,tigapuluh3=0,satujam3=0,lebihsatujam3=0;
     private double lamajam=0,lamajam2=0,lamajam3=0;
     private String filter="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgLhtBiaya
      * @param parent

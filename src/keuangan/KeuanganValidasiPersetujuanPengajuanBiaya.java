@@ -46,7 +46,8 @@ public final class KeuanganValidasiPersetujuanPengajuanBiaya extends javax.swing
     private ResultSet rs;
     private int i;
     private double belumdivalidasi=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

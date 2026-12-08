@@ -84,7 +84,8 @@ public final class BPJSProgramPRB extends javax.swing.JDialog {
     private JsonNode response;
     private ApiBPJS api=new ApiBPJS();
     private String URL="",link="",utc="",requestJson="",obat="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgResepObat

@@ -52,7 +52,8 @@ public final class DlgHitungALOS extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0,pasien=0;
     private double hari;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private String filter="";
     /** Creates new form DlgLhtBiaya

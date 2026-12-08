@@ -53,7 +53,8 @@ public class DlgPermintaanKonsultasiMedik extends javax.swing.JDialog {
     private String finger="",sql="";
     private DlgCariDokter dokter;
     private StringBuilder htmlContent;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
 

@@ -32,7 +32,8 @@ public class DlgBulananKlasifikasiPasienRanap extends javax.swing.JDialog {
     private final Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
     private ResultSet rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0,pasien=0,jmlpasien=0,minimal=0,partial=0,total=0,jmlminimal,jmlpartial,jmltotal;
     private StringBuilder htmlContent;

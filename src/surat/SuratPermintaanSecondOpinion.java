@@ -57,7 +57,8 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
     private int i=0;
     private DlgCariPetugas petugas;
     private String finger="",finger2="",lokasifile="",lokasifile2="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgRujuk

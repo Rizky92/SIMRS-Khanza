@@ -52,7 +52,8 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private double total=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

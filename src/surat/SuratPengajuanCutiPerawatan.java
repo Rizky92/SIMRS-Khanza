@@ -53,7 +53,8 @@ public final class SuratPengajuanCutiPerawatan extends javax.swing.JDialog {
     private DlgCariBangsal kamar;
     private StringBuilder htmlContent;
     private String finger="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     public SuratPengajuanCutiPerawatan(java.awt.Frame parent, boolean modal) {

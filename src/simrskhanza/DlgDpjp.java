@@ -57,7 +57,8 @@ public class DlgDpjp extends javax.swing.JDialog {
     private int jml=0,i=0,index=0;
     private String[] kode,nama;
     private boolean[] pilih;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgPemberianObat

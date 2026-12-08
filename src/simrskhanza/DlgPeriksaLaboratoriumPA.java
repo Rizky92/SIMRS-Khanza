@@ -61,7 +61,8 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private DlgCariPetugas petugas;
     private DlgCariDokter dokter;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private PreparedStatement pstindakan,pstindakan2,pstindakan3,pstindakan4,psset_tarif,pssetpj;
     private ResultSet rstindakan,rsset_tarif,rssetpj;

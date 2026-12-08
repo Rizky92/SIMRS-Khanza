@@ -50,7 +50,8 @@ public class DlgCariReturJual extends javax.swing.JDialog {
     private int no=0,i=0;
     private String aktifkanbatch="no";
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

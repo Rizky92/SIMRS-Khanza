@@ -48,7 +48,8 @@ public final class DlgPiutangPerAKunPiutang extends javax.swing.JDialog {
     private double[] totalpiutang;
     private int i,kolom=0,no=0;
     private double bayar=0,uangmuka=0,piutang=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya

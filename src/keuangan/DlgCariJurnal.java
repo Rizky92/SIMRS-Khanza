@@ -39,6 +39,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
     private DefaultTableCellRenderer rightRenderer = new DefaultTableCellRenderer();
     private int i=0;
     private boolean ceksukses=false;
+    private final fungsi.PembatalQuerySMC pembatalSmc = new fungsi.PembatalQuerySMC();
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -762,7 +763,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
             ceksukses = true;
             setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Valid.tabelKosongSmc(tabMode);
-            new SwingWorker<Void, Object[]>() {
+            new fungsi.SwingWorkerSMC<Void, Object[]>(pembatalSmc) {
                 private final String tgl1 = Valid.getTglSmc(TglJurnal1);
                 private final String tgl2 = Valid.getTglSmc(TglJurnal2);
                 private final String jenis = Jenis.getSelectedItem().toString().substring(0, 1);
@@ -772,7 +773,7 @@ public class DlgCariJurnal extends javax.swing.JDialog {
                 private final String cari = TCari.getText().trim();
 
                 @Override
-                protected Void doInBackground() throws Exception {
+                protected Void kerjakan() throws Exception {
                     try (PreparedStatement ps = koneksi.prepareStatement(
                         "select jurnal.no_jurnal, jurnal.no_bukti, jurnal.tgl_jurnal, jurnal.jam_jurnal, if(jurnal.jenis = 'U', 'Umum', 'Penyesuaian') as jenis, jurnal.keterangan, " +
                         "detailjurnal.kd_rek, rekening.nm_rek, detailjurnal.debet, detailjurnal.kredit from jurnal use index (tgl_jurnal) inner join detailjurnal on " +
@@ -947,6 +948,12 @@ public class DlgCariJurnal extends javax.swing.JDialog {
                 }
             }.execute();
         }
+    }
+
+    @Override
+    public void dispose() {
+        pembatalSmc.batalkan();
+        super.dispose();
     }
 
     public void setJurnal(String nojurnal,String tanggal){

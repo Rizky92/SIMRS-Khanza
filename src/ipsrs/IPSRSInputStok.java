@@ -56,7 +56,8 @@ public class IPSRSInputStok extends javax.swing.JDialog {
     private riwayatnonmedis Trackbarang=new riwayatnonmedis();
     private boolean sukses=true;
     private String order="order by ipsrsbarang.nama_brng";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private JTextField jt = new JTextField();
 

@@ -56,7 +56,8 @@ public final class BPJSHistoriPelayanan extends javax.swing.JDialog {
     private JsonNode nameNode;
     private JsonNode response;
     private String pilihan;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar

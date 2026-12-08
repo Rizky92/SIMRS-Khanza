@@ -51,7 +51,8 @@ public final class KeuanganTagihanAset extends javax.swing.JDialog {
     private double sisahutang=0,cicilan=0,bayar=0;
     private WarnaTable3 warna=new WarnaTable3();
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
 

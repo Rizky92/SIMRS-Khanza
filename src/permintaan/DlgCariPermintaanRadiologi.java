@@ -70,7 +70,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
     private ArrayList<String[]> pemeriksaanTujuanSmc=new ArrayList<>();
     private final DefaultTableModel tabModeTujuanSmc;
     private final widget.ComboBox cmbModalitySmc=new widget.ComboBox(),cmbStasiunSmc=new widget.ComboBox();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean aktif=false,semua, VALIDASIULANGHASILPERMINTAANRAD = koneksiDB.VALIDASIULANGHASILPERMINTAAN("rad");
     private String alarm="",formalarm="",nol_detik,detik,tglsampel="",tglhasil="",norm="",kamar="",namakamar="",

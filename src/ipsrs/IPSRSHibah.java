@@ -56,7 +56,8 @@ public class IPSRSHibah extends javax.swing.JDialog {
     private JsonNode response;
     private FileReader myObj;
     private riwayatnonmedis Trackbarang=new riwayatnonmedis();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

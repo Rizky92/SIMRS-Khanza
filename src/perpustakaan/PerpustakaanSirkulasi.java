@@ -48,7 +48,8 @@ public class PerpustakaanSirkulasi extends javax.swing.JDialog {
     private ResultSet rs;
     private String inventariscari="",tglcari="";
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamarInap

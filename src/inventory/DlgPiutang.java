@@ -52,7 +52,8 @@ public class DlgPiutang extends javax.swing.JDialog {
     private ResultSet rs;
     private String aktifkanbatch="no",pilihanetiket,hppfarmasi="",DEPOAKTIFOBAT="";
     private boolean sukses=true, piutangBPJS = true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

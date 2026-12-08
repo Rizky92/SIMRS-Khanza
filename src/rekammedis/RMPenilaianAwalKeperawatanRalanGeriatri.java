@@ -58,7 +58,8 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     private ResultSet rs,rs2;
     private int i=0,jml=0,index=0;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private boolean[] pilih;
     private String[] kode,masalah;

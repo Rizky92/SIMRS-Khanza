@@ -41,7 +41,8 @@ public class DlgFeeVisitDokter extends javax.swing.JDialog {
     private ResultSet rskamar,rsvisit,rsbyphone;
     private String sjmlvisit="",sjmlbyphone="",svisit="",sbyphone="",sbruto="",
             sjasa="",suangrs="",starifvisit="",starifbyphone="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

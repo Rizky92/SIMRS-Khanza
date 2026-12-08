@@ -65,7 +65,8 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
     private final validasi Valid=new validasi();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0,i2=0;
     private StringBuilder htmlContent;

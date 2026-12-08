@@ -47,7 +47,8 @@ public class DapurCariPemesanan extends javax.swing.JDialog {
     private double tagihan=0;
     private Jurnal jur=new Jurnal();
     private boolean sukses=false;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i=0;
     public String Penerimaan_Dapur="",PPN_Masukan="",Kontra_Penerimaan_Dapur="";

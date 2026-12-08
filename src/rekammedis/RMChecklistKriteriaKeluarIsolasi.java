@@ -57,7 +57,8 @@ public final class RMChecklistKriteriaKeluarIsolasi extends javax.swing.JDialog 
     private String finger="";
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgRujuk
      * @param parent

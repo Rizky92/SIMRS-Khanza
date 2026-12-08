@@ -42,7 +42,8 @@ public class DlgRBObatDokterRanap extends javax.swing.JDialog {
     private int i=0,a=0;
     private double subtotal=0,ttlbiaya=0,embalase=0,ttlembalase=0,tuslah=0,ttltuslah=0;
     private String pilihancarabayar="",jumlah,total,emb,tsl;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private DlgCariCaraBayar penjab;
 

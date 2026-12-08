@@ -56,7 +56,8 @@ public class DapurInputStok extends javax.swing.JDialog {
     private riwayatdapur Trackbarang=new riwayatdapur();
     private boolean sukses=true;
     private String order="order by dapurbarang.nama_brng";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private JTextField jt = new JTextField();
 

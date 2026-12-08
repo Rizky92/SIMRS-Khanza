@@ -50,7 +50,8 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private DlgCariPasien member;
     private DlgCariPetugas petugas;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private int i,jmlkunjungan=0,jmlpemeriksaan=0,jmlsubpemeriksaan=0;
     private PreparedStatement ps,ps2,ps3,ps4,ps5,pspermintaan;

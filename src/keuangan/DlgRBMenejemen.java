@@ -39,7 +39,8 @@ public class DlgRBMenejemen extends javax.swing.JDialog {
             psranapdrpr,psranapdr,psdetaillab,psperiksaradiologi,psbagian_rs;
     private ResultSet rs,rsralanpr,rsralandrpr,rsralandr,rsperiksalab,rsranappr,rsranapdrpr,
             rsranapdr,rsdetaillab,rsperiksaradiologi,rsbagian_rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

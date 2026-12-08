@@ -63,7 +63,8 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
     private int z=0,row;
     private String aktifkanbatch="no",hppfarmasi="";
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgPenyakit
      * @param parent

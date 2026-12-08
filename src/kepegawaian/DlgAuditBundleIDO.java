@@ -52,7 +52,8 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double pencukuran_rambut=0,antibiotik=0,temperature=0,sugar=0,pembagi=0,
                    napencukuran_rambut=0,naantibiotik=0,natemperature=0,nasugar=0,

@@ -52,7 +52,8 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     private double audit1=0,audit2=0,audit3=0,audit4=0,audit5=0,audit6=0,pembagi=0,
                    naaudit1=0,naaudit2=0,naaudit3=0,naaudit4=0,naaudit5=0,naaudit6=0,

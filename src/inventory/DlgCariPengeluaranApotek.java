@@ -53,7 +53,8 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
     private String nokeluar="",bang="",ptg="",jen="",bar="",tanggal="";
     private String aktifkanbatch="no",DEPOAKTIFOBAT="";
     private boolean sukses=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
 
     /** Creates new form DlgProgramStudi

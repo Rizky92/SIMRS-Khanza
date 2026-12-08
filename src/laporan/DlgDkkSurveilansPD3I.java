@@ -50,7 +50,8 @@ public final class DlgDkkSurveilansPD3I extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private String meninggal="",pulang="",inap="";
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    // private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = new fungsi.EksekutorSMC();
     private volatile boolean ceksukses = false;
     /** Creates new form DlgLhtBiaya
      * @param parent
