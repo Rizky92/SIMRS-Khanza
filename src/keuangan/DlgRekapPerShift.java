@@ -333,9 +333,9 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -470,7 +470,10 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         }else{Valid.pindah(evt,BtnPrint,Tgl1);}
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         switch (TabRawat.getSelectedIndex()) {
             case 0:
                 runBackground(() ->tampilralan());
@@ -490,7 +493,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
             default:
                 break;
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
@@ -750,13 +753,13 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }//GEN-LAST:event_BtnCari1ActionPerformed
 
     private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari1KeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            TabRawatMouseClicked(null);
+            TabRawatStateChanged(null);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
             Valid.pindah(evt, Tgl1, BtnPrint);

@@ -614,9 +614,9 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -834,7 +834,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
 
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            TabDataMouseClicked(null);
+            TabDataStateChanged(null);
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             BtnCari.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -845,7 +845,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        TabDataMouseClicked(null);
+        TabDataStateChanged(null);
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -866,7 +866,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
         KodePetugas.setText("");
         NamaPetugas.setText("");
         Status.setSelectedIndex(0);
-        TabDataMouseClicked(null);
+        TabDataStateChanged(null);
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -1386,13 +1386,16 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
         }
     }//GEN-LAST:event_ppValidasiPengujianActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabData.getSelectedIndex()==0){
             runBackground(() ->tampil());
         }else if(TabData.getSelectedIndex()==1){
             runBackground(() ->tampil2());
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
         if(tbVerifikasi.getSelectedRow()!= -1){
@@ -1528,19 +1531,19 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabDataMouseClicked(null);
+                        TabDataStateChanged(null);
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabDataMouseClicked(null);
+                        TabDataStateChanged(null);
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabDataMouseClicked(null);
+                        TabDataStateChanged(null);
                     }
                 }
             });

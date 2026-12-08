@@ -531,9 +531,9 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -1298,12 +1298,12 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        TabDataMouseClicked(null);
+        TabDataStateChanged(null);
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            TabDataMouseClicked(null);
+            TabDataStateChanged(null);
         }else{
             Valid.pindah(evt, TCari, BtnAll);
         }
@@ -1311,13 +1311,13 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        TabDataMouseClicked(null);
+        TabDataStateChanged(null);
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             TCari.setText("");
-            TabDataMouseClicked(null);
+            TabDataStateChanged(null);
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1403,13 +1403,16 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
         Valid.pindah(evt, KetResepTepatObat,KetResepTepatDosis);
     }//GEN-LAST:event_ResepTepatDosisKeyPressed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabData.getSelectedIndex()==0){
             runBackground(() ->tampil());
         }else if(TabData.getSelectedIndex()==1){
             runBackground(() ->tampil2());
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void ResepTepatCaraPemberianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ResepTepatCaraPemberianKeyPressed
         Valid.pindah(evt,KetResepTepatDosis,KetResepTepatCaraPemberian);

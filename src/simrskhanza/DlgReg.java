@@ -6835,9 +6835,9 @@ public final class DlgReg extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -10764,13 +10764,16 @@ public final class DlgReg extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnPoliInternalActionPerformed
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabRawat.getSelectedIndex()==0){
             tampilSmc();
         }else if(TabRawat.getSelectedIndex()==1){
             tampil2Smc();
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void tbPetugas2MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbPetugas2MousePressed
         int r = tbPetugas2.rowAtPoint(evt.getPoint());
@@ -15180,7 +15183,7 @@ public final class DlgReg extends javax.swing.JDialog {
 
     private void MnSudahTerbitSEPActionPerformed(java.awt.event.ActionEvent evt) {
         terbitsep="and exists(select * from password_asuransi where password_asuransi.kd_pj = reg_periksa.kd_pj) and exists(select * from bridging_sep where bridging_sep.no_rawat = reg_periksa.no_rawat) ";
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }
 
     private void MnPenatalaksanaanTerapiOkupasiActionPerformed(java.awt.event.ActionEvent evt) {
