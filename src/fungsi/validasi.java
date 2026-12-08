@@ -10,11 +10,13 @@ import java.awt.Dialog.ModalExclusionType;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.net.URISyntaxException;
@@ -470,29 +472,28 @@ public final class validasi {
     }
 
     public void panggilUrlSmc(String app, String url) {
-        if (app == null || app.isBlank()) {
-            panggilUrl2(url);
-        } else if (app.equalsIgnoreCase("disable")) {
+        if (app == null || app.isBlank() || "disable".equalsIgnoreCase(app)) {
             //
+        } else if ("default".equalsIgnoreCase(app)) {
+            panggilUrl2(url);
         } else {
             String os = System.getProperty("os.name").toLowerCase();
             String realpath = "";
             try {
                 if (os.contains("windows")) {
-                    if (app.equalsIgnoreCase("chrome")) {
-                        realpath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-                    } else if (app.equalsIgnoreCase("firefox")) {
-                        realpath = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
-                    } else if (app.equalsIgnoreCase("msedge")) {
-                        realpath = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+                    if ("chrome".equalsIgnoreCase(app)) {
+                        realpath = cariAplikasiWindowsSmc("chrome.exe", "Google\\Chrome\\Application\\chrome.exe");
+                    } else if ("firefox".equalsIgnoreCase(app)) {
+                        realpath = cariAplikasiWindowsSmc("firefox.exe", "Mozilla Firefox\\firefox.exe");
+                    } else if ("msedge".equalsIgnoreCase(app)) {
+                        realpath = cariAplikasiWindowsSmc("msedge.exe", "Microsoft\\Edge\\Application\\msedge.exe");
                     } else {
                         realpath = app;
                     }
-                    if (realpath.contains(".lnk")) {
-                        ProcessBuilder pb = new ProcessBuilder(new String[]{"cmd", "/c", realpath, url});
-                        pb.start();
+                    if (realpath.toLowerCase().endsWith(".lnk")) {
+                        new ProcessBuilder("cmd", "/c", "start", "", realpath, url).start();
                     } else {
-                        Runtime.getRuntime().exec(realpath + " " + url);
+                        new ProcessBuilder(realpath, url).start();
                     }
                 } else if (os.contains("mac") || os.contains("nix") || os.contains("nux")) {
                     System.out.println("Notif : Sistem operasi belum disupport, menggunakan proses default...");
@@ -502,6 +503,49 @@ public final class validasi {
                 System.out.println("Notif : " + e);
             }
         }
+    }
+
+    private String cariAplikasiWindowsSmc(String exe, String relativePath) {
+        String[] keys = {
+            "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\" + exe,
+            "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\" + exe,
+            "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\App Paths\\" + exe
+        };
+        for (String key : keys) {
+            try {
+                Process p = new ProcessBuilder("reg", "query", key, "/ve").redirectErrorStream(true).start();
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+                    String line;
+                    while ((line = br.readLine()) != null) {
+                        int type = line.indexOf("REG_");
+                        if (type < 0) {
+                            continue;
+                        }
+                        int value = line.indexOf(" ", type);
+                        if (value < 0) {
+                            continue;
+                        }
+                        File path = new File(line.substring(value).trim().replace("\"", ""));
+                        if (path.isFile()) {
+                            return path.getAbsolutePath();
+                        }
+                    }
+                }
+                p.waitFor(5, TimeUnit.SECONDS);
+            } catch (Exception e) {
+                System.out.println("Notif : " + e);
+            }
+        }
+        for (String env : new String[] {"ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"}) {
+            String root = System.getenv(env);
+            if (root != null && !root.isBlank()) {
+                File path = new File(root, relativePath);
+                if (path.isFile()) {
+                    return path.getAbsolutePath();
+                }
+            }
+        }
+        return exe;
     }
 
     public void cleanupTextSmc(JTextComponent txt) {

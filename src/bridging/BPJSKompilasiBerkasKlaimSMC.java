@@ -420,7 +420,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         internalFrame11.add(jLabel44);
         jLabel44.setBounds(0, 92, 78, 23);
 
-        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026 16:05:23" }));
+        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026 11:01:57" }));
         TanggalPulang.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPulang.setName("TanggalPulang"); // NOI18N
         TanggalPulang.setOpaque(false);
@@ -460,7 +460,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         internalFrame11.add(jLabel48);
         jLabel48.setBounds(300, 122, 100, 23);
 
-        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
         TanggalKematian.setDisplayFormat("dd-MM-yyyy");
         TanggalKematian.setEnabled(false);
         TanggalKematian.setName("TanggalKematian"); // NOI18N
@@ -629,13 +629,14 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
 
         panelBiasa5.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(50, 50, 50)));
         panelBiasa5.setName("panelBiasa5"); // NOI18N
-        panelBiasa5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 30, 5));
+        panelBiasa5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         BtnSimpanPengaturan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpanPengaturan.setMnemonic('S');
         BtnSimpanPengaturan.setText("Simpan");
         BtnSimpanPengaturan.setToolTipText("Alt+S");
         BtnSimpanPengaturan.setName("BtnSimpanPengaturan"); // NOI18N
+        BtnSimpanPengaturan.setPreferredSize(new java.awt.Dimension(100, 30));
         BtnSimpanPengaturan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnSimpanPengaturanActionPerformed(evt);
@@ -648,6 +649,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         BtnResetPengaturan.setText("Reset");
         BtnResetPengaturan.setToolTipText("Alt+S");
         BtnResetPengaturan.setName("BtnResetPengaturan"); // NOI18N
+        BtnResetPengaturan.setPreferredSize(new java.awt.Dimension(100, 30));
         BtnResetPengaturan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnResetPengaturanActionPerformed(evt);
@@ -660,7 +662,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         BtnTutupPengaturan.setText("Tutup");
         BtnTutupPengaturan.setToolTipText("Alt+U");
         BtnTutupPengaturan.setName("BtnTutupPengaturan"); // NOI18N
-        BtnTutupPengaturan.setPreferredSize(new java.awt.Dimension(86, 30));
+        BtnTutupPengaturan.setPreferredSize(new java.awt.Dimension(100, 30));
         BtnTutupPengaturan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnTutupPengaturanActionPerformed(evt);
@@ -863,7 +865,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -877,7 +879,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "25-06-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -2429,7 +2431,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (resume == null || !resume.isDisplayable()) {
-                resume = new RMRiwayatPerawatan(null, false);
+                resume = new RMRiwayatPerawatan(null, true);
                 resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 resume.addWindowListener(new WindowAdapter() {
                     @Override
@@ -2448,8 +2450,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 resume.toFront();
                 return;
             }
-            resume.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
+            resume.setVisible(true);
         }
     }//GEN-LAST:event_btnRiwayatPasienActionPerformed
 
@@ -2857,6 +2859,9 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             String aplikasipdf = "", tanggalexport = "registrasi", maxmemory = TMaxMemory.getText().trim(), kategoriUpload = "";
             boolean hapusotomatis = CekAktifkanHapusOtomatis.isSelected();
             switch (CmbPilihanAplikasiPDF.getSelectedIndex()) {
+                case 0:
+                    aplikasipdf = "default";
+                    break;
                 case 1:
                     aplikasipdf = "chrome";
                     break;
@@ -2869,11 +2874,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 case 4:
                     aplikasipdf = TPathAplikasiPDF.getText().trim();
                     break;
-                case 5:
-                    aplikasipdf = "disable";
-                    break;
                 default:
-                    aplikasipdf = "";
+                    aplikasipdf = "disable";
                     break;
             }
 
@@ -2895,11 +2897,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 ObjectMapper mapper = new ObjectMapper();
 
                 ObjectNode pengaturan = mapper.createObjectNode();
-                if (System.getProperty("os.name").toLowerCase().contains("windows")) {
-                    pengaturan.put("aplikasipdf", aplikasipdf.replace(File.separator, File.separator + File.separator));
-                } else {
-                    pengaturan.put("aplikasipdf", aplikasipdf);
-                }
+                pengaturan.put("aplikasipdf", aplikasipdf);
                 pengaturan.put("tanggalexport", tanggalexport);
                 pengaturan.put("maxmemory", maxmemory);
                 pengaturan.put("hapusotomatis", hapusotomatis);
@@ -3689,6 +3687,9 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 JsonNode root = new ObjectMapper().readTree(fr).path("pengaturan");
                 if (root.hasNonNull("aplikasipdf")) {
                     aplikasiPDF = root.path("aplikasipdf").asText();
+                    if (System.getProperty("os.name").toLowerCase().contains("windows")) {
+                        aplikasiPDF = aplikasiPDF.replaceAll("(?<=.)\\\\{2,}", "\\\\");
+                    }
                 }
 
                 if (root.hasNonNull("tanggalexport")) {
@@ -3724,7 +3725,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         }
 
         switch (aplikasiPDF) {
-            case "":
+            case "default":
                 TPathAplikasiPDF.setText("");
                 TPathAplikasiPDF.setEditable(false);
                 BtnPilihAplikasiPDF.setEnabled(false);
@@ -3748,6 +3749,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 BtnPilihAplikasiPDF.setEnabled(false);
                 CmbPilihanAplikasiPDF.setSelectedIndex(3);
                 break;
+            case "":
             case "disable":
                 TPathAplikasiPDF.setText("");
                 TPathAplikasiPDF.setEditable(false);
@@ -4897,8 +4899,17 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }
 
     private void exportRiwayatPasien(final String urutan, final boolean ada, final int row) throws Exception {
-        if (resume == null) {
-            resume = new RMRiwayatPerawatan(null, false);
+        if (resume == null || !resume.isDisplayable()) {
+            resume = new RMRiwayatPerawatan(null, true);
+            resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            resume.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    resume = null;
+                }
+            });
+            resume.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            resume.setLocationRelativeTo(internalFrame1);
         }
         try {
             resume.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
@@ -4988,6 +4999,13 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         mergePDF(selectedRow);
     }
 
+    private void bukaHasilKompilasi(final int row) {
+        File hasil = new File("./berkaspdf/" + tanggalExport + "/" + tbKompilasi.getValueAt(row, 2).toString() + ".pdf");
+        if (hasil.isFile()) {
+            Valid.panggilUrlSmc(aplikasiPDF, hasil.getAbsolutePath());
+        }
+    }
+
     private void hapusTemporaryPDF(final int row) {
         File folder = new File("./berkaspdf/" + tanggalExport);
         File[] files = folder.listFiles();
@@ -5065,6 +5083,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
 
             mergePDF();
             hapusTemporaryPDF();
+            bukaHasilKompilasi(selectedRow);
             JOptionPane.showMessageDialog(null, "Kompilasi berkas PDF berhasil!");
         } catch (KompilasiException e) {
             System.out.println("Notif : " + e.getCause().getMessage());

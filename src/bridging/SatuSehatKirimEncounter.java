@@ -6,6 +6,8 @@ package bridging;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -698,6 +700,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                /*
                                 json = "{" +
                                             "\"resourceType\": \"EpisodeOfCare\"," +
                                             "\"identifier\": [" +
@@ -737,6 +740,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
                                             "}" +
                                         "}";
+                                */
+                                json = mapper.writeValueAsString(episodeOfCareANCSmc(i));
                                 System.out.println("URL : "+link+"/EpisodeOfCare");
                                 System.out.println("Request JSON : "+json);
                                 requestEntity = new HttpEntity(json,headers);
@@ -760,6 +765,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                /*
                                 json = "{" +
                                             "\"resourceType\": \"Encounter\"," +
                                             "\"status\": \"arrived\"," +
@@ -830,6 +836,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}"+
                                             "]" +
                                         "}";
+                                */
+                                json = mapper.writeValueAsString(encounterANCSmc(i));
                                 System.out.println("URL : "+link+"/Encounter");
                                 System.out.println("Request JSON : "+json);
                                 requestEntity = new HttpEntity(json,headers);
@@ -855,6 +863,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"Encounter\"," +
                                         "\"status\": \"arrived\"," +
@@ -916,10 +925,13 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "}" +
                                         "]" +
                                     "}";
+                            */
+                            json = mapper.writeValueAsString(encounterSmc(i, "", true));
                             System.out.println("URL : "+link+"/Encounter");
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Encounter", HttpMethod.POST, requestEntity, String.class).getBody();
+                            // json=api.getRest().exchange(link+"/Encounter", HttpMethod.POST, requestEntity, String.class).getBody();
+                            json=api.kirimSmc(link+"/Encounter", HttpMethod.POST, requestEntity);
                             System.out.println("Result JSON : "+json);
                             root = mapper.readTree(json);
                             response = root.path("id");
@@ -927,10 +939,14 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 if(Sequel.menyimpantf2("satu_sehat_encounter","?,?","No.Rawat",2,new String[]{
                                     tbObat.getValueAt(i,2).toString(),response.asText()
                                 })==true){
-                                    tbObat.setValueAt(response.asText(),i,15);
-                                    tbObat.setValueAt(false,i,0);
+                                    // tbObat.setValueAt(response.asText(),i,15);
+                                    // tbObat.setValueAt(false,i,0);
+                                    pengirim.setValueAt(tbObat,response.asText(),i,15);
+                                    pengirim.setValueAt(tbObat,false,i,0);
                                 }
                             }
+                        } catch (HttpClientErrorException | HttpServerErrorException e) {
+                            System.out.println("ERROR JSON : " + e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
@@ -939,6 +955,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                /*
                                 json = "{" +
                                             "\"resourceType\": \"Encounter\"," +
                                             "\"status\": \"arrived\"," +
@@ -1000,6 +1017,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}";
+                                */
+                                json = mapper.writeValueAsString(encounterSmc(i, "", false));
                                 System.out.println("URL : "+link+"/Encounter");
                                 System.out.println("Request JSON : "+json);
                                 requestEntity = new HttpEntity(json,headers);
@@ -1066,6 +1085,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
                             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                            /*
                             json = "{" +
                                         "\"resourceType\": \"Encounter\"," +
                                         "\"id\": \""+tbObat.getValueAt(i,15).toString()+"\"," +
@@ -1128,12 +1148,16 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
                                         "}" +
                                     "}";
+                            */
+                            json = mapper.writeValueAsString(encounterSmc(i, tbObat.getValueAt(i, 15).toString(), true));
                             System.out.println("URL : "+link+"/Encounter/"+tbObat.getValueAt(i,15).toString());
                             System.out.println("Request JSON : "+json);
                             requestEntity = new HttpEntity(json,headers);
-                            json=api.getRest().exchange(link+"/Encounter/"+tbObat.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            // json=api.getRest().exchange(link+"/Encounter/"+tbObat.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
+                            json=api.kirimSmc(link+"/Encounter/"+tbObat.getValueAt(i,15).toString(), HttpMethod.PUT, requestEntity);
                             System.out.println("Result JSON : "+json);
-                            tbObat.setValueAt(false,i,0);
+                            // tbObat.setValueAt(false,i,0);
+                            pengirim.setValueAt(tbObat,false,i,0);
                         } catch (HttpClientErrorException | HttpServerErrorException e) {
                             System.out.println("ERROR JSON : " + e.getResponseBodyAsString());
                         }catch(Exception e){
@@ -1144,6 +1168,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+                                /*
                                 json = "{" +
                                             "\"resourceType\": \"Encounter\"," +
                                             "\"id\": \""+tbObat.getValueAt(i,15).toString()+"\"," +
@@ -1206,6 +1231,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
                                             "}" +
                                         "}";
+                                */
+                                json = mapper.writeValueAsString(encounterSmc(i, tbObat.getValueAt(i, 15).toString(), false));
                                 System.out.println("URL : "+link+"/Encounter/"+tbObat.getValueAt(i,15).toString());
                                 System.out.println("Request JSON : "+json);
                                 requestEntity = new HttpEntity(json,headers);
@@ -1365,6 +1392,82 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
+    }
+
+    private ObjectNode encounterSmc(int baris, String idEncounter, boolean igd) {
+        boolean ralan = "Ralan".equals(tbObat.getValueAt(baris, 13).toString());
+        ObjectNode encounter = mapper.createObjectNode();
+        encounter.put("resourceType", "Encounter");
+        if (!idEncounter.isBlank()) {
+            encounter.put("id", idEncounter);
+        }
+        encounter.putArray("identifier").addObject()
+            .put("system", "http://sys-ids.kemkes.go.id/encounter/" + koneksiDB.IDSATUSEHAT())
+            .put("value", tbObat.getValueAt(baris, 2).toString());
+        encounter.put("status", "arrived");
+        encounter.putObject("class")
+            .put("system", "http://terminology.hl7.org/CodeSystem/v3-ActCode")
+            .put("code", igd ? "EMER" : (ralan ? "AMB" : "IMP"))
+            .put("display", igd ? "emergency" : (ralan ? "ambulatory" : "inpatient encounter"));
+        encounter.putObject("subject")
+            .put("reference", "Patient/" + idpasien)
+            .put("display", tbObat.getValueAt(baris, 4).toString());
+        ObjectNode participant = encounter.putArray("participant").addObject();
+        participant.putArray("type").addObject().putArray("coding").addObject()
+            .put("system", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType")
+            .put("code", "ATND")
+            .put("display", "attender");
+        participant.putObject("individual")
+            .put("reference", "Practitioner/" + iddokter)
+            .put("display", tbObat.getValueAt(baris, 7).toString());
+        encounter.putObject("period")
+            .put("start", tbObat.getValueAt(baris, 1).toString());
+        encounter.putArray("location").addObject().putObject("location")
+            .put("reference", "Location/" + tbObat.getValueAt(baris, 11).toString())
+            .put("display", tbObat.getValueAt(baris, 10).toString());
+        ObjectNode statusHistory = encounter.putArray("statusHistory").addObject();
+        statusHistory.put("status", "arrived");
+        statusHistory.putObject("period")
+            .put("start", tbObat.getValueAt(baris, 1).toString())
+            .put("end", tbObat.getValueAt(baris, 14).toString());
+        encounter.putObject("serviceProvider")
+            .put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
+        return encounter;
+    }
+
+    private ObjectNode encounterANCSmc(int baris) {
+        ObjectNode encounter = encounterSmc(baris, "", false);
+        encounter.putArray("episodeOfCare").addObject()
+            .put("reference", "EpisodeOfCare/" + idepisode);
+        ((ArrayNode) encounter.get("identifier")).addObject()
+            .put("system", "http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC")
+            .put("value", "K1A");
+        return encounter;
+    }
+
+    private ObjectNode episodeOfCareANCSmc(int baris) {
+        ObjectNode episode = mapper.createObjectNode();
+        episode.put("resourceType", "EpisodeOfCare");
+        episode.putArray("identifier").addObject()
+            .put("system", "http://sys-ids.kemkes.go.id/episode-of-care/" + koneksiDB.IDSATUSEHAT())
+            .put("value", tbObat.getValueAt(baris, 2).toString());
+        episode.put("status", "active");
+        ObjectNode statusHistory = episode.putArray("statusHistory").addObject();
+        statusHistory.put("status", "active");
+        statusHistory.putObject("period")
+            .put("start", tbObat.getValueAt(baris, 1).toString());
+        episode.putArray("type").addObject().putArray("coding").addObject()
+            .put("system", "http://terminology.kemkes.go.id/CodeSystem/episodeofcare-type")
+            .put("code", "ANC")
+            .put("display", "Antenatal Care");
+        episode.putObject("patient")
+            .put("reference", "Patient/" + idpasien)
+            .put("display", tbObat.getValueAt(baris, 4).toString());
+        episode.putObject("period")
+            .put("start", tbObat.getValueAt(baris, 1).toString());
+        episode.putObject("managingOrganization")
+            .put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
+        return episode;
     }
 
     public void isCek(){
