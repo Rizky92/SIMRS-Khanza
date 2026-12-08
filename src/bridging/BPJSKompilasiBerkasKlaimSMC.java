@@ -109,7 +109,6 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         NAMAPJBPJS = Sequel.cariIsiSmc("select penjab.png_jawab from penjab where penjab.kd_pj = ?", KODEPJBPJS),
         KODEPPKBPJS = Sequel.cariIsiSmc("select setting.kode_ppk from setting limit 1") + "%";
     private RMRiwayatPerawatan resume = null;
-    private RMRiwayatPerawatan riwayatEkspor = null;
     private INACBGDataPersalinanIbuSMC lahir = null;
     private WebEngine engineKlaim, engineBerkasDigital;
     private String finger = "", tanggalExport = "",
@@ -2430,7 +2429,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (resume == null || !resume.isDisplayable()) {
-                resume = new RMRiwayatPerawatan(null, false);
+                resume = new RMRiwayatPerawatan(null, true);
                 resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 resume.addWindowListener(new WindowAdapter() {
                     @Override
@@ -4898,11 +4897,20 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }
 
     private void exportRiwayatPasien(final String urutan, final boolean ada, final int row) throws Exception {
-        if (riwayatEkspor == null || !riwayatEkspor.isDisplayable()) {
-            riwayatEkspor = new RMRiwayatPerawatan(null, false);
+        if (resume == null || !resume.isDisplayable()) {
+            resume = new RMRiwayatPerawatan(null, true);
+            resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            resume.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    resume = null;
+                }
+            });
+            resume.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            resume.setLocationRelativeTo(internalFrame1);
         }
         try {
-            riwayatEkspor.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
+            resume.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
         } catch (Exception e) {
             throw new KompilasiException("Riwayat Pasien", urutan, tbKompilasi.getValueAt(row, 2).toString(), e);
         }
