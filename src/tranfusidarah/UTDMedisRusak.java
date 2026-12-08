@@ -220,9 +220,9 @@ public class UTDMedisRusak extends javax.swing.JDialog {
         TabSetting.setForeground(new java.awt.Color(50, 50, 50));
         TabSetting.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSetting.setName("TabSetting"); // NOI18N
-        TabSetting.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabSettingMouseClicked(evt);
+        TabSetting.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabSettingStateChanged(evt);
             }
         });
 
@@ -881,13 +881,16 @@ public class UTDMedisRusak extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbDokterKeyPressed
 
-    private void TabSettingMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabSettingMouseClicked
+    private void TabSettingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabSettingStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabSetting.getSelectedIndex()==0){
             runBackground(() ->tampil());
         }else if(TabSetting.getSelectedIndex()==1){
             runBackground(() ->tampil2());
         }
-    }//GEN-LAST:event_TabSettingMouseClicked
+    }//GEN-LAST:event_TabSettingStateChanged
 
     private void TCari2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCari2KeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){

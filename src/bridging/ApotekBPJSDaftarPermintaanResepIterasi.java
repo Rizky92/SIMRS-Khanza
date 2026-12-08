@@ -379,9 +379,9 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -713,7 +713,7 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
                 PanelAccor.setPreferredSize(new Dimension(670,HEIGHT));
                 scrollPaneDetail.setVisible(true);
                 ChkAccor.setVisible(true);
-                TabDataMouseClicked(null);
+                TabDataStateChanged(null);
             }else if(ChkAccor.isSelected()==false){
                 ChkAccor.setVisible(false);
                 PanelAccor.setPreferredSize(new Dimension(15,HEIGHT));
@@ -760,13 +760,16 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
         panggilPhoto();
     }//GEN-LAST:event_BtnRefreshPhotoActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabData.getSelectedIndex()==0){
             panggilresep();
         }else if(TabData.getSelectedIndex()==1){
             panggilPhoto();
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     /**
     * @param args the command line arguments

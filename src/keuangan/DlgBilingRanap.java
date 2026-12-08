@@ -1981,9 +1981,9 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -4435,7 +4435,10 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         isRawat();
     }//GEN-LAST:event_chkRanapActionPerformed
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabRawat.getSelectedIndex()==2){
             try {
                 Valid.tabelKosong(tabModeLab);
@@ -4563,7 +4566,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                 System.out.println("Notif : "+e);
             }
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void MnPeriksaLabPAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPeriksaLabPAActionPerformed
         if(TPasien.getText().trim().equals("")){
@@ -4941,7 +4944,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
 
     public void isRawat() {
         TabRawat.setSelectedIndex(0);
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
         isRawatSmc();
     }
 
