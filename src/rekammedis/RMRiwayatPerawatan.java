@@ -7169,6 +7169,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+                LoadHTMLRiwayatPerawatan.setCaretPosition(0);
                 htmlContent=null;
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -41811,10 +41812,12 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private void isiHtml(final javax.swing.text.JTextComponent pane, final String html) {
         if (SwingUtilities.isEventDispatchThread()) {
             pane.setText(html);
+            LoadHTMLRiwayatPerawatan.setCaretPosition(0);
         } else {
             SwingUtilities.invokeLater(() -> {
                 if (isDisplayable()) {
                     pane.setText(html);
+                    LoadHTMLRiwayatPerawatan.setCaretPosition(0);
                 }
             });
         }
