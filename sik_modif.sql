@@ -510,11 +510,6 @@ ALTER TABLE `hasil_pemeriksaan_oct` ADD CONSTRAINT `hasil_pemeriksaan_oct_ibfk_2
 ALTER TABLE `hasil_pemeriksaan_slit_lamp` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_slit_lamp_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_slit_lamp` ADD CONSTRAINT `hasil_pemeriksaan_slit_lamp_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `hasil_pemeriksaan_spirometri` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_spirometri_ibfk_2`;
-
-ALTER TABLE `hasil_pemeriksaan_spirometri` ADD CONSTRAINT `hasil_pemeriksaan_spirometri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
 ALTER TABLE `hasil_pemeriksaan_treadmill` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_treadmill_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_treadmill` ADD CONSTRAINT `hasil_pemeriksaan_treadmill_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -531,21 +526,9 @@ ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` DROP FOREIGN KEY IF EXISTS `hasil
 
 ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` ADD CONSTRAINT `hasil_pemeriksaan_usg_gynecologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE `hasil_pemeriksaan_usg_kepala` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_kepala_ibfk_2`;
-
-ALTER TABLE `hasil_pemeriksaan_usg_kepala` ADD CONSTRAINT `hasil_pemeriksaan_usg_kepala_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `hasil_pemeriksaan_usg_mammae` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_mammae_ibfk_2`;
-
-ALTER TABLE `hasil_pemeriksaan_usg_mammae` ADD CONSTRAINT `hasil_pemeriksaan_usg_mammae_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
 ALTER TABLE `hasil_pemeriksaan_usg_neonatus` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_neonatus_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg_neonatus` ADD CONSTRAINT `hasil_pemeriksaan_usg_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `hasil_pemeriksaan_usg_testis` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_testis_ibfk_2`;
-
-ALTER TABLE `hasil_pemeriksaan_usg_testis` ADD CONSTRAINT `hasil_pemeriksaan_usg_testis_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `hasil_pemeriksaan_usg_urologi` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_urologi_ibfk_2`;
 
@@ -1067,10 +1050,6 @@ ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_6` FOREIGN 
 ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_7`;
 
 ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_7` FOREIGN KEY IF NOT EXISTS (`nip_recovery_room`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `laporan_meso` DROP FOREIGN KEY IF EXISTS `laporan_meso_ibfk_2`;
-
-ALTER TABLE `laporan_meso` ADD CONSTRAINT `laporan_meso_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `laporan_tindakan` ADD COLUMN IF NOT EXISTS `waktu_selesai` datetime NULL DEFAULT NULL AFTER `kesimpulan`;
 
@@ -1653,10 +1632,6 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaia
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ranap_neonatus_ibfk_4`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `penilaian_awal_medis_gigi_mulut` DROP FOREIGN KEY IF EXISTS `penilaian_awal_medis_gigi_mulut_ibfk_2`;
-
-ALTER TABLE `penilaian_awal_medis_gigi_mulut` ADD CONSTRAINT `penilaian_awal_medis_gigi_mulut_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `pemeriksaan_fisik_lainnya` text NULL DEFAULT NULL AFTER `keterangan_denyut_femoral`;
 
@@ -3244,10 +3219,6 @@ ALTER TABLE `surat_bebas_tbc` DROP FOREIGN KEY IF EXISTS `surat_bebas_tbc_ibfk_2
 
 ALTER TABLE `surat_bebas_tbc` ADD CONSTRAINT `surat_bebas_tbc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
-ALTER TABLE `surat_kesediaan_menunggu_igd` DROP FOREIGN KEY IF EXISTS `surat_kesediaan_menunggu_igd_ibfk_2`;
-
-ALTER TABLE `surat_kesediaan_menunggu_igd` ADD CONSTRAINT `surat_kesediaan_menunggu_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
 ALTER TABLE `surat_keterangan_covid` DROP FOREIGN KEY IF EXISTS `surat_keterangan_covid_ibfk_2`;
 
 ALTER TABLE `surat_keterangan_covid` ADD CONSTRAINT `surat_keterangan_covid_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -3301,10 +3272,6 @@ ALTER TABLE `surat_permintaan_second_opinion` ADD CONSTRAINT `surat_permintaan_s
 ALTER TABLE `surat_permohonan_privasi` DROP FOREIGN KEY IF EXISTS `surat_permohonan_privasi_ibfk_2`;
 
 ALTER TABLE `surat_permohonan_privasi` ADD CONSTRAINT `surat_permohonan_privasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE `surat_pernyataan_bersedia_dirujuk` DROP FOREIGN KEY IF EXISTS `surat_pernyataan_bersedia_dirujuk_ibfk_2`;
-
-ALTER TABLE `surat_pernyataan_bersedia_dirujuk` ADD CONSTRAINT `surat_pernyataan_bersedia_dirujuk_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 ALTER TABLE `surat_pernyataan_pasien_umum` DROP FOREIGN KEY IF EXISTS `surat_pernyataan_pasien_umum_ibfk_2`;
 
