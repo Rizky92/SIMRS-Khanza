@@ -2431,7 +2431,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (resume == null || !resume.isDisplayable()) {
-                resume = new RMRiwayatPerawatan(null, false);
+                resume = new RMRiwayatPerawatan(null, true);
                 resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 resume.addWindowListener(new WindowAdapter() {
                     @Override
@@ -2450,8 +2450,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 resume.toFront();
                 return;
             }
-            resume.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
+            resume.setVisible(true);
         }
     }//GEN-LAST:event_btnRiwayatPasienActionPerformed
 
@@ -4899,8 +4899,17 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }
 
     private void exportRiwayatPasien(final String urutan, final boolean ada, final int row) throws Exception {
-        if (resume == null) {
-            resume = new RMRiwayatPerawatan(null, false);
+        if (resume == null || !resume.isDisplayable()) {
+            resume = new RMRiwayatPerawatan(null, true);
+            resume.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            resume.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    resume = null;
+                }
+            });
+            resume.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            resume.setLocationRelativeTo(internalFrame1);
         }
         try {
             resume.kompilasiDariRiwayat(tbKompilasi.getValueAt(row, 1).toString(), tbKompilasi.getValueAt(row, 3).toString(), tanggalExport, tbKompilasi.getValueAt(row, 2).toString(), urutan);
