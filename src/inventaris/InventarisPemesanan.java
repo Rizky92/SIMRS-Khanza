@@ -950,6 +950,9 @@ public class InventarisPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_MeteraiKeyPressed
 
     private void TglPesanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglPesanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {
@@ -991,6 +994,9 @@ public class InventarisPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAllKeyPressed
 
     private void AkunAsetItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunAsetItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.tabelKosong(tabMode);
         runBackground(() ->tampil());
         LSubtotal.setText("0");

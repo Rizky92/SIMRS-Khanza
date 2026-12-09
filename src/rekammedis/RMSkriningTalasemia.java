@@ -1420,6 +1420,9 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
     }//GEN-LAST:event_DarahTepiKeyPressed
 
     private void HbItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HbItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (Hb.getSelectedItem().toString()) {
             case "< 11 mg/dl":
                 TindakLanjut.setText("Pasien dicurigai sebagai pembawa sifat Thalassemia Rujuk Ke FKTRL atau dapat juga melakukan rujukan sampel ");
@@ -1433,6 +1436,9 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
     }//GEN-LAST:event_HbItemStateChanged
 
     private void MVCItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MVCItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (MVC.getSelectedItem().toString()) {
             case "< 80 fl":
                 TindakLanjut.setText("Pasien dicurigai sebagai pembawa sifat Thalassemia Rujuk Ke FKTRL atau dapat juga melakukan rujukan sampel");
@@ -1446,6 +1452,9 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
     }//GEN-LAST:event_MVCItemStateChanged
 
     private void MCHCItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MCHCItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (MCHC.getSelectedItem().toString()) {
             case "< 27 pq":
                 TindakLanjut.setText("Pasien dicurigai sebagai pembawa sifat Thalassemia Rujuk Ke FKTRL atau dapat juga melakukan rujukan sampel");

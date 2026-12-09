@@ -964,6 +964,9 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
     private void TanggalAwalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAwalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.autonomorSmc(NoSurat, "SKR", "", "surat_keterangan_rawat_inap", "no_surat", 3, "0", TanggalAwal);
         hitungHari();
     }//GEN-LAST:event_TanggalAwalItemStateChanged
@@ -973,6 +976,9 @@ public final class SuratKeteranganRawatInap extends javax.swing.JDialog {
     }//GEN-LAST:event_LamaSakitKeyPressed
 
     private void TanggalAkhirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAkhirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungHari();
     }//GEN-LAST:event_TanggalAkhirItemStateChanged
 

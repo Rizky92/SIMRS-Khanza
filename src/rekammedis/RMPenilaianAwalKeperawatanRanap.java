@@ -6409,6 +6409,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_KetPadaDokterKeyPressed
 
     private void SkalaResiko1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko1.getSelectedIndex()==0){
             NilaiResiko1.setText("0");
         }else{
@@ -6422,6 +6425,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko1KeyPressed
 
     private void SkalaResiko2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko2.getSelectedIndex()==0){
             NilaiResiko2.setText("0");
         }else{
@@ -6435,6 +6441,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko2KeyPressed
 
     private void SkalaResiko3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko3.getSelectedIndex()==0){
             NilaiResiko3.setText("0");
         }else if(SkalaResiko3.getSelectedIndex()==1){
@@ -6450,6 +6459,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko3KeyPressed
 
     private void SkalaResiko4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko4.getSelectedIndex()==0){
             NilaiResiko4.setText("0");
         }else{
@@ -6463,6 +6475,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko4KeyPressed
 
     private void SkalaResiko5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko5.getSelectedIndex()==0){
             NilaiResiko5.setText("0");
         }else if(SkalaResiko5.getSelectedIndex()==1){
@@ -6478,6 +6493,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko5KeyPressed
 
     private void SkalaResiko6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaResiko6.getSelectedIndex()==0){
             NilaiResiko6.setText("0");
         }else{
@@ -6491,6 +6509,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaResiko6KeyPressed
 
     private void SkalaSydney1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney1.getSelectedIndex()==0){
             NilaiSydney1.setText("0");
         }else{
@@ -6504,6 +6525,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney1KeyPressed
 
     private void SkalaSydney2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney2.getSelectedIndex()==0){
             NilaiSydney2.setText("0");
         }else{
@@ -6517,6 +6541,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney2KeyPressed
 
     private void SkalaSydney3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney3.getSelectedIndex()==0){
             NilaiSydney3.setText("0");
         }else{
@@ -6530,6 +6557,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney3KeyPressed
 
     private void SkalaSydney4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney4.getSelectedIndex()==0){
             NilaiSydney4.setText("0");
         }else{
@@ -6543,6 +6573,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney4KeyPressed
 
     private void SkalaSydney5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney5.getSelectedIndex()==0){
             NilaiSydney5.setText("0");
         }else{
@@ -6556,6 +6589,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney5KeyPressed
 
     private void SkalaSydney6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney6.getSelectedIndex()==0){
             NilaiSydney6.setText("0");
         }else{
@@ -6569,6 +6605,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney6KeyPressed
 
     private void SkalaSydney7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney7.getSelectedIndex()==0){
             NilaiSydney7.setText("0");
         }else{
@@ -6582,6 +6621,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney7KeyPressed
 
     private void SkalaSydney8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney8.getSelectedIndex()==0){
             NilaiSydney8.setText("0");
         }else{
@@ -6595,6 +6637,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney8KeyPressed
 
     private void SkalaSydney9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney9.getSelectedIndex()==0){
             NilaiSydney9.setText("0");
         }else{
@@ -6608,6 +6653,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney9KeyPressed
 
     private void SkalaSydney10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney10.getSelectedIndex()==0){
             NilaiSydney10.setText("0");
         }else{
@@ -6621,6 +6669,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney10KeyPressed
 
     private void SkalaSydney11ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaSydney11ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaSydney11.getSelectedIndex()==0){
             NilaiSydney11.setText("0");
         }else{
@@ -6634,6 +6685,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaSydney11KeyPressed
 
     private void SkalaGizi1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaGizi1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaGizi1.getSelectedIndex()==0){
             NilaiGizi1.setText("0");
         }else if(SkalaGizi1.getSelectedIndex()==1){
@@ -6655,6 +6709,9 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_SkalaGizi1KeyPressed
 
     private void SkalaGizi2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaGizi2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaGizi2.getSelectedIndex()==0){
             NilaiGizi2.setText("0");
         }else if(SkalaGizi2.getSelectedIndex()==1){

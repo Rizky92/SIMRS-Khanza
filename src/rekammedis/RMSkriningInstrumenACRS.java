@@ -1543,51 +1543,81 @@ public final class RMSkriningInstrumenACRS extends javax.swing.JDialog {
     }//GEN-LAST:event_ACRS10KeyPressed
 
     private void ACRS1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS1.setText(Integer.toString(ACRS1.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS1ItemStateChanged
 
     private void ACRS2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS2.setText(Integer.toString(ACRS2.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS2ItemStateChanged
 
     private void ACRS3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        NilaiACRS3.setText(Integer.toString(ACRS3.getSelectedIndex()));
        isTotal();
     }//GEN-LAST:event_ACRS3ItemStateChanged
 
     private void ACRS4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS4.setText(Integer.toString(ACRS4.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS4ItemStateChanged
 
     private void ACRS5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS5.setText(Integer.toString(ACRS5.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS5ItemStateChanged
 
     private void ACRS6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        NilaiACRS6.setText(Integer.toString(ACRS6.getSelectedIndex()));
        isTotal();
     }//GEN-LAST:event_ACRS6ItemStateChanged
 
     private void ACRS7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS7.setText(Integer.toString(ACRS7.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS7ItemStateChanged
 
     private void ACRS8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS8.setText(Integer.toString(ACRS8.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS8ItemStateChanged
 
     private void ACRS9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS9.setText(Integer.toString(ACRS9.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS9ItemStateChanged
 
     private void ACRS10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ACRS10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiACRS10.setText(Integer.toString(ACRS10.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_ACRS10ItemStateChanged

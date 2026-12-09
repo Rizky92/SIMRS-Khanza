@@ -2420,6 +2420,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_MnFormulirSkriningInstrumenSDQActionPerformed
 
     private void SDQ1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ1.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ1.setText("0");
@@ -2442,6 +2445,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ1KeyPressed
 
     private void SDQ2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ2.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ2.setText("0");
@@ -2464,6 +2470,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ2KeyPressed
 
     private void SDQ3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ3.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ3.setText("0");
@@ -2486,6 +2495,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ3KeyPressed
 
     private void SDQ4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ4.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ4.setText("0");
@@ -2508,6 +2520,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ4KeyPressed
 
     private void SDQ5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ5.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ5.setText("0");
@@ -2530,6 +2545,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ5KeyPressed
 
     private void SDQ6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ6.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ6.setText("0");
@@ -2552,6 +2570,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ6KeyPressed
 
     private void SDQ7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ7.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ7.setText("0");
@@ -2574,6 +2595,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ7KeyPressed
 
     private void SDQ8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ8.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ8.setText("0");
@@ -2596,6 +2620,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ8KeyPressed
 
     private void SDQ9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ9.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ9.setText("0");
@@ -2618,6 +2645,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ9KeyPressed
 
     private void SDQ10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ10.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ10.setText("0");
@@ -2640,6 +2670,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ10KeyPressed
 
     private void SDQ11ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ11ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ11.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ11.setText("0");
@@ -2662,6 +2695,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ11KeyPressed
 
     private void SDQ12ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ12ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ12.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ12.setText("0");
@@ -2684,6 +2720,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ12KeyPressed
 
     private void SDQ13ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ13ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ13.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ13.setText("0");
@@ -2706,6 +2745,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ13KeyPressed
 
     private void SDQ14ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ14ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ14.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ14.setText("0");
@@ -2728,6 +2770,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ14KeyPressed
 
     private void SDQ15ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ15ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ15.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ15.setText("0");
@@ -2750,6 +2795,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ15KeyPressed
 
     private void SDQ16ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ16ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ16.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ16.setText("0");
@@ -2772,6 +2820,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ16KeyPressed
 
     private void SDQ17ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ17ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ17.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ17.setText("0");
@@ -2794,6 +2845,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ17KeyPressed
 
     private void SDQ18ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ18ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        switch (SDQ18.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ18.setText("0");
@@ -2816,6 +2870,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ18KeyPressed
 
     private void SDQ19ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ19ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ19.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ19.setText("0");
@@ -2838,6 +2895,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ19KeyPressed
 
     private void SDQ20ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ20ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ20.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ20.setText("0");
@@ -2860,6 +2920,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ20KeyPressed
 
     private void SDQ21ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ21ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ21.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ21.setText("0");
@@ -2882,6 +2945,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ21KeyPressed
 
     private void SDQ22ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ22ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ22.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ22.setText("0");
@@ -2904,6 +2970,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ22KeyPressed
 
     private void SDQ23ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ23ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ23.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ23.setText("0");
@@ -2926,6 +2995,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ23KeyPressed
 
     private void SDQ24ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ24ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ24.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ24.setText("0");
@@ -2948,6 +3020,9 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SDQ24KeyPressed
 
     private void SDQ25ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SDQ25ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (SDQ25.getSelectedItem().toString()) {
             case "Tidak Benar":
                 NilaiSDQ25.setText("0");

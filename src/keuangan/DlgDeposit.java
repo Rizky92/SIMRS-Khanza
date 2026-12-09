@@ -1155,6 +1155,9 @@ public class DlgDeposit extends javax.swing.JDialog {
     }//GEN-LAST:event_DibayarPasienKeyPressed
 
     private void AkunBayarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunBayarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             cariPPN();
             cekPPN();
@@ -1170,6 +1173,9 @@ public class DlgDeposit extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnAll1ActionPerformed
 
     private void DTPTglItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPTglItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         autoNomor();
     }//GEN-LAST:event_DTPTglItemStateChanged
 

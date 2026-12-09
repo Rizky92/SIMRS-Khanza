@@ -3902,15 +3902,24 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_formWindowOpened
 
     private void SG1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai1.setSelectedIndex(SG1.getSelectedIndex());
         TotalHasil.setText(""+(Integer.parseInt(Nilai1.getSelectedItem().toString())+Integer.parseInt(Nilai2.getSelectedItem().toString())));
     }//GEN-LAST:event_SG1ItemStateChanged
 
     private void Nilai1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Nilai1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         TotalHasil.setText(""+(Integer.parseInt(Nilai1.getSelectedItem().toString())+Integer.parseInt(Nilai2.getSelectedItem().toString())));
     }//GEN-LAST:event_Nilai1ItemStateChanged
 
     private void SG2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai2.setSelectedIndex(SG2.getSelectedIndex());
         TotalHasil.setText(""+(Integer.parseInt(Nilai1.getSelectedItem().toString())+Integer.parseInt(Nilai2.getSelectedItem().toString())));
     }//GEN-LAST:event_SG2ItemStateChanged
@@ -4172,6 +4181,9 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_KeteranganKesediaanMenerimaInformasiKeyPressed
 
     private void KehilanganBeratBadanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KehilanganBeratBadanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiKehilanganBeratBadan.setText(KehilanganBeratBadan.getSelectedIndex()+"");
         isTotalFrailty();
     }//GEN-LAST:event_KehilanganBeratBadanItemStateChanged
@@ -4181,6 +4193,9 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_KehilanganBeratBadanKeyPressed
 
     private void AktifitasFisikItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AktifitasFisikItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAktifitasFisik.setText(AktifitasFisik.getSelectedIndex()+"");
         isTotalFrailty();
     }//GEN-LAST:event_AktifitasFisikItemStateChanged
@@ -4190,6 +4205,9 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_AktifitasFisikKeyPressed
 
     private void KelelahanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KelelahanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiKelelahan.setText(Kelelahan.getSelectedIndex()+"");
         isTotalFrailty();
     }//GEN-LAST:event_KelelahanItemStateChanged
@@ -4199,6 +4217,9 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_KelelahanKeyPressed
 
     private void KekuatanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KekuatanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiKekuatan.setText(Kekuatan.getSelectedIndex()+"");
         isTotalFrailty();
     }//GEN-LAST:event_KekuatanItemStateChanged
@@ -4208,6 +4229,9 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     }//GEN-LAST:event_KekuatanKeyPressed
 
     private void WaktuBerjalanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_WaktuBerjalanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiWaktuBerjalan.setText(WaktuBerjalan.getSelectedIndex()+"");
         isTotalFrailty();
     }//GEN-LAST:event_WaktuBerjalanItemStateChanged

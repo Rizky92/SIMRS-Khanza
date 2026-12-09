@@ -2875,6 +2875,9 @@ public class DlgIKBBayi extends javax.swing.JDialog {
     }//GEN-LAST:event_KeteranganKeyPressed
 
     private void LahirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LahirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         lahir = Lahir.getDate();
         birthday = lahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         p = Period.between(birthday,today);

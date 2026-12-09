@@ -839,6 +839,9 @@ public final class LabKeslingValidasiPengujianSampel extends javax.swing.JDialog
     }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void TanggalValidasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalValidasiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

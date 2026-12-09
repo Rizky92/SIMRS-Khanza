@@ -1095,6 +1095,9 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
     }//GEN-LAST:event_cariDokterActionPerformed
 
     private void tujuanKunjunganItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_tujuanKunjunganItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (tujuanKunjungan.getSelectedIndex() == 0) {
             flagProsedur.setEnabled(false);
             flagProsedur.setSelectedIndex(0);
@@ -1120,6 +1123,9 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
     }//GEN-LAST:event_tujuanKunjunganItemStateChanged
 
     private void lakaLantasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_lakaLantasItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (lakaLantas.getSelectedIndex() == 0) {
             tglKLL.setEnabled(false);
             keterangan.setEditable(false);
@@ -1511,6 +1517,9 @@ public class DlgRegistrasiBPJS extends widget.Dialog {
     }//GEN-LAST:event_noTelpMouseClicked
 
     private void suplesiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_suplesiItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (suplesi.getSelectedIndex() == 1) {
             noSEPSuplesi.setEditable(true);
         } else {

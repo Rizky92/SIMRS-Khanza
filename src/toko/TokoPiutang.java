@@ -988,6 +988,9 @@ public class TokoPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPtgActionPerformed
 
     private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             runBackground(() ->tampil());
         }
@@ -1070,6 +1073,9 @@ public class TokoPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_TglTempoKeyPressed
 
     private void TglItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             try {
                 autoNomor();

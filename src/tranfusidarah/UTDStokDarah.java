@@ -1054,6 +1054,9 @@ public class UTDStokDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_AsalKeyPressed
 
     private void CmbCrStatusItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCrStatusItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCrStatusItemStateChanged
 
@@ -1083,14 +1086,23 @@ public class UTDStokDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_CmbCariAsalKeyPressed
 
     private void CmbCariResusItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCariResusItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCariResusItemStateChanged
 
     private void CmbCariGdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCariGdItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCariGdItemStateChanged
 
     private void CmbCariAsalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCariAsalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCariAsalItemStateChanged
 

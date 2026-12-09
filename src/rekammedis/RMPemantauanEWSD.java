@@ -1288,18 +1288,27 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor3KeyPressed
 
     private void cmbSkor1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo1();
         isjml();
         isHitung();
     }//GEN-LAST:event_cmbSkor1ItemStateChanged
 
     private void cmbSkor2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo2();
         isjml();
         isHitung();
     }//GEN-LAST:event_cmbSkor2ItemStateChanged
 
     private void cmbSkor3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo3();
         isjml();
         isHitung();
@@ -1369,6 +1378,9 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void cmbSkor4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo4();
         isjml();
         isHitung();
@@ -1379,6 +1391,9 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor4KeyPressed
 
     private void cmbSkor5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo5();
         isjml();
         isHitung();
@@ -1389,6 +1404,9 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor5KeyPressed
 
     private void cmbSkor6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo6();
         isjml();
         isHitung();
@@ -1399,6 +1417,9 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor6KeyPressed
 
     private void cmbSkor7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo7();
         isjml();
         isHitung();

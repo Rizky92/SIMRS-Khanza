@@ -3807,6 +3807,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_ppDetailSEPPesertaBtnPrintActionPerformed
 
     private void JenisPelayananItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisPelayananItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JenisPelayanan.getSelectedIndex()==0){
             KdPoli.setText("");
             NmPoli.setText("");
@@ -4181,6 +4184,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_btnPoli1KeyPressed
 
     private void TipeRujukanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TipeRujukanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TipeRujukan.getSelectedItem().equals("2. Rujuk Balik")){
             KdPpkRujukan1.setText(tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),7).toString());
             NmPpkRujukan1.setText(tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),8).toString());
@@ -5290,6 +5296,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_FlagProsedurKeyPressed
 
     private void TujuanKunjunganItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TujuanKunjunganItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TujuanKunjungan.getSelectedIndex()==0){
             FlagProsedur.setEnabled(false);
             FlagProsedur.setSelectedIndex(0);
@@ -5315,6 +5324,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_TujuanKunjunganItemStateChanged
 
     private void NaikKelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NaikKelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(NaikKelas.getSelectedIndex()>0){
             if(Pembiayaan.getSelectedIndex()==0){
                 Pembiayaan.setSelectedIndex(1);
@@ -5392,6 +5404,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDPJPLayananKeyPressed
 
     private void LakaLantasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LakaLantasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(LakaLantas.getSelectedIndex()==0){
             TanggalKKL.setEnabled(false);
             Keterangan.setEditable(false);
@@ -5405,6 +5420,9 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }//GEN-LAST:event_LakaLantasItemStateChanged
 
     private void StatusPulangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_StatusPulangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(StatusPulang.getSelectedIndex()==2){
             NoSuratKematian.setEditable(true);
             TanggalKematian.setEnabled(true);

@@ -1179,11 +1179,17 @@ public final class SuratSakit extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TanggalAwalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAwalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.autonomorSmc(NoSurat, "SKS", "", "suratsakit", "no_surat", 3, "0", TanggalAwal);
         hitungHari();
     }//GEN-LAST:event_TanggalAwalItemStateChanged
 
     private void TanggalAkhirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAkhirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungHari();
     }//GEN-LAST:event_TanggalAkhirItemStateChanged
 
