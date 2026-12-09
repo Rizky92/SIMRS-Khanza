@@ -47,6 +47,7 @@ import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
@@ -2353,6 +2354,7 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
             if(Kd2.getText().equals("")||Petugas.getText().equals("")){
                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
             }else{
+                /*
                 DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                 berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
                 try {
@@ -2364,6 +2366,9 @@ public class DlgCariPeriksaRadiologi extends javax.swing.JDialog {
                 } catch (Exception ex) {
                     System.out.println("Notifikasi : "+ex);
                 }
+                */
+                DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                berkas.tampil(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
 
                 berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 berkas.setLocationRelativeTo(internalFrame1);

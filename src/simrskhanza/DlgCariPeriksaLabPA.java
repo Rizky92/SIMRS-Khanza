@@ -40,6 +40,7 @@ import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import rekammedis.RMRiwayatPerawatan;
 
 public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
@@ -1590,6 +1591,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Gagal mengubah. Pilih dulu data yang mau dicetak.\nKlik No.Rawat pada table untuk memilih...!!!!");
         }else if(!(Kd2.getText().trim().equals(""))){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            /*
             DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
             berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
             try {
@@ -1601,6 +1603,9 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
             }
+            */
+            DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+            berkas.tampil(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
 
             berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             berkas.setLocationRelativeTo(internalFrame1);

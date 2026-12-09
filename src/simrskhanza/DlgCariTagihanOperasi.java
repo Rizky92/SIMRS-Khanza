@@ -42,6 +42,7 @@ import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import rekammedis.MasterCariTemplateLaporanOperasi;
 
 public class DlgCariTagihanOperasi extends javax.swing.JDialog {
@@ -4162,6 +4163,7 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
             if(tbDokter.getSelectedRow()>-1){
                 if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().equals("")){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    /*
                     DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                     berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
                     try {
@@ -4173,6 +4175,9 @@ public class DlgCariTagihanOperasi extends javax.swing.JDialog {
                     } catch (Exception ex) {
                         System.out.println("Notifikasi : "+ex);
                     }
+                    */
+                    DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                    berkas.tampil(tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
 
                     berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     berkas.setLocationRelativeTo(internalFrame1);
