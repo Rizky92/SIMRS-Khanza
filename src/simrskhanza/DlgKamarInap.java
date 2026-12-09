@@ -8859,6 +8859,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
             tampil();
         }
         */
+        tampil();
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
