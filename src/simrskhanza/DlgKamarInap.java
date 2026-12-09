@@ -87,7 +87,6 @@ import keuangan.DlgDeposit;
 import keuangan.DlgKamar;
 import keuangan.DlgLhtPiutang;
 import keuangan.DlgPerkiraanBiayaRanap;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataHAIs;
 import laporan.DlgDataInsidenKeselamatan;

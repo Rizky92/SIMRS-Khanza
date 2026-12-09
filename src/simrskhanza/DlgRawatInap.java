@@ -65,7 +65,6 @@ import kepegawaian.DlgCariPetugas;
 import keuangan.DlgCariPerawatanRanap;
 import keuangan.DlgCariPerawatanRanap2;
 import keuangan.Jurnal;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDiagnosaPenyakit;
 import permintaan.DlgBookingOperasi;

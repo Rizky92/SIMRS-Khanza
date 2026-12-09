@@ -93,7 +93,6 @@ import kepegawaian.DlgCariDokter2;
 import keuangan.DlgBilingParsialRalan;
 import keuangan.DlgBilingRalan;
 import keuangan.DlgLhtPiutang;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDiagnosaPenyakit;

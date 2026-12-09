@@ -39,7 +39,6 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import rekammedis.RMRiwayatPerawatan;
 

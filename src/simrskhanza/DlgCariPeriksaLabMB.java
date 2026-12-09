@@ -38,7 +38,6 @@ import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import rekammedis.RMRiwayatPerawatan;
 import surat.SuratKeteranganCovid;

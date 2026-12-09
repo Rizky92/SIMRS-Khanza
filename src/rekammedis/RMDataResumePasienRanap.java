@@ -54,7 +54,6 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
-import laporan.DlgBerkasRawat;
 import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDiagnosaPenyakit;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
