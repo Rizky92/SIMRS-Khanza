@@ -52,6 +52,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import javax.swing.DefaultCellEditor;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
@@ -364,7 +365,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         //ubah lama inap
         tabModeKamIn=new DefaultTableModel(null,new Object[]{
             "Kode Kamar","Nama Kamar","Tgl.Masuk","Jam Masuk","Tgl.Keluar",
-            "Jam Keluar","Lama Inap", "Status Kamar", "tgl_masuk", "jam_masuk"
+            "Jam Keluar","Lama Inap", "Status Kamar", "tgl_masuk", "jam_masuk", "tgl_keluar", "jam_keluar"
         }){
             @Override
             public boolean isCellEditable(int rowIndex, int colIndex){
@@ -378,7 +379,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                 java.lang.String.class, java.lang.String.class, java.lang.String.class,
                 java.lang.String.class, java.lang.String.class, java.lang.String.class,
                 java.lang.Double.class, java.lang.String.class, java.lang.String.class,
-                java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             @Override
             public Class getColumnClass(int columnIndex) {
@@ -388,7 +389,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         tbUbahLama.setModel(tabModeKamIn);
         tbUbahLama.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbUbahLama.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < 12; i++) {
             TableColumn column = tbUbahLama.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(90);
@@ -396,7 +397,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                 column.setPreferredWidth(250);
             } else if (i == 7) {
                 column.setPreferredWidth(130);
-            } else if (i == 8 || i == 9) {
+            } else if (i >= 8) {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else{
@@ -3580,59 +3581,31 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnSimpanUbahLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanUbahLamaActionPerformed
+        if (tbUbahLama.isEditing()) tbUbahLama.getCellEditor().stopCellEditing();
         if(norawatubahlama.getText().trim().equals("")||(tbUbahLama.getRowCount()<=0)){
             Valid.textKosong(norawatubahlama,"Data");
-        }else{
+        }else if (validasiUbahLamaInapSmc()) {
             sukses = true;
             z = tabModeKamIn.getRowCount();
             String tglkeluar, jamkeluar;
             Sequel.AutoComitFalse();
-            for (r = 0; r < z; r++) {
-                // "Kode Kamar", "Nama Kamar", "Tgl.Masuk", "Jam Masuk", "Tgl.Keluar", "Jam Keluar", "Lama Inap", "Status Kamar", "tgl_masuk", "jam_masuk"
-                // 0             1             2            3            4             5             6            7               8            9
-                if (((Double) tabModeKamIn.getValueAt(r, 6)) > -1) {
-                    tglkeluar = tabModeKamIn.getValueAt(r, 4).toString();
-                    jamkeluar = tabModeKamIn.getValueAt(r, 5).toString();
-                    if (tglkeluar.isBlank()) {
-                        tglkeluar = "0000-00-00";
-                    }
-                    if (jamkeluar.isBlank()) {
-                        jamkeluar = "00:00:00";
-                    }
-                    if (validasiWaktuMasukKeluarKamar(tabModeKamIn.getValueAt(r, 2).toString(), tabModeKamIn.getValueAt(r, 3).toString(), tglkeluar, jamkeluar)) {
-                        if (tabModeKamIn.getValueAt(r, 7).toString().equals("Pindah Kamar")) {
-                            int kamarTujuan = posisiWaktuPindahKamarTujuan(tglkeluar, jamkeluar);
-                            if (kamarTujuan >= 0) {
-                                if (!Sequel.mengupdatetfSmc("kamar_inap", "tgl_masuk = ?, jam_masuk = ?, tgl_keluar = ?, jam_keluar = ?, " +
-                                    "lama = ?, ttl_biaya = ? * trf_kamar", "no_rawat = ? and kd_kamar = ? and tgl_masuk = ? and jam_masuk = ?",
-                                    tabModeKamIn.getValueAt(r, 2).toString(), tabModeKamIn.getValueAt(r, 3).toString(), tglkeluar, jamkeluar,
-                                    tabModeKamIn.getValueAt(r, 6).toString(), tabModeKamIn.getValueAt(r, 6).toString(), norawatubahlama.getText(),
-                                    tabModeKamIn.getValueAt(r, 0).toString(), tabModeKamIn.getValueAt(r, 8).toString(), tabModeKamIn.getValueAt(r, 9).toString())
-                                ) {
-                                    sukses = false;
-                                }
-                            } else {
-                                sukses = false;
-                                JOptionPane.showMessageDialog(null, "Tidak dapat menemukan kamar tujuan pindah dari kamar " + tabModeKamIn.getValueAt(r, 0).toString() + "..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
-                            }
-                        } else {
-                            if (!Sequel.mengupdatetfSmc("kamar_inap", "tgl_masuk = ?, jam_masuk = ?, tgl_keluar = ?, jam_keluar = ?, " +
-                                "lama = ?, ttl_biaya = ? * trf_kamar", "no_rawat = ? and kd_kamar = ? and tgl_masuk = ? and jam_masuk = ?",
-                                tabModeKamIn.getValueAt(r, 2).toString(), tabModeKamIn.getValueAt(r, 3).toString(), tglkeluar, jamkeluar,
-                                tabModeKamIn.getValueAt(r, 6).toString(), tabModeKamIn.getValueAt(r, 6).toString(), norawatubahlama.getText(),
-                                tabModeKamIn.getValueAt(r, 0).toString(), tabModeKamIn.getValueAt(r, 8).toString(), tabModeKamIn.getValueAt(r, 9).toString())
-                            ) {
-                                sukses = false;
-                            }
-                        }
-                    } else {
-                        sukses = false;
-                        JOptionPane.showMessageDialog(null, "Waktu keluar kamar tidak boleh lebih dulu dari waktu masuk..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
-                    }
-                } else {
-                    sukses = false;
-                    JOptionPane.showMessageDialog(null, "Lama inap tidak boleh minus..!!");
+            for (r = 0; r < z && sukses; r++) {
+                // "Kode Kamar", "Nama Kamar", "Tgl.Masuk", "Jam Masuk", "Tgl.Keluar", "Jam Keluar", "Lama Inap", "Status Kamar", "tgl_masuk", "jam_masuk", "tgl_keluar", "jam_keluar"
+                // 0             1             2            3            4             5             6            7               8            9            10            11
+                tglkeluar = Objects.toString(tabModeKamIn.getValueAt(r, 4), "").trim();
+                jamkeluar = Objects.toString(tabModeKamIn.getValueAt(r, 5), "").trim();
+                if (tglkeluar.isBlank()) {
+                    tglkeluar = "0000-00-00";
                 }
+                if (jamkeluar.isBlank()) {
+                    jamkeluar = "00:00:00";
+                }
+                sukses = Sequel.mengupdatetfSmc("kamar_inap", "tgl_masuk = ?, jam_masuk = ?, tgl_keluar = ?, jam_keluar = ?, " +
+                    "lama = ?, ttl_biaya = ? * trf_kamar", "no_rawat = ? and kd_kamar = ? and tgl_masuk = ? and jam_masuk = ?",
+                    tabModeKamIn.getValueAt(r, 2).toString().trim(), tabModeKamIn.getValueAt(r, 3).toString().trim(), tglkeluar, jamkeluar,
+                    tabModeKamIn.getValueAt(r, 6).toString(), tabModeKamIn.getValueAt(r, 6).toString(), norawatubahlama.getText(),
+                    tabModeKamIn.getValueAt(r, 0).toString(), tabModeKamIn.getValueAt(r, 8).toString(), tabModeKamIn.getValueAt(r, 9).toString()
+                );
             }
             if (sukses) {
                 Sequel.Commit();
@@ -6805,7 +6778,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                     tabModeKamIn.addRow(new Object[] {
                         rs.getString("kd_kamar"), rs.getString("nm_bangsal"), rs.getString("tgl_masuk"), rs.getString("jam_masuk"),
                         rs.getString("tgl_keluar"), rs.getString("jam_keluar"), rs.getDouble("lama"), rs.getString("stts_pulang"),
-                        rs.getString("tgl_masuk"), rs.getString("jam_masuk")
+                        rs.getString("tgl_masuk"), rs.getString("jam_masuk"), rs.getString("tgl_keluar"), rs.getString("jam_keluar")
                     });
                 }
             }
@@ -7796,16 +7769,6 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         new Timer(1000, taskPerformer).start();
     }
 
-    private int posisiWaktuPindahKamarTujuan(String tgl, String jam) {
-        for (int i = 0; i < tabModeKamIn.getRowCount(); i++) {
-            if (tgl.equals(tabModeKamIn.getValueAt(i, 2).toString()) && jam.equals(tabModeKamIn.getValueAt(i, 3).toString())) {
-                return i;
-            }
-        }
-
-        return -1;
-    }
-
     private boolean belumDischargeRanap() {
         if (!koneksiDB.VALIDASIPULANGRANAPSEBELUMCLOSEBILLING()) {
             return false;
@@ -7813,15 +7776,81 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         return Sequel.cariExistsSmc("select * from kamar_inap where kamar_inap.no_rawat = ? and kamar_inap.tgl_keluar = '0000-00-00'", TNoRw.getText());
     }
 
-    private boolean validasiWaktuMasukKeluarKamar(String tglMasuk, String jamMasuk, String tglKeluar, String jamKeluar) {
+    private boolean validasiUbahLamaInapSmc() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        sdf.setLenient(false);
+        int jumlah = tabModeKamIn.getRowCount();
+        Date[] masuk = new Date[jumlah], keluar = new Date[jumlah];
+        Date registrasi;
         try {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-            Date masuk = sdf.parse(tglMasuk + " " + jamMasuk);
-            Date keluar = sdf.parse(tglKeluar + " " + jamKeluar);
-            return ((masuk.getTime() / 1000) - (keluar.getTime() / 1000)) < 0;
+            registrasi = sdf.parse(Sequel.cariIsiSmc("select concat(reg_periksa.tgl_registrasi, ' ', reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat = ?", norawatubahlama.getText()));
         } catch (Exception e) {
             System.out.println("Notif : " + e);
+            JOptionPane.showMessageDialog(null, "Waktu registrasi no. rawat " + norawatubahlama.getText() + " tidak ditemukan..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return false;
         }
+        for (int row = 0; row < jumlah; row++) {
+            String kamar = kamarUbahLamaSmc(row);
+            Object lama = tabModeKamIn.getValueAt(row, 6);
+            if (null == lama) {
+                return tolakUbahLamaSmc(row, 6, "Lama inap kamar " + kamar + " belum diisi..!!");
+            }
+            if ((Double) lama < 0) {
+                return tolakUbahLamaSmc(row, 6, "Lama inap kamar " + kamar + " tidak boleh minus..!!");
+            }
+            try {
+                masuk[row] = sdf.parse(tabModeKamIn.getValueAt(row, 2).toString().trim() + " " + tabModeKamIn.getValueAt(row, 3).toString().trim());
+            } catch (Exception e) {
+                return tolakUbahLamaSmc(row, 2, "Format waktu masuk kamar " + kamar + " tidak valid..!!\nGunakan format tanggal yyyy-MM-dd dan jam HH:mm:ss");
+            }
+            String tglKeluar = Objects.toString(tabModeKamIn.getValueAt(row, 4), "").trim(), jamKeluar = Objects.toString(tabModeKamIn.getValueAt(row, 5), "").trim();
+            if (!tglKeluar.isBlank()) {
+                try {
+                    keluar[row] = sdf.parse(tglKeluar + " " + (jamKeluar.isBlank() ? "00:00:00" : jamKeluar));
+                } catch (Exception e) {
+                    return tolakUbahLamaSmc(row, 4, "Format waktu keluar kamar " + kamar + " tidak valid..!!\nGunakan format tanggal yyyy-MM-dd dan jam HH:mm:ss");
+                }
+            }
+            if (masuk[row].before(registrasi)) {
+                return tolakUbahLamaSmc(row, 2, "Waktu masuk kamar " + kamar + " tidak boleh lebih dulu dari waktu registrasi " + sdf.format(registrasi) + "..!!");
+            }
+            if (null != keluar[row] && !masuk[row].before(keluar[row])) {
+                return tolakUbahLamaSmc(row, 4, "Waktu keluar kamar " + kamar + " harus setelah waktu masuk kamar..!!");
+            }
+        }
+        for (int row = 0; row < jumlah; row++) {
+            if (!"Pindah Kamar".equals(tabModeKamIn.getValueAt(row, 7))) {
+                continue;
+            }
+            int tujuan = -1;
+            for (int cari = 0; cari < jumlah; cari++) {
+                if (cari != row && Objects.equals(tabModeKamIn.getValueAt(row, 10), tabModeKamIn.getValueAt(cari, 8)) && Objects.equals(tabModeKamIn.getValueAt(row, 11), tabModeKamIn.getValueAt(cari, 9))) {
+                    tujuan = cari;
+                    break;
+                }
+            }
+            if (tujuan < 0) {
+                continue;
+            }
+            if (null == keluar[row] || keluar[row].getTime() != masuk[tujuan].getTime()) {
+                return tolakUbahLamaSmc(row, 4, "Waktu keluar kamar " + kamarUbahLamaSmc(row) + " harus sama dengan waktu masuk kamar tujuan pindah " + kamarUbahLamaSmc(tujuan) +
+                    " (" + sdf.format(masuk[tujuan]) + ")..!!");
+            }
+        }
+        return true;
+    }
+
+    private String kamarUbahLamaSmc(int row) {
+        return tabModeKamIn.getValueAt(row, 0) + " " + tabModeKamIn.getValueAt(row, 1);
+    }
+
+    private boolean tolakUbahLamaSmc(int row, int column, String pesan) {
+        int viewRow = tbUbahLama.convertRowIndexToView(row);
+        if (viewRow >= 0) {
+            tbUbahLama.changeSelection(viewRow, tbUbahLama.convertColumnIndexToView(column), false, false);
+        }
+        JOptionPane.showMessageDialog(null, pesan, "Peringatan", JOptionPane.WARNING_MESSAGE);
+        tbUbahLama.requestFocus();
         return false;
     }
 }
