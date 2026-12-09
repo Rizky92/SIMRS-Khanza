@@ -154,7 +154,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                    <a href='?act=Detail2&action=HAPUS&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\",\"kode\":\"".$baris["kode"]."\",\"lokasi_file\":\"".$baris["lokasi_file"]."\"}","e")."'>[hapus]</a>
+                                    <a href='?act=Detail2&action=HAPUS&iyem=".encrypt_decrypt("{\"no_rawat\":\"".$baris["no_rawat"]."\",\"kode\":\"".$baris["kode"]."\",\"lokasi_file\":\"".$baris["lokasi_file"]."\",\"noexit\":\"".$noexit."\",\"kodeberkas\":\"".$kodeberkas."\"}","e")."'>[hapus]</a>
                                    </center>
                                 </td>
                                 <td>".$baris["nama"]."</td>
