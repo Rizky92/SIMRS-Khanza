@@ -31,32 +31,6 @@ import javax.swing.table.TableColumn;
 
 public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     private static final String CLINICAL_TERM = "http://terminology.kemkes.go.id/CodeSystem/clinical-term", SNOMED = "http://snomed.info/sct";
-    private static final String[][] JENIS = {
-        {CLINICAL_TERM, "OV000370", "Diet Diabetes Melitus (DM)", "Diet Diabetes Melitus (DM)"},
-        {SNOMED, "386619000", "Low salt diet", "Diet Rendah Garam (RG)"},
-        {CLINICAL_TERM, "OV000371", "Diet Diabetes Melitus (DM) Rendah Garam (RG)", "Diet Diabetes Melitus (DM) Rendah Garam (RG)"},
-        {SNOMED, "1055207008", "Decreased fat and oil diet", "Diet Rendah Lemak (RL)"},
-        {SNOMED, "1055200005", "Increased protein and/or protein derivative diet", "Diet Tinggi Energi Tinggi Protein (TETP)"},
-        {CLINICAL_TERM, "OV000372", "Diet Hati (DH)", "Diet Hati (DH)"},
-        {CLINICAL_TERM, "OV000373", "Diet lambung (DL)", "Diet Lambung (DL)"},
-        {CLINICAL_TERM, "OV000374", "Diet Rendah Protein (RP/protein 20 - 40 g)", "Diet Rendah Protein (RP/protein 20 - 40 g)"},
-        {CLINICAL_TERM, "OV000375", "Diet Rendah Protein (RP/protein 50 g)", "Diet Rendah Protein (RP/protein 50 g)"},
-        {CLINICAL_TERM, "OV000376", "Diet Rendah Protein (RP/protein 60 g)", "Diet Rendah Protein (RP/protein 60 g)"},
-        {CLINICAL_TERM, "OV000377", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 20 - 40 g)", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 20 - 40 g)"},
-        {CLINICAL_TERM, "OV000378", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 50 g)", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 50 g)"},
-        {CLINICAL_TERM, "OV000379", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 60 g)", "Diet Diabetes Melitus Rendah Protein (DMRP/protein 60 g)"},
-        {CLINICAL_TERM, "OV000380", "Diet Jantung", "Diet Jantung"},
-        {SNOMED, "437321000124104", "Decreased iodine diet", "Diet Rendah Iodium"},
-        {SNOMED, "278904002", "Hemodialysis diet", "Diet Hemodialisis"},
-        {CLINICAL_TERM, "OV000382", "Diet Hemodialisis Diabetes Melitus", "Diet Hemodialisis Diabetes Melitus"},
-        {CLINICAL_TERM, "OV000383", "Diet Hemodialisis Rendah Garam", "Diet Hemodialisis Rendah Garam"},
-        {SNOMED, "22745007", "Low purine diet", "Diet Rendah Purin"},
-        {SNOMED, "160675002", "Low residue diet", "Diet Rendah Sisa"},
-        {CLINICAL_TERM, "OV000385", "Diet Hiperemesis", "Diet Hiperemesis"},
-        {CLINICAL_TERM, "OV000386", "Diet Preeklamsia", "Diet Preeklamsia"},
-        {CLINICAL_TERM, "OV000387", "Diet Tes pemeriksaan", "Diet Tes Pemeriksaan"},
-        {SNOMED, "765021002", "Vegetarian diet", "Diet Vegetarian"}
-    };
     private static final String[][] BENTUK = {
         {SNOMED, "228055009", "Liquidized food", "Makanan Cair"},
         {CLINICAL_TERM, "OV000368", "Makanan blenderized", "Makanan Blenderized"},
@@ -65,8 +39,8 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         {SNOMED, "228060008", "Solid food", "Makanan Biasa"}
     };
     private static final String ECL_JENIS = "ecl/<<384760004 |Feeding and dietary regime|";
-    private final List<String[]> pilihanJenis = new ArrayList<>(Arrays.asList(JENIS)), pilihanBentuk = new ArrayList<>(Arrays.asList(BENTUK));
-    private final DefaultComboBoxModel<String> modelJenis = new DefaultComboBoxModel<>(pilihan(pilihanJenis)), modelBentuk = new DefaultComboBoxModel<>(pilihan(pilihanBentuk));
+    private final List<String[]> pilihanBentuk = new ArrayList<>(Arrays.asList(BENTUK));
+    private final DefaultComboBoxModel<String> modelBentuk = new DefaultComboBoxModel<>(pilihan(pilihanBentuk));
     private final DefaultTableModel tabMode;
     private final sekuel Sequel = new sekuel();
     private final validasi Valid = new validasi();
@@ -101,7 +75,6 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         }
         tbDiet.setDefaultRenderer(Object.class, new WarnaTable());
 
-        CmbJenis.setModel(modelJenis);
         CmbBentuk.setModel(modelBentuk);
 
         TCari.setDocument(new batasInput((byte) 100).getKata(TCari));
@@ -138,10 +111,11 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         KdDiet = new widget.TextBox();
         NmDiet = new widget.TextBox();
         jLabel5 = new widget.Label();
-        CmbJenis = new widget.ComboBox();
         BtnCariSnomedJenis = new widget.Button();
         jLabel8 = new widget.Label();
         CmbBentuk = new widget.ComboBox();
+        KdDiet1 = new widget.TextBox();
+        NmDiet1 = new widget.TextBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -394,15 +368,6 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         FormInput.add(jLabel5);
         jLabel5.setBounds(0, 40, 110, 23);
 
-        CmbJenis.setName("CmbJenis"); // NOI18N
-        CmbJenis.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                CmbJenisKeyPressed(evt);
-            }
-        });
-        FormInput.add(CmbJenis);
-        CmbJenis.setBounds(114, 40, 480, 23);
-
         BtnCariSnomedJenis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnCariSnomedJenis.setMnemonic('1');
         BtnCariSnomedJenis.setToolTipText("Cari jenis diet lain di SNOMED CT (Alt+1)");
@@ -433,6 +398,17 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         });
         FormInput.add(CmbBentuk);
         CmbBentuk.setBounds(114, 70, 250, 23);
+
+        KdDiet1.setEditable(false);
+        KdDiet1.setName("KdDiet1"); // NOI18N
+        FormInput.add(KdDiet1);
+        KdDiet1.setBounds(114, 40, 60, 23);
+
+        NmDiet1.setEditable(false);
+        NmDiet1.setText("http://terminology.kemkes.go.id/CodeSystem/clinical-term");
+        NmDiet1.setName("NmDiet1"); // NOI18N
+        FormInput.add(NmDiet1);
+        NmDiet1.setBounds(177, 40, 310, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -576,10 +552,6 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         isForm();
     }//GEN-LAST:event_ChkInputActionPerformed
 
-    private void CmbJenisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CmbJenisKeyPressed
-        Valid.pindah(evt, TCari, BtnCariSnomedJenis);
-    }//GEN-LAST:event_CmbJenisKeyPressed
-
     private void CmbBentukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CmbBentukKeyPressed
         Valid.pindah(evt, BtnCariSnomedJenis, BtnSimpan);
     }//GEN-LAST:event_CmbBentukKeyPressed
@@ -591,8 +563,7 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
             public void windowClosed(WindowEvent e) {
                 JTable tabel = snomed.getTable();
                 if (-1 != tabel.getSelectedRow()) {
-                    CmbJenis.setSelectedIndex(pilih(pilihanJenis, modelJenis, tabel.getValueAt(tabel.getSelectedRow(), 0).toString(),
-                        tabel.getValueAt(tabel.getSelectedRow(), 1).toString(), tabel.getValueAt(tabel.getSelectedRow(), 2).toString()));
+                    
                 }
                 BtnCariSnomedJenis.requestFocus();
             }
@@ -672,11 +643,12 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     private widget.Button BtnSimpan;
     private widget.CekBox ChkInput;
     private widget.ComboBox CmbBentuk;
-    private widget.ComboBox CmbJenis;
     private widget.PanelBiasa FormInput;
     private widget.TextBox KdDiet;
+    private widget.TextBox KdDiet1;
     private widget.Label LCount;
     private widget.TextBox NmDiet;
+    private widget.TextBox NmDiet1;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
@@ -717,66 +689,68 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
 
     private void tampil() {
         String cari = TCari.getText().trim();
-        List<Object[]> data = new ArrayList<>();
+        tabMode.setRowCount(0);
         try (PreparedStatement ps = koneksi.prepareStatement(
-            "select diet.kd_diet, diet.nama_diet, ifnull(m.jenis_code, '') as jenis_code, ifnull(m.jenis_system, '') as jenis_system, " +
-            "ifnull(m.jenis_display, '') as jenis_display, ifnull(m.bentuk_code, '') as bentuk_code, ifnull(m.bentuk_system, '') as bentuk_system, " +
-            "ifnull(m.bentuk_display, '') as bentuk_display from diet left join satu_sehat_mapping_diet_smc m on diet.kd_diet = m.kd_diet " +
-            (cari.isEmpty() ? "" : "where diet.kd_diet like ? or diet.nama_diet like ? or m.jenis_display like ? or m.bentuk_display like ? ") +
-            "order by diet.kd_diet"
+            "select diet.kd_diet, diet.nama_diet, m.jenis_code, m.jenis_system, m.jenis_display, m.bentuk_code, m.bentuk_system, m.bentuk_display from diet inner join " +
+            "satu_sehat_mapping_diet_smc m on diet.kd_diet = m.kd_diet " + (cari.isBlank() ? "" : "where diet.kd_diet like ? or diet.nama_diet like ? or m.jenis_display " +
+            "like ? or m.bentuk_display like ? ") + "order by diet.kd_diet"
         )) {
-            if (!cari.isEmpty()) {
-                for (int i = 1; i <= 4; i++) {
-                    ps.setString(i, "%" + cari + "%");
-                }
+            int p = 0;
+            if (!cari.isBlank()) {
+                ps.setString(++p, "%" + cari + "%");
+                ps.setString(++p, "%" + cari + "%");
+                ps.setString(++p, "%" + cari + "%");
+                ps.setString(++p, "%" + cari + "%");
             }
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    data.add(new Object[] {
+                    tabMode.addRow(new Object[] {
                         rs.getString("kd_diet"), rs.getString("nama_diet"), rs.getString("jenis_code"), rs.getString("jenis_system"), rs.getString("jenis_display"),
                         rs.getString("bentuk_code"), rs.getString("bentuk_system"), rs.getString("bentuk_display")
                     });
                 }
+                LCount.setText("" + tabMode.getRowCount());
             }
         } catch (Exception e) {
             System.out.println("Notif : " + e);
         }
-        SwingUtilities.invokeLater(() -> {
-            tabMode.setRowCount(0);
-            data.forEach(tabMode::addRow);
-            LCount.setText(String.valueOf(tabMode.getRowCount()));
-        });
     }
 
     private void getData() {
-        int baris = tbDiet.getSelectedRow();
-        if (baris < 0) {
+        int row = tbDiet.getSelectedRow();
+        if (row < 0) {
             return;
         }
-        baris = tbDiet.convertRowIndexToModel(baris);
-        KdDiet.setText(tabMode.getValueAt(baris, 0).toString());
-        NmDiet.setText(tabMode.getValueAt(baris, 1).toString());
-        CmbJenis.setSelectedIndex(pilih(pilihanJenis, modelJenis, tabMode.getValueAt(baris, 2).toString(), tabMode.getValueAt(baris, 3).toString(), tabMode.getValueAt(baris, 4).toString()));
-        CmbBentuk.setSelectedIndex(pilih(pilihanBentuk, modelBentuk, tabMode.getValueAt(baris, 5).toString(), tabMode.getValueAt(baris, 6).toString(), tabMode.getValueAt(baris, 7).toString()));
+
+        row = tbDiet.convertRowIndexToModel(row);
+        KdDiet.setText(tabMode.getValueAt(row, 0).toString());
+        NmDiet.setText(tabMode.getValueAt(row, 1).toString());
+        
+        CmbBentuk.setSelectedIndex(pilih(pilihanBentuk, modelBentuk, tabMode.getValueAt(row, 5).toString(), tabMode.getValueAt(row, 6).toString(), tabMode.getValueAt(row, 7).toString()));
     }
 
     private boolean isValidInput() {
         if (KdDiet.getText().isBlank()) {
             JOptionPane.showMessageDialog(rootPane, "Silahkan pilih diet dari tabel terlebih dahulu..!!");
             tbDiet.requestFocus();
+
             return false;
         }
+
         if (0 == CmbJenis.getSelectedIndex() && 0 == CmbBentuk.getSelectedIndex()) {
             JOptionPane.showMessageDialog(rootPane, "Silahkan pilih jenis diet dan/atau bentuk makanan..!!");
             CmbJenis.requestFocus();
+
             return false;
         }
+
         return true;
     }
 
     private String[] nilaiMapping(String kdDiet) {
         String[] jenis = 0 == CmbJenis.getSelectedIndex() ? new String[] {null, null, null} : pilihanJenis.get(CmbJenis.getSelectedIndex() - 1);
         String[] bentuk = 0 == CmbBentuk.getSelectedIndex() ? new String[] {null, null, null} : pilihanBentuk.get(CmbBentuk.getSelectedIndex() - 1);
+
         return new String[] {kdDiet, jenis[1], jenis[0], jenis[2], bentuk[1], bentuk[0], bentuk[2]};
     }
 

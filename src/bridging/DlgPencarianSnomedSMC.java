@@ -43,6 +43,7 @@ import org.springframework.web.client.RestTemplate;
  * @author dosen
  */
 public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
+    public static final String ECL_JENIS_DIET = "ecl/<<384760004 |Feeding and dietary regime|";
     private final DefaultTableModel tabMode;
     private final DefaultTableModel tabModeDetail;
     private final validasi Valid = new validasi();
