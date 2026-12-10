@@ -43,7 +43,8 @@ import org.springframework.web.client.RestTemplate;
  * @author dosen
  */
 public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
-    public static final String ECL_JENIS_DIET = "ecl/<<384760004 |Feeding and dietary regime|";
+    public static final String ECL_BENTUK_DIET = "ecl/<<229961002 |Food consistency types|";
+    public static final String ECL_JENIS_DIET = "ecl/<<182922004 |Dietary regime| OR <<41829006 |Dietary finding|";
     private final DefaultTableModel tabMode;
     private final DefaultTableModel tabModeDetail;
     private final validasi Valid = new validasi();
@@ -741,6 +742,14 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
 
     public JTable getTable() {
         return tbKamar;
+    }
+
+    public Object getSelectedValue(int col) {
+        return tbKamar.getValueAt(tbKamar.getSelectedRow(), col);
+    }
+
+    public boolean hasSelectedRow() {
+        return tbKamar.getSelectedRow() >= 0;
     }
 
     public void emptTeks() {

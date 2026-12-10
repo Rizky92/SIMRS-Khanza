@@ -670,6 +670,8 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
             refSampel.setCari(nama);
             if (JENIS_DIET.equals(jenis)) {
                 refSampel.setParameter(DlgPencarianSnomedSMC.ECL_JENIS_DIET);
+            } else if (JENIS_BENTUK.equals(jenis)) {
+                refSampel.setParameter(DlgPencarianSnomedSMC.ECL_BENTUK_DIET);
             }
             refSampel.setVisible(true);
             return;
