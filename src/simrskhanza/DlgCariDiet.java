@@ -115,22 +115,18 @@ public final class DlgCariDiet extends javax.swing.JDialog {
         setUndecorated(true);
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowActivated(java.awt.event.WindowEvent evt) {
-                formWindowActivated(evt);
-            }
             public void windowOpened(java.awt.event.WindowEvent evt) {
                 formWindowOpened(evt);
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Diet ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50,50,50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Diet ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
         tbKamar.setName("tbKamar"); // NOI18N
         tbKamar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -290,10 +286,6 @@ public final class DlgCariDiet extends javax.swing.JDialog {
 
     }//GEN-LAST:event_BtnTambahActionPerformed
 
-    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-        emptTeks();
-    }//GEN-LAST:event_formWindowActivated
-
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if (Valid.umurcacheSmc("./cache/diet.iyem", 30)) {
             tampilSmc();
@@ -367,8 +359,8 @@ public final class DlgCariDiet extends javax.swing.JDialog {
     private widget.Table tbKamar;
     // End of variables declaration//GEN-END:variables
 
-    /*
     private void tampil() {
+        /*
         Valid.tabelKosong(tabMode);
         try{
             file=new File("./cache/diet.iyem");
@@ -407,9 +399,11 @@ public final class DlgCariDiet extends javax.swing.JDialog {
             if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
         }
         LCount.setText(""+tabMode.getRowCount());
+        */
     }
 
     private void tampil2() {
+        /*
         try {
             myObj = new FileReader("./cache/diet.iyem");
             root = mapper.readTree(myObj);
@@ -445,8 +439,8 @@ public final class DlgCariDiet extends javax.swing.JDialog {
             root = null;
         }
         LCount.setText(""+tabMode.getRowCount());
+        */
     }
-    */
 
     public void emptTeks() {
         TCari.requestFocus();
@@ -474,12 +468,12 @@ public final class DlgCariDiet extends javax.swing.JDialog {
                     File file = new File("./cache/diet.iyem");
                     file.createNewFile();
                     try (FileWriter fw = new FileWriter(file); ResultSet rs = koneksi.createStatement().executeQuery("select diet.kd_diet, diet.nama_diet from diet")) {
-                        ArrayNode array = mapper.createArrayNode();
+                        ObjectNode root = mapper.createObjectNode();
+                        ArrayNode array = root.putArray("diet");
                         while (rs.next()) {
-                            ObjectNode node = mapper.createObjectNode();
-                            node.put("KodeDiet", rs.getString(1));
-                            node.put("NamaDiet", rs.getString(2));
-                            array.add(node);
+                            array.addObject()
+                                .put("KodeDiet", rs.getString(1))
+                                .put("NamaDiet", rs.getString(2));
                             if (cari.isBlank()) {
                                 publish(new String[] {rs.getString(1), rs.getString(2)});
                             } else {
@@ -488,7 +482,7 @@ public final class DlgCariDiet extends javax.swing.JDialog {
                                 }
                             }
                         }
-                        fw.write(mapper.writeValueAsString(mapper.createObjectNode().set("diet", array)));
+                        fw.write(mapper.writeValueAsString(root));
                         fw.flush();
                     }
                     return null;

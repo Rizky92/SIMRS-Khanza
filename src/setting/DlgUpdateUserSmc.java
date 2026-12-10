@@ -1040,6 +1040,7 @@ public class DlgUpdateUserSmc extends javax.swing.JDialog {
         namaakses.put("satu_sehat_kirim_medicationrequest", "[L] Kirim Medication Request Satu Sehat");
         namaakses.put("satu_sehat_kirim_medication", "[L] Kirim Medication Satu Sehat");
         namaakses.put("satu_sehat_kirim_medicationstatement", "[L] Kirim Medication Statement Satu Sehat");
+        namaakses.put("satu_sehat_kirim_nutritionorder_smc", "[L] Kirim Nutrition Order (Diet) Satu Sehat");
         namaakses.put("satu_sehat_kirim_observation_labmb", "[L] Kirim Observation Lab MB Satu Sehat");
         namaakses.put("satu_sehat_kirim_observation_lab", "[L] Kirim Observation Lab PK Satu Sehat");
         namaakses.put("satu_sehat_kirim_observation_radiologi", "[L] Kirim Observation Radiologi Satu Sehat");
@@ -1063,6 +1064,7 @@ public class DlgUpdateUserSmc extends javax.swing.JDialog {
         namaakses.put("bpjs_mapping_dokterdpjp", "[L] Mapping Dokter DPJP VClaim");
         namaakses.put("inhealth_mapping_dokter", "[L] Mapping Dokter Inhealth");
         namaakses.put("pcare_mapping_dokter", "[L] Mapping Dokter PCare");
+        namaakses.put("satu_sehat_mapping_diet_smc", "[L] Mapping Diet Satu Sehat");
         namaakses.put("satu_sehat_mapping_lokasi", "[L] Mapping Lokasi Satu Sehat");
         namaakses.put("bpjs_mapping_obat_apotek", "[L] Mapping Obat Apotek BPJS");
         namaakses.put("pcare_mapping_obat", "[L] Mapping Obat PCare");

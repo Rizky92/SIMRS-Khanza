@@ -55,12 +55,16 @@ import widget.LookAndFeelSMC;
 public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
     public static final String SUMBER_LAB = "lab";
     public static final String SUMBER_RADIOLOGI = "radiologi";
+    public static final String SUMBER_DIET = "diet";
 
     private static final String SYSTEM_LOINC = "http://loinc.org";
     private static final String SYSTEM_SNOMED = "http://snomed.info/sct";
     private static final String JENIS_PEMERIKSAAN = "Pemeriksaan";
     private static final String JENIS_SAMPEL = "Sampel";
+    private static final String JENIS_DIET = "Jenis Diet";
+    private static final String JENIS_BENTUK = "Bentuk Makanan";
     private static final int PANJANG_DISPLAY = 80;
+    private static final int PANJANG_DISPLAY_DIET = 200;
 
     private final DefaultTableModel tabMode;
     private final sekuel Sequel = new sekuel();
@@ -84,11 +88,11 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
      */
     public DlgValidasiMappingSMC(java.awt.Frame parent, boolean modal, String sumber) {
         super(parent, modal);
-        this.sumber = SUMBER_RADIOLOGI.equals(sumber) ? SUMBER_RADIOLOGI : SUMBER_LAB;
+        this.sumber = SUMBER_RADIOLOGI.equals(sumber) || SUMBER_DIET.equals(sumber) ? sumber : SUMBER_LAB;
         initComponents();
 
         tabMode = new DefaultTableModel(null, new Object[] {
-                "Terima", "Jenis", "Kunci", "Nama Pemeriksaan", "Code Tersimpan", "System Tersimpan", "Display Tersimpan",
+                "Terima", "Jenis", "Kunci", SUMBER_DIET.equals(this.sumber) ? "Nama Diet" : "Nama Pemeriksaan", "Code Tersimpan", "System Tersimpan", "Display Tersimpan",
                 "Code Seharusnya", "Display Seharusnya", "Masalah"
             }) {
             @Override
@@ -133,7 +137,7 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
         tbValidasi.setDefaultRenderer(Object.class, new WarnaTable());
 
         internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(LookAndFeelSMC.PALE_GREEN),
-            SUMBER_RADIOLOGI.equals(this.sumber) ? "::[ Validasi Mapping Kode SatuSehat Radiologi ]::" : "::[ Validasi Mapping Kode SatuSehat Laboratorium ]::",
+            SUMBER_DIET.equals(this.sumber) ? "::[ Validasi Mapping Kode SatuSehat Diet ]::" : SUMBER_RADIOLOGI.equals(this.sumber) ? "::[ Validasi Mapping Kode SatuSehat Radiologi ]::" : "::[ Validasi Mapping Kode SatuSehat Laboratorium ]::",
             javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), LookAndFeelSMC.TEXT_DARK));
     }
 
@@ -432,7 +436,7 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     public void isCek() {
-        BtnTerima.setEnabled(SUMBER_RADIOLOGI.equals(sumber) ? akses.getsatu_sehat_mapping_radiologi() : akses.getsatu_sehat_mapping_lab());
+        BtnTerima.setEnabled(SUMBER_DIET.equals(sumber) ? akses.getsatu_sehat_mapping_diet_smc() : SUMBER_RADIOLOGI.equals(sumber) ? akses.getsatu_sehat_mapping_radiologi() : akses.getsatu_sehat_mapping_lab());
     }
 
     public JTable getTable() {
@@ -449,8 +453,8 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
                 baris[j] = bersihkan(null == tabel.getValueAt(i, urutan[j]) ? "" : tabel.getValueAt(i, urutan[j]).toString());
             }
 
-            tambahBaris(baris, JENIS_PEMERIKSAAN);
-            tambahBaris(baris, JENIS_SAMPEL);
+            tambahBaris(baris, SUMBER_DIET.equals(sumber) ? JENIS_DIET : JENIS_PEMERIKSAAN);
+            tambahBaris(baris, SUMBER_DIET.equals(sumber) ? JENIS_BENTUK : JENIS_SAMPEL);
         }
 
         tabMode.fireTableDataChanged();
@@ -465,10 +469,14 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
     }
 
     private void tambahBaris(String[] baris, String jenis) {
-        boolean sampel = JENIS_SAMPEL.equals(jenis);
+        boolean sampel = JENIS_SAMPEL.equals(jenis) || JENIS_BENTUK.equals(jenis);
         String code = sampel ? baris[5] : baris[2];
 
         if (code.isBlank()) {
+            return;
+        }
+
+        if (SUMBER_DIET.equals(sumber) && !SYSTEM_SNOMED.equals(sampel ? baris[6] : baris[3])) {
             return;
         }
 
@@ -544,7 +552,7 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
 
             private void validasiKode(Object[] antre) {
                 int baris = (int) antre[0];
-                boolean sampel = JENIS_SAMPEL.equals(antre[1].toString());
+                boolean sampel = isSNOMED(antre[1].toString());
                 String code = antre[2].toString(), system = antre[3].toString(), display = antre[4].toString();
                 String[] referensi = sampel ? cariSNOMED(code) : cariLOINC(code);
 
@@ -560,15 +568,15 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
 
                 List<String> masalah = new ArrayList<>();
                 String displayKoreksi = "";
-                String displayBenar = potong(referensi[0], PANJANG_DISPLAY);
+                String displayBenar = potong(referensi[0], panjangDisplay());
                 String systemBenar = sampel ? SYSTEM_SNOMED : SYSTEM_LOINC;
 
                 if (!displayBenar.equalsIgnoreCase(display)) {
                     displayKoreksi = displayBenar;
                     masalah.add("Display tidak sesuai referensi");
 
-                    if (referensi[0].trim().length() > PANJANG_DISPLAY) {
-                        masalah.add("Display dipotong " + PANJANG_DISPLAY + " karakter");
+                    if (referensi[0].trim().length() > panjangDisplay()) {
+                        masalah.add("Display dipotong " + panjangDisplay() + " karakter");
                     }
                 }
 
@@ -645,7 +653,7 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
         final String jenis = tbValidasi.getValueAt(baris, 1).toString();
         final String nama = tbValidasi.getValueAt(baris, 3).toString();
 
-        if (JENIS_SAMPEL.equals(jenis)) {
+        if (isSNOMED(jenis)) {
             DlgPencarianSnomedSMC refSampel = new DlgPencarianSnomedSMC(null, false);
             refSampel.addWindowListener(new WindowAdapter() {
                 @Override
@@ -660,6 +668,11 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
             refSampel.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
             refSampel.setLocationRelativeTo(internalFrame1);
             refSampel.setCari(nama);
+            if (JENIS_DIET.equals(jenis)) {
+                refSampel.setParameter(DlgPencarianSnomedSMC.ECL_JENIS_DIET);
+            } else if (JENIS_BENTUK.equals(jenis)) {
+                refSampel.setParameter(DlgPencarianSnomedSMC.ECL_BENTUK_DIET);
+            }
             refSampel.setVisible(true);
             return;
         }
@@ -699,7 +712,7 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
         }
 
         String codeBaru = bersihkan(code);
-        String displayBaru = potong(display, PANJANG_DISPLAY);
+        String displayBaru = potong(display, panjangDisplay());
 
         tabMode.setValueAt(codeBaru.equals(tabMode.getValueAt(baris, 4).toString()) ? "" : codeBaru, baris, 7);
         tabMode.setValueAt(displayBaru.equalsIgnoreCase(tabMode.getValueAt(baris, 6).toString()) ? "" : displayBaru, baris, 8);
@@ -854,8 +867,8 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
             return;
         }
 
-        String tabel = SUMBER_RADIOLOGI.equals(sumber) ? "satu_sehat_mapping_radiologi" : "satu_sehat_mapping_lab";
-        String kolomKunci = SUMBER_RADIOLOGI.equals(sumber) ? "kd_jenis_prw" : "id_template";
+        String tabel = SUMBER_DIET.equals(sumber) ? "satu_sehat_mapping_diet_smc" : SUMBER_RADIOLOGI.equals(sumber) ? "satu_sehat_mapping_radiologi" : "satu_sehat_mapping_lab";
+        String kolomKunci = SUMBER_DIET.equals(sumber) ? "kd_diet" : SUMBER_RADIOLOGI.equals(sumber) ? "kd_jenis_prw" : "id_template";
         int berhasil = 0;
 
         for (int i = tabMode.getRowCount() - 1; i >= 0; i--) {
@@ -863,19 +876,19 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
                 continue;
             }
 
-            boolean sampel = JENIS_SAMPEL.equals(tabMode.getValueAt(i, 1).toString());
+            String jenis = tabMode.getValueAt(i, 1).toString();
             String codeKoreksi = tabMode.getValueAt(i, 7).toString();
             String displayKoreksi = tabMode.getValueAt(i, 8).toString();
             List<String> kolom = new ArrayList<>();
             List<String> nilai = new ArrayList<>();
 
             if (!codeKoreksi.isBlank()) {
-                kolom.add((sampel ? "sampel_code" : "code") + "=?");
+                kolom.add(kolom(jenis, "code") + "=?");
                 nilai.add(codeKoreksi);
             }
 
             if (!displayKoreksi.isBlank()) {
-                kolom.add((sampel ? "sampel_display" : "display") + "=?");
+                kolom.add(kolom(jenis, "display") + "=?");
                 nilai.add(displayKoreksi);
             }
 
@@ -892,6 +905,30 @@ public final class DlgValidasiMappingSMC extends javax.swing.JDialog {
         tabMode.fireTableDataChanged();
         hitungMasalah();
         JOptionPane.showMessageDialog(null, berhasil + " dari " + terpilih + " koreksi berhasil diterapkan.");
+    }
+
+    private static boolean isSNOMED(String jenis) {
+        return !JENIS_PEMERIKSAAN.equals(jenis);
+    }
+
+    private static String kolom(String jenis, String nama) {
+        if (JENIS_SAMPEL.equals(jenis)) {
+            return "sampel_" + nama;
+        }
+
+        if (JENIS_DIET.equals(jenis)) {
+            return "jenis_" + nama;
+        }
+
+        if (JENIS_BENTUK.equals(jenis)) {
+            return "bentuk_" + nama;
+        }
+
+        return nama;
+    }
+
+    private int panjangDisplay() {
+        return SUMBER_DIET.equals(sumber) ? PANJANG_DISPLAY_DIET : PANJANG_DISPLAY;
     }
 
     private String bersihkan(String value) {
