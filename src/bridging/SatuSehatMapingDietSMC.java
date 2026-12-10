@@ -8,11 +8,15 @@ import fungsi.sekuel;
 import fungsi.validasi;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -60,6 +64,9 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         {SNOMED, "228059003", "Soft food", "Makanan Lunak"},
         {SNOMED, "228060008", "Solid food", "Makanan Biasa"}
     };
+    private static final String ECL_JENIS = "ecl/<<384760004 |Feeding and dietary regime|";
+    private final List<String[]> pilihanJenis = new ArrayList<>(Arrays.asList(JENIS)), pilihanBentuk = new ArrayList<>(Arrays.asList(BENTUK));
+    private final DefaultComboBoxModel<String> modelJenis = new DefaultComboBoxModel<>(pilihan(pilihanJenis)), modelBentuk = new DefaultComboBoxModel<>(pilihan(pilihanBentuk));
     private final DefaultTableModel tabMode;
     private final sekuel Sequel = new sekuel();
     private final validasi Valid = new validasi();
@@ -94,8 +101,8 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         }
         tbDiet.setDefaultRenderer(Object.class, new WarnaTable());
 
-        CmbJenis.setModel(new DefaultComboBoxModel<>(pilihan(JENIS)));
-        CmbBentuk.setModel(new DefaultComboBoxModel<>(pilihan(BENTUK)));
+        CmbJenis.setModel(modelJenis);
+        CmbBentuk.setModel(modelBentuk);
 
         TCari.setDocument(new batasInput((byte) 100).getKata(TCari));
 
@@ -132,6 +139,7 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         NmDiet = new widget.TextBox();
         jLabel5 = new widget.Label();
         CmbJenis = new widget.ComboBox();
+        BtnCariSnomedJenis = new widget.Button();
         jLabel8 = new widget.Label();
         CmbBentuk = new widget.ComboBox();
 
@@ -395,6 +403,23 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         FormInput.add(CmbJenis);
         CmbJenis.setBounds(114, 40, 480, 23);
 
+        BtnCariSnomedJenis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnCariSnomedJenis.setMnemonic('1');
+        BtnCariSnomedJenis.setToolTipText("Cari jenis diet lain di SNOMED CT (Alt+1)");
+        BtnCariSnomedJenis.setName("BtnCariSnomedJenis"); // NOI18N
+        BtnCariSnomedJenis.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariSnomedJenisActionPerformed(evt);
+            }
+        });
+        BtnCariSnomedJenis.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnCariSnomedJenisKeyPressed(evt);
+            }
+        });
+        FormInput.add(BtnCariSnomedJenis);
+        BtnCariSnomedJenis.setBounds(597, 40, 28, 23);
+
         jLabel8.setText("Bentuk Makanan :");
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
@@ -552,12 +577,48 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void CmbJenisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CmbJenisKeyPressed
-        Valid.pindah(evt, TCari, CmbBentuk);
+        Valid.pindah(evt, TCari, BtnCariSnomedJenis);
     }//GEN-LAST:event_CmbJenisKeyPressed
 
     private void CmbBentukKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_CmbBentukKeyPressed
-        Valid.pindah(evt, CmbJenis, BtnSimpan);
+        Valid.pindah(evt, BtnCariSnomedJenis, BtnSimpan);
     }//GEN-LAST:event_CmbBentukKeyPressed
+
+    private void BtnCariSnomedJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariSnomedJenisActionPerformed
+        DlgPencarianSnomedSMC snomed = new DlgPencarianSnomedSMC(null, false);
+        snomed.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                JTable tabel = snomed.getTable();
+                if (-1 != tabel.getSelectedRow()) {
+                    CmbJenis.setSelectedIndex(pilih(pilihanJenis, modelJenis, tabel.getValueAt(tabel.getSelectedRow(), 0).toString(),
+                        tabel.getValueAt(tabel.getSelectedRow(), 1).toString(), tabel.getValueAt(tabel.getSelectedRow(), 2).toString()));
+                }
+                BtnCariSnomedJenis.requestFocus();
+            }
+        });
+        snomed.getTable().addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (KeyEvent.VK_SPACE == e.getKeyCode()) {
+                    snomed.dispose();
+                }
+            }
+        });
+        snomed.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        snomed.setLocationRelativeTo(internalFrame1);
+        snomed.emptTeks();
+        snomed.setParameter(ECL_JENIS);
+        snomed.setVisible(true);
+    }//GEN-LAST:event_BtnCariSnomedJenisActionPerformed
+
+    private void BtnCariSnomedJenisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariSnomedJenisKeyPressed
+        if (KeyEvent.VK_ENTER == evt.getKeyCode()) {
+            BtnCariSnomedJenisActionPerformed(null);
+        } else {
+            Valid.pindah(evt, CmbJenis, CmbBentuk);
+        }
+    }//GEN-LAST:event_BtnCariSnomedJenisKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         runBackground(this::tampil);
@@ -604,6 +665,7 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
+    private widget.Button BtnCariSnomedJenis;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
@@ -630,22 +692,27 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     private widget.Table tbDiet;
     // End of variables declaration//GEN-END:variables
 
-    private static String[] pilihan(String[][] referensi) {
-        String[] hasil = new String[referensi.length + 1];
+    private static String[] pilihan(List<String[]> referensi) {
+        String[] hasil = new String[referensi.size() + 1];
         hasil[0] = "-";
-        for (int i = 0; i < referensi.length; i++) {
-            hasil[i + 1] = referensi[i][3] + " (" + referensi[i][1] + ")";
+        for (int i = 0; i < referensi.size(); i++) {
+            hasil[i + 1] = referensi.get(i)[3] + " (" + referensi.get(i)[1] + ")";
         }
         return hasil;
     }
 
-    private static int indeks(String[][] referensi, String code) {
-        for (int i = 0; i < referensi.length; i++) {
-            if (referensi[i][1].equals(code)) {
+    private static int pilih(List<String[]> referensi, DefaultComboBoxModel<String> model, String code, String system, String display) {
+        if (code.isBlank()) {
+            return 0;
+        }
+        for (int i = 0; i < referensi.size(); i++) {
+            if (referensi.get(i)[1].equals(code)) {
                 return i + 1;
             }
         }
-        return 0;
+        referensi.add(new String[] {system, code, display, display});
+        model.addElement(display + " (" + code + ")");
+        return referensi.size();
     }
 
     private void tampil() {
@@ -689,8 +756,8 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
         baris = tbDiet.convertRowIndexToModel(baris);
         KdDiet.setText(tabMode.getValueAt(baris, 0).toString());
         NmDiet.setText(tabMode.getValueAt(baris, 1).toString());
-        CmbJenis.setSelectedIndex(indeks(JENIS, tabMode.getValueAt(baris, 2).toString()));
-        CmbBentuk.setSelectedIndex(indeks(BENTUK, tabMode.getValueAt(baris, 5).toString()));
+        CmbJenis.setSelectedIndex(pilih(pilihanJenis, modelJenis, tabMode.getValueAt(baris, 2).toString(), tabMode.getValueAt(baris, 3).toString(), tabMode.getValueAt(baris, 4).toString()));
+        CmbBentuk.setSelectedIndex(pilih(pilihanBentuk, modelBentuk, tabMode.getValueAt(baris, 5).toString(), tabMode.getValueAt(baris, 6).toString(), tabMode.getValueAt(baris, 7).toString()));
     }
 
     private boolean isValidInput() {
@@ -708,8 +775,8 @@ public final class SatuSehatMapingDietSMC extends javax.swing.JDialog {
     }
 
     private String[] nilaiMapping(String kdDiet) {
-        String[] jenis = 0 == CmbJenis.getSelectedIndex() ? new String[] {null, null, null} : JENIS[CmbJenis.getSelectedIndex() - 1];
-        String[] bentuk = 0 == CmbBentuk.getSelectedIndex() ? new String[] {null, null, null} : BENTUK[CmbBentuk.getSelectedIndex() - 1];
+        String[] jenis = 0 == CmbJenis.getSelectedIndex() ? new String[] {null, null, null} : pilihanJenis.get(CmbJenis.getSelectedIndex() - 1);
+        String[] bentuk = 0 == CmbBentuk.getSelectedIndex() ? new String[] {null, null, null} : pilihanBentuk.get(CmbBentuk.getSelectedIndex() - 1);
         return new String[] {kdDiet, jenis[1], jenis[0], jenis[2], bentuk[1], bentuk[0], bentuk[2]};
     }
 

@@ -750,6 +750,10 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
         TCari.setText(null == kata ? "" : kata.trim());
     }
 
+    public void setParameter(String parameter) {
+        TParameter.setText(null == parameter ? "" : parameter.trim());
+    }
+
     private RestTemplate http() throws NoSuchAlgorithmException, KeyManagementException {
         SSLContext sslContext = SSLContext.getInstance("SSL");
         TrustManager[] trustManagers = {
