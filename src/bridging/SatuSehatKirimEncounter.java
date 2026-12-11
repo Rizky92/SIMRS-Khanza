@@ -66,6 +66,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private SatuSehatEpisodeHomeCareSMC homeCareSmc;
 
     /** Creates new form DlgKamar
      * @param parent
@@ -80,7 +81,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new String[]{
                 "P","Tanggal Registrasi","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","Kode Dokter","Nama Dokter",
                 "No.KTP Dokter","Kode Poli","Nama Poli/Unit","ID Lokasi Unit","Stts Rawat","Stts Lanjut",
-                "Tanggal Pulang","ID Encounter"
+                "Tanggal Pulang","ID Encounter","Episode Home Care"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -93,7 +94,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                  java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
                  java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
                  java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
-                 java.lang.String.class
+                 java.lang.String.class, java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -106,7 +107,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < 17; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -140,6 +141,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }else if(i==15){
                 column.setPreferredWidth(215);
+            }else if(i==16){
+                column.setPreferredWidth(250);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -151,6 +154,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
+        homeCareSmc=new SatuSehatEpisodeHomeCareSMC(api,link);
 
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
@@ -639,6 +643,10 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             System.out.println("Notif : Tidak dapat menemukan ID Pasien!");
                             continue;
                         }
+                        if(homeCareSmc.isHomeCare(tbObat.getValueAt(i,9).toString())){
+                            kirimEncounterHomeCareSmc(i,pengirim);
+                            continue;
+                        }
                         if(tbObat.getValueAt(i,10).toString().toLowerCase().contains("anc")){
                             idepisode="";
                             try{
@@ -1025,6 +1033,10 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             System.out.println("Notif : Tidak dapat menemukan ID Pasien!");
                             continue;
                         }
+                        if(homeCareSmc.isHomeCare(tbObat.getValueAt(i,9).toString())){
+                            kirimEncounterHomeCareSmc(i,pengirim);
+                            continue;
+                        }
                         if(tbObat.getValueAt(i,9).toString().equals("IGDK")){
                         try{
                             headers = new HttpHeaders();
@@ -1290,6 +1302,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
     private void tampil() {
         Valid.tabelKosong(tabMode);
+        homeCareSmc.muatPoli();
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,reg_periksa.no_rkm_medis,reg_periksa.kd_poli,reg_periksa.stts,"+
@@ -1320,7 +1333,8 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         false,rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00",rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
                         rs.getString("no_ktp"),rs.getString("kd_dokter"),rs.getString("nama"),rs.getString("ktpdokter"),rs.getString("kd_poli"),rs.getString("nm_poli"),
-                        rs.getString("id_lokasi_satusehat"),rs.getString("stts"),rs.getString("status_lanjut"),rs.getString("pulang"),rs.getString("id_encounter")
+                        rs.getString("id_lokasi_satusehat"),rs.getString("stts"),rs.getString("status_lanjut"),rs.getString("pulang"),rs.getString("id_encounter"),
+                        episodeHomeCareSmc(rs.getString("no_rawat"),rs.getString("kd_poli"))
                     });
                 }
             } catch (Exception e) {
@@ -1413,6 +1427,65 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         episode.putObject("managingOrganization")
             .put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
         return episode;
+    }
+
+    private String episodeHomeCareSmc(String noRawat, String kdPoli) {
+        if (!homeCareSmc.isHomeCare(kdPoli)) {
+            return "";
+        }
+        SatuSehatEpisodeHomeCareSMC.Kunjungan kunjungan = homeCareSmc.tentukan(noRawat);
+        return kunjungan == null ? "" : kunjungan.getKeterangan();
+    }
+
+    private void kirimEncounterHomeCareSmc(int baris, ResourceSender pengirim) {
+        String noRawat = tbObat.getValueAt(baris, 2).toString();
+        String idEncounter = tbObat.getValueAt(baris, 15).toString();
+        SatuSehatEpisodeHomeCareSMC.Kunjungan kunjungan = homeCareSmc.tentukan(noRawat);
+        if (kunjungan == null || !kunjungan.isBisaDikirim()) {
+            System.out.println("Notif : Encounter home care " + noRawat + " tidak dikirim, " + (kunjungan == null ? "kunjungan tidak ditemukan" : kunjungan.getKeterangan()));
+            return;
+        }
+        String idEpisode = homeCareSmc.siapkanEpisode(kunjungan.getNoRawatEpisode(), idpasien, tbObat.getValueAt(baris, 4).toString());
+        if (idEpisode.isBlank()) {
+            System.out.println("Notif : Encounter home care " + noRawat + " tidak dikirim, EpisodeOfCare " + kunjungan.getNoRawatEpisode() + " gagal disiapkan");
+            return;
+        }
+        try {
+            headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.add("Authorization", "Bearer " + api.TokenSatuSehat());
+            json = mapper.writeValueAsString(encounterHomeCareSmc(baris, idEncounter, idEpisode));
+            String url = link + "/Encounter" + (idEncounter.isBlank() ? "" : "/" + idEncounter);
+            System.out.println("URL : " + url);
+            System.out.println("Request JSON : " + json);
+            requestEntity = new HttpEntity(json, headers);
+            json = api.kirimSmc(url, idEncounter.isBlank() ? HttpMethod.POST : HttpMethod.PUT, requestEntity);
+            System.out.println("Result JSON : " + json);
+            if (idEncounter.isBlank()) {
+                idEncounter = mapper.readTree(json).path("id").asText();
+                if (idEncounter.isBlank() || !Sequel.menyimpantfSmc("satu_sehat_encounter", "no_rawat, id_encounter", noRawat, idEncounter)) {
+                    return;
+                }
+                pengirim.setValueAt(tbObat, idEncounter, baris, 15);
+            }
+            homeCareSmc.simpanKunjungan(noRawat, kunjungan.getNoRawatEpisode());
+            pengirim.setValueAt(tbObat, false, baris, 0);
+        } catch (HttpClientErrorException | HttpServerErrorException e) {
+            System.out.println("ERROR JSON : " + e.getResponseBodyAsString());
+        } catch (Exception e) {
+            System.out.println("Notifikasi Bridging : " + e);
+        }
+    }
+
+    private ObjectNode encounterHomeCareSmc(int baris, String idEncounter, String idEpisode) {
+        ObjectNode encounter = encounterSmc(baris, idEncounter, false);
+        encounter.putObject("class")
+            .put("system", "http://terminology.hl7.org/CodeSystem/v3-ActCode")
+            .put("code", "HH")
+            .put("display", "home health");
+        encounter.putArray("episodeOfCare").addObject()
+            .put("reference", "EpisodeOfCare/" + idEpisode);
+        return encounter;
     }
 
     public void isCek(){

@@ -2743,6 +2743,24 @@ CREATE TABLE IF NOT EXISTS `satu_sehat_accession_radiologi_smc`  (
   CONSTRAINT `satu_sehat_accession_radiologi_smc_ibfk_3` FOREIGN KEY (`noorder`, `kd_jenis_prw`) REFERENCES `permintaan_pemeriksaan_radiologi` (`noorder`, `kd_jenis_prw`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
+CREATE TABLE IF NOT EXISTS `satu_sehat_episodeofcare_smc`  (
+  `no_rawat` varchar(17) NOT NULL,
+  `jenis` enum('hacc') NOT NULL,
+  `id_episodeofcare` varchar(40) NOT NULL,
+  `tgl_selesai` date NULL DEFAULT NULL,
+  PRIMARY KEY (`no_rawat`) USING BTREE,
+  CONSTRAINT `satu_sehat_episodeofcare_smc_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+CREATE TABLE IF NOT EXISTS `satu_sehat_kunjungan_episode_smc`  (
+  `no_rawat` varchar(17) NOT NULL,
+  `no_rawat_episode` varchar(17) NOT NULL,
+  PRIMARY KEY (`no_rawat`) USING BTREE,
+  INDEX `satu_sehat_kunjungan_episode_smc_ibfk_2`(`no_rawat_episode`) USING BTREE,
+  CONSTRAINT `satu_sehat_kunjungan_episode_smc_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `satu_sehat_kunjungan_episode_smc_ibfk_2` FOREIGN KEY (`no_rawat_episode`) REFERENCES `satu_sehat_episodeofcare_smc` (`no_rawat`) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
 CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_diet_smc`  (
   `kd_diet` varchar(3) NOT NULL,
   `jenis_code` varchar(20) NULL DEFAULT NULL,
@@ -2753,6 +2771,19 @@ CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_diet_smc`  (
   `bentuk_display` varchar(200) NULL DEFAULT NULL,
   PRIMARY KEY (`kd_diet`) USING BTREE,
   CONSTRAINT `satu_sehat_mapping_diet_smc_ibfk_1` FOREIGN KEY (`kd_diet`) REFERENCES `diet` (`kd_diet`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_homecare_poli_smc`  (
+  `kd_poli` char(5) NOT NULL,
+  PRIMARY KEY (`kd_poli`) USING BTREE,
+  CONSTRAINT `satu_sehat_mapping_homecare_poli_smc_ibfk_1` FOREIGN KEY (`kd_poli`) REFERENCES `poliklinik` (`kd_poli`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_homecare_tindakan_smc`  (
+  `kd_jenis_prw` varchar(15) NOT NULL,
+  `peran` enum('Dokter','Perawat') NOT NULL,
+  PRIMARY KEY (`kd_jenis_prw`) USING BTREE,
+  CONSTRAINT `satu_sehat_mapping_homecare_tindakan_smc_ibfk_1` FOREIGN KEY (`kd_jenis_prw`) REFERENCES `jns_perawatan` (`kd_jenis_prw`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
 ALTER TABLE `satu_sehat_mapping_radiologi` MODIFY COLUMN IF EXISTS `code` varchar(20) NOT NULL AFTER `kd_jenis_prw`;
@@ -3644,6 +3675,8 @@ ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `template_umum_smc` enum('true','fal
 ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `satu_sehat_mapping_diet_smc` enum('true','false') NULL DEFAULT NULL AFTER `template_umum_smc`;
 
 ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `satu_sehat_kirim_nutritionorder_smc` enum('true','false') NULL DEFAULT NULL AFTER `satu_sehat_mapping_diet_smc`;
+
+ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `satu_sehat_mapping_homecare_smc` enum('true','false') NULL DEFAULT NULL AFTER `satu_sehat_kirim_nutritionorder_smc`;
 
 ALTER TABLE `user` MODIFY COLUMN IF EXISTS `penyakit` enum('true','false') NULL DEFAULT NULL AFTER `password`;
 
