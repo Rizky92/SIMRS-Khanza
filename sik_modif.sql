@@ -2747,7 +2747,7 @@ CREATE TABLE IF NOT EXISTS `satu_sehat_episodeofcare_smc`  (
   `no_rawat` varchar(17) NOT NULL,
   `jenis` enum('hacc') NOT NULL,
   `id_episodeofcare` varchar(40) NOT NULL,
-  `tgl_selesai` date NULL DEFAULT NULL,
+  `tgl_selesai` datetime NULL DEFAULT NULL,
   PRIMARY KEY (`no_rawat`) USING BTREE,
   CONSTRAINT `satu_sehat_episodeofcare_smc_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;

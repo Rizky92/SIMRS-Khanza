@@ -181,13 +181,13 @@ public final class SatuSehatEpisodeHomeCareSMC {
             return id;
         }
 
-        String mulai = Sequel.cariIsiSmc("select tgl_registrasi from reg_periksa where no_rawat = ?", noRawatEpisode);
+        String mulai = Sequel.cariIsiSmc("select concat(tgl_registrasi, ' ', jam_reg) from reg_periksa where no_rawat = ?", noRawatEpisode);
         String berikutnya = Sequel.cariIsiSmc(
             "select e.no_rawat from satu_sehat_episodeofcare_smc e inner join reg_periksa r on r.no_rawat = e.no_rawat inner join reg_periksa o on o.no_rkm_medis = r.no_rkm_medis " +
             "where o.no_rawat = ? and e.jenis = ? and (r.tgl_registrasi, r.jam_reg, r.no_rawat) > (o.tgl_registrasi, o.jam_reg, o.no_rawat) " +
             "order by r.tgl_registrasi, r.jam_reg, r.no_rawat limit 1", noRawatEpisode, JENIS
         );
-        String selesai = berikutnya.isBlank() ? "" : tanggalTerakhir(noRawatEpisode, berikutnya);
+        String selesai = berikutnya.isBlank() ? "" : waktuTerakhir(noRawatEpisode, berikutnya);
 
         JsonNode hasil = kirim("/EpisodeOfCare", HttpMethod.POST, episode("", noRawatEpisode, idPasien, namaPasien, mulai, selesai));
         id = hasil == null ? "" : hasil.path("id").asText();
@@ -205,7 +205,8 @@ public final class SatuSehatEpisodeHomeCareSMC {
 
     private void tutupSebelumnya(String noRawatEpisode, String idPasien, String namaPasien) {
         try (PreparedStatement ps = koneksi.prepareStatement(
-            "select e.no_rawat, e.id_episodeofcare, ifnull(e.tgl_selesai, '') as tgl_selesai, r.tgl_registrasi from satu_sehat_episodeofcare_smc e " +
+            "select e.no_rawat, e.id_episodeofcare, ifnull(date_format(e.tgl_selesai, '%Y-%m-%d %H:%i:%s'), '') as tgl_selesai, concat(r.tgl_registrasi, ' ', r.jam_reg) as mulai " +
+            "from satu_sehat_episodeofcare_smc e " +
             "inner join reg_periksa r on r.no_rawat = e.no_rawat inner join reg_periksa o on o.no_rkm_medis = r.no_rkm_medis where o.no_rawat = ? and e.jenis = ? " +
             "and (r.tgl_registrasi, r.jam_reg, r.no_rawat) < (o.tgl_registrasi, o.jam_reg, o.no_rawat) order by r.tgl_registrasi desc, r.jam_reg desc, r.no_rawat desc limit 1"
         )) {
@@ -217,11 +218,11 @@ public final class SatuSehatEpisodeHomeCareSMC {
                 }
                 String sebelumnya = rs.getString("no_rawat");
                 String id = rs.getString("id_episodeofcare");
-                String selesai = tanggalTerakhir(sebelumnya, noRawatEpisode);
+                String selesai = waktuTerakhir(sebelumnya, noRawatEpisode);
                 if (selesai.isBlank() || selesai.equals(rs.getString("tgl_selesai"))) {
                     return;
                 }
-                if (kirim("/EpisodeOfCare/" + id, HttpMethod.PUT, episode(id, sebelumnya, idPasien, namaPasien, rs.getString("tgl_registrasi"), selesai)) != null) {
+                if (kirim("/EpisodeOfCare/" + id, HttpMethod.PUT, episode(id, sebelumnya, idPasien, namaPasien, rs.getString("mulai"), selesai)) != null) {
                     Sequel.mengupdatetfSmc("satu_sehat_episodeofcare_smc", "tgl_selesai = ?", "no_rawat = ?", selesai, sebelumnya);
                 }
             }
@@ -230,12 +231,13 @@ public final class SatuSehatEpisodeHomeCareSMC {
         }
     }
 
-    private String tanggalTerakhir(String noRawatEpisode, String noRawatBerikutnya) {
+    private String waktuTerakhir(String noRawatEpisode, String noRawatBerikutnya) {
         return Sequel.cariIsiSmc(
-            "select max(r.tgl_registrasi) from reg_periksa r inner join satu_sehat_mapping_homecare_poli_smc p on p.kd_poli = r.kd_poli " +
+            "select concat(r.tgl_registrasi, ' ', r.jam_reg) from reg_periksa r inner join satu_sehat_mapping_homecare_poli_smc p on p.kd_poli = r.kd_poli " +
             "inner join reg_periksa o on o.no_rkm_medis = r.no_rkm_medis inner join reg_periksa n on n.no_rkm_medis = r.no_rkm_medis " +
             "where o.no_rawat = ? and n.no_rawat = ? and r.stts <> 'Batal' and (r.tgl_registrasi, r.jam_reg, r.no_rawat) >= (o.tgl_registrasi, o.jam_reg, o.no_rawat) " +
-            "and (r.tgl_registrasi, r.jam_reg, r.no_rawat) < (n.tgl_registrasi, n.jam_reg, n.no_rawat)", noRawatEpisode, noRawatBerikutnya
+            "and (r.tgl_registrasi, r.jam_reg, r.no_rawat) < (n.tgl_registrasi, n.jam_reg, n.no_rawat) order by r.tgl_registrasi desc, r.jam_reg desc, r.no_rawat desc limit 1",
+            noRawatEpisode, noRawatBerikutnya
         );
     }
 
@@ -260,12 +262,12 @@ public final class SatuSehatEpisodeHomeCareSMC {
         ArrayNode riwayat = episode.putArray("statusHistory");
         ObjectNode aktif = riwayat.addObject();
         aktif.put("status", "active");
-        ObjectNode periodeAktif = aktif.putObject("period").put("start", mulai);
+        ObjectNode periodeAktif = aktif.putObject("period").put("start", waktu(mulai));
         if (finished) {
-            periodeAktif.put("end", selesai);
+            periodeAktif.put("end", waktu(selesai));
             riwayat.addObject()
                 .put("status", "finished")
-                .putObject("period").put("start", selesai);
+                .putObject("period").put("start", waktu(selesai));
         }
         episode.putArray("type").addObject().putArray("coding").addObject()
             .put("system", "http://terminology.hl7.org/CodeSystem/episodeofcare-type")
@@ -274,13 +276,17 @@ public final class SatuSehatEpisodeHomeCareSMC {
         episode.putObject("patient")
             .put("reference", "Patient/" + idPasien)
             .put("display", namaPasien);
-        ObjectNode periode = episode.putObject("period").put("start", mulai);
+        ObjectNode periode = episode.putObject("period").put("start", waktu(mulai));
         if (finished) {
-            periode.put("end", selesai);
+            periode.put("end", waktu(selesai));
         }
         episode.putObject("managingOrganization")
             .put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
         return episode;
+    }
+
+    private static String waktu(String tanggalJam) {
+        return tanggalJam.replace(' ', 'T') + "+07:00";
     }
 
     private JsonNode kirim(String path, HttpMethod method, ObjectNode body) {
