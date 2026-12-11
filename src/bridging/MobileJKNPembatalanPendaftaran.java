@@ -10,6 +10,9 @@
  */
 
 package bridging;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -25,6 +28,8 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -36,6 +41,12 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 
 /**
  *
@@ -51,6 +62,8 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private final ApiMobileJKN apiSmc = new ApiMobileJKN();
+    private final ObjectMapper mapperSmc = new ObjectMapper();
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -63,7 +76,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.RM","Nama Pasien","No.Rawat Batal","Nomor Referensi","Tanggal Batal","Keterangan","Status Kirim"
+                "No.RM","Nama Pasien","No.Rawat Batal","Nomor Referensi","Tanggal Batal","Keterangan","Status Kirim","No.Booking"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -72,7 +85,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         tbJnsPerawatan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbJnsPerawatan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < 8; i++) {
             TableColumn column = tbJnsPerawatan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -88,6 +101,8 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
                 column.setPreferredWidth(300);
             }else if(i==6){
                 column.setPreferredWidth(90);
+            }else if(i==7){
+                column.setPreferredWidth(110);
             }
         }
         tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -104,6 +119,9 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPopupMenu1 = new widget.PopupMenu();
+        ppKirimUlangSmc = new widget.MenuItem();
+        ppKirimTaskID99Smc = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbJnsPerawatan = new widget.Table();
@@ -122,6 +140,40 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
 
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        ppKirimUlangSmc.setBackground(new java.awt.Color(255, 255, 254));
+        ppKirimUlangSmc.setForeground(new java.awt.Color(50, 50, 50));
+        ppKirimUlangSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppKirimUlangSmc.setText("Kirim Ulang");
+        ppKirimUlangSmc.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppKirimUlangSmc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppKirimUlangSmc.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppKirimUlangSmc.setName("ppKirimUlangSmc"); // NOI18N
+        ppKirimUlangSmc.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppKirimUlangSmc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppKirimUlangSmcActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppKirimUlangSmc);
+
+        ppKirimTaskID99Smc.setBackground(new java.awt.Color(255, 255, 254));
+        ppKirimTaskID99Smc.setForeground(new java.awt.Color(50, 50, 50));
+        ppKirimTaskID99Smc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppKirimTaskID99Smc.setText("Kirim Task ID 99");
+        ppKirimTaskID99Smc.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppKirimTaskID99Smc.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppKirimTaskID99Smc.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppKirimTaskID99Smc.setName("ppKirimTaskID99Smc"); // NOI18N
+        ppKirimTaskID99Smc.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppKirimTaskID99Smc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppKirimTaskID99SmcActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppKirimTaskID99Smc);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
@@ -139,6 +191,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         Scroll.setOpaque(true);
 
         tbJnsPerawatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbJnsPerawatan.setComponentPopupMenu(jPopupMenu1);
         tbJnsPerawatan.setName("tbJnsPerawatan"); // NOI18N
         Scroll.setViewportView(tbJnsPerawatan);
 
@@ -154,7 +207,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -168,7 +221,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -446,6 +499,14 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void ppKirimUlangSmcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKirimUlangSmcActionPerformed
+        kirimTerpilihSmc(false);
+    }//GEN-LAST:event_ppKirimUlangSmcActionPerformed
+
+    private void ppKirimTaskID99SmcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKirimTaskID99SmcActionPerformed
+        kirimTerpilihSmc(true);
+    }//GEN-LAST:event_ppKirimTaskID99SmcActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -478,7 +539,10 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
     private widget.Label jLabel21;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
+    private widget.PopupMenu jPopupMenu1;
     private widget.panelisi panelGlass9;
+    private widget.MenuItem ppKirimTaskID99Smc;
+    private widget.MenuItem ppKirimUlangSmc;
     private widget.Table tbJnsPerawatan;
     // End of variables declaration//GEN-END:variables
 
@@ -488,7 +552,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
             ps=koneksi.prepareStatement(
                    "SELECT referensi_mobilejkn_bpjs_batal.no_rkm_medis,pasien.nm_pasien,referensi_mobilejkn_bpjs_batal.no_rawat_batal,"+
                    "referensi_mobilejkn_bpjs_batal.nomorreferensi,referensi_mobilejkn_bpjs_batal.tanggalbatal,referensi_mobilejkn_bpjs_batal.keterangan, "+
-                   "referensi_mobilejkn_bpjs_batal.statuskirim FROM referensi_mobilejkn_bpjs_batal INNER JOIN pasien ON referensi_mobilejkn_bpjs_batal.no_rkm_medis=pasien.no_rkm_medis "+
+                   "referensi_mobilejkn_bpjs_batal.statuskirim,referensi_mobilejkn_bpjs_batal.nobooking FROM referensi_mobilejkn_bpjs_batal INNER JOIN pasien ON referensi_mobilejkn_bpjs_batal.no_rkm_medis=pasien.no_rkm_medis "+
                    "WHERE referensi_mobilejkn_bpjs_batal.tanggalbatal BETWEEN ? AND ? "+(TCari.getText().equals("")?"":
                    "AND (referensi_mobilejkn_bpjs_batal.no_rkm_medis LIKE ? OR pasien.nm_pasien LIKE ? OR referensi_mobilejkn_bpjs_batal.no_rawat_batal LIKE ? OR "+
                    "referensi_mobilejkn_bpjs_batal.nomorreferensi LIKE ? OR referensi_mobilejkn_bpjs_batal.keterangan LIKE ?) ")+
@@ -509,7 +573,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_rawat_batal"),
                         rs.getString("nomorreferensi"),rs.getString("tanggalbatal"),rs.getString("keterangan"),
-                        rs.getString("statuskirim")
+                        rs.getString("statuskirim"),rs.getString("nobooking")
                     });
                 }
             } catch (Exception e) {
@@ -526,6 +590,156 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
+    }
+
+    private void kirimTerpilihSmc(boolean taskID99) {
+        if (ceksukses) {
+            JOptionPane.showMessageDialog(null, "Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+            return;
+        }
+        int[] rows = tbJnsPerawatan.getSelectedRows();
+        if (rows.length == 0) {
+            JOptionPane.showMessageDialog(null, "Silahkan pilih data yang mau dikirim..!!!");
+            tbJnsPerawatan.requestFocus();
+            return;
+        }
+        String[] daftarBooking = new String[rows.length];
+        for (int r = 0; r < rows.length; r++) {
+            daftarBooking[r] = tabMode.getValueAt(tbJnsPerawatan.convertRowIndexToModel(rows[r]), 7).toString();
+        }
+        String aksi = taskID99 ? "task ID 99" : "ulang pembatalan antrean";
+        if (JOptionPane.showConfirmDialog(null, "Kirim " + aksi + " untuk " + daftarBooking.length + " booking terpilih ke BPJS?", "Konfirmasi", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+            return;
+        }
+        runBackground(() -> {
+            StringBuilder hasil = new StringBuilder();
+            for (String kodebooking : daftarBooking) {
+                hasil.append(kodebooking).append(" : ").append(taskID99 ? kirimTaskID99Smc(kodebooking) : kirimBatalSmc(kodebooking)).append("\n");
+            }
+            tampil();
+            SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(null, "Hasil kirim " + aksi + " :\n" + hasil));
+        });
+    }
+
+    private String kirimBatalSmc(String kodebooking) {
+        String norawat = "", keterangan = "", tanggalbatal = "", requestJson = "";
+        try (PreparedStatement psBatal = koneksi.prepareStatement("select no_rawat_batal, keterangan, tanggalbatal from referensi_mobilejkn_bpjs_batal where nobooking = ?")) {
+            psBatal.setString(1, kodebooking);
+            try (ResultSet rsBatal = psBatal.executeQuery()) {
+                if (!rsBatal.next()) {
+                    return "Data pembatalan tidak ditemukan";
+                }
+                norawat = rsBatal.getString("no_rawat_batal");
+                keterangan = rsBatal.getString("keterangan") == null ? "" : rsBatal.getString("keterangan");
+                tanggalbatal = rsBatal.getString("tanggalbatal");
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            return "Gagal membaca data pembatalan : " + e.getMessage();
+        }
+        ObjectNode json = mapperSmc.createObjectNode();
+        json.put("kodebooking", kodebooking);
+        json.put("keterangan", keterangan);
+        requestJson = json.toString();
+        try {
+            JsonNode root = kirimSmc("/antrean/batal", requestJson);
+            JsonNode metadata = root.path("metadata");
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "batalantrean", requestJson, metadata.path("code").asText(), metadata.path("message").asText(), root.toString(), tanggalbatal);
+            if ("200".equals(metadata.path("code").asText())) {
+                Sequel.mengupdatetfSmc("referensi_mobilejkn_bpjs_batal", "statuskirim = 'Sudah'", "nobooking = ?", kodebooking);
+            }
+            return metadata.path("code").asText() + " " + metadata.path("message").asText();
+        } catch (HttpClientErrorException e) {
+            System.out.println("Notif : " + e.getMessage());
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "batalantrean", requestJson, e.getStatusCode().toString(), e.getMessage(), e.getResponseBodyAsString(), tanggalbatal);
+            return e.getStatusCode().toString() + " " + e.getMessage();
+        } catch (HttpServerErrorException e) {
+            System.out.println("Notif : " + e.getMessage());
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "batalantrean", requestJson, e.getStatusCode().toString(), e.getMessage(), "", tanggalbatal);
+            return e.getStatusCode().toString() + " " + e.getMessage();
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            return "Gagal mengirim : " + e.getMessage();
+        }
+    }
+
+    private String kirimTaskID99Smc(String kodebooking) {
+        String norawat = "", waktu = "", requestJson = "";
+        Timestamp waktuTask = null;
+        try (PreparedStatement psBatal = koneksi.prepareStatement(
+            "select b.no_rawat_batal, timestamp(r.tgl_registrasi, '23:59:59') as waktu from referensi_mobilejkn_bpjs_batal b " +
+            "left join reg_periksa r on b.no_rawat_batal = r.no_rawat where b.nobooking = ?"
+        )) {
+            psBatal.setString(1, kodebooking);
+            try (ResultSet rsBatal = psBatal.executeQuery()) {
+                if (!rsBatal.next()) {
+                    return "Data pembatalan tidak ditemukan";
+                }
+                norawat = rsBatal.getString("no_rawat_batal");
+                waktuTask = rsBatal.getTimestamp("waktu");
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            return "Gagal membaca data pembatalan : " + e.getMessage();
+        }
+        if (norawat == null || norawat.isBlank()) {
+            return "No.Rawat batal kosong, task ID 99 tidak bisa dikirim";
+        }
+        if (waktuTask == null) {
+            return "Data registrasi " + norawat + " tidak ditemukan, task ID 99 tidak bisa dikirim";
+        }
+        if (Sequel.cariExistsSmc("select * from referensi_mobilejkn_bpjs_taskid where no_rawat = ? and taskid = '99'", norawat)) {
+            return "Task ID 99 sudah pernah dikirim";
+        }
+        waktu = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(waktuTask);
+        if (!Sequel.menyimpantfSmc("referensi_mobilejkn_bpjs_taskid", null, norawat, "99", waktu)) {
+            return "Gagal menyimpan task ID 99";
+        }
+        ObjectNode json = mapperSmc.createObjectNode();
+        json.put("kodebooking", kodebooking);
+        json.put("taskid", "99");
+        json.put("waktu", waktuTask.getTime());
+        requestJson = json.toString();
+        boolean sukses = false;
+        String hasil;
+        try {
+            JsonNode root = kirimSmc("/antrean/updatewaktu", requestJson);
+            JsonNode metadata = root.path("metadata");
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "99", requestJson, metadata.path("code").asText(), metadata.path("message").asText(), root.toString(), waktu);
+            if ("200".equals(metadata.path("code").asText())) {
+                sukses = true;
+                Sequel.mengupdatetfSmc("referensi_mobilejkn_bpjs_batal", "statuskirim = 'Sudah'", "nobooking = ?", kodebooking);
+                Sequel.mengupdatetfSmc("referensi_mobilejkn_bpjs", "status = 'Batal'", "nobooking = ?", kodebooking);
+            }
+            hasil = metadata.path("code").asText() + " " + metadata.path("message").asText();
+        } catch (HttpClientErrorException e) {
+            System.out.println("Notif : " + e.getMessage());
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "99", requestJson, e.getStatusCode().toString(), e.getMessage(), e.getResponseBodyAsString(), waktu);
+            hasil = e.getStatusCode().toString() + " " + e.getMessage();
+        } catch (HttpServerErrorException e) {
+            System.out.println("Notif : " + e.getMessage());
+            Sequel.logTaskid(norawat, kodebooking, "MobileJKN", "99", requestJson, e.getStatusCode().toString(), e.getMessage(), "", waktu);
+            hasil = e.getStatusCode().toString() + " " + e.getMessage();
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            hasil = "Gagal mengirim : " + e.getMessage();
+        }
+        if (!sukses) {
+            Sequel.menghapusSmc("referensi_mobilejkn_bpjs_taskid", "taskid = '99' and no_rawat = ?", norawat);
+        }
+        return hasil;
+    }
+
+    private JsonNode kirimSmc(String endpoint, String requestJson) throws Exception {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.add("x-cons-id", koneksiDB.CONSIDAPIMOBILEJKN());
+        String utc = String.valueOf(apiSmc.GetUTCdatetimeAsString());
+        headers.add("x-timestamp", utc);
+        headers.add("x-signature", apiSmc.getHmac(utc));
+        headers.add("user_key", koneksiDB.USERKEYAPIMOBILEJKN());
+        HttpEntity<String> requestEntity = new HttpEntity<>(requestJson, headers);
+        return mapperSmc.readTree(apiSmc.getRest().exchange(koneksiDB.URLAPIMOBILEJKN() + endpoint, HttpMethod.POST, requestEntity, String.class).getBody());
     }
 
     private void runBackground(Runnable task) {
