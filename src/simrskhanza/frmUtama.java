@@ -181,6 +181,7 @@ import bridging.SatuSehatKirimSpecimenLabPK;
 import bridging.SatuSehatKirimSpecimenRadiologi;
 import bridging.SatuSehatKirimVaksin;
 import bridging.SatuSehatMapingDietSMC;
+import bridging.SatuSehatMapingHomeCareSMC;
 import bridging.SatuSehatMapingLaboratSMC;
 import bridging.SatuSehatMapingLokasi;
 import bridging.SatuSehatMapingObatAlkesSMC;
@@ -50658,7 +50659,7 @@ public class frmUtama extends javax.swing.JFrame {
                              btnBPJSDaftarPelayananObat2ApotekSmc, btnBPJSKirimObatApotekSmc, btnBPJSKirimEditObatApotekSmc, btnBPJSRiwayatPelayananResepApotekSmc, btnPintuPoliSmc, btnBPJSRiwayatSuratKontrolSmc,
                              btnPengkajianInvasifNonBedahSmc, btnPengajuanIzinAdminSmc, btnJadwalDinasSmc, btnJadwalDinasPegawaiSmc, btnRekapKehadiranSmc, btnIPSRSStokAkhirPerTanggalSmc, btnTemplatePaketMCUSmc,
                              btnSetAturanPasswordSMC, btnTemplateUmumSmc, btnSetHargaNonMedisSMC, btnSatuSehatMapingDietSmc,
-                             btnSatuSehatKirimNutritionOrderSmc;
+                             btnSatuSehatKirimNutritionOrderSmc, btnSatuSehatMapingHomeCareSmc;
 
     private void initSMC() {
         btnBPJSKompilasiBerkasKlaimSmc = new widget.ButtonBig();
@@ -50760,6 +50761,14 @@ public class frmUtama extends javax.swing.JFrame {
         btnSatuSehatKirimNutritionOrderSmc.setName("btnSatuSehatKirimNutritionOrderSmc");
         btnSatuSehatKirimNutritionOrderSmc.setPreferredSize(new java.awt.Dimension(200, 90));
         btnSatuSehatKirimNutritionOrderSmc.addActionListener(this::btnSatuSehatKirimNutritionOrderSmcActionPerformed);
+
+        btnSatuSehatMapingHomeCareSmc = new widget.ButtonBig();
+        btnSatuSehatMapingHomeCareSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnSatuSehatMapingHomeCareSmc.setText("Mapping Home Care Satu Sehat");
+        btnSatuSehatMapingHomeCareSmc.setIconTextGap(0);
+        btnSatuSehatMapingHomeCareSmc.setName("btnSatuSehatMapingHomeCareSmc");
+        btnSatuSehatMapingHomeCareSmc.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSatuSehatMapingHomeCareSmc.addActionListener(this::btnSatuSehatMapingHomeCareSmcActionPerformed);
 
         btnPengkajianInvasifNonBedahSmc = new widget.ButtonBig();
         btnPengkajianInvasifNonBedahSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/6088726_bed_hospital_icu_medical_treatment_icon.png")));
@@ -51059,6 +51068,11 @@ public class frmUtama extends javax.swing.JFrame {
                 Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
                 jmlmenu++;
             }
+
+            if (akses.getsatu_sehat_mapping_homecare_smc()) {
+                Panelmenu.add(btnSatuSehatMapingHomeCareSmc);
+                jmlmenu++;
+            }
         } else if (cmbMenu.getSelectedIndex() == 12) {
             if (akses.getpengkajian_tindakan_invasif_non_bedah_smc()) {
                 Panelmenu.add(btnPengkajianInvasifNonBedahSmc);
@@ -51175,6 +51189,11 @@ public class frmUtama extends javax.swing.JFrame {
 
         if (akses.getsatu_sehat_kirim_nutritionorder_smc()) {
             Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
+            jmlmenu++;
+        }
+
+        if (akses.getsatu_sehat_mapping_homecare_smc()) {
+            Panelmenu.add(btnSatuSehatMapingHomeCareSmc);
             jmlmenu++;
         }
 
@@ -51328,6 +51347,13 @@ public class frmUtama extends javax.swing.JFrame {
         if (akses.getsatu_sehat_kirim_nutritionorder_smc()) {
             if (btnSatuSehatKirimNutritionOrderSmc.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
                 Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
+                jmlmenu++;
+            }
+        }
+
+        if (akses.getsatu_sehat_mapping_homecare_smc()) {
+            if (btnSatuSehatMapingHomeCareSmc.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
+                Panelmenu.add(btnSatuSehatMapingHomeCareSmc);
                 jmlmenu++;
             }
         }
@@ -51586,6 +51612,19 @@ public class frmUtama extends javax.swing.JFrame {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         SatuSehatKirimNutritionOrderSMC aplikasi = new SatuSehatKirimNutritionOrderSMC(this, false);
         aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnSatuSehatMapingHomeCareSmcActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingHomeCareSMC aplikasi = new SatuSehatMapingHomeCareSMC(this, false);
+        aplikasi.isCek();
+        aplikasi.emptTeks();
         aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
         aplikasi.setLocationRelativeTo(PanelUtama);
         aplikasi.setVisible(true);

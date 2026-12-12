@@ -299,7 +299,8 @@ public final class akses {
         hapus_permintaan_radiologi_smc = false,
         template_umum_smc = false,
         satu_sehat_mapping_diet_smc = false,
-        satu_sehat_kirim_nutritionorder_smc = false;
+        satu_sehat_kirim_nutritionorder_smc = false,
+        satu_sehat_mapping_homecare_smc = false;
 
     private static final Set<String> columns = new LinkedHashSet();
 
@@ -1582,6 +1583,7 @@ public final class akses {
                         akses.template_umum_smc=akses.getBoolean(rs2, "template_umum_smc");
                         akses.satu_sehat_mapping_diet_smc=akses.getBoolean(rs2, "satu_sehat_mapping_diet_smc");
                         akses.satu_sehat_kirim_nutritionorder_smc=akses.getBoolean(rs2, "satu_sehat_kirim_nutritionorder_smc");
+                        akses.satu_sehat_mapping_homecare_smc=akses.getBoolean(rs2, "satu_sehat_mapping_homecare_smc");
                         akses.set_resep_per_cara_bayar=akses.getBoolean(rs2, "set_resep_per_cara_bayar");
                         akses.skrining_tolac=akses.getBoolean(rs2, "skrining_tolac");
                         akses.admisi_skoring_tolac=akses.getBoolean(rs2, "admisi_skoring_tolac");
@@ -2877,6 +2879,7 @@ public final class akses {
         akses.template_umum_smc=isadmin;
         akses.satu_sehat_mapping_diet_smc=isadmin;
         akses.satu_sehat_kirim_nutritionorder_smc=isadmin;
+        akses.satu_sehat_mapping_homecare_smc=isadmin;
         akses.set_resep_per_cara_bayar=isadmin;
         akses.skrining_tolac=isadmin;
         akses.admisi_skoring_tolac=isadmin;
@@ -4175,6 +4178,7 @@ public final class akses {
     public static boolean gettemplate_umum_smc(){return akses.template_umum_smc;}
     public static boolean getsatu_sehat_mapping_diet_smc(){return akses.satu_sehat_mapping_diet_smc;}
     public static boolean getsatu_sehat_kirim_nutritionorder_smc(){return akses.satu_sehat_kirim_nutritionorder_smc;}
+    public static boolean getsatu_sehat_mapping_homecare_smc(){return akses.satu_sehat_mapping_homecare_smc;}
     public static boolean getset_resep_per_cara_bayar(){return akses.set_resep_per_cara_bayar;}
     public static boolean getskrining_tolac(){return akses.skrining_tolac;}
     public static boolean getadmisi_skoring_tolac(){return akses.admisi_skoring_tolac;}

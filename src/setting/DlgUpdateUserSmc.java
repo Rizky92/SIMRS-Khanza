@@ -1065,6 +1065,7 @@ public class DlgUpdateUserSmc extends javax.swing.JDialog {
         namaakses.put("inhealth_mapping_dokter", "[L] Mapping Dokter Inhealth");
         namaakses.put("pcare_mapping_dokter", "[L] Mapping Dokter PCare");
         namaakses.put("satu_sehat_mapping_diet_smc", "[L] Mapping Diet Satu Sehat");
+        namaakses.put("satu_sehat_mapping_homecare_smc", "[L] Mapping Home Care Satu Sehat");
         namaakses.put("satu_sehat_mapping_lokasi", "[L] Mapping Lokasi Satu Sehat");
         namaakses.put("bpjs_mapping_obat_apotek", "[L] Mapping Obat Apotek BPJS");
         namaakses.put("pcare_mapping_obat", "[L] Mapping Obat PCare");
