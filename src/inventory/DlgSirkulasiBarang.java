@@ -16,6 +16,7 @@ import grafikanalisa.grafikreseptersedikit;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
@@ -24,14 +25,20 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -43,6 +50,7 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private String lokasi="";
+    private String kdLokasiSmc = "";
     private double ttltotaljual=0,totaljual=0,jumlahjual=0,ttltotalbeli=0,totalbeli=0,jumlahbeli=0,
                    ttltotalpesan=0,totalpesan=0,jumlahpesan=0,jumlahutd,totalutd,ttltotalutd,jumlahkeluar,totalkeluar,ttltotalkeluar,
                    ttltotalpiutang=0,totalpiutang=0,jumlahpiutang=0,ttltotalretbeli=0,totalretbeli=0,jumlahretbeli=0,
@@ -122,6 +130,7 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
         ppGrafikResepPaliingBanyak = new widget.MenuItem();
         ppGrafikResepPaliingSedikit = new widget.MenuItem();
         ppLokasi = new widget.MenuItem();
+        pcTampilkanSemuaBarangSmc = new javax.swing.JCheckBoxMenuItem();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -297,6 +306,20 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(ppLokasi);
+
+        pcTampilkanSemuaBarangSmc.setBackground(new java.awt.Color(255, 255, 254));
+        pcTampilkanSemuaBarangSmc.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        pcTampilkanSemuaBarangSmc.setForeground(new java.awt.Color(50, 50, 50));
+        pcTampilkanSemuaBarangSmc.setText("Tampilkan Semua Barang");
+        pcTampilkanSemuaBarangSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        pcTampilkanSemuaBarangSmc.setName("pcTampilkanSemuaBarangSmc"); // NOI18N
+        pcTampilkanSemuaBarangSmc.setPreferredSize(new java.awt.Dimension(180, 25));
+        pcTampilkanSemuaBarangSmc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                pcTampilkanSemuaBarangSmcActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(pcTampilkanSemuaBarangSmc);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -643,10 +666,12 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        // this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         lokasi="";
-        runBackground(() ->prosesCari());
-        this.setCursor(Cursor.getDefaultCursor());
+        kdLokasiSmc = "";
+        pcTampilkanSemuaBarangSmc.setSelected(false);
+        tampilSmc();
+        // this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -663,9 +688,11 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
         nmjns.setText("");
         nmkategori.setText("");
         lokasi="";
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        runBackground(() ->prosesCari());
-        this.setCursor(Cursor.getDefaultCursor());
+        kdLokasiSmc = "";
+        pcTampilkanSemuaBarangSmc.setSelected(false);
+        // this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        tampilSmc();
+        // this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -736,19 +763,19 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->prosesCari());
+                        tampilSmc();
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->prosesCari());
+                        tampilSmc();
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->prosesCari());
+                        tampilSmc();
                     }
                 }
             });
@@ -775,79 +802,31 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
 
     private void ppLokasiBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppLokasiBtnPrintActionPerformed
         DlgCariBangsal bangsal = new DlgCariBangsal(null, false);
-        bangsal.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
+        bangsal.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if (bangsal.getTable().getSelectedRow()> -1) {
                     lokasi=bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString();
-                    runBackground(() ->prosesCari2(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(), 0).toString()));
+                    kdLokasiSmc = bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(), 0).toString();
+                    tampilSmc();
                 }
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-                bangsal.emptTeks();
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
             }
         });
         bangsal.isCek();
-        bangsal.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+        bangsal.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
         bangsal.setLocationRelativeTo(internalFrame1);
         bangsal.setVisible(true);
     }//GEN-LAST:event_ppLokasiBtnPrintActionPerformed
 
     private void BtnJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJenisActionPerformed
         DlgCariJenis jenis = new DlgCariJenis(null, false);
-        jenis.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
+        jenis.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if (jenis.getTable().getSelectedRow() != -1) {
                     nmjns.setText(jenis.getTable().getValueAt(jenis.getTable().getSelectedRow(), 1).toString());
                 }
                 TCari.requestFocus();
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
             }
         });
         jenis.isCek();
@@ -859,38 +838,13 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
 
     private void BtnKategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKategoriActionPerformed
         DlgCariKategori kategori = new DlgCariKategori(null, false);
-        kategori.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
+        kategori.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if (kategori.getTable().getSelectedRow() != -1) {
                     nmkategori.setText(kategori.getTable().getValueAt(kategori.getTable().getSelectedRow(), 1).toString());
                 }
                 TCari.requestFocus();
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-                kategori.emptTeks();
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
             }
         });
         kategori.isCek();
@@ -902,39 +856,13 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
 
     private void BtnGolonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGolonganActionPerformed
         DlgCariGolongan golongan = new DlgCariGolongan(null, false);
-        golongan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {
-            }
-
-            @Override
-            public void windowClosing(WindowEvent e) {
-            }
-
+        golongan.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if (golongan.getTable().getSelectedRow() != -1) {
                     nmgolongan.setText(golongan.getTable().getValueAt(golongan.getTable().getSelectedRow(), 1).toString());
                 }
-
                 TCari.requestFocus();
-            }
-
-            @Override
-            public void windowIconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowDeiconified(WindowEvent e) {
-            }
-
-            @Override
-            public void windowActivated(WindowEvent e) {
-                golongan.emptTeks();
-            }
-
-            @Override
-            public void windowDeactivated(WindowEvent e) {
             }
         });
         golongan.isCek();
@@ -943,6 +871,10 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
         golongan.setAlwaysOnTop(false);
         golongan.setVisible(true);
     }//GEN-LAST:event_BtnGolonganActionPerformed
+
+    private void pcTampilkanSemuaBarangSmcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pcTampilkanSemuaBarangSmcActionPerformed
+        tampilSmc();
+    }//GEN-LAST:event_pcTampilkanSemuaBarangSmcActionPerformed
 
     /**
     * @param args the command line arguments
@@ -986,6 +918,7 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
     private widget.TextBox nmkategori;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi4;
+    private javax.swing.JCheckBoxMenuItem pcTampilkanSemuaBarangSmc;
     private widget.MenuItem ppGrafikJualBanyak;
     private widget.MenuItem ppGrafikJualDikit;
     private widget.MenuItem ppGrafikPiutangBanyak;
@@ -1929,6 +1862,464 @@ public class DlgSirkulasiBarang extends javax.swing.JDialog {
 
     public void isCek(){
          BtnPrint.setEnabled(akses.getsirkulasi_obat());
+    }
+
+    private void tampilSmc() {
+        if (!ceksukses) {
+            ceksukses = true;
+            getRootPane().getGlassPane().setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            getRootPane().getGlassPane().setVisible(true);
+            tabMode.setRowCount(0);
+
+            new SwingWorker<Void, Object[]>() {
+                final String kdLokasi = kdLokasiSmc;
+                final boolean semuaBarang = pcTampilkanSemuaBarangSmc.isSelected();
+                final String cari = TCari.getText().trim();
+                final String kategori = nmkategori.getText().trim();
+                final String jenis = nmjns.getText().trim();
+                final String golongan = nmgolongan.getText().trim();
+                final String batch = "yes".equals(aktifkanbatch) ? "!" : "";
+                final String tgl1 = Valid.getTglSmc(Tgl1);
+                final String tgl2 = Valid.getTglSmc(Tgl2);
+
+                String inBarang = "";
+                Map<String, SirkulasiPerBarang> barang = new LinkedHashMap<>();
+                Map<String, Double> totalStok = new HashMap<>();
+                Map<String, Double> totalNominal = new HashMap<>();
+
+                void listBarang() throws Exception {
+                    StringJoiner sj = new StringJoiner(" and ");
+                    if (!jenis.isBlank()) {
+                        sj.add("jenis.nama = ?");
+                    }
+                    if (!golongan.isBlank()) {
+                        sj.add("golongan_barang.nama = ?");
+                    }
+                    if (!kategori.isBlank()) {
+                        sj.add("kategori_barang.nama = ?");
+                    }
+                    if (!cari.isBlank()) {
+                        sj.add("(databarang.kode_brng like ? or databarang.nama_brng like ?)");
+                    }
+
+                    try (PreparedStatement ps = koneksi.prepareStatement(
+                        "select databarang.kode_brng, databarang.nama_brng, kodesatuan.satuan from databarang inner join kodesatuan on databarang.kode_sat = kodesatuan.kode_sat " +
+                        "inner join jenis on databarang.kdjns = jenis.kdjns inner join golongan_barang on databarang.kode_golongan = golongan_barang.kode inner join kategori_barang " +
+                        "on databarang.kode_kategori = kategori_barang.kode " + (0 == sj.length() ? "" : "where " + sj.toString() + " ") + "order by databarang.nama_brng"
+                    )) {
+                        int p = 0;
+                        if (!jenis.isBlank()) {
+                            ps.setString(++p, jenis);
+                        }
+                        if (!golongan.isBlank()) {
+                            ps.setString(++p, golongan);
+                        }
+                        if (!kategori.isBlank()) {
+                            ps.setString(++p, kategori);
+                        }
+                        if (!cari.isBlank()) {
+                            ps.setString(++p, "%" + cari + "%");
+                            ps.setString(++p, "%" + cari + "%");
+                        }
+                        try (ResultSet rs = ps.executeQuery()) {
+                            StringJoiner b = new StringJoiner(", ");
+                            while (rs.next()) {
+                                barang.put(rs.getString("kode_brng"), new SirkulasiPerBarang(rs.getString("kode_brng"), rs.getString("nama_brng"), rs.getString("satuan")));
+                                b.add("'" + rs.getString("kode_brng").replaceAll("'", "''") + "'");
+                            }
+                            inBarang = b.toString();
+                        }
+                    }
+                }
+
+                void getStok() throws Exception {
+                    if (barang.isEmpty() || inBarang.isBlank()) {
+                        return;
+                    }
+
+                    try (PreparedStatement ps = koneksi.prepareStatement(
+                        "select gudangbarang.kode_brng, sum(gudangbarang.stok) as stok, databarang." + hppfarmasi + " as aset from gudangbarang inner join databarang on " +
+                        "gudangbarang.kode_brng = databarang.kode_brng where gudangbarang.kode_brng in (" + inBarang + ") " +  (kdLokasi.isBlank() ? "" :
+                        "and gudangbarang.kd_bangsal = ? ") + "and gudangbarang.no_batch " + batch + "= '' and gudangbarang.no_faktur " + batch + "= '' " +
+                        "group by gudangbarang.kode_brng"
+                    )) {
+                        int p = 0;
+                        if (!kdLokasi.isBlank()) {
+                            ps.setString(++p, kdLokasi);
+                        }
+
+                        try (ResultSet rs = ps.executeQuery()) {
+                            while (rs.next()) {
+                                final double stok = rs.getDouble("stok");
+                                final double nominal = stok * rs.getDouble("aset");
+                                barang.computeIfPresent(rs.getString("kode_brng"), (key, sirkulasi) -> sirkulasi.withStok(stok, nominal));
+                            }
+                        }
+                    }
+                }
+
+                void getTransaksi(final String transaksi) throws Exception {
+                    if (barang.isEmpty() || inBarang.isBlank() || null == transaksi || transaksi.isBlank()) {
+                        return;
+                    }
+
+                    String sql = "";
+                    switch (transaksi) {
+                        default:
+                            return;
+                        case SirkulasiPerBarang.PENGADAAN:
+                            sql = "select detailbeli.kode_brng, sum(detailbeli.jumlah2) as stok, sum(detailbeli.total) as nominal from pembelian inner join detailbeli on pembelian.no_faktur = detailbeli.no_faktur " +
+                                "where pembelian.tgl_beli between ? and ? " + (kdLokasi.isBlank() ? "" : "and pembelian.kd_bangsal = ? ") + "and detailbeli.kode_brng in (" + inBarang + ") " +
+                                "group by detailbeli.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.PENERIMAAN:
+                            sql = "select detailpesan.kode_brng, sum(detailpesan.jumlah2) as stok, sum(detailpesan.total) as nominal from pemesanan inner join detailpesan on pemesanan.no_faktur = detailpesan.no_faktur " +
+                                "where pemesanan.tgl_pesan between ? and ? " + (kdLokasi.isBlank() ? "" : "and pemesanan.kd_bangsal = ? ") + "and detailpesan.kode_brng in (" + inBarang + ") " +
+                                "group by detailpesan.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.PENJUALAN:
+                            sql = "select detailjual.kode_brng, sum(detailjual.jumlah) as stok, sum(detailjual.total) as nominal from penjualan inner join detailjual on penjualan.nota_jual = detailjual.nota_jual " +
+                                "where penjualan.status = 'Sudah Dibayar' and penjualan.tgl_jual between ? and ? " + (kdLokasi.isBlank() ? "" : "and penjualan.kd_bangsal = ? ") +
+                                "and detailjual.kode_brng in (" + inBarang + ") group by detailjual.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.KE_PASIEN:
+                            sql = "select detail_pemberian_obat.kode_brng, sum(detail_pemberian_obat.jml) as stok, (sum(detail_pemberian_obat.total) - sum(detail_pemberian_obat.embalase + detail_pemberian_obat.tuslah)) as nominal " +
+                                "from detail_pemberian_obat where detail_pemberian_obat.tgl_perawatan between ? and ? " + (kdLokasi.isBlank() ? "" : "and detail_pemberian_obat.kd_bangsal = ? ") +
+                                "and detail_pemberian_obat.kode_brng in (" + inBarang + ") group by detail_pemberian_obat.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.PIUTANG_JUAL:
+                            sql = "select detailpiutang.kode_brng, sum(detailpiutang.jumlah) as stok, sum(detailpiutang.total) as nominal from piutang inner join detailpiutang on piutang.nota_piutang = " +
+                                "detailpiutang.nota_piutang where piutang.tgl_piutang between ? and ? " + (kdLokasi.isBlank() ? "" : "and piutang.kd_bangsal = ? ") +
+                                "and detailpiutang.kode_brng in (" + inBarang + ") group by detailpiutang.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.RETUR_BELI:
+                            sql = "select detreturbeli.kode_brng, sum(detreturbeli.jml_retur2) as stok, sum(detreturbeli.total) as nominal from returbeli inner join detreturbeli on returbeli.no_retur_beli = " +
+                                "detreturbeli.no_retur_beli where returbeli.tgl_retur between ? and ? " + (kdLokasi.isBlank() ? "" : "and returbeli.kd_bangsal = ? ") +
+                                "and detreturbeli.kode_brng in (" + inBarang + ") group by detreturbeli.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.RETUR_JUAL:
+                            sql = "select detreturjual.kode_brng, sum(detreturjual.jml_retur) as stok, sum(detreturjual.subtotal) as nominal from returjual inner join detreturjual on returjual.no_retur_jual = " +
+                                "detreturjual.no_retur_jual where returjual.tgl_retur between ? and ? " + (kdLokasi.isBlank() ? "" : "and returjual.kd_bangsal = ? ") +
+                                "and detreturjual.kode_brng in (" + inBarang + ") group by detreturjual.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.RETUR_PIUTANG:
+                            sql = "select detreturpiutang.kode_brng, sum(detreturpiutang.jml_retur) as stok, sum(detreturpiutang.subtotal) as nominal from returpiutang inner join detreturpiutang on " +
+                                "returpiutang.no_retur_piutang = detreturpiutang.no_retur_piutang where returpiutang.tgl_retur between ? and ? " +
+                                (kdLokasi.isBlank() ? "" : "and returpiutang.kd_bangsal = ? ") + "and detreturpiutang.kode_brng in (" + inBarang + ") " +
+                                "group by detreturpiutang.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.PENGAMBILAN_UTD:
+                            sql = "select utd_pengambilan_medis.kode_brng, sum(utd_pengambilan_medis.jml) as stok, sum(utd_pengambilan_medis.total) as nominal from utd_pengambilan_medis where utd_pengambilan_medis.tanggal " +
+                                "between ? and ? " + (kdLokasi.isBlank() ? "" : "and utd_pengambilan_medis.kd_bangsal_dr = ? ") + "and utd_pengambilan_medis.kode_brng in (" + inBarang + ") " +
+                                "group by utd_pengambilan_medis.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.STOK_KELUAR:
+                            sql = "select detail_pengeluaran_obat_bhp.kode_brng, sum(detail_pengeluaran_obat_bhp.jumlah) as stok, sum(detail_pengeluaran_obat_bhp.total) as nominal from pengeluaran_obat_bhp inner join " +
+                                "detail_pengeluaran_obat_bhp on pengeluaran_obat_bhp.no_keluar = detail_pengeluaran_obat_bhp.no_keluar where pengeluaran_obat_bhp.tanggal " +
+                                "between ? and ? " + (kdLokasi.isBlank() ? "" : "and pengeluaran_obat_bhp.kd_bangsal = ? ") + "and detail_pengeluaran_obat_bhp.kode_brng in (" + inBarang + ") " +
+                                "group by detail_pengeluaran_obat_bhp.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.RESEP_PULANG:
+                            sql = "select resep_pulang.kode_brng, sum(resep_pulang.jml_barang) as stok, sum(resep_pulang.total) as nominal from resep_pulang where resep_pulang.tanggal between ? and ? " +
+                                (kdLokasi.isBlank() ? "" : "and resep_pulang.kd_bangsal = ? ") + "and resep_pulang.kode_brng in (" + inBarang + ") group by resep_pulang.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.MUTASI_MASUK:
+                            sql = "select mutasibarang.kode_brng, sum(mutasibarang.jml) as stok, sum(mutasibarang.jml * mutasibarang.harga) as nominal from mutasibarang where mutasibarang.tanggal between ? and ? " +
+                                (kdLokasi.isBlank() ? "" : "and mutasibarang.kd_bangsalke = ? ") + "and mutasibarang.kode_brng in (" + inBarang + ") group by mutasibarang.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.MUTASI_KELUAR:
+                            sql = "select mutasibarang.kode_brng, sum(mutasibarang.jml) as stok, sum(mutasibarang.jml * mutasibarang.harga) as nominal from mutasibarang where mutasibarang.tanggal between ? and ? " +
+                                (kdLokasi.isBlank() ? "" : "and mutasibarang.kd_bangsaldari = ? ") + "and mutasibarang.kode_brng in (" + inBarang + ") group by mutasibarang.kode_brng";
+                            break;
+                        case SirkulasiPerBarang.HIBAH:
+                            sql = "select detailhibah_obat_bhp.kode_brng, sum(detailhibah_obat_bhp.jumlah2) as stok, sum(detailhibah_obat_bhp.subtotaldiakui) as nominal from hibah_obat_bhp inner join detailhibah_obat_bhp on " +
+                                "hibah_obat_bhp.no_hibah = detailhibah_obat_bhp.no_hibah where hibah_obat_bhp.tgl_hibah between ? and ? " + (kdLokasi.isBlank() ? "" : "and hibah_obat_bhp.kd_bangsal = ? ") +
+                                "and detailhibah_obat_bhp.kode_brng in (" + inBarang + ") group by detailhibah_obat_bhp.kode_brng";
+                            break;
+                    }
+
+                    final boolean kolomWaktu = SirkulasiPerBarang.PENGAMBILAN_UTD.equals(transaksi) || SirkulasiPerBarang.MUTASI_MASUK.equals(transaksi) || SirkulasiPerBarang.MUTASI_KELUAR.equals(transaksi);
+
+                    try (PreparedStatement ps = koneksi.prepareStatement(sql)) {
+                        int p = 0;
+                        ps.setString(++p, kolomWaktu ? tgl1 + " 00:00:00" : tgl1);
+                        ps.setString(++p, kolomWaktu ? tgl2 + " 23:59:59" : tgl2);
+                        if (!kdLokasi.isBlank()) {
+                            ps.setString(++p, kdLokasi);
+                        }
+                        try (ResultSet rs = ps.executeQuery()) {
+                            while (rs.next()) {
+                                final double stok = rs.getDouble("stok");
+                                final double nominal = rs.getDouble("nominal");
+                                barang.computeIfPresent(rs.getString("kode_brng"), (key, sirkulasi) -> sirkulasi.withBagian(transaksi, stok, nominal));
+                            }
+                        }
+                    }
+                }
+
+                @Override
+                protected Void doInBackground() throws Exception {
+                    // "Kode Barang","Nama Barang","Satuan","Stok Terakhir","Pengadaan","Penerimaan","Penjualan",
+                    // "Ke Pasien","Piutang Jual","Retur Beli","Retur Jual","Retur Piutang","Pengambilan UTD",
+                    // "Stok Keluar Medis","Resep Pulang","Mutasi Masuk","Mutasi Keluar","Hibah"
+                    listBarang();
+                    getStok();
+                    getTransaksi(SirkulasiPerBarang.PENGADAAN);
+                    getTransaksi(SirkulasiPerBarang.PENERIMAAN);
+                    getTransaksi(SirkulasiPerBarang.PENJUALAN);
+                    getTransaksi(SirkulasiPerBarang.KE_PASIEN);
+                    getTransaksi(SirkulasiPerBarang.PIUTANG_JUAL);
+                    getTransaksi(SirkulasiPerBarang.RETUR_BELI);
+                    getTransaksi(SirkulasiPerBarang.RETUR_JUAL);
+                    getTransaksi(SirkulasiPerBarang.RETUR_PIUTANG);
+                    getTransaksi(SirkulasiPerBarang.PENGAMBILAN_UTD);
+                    getTransaksi(SirkulasiPerBarang.STOK_KELUAR);
+                    getTransaksi(SirkulasiPerBarang.RESEP_PULANG);
+                    getTransaksi(SirkulasiPerBarang.MUTASI_MASUK);
+                    getTransaksi(SirkulasiPerBarang.MUTASI_KELUAR);
+                    getTransaksi(SirkulasiPerBarang.HIBAH);
+
+                    final String[] kolomTotal = {
+                        "ASET", SirkulasiPerBarang.PENGADAAN, SirkulasiPerBarang.PENERIMAAN, SirkulasiPerBarang.PENJUALAN, SirkulasiPerBarang.KE_PASIEN, SirkulasiPerBarang.PIUTANG_JUAL,
+                        SirkulasiPerBarang.RETUR_BELI, SirkulasiPerBarang.RETUR_JUAL, SirkulasiPerBarang.RETUR_PIUTANG, SirkulasiPerBarang.PENGAMBILAN_UTD, SirkulasiPerBarang.STOK_KELUAR,
+                        SirkulasiPerBarang.RESEP_PULANG, SirkulasiPerBarang.MUTASI_MASUK, SirkulasiPerBarang.MUTASI_KELUAR, SirkulasiPerBarang.HIBAH
+                    };
+
+                    barang.forEach((k, v) -> {
+                        if (semuaBarang || v.adaSirkulasi()) {
+                            for (String kolom : kolomTotal) {
+                                totalNominal.merge(kolom, v.getTotalAset(kolom), Double::sum);
+                            }
+                            publish(v.toRow());
+                        }
+                    });
+
+                    publish(new Object[] {"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""});
+                    publish(new Object[] {
+                        "<>>", "Total :", "",
+                        Valid.SetAngka(totalNominal.getOrDefault("ASET", 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.PENGADAAN, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.PENERIMAAN, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.PENJUALAN, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.KE_PASIEN, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.PIUTANG_JUAL, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.RETUR_BELI, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.RETUR_JUAL, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.RETUR_PIUTANG, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.PENGAMBILAN_UTD, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.STOK_KELUAR, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.RESEP_PULANG, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.MUTASI_MASUK, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.MUTASI_KELUAR, 0d)),
+                        Valid.SetAngka(totalNominal.getOrDefault(SirkulasiPerBarang.HIBAH, 0d))
+                    });
+                    
+                    return null;
+                }
+
+                @Override
+                protected void process(List<Object[]> chunks) {
+                    chunks.forEach(tabMode::addRow);
+                }
+
+                @Override
+                protected void done() {
+                    try {
+                        get();
+                    } catch (Exception e) {
+                        System.out.println("Notif : " + e);
+                    }
+                    tabMode.fireTableDataChanged();
+                    getRootPane().getGlassPane().setVisible(false);
+                    getRootPane().getGlassPane().setCursor(Cursor.getDefaultCursor());
+                    ceksukses = false;
+                }
+            }.execute();
+        }
+    }
+
+    // "Kode Barang","Nama Barang","Satuan","Stok Terakhir","Pengadaan","Penerimaan","Penjualan",
+    // "Ke Pasien","Piutang Jual","Retur Beli","Retur Jual","Retur Piutang","Pengambilan UTD",
+    // "Stok Keluar Medis","Resep Pulang","Mutasi Masuk","Mutasi Keluar","Hibah"
+    private class SirkulasiPerBarang {
+        private static final String PENGADAAN = "pengadaan";
+        private static final String PENERIMAAN = "penerimaan";
+        private static final String PENJUALAN = "penjualan";
+        private static final String KE_PASIEN = "kepasien";
+        private static final String PIUTANG_JUAL = "piutangjual";
+        private static final String RETUR_BELI = "returbeli";
+        private static final String RETUR_JUAL = "returjual";
+        private static final String RETUR_PIUTANG = "returpiutang";
+        private static final String PENGAMBILAN_UTD = "pengambilanutd";
+        private static final String STOK_KELUAR = "stokkeluar";
+        private static final String RESEP_PULANG = "reseppulang";
+        private static final String MUTASI_MASUK = "mutasimasuk";
+        private static final String MUTASI_KELUAR = "mutasikeluar";
+        private static final String HIBAH = "hibah";
+
+        private final String kode;
+        private final String nama;
+        private final String satuan;
+        private double stok = 0;
+        private double nominal = 0;
+        private double pengadaan = 0, pengadaanRp = 0;
+        private double penerimaan = 0, penerimaanRp = 0;
+        private double penjualan = 0, penjualanRp = 0;
+        private double beriObat = 0, beriObatRp = 0;
+        private double piutangJual = 0, piutangJualRp = 0;
+        private double returBeli = 0, returBeliRp = 0;
+        private double returJual = 0, returJualRp = 0;
+        private double returPiutang = 0, returPiutangRp = 0;
+        private double utd = 0, utdRp = 0;
+        private double stokKeluar = 0, stokKeluarRp = 0;
+        private double resepPulang = 0, resepPulangRp = 0;
+        private double mutasiMasuk = 0, mutasiMasukRp = 0;
+        private double mutasiKeluar = 0, mutasiKeluarRp = 0;
+        private double hibah = 0, hibahRp = 0;
+
+        SirkulasiPerBarang(final String kode, final String nama, final String satuan) {
+            this.kode = Objects.requireNonNullElse(kode, "");
+            this.nama = Objects.requireNonNullElse(nama, "");
+            this.satuan = Objects.requireNonNullElse(satuan, "");
+        }
+
+        SirkulasiPerBarang withStok(final Double stok, final Double nominal) {
+            this.stok += Objects.requireNonNullElse(stok, 0d);
+            this.nominal += Objects.requireNonNullElse(nominal, 0d);
+
+            return this;
+        }
+
+        SirkulasiPerBarang withBagian(final String bagian, final double stok, final double nominal) {
+            Objects.requireNonNull(bagian);
+            switch (bagian) {
+                case PENERIMAAN:
+                    this.penerimaan += Objects.requireNonNullElse(stok, 0d);
+                    this.penerimaanRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case PENGADAAN:
+                    this.pengadaan += Objects.requireNonNullElse(stok, 0d);
+                    this.pengadaanRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case PENJUALAN:
+                    this.penjualan += Objects.requireNonNullElse(stok, 0d);
+                    this.penjualanRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case KE_PASIEN:
+                    this.beriObat += Objects.requireNonNullElse(stok, 0d);
+                    this.beriObatRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case PIUTANG_JUAL:
+                    this.piutangJual += Objects.requireNonNullElse(stok, 0d);
+                    this.piutangJualRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case RETUR_BELI:
+                    this.returBeli += Objects.requireNonNullElse(stok, 0d);
+                    this.returBeliRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case RETUR_JUAL:
+                    this.returJual += Objects.requireNonNullElse(stok, 0d);
+                    this.returJualRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case RETUR_PIUTANG:
+                    this.returPiutang += Objects.requireNonNullElse(stok, 0d);
+                    this.returPiutangRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case PENGAMBILAN_UTD:
+                    this.utd += Objects.requireNonNullElse(stok, 0d);
+                    this.utdRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case STOK_KELUAR:
+                    this.stokKeluar += Objects.requireNonNullElse(stok, 0d);
+                    this.stokKeluarRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case RESEP_PULANG:
+                    this.resepPulang += Objects.requireNonNullElse(stok, 0d);
+                    this.resepPulangRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case MUTASI_MASUK:
+                    this.mutasiMasuk += Objects.requireNonNullElse(stok, 0d);
+                    this.mutasiMasukRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case MUTASI_KELUAR:
+                    this.mutasiKeluar += Objects.requireNonNullElse(stok, 0d);
+                    this.mutasiKeluarRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+                case HIBAH:
+                    this.hibah += Objects.requireNonNullElse(stok, 0d);
+                    this.hibahRp += Objects.requireNonNullElse(nominal, 0d);
+                    break;
+            }
+
+            return this;
+        }
+
+        boolean adaSirkulasi() {
+            return stok != 0 || pengadaan > 0 || penerimaan > 0 || penjualan > 0 || beriObat > 0 || piutangJual > 0 || returBeli > 0 || returJual > 0 || returPiutang > 0 ||
+                utd > 0 || stokKeluar > 0 || resepPulang > 0 || mutasiMasuk > 0 || mutasiKeluar > 0 || hibah > 0;
+        }
+
+        Double getTotalAset(final String bagian) {
+            Objects.requireNonNull(bagian);
+            switch (bagian) {
+                case "ASET":
+                    return this.nominal;
+                case PENERIMAAN:
+                    return this.penerimaanRp;
+                case PENGADAAN:
+                    return this.pengadaanRp;
+                case PENJUALAN:
+                    return this.penjualanRp;
+                case KE_PASIEN:
+                    return this.beriObatRp;
+                case PIUTANG_JUAL:
+                    return this.piutangJualRp;
+                case RETUR_BELI:
+                    return this.returBeliRp;
+                case RETUR_JUAL:
+                    return this.returJualRp;
+                case RETUR_PIUTANG:
+                    return this.returPiutangRp;
+                case PENGAMBILAN_UTD:
+                    return this.utdRp;
+                case STOK_KELUAR:
+                    return this.stokKeluarRp;
+                case RESEP_PULANG:
+                    return this.resepPulangRp;
+                case MUTASI_MASUK:
+                    return this.mutasiMasukRp;
+                case MUTASI_KELUAR:
+                    return this.mutasiKeluarRp;
+                case HIBAH:
+                    return this.hibahRp;
+            }
+
+            return null;
+        }
+
+        Object[] toRow() {
+            // "Kode Barang","Nama Barang","Satuan","Stok Terakhir","Pengadaan","Penerimaan","Penjualan",
+            // "Ke Pasien","Piutang Jual","Retur Beli","Retur Jual","Retur Piutang","Pengambilan UTD",
+            // "Stok Keluar Medis","Resep Pulang","Mutasi Masuk","Mutasi Keluar","Hibah"
+            return new Object[] {
+                kode, nama, satuan,
+                Valid.SetAngka(stok) + " (" + Valid.SetAngka(nominal) + ")",
+                Valid.SetAngka(pengadaan) + " (" + Valid.SetAngka(pengadaanRp) + ")",
+                Valid.SetAngka(penerimaan) + " (" + Valid.SetAngka(penerimaanRp) + ")",
+                Valid.SetAngka(penjualan) + " (" + Valid.SetAngka(penjualanRp) + ")",
+                Valid.SetAngka(beriObat) + " (" + Valid.SetAngka(beriObatRp) + ")",
+                Valid.SetAngka(piutangJual) + " (" + Valid.SetAngka(piutangJualRp) + ")",
+                Valid.SetAngka(returBeli) + " (" + Valid.SetAngka(returBeliRp) + ")",
+                Valid.SetAngka(returJual) + " (" + Valid.SetAngka(returJualRp) + ")",
+                Valid.SetAngka(returPiutang) + " (" + Valid.SetAngka(returPiutangRp) + ")",
+                Valid.SetAngka(utd) + " (" + Valid.SetAngka(utdRp) + ")",
+                Valid.SetAngka(stokKeluar) + " (" + Valid.SetAngka(stokKeluarRp) + ")",
+                Valid.SetAngka(resepPulang) + " (" + Valid.SetAngka(resepPulangRp) + ")",
+                Valid.SetAngka(mutasiMasuk) + " (" + Valid.SetAngka(mutasiMasukRp) + ")",
+                Valid.SetAngka(mutasiKeluar) + " (" + Valid.SetAngka(mutasiKeluarRp) + ")",
+                Valid.SetAngka(hibah) + " (" + Valid.SetAngka(hibahRp) + ")"
+            };
+        }
     }
 
     private void runBackground(Runnable task) {
