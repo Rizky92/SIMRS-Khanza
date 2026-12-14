@@ -2883,11 +2883,10 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2920,11 +2919,10 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2957,11 +2955,10 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbKamar.getValueAt(i,1).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbKamar.getValueAt(i,1).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -2994,9 +2991,7 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbKamar.getValueAt(i,0).toString()+"\";\""+tbKamar.getValueAt(i,1).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbKamar.getValueAt(i,0).toString()).append("\";\"").append(tbKamar.getValueAt(i,1).toString()).append("\"\n");
                         }
                         f = new File("CekNoRujukanPCare.csv");
                         bw = new BufferedWriter(new FileWriter(f));

@@ -1075,9 +1075,15 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
                 Sequel.AutoComitFalse();
                 String noorderTerbit="";
                 sukses=true;
-                if(Sequel.menyimpantf2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",21,new String[]{
+                /*
+                if(Sequel.menyimpantf2("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','',''","Data",21,new String[]{
                         noperawatan,tanggaldilakukan,jamdilakukan,"","","","","","","","","Compos Mentis",Subjek.getText(),Objek.getText(),"","",Plan.getText(),Asesmen.getText(),Instruksi.getText(),Evaluasi.getText(),kodedokter}
                     )==true){
+                */
+                if (Sequel.menyimpantfSmc("pemeriksaan_ralan",
+                    "no_rawat, tgl_perawatan, jam_rawat, suhu_tubuh, tensi, nadi, respirasi, tinggi, berat, spo2, gcs, kesadaran, keluhan, pemeriksaan, alergi, lingkar_perut, rtl, " +
+                    "penilaian, instruksi, evaluasi, nip", noperawatan, tanggaldilakukan, jamdilakukan, "", "", "", "", "", "", "", "", "Compos Mentis", Subjek.getText(),
+                    Objek.getText(), "", "", Plan.getText(), Asesmen.getText(), Instruksi.getText(), Evaluasi.getText(), kodedokter)) {
                     for(i=0;i<tbDiagnosa.getRowCount();i++){
                         if(Sequel.cariInteger(
                                 "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat inner join pasien "+

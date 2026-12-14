@@ -276,7 +276,7 @@ public final class akses {
             hasil_usg_testis=false,hasil_usg_kepala=false,hasil_usg_mammae=false,hasil_spirometri=false,surat_pernyataan_bersedia_dirujuk=false,surat_kesediaan_menunggu_igd=false,
             penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,pcra_icra_pengkajian_risiko_infeksi=false,
             pcra_icra_item_monitoring_infeksi=false,pcra_icra_monitoring_infeksi=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false,
-            pcra_icra_item_monitoring_konstruksi=false,pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false;
+            pcra_icra_item_monitoring_konstruksi=false,pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false;
 
     private static boolean edit_hapus_spo_medis = false,
         edit_hapus_spo_nonmedis = false,
@@ -1614,6 +1614,13 @@ public final class akses {
                         akses.pcra_icra_jadwal_monitoring_infeksi=akses.getBoolean(rs2, "pcra_icra_jadwal_monitoring_infeksi");
                         akses.pcra_icra_pengingat_monitoring_konstruksi=akses.getBoolean(rs2, "pcra_icra_pengingat_monitoring_konstruksi");
                         akses.pcra_icra_pengingat_monitoring_infeksi=akses.getBoolean(rs2, "pcra_icra_pengingat_monitoring_infeksi");
+                        akses.pcra_icra_analisis_temuan_konstruksi=akses.getBoolean(rs2, "pcra_icra_analisis_temuan_konstruksi");
+                        akses.pcra_icra_analisis_temuan_infeksi=akses.getBoolean(rs2, "pcra_icra_analisis_temuan_infeksi");
+                        akses.pcra_icra_rekap_kinerja_kontraktor=akses.getBoolean(rs2, "pcra_icra_rekap_kinerja_kontraktor");
+                        akses.pcra_icra_rekap_kepatuhan_konstruksi=akses.getBoolean(rs2, "pcra_icra_rekap_kepatuhan_konstruksi");
+                        akses.pcra_icra_rekap_kepatuhan_infeksi=akses.getBoolean(rs2, "pcra_icra_rekap_kepatuhan_infeksi");
+                        akses.rekap_kepatuhan_kebersihan_tangan=akses.getBoolean(rs2, "rekap_kepatuhan_kebersihan_tangan");
+                        akses.skp_rekap_kepatuhan_petugas=akses.getBoolean(rs2, "skp_rekap_kepatuhan_petugas");
                         try (PreparedStatement psx = koneksi.prepareStatement("select * from set_akses_edit_sementara where id_user = ? and now() < tgl_selesai")) {
                             psx.setString(1, user);
                             try (ResultSet rsx = psx.executeQuery()) {
@@ -2932,6 +2939,13 @@ public final class akses {
         akses.pcra_icra_jadwal_monitoring_infeksi=isadmin;
         akses.pcra_icra_pengingat_monitoring_konstruksi=isadmin;
         akses.pcra_icra_pengingat_monitoring_infeksi=isadmin;
+        akses.pcra_icra_analisis_temuan_konstruksi=isadmin;
+        akses.pcra_icra_analisis_temuan_infeksi=isadmin;
+        akses.pcra_icra_rekap_kinerja_kontraktor=isadmin;
+        akses.pcra_icra_rekap_kepatuhan_konstruksi=isadmin;
+        akses.pcra_icra_rekap_kepatuhan_infeksi=isadmin;
+        akses.rekap_kepatuhan_kebersihan_tangan=isadmin;
+        akses.skp_rekap_kepatuhan_petugas=isadmin;
         akses.edit=isadmin;
         akses.tglSelesai=-1;
     }
@@ -4253,6 +4267,13 @@ public final class akses {
     public static boolean getpcra_icra_jadwal_monitoring_infeksi(){return akses.pcra_icra_jadwal_monitoring_infeksi;}
     public static boolean getpcra_icra_pengingat_monitoring_konstruksi(){return akses.pcra_icra_pengingat_monitoring_konstruksi;}
     public static boolean getpcra_icra_pengingat_monitoring_infeksi(){return akses.pcra_icra_pengingat_monitoring_infeksi;}
+    public static boolean getpcra_icra_analisis_temuan_konstruksi(){return akses.pcra_icra_analisis_temuan_konstruksi;}
+    public static boolean getpcra_icra_analisis_temuan_infeksi(){return akses.pcra_icra_analisis_temuan_infeksi;}
+    public static boolean getpcra_icra_rekap_kinerja_kontraktor(){return akses.pcra_icra_rekap_kinerja_kontraktor;}
+    public static boolean getpcra_icra_rekap_kepatuhan_konstruksi(){return akses.pcra_icra_rekap_kepatuhan_konstruksi;}
+    public static boolean getpcra_icra_rekap_kepatuhan_infeksi(){return akses.pcra_icra_rekap_kepatuhan_infeksi;}
+    public static boolean getrekap_kepatuhan_kebersihan_tangan(){return akses.rekap_kepatuhan_kebersihan_tangan;}
+    public static boolean getskp_rekap_kepatuhan_petugas(){return akses.skp_rekap_kepatuhan_petugas;}
     public static boolean getakses_edit_sementara() {akses.setEdit();return akses.edit;}
     public static void resetEdit() {
         akses.edit = false;

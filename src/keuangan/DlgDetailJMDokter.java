@@ -4302,10 +4302,8 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
                                                     "<td valign='middle' align='center'>").append(rstindakan.getDouble("jml")).append("</td>").append(
                                                     "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("total"))).append("</td>").append(
                                                     "<td valign='middle' align='right'>0</td>").append(
-                                                    "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("biayaoperator3"))).append("</td>").append(
-                                                    "<td valign='middle' align='right'>0</td>"+
-                                               "</tr>"
-                                            );
+                                                    "<td valign='middle' align='right'>").append(Valid.SetAngka(rstindakan.getDouble("biayaoperator3"))).append("</td>").append("<td valign='middle' align='right'>0</td>").
+                                               append("</tr>");
                                             c++;
                                         }else{
                                             htmlContent.append(
@@ -5539,11 +5537,9 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
                         }
                     }
 
-                    htmlContent.append(
-                                "</table><br>"+
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</table><br>").
+                            append("</td>").
+                        append("</tr>");
                     i++;
                 }
 
@@ -7533,9 +7529,8 @@ public class DlgDetailJMDokter extends javax.swing.JDialog {
                                                         );
                                                         c++;
                                                     }else{
-                                                        htmlContent.append(
-                                                            "<tr class='isi'>"+
-                                                                 "<td valign='middle' align='left'></td>").append(
+                                                        htmlContent.append("<tr class='isi'>").
+                                                                 append("<td valign='middle' align='left'></td>").append(
                                                                  "<td valign='middle' align='left'>").append(tanggal).append("</td>").append(
                                                                  "<td valign='middle' align='left'>").append(norm).append("</td>").append(
                                                                  "<td valign='middle' align='left'>").append(pasien).append("</td>").append(

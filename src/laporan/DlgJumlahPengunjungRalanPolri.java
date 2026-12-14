@@ -621,10 +621,8 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
             }
             htmlContent.append("</tr>");
 
-            htmlContent.append(
-                "<tr class='isi'>"+
-                    "<td valign='middle' align='center'>Pengunjung</td>"
-            );
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' align='center'>Pengunjung</td>");
             total=0;
             for(i=0;i<jumlahcari;i++){
                 kolom=Sequel.cariInteger(
@@ -880,8 +878,8 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
             htmlContent
                 .append("<tr class='isi'>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='80px'>Pengunjung / Kunjungan</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcari)+"'>PASIEN POLRI</td>")
-                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='"+(jumlahcarabayar)+"'>PASIEN UMUM</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcari)).append("'>PASIEN POLRI</td>")
+                    .append("<td valign='middle' bgcolor='#FFFAFA' align='center' colspan='").append((jumlahcarabayar)).append("'>PASIEN UMUM</td>")
                     .append("<td valign='middle' bgcolor='#FFFAFA' align='center' rowspan='2' width='50px'>Total</td>")
                 .append("</tr>")
                 .append("<tr class='isi'>");
@@ -893,7 +891,7 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
                 while(rs.next()){
                     kodecari[kolom]=rs.getString("id");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("nama_jabatan")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("nama_jabatan")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -909,7 +907,7 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
                 while(rs.next()){
                     kodebayar[kolom]=rs.getString("kd_pj");
                     kolom++;
-                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>"+rs.getString("png_jawab")+"</td>");
+                    htmlContent.append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='70px'>").append(rs.getString("png_jawab")).append("</td>");
                 }
             } catch (Exception e) {
                 System.out.println("Akun Bayar : "+e);
@@ -930,17 +928,17 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis "+
                     "where pasien_polri.jabatan_polri=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rkm_medis) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             // --- KUNJUNGAN ---
@@ -953,17 +951,17 @@ public class DlgJumlahPengunjungRalanPolri extends javax.swing.JDialog {
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa inner join pasien_polri on reg_periksa.no_rkm_medis=pasien_polri.no_rkm_medis "+
                     "where pasien_polri.jabatan_polri=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodecari[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             for(i=0;i<jumlahcarabayar;i++){
                 kolom=Sequel.cariInteger(
                     "select count(distinct reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rkm_medis not in (select pasien_polri.no_rkm_medis from pasien_polri) and reg_periksa.status_lanjut='Ralan' "+
                     "and reg_periksa.kd_pj=? and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' ",kodebayar[i]);
                 total=total+kolom;
-                htmlContent.append("<td valign='middle' align='center'>"+Valid.SetAngka(kolom)+"</td>");
+                htmlContent.append("<td valign='middle' align='center'>").append(Valid.SetAngka(kolom)).append("</td>");
             }
             htmlContent
-                .append("<td valign='middle' align='center'>"+Valid.SetAngka(total)+"</td>")
+                .append("<td valign='middle' align='center'>").append(Valid.SetAngka(total)).append("</td>")
                 .append("</tr>");
 
             LoadHTML.setText(

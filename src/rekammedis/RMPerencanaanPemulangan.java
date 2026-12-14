@@ -11,6 +11,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import java.awt.Cursor;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
@@ -38,6 +39,25 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.util.Base64;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 
 /**
  *
@@ -56,7 +76,9 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String pilihan="";
-    private String finger="",lokasifile="";
+    private String finger="",lokasifile="",json="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
 
     /** Creates new form DlgRujuk
      * @param parent
@@ -64,6 +86,8 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     public RMPerencanaanPemulangan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
 
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Masuk Dirawat","Rencana Pulang","Diagnosa Medis","Alasan Masuk / Dirawat",
@@ -218,6 +242,27 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPopupMenu1 = new widget.PopupMenu();
+        MnCetakESign = new widget.MenuItem();
+        MnCetakSertisign = new widget.MenuItem();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel47 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel48 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame8 = new widget.InternalFrame();
+        jLabel49 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
@@ -322,6 +367,179 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         BtnPrint1 = new widget.Button();
         Scroll5 = new widget.ScrollPane();
         LoadHTML2 = new widget.editorpane();
+
+        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+
+        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakESign.setText("Surat Perencanaan Pulang PDF E-Sign");
+        MnCetakESign.setName("MnCetakESign"); // NOI18N
+        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakESignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnCetakESign);
+
+        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSertisign.setText("Surat Perencanaan Pulang PDF Sertisign");
+        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
+        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSertisignActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnCetakSertisign);
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel47.setText("%");
+        jLabel47.setName("jLabel47"); // NOI18N
+        internalFrame9.add(jLabel47, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel48.setText("URL :");
+        jLabel48.setName("jLabel48"); // NOI18N
+        panelisi6.add(jLabel48);
+        jLabel48.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame8.setName("internalFrame8"); // NOI18N
+        internalFrame8.setLayout(new java.awt.BorderLayout());
+
+        jLabel49.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel49.setText("%");
+        jLabel49.setName("jLabel49"); // NOI18N
+        internalFrame8.add(jLabel49, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnClosePhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanTandaTanganActionPerformed(evt);
+            }
+        });
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1039,6 +1257,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -1240,7 +1459,8 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         }else if(SaksiKeluarga.getText().trim().equals("")){
             Valid.textKosong(SaksiKeluarga,"Pasien/Keluarga");
         }else{
-            if(Sequel.menyimpantf("perencanaan_pemulangan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Pernyataan",34,new String[]{
+            /*
+            if(Sequel.menyimpantf("perencanaan_pemulangan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","No.Pernyataan",34,new String[]{
                     TNoRw.getText(),Valid.SetTgl(RencanaPemulangan.getSelectedItem()+""),AlasanMasuk.getText(),DiagnosaMedis.getText(),PengaruhRIKeluarga.getSelectedItem().toString(),
                     KeteranganPengaruhRIKeluarga.getText(),PengaruhRIPekerjaanSekolah.getSelectedItem().toString(),KeteranganPengaruhRIPekerjaanSekolah.getText(),
                     PengaruhRIKeuangan.getSelectedItem().toString(),KeteranganPengaruhRIKeuangan.getText(),AntisipasiMasalah.getSelectedItem().toString(),KeteranganAntisipasiMasalah.getText(),
@@ -1251,6 +1471,24 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                     EdukasiPasien.getSelectedItem().toString(),KeteranganEdukasiPasien.getText(),KeterampilanKhusus.getSelectedItem().toString(),KeteranganKeterampilanKhusus.getText(),
                     SaksiKeluarga.getText(),KdPetugas.getText()
                 })==true){
+            */
+            if (Sequel.menyimpantfNotifSmc("No.Pernyataan", "perencanaan_pemulangan",
+                "no_rawat, rencana_pulang, alasan_masuk, diagnosa_medis, pengaruh_ri_pasien_dan_keluarga, keterangan_pengaruh_ri_pasien_dan_keluarga, " +
+                "pengaruh_ri_pekerjaan_sekolah, keterangan_pengaruh_ri_pekerjaan_sekolah, pengaruh_ri_keuangan, keterangan_pengaruh_ri_keuangan, antisipasi_masalah_saat_pulang, " +
+                "keterangan_antisipasi_masalah_saat_pulang, bantuan_diperlukan_dalam, keterangan_bantuan_diperlukan_dalam, adakah_yang_membantu_keperluan, " +
+                "keterangan_adakah_yang_membantu_keperluan, pasien_tinggal_sendiri, keterangan_pasien_tinggal_sendiri, pasien_menggunakan_peralatan_medis, " +
+                "keterangan_pasien_menggunakan_peralatan_medis, pasien_memerlukan_alat_bantu, keterangan_pasien_memerlukan_alat_bantu, memerlukan_perawatan_khusus, " +
+                "keterangan_memerlukan_perawatan_khusus, bermasalah_memenuhi_kebutuhan, keterangan_bermasalah_memenuhi_kebutuhan, memiliki_nyeri_kronis, " +
+                "keterangan_memiliki_nyeri_kronis, memerlukan_edukasi_kesehatan, keterangan_memerlukan_edukasi_kesehatan, memerlukan_keterampilkan_khusus, " +
+                "keterangan_memerlukan_keterampilkan_khusus, nama_pasien_keluarga, nip", TNoRw.getText(), Valid.SetTgl(RencanaPemulangan.getSelectedItem()+""), AlasanMasuk.getText(),
+                DiagnosaMedis.getText(), PengaruhRIKeluarga.getSelectedItem().toString(), KeteranganPengaruhRIKeluarga.getText(), PengaruhRIPekerjaanSekolah.getSelectedItem().toString(),
+                KeteranganPengaruhRIPekerjaanSekolah.getText(), PengaruhRIKeuangan.getSelectedItem().toString(), KeteranganPengaruhRIKeuangan.getText(), AntisipasiMasalah.getSelectedItem().toString(),
+                KeteranganAntisipasiMasalah.getText(), BantuanDiperlukan.getSelectedItem().toString(), KeteranganBantuanDiperlukan.getText(), YangMembantuKeperluan.getSelectedItem().toString(),
+                KeteranganYangMembantuKeperluan.getText(), TinggalSendiri.getSelectedItem().toString(), KeteranganTinggalSendiri.getText(), PeralatanMedis.getSelectedItem().toString(),
+                KeteranganPeralatanMedis.getText(), AlatBantu.getSelectedItem().toString(), KeteranganAlatBantu.getText(), PerawatanKhusus.getSelectedItem().toString(),
+                KeteranganPerawatanKhusus.getText(), MemenuhiKebutuhan.getSelectedItem().toString(), KeteranganMemenuhiKebutuhan.getText(), NyeriKronis.getSelectedItem().toString(),
+                KeteranganNyeriKronis.getText(), EdukasiPasien.getSelectedItem().toString(), KeteranganEdukasiPasien.getText(), KeterampilanKhusus.getSelectedItem().toString(),
+                KeteranganKeterampilanKhusus.getText(), SaksiKeluarga.getText(), KdPetugas.getText())) {
                 runBackground(() ->tampil());
                 emptTeks();
             }
@@ -1427,95 +1665,91 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("rencana_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_masuk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama_pasien_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                        append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.html");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1535,95 +1769,91 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                             break;
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("rencana_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_masuk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama_pasien_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                        append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.wps");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1643,95 +1873,91 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                             break;
                         case "Laporan 3 (Excel)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>"+
-                                    "</tr>"
-                                );
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Masuk Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Rencana Pulang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Masuk / Dirawat</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pasien & Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Pekerjaan/Sekolah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pengaruh RI Keuangan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Antisipasi Masalah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Bantuan Diperlukan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Yang Membantu Keperluan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Pasien Tinggal Sendiri</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Peralatan Medis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memerlukan Alat Bantu</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Perawatan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Memenuhi Kebutuhan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Nyeri Kronis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Edukasi Kesehatan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Keterangan Keterampilkan Khusus</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pasien/Keluarga</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>NIP</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Petugas</td>").
+                                    append("</tr>");
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("rencana_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("diagnosa_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("alasan_masuk")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pengaruh_ri_keuangan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_antisipasi_masalah_saat_pulang")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bantuan_diperlukan_dalam")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_adakah_yang_membantu_keperluan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_tinggal_sendiri")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_menggunakan_peralatan_medis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_pasien_memerlukan_alat_bantu")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_perawatan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memiliki_nyeri_kronis")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_edukasi_kesehatan")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("keterangan_memerlukan_keterampilkan_khusus")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama_pasien_keluarga")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
-                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(rs.getString("no_rawat")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nm_pasien")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_lahir")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("jk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("rencana_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("diagnosa_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("alasan_masuk")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama_pasien_keluarga")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nip")).append("</td>").
+                                            append("<td valign='top'>").append(rs.getString("nama")).append("</td>").
+                                        append("</tr>");
                                 }
                                 f = new File("RencanaPemulangan.xls");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -1755,9 +1981,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                                     "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Masuk Dirawat\";\"Rencana Pulang\";\"Diagnosa Medis\";\"Alasan Masuk / Dirawat\";\"Pengaruh RI Pasien & Keluarga\";\"Keterangan Pengaruh RI Pasien & Keluarga\";\"Pengaruh RI Pekerjaan/Sekolah\";\"Keterangan Pengaruh RI Pekerjaan/Sekolah\";\"Pengaruh RI Keuangan\";\"Keterangan Pengaruh RI Keuangan\";\"Antisipasi Masalah\";\"Keterangan Antisipasi Masalah\";\"Bantuan Diperlukan\";\"Keterangan Bantuan Diperlukan\";\"Membantu Keperluan\";\"Keterangan Yang Membantu Keperluan\";\"Tinggal Sendiri\";\"Keterangan Pasien Tinggal Sendiri\";\"Peralatan Medis\";\"Keterangan Peralatan Medis\";\"Alat Bantu\";\"Keterangan Memerlukan Alat Bantu\";\"Perawatan Khusus\";\"Keterangan Perawatan Khusus\";\"Memenuhi Kebutuhan\";\"Keterangan Memenuhi Kebutuhan\";\"Nyeri Kronis\";\"Keterangan Nyeri Kronis\";\"Edukasi Kesehatan\";\"Keterangan Edukasi Kesehatan\";\"Keterampilkan Khusus\";\"Keterangan Keterampilkan Khusus\";\"Pasien/Keluarga\";\"NIP\";\"Nama Petugas\"\n"
                                 );
                                 while(rs.next()){
-                                    htmlContent.append(
-                                        "\""+rs.getString("no_rawat")+"\";\""+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg")+"\";\""+rs.getString("rencana_pulang")+"\";\""+rs.getString("diagnosa_medis")+"\";\""+rs.getString("alasan_masuk")+"\";\""+rs.getString("pengaruh_ri_pasien_dan_keluarga")+"\";\""+rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")+"\";\""+rs.getString("pengaruh_ri_pekerjaan_sekolah")+"\";\""+rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")+"\";\""+rs.getString("pengaruh_ri_keuangan")+"\";\""+rs.getString("keterangan_pengaruh_ri_keuangan")+"\";\""+rs.getString("antisipasi_masalah_saat_pulang")+"\";\""+rs.getString("keterangan_antisipasi_masalah_saat_pulang")+"\";\""+rs.getString("bantuan_diperlukan_dalam")+"\";\""+rs.getString("keterangan_bantuan_diperlukan_dalam")+"\";\""+rs.getString("adakah_yang_membantu_keperluan")+"\";\""+rs.getString("keterangan_adakah_yang_membantu_keperluan")+"\";\""+rs.getString("pasien_tinggal_sendiri")+"\";\""+rs.getString("keterangan_pasien_tinggal_sendiri")+"\";\""+rs.getString("pasien_menggunakan_peralatan_medis")+"\";\""+rs.getString("keterangan_pasien_menggunakan_peralatan_medis")+"\";\""+rs.getString("pasien_memerlukan_alat_bantu")+"\";\""+rs.getString("keterangan_pasien_memerlukan_alat_bantu")+"\";\""+rs.getString("memerlukan_perawatan_khusus")+"\";\""+rs.getString("keterangan_memerlukan_perawatan_khusus")+"\";\""+rs.getString("bermasalah_memenuhi_kebutuhan")+"\";\""+rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")+"\";\""+rs.getString("memiliki_nyeri_kronis")+"\";\""+rs.getString("keterangan_memiliki_nyeri_kronis")+"\";\""+rs.getString("memerlukan_edukasi_kesehatan")+"\";\""+rs.getString("keterangan_memerlukan_edukasi_kesehatan")+"\";\""+rs.getString("memerlukan_keterampilkan_khusus")+"\";\""+rs.getString("keterangan_memerlukan_keterampilkan_khusus")+"\";\""+rs.getString("nama_pasien_keluarga")+"\";\""+rs.getString("nip")+"\";\""+rs.getString("nama")+"\"\n"
-                                    );
+                                    htmlContent.append("\"").append(rs.getString("no_rawat")).append("\";\"").append(rs.getString("no_rkm_medis")).append("\";\"").append(rs.getString("nm_pasien")).append("\";\"").append(rs.getString("tgl_lahir")).append("\";\"").append(rs.getString("jk")).append("\";\"").append(rs.getString("tgl_registrasi")).append(" ").append(rs.getString("jam_reg")).append("\";\"").append(rs.getString("rencana_pulang")).append("\";\"").append(rs.getString("diagnosa_medis")).append("\";\"").append(rs.getString("alasan_masuk")).append("\";\"").append(rs.getString("pengaruh_ri_pasien_dan_keluarga")).append("\";\"").append(rs.getString("keterangan_pengaruh_ri_pasien_dan_keluarga")).append("\";\"").append(rs.getString("pengaruh_ri_pekerjaan_sekolah")).append("\";\"").append(rs.getString("keterangan_pengaruh_ri_pekerjaan_sekolah")).append("\";\"").append(rs.getString("pengaruh_ri_keuangan")).append("\";\"").append(rs.getString("keterangan_pengaruh_ri_keuangan")).append("\";\"").append(rs.getString("antisipasi_masalah_saat_pulang")).append("\";\"").append(rs.getString("keterangan_antisipasi_masalah_saat_pulang")).append("\";\"").append(rs.getString("bantuan_diperlukan_dalam")).append("\";\"").append(rs.getString("keterangan_bantuan_diperlukan_dalam")).append("\";\"").append(rs.getString("adakah_yang_membantu_keperluan")).append("\";\"").append(rs.getString("keterangan_adakah_yang_membantu_keperluan")).append("\";\"").append(rs.getString("pasien_tinggal_sendiri")).append("\";\"").append(rs.getString("keterangan_pasien_tinggal_sendiri")).append("\";\"").append(rs.getString("pasien_menggunakan_peralatan_medis")).append("\";\"").append(rs.getString("keterangan_pasien_menggunakan_peralatan_medis")).append("\";\"").append(rs.getString("pasien_memerlukan_alat_bantu")).append("\";\"").append(rs.getString("keterangan_pasien_memerlukan_alat_bantu")).append("\";\"").append(rs.getString("memerlukan_perawatan_khusus")).append("\";\"").append(rs.getString("keterangan_memerlukan_perawatan_khusus")).append("\";\"").append(rs.getString("bermasalah_memenuhi_kebutuhan")).append("\";\"").append(rs.getString("keterangan_bermasalah_memenuhi_kebutuhan")).append("\";\"").append(rs.getString("memiliki_nyeri_kronis")).append("\";\"").append(rs.getString("keterangan_memiliki_nyeri_kronis")).append("\";\"").append(rs.getString("memerlukan_edukasi_kesehatan")).append("\";\"").append(rs.getString("keterangan_memerlukan_edukasi_kesehatan")).append("\";\"").append(rs.getString("memerlukan_keterampilkan_khusus")).append("\";\"").append(rs.getString("keterangan_memerlukan_keterampilkan_khusus")).append("\";\"").append(rs.getString("nama_pasien_keluarga")).append("\";\"").append(rs.getString("nip")).append("\";\"").append(rs.getString("nama")).append("\"\n");
                                 }
                                 f = new File("RencanaPemulangan.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -2138,6 +2362,238 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
+    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(lokasifile.equals("")){
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti penolakan anjuran medis terlebih dahulu..!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),38).toString())){
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnCetakESignActionPerformed
+
+    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            if(lokasifile.equals("")){
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti penolakan anjuran medis terlebih dahulu..!!!!");
+            }else{
+                if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),38).toString())){
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/perencanaanpemulangan/"+lokasifile);
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),38).toString());
+                    param.put("finger","#1A");
+                    if(Valid.MyReportqryPDF2("rptSuratPerencanaanPulangTTE.jasper","report","::[ Surat Perencanaan Pulang ]::",
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.pekerjaan,reg_periksa.umurdaftar,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.sttsumur,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat_pasien,"+
+                        "perencanaan_pemulangan.rencana_pulang,perencanaan_pemulangan.alasan_masuk,perencanaan_pemulangan.diagnosa_medis,perencanaan_pemulangan.pengaruh_ri_pasien_dan_keluarga,perencanaan_pemulangan.keterangan_pengaruh_ri_pasien_dan_keluarga,perencanaan_pemulangan.pengaruh_ri_pekerjaan_sekolah,perencanaan_pemulangan.keterangan_pengaruh_ri_pekerjaan_sekolah,"+
+                        "perencanaan_pemulangan.pengaruh_ri_keuangan,perencanaan_pemulangan.keterangan_pengaruh_ri_keuangan,perencanaan_pemulangan.antisipasi_masalah_saat_pulang,perencanaan_pemulangan.keterangan_antisipasi_masalah_saat_pulang,perencanaan_pemulangan.bantuan_diperlukan_dalam,perencanaan_pemulangan.keterangan_bantuan_diperlukan_dalam,perencanaan_pemulangan.adakah_yang_membantu_keperluan,"+
+                        "perencanaan_pemulangan.keterangan_adakah_yang_membantu_keperluan,perencanaan_pemulangan.pasien_tinggal_sendiri,perencanaan_pemulangan.keterangan_pasien_tinggal_sendiri,perencanaan_pemulangan.pasien_menggunakan_peralatan_medis,perencanaan_pemulangan.keterangan_pasien_menggunakan_peralatan_medis,perencanaan_pemulangan.pasien_memerlukan_alat_bantu,"+
+                        "perencanaan_pemulangan.keterangan_pasien_memerlukan_alat_bantu,perencanaan_pemulangan.memerlukan_perawatan_khusus,perencanaan_pemulangan.keterangan_memerlukan_perawatan_khusus,perencanaan_pemulangan.bermasalah_memenuhi_kebutuhan,perencanaan_pemulangan.keterangan_bermasalah_memenuhi_kebutuhan,perencanaan_pemulangan.memiliki_nyeri_kronis,"+
+                        "perencanaan_pemulangan.keterangan_memiliki_nyeri_kronis,perencanaan_pemulangan.memerlukan_edukasi_kesehatan,perencanaan_pemulangan.keterangan_memerlukan_edukasi_kesehatan,perencanaan_pemulangan.memerlukan_keterampilkan_khusus,perencanaan_pemulangan.keterangan_memerlukan_keterampilkan_khusus,perencanaan_pemulangan.nama_pasien_keluarga,perencanaan_pemulangan.nip,petugas.nama "+
+                        "from perencanaan_pemulangan inner join reg_periksa on perencanaan_pemulangan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join petugas on petugas.nip=perencanaan_pemulangan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                        "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        File f = new File("./report/rptSuratPerencanaanPulangTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select petugas.email from petugas where petugas.nip=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),39).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
+                }
+            }
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(tbObat.getSelectedRow()>-1){
+                if(lokasifile.equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan ambil photo bukti penolakan anjuran medis terlebih dahulu..!!!!");
+                }else{
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/perencanaanpemulangan/"+lokasifile);
+                    finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),38).toString());
+                    param.put("finger","#");
+                    if(Valid.MyReportqryPDF2("rptSuratPerencanaanPulangTTE.jasper","report","::[ Surat Perencanaan Pulang ]::",
+                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pasien.pekerjaan,reg_periksa.umurdaftar,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.sttsumur,pasien.tmp_lahir,concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat_pasien,"+
+                        "perencanaan_pemulangan.rencana_pulang,perencanaan_pemulangan.alasan_masuk,perencanaan_pemulangan.diagnosa_medis,perencanaan_pemulangan.pengaruh_ri_pasien_dan_keluarga,perencanaan_pemulangan.keterangan_pengaruh_ri_pasien_dan_keluarga,perencanaan_pemulangan.pengaruh_ri_pekerjaan_sekolah,perencanaan_pemulangan.keterangan_pengaruh_ri_pekerjaan_sekolah,"+
+                        "perencanaan_pemulangan.pengaruh_ri_keuangan,perencanaan_pemulangan.keterangan_pengaruh_ri_keuangan,perencanaan_pemulangan.antisipasi_masalah_saat_pulang,perencanaan_pemulangan.keterangan_antisipasi_masalah_saat_pulang,perencanaan_pemulangan.bantuan_diperlukan_dalam,perencanaan_pemulangan.keterangan_bantuan_diperlukan_dalam,perencanaan_pemulangan.adakah_yang_membantu_keperluan,"+
+                        "perencanaan_pemulangan.keterangan_adakah_yang_membantu_keperluan,perencanaan_pemulangan.pasien_tinggal_sendiri,perencanaan_pemulangan.keterangan_pasien_tinggal_sendiri,perencanaan_pemulangan.pasien_menggunakan_peralatan_medis,perencanaan_pemulangan.keterangan_pasien_menggunakan_peralatan_medis,perencanaan_pemulangan.pasien_memerlukan_alat_bantu,"+
+                        "perencanaan_pemulangan.keterangan_pasien_memerlukan_alat_bantu,perencanaan_pemulangan.memerlukan_perawatan_khusus,perencanaan_pemulangan.keterangan_memerlukan_perawatan_khusus,perencanaan_pemulangan.bermasalah_memenuhi_kebutuhan,perencanaan_pemulangan.keterangan_bermasalah_memenuhi_kebutuhan,perencanaan_pemulangan.memiliki_nyeri_kronis,"+
+                        "perencanaan_pemulangan.keterangan_memiliki_nyeri_kronis,perencanaan_pemulangan.memerlukan_edukasi_kesehatan,perencanaan_pemulangan.keterangan_memerlukan_edukasi_kesehatan,perencanaan_pemulangan.memerlukan_keterampilkan_khusus,perencanaan_pemulangan.keterangan_memerlukan_keterampilkan_khusus,perencanaan_pemulangan.nama_pasien_keluarga,perencanaan_pemulangan.nip,petugas.nama "+
+                        "from perencanaan_pemulangan inner join reg_periksa on perencanaan_pemulangan.no_rawat=reg_periksa.no_rawat inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis inner join petugas on petugas.nip=perencanaan_pemulangan.nip inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                        "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join propinsi on pasien.kd_prop=propinsi.kd_prop where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param)){
+                        File f = new File("./report/rptSuratPerencanaanPulangTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                            post.setHeader("Content-Type", "application/json");
+                            post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                            post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                            post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                            byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                            json="{" +
+                                     "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                     "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                     "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                     "\"tampilan\":\"visible\"," +
+                                     "\"image\":\"false\"," +
+                                     "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),39).toString()+" ID "+tbObat.getValueAt(tbObat.getSelectedRow(),38).toString()+" Tanggal "+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()))+"," +
+                                     "\"width\":\"55\"," +
+                                     "\"height\":\"55\"," +
+                                     "\"tag_koordinat\":\"#\"" +
+                                  "}";
+
+                            System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                            post.setEntity(new StringEntity(json));
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                System.out.println("Response Status : " + response.getCode());
+                                json=EntityUtils.toString(response.getEntity());
+                                root = mapper.readTree(json);
+                                if (response.getCode() == 200) {
+                                    try (FileOutputStream fos = new FileOutputStream(new File("RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf"))) {
+                                        byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                        fos.write(fileBytes);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                        Desktop.getDesktop().browse(new File("RMPerencanaanPemulangan"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().trim().replaceAll("/","")+".pdf").toURI());
+                                    } catch (Exception e) {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                        System.out.println("Notif : " +e);
+                                    }
+                                } else {
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                }
+                            } catch (IOException a) {
+                                System.out.println("Notifikasi : " + a);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            WindowPhrase.dispose();
+                            JOptionPane.showMessageDialog(null,""+e);
+                        }
+                    }
+                }
+            }else{
+                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
+
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -2186,7 +2642,12 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.ComboBox BantuanDiperlukan;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
@@ -2195,6 +2656,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.Button BtnPrint1;
     private widget.Button BtnRefreshPhoto1;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.CekBox ChkAccor;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
@@ -2224,6 +2686,8 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.editorpane LoadHTML2;
     private widget.TextBox MasukDirawat;
     private widget.ComboBox MemenuhiKebutuhan;
+    private widget.MenuItem MnCetakESign;
+    private widget.MenuItem MnCetakSertisign;
     private widget.TextBox NmPetugas;
     private widget.ComboBox NyeriKronis;
     private widget.PanelBiasa PanelAccor;
@@ -2232,6 +2696,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.ComboBox PengaruhRIPekerjaanSekolah;
     private widget.ComboBox PeralatanMedis;
     private widget.ComboBox PerawatanKhusus;
+    private widget.PasswordBox Phrase;
     private widget.Tanggal RencanaPemulangan;
     private widget.TextBox SaksiKeluarga;
     private widget.ScrollPane Scroll;
@@ -2243,11 +2708,16 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.TabPane TabRawat;
     private widget.TextBox TglLahir;
     private widget.ComboBox TinggalSendiri;
+    private widget.TextBox URLSertisign;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.ComboBox YangMembantuKeperluan;
     private widget.Button btnAmbil;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
+    private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel10;
     private widget.Label jLabel101;
     private widget.Label jLabel11;
@@ -2259,6 +2729,10 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.Label jLabel43;
     private widget.Label jLabel44;
     private widget.Label jLabel45;
+    private widget.Label jLabel46;
+    private widget.Label jLabel47;
+    private widget.Label jLabel48;
+    private widget.Label jLabel49;
     private widget.Label jLabel53;
     private widget.Label jLabel54;
     private widget.Label jLabel55;
@@ -2274,6 +2748,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.Label jLabel64;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
+    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator14;
     private javax.swing.JSeparator jSeparator3;
@@ -2282,6 +2757,8 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     private widget.Label label15;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.ScrollPane scrollInput;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
@@ -2521,9 +2998,12 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     }
 
     private void hapus() {
+        /*
         if(Sequel.queryu2tf("delete from perencanaan_pemulangan where no_rawat=?",1,new String[]{
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
+        */
+        if (Sequel.menghapustfSmc("perencanaan_pemulangan", "no_rawat=?", tbObat.getValueAt(tbObat.getSelectedRow(),0).toString())) {
             tabMode.removeRow(tbObat.getSelectedRow());
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
@@ -2533,6 +3013,7 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        /*
         if(Sequel.mengedittf("perencanaan_pemulangan","no_rawat=?","no_rawat=?,rencana_pulang=?,alasan_masuk=?,diagnosa_medis=?,pengaruh_ri_pasien_dan_keluarga=?,keterangan_pengaruh_ri_pasien_dan_keluarga=?,"+
                 "pengaruh_ri_pekerjaan_sekolah=?,keterangan_pengaruh_ri_pekerjaan_sekolah=?,pengaruh_ri_keuangan=?,keterangan_pengaruh_ri_keuangan=?,antisipasi_masalah_saat_pulang=?,"+
                 "keterangan_antisipasi_masalah_saat_pulang=?,bantuan_diperlukan_dalam=?,keterangan_bantuan_diperlukan_dalam=?,adakah_yang_membantu_keperluan=?,keterangan_adakah_yang_membantu_keperluan=?,"+
@@ -2550,6 +3031,24 @@ public final class RMPerencanaanPemulangan extends javax.swing.JDialog {
                 EdukasiPasien.getSelectedItem().toString(),KeteranganEdukasiPasien.getText(),KeterampilanKhusus.getSelectedItem().toString(),KeteranganKeterampilanKhusus.getText(),
                 SaksiKeluarga.getText(),KdPetugas.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
+        */
+        if (Sequel.mengupdatetfSmc("perencanaan_pemulangan", "no_rawat=?,rencana_pulang=?,alasan_masuk=?,diagnosa_medis=?,pengaruh_ri_pasien_dan_keluarga=?,keterangan_pengaruh_ri_pasien_dan_keluarga=?," +
+            "pengaruh_ri_pekerjaan_sekolah=?,keterangan_pengaruh_ri_pekerjaan_sekolah=?,pengaruh_ri_keuangan=?,keterangan_pengaruh_ri_keuangan=?," +
+            "antisipasi_masalah_saat_pulang=?,keterangan_antisipasi_masalah_saat_pulang=?,bantuan_diperlukan_dalam=?,keterangan_bantuan_diperlukan_dalam=?," +
+            "adakah_yang_membantu_keperluan=?,keterangan_adakah_yang_membantu_keperluan=?,pasien_tinggal_sendiri=?,keterangan_pasien_tinggal_sendiri=?," +
+            "pasien_menggunakan_peralatan_medis=?,keterangan_pasien_menggunakan_peralatan_medis=?,pasien_memerlukan_alat_bantu=?,keterangan_pasien_memerlukan_alat_bantu=?," +
+            "memerlukan_perawatan_khusus=?,keterangan_memerlukan_perawatan_khusus=?,bermasalah_memenuhi_kebutuhan=?,keterangan_bermasalah_memenuhi_kebutuhan=?," +
+            "memiliki_nyeri_kronis=?,keterangan_memiliki_nyeri_kronis=?,memerlukan_edukasi_kesehatan=?,keterangan_memerlukan_edukasi_kesehatan=?," +
+            "memerlukan_keterampilkan_khusus=?,keterangan_memerlukan_keterampilkan_khusus=?,nama_pasien_keluarga=?,nip=?", "no_rawat=?", TNoRw.getText(),
+            Valid.SetTgl(RencanaPemulangan.getSelectedItem()+""), AlasanMasuk.getText(), DiagnosaMedis.getText(), PengaruhRIKeluarga.getSelectedItem().toString(),
+            KeteranganPengaruhRIKeluarga.getText(), PengaruhRIPekerjaanSekolah.getSelectedItem().toString(), KeteranganPengaruhRIPekerjaanSekolah.getText(),
+            PengaruhRIKeuangan.getSelectedItem().toString(), KeteranganPengaruhRIKeuangan.getText(), AntisipasiMasalah.getSelectedItem().toString(), KeteranganAntisipasiMasalah.getText(),
+            BantuanDiperlukan.getSelectedItem().toString(), KeteranganBantuanDiperlukan.getText(), YangMembantuKeperluan.getSelectedItem().toString(), KeteranganYangMembantuKeperluan.getText(),
+            TinggalSendiri.getSelectedItem().toString(), KeteranganTinggalSendiri.getText(), PeralatanMedis.getSelectedItem().toString(), KeteranganPeralatanMedis.getText(),
+            AlatBantu.getSelectedItem().toString(), KeteranganAlatBantu.getText(), PerawatanKhusus.getSelectedItem().toString(), KeteranganPerawatanKhusus.getText(),
+            MemenuhiKebutuhan.getSelectedItem().toString(), KeteranganMemenuhiKebutuhan.getText(), NyeriKronis.getSelectedItem().toString(), KeteranganNyeriKronis.getText(),
+            EdukasiPasien.getSelectedItem().toString(), KeteranganEdukasiPasien.getText(), KeterampilanKhusus.getSelectedItem().toString(), KeteranganKeterampilanKhusus.getText(),
+            SaksiKeluarga.getText(), KdPetugas.getText(), tbObat.getValueAt(tbObat.getSelectedRow(),0).toString())) {
                runBackground(() ->tampil());
                emptTeks();
                TabRawat.setSelectedIndex(1);

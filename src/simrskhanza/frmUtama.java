@@ -24,8 +24,8 @@ import bridging.ApotekBPJSCekReferensiObat;
 import bridging.ApotekBPJSCekReferensiPoli;
 import bridging.ApotekBPJSCekReferensiSettingPPK;
 import bridging.ApotekBPJSCekReferensiSpesialistik;
-import bridging.ApotekBPJSDaftarPelayananObat;
 import bridging.ApotekBPJSDaftarPelayananObat2SMC;
+import bridging.ApotekBPJSDaftarPelayananObat;
 import bridging.ApotekBPJSDaftarPermintaanResepIterasi;
 import bridging.ApotekBPJSDaftarResepObat;
 import bridging.ApotekBPJSEditResepObatSMC;
@@ -224,8 +224,8 @@ import dapur.DapurRingkasanPengajuanBarang;
 import dapur.DapurRingkasanReturBeliBarang;
 import dapur.DapurRingkasanStokKeluarBarang;
 import dapur.DapurRiwayatBarang;
-import dapur.DapurSirkulasiBarang;
 import dapur.DapurSirkulasiBarang2;
+import dapur.DapurSirkulasiBarang;
 import dapur.DapurStokKeluarBarangPerTanggal;
 import dapur.DapurSuplier;
 import dapur.DapurSuratPemesanan;
@@ -351,12 +351,12 @@ import grafikanalisa.GrafikStatusBatalRegPerBulan;
 import grafikanalisa.GrafikStatusBatalRegPerTahun;
 import grafikanalisa.GrafikStatusBatalRegPerTanggal;
 import grafikanalisa.GrafikStatusPulangRanap;
-import grafikanalisa.GrafikStatusRegPerBulan;
 import grafikanalisa.GrafikStatusRegPerBulan2;
-import grafikanalisa.GrafikStatusRegPerTahun;
+import grafikanalisa.GrafikStatusRegPerBulan;
 import grafikanalisa.GrafikStatusRegPerTahun2;
-import grafikanalisa.GrafikStatusRegPerTanggal;
+import grafikanalisa.GrafikStatusRegPerTahun;
 import grafikanalisa.GrafikStatusRegPerTanggal2;
+import grafikanalisa.GrafikStatusRegPerTanggal;
 import grafikanalisa.GrafikTBHasilAkhirPengobatan;
 import grafikanalisa.GrafikTBHasilTesHIV;
 import grafikanalisa.GrafikTBKonfirmasiSkoring5;
@@ -440,8 +440,8 @@ import inventory.DlgPenjualan;
 import inventory.DlgPenjualanPerTanggal;
 import inventory.DlgPermintaan;
 import inventory.DlgPiutang;
-import inventory.DlgProyeksiBeriObat;
 import inventory.DlgProyeksiBeriObat2;
+import inventory.DlgProyeksiBeriObat;
 import inventory.DlgProyeksiJual;
 import inventory.DlgRekapObatPasien;
 import inventory.DlgRekapObatPoli;
@@ -456,12 +456,12 @@ import inventory.DlgReturPiutang;
 import inventory.DlgRiwayatBarangMedis;
 import inventory.DlgRiwayatBatch;
 import inventory.DlgSatuan;
-import inventory.DlgSirkulasiBarang;
 import inventory.DlgSirkulasiBarang2;
 import inventory.DlgSirkulasiBarang3;
 import inventory.DlgSirkulasiBarang4;
 import inventory.DlgSirkulasiBarang5;
 import inventory.DlgSirkulasiBarang6;
+import inventory.DlgSirkulasiBarang;
 import inventory.DlgSisaStok;
 import inventory.DlgStokPasien;
 import inventory.InventoryCariResepLuar;
@@ -493,8 +493,8 @@ import ipsrs.DlgRHPembelianIPSRS;
 import ipsrs.DlgRHPengeluaranIPSRS;
 import ipsrs.DlgRekapPenerimaanNonMedis;
 import ipsrs.DlgRekapPermintaanNonMedis;
-import ipsrs.DlgSirkulasiNonMedis;
 import ipsrs.DlgSirkulasiNonMedis2;
+import ipsrs.DlgSirkulasiNonMedis;
 import ipsrs.DlgStokKeluarIPSRSPerTanggal;
 import ipsrs.IPSRSBarang;
 import ipsrs.IPSRSCariPengambilanPenunjangUTD;
@@ -569,8 +569,8 @@ import kepegawaian.DlgAuditSterilisasiAlat;
 import kepegawaian.DlgBarcode;
 import kepegawaian.DlgBelum;
 import kepegawaian.DlgBerkasKepegawaian;
-import kepegawaian.DlgBulanan;
 import kepegawaian.DlgBulanan2;
+import kepegawaian.DlgBulanan;
 import kepegawaian.DlgDokter;
 import kepegawaian.DlgHarian;
 import kepegawaian.DlgJadwal;
@@ -580,13 +580,14 @@ import kepegawaian.DlgJadwalTambahan;
 import kepegawaian.DlgJamMasuk;
 import kepegawaian.DlgJamMasukSMC;
 import kepegawaian.DlgKegiatanIlmiah;
-import kepegawaian.DlgKehadiran;
 import kepegawaian.DlgKehadiran2;
+import kepegawaian.DlgKehadiran;
 import kepegawaian.DlgKehadiranSMC;
 import kepegawaian.DlgMasterBerkasPegawai;
 import kepegawaian.DlgPenggajian;
 import kepegawaian.DlgPetugas;
 import kepegawaian.DlgPulang;
+import kepegawaian.DlgRekapKepatuhanKebersihanTangan;
 import kepegawaian.DlgRiwayatJabatan;
 import kepegawaian.DlgRiwayatNaikGaji;
 import kepegawaian.DlgRiwayatPendidikan;
@@ -618,6 +619,7 @@ import kepegawaian.PengajuanIzinPegawaiSMC;
 import kepegawaian.SKPKategoriPenilaian;
 import kepegawaian.SKPKriteriaPenilaian;
 import kepegawaian.SKPPenilaianPegawai;
+import kepegawaian.SKPRekapKepatuhanPetugas;
 import kepegawaian.SKPRekapitulasiPenilaianPegawai;
 import keuangan.DlgAkunAsetInventaris;
 import keuangan.DlgAkunBayar;
@@ -627,8 +629,8 @@ import keuangan.DlgAkunPiutang;
 import keuangan.DlgBayarPiutang;
 import keuangan.DlgCashflow;
 import keuangan.DlgDeposit;
-import keuangan.DlgDetailJMDokter;
 import keuangan.DlgDetailJMDokter2;
+import keuangan.DlgDetailJMDokter;
 import keuangan.DlgDetailPotongan;
 import keuangan.DlgDetailTambahan;
 import keuangan.DlgDetailTindakan;
@@ -659,14 +661,14 @@ import keuangan.DlgLhtBiaya;
 import keuangan.DlgLhtPembayaranPihakKe3BankMandiri;
 import keuangan.DlgLhtPiutang;
 import keuangan.DlgOmsetPenerimaan;
-import keuangan.DlgPaymentPoint;
 import keuangan.DlgPaymentPoint2;
+import keuangan.DlgPaymentPoint;
 import keuangan.DlgPemasukanLain;
-import keuangan.DlgPembayaranPerAKunBayar;
 import keuangan.DlgPembayaranPerAKunBayar2;
 import keuangan.DlgPembayaranPerAKunBayar3;
 import keuangan.DlgPembayaranPerAKunBayar4;
 import keuangan.DlgPembayaranPerAKunBayar5;
+import keuangan.DlgPembayaranPerAKunBayar;
 import keuangan.DlgPembayaranPerPoli;
 import keuangan.DlgPembayaranRalan;
 import keuangan.DlgPembayaranRalanPerHari;
@@ -794,8 +796,8 @@ import laporan.DlgDosisRadiologi;
 import laporan.DlgFrekuensiPenyakitRalan;
 import laporan.DlgFrekuensiPenyakitRanap;
 import laporan.DlgHAIsPerBangsal;
-import laporan.DlgHarianHAIs;
 import laporan.DlgHarianHAIs2;
+import laporan.DlgHarianHAIs;
 import laporan.DlgHarianKlasifikasiPasienRanap;
 import laporan.DlgHitungALOS;
 import laporan.DlgHitungBOR;
@@ -873,6 +875,8 @@ import laporan.frmPengaduan;
 import parkir.DlgParkirBarcode;
 import parkir.DlgParkirJenis;
 import parkir.DlgParkirMasuk;
+import pcraicra.PCRAICRAAnalisisTemuanInfeksi;
+import pcraicra.PCRAICRAAnalisisTemuanKonstruksi;
 import pcraicra.PCRAICRAEvaluasiAkhirKonstruksi;
 import pcraicra.PCRAICRAEvaluasiAkhirRisikoInfeksi;
 import pcraicra.PCRAICRAIdentifikasiRisikoInfeksi;
@@ -897,6 +901,9 @@ import pcraicra.PCRAICRAPengingatMonitoringKonstruksi;
 import pcraicra.PCRAICRAPengkajianRisikoInfeksi;
 import pcraicra.PCRAICRAPengkajianRisikoPraKonstruksi;
 import pcraicra.PCRAICRAPersyaratanHarusDipenuhi;
+import pcraicra.PCRAICRARekapKepatuhanInfeksi;
+import pcraicra.PCRAICRARekapKepatuhanKonstruksi;
+import pcraicra.PCRAICRARekapKinerjaKontraktor;
 import pcraicra.PCRAICRARekapStatusProyek;
 import pcraicra.PCRAICRATindakanPengendalian;
 import permintaan.DlgBookingMCUPerusahaan;
@@ -1201,6 +1208,39 @@ import setting.DlgUser;
 import setting.DlgUserSmc;
 import setting.DlgVakum;
 import setting.WindowInputPassword;
+import simrskhanza.DlgAbout;
+import simrskhanza.DlgBahasa;
+import simrskhanza.DlgCacatFisik;
+import simrskhanza.DlgCariPeriksaLab;
+import simrskhanza.DlgCariPeriksaLabMB;
+import simrskhanza.DlgCariPeriksaLabPA;
+import simrskhanza.DlgCariPeriksaRadiologi;
+import simrskhanza.DlgCariTagihanOperasi;
+import simrskhanza.DlgDpjp;
+import simrskhanza.DlgGolonganPolri;
+import simrskhanza.DlgGolonganTNI;
+import simrskhanza.DlgIGD;
+import simrskhanza.DlgIKBBayi;
+import simrskhanza.DlgJabatanPolri;
+import simrskhanza.DlgJabatanTNI;
+import simrskhanza.DlgKamarInap;
+import simrskhanza.DlgKasirRalan;
+import simrskhanza.DlgLhtCatatanPasien;
+import simrskhanza.DlgPangkatPolri;
+import simrskhanza.DlgPangkatTNI;
+import simrskhanza.DlgPasien;
+import simrskhanza.DlgPasienMati;
+import simrskhanza.DlgPemberianDiet;
+import simrskhanza.DlgPenanggungJawab;
+import simrskhanza.DlgPerusahaan;
+import simrskhanza.DlgRawatInap;
+import simrskhanza.DlgRawatJalan;
+import simrskhanza.DlgReg;
+import simrskhanza.DlgRujuk;
+import simrskhanza.DlgRujukMasuk;
+import simrskhanza.DlgSatuanPolri;
+import simrskhanza.DlgSatuanTNI;
+import simrskhanza.DlgSuku;
 import smsui.frmSmsView;
 import surat.MasterMenolakAnjuranMedis;
 import surat.MasterTemplatePersetujuanPenolakanTindakan;
@@ -1267,8 +1307,8 @@ import toko.TokoReturBeli;
 import toko.TokoReturJual;
 import toko.TokoReturPiutang;
 import toko.TokoRiwayatBarang;
-import toko.TokoSirkulasi;
 import toko.TokoSirkulasi2;
+import toko.TokoSirkulasi;
 import toko.TokoSuplier;
 import toko.TokoSuratPemesanan;
 import tranfusidarah.UTDCariPenyerahanDarah;
@@ -2199,7 +2239,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "20/10/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -19053,6 +19093,17 @@ public class frmUtama extends javax.swing.JFrame {
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnRekapKepatuhanKebersihanTanganActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        DlgRekapKepatuhanKebersihanTangan form=new DlgRekapKepatuhanKebersihanTangan(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnAuditFasilitasAPDActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -21500,6 +21551,18 @@ public class frmUtama extends javax.swing.JFrame {
         isTutup();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         SKPRekapitulasiPenilaianPegawai form=new SKPRekapitulasiPenilaianPegawai(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnSKPRekapKepatuhanPetugasActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        SKPRekapKepatuhanPetugas form=new SKPRekapKepatuhanPetugas(this,false);
         form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         form.setLocationRelativeTo(PanelUtama);
         form.setVisible(true);
@@ -23347,6 +23410,61 @@ public class frmUtama extends javax.swing.JFrame {
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnPCRAICRAAnalisisTemuanKonstruksiActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRAAnalisisTemuanKonstruksi form=new PCRAICRAAnalisisTemuanKonstruksi(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnPCRAICRAAnalisisTemuanInfeksiActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRAAnalisisTemuanInfeksi form=new PCRAICRAAnalisisTemuanInfeksi(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnPCRAICRARekapKinerjaKontraktorActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRARekapKinerjaKontraktor form=new PCRAICRARekapKinerjaKontraktor(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnPCRAICRARekapKepatuhanKonstruksiActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRARekapKepatuhanKonstruksi form=new PCRAICRARekapKepatuhanKonstruksi(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnPCRAICRARekapKepatuhanInfeksiActionPerformed(java.awt.event.ActionEvent evt) {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        PCRAICRARekapKepatuhanInfeksi form=new PCRAICRARekapKepatuhanInfeksi(this,false);
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnPCRAICRAEvaluasiKonstruksiActionPerformed(java.awt.event.ActionEvent evt) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         isTutup();
@@ -24697,7 +24815,7 @@ public class frmUtama extends javax.swing.JFrame {
             btnJumlahPengunjungRalanPolri,btnCatatanObservasiIGD,btnCatatanObservasiRanap,btnCatatanObservasiRanapKebidanan,btnCatatanObservasiRanapPostPartum,
             btnPenilaianAwalMedisRalanTHT,btnAuditCuciTanganMedis,btnPenilaianPsikologi,btnRuangAuditKepatuhan,btnAuditPembuanganLimbah,
             btnAuditPembuanganBendaTajam,btnAuditPenangananDarah,btnAuditPengelolaanLinenKotor,btnAuditPenempatanPasien,btnAuditKamarJenazah,
-            btnAuditBundleIADP,btnAuditBundleIDO,btnAuditFasilitasKebersihanTangan,btnAuditFasilitasAPD,btnAuditPembuanganLimbahCairInfeksius,
+            btnAuditBundleIADP,btnAuditBundleIDO,btnAuditFasilitasKebersihanTangan,btnRekapKepatuhanKebersihanTangan,btnAuditFasilitasAPD,btnAuditPembuanganLimbahCairInfeksius,
             btnAuditSterilisasiAlat,btnPersetujuanPenolakanTindakan,btnPenilaianAwalMedisRalanPsikiatri,btnAuditBundleISK,btnAuditBundlePLABSI,
             btnAuditBundleVAP,btnAkunRekeningHtHBankPapua,btnPembayaranBankPapua,btnPenilaianAwalMedisRalanPenyakitDalam,btnPenilaianAwalMedisRalanMata,
             btnPenilaianAwalMedisRalanNeurologi,btnPenilaianAwalMedisRalanOrthopedi,btnPenilaianAwalMedisRalanBedah,btnSOAPRalanAnggotaTNI,btnSOAPRanapAnggotaTNI,
@@ -24736,7 +24854,7 @@ public class frmUtama extends javax.swing.JFrame {
             btnKirimDiagnosticReportLabMBSatuSehat,btnKepatuhanKelengkapanKeselamatanBedah,btnNilaiPiutangPerJenisBayarPerBulan,btnRingkasanPiutangPerJenisBayar,
             btnPenilaianPasienImunitasRendah,btnCatatanKeseimbanganCairan,btnCatatanObservasiCHBP,btnCatatanObservasiInduksiPersalinan,btnSKPKategoriPenilaian,btnSKPKriteriaPenilaian,
             btnReferensiPoliMobileJKNFKTP,btnReferensiDokterMobileJKNFKTP,btnSKPPenilaianPegawai,btnMandiriMetodePembayaran,btnMandiriBankTujuanTRansfer,btnPembayaranPihakKe3BankMandiri,
-            btnMandiriKodeTransaksiTujuanTRansfer,btnSKPRekapitulasiPenilaian,btnPCareReferensiAlergi,btnPCareReferensiPrognosa,btnKonsultasiMedik,btnDataSasaranUsiaProduktif,
+            btnMandiriKodeTransaksiTujuanTRansfer,btnSKPRekapitulasiPenilaian,btnSKPRekapKepatuhanPetugas,btnPCareReferensiAlergi,btnPCareReferensiPrognosa,btnKonsultasiMedik,btnDataSasaranUsiaProduktif,
             btnDataSasaranUsiaLansia,btnSkriningMerokokUsiaSekolah,btnSkriningKekerasanPadaPerempuan,btnSkriningObesitas,btnSkriningRisikoKankerPayudara,btnSkriningRisikoKankerParu,
             btnSkriningKesehatanGigiMulutRemaja,btnSkriningTBC,btnPenilaianAwalKeperawatanRanapBayiAnak,btnBookingMCUPerusahaan,btnCatatanObservasiRestrainNonFramakologi,
             btnCatatanObservasiVentilator,btnCatatanAnastesiSedasi,btnSkriningPUMA,btnKirimCarePlanSatuSehat,btnKirimMedicationStatementSatuSehat,btnSkriningAdiksiNikotin,
@@ -24768,7 +24886,7 @@ public class frmUtama extends javax.swing.JFrame {
             btnChecklistKriteriaKeluarIsolasi,btnBridgingTTESatuSehat,btnBridgingCompositionRMESatuSehat,btnRingkasanHutangVendorAsetInventaris,btnRingkasanBebanHutangLain,btnSetResepPerCaraBayar,
             btnSkriningTOLAC,btnAdmisiSkoringTOLAC,btnMonitoringTOLAC,btnHasilPersalinanTOLAC,btnLaporanReaksiTranfusi,btnPenilaianGRACEScore,btnPenilaianBISHOPScore,btnProfilRingkasRawatJalan,
             btnHasilUSGTestis,btnHasilUSGKepala,btnHasilUSGMammae,btnHasilPemeriksaanSpirometri,btnSuratPernyataanBersediaDirujuk,btnSuratPernyataanBersediaMenungguDiIGD,btnPenilaianAwalMedisRalanGigi,
-            btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi;
+            btnLaporanMESO,btnPCRAICRAKelasKewaspadaan,btnPCRAICRAMatriksKelasKewaspadaan,btnPCRAICRAPengkajianRisikoInfeksi,btnPCRAICRAItemMonitoring,btnPCRAICRAMonitoring,btnPCRAICRAItemEvaluasi,btnPCRAICRAEvaluasiAkhir,btnPCRAICRAItemMonitoringKonstruksi,btnPCRAICRAMonitoringKonstruksi,btnPCRAICRAItemEvaluasiKonstruksi,btnPCRAICRAEvaluasiKonstruksi,btnPCRAICRARekapStatusProyek,btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi;
 
     public void isWall(){
         try{
@@ -25388,6 +25506,11 @@ public class frmUtama extends javax.swing.JFrame {
                 jmlmenu++;
             }
 
+            if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+                jmlmenu++;
+            }
+
             if(akses.getaudit_fasilitas_apd()==true){
                 Panelmenu.add(btnAuditFasilitasAPD);
                 jmlmenu++;
@@ -25435,6 +25558,11 @@ public class frmUtama extends javax.swing.JFrame {
 
             if(akses.getskp_rekapitulasi_penilaian()==true){
                 Panelmenu.add(btnSKPRekapitulasiPenilaian);
+                jmlmenu++;
+            }
+
+            if(akses.getskp_rekap_kepatuhan_petugas()==true){
+                Panelmenu.add(btnSKPRekapKepatuhanPetugas);
                 jmlmenu++;
             }
         }else if(cmbMenu.getSelectedIndex()==3){
@@ -30788,6 +30916,31 @@ public class frmUtama extends javax.swing.JFrame {
                 Panelmenu.add(btnPCRAICRAPengingatMonitoringInfeksi);
                 jmlmenu++;
             }
+
+            if(akses.getpcra_icra_analisis_temuan_konstruksi()==true){
+                Panelmenu.add(btnPCRAICRAAnalisisTemuanKonstruksi);
+                jmlmenu++;
+            }
+
+            if(akses.getpcra_icra_analisis_temuan_infeksi()==true){
+                Panelmenu.add(btnPCRAICRAAnalisisTemuanInfeksi);
+                jmlmenu++;
+            }
+
+            if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+                Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
+                jmlmenu++;
+            }
+
+            if(akses.getpcra_icra_rekap_kepatuhan_konstruksi()==true){
+                Panelmenu.add(btnPCRAICRARekapKepatuhanKonstruksi);
+                jmlmenu++;
+            }
+
+            if(akses.getpcra_icra_rekap_kepatuhan_infeksi()==true){
+                Panelmenu.add(btnPCRAICRARekapKepatuhanInfeksi);
+                jmlmenu++;
+            }
         }else if(cmbMenu.getSelectedIndex()==18){
             jmlmenu=0;
             if(akses.getsatuan_barang()==true){
@@ -31644,6 +31797,11 @@ public class frmUtama extends javax.swing.JFrame {
             jmlmenu++;
         }
 
+        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+            Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+            jmlmenu++;
+        }
+
         if(akses.getaudit_fasilitas_apd()==true){
             Panelmenu.add(btnAuditFasilitasAPD);
             jmlmenu++;
@@ -31691,6 +31849,11 @@ public class frmUtama extends javax.swing.JFrame {
 
         if(akses.getskp_rekapitulasi_penilaian()==true){
             Panelmenu.add(btnSKPRekapitulasiPenilaian);
+            jmlmenu++;
+        }
+
+        if(akses.getskp_rekap_kepatuhan_petugas()==true){
+            Panelmenu.add(btnSKPRekapKepatuhanPetugas);
             jmlmenu++;
         }
 
@@ -36989,6 +37152,31 @@ public class frmUtama extends javax.swing.JFrame {
             jmlmenu++;
         }
 
+        if(akses.getpcra_icra_analisis_temuan_konstruksi()==true){
+            Panelmenu.add(btnPCRAICRAAnalisisTemuanKonstruksi);
+            jmlmenu++;
+        }
+
+        if(akses.getpcra_icra_analisis_temuan_infeksi()==true){
+            Panelmenu.add(btnPCRAICRAAnalisisTemuanInfeksi);
+            jmlmenu++;
+        }
+
+        if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+            Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
+            jmlmenu++;
+        }
+
+        if(akses.getpcra_icra_rekap_kepatuhan_konstruksi()==true){
+            Panelmenu.add(btnPCRAICRARekapKepatuhanKonstruksi);
+            jmlmenu++;
+        }
+
+        if(akses.getpcra_icra_rekap_kepatuhan_infeksi()==true){
+            Panelmenu.add(btnPCRAICRARekapKepatuhanInfeksi);
+            jmlmenu++;
+        }
+
         if(akses.gettoko_suplier()==true){
             Panelmenu.add(btnSuplierToko);
             jmlmenu++;
@@ -38041,6 +38229,13 @@ public class frmUtama extends javax.swing.JFrame {
             }
         }
 
+        if(akses.getrekap_kepatuhan_kebersihan_tangan()==true){
+            if(btnRekapKepatuhanKebersihanTangan.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRekapKepatuhanKebersihanTangan);
+                jmlmenu++;
+            }
+        }
+
         if(akses.getaudit_fasilitas_apd()==true){
             if(btnAuditFasilitasAPD.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnAuditFasilitasAPD);
@@ -38107,6 +38302,13 @@ public class frmUtama extends javax.swing.JFrame {
         if(akses.getskp_rekapitulasi_penilaian()==true){
             if(btnSKPRekapitulasiPenilaian.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnSKPRekapitulasiPenilaian);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getskp_rekap_kepatuhan_petugas()==true){
+            if(btnSKPRekapKepatuhanPetugas.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnSKPRekapKepatuhanPetugas);
                 jmlmenu++;
             }
         }
@@ -45522,6 +45724,41 @@ public class frmUtama extends javax.swing.JFrame {
             }
         }
 
+        if(akses.getpcra_icra_analisis_temuan_konstruksi()==true){
+            if(btnPCRAICRAAnalisisTemuanKonstruksi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRAAnalisisTemuanKonstruksi);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getpcra_icra_analisis_temuan_infeksi()==true){
+            if(btnPCRAICRAAnalisisTemuanInfeksi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRAAnalisisTemuanInfeksi);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getpcra_icra_rekap_kinerja_kontraktor()==true){
+            if(btnPCRAICRARekapKinerjaKontraktor.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRARekapKinerjaKontraktor);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getpcra_icra_rekap_kepatuhan_konstruksi()==true){
+            if(btnPCRAICRARekapKepatuhanKonstruksi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRARekapKepatuhanKonstruksi);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getpcra_icra_rekap_kepatuhan_infeksi()==true){
+            if(btnPCRAICRARekapKepatuhanInfeksi.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnPCRAICRARekapKepatuhanInfeksi);
+                jmlmenu++;
+            }
+        }
+
         if(btnPenelitianPerpustakaan.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
             Panelmenu.add(btnPenelitianPerpustakaan);
             jmlmenu++;
@@ -51599,6 +51836,46 @@ public class frmUtama extends javax.swing.JFrame {
         btnPCRAICRAPengingatMonitoringInfeksi.setPreferredSize(new java.awt.Dimension(200, 90));
         btnPCRAICRAPengingatMonitoringInfeksi.addActionListener(this::btnPCRAICRAPengingatMonitoringInfeksiActionPerformed);
 
+        btnPCRAICRAAnalisisTemuanKonstruksi = new widget.ButtonBig();
+        btnPCRAICRAAnalisisTemuanKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/analisis_temuan_pcra.png")));
+        btnPCRAICRAAnalisisTemuanKonstruksi.setText("Analisis Temuan PCRA");
+        btnPCRAICRAAnalisisTemuanKonstruksi.setIconTextGap(0);
+        btnPCRAICRAAnalisisTemuanKonstruksi.setName("btnPCRAICRAAnalisisTemuanKonstruksi");
+        btnPCRAICRAAnalisisTemuanKonstruksi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRAAnalisisTemuanKonstruksi.addActionListener(this::btnPCRAICRAAnalisisTemuanKonstruksiActionPerformed);
+
+        btnPCRAICRAAnalisisTemuanInfeksi = new widget.ButtonBig();
+        btnPCRAICRAAnalisisTemuanInfeksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/analisis_temuan_icra.png")));
+        btnPCRAICRAAnalisisTemuanInfeksi.setText("Analisis Temuan ICRA");
+        btnPCRAICRAAnalisisTemuanInfeksi.setIconTextGap(0);
+        btnPCRAICRAAnalisisTemuanInfeksi.setName("btnPCRAICRAAnalisisTemuanInfeksi");
+        btnPCRAICRAAnalisisTemuanInfeksi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRAAnalisisTemuanInfeksi.addActionListener(this::btnPCRAICRAAnalisisTemuanInfeksiActionPerformed);
+
+        btnPCRAICRARekapKinerjaKontraktor = new widget.ButtonBig();
+        btnPCRAICRARekapKinerjaKontraktor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kinerja_kontraktor.png")));
+        btnPCRAICRARekapKinerjaKontraktor.setText("Rekap Kinerja Kontraktor PCRA/ICRA");
+        btnPCRAICRARekapKinerjaKontraktor.setIconTextGap(0);
+        btnPCRAICRARekapKinerjaKontraktor.setName("btnPCRAICRARekapKinerjaKontraktor");
+        btnPCRAICRARekapKinerjaKontraktor.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRARekapKinerjaKontraktor.addActionListener(this::btnPCRAICRARekapKinerjaKontraktorActionPerformed);
+
+        btnPCRAICRARekapKepatuhanKonstruksi = new widget.ButtonBig();
+        btnPCRAICRARekapKepatuhanKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_pcra.png")));
+        btnPCRAICRARekapKepatuhanKonstruksi.setText("Rekap Kepatuhan Monitoring PCRA");
+        btnPCRAICRARekapKepatuhanKonstruksi.setIconTextGap(0);
+        btnPCRAICRARekapKepatuhanKonstruksi.setName("btnPCRAICRARekapKepatuhanKonstruksi");
+        btnPCRAICRARekapKepatuhanKonstruksi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRARekapKepatuhanKonstruksi.addActionListener(this::btnPCRAICRARekapKepatuhanKonstruksiActionPerformed);
+
+        btnPCRAICRARekapKepatuhanInfeksi = new widget.ButtonBig();
+        btnPCRAICRARekapKepatuhanInfeksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_icra.png")));
+        btnPCRAICRARekapKepatuhanInfeksi.setText("Rekap Kepatuhan Monitoring ICRA");
+        btnPCRAICRARekapKepatuhanInfeksi.setIconTextGap(0);
+        btnPCRAICRARekapKepatuhanInfeksi.setName("btnPCRAICRARekapKepatuhanInfeksi");
+        btnPCRAICRARekapKepatuhanInfeksi.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnPCRAICRARekapKepatuhanInfeksi.addActionListener(this::btnPCRAICRARekapKepatuhanInfeksiActionPerformed);
+
         btnPCRAICRAEvaluasiKonstruksi = new widget.ButtonBig();
         btnPCRAICRAEvaluasiKonstruksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/evaluasi_konstruksi.png")));
         btnPCRAICRAEvaluasiKonstruksi.setText("Evaluasi Akhir Risiko Pra Konstruksi/PCRA");
@@ -51606,6 +51883,22 @@ public class frmUtama extends javax.swing.JFrame {
         btnPCRAICRAEvaluasiKonstruksi.setName("btnPCRAICRAEvaluasiKonstruksi");
         btnPCRAICRAEvaluasiKonstruksi.setPreferredSize(new java.awt.Dimension(200, 90));
         btnPCRAICRAEvaluasiKonstruksi.addActionListener(this::btnPCRAICRAEvaluasiKonstruksiActionPerformed);
+
+        btnRekapKepatuhanKebersihanTangan = new widget.ButtonBig();
+        btnRekapKepatuhanKebersihanTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_kebersihan_tangan.png")));
+        btnRekapKepatuhanKebersihanTangan.setText("Rekap Kepatuhan Kebersihan Tangan");
+        btnRekapKepatuhanKebersihanTangan.setIconTextGap(0);
+        btnRekapKepatuhanKebersihanTangan.setName("btnRekapKepatuhanKebersihanTangan");
+        btnRekapKepatuhanKebersihanTangan.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRekapKepatuhanKebersihanTangan.addActionListener(this::btnRekapKepatuhanKebersihanTanganActionPerformed);
+
+        btnSKPRekapKepatuhanPetugas = new widget.ButtonBig();
+        btnSKPRekapKepatuhanPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rekap_kepatuhan_skp.png")));
+        btnSKPRekapKepatuhanPetugas.setText("Rekap Kepatuhan Petugas SKP");
+        btnSKPRekapKepatuhanPetugas.setIconTextGap(0);
+        btnSKPRekapKepatuhanPetugas.setName("btnSKPRekapKepatuhanPetugas");
+        btnSKPRekapKepatuhanPetugas.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSKPRekapKepatuhanPetugas.addActionListener(this::btnSKPRekapKepatuhanPetugasActionPerformed);
     }
 
     private widget.ButtonBig btnBPJSKompilasiBerkasKlaimSmc, btnUserSmc, btnSetAksesEditSementaraSmc, btnBPJSAntreanPerKodebookingMobileJKNSmc, btnSetTampilJenisObatResepSmc, btnSetPintuPoliSmc,

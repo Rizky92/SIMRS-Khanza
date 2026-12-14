@@ -1282,9 +1282,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                                         }
                                     }
 
+                                    /*
                                     Sequel.queryu2("update pemeriksaan_ralan set rtl=concat(rtl,' ',?) where no_rawat=? and tgl_perawatan=? and jam_rawat=? and nip=?",5,new String[]{
                                         resep,TNoRw.getText(),rs2.getString("tgl_perawatan"),rs2.getString("jam_rawat"),KdDokter.getText()
                                     });
+                                    */
+                                    Sequel.mengupdatetfSmc("pemeriksaan_ralan", "rtl=concat(rtl,' ',?)", "no_rawat=? and tgl_perawatan=? and jam_rawat=? and nip=?", resep, TNoRw.getText(),
+                                        rs2.getString("tgl_perawatan"), rs2.getString("jam_rawat"), KdDokter.getText());
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
