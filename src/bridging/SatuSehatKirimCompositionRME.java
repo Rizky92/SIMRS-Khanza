@@ -38,6 +38,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import smc.utils.JSONSMC;
 
 /**
  *
@@ -2299,7 +2300,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,9).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,9).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,9).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -2363,7 +2365,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,11).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,11).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -2427,7 +2430,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString())+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -2491,7 +2495,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,16).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,16).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,16).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3011,7 +3016,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" + tbIGDPrimer.getValueAt(i,30).toString().replace("\"", "'").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") + "\"" +
+                                        //"\"valueString\": \"" + tbIGDPrimer.getValueAt(i,30).toString().replace("\"", "'").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") + "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,30).toString().replaceAll("\t", " "))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3075,7 +3081,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" + tbIGDPrimer.getValueAt(i, 32).toString() + "\"" +
+                                        //"\"valueString\": \"" + tbIGDPrimer.getValueAt(i, 32).toString() + "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i, 32).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3139,7 +3146,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        //"\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i, 34).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3171,7 +3179,8 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Penempatan Pasien IGD\"," +
-                                        "\"description\": \"Zona Merah " + tbIGDPrimer.getValueAt(i, 36).toString()+"\"," +
+                                        //"\"description\": \"Zona Merah " + tbIGDPrimer.getValueAt(i, 36).toString()+"\"," +
+                                        "\"description\": \""+JSONSMC.escape("Zona Merah "+tbIGDPrimer.getValueAt(i, 36).toString())+"\"," +
                                         "\"category\": ["+
                                             "{"+
                                                 "\"coding\": ["+
@@ -3339,7 +3348,8 @@ KirimTriaseIGDSekunder();
                                                                         "\"display\": \"Clinical finding\""+
                                                                     "}"+
                                                                 "],"+
-                                                                "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                             "}," +
                                                             "\"subject\": {"+
                                                                 "\"reference\": \"Patient/" + idpasien + "\""+
@@ -3354,7 +3364,8 @@ KirimTriaseIGDSekunder();
                                                             "}," +
                                                             "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                             "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                            "\"valueString\": \"" + rs2.getString("pengkajian_skala1").replace("\"", "'") + "\"" +
+                                                            //"\"valueString\": \"" + rs2.getString("pengkajian_skala1").replace("\"", "'") + "\"" +
+                                                            "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala1"))+"\"" +
                                                        "}";
                                                 System.out.println("URL : "+link+"/Observation");
                                                 System.out.println("Request JSON : "+json);
@@ -3524,7 +3535,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -3539,7 +3551,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala2").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala2").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala2"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation");
                                                     System.out.println("Request JSON : "+json);
@@ -3788,7 +3801,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,9).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,9).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,9).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3852,7 +3866,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,11).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,11).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3916,7 +3931,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString())+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -3980,7 +3996,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,16).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,16).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,16).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -4466,7 +4483,8 @@ KirimTriaseIGDSekunder();
                             json = "{" +
                                         "\"resourceType\": \"ClinicalImpression\"," +
                                         "\"status\": \"completed\","+
-                                        "\"description\" : \""+tbIGDSekunder.getValueAt(i,30).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") +"\"," +
+                                        //"\"description\" : \""+tbIGDSekunder.getValueAt(i,30).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") +"\"," +
+                                        "\"description\" : \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,30).toString().replaceAll("\t", " "))+"\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
@@ -4552,7 +4570,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        //"\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i, 32).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -4584,7 +4603,8 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Penempatan Pasien IGD\"," +
-                                        "\"description\": \"" + tbIGDSekunder.getValueAt(i, 34).toString()+"\"," +
+                                        //"\"description\": \"" + tbIGDSekunder.getValueAt(i, 34).toString()+"\"," +
+                                        "\"description\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i, 34).toString())+"\"," +
                                         "\"category\": ["+
                                             "{"+
                                                 "\"coding\": ["+
@@ -4752,7 +4772,8 @@ KirimTriaseIGDSekunder();
                                                                         "\"display\": \"Clinical finding\""+
                                                                     "}"+
                                                                 "],"+
-                                                                "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                             "}," +
                                                             "\"subject\": {"+
                                                                 "\"reference\": \"Patient/" + idpasien + "\""+
@@ -4767,7 +4788,8 @@ KirimTriaseIGDSekunder();
                                                             "}," +
                                                             "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                             "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                            "\"valueString\": \"" + rs2.getString("pengkajian_skala3").replace("\"", "'") + "\"" +
+                                                            //"\"valueString\": \"" + rs2.getString("pengkajian_skala3").replace("\"", "'") + "\"" +
+                                                            "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala3"))+"\"" +
                                                        "}";
                                                 System.out.println("URL : "+link+"/Observation");
                                                 System.out.println("Request JSON : "+json);
@@ -4937,7 +4959,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -4952,7 +4975,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala4").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala4").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala4"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation");
                                                     System.out.println("Request JSON : "+json);
@@ -5123,7 +5147,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -5138,7 +5163,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala5").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala5").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala5"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation");
                                                     System.out.println("Request JSON : "+json);
@@ -5375,7 +5401,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"Informasi didapat dari : "+tbAwalKeperawatanIGD.getValueAt(i,9).toString()+"\"" +
+                                        //"\"valueString\": \"Informasi didapat dari : "+tbAwalKeperawatanIGD.getValueAt(i,9).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape("Informasi didapat dari : "+tbAwalKeperawatanIGD.getValueAt(i,9).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5439,7 +5466,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,11).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,11).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5503,7 +5531,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,13).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,13).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,13).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5567,7 +5596,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,15).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,15).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,15).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5631,7 +5661,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,17).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,17).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,17).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5695,7 +5726,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,19).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,19).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,19).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5759,7 +5791,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,21).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,21).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,21).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5823,7 +5856,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,23).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,23).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,23).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5887,7 +5921,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,25).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,25).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,25).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -5951,7 +5986,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,27).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,27).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,27).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6015,7 +6051,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,29).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,29).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,29).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6079,7 +6116,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,31).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,31).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,31).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6143,7 +6181,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,33).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,33).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,33).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6207,7 +6246,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,35).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,35).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,35).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6271,7 +6311,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,37).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,37).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,37).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6335,7 +6376,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,39).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,39).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,39).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6399,7 +6441,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,41).toString()+(tbAwalKeperawatanIGD.getValueAt(i,41).toString().equals("Ada")?", Jumlah : "+tbAwalKeperawatanIGD.getValueAt(i,42).toString()+", Warna : "+tbAwalKeperawatanIGD.getValueAt(i,43).toString():"")+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,41).toString()+(tbAwalKeperawatanIGD.getValueAt(i,41).toString().equals("Ada")?", Jumlah : "+tbAwalKeperawatanIGD.getValueAt(i,42).toString()+", Warna : "+tbAwalKeperawatanIGD.getValueAt(i,43).toString():"")+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,41).toString()+(tbAwalKeperawatanIGD.getValueAt(i,41).toString().equals("Ada")?", Jumlah : "+tbAwalKeperawatanIGD.getValueAt(i,42).toString()+", Warna : "+tbAwalKeperawatanIGD.getValueAt(i,43).toString():""))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6463,7 +6506,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,45).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,45).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,45).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6527,7 +6571,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"BAB : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,47).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,48).toString()+" -Konsistensi : "+tbAwalKeperawatanIGD.getValueAt(i,49).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,50).toString()+"; BAK : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,51).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,52).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,53).toString()+" -Lain-lain : "+tbAwalKeperawatanIGD.getValueAt(i,54).toString()+"\"" +
+                                        //"\"valueString\": \"BAB : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,47).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,48).toString()+" -Konsistensi : "+tbAwalKeperawatanIGD.getValueAt(i,49).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,50).toString()+"; BAK : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,51).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,52).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,53).toString()+" -Lain-lain : "+tbAwalKeperawatanIGD.getValueAt(i,54).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape("BAB : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,47).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,48).toString()+" -Konsistensi : "+tbAwalKeperawatanIGD.getValueAt(i,49).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,50).toString()+"; BAK : -Frekuensi : "+tbAwalKeperawatanIGD.getValueAt(i,51).toString()+" x / "+tbAwalKeperawatanIGD.getValueAt(i,52).toString()+" -Warna : "+tbAwalKeperawatanIGD.getValueAt(i,53).toString()+" -Lain-lain : "+tbAwalKeperawatanIGD.getValueAt(i,54).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6591,7 +6636,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,56).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,56).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,56).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6655,7 +6701,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,58).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,58).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,58).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6719,7 +6766,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,60).toString()+", Dilaporkan Ke : "+tbAwalKeperawatanIGD.getValueAt(i,61).toString()+", Sebutkan : "+tbAwalKeperawatanIGD.getValueAt(i,62).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,60).toString()+", Dilaporkan Ke : "+tbAwalKeperawatanIGD.getValueAt(i,61).toString()+", Sebutkan : "+tbAwalKeperawatanIGD.getValueAt(i,62).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,60).toString()+", Dilaporkan Ke : "+tbAwalKeperawatanIGD.getValueAt(i,61).toString()+", Sebutkan : "+tbAwalKeperawatanIGD.getValueAt(i,62).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6783,7 +6831,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,64).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,64).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,64).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6847,7 +6896,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,66).toString()+(tbAwalKeperawatanIGD.getValueAt(i,67).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,67).toString())+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,66).toString()+(tbAwalKeperawatanIGD.getValueAt(i,67).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,67).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,66).toString()+(tbAwalKeperawatanIGD.getValueAt(i,67).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,67).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6911,7 +6961,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,69).toString()+(tbAwalKeperawatanIGD.getValueAt(i,70).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,70).toString())+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,69).toString()+(tbAwalKeperawatanIGD.getValueAt(i,70).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,70).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,69).toString()+(tbAwalKeperawatanIGD.getValueAt(i,70).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,70).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -6975,7 +7026,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,72).toString()+(tbAwalKeperawatanIGD.getValueAt(i,73).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,73).toString())+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,72).toString()+(tbAwalKeperawatanIGD.getValueAt(i,73).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,73).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,72).toString()+(tbAwalKeperawatanIGD.getValueAt(i,73).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,73).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7039,7 +7091,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,75).toString()+(tbAwalKeperawatanIGD.getValueAt(i,76).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,76).toString())+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,75).toString()+(tbAwalKeperawatanIGD.getValueAt(i,76).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,76).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,75).toString()+(tbAwalKeperawatanIGD.getValueAt(i,76).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,76).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7103,7 +7156,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,78).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,78).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,78).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7167,7 +7221,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,80).toString()+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,80).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,80).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7231,7 +7286,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,82).toString()+(tbAwalKeperawatanIGD.getValueAt(i,83).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,83).toString())+"\"" +
+                                        //"\"valueString\": \""+tbAwalKeperawatanIGD.getValueAt(i,82).toString()+(tbAwalKeperawatanIGD.getValueAt(i,83).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,83).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,82).toString()+(tbAwalKeperawatanIGD.getValueAt(i,83).toString().equals("")?"":", "+tbAwalKeperawatanIGD.getValueAt(i,83).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7295,7 +7351,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tingkat Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,85).toString()+", Provokes : "+tbAwalKeperawatanIGD.getValueAt(i,86).toString()+(tbAwalKeperawatanIGD.getValueAt(i,87).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,87).toString())+", Kualitas : "+tbAwalKeperawatanIGD.getValueAt(i,88).toString()+(tbAwalKeperawatanIGD.getValueAt(i,89).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,89).toString())+", Lokasi : "+tbAwalKeperawatanIGD.getValueAt(i,90).toString()+", Menyebar : "+tbAwalKeperawatanIGD.getValueAt(i,91).toString()+", Skala Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,92).toString()+", Durasi : "+tbAwalKeperawatanIGD.getValueAt(i,93).toString()+", Nyeri Hilang : "+tbAwalKeperawatanIGD.getValueAt(i,94).toString()+(tbAwalKeperawatanIGD.getValueAt(i,95).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,95).toString())+", Lapor Ke Dokter : "+tbAwalKeperawatanIGD.getValueAt(i,96).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,97).toString()+"\"" +
+                                        //"\"valueString\": \""+"Tingkat Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,85).toString()+", Provokes : "+tbAwalKeperawatanIGD.getValueAt(i,86).toString()+(tbAwalKeperawatanIGD.getValueAt(i,87).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,87).toString())+", Kualitas : "+tbAwalKeperawatanIGD.getValueAt(i,88).toString()+(tbAwalKeperawatanIGD.getValueAt(i,89).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,89).toString())+", Lokasi : "+tbAwalKeperawatanIGD.getValueAt(i,90).toString()+", Menyebar : "+tbAwalKeperawatanIGD.getValueAt(i,91).toString()+", Skala Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,92).toString()+", Durasi : "+tbAwalKeperawatanIGD.getValueAt(i,93).toString()+", Nyeri Hilang : "+tbAwalKeperawatanIGD.getValueAt(i,94).toString()+(tbAwalKeperawatanIGD.getValueAt(i,95).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,95).toString())+", Lapor Ke Dokter : "+tbAwalKeperawatanIGD.getValueAt(i,96).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,97).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape("Tingkat Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,85).toString()+", Provokes : "+tbAwalKeperawatanIGD.getValueAt(i,86).toString()+(tbAwalKeperawatanIGD.getValueAt(i,87).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,87).toString())+", Kualitas : "+tbAwalKeperawatanIGD.getValueAt(i,88).toString()+(tbAwalKeperawatanIGD.getValueAt(i,89).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,89).toString())+", Lokasi : "+tbAwalKeperawatanIGD.getValueAt(i,90).toString()+", Menyebar : "+tbAwalKeperawatanIGD.getValueAt(i,91).toString()+", Skala Nyeri : "+tbAwalKeperawatanIGD.getValueAt(i,92).toString()+", Durasi : "+tbAwalKeperawatanIGD.getValueAt(i,93).toString()+", Nyeri Hilang : "+tbAwalKeperawatanIGD.getValueAt(i,94).toString()+(tbAwalKeperawatanIGD.getValueAt(i,95).toString().equals("")?"":" "+tbAwalKeperawatanIGD.getValueAt(i,95).toString())+", Lapor Ke Dokter : "+tbAwalKeperawatanIGD.getValueAt(i,96).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,97).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7359,7 +7416,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbAwalKeperawatanIGD.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanIGD.getValueAt(i,99).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanIGD.getValueAt(i,100).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanIGD.getValueAt(i,101).toString()+", Hasil : "+tbAwalKeperawatanIGD.getValueAt(i,102).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanIGD.getValueAt(i,103).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,104).toString()+"\"" +
+                                        //"\"valueString\": \""+"Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanIGD.getValueAt(i,99).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanIGD.getValueAt(i,100).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanIGD.getValueAt(i,101).toString()+", Hasil : "+tbAwalKeperawatanIGD.getValueAt(i,102).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanIGD.getValueAt(i,103).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,104).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape("Tidak seimbang/sempoyongan/limbung : "+tbAwalKeperawatanIGD.getValueAt(i,99).toString()+", Jalan dengan menggunakan alat bantu (kruk, tripot, kursi roda, orang lain) : "+tbAwalKeperawatanIGD.getValueAt(i,100).toString()+", Menopang saat akan duduk, tampak memegang pinggiran kursi atau meja/benda lain sebagai penopang : "+tbAwalKeperawatanIGD.getValueAt(i,101).toString()+", Hasil : "+tbAwalKeperawatanIGD.getValueAt(i,102).toString()+", Dilaporkan ke dokter? : "+tbAwalKeperawatanIGD.getValueAt(i,103).toString()+", Jam Lapor : "+tbAwalKeperawatanIGD.getValueAt(i,104).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7391,7 +7449,8 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Keperawatan Lainnya\"," +
-                                        "\"description\": \""+tbAwalKeperawatanIGD.getValueAt(i,106).toString()+"\"," +
+                                        //"\"description\": \""+tbAwalKeperawatanIGD.getValueAt(i,106).toString()+"\"," +
+                                        "\"description\": \""+JSONSMC.escape(tbAwalKeperawatanIGD.getValueAt(i,106).toString())+"\"," +
                                         "\"subject\": {"+
                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                         "}," +
@@ -7472,7 +7531,8 @@ KirimTriaseIGDSekunder();
                                                     "}" +
                                                 "]," +
                                                 "\"code\": {" +
-                                                    "\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    //"\"text\": \""+rs.getString("nama_masalah").replace("\"", "'")+"\"" +
+                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_masalah"))+"\"" +
                                                 "}," +
                                                 "\"subject\": {" +
                                                     "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -7526,7 +7586,8 @@ KirimTriaseIGDSekunder();
                                                         "\"status\": \"active\"," +
                                                         "\"intent\": \"plan\"," +
                                                         "\"title\": \"Rencana Keperawatan\"," +
-                                                        "\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        //"\"description\": \""+rs2.getString("rencana_keperawatan").replace("\"", "'")+"\"," +
+                                                        "\"description\": \""+JSONSMC.escape(rs2.getString("rencana_keperawatan"))+"\"," +
                                                         "\"subject\": {"+
                                                             "\"reference\": \"Patient/" + idpasien + "\""+
                                                         "}," +
@@ -7824,7 +7885,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,9).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,9).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,9).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7880,7 +7942,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,11).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,11).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7936,7 +7999,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString())+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,13).toString()+(tbIGDPrimer.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDPrimer.getValueAt(i,14).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -7992,7 +8056,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDPrimer.getValueAt(i,16).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDPrimer.getValueAt(i,16).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,16).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -8456,7 +8521,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" + tbIGDPrimer.getValueAt(i,30).toString().replace("\"", "'").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") + "\"" +
+                                        //"\"valueString\": \"" + tbIGDPrimer.getValueAt(i,30).toString().replace("\"", "'").replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") + "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i,30).toString().replaceAll("\t", " "))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -8512,7 +8578,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" + tbIGDPrimer.getValueAt(i, 32).toString() + "\"" +
+                                        //"\"valueString\": \"" + tbIGDPrimer.getValueAt(i, 32).toString() + "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i, 32).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -8568,7 +8635,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        //"\"valueString\": \"" +tbIGDPrimer.getValueAt(i, 34).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDPrimer.getValueAt(i, 34).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -8592,7 +8660,8 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Penempatan Pasien IGD\"," +
-                                        "\"description\": \"Zona Merah " + tbIGDPrimer.getValueAt(i, 36).toString()+"\"," +
+                                        //"\"description\": \"Zona Merah " + tbIGDPrimer.getValueAt(i, 36).toString()+"\"," +
+                                        "\"description\": \""+JSONSMC.escape("Zona Merah "+tbIGDPrimer.getValueAt(i, 36).toString())+"\"," +
                                         "\"category\": ["+
                                             "{"+
                                                 "\"coding\": ["+
@@ -8744,7 +8813,8 @@ KirimTriaseIGDSekunder();
                                                                         "\"display\": \"Clinical finding\""+
                                                                     "}"+
                                                                 "],"+
-                                                                "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                             "}," +
                                                             "\"subject\": {"+
                                                                 "\"reference\": \"Patient/" + idpasien + "\""+
@@ -8759,7 +8829,8 @@ KirimTriaseIGDSekunder();
                                                             "}," +
                                                             "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                             "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                            "\"valueString\": \"" + rs2.getString("pengkajian_skala1").replace("\"", "'") + "\"" +
+                                                            //"\"valueString\": \"" + rs2.getString("pengkajian_skala1").replace("\"", "'") + "\"" +
+                                                            "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala1"))+"\"" +
                                                        "}";
                                                 System.out.println("URL : "+link+"/Observation");
                                                 System.out.println("Request JSON : "+json);
@@ -8917,7 +8988,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -8932,7 +9004,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDPrimer.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala2").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala2").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala2"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation");
                                                     System.out.println("Request JSON : "+json);
@@ -9169,7 +9242,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,9).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,9).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,9).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,10).toString());
                             System.out.println("Request JSON : "+json);
@@ -9225,7 +9299,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,11).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,11).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,11).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,12).toString());
                             System.out.println("Request JSON : "+json);
@@ -9281,7 +9356,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString())+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString())+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,13).toString()+(tbIGDSekunder.getValueAt(i,14).toString().equals("")?"":", Keterangan : "+tbIGDSekunder.getValueAt(i,14).toString()))+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,15).toString());
                             System.out.println("Request JSON : "+json);
@@ -9337,7 +9413,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbIGDSekunder.getValueAt(i,16).toString()+"\"" +
+                                        //"\"valueString\": \""+tbIGDSekunder.getValueAt(i,16).toString()+"\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,16).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,17).toString());
                             System.out.println("Request JSON : "+json);
@@ -9767,7 +9844,8 @@ KirimTriaseIGDSekunder();
                                         "\"resourceType\": \"ClinicalImpression\"," +
                                         "\"id\": \""+tbIGDSekunder.getValueAt(i,31).toString()+"\"," +
                                         "\"status\": \"completed\","+
-                                        "\"description\" : \""+tbIGDSekunder.getValueAt(i,30).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") +"\"," +
+                                        //"\"description\" : \""+tbIGDSekunder.getValueAt(i,30).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") +"\"," +
+                                        "\"description\" : \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i,30).toString().replaceAll("\t", " "))+"\"," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"" +
                                         "}," +
@@ -9845,7 +9923,8 @@ KirimTriaseIGDSekunder();
                                         "}," +
                                         "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                         "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                        "\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        //"\"valueString\": \"" +tbIGDSekunder.getValueAt(i, 32).toString().replace("\"", "'")+ "\"" +
+                                        "\"valueString\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i, 32).toString())+"\"" +
                                    "}";
                             System.out.println("URL : "+link+"/Observation/"+tbIGDSekunder.getValueAt(i,33).toString());
                             System.out.println("Request JSON : "+json);
@@ -9869,7 +9948,8 @@ KirimTriaseIGDSekunder();
                                         "\"status\": \"active\"," +
                                         "\"intent\": \"plan\"," +
                                         "\"title\": \"Rencana Penempatan Pasien IGD\"," +
-                                        "\"description\": \"" + tbIGDSekunder.getValueAt(i, 34).toString()+"\"," +
+                                        //"\"description\": \"" + tbIGDSekunder.getValueAt(i, 34).toString()+"\"," +
+                                        "\"description\": \""+JSONSMC.escape(tbIGDSekunder.getValueAt(i, 34).toString())+"\"," +
                                         "\"category\": ["+
                                             "{"+
                                                 "\"coding\": ["+
@@ -10021,7 +10101,8 @@ KirimTriaseIGDSekunder();
                                                                         "\"display\": \"Clinical finding\""+
                                                                     "}"+
                                                                 "],"+
-                                                                "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                             "}," +
                                                             "\"subject\": {"+
                                                                 "\"reference\": \"Patient/" + idpasien + "\""+
@@ -10036,7 +10117,8 @@ KirimTriaseIGDSekunder();
                                                             "}," +
                                                             "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                             "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                            "\"valueString\": \"" + rs2.getString("pengkajian_skala3").replace("\"", "'") + "\"" +
+                                                            //"\"valueString\": \"" + rs2.getString("pengkajian_skala3").replace("\"", "'") + "\"" +
+                                                            "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala3"))+"\"" +
                                                        "}";
                                                 System.out.println("URL : "+link+"/Observation/"+rs2.getString("id_observation_skala3"));
                                                 System.out.println("Request JSON : "+json);
@@ -10194,7 +10276,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -10209,7 +10292,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala4").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala4").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala4"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation/"+rs2.getString("id_observation_skala4"));
                                                     System.out.println("Request JSON : "+json);
@@ -10368,7 +10452,8 @@ KirimTriaseIGDSekunder();
                                                                             "\"display\": \"Clinical finding\""+
                                                                         "}"+
                                                                     "],"+
-                                                                    "\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    //"\"text\": \"" + rs.getString("nama_pemeriksaan") + "\""+
+                                                                    "\"text\": \""+JSONSMC.escape(rs.getString("nama_pemeriksaan"))+"\""+
                                                                 "}," +
                                                                 "\"subject\": {"+
                                                                     "\"reference\": \"Patient/" + idpasien + "\""+
@@ -10383,7 +10468,8 @@ KirimTriaseIGDSekunder();
                                                                 "}," +
                                                                 "\"effectiveDateTime\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
                                                                 "\"issued\": \""+tbIGDSekunder.getValueAt(i,8).toString().replace(" ", "T")+"+07:00\"," +
-                                                                "\"valueString\": \"" + rs2.getString("pengkajian_skala5").replace("\"", "'") + "\"" +
+                                                                //"\"valueString\": \"" + rs2.getString("pengkajian_skala5").replace("\"", "'") + "\"" +
+                                                                "\"valueString\": \""+JSONSMC.escape(rs2.getString("pengkajian_skala5"))+"\"" +
                                                            "}";
                                                     System.out.println("URL : "+link+"/Observation/"+rs2.getString("id_observation_skala5"));
                                                     System.out.println("Request JSON : "+json);

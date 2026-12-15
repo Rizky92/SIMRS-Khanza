@@ -755,7 +755,7 @@ public final class SatuSehatKirimDiagnosticReportLabMB extends javax.swing.JDial
                             payload.putArray("specimen").addObject().put("reference", "Specimen/"+tbObat.getValueAt(i,18).toString());
                             payload.putArray("result").addObject().put("reference", "Observation/"+tbObat.getValueAt(i,19).toString());
                             payload.putArray("basedOn").addObject().put("reference", "ServiceRequest/"+tbObat.getValueAt(i,16).toString());
-                            payload.put("conclusion", tbObat.getValueAt(i,21).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t"," "));
+                            payload.put("conclusion", tbObat.getValueAt(i,21).toString().replaceAll("\t"," "));
                             json = mapper.writeValueAsString(payload);
                             System.out.println("URL : "+link+"/DiagnosticReport");
                             System.out.println("Request JSON : "+json);
@@ -907,7 +907,7 @@ public final class SatuSehatKirimDiagnosticReportLabMB extends javax.swing.JDial
                             payload.putArray("specimen").addObject().put("reference", "Specimen/"+tbObat.getValueAt(i,18).toString());
                             payload.putArray("result").addObject().put("reference", "Observation/"+tbObat.getValueAt(i,19).toString());
                             payload.putArray("basedOn").addObject().put("reference", "ServiceRequest/"+tbObat.getValueAt(i,16).toString());
-                            payload.put("conclusion", tbObat.getValueAt(i,21).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t"," "));
+                            payload.put("conclusion", tbObat.getValueAt(i,21).toString().replaceAll("\t"," "));
                             json = mapper.writeValueAsString(payload);
                             System.out.println("URL : "+link+"/DiagnosticReport/"+tbObat.getValueAt(i,20).toString());
                             System.out.println("Request JSON : "+json);
