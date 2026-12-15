@@ -195,9 +195,9 @@ public class LaporanTahunanIGD extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -407,7 +407,7 @@ public class LaporanTahunanIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }//GEN-LAST:event_btnCariActionPerformed
 
     private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnCariKeyPressed
@@ -441,7 +441,10 @@ public class LaporanTahunanIGD extends javax.swing.JDialog {
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_formWindowOpened
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabRawat.getSelectedIndex()==0){
             if(ceksukses==false){
                 ceksukses=true;
@@ -539,7 +542,7 @@ public class LaporanTahunanIGD extends javax.swing.JDialog {
                 }.execute();
             }
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     /**
     * @param args the command line arguments

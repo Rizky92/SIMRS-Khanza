@@ -480,9 +480,9 @@ public class DlgSetHarga extends javax.swing.JDialog {
         TabSetting.setForeground(new java.awt.Color(50, 50, 50));
         TabSetting.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabSetting.setName("TabSetting"); // NOI18N
-        TabSetting.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabSettingMouseClicked(evt);
+        TabSetting.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabSettingStateChanged(evt);
             }
         });
 
@@ -1932,7 +1932,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
     }//GEN-LAST:event_beliluarMouseMoved
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        TabSettingMouseClicked(null);
+        TabSettingStateChanged(null);
     }//GEN-LAST:event_formWindowOpened
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
@@ -2227,7 +2227,10 @@ public class DlgSetHarga extends javax.swing.JDialog {
         jenis.setVisible(true);
     }//GEN-LAST:event_BtnJenisActionPerformed
 
-    private void TabSettingMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabSettingMouseClicked
+    private void TabSettingStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabSettingStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabSetting.getSelectedIndex()==0){
             runBackground(() ->tampilpengaturanumum());
         }else if(TabSetting.getSelectedIndex()==1){
@@ -2237,7 +2240,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
         }else if(TabSetting.getSelectedIndex()==3){
             runBackground(() ->tampilpengaturanhargaperbarang());
         }
-    }//GEN-LAST:event_TabSettingMouseClicked
+    }//GEN-LAST:event_TabSettingStateChanged
 
     private void tbPengaturanUmumMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbPengaturanUmumMouseClicked
         if(tabModePengaturanUmum.getRowCount()!=0){
