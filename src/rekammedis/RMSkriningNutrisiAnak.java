@@ -1491,6 +1491,9 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     }//GEN-LAST:event_TBPBKeyPressed
 
     private void SG1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai1.setText(SG1.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG1ItemStateChanged
@@ -1500,6 +1503,9 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     }//GEN-LAST:event_SG1KeyPressed
 
     private void SG2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai2.setText(SG2.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG2ItemStateChanged
@@ -1533,6 +1539,9 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void SG3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai3.setText(SG3.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG3ItemStateChanged
@@ -1542,6 +1551,9 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     }//GEN-LAST:event_SG3KeyPressed
 
     private void SG4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai4.setText(SG4.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG4ItemStateChanged

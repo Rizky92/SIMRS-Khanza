@@ -1011,14 +1011,23 @@ public final class PengajuanIzinAdminSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_KepentinganKeyPressed
 
     private void TglIzinItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglIzinItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungSisaIzin();
     }//GEN-LAST:event_TglIzinItemStateChanged
 
     private void TanggalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         autoNomor();
     }//GEN-LAST:event_TanggalItemStateChanged
 
     private void UrgensiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_UrgensiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (Urgensi.getSelectedItem().toString()) {
             case "Terlambat":
             case "Meninggalkan Kerja":
@@ -1053,18 +1062,30 @@ public final class PengajuanIzinAdminSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputItemStateChanged
 
     private void Jam1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Jam1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungLamaIzin();
     }//GEN-LAST:event_Jam1ItemStateChanged
 
     private void Menit1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Menit1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungLamaIzin();
     }//GEN-LAST:event_Menit1ItemStateChanged
 
     private void Jam2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Jam2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungLamaIzin();
     }//GEN-LAST:event_Jam2ItemStateChanged
 
     private void Menit2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Menit2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungLamaIzin();
     }//GEN-LAST:event_Menit2ItemStateChanged
 

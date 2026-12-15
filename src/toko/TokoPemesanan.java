@@ -1035,6 +1035,9 @@ public class TokoPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_MeteraiKeyPressed
 
     private void TglPesanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglPesanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

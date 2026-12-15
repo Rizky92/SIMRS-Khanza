@@ -1543,51 +1543,81 @@ public final class RMSkriningInstrumenAMT extends javax.swing.JDialog {
     }//GEN-LAST:event_AMT10KeyPressed
 
     private void AMT1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT1.setText(Integer.toString(AMT1.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT1ItemStateChanged
 
     private void AMT2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT2.setText(Integer.toString(AMT2.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT2ItemStateChanged
 
     private void AMT3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        NilaiAMT3.setText(Integer.toString(AMT3.getSelectedIndex()));
        isTotal();
     }//GEN-LAST:event_AMT3ItemStateChanged
 
     private void AMT4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT4.setText(Integer.toString(AMT4.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT4ItemStateChanged
 
     private void AMT5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT5.setText(Integer.toString(AMT5.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT5ItemStateChanged
 
     private void AMT6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        NilaiAMT6.setText(Integer.toString(AMT6.getSelectedIndex()));
        isTotal();
     }//GEN-LAST:event_AMT6ItemStateChanged
 
     private void AMT7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT7.setText(Integer.toString(AMT7.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT7ItemStateChanged
 
     private void AMT8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT8.setText(Integer.toString(AMT8.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT8ItemStateChanged
 
     private void AMT9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT9.setText(Integer.toString(AMT9.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT9ItemStateChanged
 
     private void AMT10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AMT10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiAMT10.setText(Integer.toString(AMT10.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_AMT10ItemStateChanged

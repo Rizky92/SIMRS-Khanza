@@ -1031,6 +1031,9 @@ public class InventarisPembelian extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterPropertyChange
 
     private void AkunAsetItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunAsetItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.tabelKosong(tabMode);
         runBackground(() ->tampil());
         LSubtotal.setText("0");

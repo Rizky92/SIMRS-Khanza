@@ -823,6 +823,9 @@ public class DlgJurnal extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TglJurnalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglJurnalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.autonomorSmc(NoJur, "JR", "", "jurnal", "no_jurnal", 6, "0", TglJurnal);
     }//GEN-LAST:event_TglJurnalItemStateChanged
 

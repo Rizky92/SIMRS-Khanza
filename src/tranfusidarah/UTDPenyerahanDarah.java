@@ -1687,6 +1687,9 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowActivated
 
     private void CmbCariResusItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCariResusItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCariResusItemStateChanged
 
@@ -1695,6 +1698,9 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_CmbCariResusKeyPressed
 
     private void CmbCariGdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCariGdItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_CmbCariGdItemStateChanged
 
@@ -1711,6 +1717,9 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_alamatpengambilKeyPressed
 
     private void AkunBayarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AkunBayarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isVisible()==true){
             cariPPN();
             isKembali();

@@ -1733,6 +1733,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }//GEN-LAST:event_VTPendataranKeyPressed
 
     private void UsiaIbuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_UsiaIbuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(UsiaIbu.getSelectedIndex()==0){
             NilaiUsiaIbu.setText("2");
         }else{
@@ -1742,6 +1745,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }//GEN-LAST:event_UsiaIbuItemStateChanged
 
     private void RiwayatPervaginamItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RiwayatPervaginamItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(RiwayatPervaginam.getSelectedIndex()==0){
             NilaiRiwayatPervaginam.setText("4");
         }else if(RiwayatPervaginam.getSelectedIndex()==1){
@@ -1755,6 +1761,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }//GEN-LAST:event_RiwayatPervaginamItemStateChanged
 
     private void IndikasiSCItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_IndikasiSCItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(IndikasiSC.getSelectedIndex()==0){
             NilaiIndikasiSC.setText("1");
         }else{
@@ -1764,6 +1773,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }//GEN-LAST:event_IndikasiSCItemStateChanged
 
     private void PendataranServiksItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PendataranServiksItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PendataranServiks.getSelectedIndex()==0){
             NilaiPendataranServiks.setText("2");
         }else if(PendataranServiks.getSelectedIndex()==1){
@@ -1775,6 +1787,9 @@ public final class RMAdmisiSkoringTOLAC extends javax.swing.JDialog {
     }//GEN-LAST:event_PendataranServiksItemStateChanged
 
     private void PembukaanServiksItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PembukaanServiksItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PembukaanServiks.getSelectedIndex()==0){
             NilaiPembukaanServiks.setText("1");
         }else{

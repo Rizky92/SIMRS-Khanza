@@ -1135,6 +1135,9 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
     }//GEN-LAST:event_TanggalAwalKeyPressed
 
     private void TglLahirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglLahirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         lahir = TglLahir.getDate();
         birthday = lahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         p = Period.between(birthday,today);
@@ -1222,6 +1225,9 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TanggalAwalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAwalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         bln_angka = evt.getItem().toString().substring(3, 5);
         bln_romawi = getBulanRomawi(Integer.parseInt(bln_angka));
         NoSurat.setText(Sequel.cariIsiSmc(
@@ -1234,6 +1240,9 @@ public final class SuratSakitPihak2 extends javax.swing.JDialog {
     }//GEN-LAST:event_TanggalAwalItemStateChanged
 
     private void TanggalAkhirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalAkhirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hitungHari();
     }//GEN-LAST:event_TanggalAkhirItemStateChanged
 

@@ -3865,338 +3865,590 @@ public final class RMPenilaianLevelKecemasanRanapAnak extends javax.swing.JDialo
     }//GEN-LAST:event_MukaTegangKeyPressed
 
     private void CemasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CemasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_CemasItemStateChanged
 
     private void FirasatBurukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FirasatBurukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_FirasatBurukItemStateChanged
 
     private void TakutPikiranSendiriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPikiranSendiriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPikiranSendiriItemStateChanged
 
     private void MudahTersinggungItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MudahTersinggungItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MudahTersinggungItemStateChanged
 
     private void MerasaTegangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MerasaTegangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MerasaTegangItemStateChanged
 
     private void LesuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LesuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_LesuItemStateChanged
 
     private void TakBisaIstirahatTenangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakBisaIstirahatTenangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakBisaIstirahatTenangItemStateChanged
 
     private void MudahTerkejutItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MudahTerkejutItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MudahTerkejutItemStateChanged
 
     private void MudahMenangisItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MudahMenangisItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MudahMenangisItemStateChanged
 
     private void GemetarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GemetarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_GemetarItemStateChanged
 
     private void GelisahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GelisahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_GelisahItemStateChanged
 
     private void TakutPadaGelapItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPadaGelapItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPadaGelapItemStateChanged
 
     private void TakutPadaOrangAsingItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPadaOrangAsingItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPadaOrangAsingItemStateChanged
 
     private void TakutPadaKerumunanBanyakOrangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPadaKerumunanBanyakOrangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPadaKerumunanBanyakOrangItemStateChanged
 
     private void TakutPadaBinatangBesarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPadaBinatangBesarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPadaBinatangBesarItemStateChanged
 
     private void TakutPadaKeramaianLaluLintasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutPadaKeramaianLaluLintasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutPadaKeramaianLaluLintasItemStateChanged
 
     private void TakutDitinggalSendiriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakutDitinggalSendiriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakutDitinggalSendiriItemStateChanged
 
     private void SulitTidurItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SulitTidurItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SulitTidurItemStateChanged
 
     private void TerbangunMalamHariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TerbangunMalamHariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TerbangunMalamHariItemStateChanged
 
     private void TidurTidakNyeyakItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TidurTidakNyeyakItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TidurTidakNyeyakItemStateChanged
 
     private void MimpiBurukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MimpiBurukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MimpiBurukItemStateChanged
 
     private void BangunDenganLesuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BangunDenganLesuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BangunDenganLesuItemStateChanged
 
     private void BanyakMengalamiMimpiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BanyakMengalamiMimpiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BanyakMengalamiMimpiItemStateChanged
 
     private void MimpiMenakutkanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MimpiMenakutkanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MimpiMenakutkanItemStateChanged
 
     private void SulitKonsentrasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SulitKonsentrasiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SulitKonsentrasiItemStateChanged
 
     private void DayaIngatBurukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DayaIngatBurukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_DayaIngatBurukItemStateChanged
 
     private void HilangnyaMinatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HilangnyaMinatItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_HilangnyaMinatItemStateChanged
 
     private void BerkurangnyaKesenanganPadaHobiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BerkurangnyaKesenanganPadaHobiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BerkurangnyaKesenanganPadaHobiItemStateChanged
 
     private void SedihItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SedihItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SedihItemStateChanged
 
     private void BangunDiniHariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BangunDiniHariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BangunDiniHariItemStateChanged
 
     private void PerasaanBerubahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PerasaanBerubahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PerasaanBerubahItemStateChanged
 
     private void SakitNyeriDiOtotItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SakitNyeriDiOtotItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SakitNyeriDiOtotItemStateChanged
 
     private void KakuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KakuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_KakuItemStateChanged
 
     private void KedutanOtotItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KedutanOtotItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_KedutanOtotItemStateChanged
 
     private void GigiGemerutukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GigiGemerutukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_GigiGemerutukItemStateChanged
 
     private void SuaraTidakStabilItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SuaraTidakStabilItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SuaraTidakStabilItemStateChanged
 
     private void TinnitusItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TinnitusItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TinnitusItemStateChanged
 
     private void PenglihatanKaburItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PenglihatanKaburItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PenglihatanKaburItemStateChanged
 
     private void MukaMerahGejalaSomaticItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MukaMerahGejalaSomaticItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MukaMerahGejalaSomaticItemStateChanged
 
     private void MerasaLemahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MerasaLemahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MerasaLemahItemStateChanged
 
     private void PerasaanDitusukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PerasaanDitusukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PerasaanDitusukItemStateChanged
 
     private void TakhikardiaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TakhikardiaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TakhikardiaItemStateChanged
 
     private void BerdebarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BerdebarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BerdebarItemStateChanged
 
     private void NyeriDiDadaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NyeriDiDadaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_NyeriDiDadaItemStateChanged
 
     private void DenyutNadiMengerasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DenyutNadiMengerasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_DenyutNadiMengerasItemStateChanged
 
     private void PerasaanLesuItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PerasaanLesuItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PerasaanLesuItemStateChanged
 
     private void DetakJantungMenghilangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DetakJantungMenghilangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_DetakJantungMenghilangItemStateChanged
 
     private void MerasaTertekanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MerasaTertekanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MerasaTertekanItemStateChanged
 
     private void PerasaanTercekikItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PerasaanTercekikItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PerasaanTercekikItemStateChanged
 
     private void SeringMenarikNapasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SeringMenarikNapasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SeringMenarikNapasItemStateChanged
 
     private void NapasPendekItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NapasPendekItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_NapasPendekItemStateChanged
 
     private void BuluBerdiriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BuluBerdiriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BuluBerdiriItemStateChanged
 
     private void SulitMenelanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SulitMenelanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SulitMenelanItemStateChanged
 
     private void PerutMelilitItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PerutMelilitItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_PerutMelilitItemStateChanged
 
     private void GanguanPencernaanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GanguanPencernaanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_GanguanPencernaanItemStateChanged
 
     private void RasaKembungItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RasaKembungItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_RasaKembungItemStateChanged
 
     private void NyeriMakanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NyeriMakanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_NyeriMakanItemStateChanged
 
     private void TerbakarPerutItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TerbakarPerutItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TerbakarPerutItemStateChanged
 
     private void SukarBABItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SukarBABItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SukarBABItemStateChanged
 
     private void MuntahItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MuntahItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MuntahItemStateChanged
 
     private void BABLembekItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BABLembekItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BABLembekItemStateChanged
 
     private void KehilanganBBItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KehilanganBBItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_KehilanganBBItemStateChanged
 
     private void MualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MualItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MualItemStateChanged
 
     private void SeringBAKItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SeringBAKItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SeringBAKItemStateChanged
 
     private void TidakBisaMenahanKencingItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TidakBisaMenahanKencingItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TidakBisaMenahanKencingItemStateChanged
 
     private void MenjadiDinginItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MenjadiDinginItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MenjadiDinginItemStateChanged
 
     private void ManorrhagiaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ManorrhagiaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_ManorrhagiaItemStateChanged
 
     private void AmenorrhoeaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_AmenorrhoeaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_AmenorrhoeaItemStateChanged
 
     private void EjakulasiPraecocksItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_EjakulasiPraecocksItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_EjakulasiPraecocksItemStateChanged
 
     private void EreksiHilangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_EreksiHilangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_EreksiHilangItemStateChanged
 
     private void ImpotensiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ImpotensiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_ImpotensiItemStateChanged
 
     private void MulutKeringItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MulutKeringItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MulutKeringItemStateChanged
 
     private void MukaMerahGejalaOtonomItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MukaMerahGejalaOtonomItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MukaMerahGejalaOtonomItemStateChanged
 
     private void MudahBerkeringatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MudahBerkeringatItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MudahBerkeringatItemStateChanged
 
     private void BuluBerdiriGejalaOtonomItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BuluBerdiriGejalaOtonomItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_BuluBerdiriGejalaOtonomItemStateChanged
 
     private void SakitKepalaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SakitKepalaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_SakitKepalaItemStateChanged
 
     private void GelisahWawancaraItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_GelisahWawancaraItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_GelisahWawancaraItemStateChanged
 
     private void NapasPendekWawancaraItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NapasPendekWawancaraItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_NapasPendekWawancaraItemStateChanged
 
     private void JariGemetarItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JariGemetarItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_JariGemetarItemStateChanged
 
     private void KerutKeningItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KerutKeningItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_KerutKeningItemStateChanged
 
     private void MukaTegangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MukaTegangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MukaTegangItemStateChanged
 
     private void TonusMeningkatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TonusMeningkatItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TonusMeningkatItemStateChanged
 
     private void TidakTenangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TidakTenangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_TidakTenangItemStateChanged
 
     private void MukaMerahWawancaraItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MukaMerahWawancaraItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotalSkor();
     }//GEN-LAST:event_MukaMerahWawancaraItemStateChanged
 

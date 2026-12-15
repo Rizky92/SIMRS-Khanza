@@ -1598,6 +1598,9 @@ public class DlgPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_DiscKeyPressed
 
     private void JenisjualItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisjualItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          cariBatch();
     }//GEN-LAST:event_JenisjualItemStateChanged
 

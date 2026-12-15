@@ -985,6 +985,9 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterMouseClicked
 
     private void JeniskelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JeniskelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             runBackground(() ->tampil());
         }

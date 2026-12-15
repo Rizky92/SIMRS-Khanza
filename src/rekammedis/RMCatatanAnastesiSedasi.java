@@ -2790,6 +2790,9 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BatalTindakanKeteranganKeyPressed
 
     private void LanjutTindakanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LanjutTindakanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(LanjutTindakan.getSelectedIndex()==1){
             Sedasi.setSelectedIndex(0);
             SedasiKeterangan.setText("");
@@ -2806,6 +2809,9 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
     }//GEN-LAST:event_LanjutTindakanItemStateChanged
 
     private void BatalTindakanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BatalTindakanItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(BatalTindakan.getSelectedIndex()==1){
             LanjutTindakan.setSelectedIndex(1);
             Sedasi.setSelectedIndex(0);

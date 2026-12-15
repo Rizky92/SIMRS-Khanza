@@ -1099,6 +1099,9 @@ public final class RMMonitoringBromagePascaAnestesi extends javax.swing.JDialog 
     }//GEN-LAST:event_MnMonitoringBromageScoreActionPerformed
 
     private void SkalaKriteriaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaKriteriaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SkalaKriteria.getSelectedIndex()==0){
             NilaiKriteria.setText("0");
         }else if(SkalaKriteria.getSelectedIndex()==1){

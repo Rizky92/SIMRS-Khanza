@@ -1469,6 +1469,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSkriningPumaActionPerformed
 
     private void JKItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JKItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JK.getSelectedIndex()==1){
             skorJk.setText("1");
         }else{
@@ -1482,6 +1485,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_JKKeyPressed
 
     private void UsiaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_UsiaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Usia.getSelectedItem().toString().equals("40-49")){
             skorUsia.setText("0");
         }else if(Usia.getSelectedItem().toString().equals("50-59")){
@@ -1505,6 +1511,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_TindakanKeyPressed
 
     private void PernahMerokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_PernahMerokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(PernahMerokok.getSelectedIndex()==1){
             skorPernahMerokok.setText("1");
         }else{
@@ -1523,6 +1532,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_PernahMerokokKeyPressed
 
     private void NafasPendekItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NafasPendekItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(NafasPendek.getSelectedIndex()==1){
             skorNafas.setText("1");
         }else{
@@ -1536,6 +1548,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_NafasPendekKeyPressed
 
     private void DahakItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DahakItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Dahak.getSelectedIndex()==1){
             skordahak.setText("1");
         }else{
@@ -1549,6 +1564,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_DahakKeyPressed
 
     private void BatukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BatukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Batuk.getSelectedIndex()==1){
             skorBatuk.setText("1");
         }else{
@@ -1562,6 +1580,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }//GEN-LAST:event_BatukKeyPressed
 
     private void SpirometriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SpirometriItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Spirometri.getSelectedIndex()==1){
             skorSpirometri.setText("1");
         }else{

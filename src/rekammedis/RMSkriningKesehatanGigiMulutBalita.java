@@ -1410,30 +1410,51 @@ public final class RMSkriningKesehatanGigiMulutBalita extends javax.swing.JDialo
     }//GEN-LAST:event_CelahBibirKeyPressed
 
     private void KebersihanGigiMulutItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KebersihanGigiMulutItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_KebersihanGigiMulutItemStateChanged
 
     private void KebiasaanSusuBotolItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KebiasaanSusuBotolItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_KebiasaanSusuBotolItemStateChanged
 
     private void MengemilManisItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MengemilManisItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_MengemilManisItemStateChanged
 
     private void MenyikatGigiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MenyikatGigiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_MenyikatGigiItemStateChanged
 
     private void MengemutMakananItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MengemutMakananItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_MengemutMakananItemStateChanged
 
     private void LidahAnakItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LidahAnakItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_LidahAnakItemStateChanged
 
     private void SudahAdaGigiTumbuhItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SudahAdaGigiTumbuhItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SudahAdaGigiTumbuh.getSelectedIndex()==1){
             JumlahGigiSudahTumbuh.setSelectedIndex(2);
             JumlahGigiSudahTumbuh.setEnabled(false);

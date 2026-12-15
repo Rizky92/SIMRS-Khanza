@@ -911,6 +911,9 @@ public class KeuanganPiutangJasaPerusahaan extends javax.swing.JDialog {
     }//GEN-LAST:event_TotalTagihanKeyPressed
 
     private void TanggalPiutangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalPiutangItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

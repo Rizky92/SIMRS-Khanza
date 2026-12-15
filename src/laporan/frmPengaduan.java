@@ -780,6 +780,9 @@ public class frmPengaduan extends javax.swing.JFrame {
     }//GEN-LAST:event_Tgl1KeyPressed
 
     private void Tgl1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Tgl1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_Tgl1ItemStateChanged
 

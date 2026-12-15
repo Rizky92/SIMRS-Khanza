@@ -4079,6 +4079,9 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_CatatanKeyPressed
 
     private void JenisPelayananItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisPelayananItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JenisPelayanan.getSelectedIndex()==1){
             LabelPoli.setText("Poli Tujuan :");
             NaikKelas.setEnabled(false);
@@ -5727,6 +5730,9 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_NoSKDPKeyPressed
 
     private void NaikKelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NaikKelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(NaikKelas.getSelectedIndex()>0){
             if(Pembiayaan.getSelectedIndex()==0){
                 Pembiayaan.setSelectedIndex(1);
@@ -5745,6 +5751,9 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_PembiayaanKeyPressed
 
     private void LakaLantasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LakaLantasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(LakaLantas.getSelectedIndex()==0){
             TanggalKKL.setEnabled(false);
             Keterangan.setEditable(false);
@@ -5774,6 +5783,9 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_LakaLantasItemStateChanged
 
     private void TujuanKunjunganItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TujuanKunjunganItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TujuanKunjungan.getSelectedIndex()==0){
             FlagProsedur.setEnabled(false);
             FlagProsedur.setSelectedIndex(0);

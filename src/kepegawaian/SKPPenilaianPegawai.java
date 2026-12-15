@@ -765,6 +765,9 @@ public class SKPPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_TanggalKeyPressed
 
     private void TanggalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {
@@ -922,6 +925,9 @@ public class SKPPenilaianPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterMouseClicked
 
     private void SasaranItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SasaranItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil2());
     }//GEN-LAST:event_SasaranItemStateChanged
 

@@ -1074,6 +1074,9 @@ public final class DlgPetugas extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void cmbCrJkItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCrJkItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbCrJkItemStateChanged
 

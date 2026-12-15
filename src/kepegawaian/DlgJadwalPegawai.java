@@ -676,12 +676,18 @@ public class DlgJadwalPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_tbJadwalKeyPressed
 
     private void BlnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BlnCariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_BlnCariItemStateChanged
 
     private void ThnCariItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ThnCariItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             System.out.println("coba");
             runBackground(() ->tampil());
@@ -689,6 +695,9 @@ public class DlgJadwalPegawai extends javax.swing.JDialog {
     }//GEN-LAST:event_ThnCariItemStateChanged
 
     private void DepartemenItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DepartemenItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(this.isActive()==true){
             runBackground(() ->tampil());
         }

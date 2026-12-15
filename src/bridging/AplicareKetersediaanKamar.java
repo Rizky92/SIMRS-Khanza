@@ -1105,6 +1105,9 @@ public final class AplicareKetersediaanKamar extends javax.swing.JDialog {
     }//GEN-LAST:event_TersediaWanitaKeyPressed
 
     private void KelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCariKetersediaan();
     }//GEN-LAST:event_KelasItemStateChanged
 

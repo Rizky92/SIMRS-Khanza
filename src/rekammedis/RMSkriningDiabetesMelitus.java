@@ -1711,6 +1711,9 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
     }//GEN-LAST:event_KeteranganSkriningKeyPressed
 
     private void HasilSkriningItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HasilSkriningItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(HasilSkrining.getSelectedIndex()==0){
             KeteranganSkrining.setText("Tidak dicurigai diabetes melitus");
         }else{

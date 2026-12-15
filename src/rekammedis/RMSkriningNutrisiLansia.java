@@ -1565,6 +1565,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_TBPBKeyPressed
 
     private void SG1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai1.setText(SG1.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG1ItemStateChanged
@@ -1574,6 +1577,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG1KeyPressed
 
     private void SG2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai2.setText(SG2.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG2ItemStateChanged
@@ -1607,6 +1613,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void SG3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai3.setText(SG3.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG3ItemStateChanged
@@ -1616,6 +1625,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG3KeyPressed
 
     private void SG4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai4.setText(SG4.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG4ItemStateChanged
@@ -1625,6 +1637,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG4KeyPressed
 
     private void SG6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai6.setText(SG6.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG6ItemStateChanged
@@ -1634,6 +1649,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG6KeyPressed
 
     private void SG5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Nilai5.setText(SG5.getSelectedIndex()+"");
         isTotal();
     }//GEN-LAST:event_SG5ItemStateChanged
@@ -1643,6 +1661,9 @@ public final class RMSkriningNutrisiLansia extends javax.swing.JDialog {
     }//GEN-LAST:event_SG5KeyPressed
 
     private void SG7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SG7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SG7.getSelectedIndex()==0){
             Nilai7.setText("0");
         }else{

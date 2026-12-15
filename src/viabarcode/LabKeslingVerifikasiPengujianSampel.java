@@ -743,6 +743,9 @@ public final class LabKeslingVerifikasiPengujianSampel extends javax.swing.JDial
     }//GEN-LAST:event_BtnPrintKeyPressed
 
     private void TanggalVerifikasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalVerifikasiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

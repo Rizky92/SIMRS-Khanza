@@ -1107,18 +1107,27 @@ public final class RMPemantauanPEWS extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor3KeyPressed
 
     private void cmbSkor1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo1();
         isjml();
         isHitung();
     }//GEN-LAST:event_cmbSkor1ItemStateChanged
 
     private void cmbSkor2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo2();
         isjml();
         isHitung();
     }//GEN-LAST:event_cmbSkor2ItemStateChanged
 
     private void cmbSkor3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isCombo3();
         isjml();
         isHitung();

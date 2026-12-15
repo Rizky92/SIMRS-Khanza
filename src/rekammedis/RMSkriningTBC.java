@@ -1962,22 +1962,37 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
     }//GEN-LAST:event_KetGejalaPenyakitKeyPressed
 
     private void RiwayatKontakTBCItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RiwayatKontakTBCItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTbc();
     }//GEN-LAST:event_RiwayatKontakTBCItemStateChanged
 
     private void BatukItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BatukItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTbc();
     }//GEN-LAST:event_BatukItemStateChanged
 
     private void BerkeringatMalamItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BerkeringatMalamItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTbc();
     }//GEN-LAST:event_BerkeringatMalamItemStateChanged
 
     private void BBTurunItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_BBTurunItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTbc();
     }//GEN-LAST:event_BBTurunItemStateChanged
 
     private void DemamItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DemamItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTbc();
     }//GEN-LAST:event_DemamItemStateChanged
 

@@ -1830,6 +1830,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_MnPenilaianTambahanMelarikanDiriActionPerformed
 
     private void FaktorStatik1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik1.getSelectedIndex()==1){
             SkorStatik1.setText("1");
         }else{
@@ -1843,6 +1846,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik1KeyPressed
 
     private void FaktorStatik2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik2.getSelectedIndex()==1){
             SkorStatik2.setText("1");
         }else{
@@ -1856,6 +1862,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik2KeyPressed
 
     private void FaktorStatik3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik3.getSelectedIndex()==1){
             SkorStatik3.setText("1");
         }else{
@@ -1869,6 +1878,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik3KeyPressed
 
     private void FaktorStatik4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik4.getSelectedIndex()==1){
             SkorStatik4.setText("1");
         }else{
@@ -1882,6 +1894,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik4KeyPressed
 
     private void FaktorStatik5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik5.getSelectedIndex()==1){
             SkorStatik5.setText("1");
         }else{
@@ -1895,6 +1910,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik5KeyPressed
 
     private void FaktorStatik6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik6.getSelectedIndex()==1){
             SkorStatik6.setText("1");
         }else{
@@ -1912,6 +1930,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorPencegahanKeyPressed
 
     private void FaktorStatik7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik7.getSelectedIndex()==1){
             SkorStatik7.setText("1");
         }else{
@@ -1925,6 +1946,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik7KeyPressed
 
     private void FaktorDinamis1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis1.getSelectedIndex()==1){
             SkorDinamis1.setText("2");
         }else{
@@ -1938,6 +1962,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis1KeyPressed
 
     private void FaktorDinamis2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis2.getSelectedIndex()==1){
             SkorDinamis2.setText("2");
         }else{
@@ -1951,6 +1978,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis2KeyPressed
 
     private void FaktorDinamis3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis3.getSelectedIndex()==1){
             SkorDinamis3.setText("2");
         }else{
@@ -1964,6 +1994,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis3KeyPressed
 
     private void FaktorDinamis4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis4.getSelectedIndex()==1){
             SkorDinamis4.setText("2");
         }else{
@@ -1977,6 +2010,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis4KeyPressed
 
     private void FaktorDinamis5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis5.getSelectedIndex()==1){
             SkorDinamis5.setText("2");
         }else{
@@ -1990,6 +2026,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis5KeyPressed
 
     private void FaktorDinamis6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis6.getSelectedIndex()==1){
             SkorDinamis6.setText("2");
         }else{
@@ -2003,6 +2042,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis6KeyPressed
 
     private void FaktorDinamis7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis7.getSelectedIndex()==1){
             SkorDinamis7.setText("2");
         }else{
@@ -2016,6 +2058,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis7KeyPressed
 
     private void FaktorStatik8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik8.getSelectedIndex()==1){
             SkorStatik8.setText("1");
         }else{
@@ -2029,6 +2074,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorStatik8KeyPressed
 
     private void FaktorDinamis8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorDinamis8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorDinamis8.getSelectedIndex()==1){
             SkorDinamis8.setText("2");
         }else{
@@ -2042,6 +2090,9 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
     }//GEN-LAST:event_FaktorDinamis8KeyPressed
 
     private void FaktorStatik9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorStatik9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorStatik9.getSelectedIndex()==1){
             SkorStatik9.setText("1");
         }else{

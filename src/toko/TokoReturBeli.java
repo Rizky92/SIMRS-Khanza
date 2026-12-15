@@ -799,6 +799,9 @@ public class TokoReturBeli extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void TglReturItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglReturItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {
