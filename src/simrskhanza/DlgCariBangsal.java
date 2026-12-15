@@ -30,6 +30,7 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -518,7 +519,7 @@ public final class DlgCariBangsal extends javax.swing.JDialog {
         if (!ceksukses) {
             ceksukses = true;
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Valid.tabelKosongSmc(tabMode);
+            tabMode.setRowCount(0);
             LCount.setText("0");
             new SwingWorker<Void, String[]>() {
                 final String cari = TCari.getText().toLowerCase().trim();
@@ -527,15 +528,15 @@ public final class DlgCariBangsal extends javax.swing.JDialog {
                 protected Void doInBackground() throws Exception {
                     File file = new File("./cache/bangsal.iyem");
                     file.createNewFile();
-                    try (FileWriter fw = new FileWriter(file); ResultSet rs = koneksi.createStatement().executeQuery(
+                    try (FileWriter fw = new FileWriter(file); Statement st = koneksi.createStatement(); ResultSet rs = st.executeQuery(
                         "select bangsal.kd_bangsal, bangsal.nm_bangsal from bangsal where bangsal.status = '1' order by bangsal.nm_bangsal"
                     )) {
-                        ArrayNode array = mapper.createArrayNode();
+                        ObjectNode root = mapper.createObjectNode();
+                        ArrayNode array = root.putArray("bangsal");
                         while (rs.next()) {
-                            ObjectNode node = mapper.createObjectNode();
-                            node.put("KodeKamar", rs.getString(1));
-                            node.put("NamaKamar", rs.getString(2));
-                            array.add(node);
+                            array.addObject()
+                                .put("KodeKamar", rs.getString(1))
+                                .put("NamaKamar", rs.getString(2));
                             if (cari.isBlank()) {
                                 publish(new String[] {rs.getString(1), rs.getString(2)});
                             } else {
@@ -544,7 +545,7 @@ public final class DlgCariBangsal extends javax.swing.JDialog {
                                 }
                             }
                         }
-                        fw.write(mapper.writeValueAsString(mapper.createObjectNode().set("bangsal", array)));
+                        fw.write(mapper.writeValueAsString(root));
                         fw.flush();
                     }
                     return null;
