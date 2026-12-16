@@ -53,6 +53,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Vector;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import javax.swing.DefaultCellEditor;
@@ -64,6 +66,8 @@ import javax.swing.JTable;
 import javax.swing.RowSorter;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
+import javax.swing.event.PopupMenuEvent;
+import javax.swing.event.PopupMenuListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -79,13 +83,15 @@ import smc.utils.ExcelSMC;
 import widget.LookAndFeelSMC;
 
 public final class DlgKehadiranSMC extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode, tabModeImport, tabModeScan, tabModeLog;
+    private final DefaultTableModel tabMode, tabModeImport, tabModeScan, tabModeLog, tabModeScanImpor;
     private final Connection koneksi = koneksiDB.condb();
     private final sekuel Sequel = new sekuel();
     private final validasi Valid = new validasi();
     private final JFileChooser chooser = new JFileChooser();
     private final ObjectMapper mapper = new ObjectMapper();
     private final List<Pegawai> listImport = new ArrayList<>();
+    private final List<Pegawai> listRekap = new ArrayList<>();
+    private final List<ScanImpor> listScanImpor = new ArrayList<>();
     private final Set<LocalDate> hariLibur = new HashSet<>();
     private final Set<Integer> kolomMinggu = new HashSet<>();
     private final List<ScanFinger> scanDetail = new ArrayList<>();
@@ -93,6 +99,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private static final int KOLOM_TANGGAL_AWAL = 3;
     private static final int KOLOM_MODE = 3;
+    private static final int KOLOM_MODE_IMPOR = 6;
+    private static final int KOLOM_DIPAKAI_IMPOR = 7;
     private static final Color WARNA_TANPA_KETERANGAN = new Color(220, 20, 20);
     private static final Color WARNA_IZIN = new Color(30, 90, 200);
     private static final Color WARNA_NORMATIF = Color.BLACK;
@@ -108,6 +116,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private static final String SUMBER_MANUAL = "Input manual";
     private static final String MODE_MASUK = "Scan Masuk";
     private static final String MODE_PULANG = "Scan Pulang";
+    private static final String MODE_BEBAS = "Masuk/Pulang";
     private static final String MODE_TAMBAHAN = "Tambahan";
     private static final String MODE_TERSIMPAN = "Tersimpan";
     private static final String TABLE_JADWAL_DINAS = "jadwal_pegawai_smc";
@@ -231,11 +240,61 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                 column.setPreferredWidth(85);
             } else if (i == 3) {
                 column.setPreferredWidth(95);
-                column.setCellEditor(new DefaultCellEditor(new JComboBox<>(new String[] {MODE_MASUK, MODE_PULANG})));
+                column.setCellEditor(new DefaultCellEditor(new JComboBox<>(new String[] {MODE_MASUK, MODE_PULANG, MODE_BEBAS})));
             } else if (i == 4) {
                 column.setPreferredWidth(200);
             }
         }
+
+        tabModeScanImpor = new DefaultTableModel(null, new Object[] {
+            "Kode Shift", "NIP", "Nama", "Tanggal", "Jam", "Mode Mesin", "Mode", "Dipakai Untuk"
+        }) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                return KOLOM_MODE_IMPOR == colIndex && rowIndex < listScanImpor.size() && !listScanImpor.get(rowIndex).pegawai.bebasScanlog;
+            }
+        };
+
+        tabModeScanImpor.addTableModelListener(e -> {
+            if (!isLoading && TableModelEvent.UPDATE == e.getType() && KOLOM_MODE_IMPOR == e.getColumn() && 0 <= e.getFirstRow()) {
+                ubahModeScanImpor(e.getFirstRow());
+            }
+        });
+
+        tbScanImpor.setModel(tabModeScanImpor);
+        tbScanImpor.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        tbScanImpor.getTableHeader().setReorderingAllowed(false);
+        int[] lebarScanImpor = {80, 90, 180, 80, 50, 100, 95, 200};
+        for (int i = 0; i < lebarScanImpor.length; i++) {
+            tbScanImpor.getColumnModel().getColumn(i).setPreferredWidth(lebarScanImpor[i]);
+        }
+        tbScanImpor.getColumnModel().getColumn(KOLOM_MODE_IMPOR).setCellEditor(new DefaultCellEditor(new JComboBox<>(new String[] {MODE_MASUK, MODE_PULANG, MODE_BEBAS})));
+        tbScanImpor.setDefaultRenderer(Object.class, new WarnaTable());
+
+        PopupScanImpor.addPopupMenuListener(new PopupMenuListener() {
+            @Override
+            public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+                ScanImpor item = scanImporTerpilih();
+                boolean bisaDiubah = null != item && !item.pegawai.bebasScanlog;
+
+                ppKoreksiScanImpor.setEnabled(null != item);
+                ppHapusScanImpor.setEnabled(bisaDiubah);
+                ppPindahHariSebelumnyaImpor.setEnabled(bisaDiubah);
+                ppPindahHariBerikutnyaImpor.setEnabled(bisaDiubah);
+                ppPengajuanCutiImpor.setEnabled(null != item && akses.getpengajuan_cuti());
+                ppPengajuanIzinImpor.setEnabled(null != item && akses.getpengajuan_izin_smc());
+            }
+
+            @Override
+            public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+            }
+
+            @Override
+            public void popupMenuCanceled(PopupMenuEvent e) {
+            }
+        });
+
+        TCariImpor.setDocument(new batasInput((int) 100).getKata(TCariImpor));
         tbScanLog.setDefaultRenderer(Object.class, new WarnaTable());
         tbScanLog.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -262,6 +321,13 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         ppKoreksiScan = new widget.MenuItem();
         ppPengajuanCuti = new widget.MenuItem();
         ppPengajuanIzin = new widget.MenuItem();
+        PopupScanImpor = new widget.PopupMenu();
+        ppKoreksiScanImpor = new widget.MenuItem();
+        ppHapusScanImpor = new widget.MenuItem();
+        ppPindahHariSebelumnyaImpor = new widget.MenuItem();
+        ppPindahHariBerikutnyaImpor = new widget.MenuItem();
+        ppPengajuanCutiImpor = new widget.MenuItem();
+        ppPengajuanIzinImpor = new widget.MenuItem();
         WindowImportScanlogFingerspot = new javax.swing.JDialog();
         internalFrame2 = new widget.InternalFrame();
         panelatas1 = new widget.PanelBiasa();
@@ -269,11 +335,17 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         LPeriodeImpor = new widget.Label();
         label15 = new widget.Label();
         LBerkas = new widget.Label();
+        TabImpor = new widget.TabPane();
         Scroll1 = new widget.ScrollPane();
         tbRekapFinger = new widget.Table();
+        Scroll3 = new widget.ScrollPane();
+        tbScanImpor = new widget.Table();
         panelbawah1 = new widget.panelisi();
         BtnSimpanImpor = new widget.Button();
         BtnImportScanlog = new widget.Button();
+        label23 = new widget.Label();
+        TCariImpor = new widget.TextBox();
+        BtnCariImpor = new widget.Button();
         label16 = new widget.Label();
         LCountImpor = new widget.Label();
         BtnKeluarImpor = new widget.Button();
@@ -401,6 +473,74 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         });
         PopupRekapFinger.add(ppPengajuanIzin);
 
+        PopupScanImpor.setName("PopupScanImpor"); // NOI18N
+
+        ppKoreksiScanImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppKoreksiScanImpor.setText("Koreksi Scan");
+        ppKoreksiScanImpor.setName("ppKoreksiScanImpor"); // NOI18N
+        ppKoreksiScanImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppKoreksiScanImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppKoreksiScanImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppKoreksiScanImpor);
+
+        ppHapusScanImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppHapusScanImpor.setText("Hapus Scan");
+        ppHapusScanImpor.setName("ppHapusScanImpor"); // NOI18N
+        ppHapusScanImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppHapusScanImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppHapusScanImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppHapusScanImpor);
+
+        ppPindahHariSebelumnyaImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppPindahHariSebelumnyaImpor.setText("Pindah ke Shift Hari Sebelumnya");
+        ppPindahHariSebelumnyaImpor.setName("ppPindahHariSebelumnyaImpor"); // NOI18N
+        ppPindahHariSebelumnyaImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppPindahHariSebelumnyaImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppPindahHariSebelumnyaImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppPindahHariSebelumnyaImpor);
+
+        ppPindahHariBerikutnyaImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppPindahHariBerikutnyaImpor.setText("Pindah ke Shift Hari Berikutnya");
+        ppPindahHariBerikutnyaImpor.setName("ppPindahHariBerikutnyaImpor"); // NOI18N
+        ppPindahHariBerikutnyaImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppPindahHariBerikutnyaImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppPindahHariBerikutnyaImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppPindahHariBerikutnyaImpor);
+
+        ppPengajuanCutiImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppPengajuanCutiImpor.setText("Pengajuan Cuti");
+        ppPengajuanCutiImpor.setName("ppPengajuanCutiImpor"); // NOI18N
+        ppPengajuanCutiImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppPengajuanCutiImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppPengajuanCutiImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppPengajuanCutiImpor);
+
+        ppPengajuanIzinImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppPengajuanIzinImpor.setText("Pengajuan Izin");
+        ppPengajuanIzinImpor.setName("ppPengajuanIzinImpor"); // NOI18N
+        ppPengajuanIzinImpor.setPreferredSize(new java.awt.Dimension(230, 26));
+        ppPengajuanIzinImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppPengajuanIzinImporActionPerformed(evt);
+            }
+        });
+        PopupScanImpor.add(ppPengajuanIzinImpor);
+
         WindowImportScanlogFingerspot.setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
         WindowImportScanlogFingerspot.setName("WindowImportScanlogFingerspot"); // NOI18N
         WindowImportScanlogFingerspot.setUndecorated(true);
@@ -442,9 +582,18 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
         internalFrame2.add(panelatas1, java.awt.BorderLayout.PAGE_START);
 
-        Scroll1.setName("Scroll1"); // NOI18N
+        TabImpor.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        TabImpor.setName("TabImpor"); // NOI18N
+        TabImpor.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabImporStateChanged(evt);
+            }
+        });
 
-        tbRekapFinger.setToolTipText("<html>\nKlik 2x/tekan spasi pada kolom tanggal untuk melihat detail scanlog<br />\nKlik kanan pada kolom tanggal untuk koreksi scan, pengajuan cuti, atau pengajuan izin<br />\nIsi kolom tanggal: [kode shift] scan masuk - scan pulang, \"--:--\" apabila tidak ada<br /><br />\nKeterangan warna kolom<br />\n- Merah: Tanpa keterangan atau pengajuan izin/cuti/sakit tidak disetujui<br />\n- Biru: Izin<br />\n- Kuning: Cuti/sakit<br />\n- Hitam: Izin normatif<br />\n- Cyan: Tidak ada jadwal dinas<br />\n- Merah muda: Hari minggu/libur<br />\n- Oranye: Scan tidak lengkap/perlu dikoreksi<br />\n</html>"); // NOI18N
+        Scroll1.setName("Scroll1"); // NOI18N
+        Scroll1.setOpaque(true);
+
+        tbRekapFinger.setToolTipText("<html>\nKlik 2x/tekan spasi pada kolom tanggal untuk melihat detail scanlog<br />\nKlik kanan pada kolom tanggal untuk koreksi scan, pengajuan cuti, atau pengajuan izin<br />\nIsi kolom tanggal: [kode shift] scan masuk - scan pulang, \"--:--\" apabila tidak ada<br /><br />\nKeterangan warna kolom<br />\n- Merah: Tanpa keterangan atau pengajuan izin/cuti/sakit tidak disetujui<br />\n- Biru: Izin<br />\n- Kuning: Cuti/sakit<br />\n- Hitam: Izin normatif<br />\n- Cyan: Tidak ada jadwal dinas<br />\n- Merah muda: Hari minggu/libur<br />\n- Oranye: Perlu dikoreksi, tidak ikut disimpan dan tetap berada di draft<br />\n[kode shift] Tersimpan: presensi sudah disimpan dan dikeluarkan dari import<br />\n</html>"); // NOI18N
         tbRekapFinger.setName("tbRekapFinger"); // NOI18N
         tbRekapFinger.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -464,7 +613,29 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         });
         Scroll1.setViewportView(tbRekapFinger);
 
-        internalFrame2.add(Scroll1, java.awt.BorderLayout.CENTER);
+        TabImpor.addTab("Rekap Scanlog", Scroll1);
+
+        Scroll3.setName("Scroll3"); // NOI18N
+        Scroll3.setOpaque(true);
+
+        tbScanImpor.setToolTipText("<html>\nSeluruh scan hasil import, urut kode shift, NIK, tanggal, dan jam<br />\nUbah kolom mode untuk mengoreksi scan masuk/pulang<br />\nKlik 2x/tekan spasi untuk koreksi scan pada tanggal tersebut<br />\nKlik kanan untuk hapus/pindah scan, pengajuan cuti, atau pengajuan izin<br />\n</html>"); // NOI18N
+        tbScanImpor.setComponentPopupMenu(PopupScanImpor);
+        tbScanImpor.setName("tbScanImpor"); // NOI18N
+        tbScanImpor.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbScanImporMouseClicked(evt);
+            }
+        });
+        tbScanImpor.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                tbScanImporKeyPressed(evt);
+            }
+        });
+        Scroll3.setViewportView(tbScanImpor);
+
+        TabImpor.addTab("Detail Scanlog", Scroll3);
+
+        internalFrame2.add(TabImpor, java.awt.BorderLayout.CENTER);
 
         panelbawah1.setName("panelbawah1"); // NOI18N
         panelbawah1.setPreferredSize(new java.awt.Dimension(44, 55));
@@ -495,6 +666,33 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             }
         });
         panelbawah1.add(BtnImportScanlog);
+
+        label23.setText("Key Word :");
+        label23.setName("label23"); // NOI18N
+        label23.setPreferredSize(new java.awt.Dimension(66, 23));
+        panelbawah1.add(label23);
+
+        TCariImpor.setToolTipText("Rekap: NIK/nama, Detail Scanlog: NIK/nama/tanggal (dd-mm-yyyy)/jam/mode/kode shift, pisahkan dengan spasi");
+        TCariImpor.setName("TCariImpor"); // NOI18N
+        TCariImpor.setPreferredSize(new java.awt.Dimension(195, 23));
+        TCariImpor.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TCariImporKeyPressed(evt);
+            }
+        });
+        panelbawah1.add(TCariImpor);
+
+        BtnCariImpor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
+        BtnCariImpor.setMnemonic('1');
+        BtnCariImpor.setToolTipText("Alt+1");
+        BtnCariImpor.setName("BtnCariImpor"); // NOI18N
+        BtnCariImpor.setPreferredSize(new java.awt.Dimension(28, 23));
+        BtnCariImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCariImporActionPerformed(evt);
+            }
+        });
+        panelbawah1.add(BtnCariImpor);
 
         label16.setText("Record :");
         label16.setName("label16"); // NOI18N
@@ -621,7 +819,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         label20.setBounds(0, 70, 75, 23);
 
         TglDatangDetail.setForeground(new java.awt.Color(50, 70, 50));
-        TglDatangDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-11-2026" }));
+        TglDatangDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16-12-2026" }));
         TglDatangDetail.setDisplayFormat("dd-MM-yyyy");
         TglDatangDetail.setName("TglDatangDetail"); // NOI18N
         TglDatangDetail.setOpaque(false);
@@ -661,7 +859,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         label21.setBounds(0, 100, 75, 23);
 
         TglPulangDetail.setForeground(new java.awt.Color(50, 70, 50));
-        TglPulangDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-11-2026" }));
+        TglPulangDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16-12-2026" }));
         TglPulangDetail.setDisplayFormat("dd-MM-yyyy");
         TglPulangDetail.setName("TglPulangDetail"); // NOI18N
         TglPulangDetail.setOpaque(false);
@@ -701,7 +899,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         label22.setBounds(0, 130, 75, 23);
 
         TglScanDetail.setForeground(new java.awt.Color(50, 70, 50));
-        TglScanDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-11-2026" }));
+        TglScanDetail.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "16-12-2026" }));
         TglScanDetail.setDisplayFormat("dd-MM-yyyy");
         TglScanDetail.setName("TglScanDetail"); // NOI18N
         TglScanDetail.setOpaque(false);
@@ -1274,11 +1472,15 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return;
         }
 
+        if (null != tbScanImpor.getCellEditor()) {
+            tbScanImpor.getCellEditor().stopCellEditing();
+        }
+
         refreshMappingShift();
 
         boolean sukses = true;
         String gagalSimpan = "";
-        Set<String> jadwalPerluKoreksi = new LinkedHashSet<>();
+        List<String> jadwalPerluKoreksi = new ArrayList<>();
         Map<ImportShift, Pegawai> simpan = new LinkedHashMap<>();
         Map<ImportShift, Pegawai> koreksiJadwal = new LinkedHashMap<>();
         Set<ImportShift> sebelumPeriode = new HashSet<>();
@@ -1302,21 +1504,19 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                     koreksiJadwal.put(shift, pegawai);
                 }
 
-                if (perluDikoreksi(pegawai, shift)) {
-                    jadwalPerluKoreksi.add(pegawai.nik + " " + pegawai.nama + ", " + shift.tanggal.format(FORMAT_TANGGAL));
+                if (shiftOranye(pegawai, shift)) {
+                    jadwalPerluKoreksi.add(pegawai.nik + " " + pegawai.nama + ", " + shift.tanggal.format(FORMAT_TANGGAL) + " [" + shift.kodeShift + "]: " + alasanKoreksi(pegawai, shift));
                 } else if (!shift.kosong()) {
                     simpan.put(shift, pegawai);
                 }
             }
         }
 
-        if (!jadwalPerluKoreksi.isEmpty()) {
-            JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, "Gagal menyimpan..!!\nMasih ada " + jadwalPerluKoreksi.size() + " yang perlu dikoreksi..!!", "Gagal", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
+        jadwalPerluKoreksi.forEach(item -> System.out.println("Scanlog perlu dikoreksi : " + item));
 
         if (simpan.isEmpty() && koreksiJadwal.isEmpty()) {
-            JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, "Tidak ada presensi yang bisa disimpan..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, jadwalPerluKoreksi.isEmpty() ? "Tidak ada presensi yang bisa disimpan..!!"
+                : "Tidak ada presensi yang bisa disimpan, seluruh jadwal yang tersisa masih perlu dikoreksi..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -1347,24 +1547,28 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         widget.CekBox gantiPresensi = new widget.CekBox();
         gantiPresensi.setText("Update kehadiran yang sudah tersimpan");
 
-        if (0 < jumlahTidakLengkap || !sudahTersimpan.isEmpty()) {
-            List<Object> pesan = new ArrayList<>();
+        List<Object> konfirmasi = new ArrayList<>();
 
-            if (0 < jumlahTidakLengkap) {
-                pesan.add("Masih ada kehadiran dengan scan tidak lengkap,");
-            }
+        if (!jadwalPerluKoreksi.isEmpty()) {
+            konfirmasi.add("Masih ada jadwal yang perlu dikoreksi (oranye), jadwal tersebut tidak disimpan dan tetap berada di draft,");
+        }
+
+        if (0 < jumlahTidakLengkap) {
+            konfirmasi.add("Masih ada kehadiran dengan scan tidak lengkap pada awal/akhir periode import,");
+        }
+
+        if (!sudahTersimpan.isEmpty()) {
+            konfirmasi.add("Terdapat kehadiran yang sudah tersimpan sebelumnya pada tanggal shift yang sama,");
+        }
+
+        if (!konfirmasi.isEmpty()) {
+            konfirmasi.add("\ntetap lanjut?");
 
             if (!sudahTersimpan.isEmpty()) {
-                pesan.add("dan terdapat kehadiran yang sudah tersimpan sebelumnya pada tanggal shift yang sama,");
+                konfirmasi.add(gantiPresensi);
             }
 
-            pesan.add("\ntetap lanjut?");
-
-            if (!sudahTersimpan.isEmpty()) {
-                pesan.add(gantiPresensi);
-            }
-
-            if (JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(WindowImportScanlogFingerspot, pesan.toArray(), "Konfirmasi", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE)) {
+            if (JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(WindowImportScanlogFingerspot, konfirmasi.toArray(), "Konfirmasi", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE)) {
                 return;
             }
         }
@@ -1376,12 +1580,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             simpan.keySet().removeAll(sudahTersimpan);
         }
 
-        if (simpan.isEmpty() && koreksiJadwal.isEmpty()) {
-            JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, "Tidak ada presensi yang disimpan, seluruh presensi sudah tersimpan sebelumnya..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        if (sukses) {
+        if (!simpan.isEmpty() || !koreksiJadwal.isEmpty()) {
             WindowImportScanlogFingerspot.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
                 Sequel.AutoComitFalse();
@@ -1445,11 +1644,25 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return;
         }
 
-        JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, "Kehadiran berhasil disimpan..!!" + (0 == jumlahDilewati ? "" : "\n" + jumlahDilewati + " presensi tidak disimpan karena sudah tersimpan sebelumnya."));
+        Set<ImportShift> selesai = new HashSet<>(simpan.keySet());
+        selesai.addAll(sudahTersimpan);
+        selesaikanImport(selesai, koreksiJadwal.keySet());
 
-        hapusDraft();
-        prepareImport();
-        WindowImportScanlogFingerspot.dispose();
+        String pesan = (simpan.isEmpty() ? "Tidak ada presensi baru yang disimpan" : "Kehadiran berhasil disimpan") + "..!!" +
+            (0 == jumlahDilewati ? "" : "\n" + jumlahDilewati + " presensi tidak disimpan karena sudah tersimpan sebelumnya.") +
+            (listImport.isEmpty() ? "" : "\nJadwal yang masih perlu dikoreksi tetap berada di draft import scanlog.");
+
+        JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, pesan);
+
+        if (listImport.isEmpty()) {
+            hapusDraft();
+            prepareImport();
+            WindowImportScanlogFingerspot.dispose();
+        } else {
+            simpanDraft();
+            tampilImpor();
+        }
+
         tampil();
     }//GEN-LAST:event_BtnSimpanImporActionPerformed
 
@@ -1606,6 +1819,58 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         resetDetail();
     }//GEN-LAST:event_BtnResetDetailActionPerformed
 
+    private void BtnCariImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariImporActionPerformed
+        cariImpor();
+    }//GEN-LAST:event_BtnCariImporActionPerformed
+
+    private void TCariImporKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariImporKeyPressed
+        if (KeyEvent.VK_ENTER == evt.getKeyCode()) {
+            cariImpor();
+        }
+    }//GEN-LAST:event_TCariImporKeyPressed
+
+    private void TabImporStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabImporStateChanged
+        if (WindowImportScanlogFingerspot.isVisible()) {
+            cariImpor();
+        }
+    }//GEN-LAST:event_TabImporStateChanged
+
+    private void ppHapusScanImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusScanImporActionPerformed
+        ubahScanImpor(item -> hapusScan(item.scan, WindowImportScanlogFingerspot));
+    }//GEN-LAST:event_ppHapusScanImporActionPerformed
+
+    private void ppKoreksiScanImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKoreksiScanImporActionPerformed
+        koreksiScanImpor();
+    }//GEN-LAST:event_ppKoreksiScanImporActionPerformed
+
+    private void ppPengajuanCutiImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPengajuanCutiImporActionPerformed
+        pengajuanScanImpor(true);
+    }//GEN-LAST:event_ppPengajuanCutiImporActionPerformed
+
+    private void ppPengajuanIzinImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPengajuanIzinImporActionPerformed
+        pengajuanScanImpor(false);
+    }//GEN-LAST:event_ppPengajuanIzinImporActionPerformed
+
+    private void ppPindahHariBerikutnyaImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPindahHariBerikutnyaImporActionPerformed
+        ubahScanImpor(item -> pindahScan(item.scan, false, WindowImportScanlogFingerspot));
+    }//GEN-LAST:event_ppPindahHariBerikutnyaImporActionPerformed
+
+    private void ppPindahHariSebelumnyaImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPindahHariSebelumnyaImporActionPerformed
+        ubahScanImpor(item -> pindahScan(item.scan, true, WindowImportScanlogFingerspot));
+    }//GEN-LAST:event_ppPindahHariSebelumnyaImporActionPerformed
+
+    private void tbScanImporKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbScanImporKeyPressed
+        if (KeyEvent.VK_SPACE == evt.getKeyCode()) {
+            koreksiScanImpor();
+        }
+    }//GEN-LAST:event_tbScanImporKeyPressed
+
+    private void tbScanImporMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbScanImporMouseClicked
+        if (2 == evt.getClickCount()) {
+            koreksiScanImpor();
+        }
+    }//GEN-LAST:event_tbScanImporMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -1626,6 +1891,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private widget.ComboBox BlnCari;
     private widget.Button BtnAll;
     private widget.Button BtnCari;
+    private widget.Button BtnCariImpor;
     private widget.Button BtnHapusScan;
     private widget.Button BtnHapusShift;
     private widget.Button BtnImport;
@@ -1655,13 +1921,17 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private widget.Label LStatusDetail;
     private widget.TextBox NmShiftDetail;
     private widget.PopupMenu PopupRekapFinger;
+    private widget.PopupMenu PopupScanImpor;
     private widget.PopupMenu PopupScanLog;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
+    private widget.ScrollPane Scroll3;
     private widget.ScrollPane ScrollLog;
     private smc.ui.swing.ComboBoxSMC StatusKerja;
     private widget.TextBox TCari;
+    private widget.TextBox TCariImpor;
+    private widget.TabPane TabImpor;
     private widget.TabPane TabKehadiran;
     private widget.Tanggal TglDatangDetail;
     private widget.Tanggal TglPulangDetail;
@@ -1694,20 +1964,28 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private widget.Label label20;
     private widget.Label label21;
     private widget.Label label22;
+    private widget.Label label23;
     private widget.panelisi panelGlass5;
     private widget.panelisi panelGlass7;
     private widget.PanelBiasa panelatas1;
     private widget.PanelBiasa panelatas2;
     private widget.panelisi panelbawah1;
     private widget.panelisi panelbawah2;
+    private widget.MenuItem ppHapusScanImpor;
     private widget.MenuItem ppKoreksiScan;
+    private widget.MenuItem ppKoreksiScanImpor;
     private widget.MenuItem ppPengajuanCuti;
+    private widget.MenuItem ppPengajuanCutiImpor;
     private widget.MenuItem ppPengajuanIzin;
+    private widget.MenuItem ppPengajuanIzinImpor;
     private widget.MenuItem ppPindahHariBerikutnya;
+    private widget.MenuItem ppPindahHariBerikutnyaImpor;
     private widget.MenuItem ppPindahHariSebelumnya;
+    private widget.MenuItem ppPindahHariSebelumnyaImpor;
     private widget.Table tbKehadiran;
     private widget.Table tbLogPresensi;
     private widget.Table tbRekapFinger;
+    private widget.Table tbScanImpor;
     private widget.Table tbScanLog;
     // End of variables declaration//GEN-END:variables
 
@@ -2084,6 +2362,9 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         importDikoreksi = false;
         berkasSalinan.clear();
         listImport.clear();
+        listRekap.clear();
+        listScanImpor.clear();
+        tabModeScanImpor.setRowCount(0);
         LBerkas.setText("-");
         LBerkas.setToolTipText(null);
         LPeriodeImpor.setText("-");
@@ -2106,8 +2387,17 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     }
 
     private void tampilHasilImport() {
+        String[] kata = kataCari();
+
+        listRekap.clear();
         tabModeImport.setRowCount(0);
         for (Pegawai pegawai : listImport) {
+            if (!cocok(kata, pegawai.nik, pegawai.nama)) {
+                continue;
+            }
+
+            listRekap.add(pegawai);
+
             List<Object> baris = new ArrayList<>(List.of(pegawai.nik, pegawai.nama, pegawai.departemen));
 
             for (LocalDate tgl = importAwal; !tgl.isAfter(importAkhir); tgl = tgl.plusDays(1)) {
@@ -2117,11 +2407,205 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             tabModeImport.addRow(baris.toArray());
         }
 
-        LCountImpor.setText(String.valueOf(listImport.size()));
+        hitungImpor();
+    }
+
+    private void tampilImpor() {
+        tampilHasilImport();
+        tampilScanImpor();
+    }
+
+    private void cariImpor() {
+        if (null != tbScanImpor.getCellEditor()) {
+            tbScanImpor.getCellEditor().stopCellEditing();
+        }
+
+        if (0 == TabImpor.getSelectedIndex()) {
+            tampilHasilImport();
+        } else {
+            tampilScanImpor();
+        }
+    }
+
+    private void hitungImpor() {
+        LCountImpor.setText(String.valueOf(0 == TabImpor.getSelectedIndex() ? listRekap.size() : listScanImpor.size()));
+    }
+
+    private String[] kataCari() {
+        String teks = TCariImpor.getText().trim().toLowerCase();
+
+        return teks.isEmpty() ? new String[0] : teks.split("\\s+");
+    }
+
+    private static boolean cocok(String[] kata, String... isi) {
+        String gabungan = String.join("\n", isi).toLowerCase();
+        for (String item : kata) {
+            if (!gabungan.contains(item)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void tampilScanImpor() {
+        ScanImpor terpilih = scanImporTerpilih();
+        String[] kata = kataCari();
+        List<ScanImpor> data = new ArrayList<>();
+
+        for (Pegawai pegawai : listImport) {
+            for (ScanFinger scan : pegawai.scan) {
+                if (null != scan.kunciRekap) {
+                    continue;
+                }
+
+                String kodeShift = pegawai.jadwalPada(scan.waktu.toLocalDate()).stream()
+                    .map(shift -> shift.kodeShift)
+                    .collect(Collectors.joining(", "));
+
+                if (cocok(kata, kodeShift, pegawai.nik, pegawai.nama, scan.waktu.format(FORMAT_TANGGAL), scan.waktu.format(FORMAT_JAM), modeMesin(scan), teksMode(scan.masuk), scan.dipakai)) {
+                    data.add(new ScanImpor(pegawai, scan, kodeShift));
+                }
+            }
+        }
+
+        data.sort(Comparator.<ScanImpor, Boolean>comparing(item -> item.kodeShift.isEmpty())
+            .thenComparing(item -> item.kodeShift)
+            .thenComparing(item -> item.pegawai.nik)
+            .thenComparing(item -> item.scan.waktu));
+
+        isLoading = true;
+
+        listScanImpor.clear();
+        listScanImpor.addAll(data);
+        tabModeScanImpor.setRowCount(0);
+        for (ScanImpor item : data) {
+            tabModeScanImpor.getDataVector().add(new Vector<>(Arrays.asList(
+                item.kodeShift,
+                item.pegawai.nik,
+                item.pegawai.nama,
+                item.scan.waktu.format(FORMAT_TANGGAL),
+                item.scan.waktu.format(FORMAT_JAM),
+                modeMesin(item.scan),
+                teksMode(item.scan.masuk),
+                item.scan.dipakai
+            )));
+        }
+        tabModeScanImpor.fireTableDataChanged();
+
+        isLoading = false;
+
+        int baris = null == terpilih ? -1 : listScanImpor.stream()
+            .filter(item -> item.scan == terpilih.scan)
+            .findFirst()
+            .map(listScanImpor::indexOf)
+            .orElse(-1);
+
+        if (0 <= baris) {
+            int barisTabel = tbScanImpor.convertRowIndexToView(baris);
+            tbScanImpor.setRowSelectionInterval(barisTabel, barisTabel);
+            tbScanImpor.scrollRectToVisible(tbScanImpor.getCellRect(barisTabel, 0, true));
+        }
+
+        hitungImpor();
+    }
+
+    private void perbaruiScanImpor(Pegawai pegawai) {
+        isLoading = true;
+        for (int i = 0; i < listScanImpor.size(); i++) {
+            ScanImpor item = listScanImpor.get(i);
+            if (item.pegawai == pegawai) {
+                tabModeScanImpor.setValueAt(teksMode(item.scan.masuk), i, KOLOM_MODE_IMPOR);
+                tabModeScanImpor.setValueAt(item.scan.dipakai, i, KOLOM_DIPAKAI_IMPOR);
+            }
+        }
+        isLoading = false;
+    }
+
+    private ScanImpor scanImporTerpilih() {
+        int baris = tbScanImpor.getSelectedRow();
+        if (0 > baris) {
+            return null;
+        }
+
+        baris = tbScanImpor.convertRowIndexToModel(baris);
+
+        return baris < listScanImpor.size() ? listScanImpor.get(baris) : null;
+    }
+
+    private ScanImpor pilihScanImpor() {
+        if (null != tbScanImpor.getCellEditor()) {
+            tbScanImpor.getCellEditor().stopCellEditing();
+        }
+
+        ScanImpor item = scanImporTerpilih();
+        if (null == item) {
+            JOptionPane.showMessageDialog(WindowImportScanlogFingerspot, "Silahkan pilih scan terlebih dahulu..!!");
+        }
+
+        return item;
+    }
+
+    private LocalDate tanggalScanImpor(ScanImpor item) {
+        ImportShift shift = item.scan.shift;
+
+        return null != shift && !shift.tanggal.isBefore(importAwal) && !shift.tanggal.isAfter(importAkhir) ? shift.tanggal : item.scan.waktu.toLocalDate();
+    }
+
+    private void ubahModeScanImpor(int baris) {
+        if (baris >= listScanImpor.size()) {
+            return;
+        }
+
+        ScanImpor item = listScanImpor.get(baris);
+        item.scan.masuk = modeScan(String.valueOf(tabModeScanImpor.getValueAt(baris, KOLOM_MODE_IMPOR)));
+
+        attachScan(item.pegawai);
+        updateRow(item.pegawai);
+        importDikoreksi = true;
+        simpanDraft();
+    }
+
+    private void koreksiScanImpor() {
+        ScanImpor item = pilihScanImpor();
+        if (null == item) {
+            return;
+        }
+
+        refreshMappingShift();
+
+        detailTersimpan = false;
+        bukaDetail(item.pegawai, tanggalScanImpor(item), WindowImportScanlogFingerspot);
+
+        tampilScanImpor();
+    }
+
+    private void ubahScanImpor(Consumer<ScanImpor> aksi) {
+        ScanImpor item = pilihScanImpor();
+        if (null == item) {
+            return;
+        }
+
+        pegawaiDetail = item.pegawai;
+        tanggalDetail = tanggalScanImpor(item);
+        detailTersimpan = false;
+
+        aksi.accept(item);
+
+        tampilScanImpor();
+    }
+
+    private void pengajuanScanImpor(boolean cuti) {
+        ScanImpor item = pilihScanImpor();
+        if (null != item) {
+            bukaPengajuan(cuti, item.pegawai, item.scan.waktu.toLocalDate());
+        }
     }
 
     private void updateRow(Pegawai pegawai) {
-        int baris = listImport.indexOf(pegawai);
+        perbaruiScanImpor(pegawai);
+
+        int baris = listRekap.indexOf(pegawai);
 
         if (0 > baris) {
             return;
@@ -2131,6 +2615,58 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         for (LocalDate tgl = importAwal; !tgl.isAfter(importAkhir); tgl = tgl.plusDays(1)) {
             tabModeImport.setValueAt(teksSel(pegawai, tgl), baris, kolom++);
         }
+    }
+
+    private boolean adaOranye(Pegawai pegawai) {
+        for (LocalDate tgl = importAwal; !tgl.isAfter(importAkhir); tgl = tgl.plusDays(1)) {
+            if (WARNA_TIDAK_LENGKAP.equals(warnaCell(pegawai, tgl))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void selesaikanImport(Set<ImportShift> selesai, Set<ImportShift> jadwalDisimpan) {
+        List<Pegawai> tersisa = new ArrayList<>();
+
+        for (Pegawai pegawai : listImport) {
+            pegawai.jadwalDihapus.clear();
+
+            for (ImportShift shift : new ArrayList<>(pegawai.jadwal)) {
+                if (jadwalDisimpan.contains(shift)) {
+                    shift.kodeAsal = shift.kodeShift;
+                }
+
+                if (!selesai.contains(shift)) {
+                    continue;
+                }
+
+                pegawai.jadwal.remove(shift);
+                if (!shift.tanggal.isBefore(importAwal)) {
+                    pegawai.selesai.add(shift);
+                }
+
+                pegawai.scan.removeIf(scan -> {
+                    if (shift != scan.shift && shift != scan.tersimpan) {
+                        return false;
+                    }
+
+                    pegawai.scanSelesai.add(scan.waktu);
+
+                    return true;
+                });
+            }
+
+            attachScan(pegawai);
+
+            if (adaOranye(pegawai)) {
+                tersisa.add(pegawai);
+            }
+        }
+
+        listImport.clear();
+        listImport.addAll(tersisa);
     }
 
     private List<File> pilihScanlog(Component parent) {
@@ -2147,7 +2683,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
 
         int baris = tbRekapFinger.rowAtPoint(evt.getPoint()), kolom = tbRekapFinger.columnAtPoint(evt.getPoint());
-        if (0 > baris || baris >= listImport.size() || KOLOM_TANGGAL_AWAL > kolom) {
+        if (0 > baris || baris >= listRekap.size() || KOLOM_TANGGAL_AWAL > kolom) {
             return;
         }
 
@@ -2159,12 +2695,15 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private void bukaPengajuan(boolean cuti) {
         int baris = tbRekapFinger.getSelectedRow(), kolom = tbRekapFinger.getSelectedColumn();
-        if (0 > baris || baris >= listImport.size() || KOLOM_TANGGAL_AWAL > kolom) {
+        if (0 > baris || baris >= listRekap.size() || KOLOM_TANGGAL_AWAL > kolom) {
             return;
         }
 
-        Pegawai pegawai = listImport.get(baris);
-        Date tanggal = Date.from(importAwal.plusDays(kolom - KOLOM_TANGGAL_AWAL).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        bukaPengajuan(cuti, listRekap.get(baris), importAwal.plusDays(kolom - KOLOM_TANGGAL_AWAL));
+    }
+
+    private void bukaPengajuan(boolean cuti, Pegawai pegawai, LocalDate tanggalPengajuan) {
+        Date tanggal = Date.from(tanggalPengajuan.atStartOfDay(ZoneId.systemDefault()).toInstant());
 
         JDialog form;
         if (cuti) {
@@ -2277,10 +2816,10 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             for (File file : berkas) {
                 berkasDibaca = file;
 
-                bacaBerkasScanlog(file, (pin, waktu, masuk) -> {
+                bacaBerkasScanlog(file, (pin, waktu, mode) -> {
                     Pegawai pegawai = pegawaiPerPin.get(pin);
-                    if (null != pegawai && !pegawai.bebasScanlog && scanUnik.add(pin + "|" + waktu + "|" + masuk)) {
-                        pegawai.scan.add(new ScanFinger(waktu, masuk));
+                    if (null != pegawai && !pegawai.bebasScanlog && scanUnik.add(pin + "|" + waktu + "|" + mode)) {
+                        pegawai.scan.add(new ScanFinger(waktu, mode));
                     }
                 });
             }
@@ -2327,7 +2866,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
         pasangSalinan(salinan);
         tampilLabelImport(berkas.stream().map(File::getName).collect(Collectors.joining(", ")));
-        tampilHasilImport();
+        tampilImpor();
         simpanDraft();
 
         parent.setCursor(Cursor.getDefaultCursor());
@@ -2361,9 +2900,6 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                 }
 
                 String mode = bacaTeks(baris.getCell(col.get("MODE")));
-                if (!MODE_MASUK.equalsIgnoreCase(mode) && !MODE_PULANG.equalsIgnoreCase(mode)) {
-                    continue;
-                }
 
                 LocalDate tanggal = bacaTanggal(baris.getCell(col.get("TANGGAL")));
                 LocalTime jam = bacaJam(baris.getCell(col.get("JAM")));
@@ -2371,7 +2907,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                     continue;
                 }
 
-                penerima.terima(pin, LocalDateTime.of(tanggal, jam), MODE_MASUK.equalsIgnoreCase(mode));
+                penerima.terima(pin, LocalDateTime.of(tanggal, jam), mode);
             }
         }
     }
@@ -2433,9 +2969,9 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         Set<String> scanUnik = new HashSet<>();
         List<ScanFinger> hasil = new ArrayList<>();
         for (String nama : berkasSalinan) {
-            bacaBerkasScanlog(new File(folderSalinan(), nama), (pinScan, waktu, masuk) -> {
-                if (pin.contains(pinScan) && waktu.toLocalDate().equals(tanggal) && scanUnik.add(pinScan + "|" + waktu + "|" + masuk)) {
-                    hasil.add(new ScanFinger(waktu, masuk));
+            bacaBerkasScanlog(new File(folderSalinan(), nama), (pinScan, waktu, mode) -> {
+                if (pin.contains(pinScan) && waktu.toLocalDate().equals(tanggal) && !pegawai.scanSelesai.contains(waktu) && scanUnik.add(pinScan + "|" + waktu + "|" + mode)) {
+                    hasil.add(new ScanFinger(waktu, mode));
                 }
             });
         }
@@ -2629,7 +3165,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
                 daftarScan.addObject()
                     .put("waktu", scan.waktu.toString())
-                    .put("masukMesin", scan.masukMesin)
+                    .put("modeMesin", scan.modeMesin)
                     .put("masuk", scan.masuk)
                     .put("tambahan", scan.tambahan);
             }
@@ -2644,6 +3180,17 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             for (ImportShift shift : pegawai.jadwalDihapus) {
                 tambahKoreksiDraft(daftarKoreksi, shift, null);
             }
+
+            ArrayNode daftarSelesai = item.putArray("selesai");
+            for (ImportShift shift : pegawai.selesai) {
+                daftarSelesai.addObject()
+                    .put("tanggal", shift.tanggal.toString())
+                    .put("table", shift.table)
+                    .put("kodeShift", shift.kodeShift);
+            }
+
+            ArrayNode daftarScanSelesai = item.putArray("scanSelesai");
+            pegawai.scanSelesai.stream().sorted().forEach(waktu -> daftarScanSelesai.add(waktu.toString()));
         }
 
         try {
@@ -2681,6 +3228,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
         try {
             Map<String, Pegawai> pegawaiPerID = loadPegawai(departemen, statuskerja, new HashMap<>(), new HashSet<>());
+            Map<String, Pegawai> pegawaiDraft = new LinkedHashMap<>();
 
             draftRusak = true;
             importAwal = LocalDate.parse(draft.path("awal").asText());
@@ -2694,23 +3242,35 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                     continue;
                 }
 
+                pegawaiDraft.put(pegawai.id, pegawai);
+                item.path("scanSelesai").forEach(waktu -> pegawai.scanSelesai.add(LocalDateTime.parse(waktu.asText())));
+
                 if (!pegawai.bebasScanlog) {
                     for (JsonNode scan : item.path("scan")) {
-                        ScanFinger scanFinger = new ScanFinger(LocalDateTime.parse(scan.path("waktu").asText()), scan.path("masukMesin").asBoolean(), scan.path("tambahan").asBoolean());
-                        scanFinger.masuk = scan.path("masuk").asBoolean();
+                        String modeMesin = scan.has("modeMesin") ? scan.path("modeMesin").asText() : scan.path("masukMesin").asBoolean() ? MODE_MASUK : MODE_PULANG;
+                        ScanFinger scanFinger = new ScanFinger(LocalDateTime.parse(scan.path("waktu").asText()), modeMesin,
+                            scan.path("masuk").isBoolean() ? scan.path("masuk").asBoolean() : null, scan.path("tambahan").asBoolean());
                         pegawai.scan.add(scanFinger);
                     }
                 }
             }
 
             draftRusak = false;
-            muatJadwalImport(pegawaiPerID);
+            muatJadwalImport(pegawaiDraft);
 
             for (JsonNode item : draft.path("pegawai")) {
                 Pegawai pegawai = pegawaiPerID.get(item.path("id").asText());
                 if (null != pegawai) {
                     for (JsonNode koreksi : item.path("koreksi")) {
                         terapkanKoreksiDraft(pegawai, koreksi, tidakDiterapkan);
+                    }
+
+                    for (JsonNode selesai : item.path("selesai")) {
+                        ImportShift shift = pegawai.jadwalPada(LocalDate.parse(selesai.path("tanggal").asText()), selesai.path("table").asText());
+                        if (null != shift) {
+                            pegawai.jadwal.remove(shift);
+                            pegawai.selesai.add(shift);
+                        }
                     }
 
                     for (ImportShift shift : pegawai.jadwal) {
@@ -2722,7 +3282,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                 }
             }
 
-            pasangImport(pegawaiPerID);
+            pasangImport(pegawaiDraft);
         } catch (Exception e) {
             System.out.println("Notif : " + e);
 
@@ -2744,7 +3304,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         draft.path("salinan").forEach(nama -> berkasSalinan.add(nama.asText()));
 
         tampilLabelImport(draft.path("berkas").asText());
-        tampilHasilImport();
+        tampilImpor();
         simpanDraft();
 
         setCursor(Cursor.getDefaultCursor());
@@ -3019,8 +3579,9 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                 continue;
             }
 
-            if (scan.masuk ? null == shift.datangManual && null == shift.scanDatang : null == shift.pulangManual && null == shift.scanPulang) {
-                pakaiScan(scan, shift, scan.masuk);
+            boolean masuk = Boolean.TRUE.equals(scan.masuk);
+            if (masuk ? null == shift.datangManual && null == shift.scanDatang : null == shift.pulangManual && null == shift.scanPulang) {
+                pakaiScan(scan, shift, masuk);
             }
         }
 
@@ -3074,7 +3635,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private void attachScanLuarJadwal(Pegawai pegawai) {
         for (ScanFinger scan : pegawai.scan) {
-            if (!scan.masuk || !scan.dipakai.isEmpty()) {
+            if (!Boolean.TRUE.equals(scan.masuk) || !scan.dipakai.isEmpty()) {
                 continue;
             }
 
@@ -3124,7 +3685,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private ScanFinger cariScan(Pegawai pegawai, boolean masuk, LocalDateTime dari, LocalDateTime sampai, boolean terakhir) {
         ScanFinger hasil = null;
         for (ScanFinger scan : pegawai.scan) {
-            if (masuk == scan.masuk && scan.dipakai.isEmpty() && !scan.waktu.isBefore(dari) && scan.waktu.isBefore(sampai)) {
+            if ((null == scan.masuk || masuk == scan.masuk) && scan.dipakai.isEmpty() && !scan.waktu.isBefore(dari) && scan.waktu.isBefore(sampai)) {
                 hasil = scan;
                 if (!terakhir) {
                     return hasil;
@@ -3160,6 +3721,46 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
 
         return "";
+    }
+
+    private static Boolean modeScan(String mode) {
+        String teks = null == mode ? "" : mode.trim();
+
+        return MODE_MASUK.equalsIgnoreCase(teks) ? Boolean.TRUE : MODE_PULANG.equalsIgnoreCase(teks) ? Boolean.FALSE : null;
+    }
+
+    private static String teksMode(Boolean masuk) {
+        return null == masuk ? MODE_BEBAS : masuk ? MODE_MASUK : MODE_PULANG;
+    }
+
+    private static String modeMesin(ScanFinger scan) {
+        return scan.tambahan ? MODE_TAMBAHAN : null != scan.kunciRekap ? MODE_TERSIMPAN : scan.modeMesin.isBlank() ? "-" : scan.modeMesin;
+    }
+
+    private static boolean sebagaiMasuk(ScanFinger scan) {
+        if (null != scan.masuk) {
+            return scan.masuk;
+        }
+
+        return null == scan.shift || scan == scan.shift.scanDatang || scan.dipakai.startsWith("Datang");
+    }
+
+    private boolean tidakLengkapTepi(ImportShift shift) {
+        return null != importAwal && null != shift.shift && !shift.shift.isBlank() && (
+            (shift.tanggal.equals(importAwal) && null == shift.getDatang() && null != shift.getPulang()) ||
+            (shift.tanggal.equals(importAkhir) && null != shift.getDatang() && null == shift.getPulang())
+        );
+    }
+
+    private boolean shiftOranye(Pegawai pegawai, ImportShift shift) {
+        return (!masalahShift(shift).isEmpty() && !tidakLengkapTepi(shift)) || 0 < jumlahScanTidakTerpakai(pegawai, shift.tanggal);
+    }
+
+    private String alasanKoreksi(Pegawai pegawai, ImportShift shift) {
+        long tidakTerpakai = jumlahScanTidakTerpakai(pegawai, shift.tanggal);
+        String masalah = tidakLengkapTepi(shift) ? "" : masalahShift(shift).toLowerCase();
+
+        return masalah + (0 == tidakTerpakai ? "" : (masalah.isEmpty() ? "" : ", ") + tidakTerpakai + " scan tidak terpakai");
     }
 
     private boolean tidakLengkap(ImportShift shift) {
@@ -3203,7 +3804,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private LocalDateTime masukLuarJadwal(Pegawai pegawai, LocalDate tanggal) {
         return pegawai.scan.stream()
-            .filter(scan -> scan.masuk && scan.dipakai.isEmpty() && scan.waktu.toLocalDate().equals(tanggal))
+            .filter(scan -> !Boolean.FALSE.equals(scan.masuk) && scan.dipakai.isEmpty() && scan.waktu.toLocalDate().equals(tanggal))
             .map(scan -> scan.waktu)
             .findFirst()
             .orElse(null);
@@ -3211,7 +3812,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private LocalDateTime pulangLuarJadwal(Pegawai pegawai, LocalDate tanggal) {
         return pegawai.scan.stream()
-            .filter(scan -> !scan.masuk && scan.dipakai.isEmpty() && scan.waktu.toLocalDate().equals(tanggal))
+            .filter(scan -> !Boolean.TRUE.equals(scan.masuk) && scan.dipakai.isEmpty() && scan.waktu.toLocalDate().equals(tanggal))
             .map(scan -> scan.waktu)
             .reduce((awal, akhir) -> akhir)
             .orElse(null);
@@ -3225,16 +3826,21 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     }
 
     private String teksSel(Pegawai pegawai, LocalDate tanggal) {
+        String tersimpan = pegawai.selesai.stream()
+            .filter(shift -> shift.tanggal.equals(tanggal))
+            .map(shift -> "[" + shift.kodeShift + "] " + MODE_TERSIMPAN)
+            .collect(Collectors.joining(", "));
+
         List<ImportShift> jadwal = pegawai.jadwalPada(tanggal);
         if (jadwal.isEmpty()) {
             LocalDateTime masuk = masukLuarJadwal(pegawai, tanggal);
             LocalDateTime pulang = pulangLuarJadwal(pegawai, tanggal);
 
             if (null == masuk && null == pulang) {
-                return pegawai.keterangan.containsKey(tanggal) ? labelKeterangan(pegawai.keterangan.get(tanggal)) : "";
+                return !tersimpan.isEmpty() ? tersimpan : pegawai.keterangan.containsKey(tanggal) ? labelKeterangan(pegawai.keterangan.get(tanggal)) : "";
             }
 
-            return rentangJam(masuk, pulang);
+            return rentangJam(masuk, pulang) + (tersimpan.isEmpty() ? "" : ", " + tersimpan);
         }
 
         String keterangan = pegawai.keterangan.get(tanggal);
@@ -3243,7 +3849,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             .map(shift -> "[" + shift.kodeShift + "] " +
                 (shift.kosong() && null != keterangan ? labelKeterangan(keterangan) : rentangJam(shift.getDatang(), shift.getPulang())) +
                 (shift.dikoreksi() ? "*" : ""))
-            .collect(Collectors.joining(", "));
+            .collect(Collectors.joining(", ")) + (tersimpan.isEmpty() ? "" : ", " + tersimpan);
     }
 
     private String labelKeterangan(String kode) {
@@ -3268,7 +3874,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
 
         for (ImportShift shift : jadwal) {
-            if (!masalahShift(shift).isEmpty()) {
+            if (!masalahShift(shift).isEmpty() && !tidakLengkapTepi(shift)) {
                 return WARNA_TIDAK_LENGKAP;
             }
 
@@ -3277,7 +3883,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             }
         }
 
-        if (!absen) {
+        if (!absen || (jadwal.isEmpty() && pegawai.selesaiPada(tanggal, null))) {
             return null;
         }
 
@@ -3298,14 +3904,14 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private void tampilDetail() {
         int baris = tbRekapFinger.getSelectedRow(), kolom = tbRekapFinger.getSelectedColumn();
 
-        if (0 > baris || baris >= listImport.size() || KOLOM_TANGGAL_AWAL > kolom) {
+        if (0 > baris || baris >= listRekap.size() || KOLOM_TANGGAL_AWAL > kolom) {
             return;
         }
 
         refreshMappingShift();
 
         detailTersimpan = false;
-        bukaDetail(listImport.get(baris), importAwal.plusDays(kolom - KOLOM_TANGGAL_AWAL), WindowImportScanlogFingerspot);
+        bukaDetail(listRekap.get(baris), importAwal.plusDays(kolom - KOLOM_TANGGAL_AWAL), WindowImportScanlogFingerspot);
     }
 
     private void tampilDetailTersimpan() {
@@ -3428,7 +4034,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     }
 
     private void tambahScanTersimpan(Pegawai pegawai, LocalDateTime waktu, boolean masuk, LocalDateTime kunci, ImportShift shift) {
-        ScanFinger scan = new ScanFinger(waktu, masuk);
+        ScanFinger scan = new ScanFinger(waktu, MODE_TERSIMPAN, masuk, false);
         scan.kunciRekap = kunci;
         scan.tersimpan = shift;
         pegawai.scan.add(scan);
@@ -3592,8 +4198,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             tabModeScan.addRow(new Object[] {
                 scan.waktu.format(FORMAT_TANGGAL),
                 scan.waktu.format(FORMAT_JAM),
-                scan.tambahan ? MODE_TAMBAHAN : null != scan.kunciRekap ? MODE_TERSIMPAN : scan.masukMesin ? MODE_MASUK : MODE_PULANG,
-                scan.masuk ? MODE_MASUK : MODE_PULANG,
+                modeMesin(scan),
+                teksMode(scan.masuk),
                 scan.dipakai
             });
         }
@@ -3647,7 +4253,10 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return;
         }
 
-        ScanFinger scan = scanDetail.get(tbScanLog.convertRowIndexToModel(baris));
+        pindahScan(scanDetail.get(tbScanLog.convertRowIndexToModel(baris)), sebelumnya, WindowDetailLogPresensi);
+    }
+
+    private void pindahScan(ScanFinger scan, boolean sebelumnya, Component induk) {
         LocalDate tanggalTujuan = scan.waktu.toLocalDate().plusDays(sebelumnya ? -1 : 1);
         Comparator<ImportShift> urutan = Comparator.comparing(shift -> shift.jadwalMasuk);
         ImportShift tujuan = pegawaiDetail.jadwalPada(tanggalTujuan).stream()
@@ -3656,7 +4265,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             .orElse(null);
 
         if (null == tujuan) {
-            JOptionPane.showMessageDialog(WindowDetailLogPresensi, "Tidak ada jadwal pada " + tanggalTujuan.format(FORMAT_TANGGAL) + "..!!");
+            JOptionPane.showMessageDialog(induk, "Tidak ada jadwal pada " + tanggalTujuan.format(FORMAT_TANGGAL) + "..!!");
 
             return;
         }
@@ -3665,8 +4274,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             namaTujuan = "shift " + namaShiftScan(tujuan) + " (" + rentangJam(tujuan.jadwalMasuk, tujuan.jadwalPulang) + ")",
             modeTujuan = sebelumnya ? MODE_PULANG : MODE_MASUK;
 
-        if (sebelumnya == scan.masuk && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(WindowDetailLogPresensi,
-            "Scan " + waktuScan + " tercatat sebagai " + (scan.masuk ? MODE_MASUK : MODE_PULANG) + ", sedangkan scan yang dipindah ke " + namaTujuan + "\nhanya dapat menjadi " + modeTujuan +
+        if (Boolean.valueOf(sebelumnya).equals(scan.masuk) && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(induk,
+            "Scan " + waktuScan + " tercatat sebagai " + teksMode(scan.masuk) + ", sedangkan scan yang dipindah ke " + namaTujuan + "\nhanya dapat menjadi " + modeTujuan +
             ".\n\nUbah menjadi " + modeTujuan + " dan pindahkan?", "Konfirmasi", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE)) {
             return;
         }
@@ -3681,7 +4290,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             }
 
             if (!terhubung) {
-                JOptionPane.showMessageDialog(WindowDetailLogPresensi, namaTujuan.substring(0, 1).toUpperCase() + namaTujuan.substring(1) + " berada sebelum periode impor.\n" +
+                JOptionPane.showMessageDialog(induk, namaTujuan.substring(0, 1).toUpperCase() + namaTujuan.substring(1) + " berada sebelum periode impor.\n" +
                     "Scan hanya dapat dipindah apabila presensi tersimpan pada shift tersebut hanya berisi satu scan masuk..!!");
 
                 return;
@@ -3689,7 +4298,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
 
         LocalDateTime lama = sebelumnya ? tujuan.getPulang() : tujuan.getDatang();
-        if (null != lama && !lama.equals(scan.waktu) && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(WindowDetailLogPresensi,
+        if (null != lama && !lama.equals(scan.waktu) && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(induk,
             "Jam " + (sebelumnya ? "pulang" : "datang") + " " + namaTujuan + " sudah terisi " + lama.format(FORMAT_TANGGAL) + " " + lama.format(FORMAT_JAM) + ".\nGanti dengan scan " + waktuScan + "?",
             "Konfirmasi", JOptionPane.YES_NO_OPTION)) {
             return;
@@ -3766,13 +4375,13 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         LocalDateTime waktu = waktuDetail(TglScanDetail, cmbJamScan, cmbMenitScan);
         boolean masuk = MODE_MASUK.equals(cmbModeScan.getSelectedItem());
 
-        if (pegawaiDetail.scan.stream().anyMatch(scan -> masuk == scan.masuk && scan.waktu.truncatedTo(ChronoUnit.MINUTES).equals(waktu))) {
+        if (pegawaiDetail.scan.stream().anyMatch(scan -> Boolean.valueOf(masuk).equals(scan.masuk) && scan.waktu.truncatedTo(ChronoUnit.MINUTES).equals(waktu))) {
             JOptionPane.showMessageDialog(WindowDetailLogPresensi, "Scan dengan jam dan mode tersebut sudah ada..!!");
 
             return;
         }
 
-        pegawaiDetail.scan.add(new ScanFinger(waktu, masuk, true));
+        pegawaiDetail.scan.add(new ScanFinger(waktu, MODE_TAMBAHAN, masuk, true));
         pegawaiDetail.scan.sort(Comparator.comparing(scan -> scan.waktu));
 
         cmbJamScan.setSelectedIndex(-1);
@@ -3794,16 +4403,19 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return;
         }
 
-        ScanFinger scan = scanDetail.get(tbScanLog.convertRowIndexToModel(baris));
+        hapusScan(scanDetail.get(tbScanLog.convertRowIndexToModel(baris)), WindowDetailLogPresensi);
+    }
+
+    private void hapusScan(ScanFinger scan, Component induk) {
         String waktuScan = scan.waktu.format(FORMAT_TANGGAL) + " " + scan.waktu.format(FORMAT_JAM);
 
         if (null != scan.kunciRekap && null != scan.tersimpan && !scan.tersimpan.tanggal.equals(tanggalDetail)) {
-            JOptionPane.showMessageDialog(WindowDetailLogPresensi, "Scan " + waktuScan + " milik presensi tanggal " + scan.tersimpan.tanggal.format(FORMAT_TANGGAL) + ", hapus melalui tanggal tersebut..!!");
+            JOptionPane.showMessageDialog(induk, "Scan " + waktuScan + " milik presensi tanggal " + scan.tersimpan.tanggal.format(FORMAT_TANGGAL) + ", hapus melalui tanggal tersebut..!!");
 
             return;
         }
 
-        if (!scan.tambahan && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(WindowDetailLogPresensi,
+        if (!scan.tambahan && JOptionPane.YES_OPTION != JOptionPane.showConfirmDialog(induk,
             null != scan.kunciRekap ? "Scan tersimpan " + waktuScan + " akan dihapus dari presensi saat disimpan.\nLanjutkan?"
                 : "Scan mesin " + waktuScan + " akan diabaikan sampai scanlog diimport ulang.\nLanjutkan?",
             "Konfirmasi", JOptionPane.YES_NO_OPTION)) {
@@ -3822,10 +4434,12 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         ImportShift shift = pegawaiDetail.jadwalPada(tanggalDetail, detailTable());
         boolean ada = null != shift;
 
+        boolean selesai = !ada && !detailTersimpan && pegawaiDetail.selesaiPada(tanggalDetail, detailTable());
+
         KdShiftDetail.setText(ada ? shift.kodeShift : "");
-        NmShiftDetail.setText(ada ? shift.namaShift : "Tidak ada jadwal");
+        NmShiftDetail.setText(ada ? shift.namaShift : selesai ? "Presensi sudah disimpan" : "Tidak ada jadwal");
         JamShiftDetail.setText(ada ? rentangJam(shift.jadwalMasuk, shift.jadwalPulang) : "");
-        BtnShiftDetail.setEnabled(akses.getjadwal_pegawai_smc() && !detailTersimpan);
+        BtnShiftDetail.setEnabled(akses.getjadwal_pegawai_smc() && !detailTersimpan && !selesai);
         BtnHapusShift.setEnabled(ada && akses.getjadwal_pegawai_smc());
         CekDatangDetail.setEnabled(ada);
         CekPulangDetail.setEnabled(ada);
@@ -3855,7 +4469,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         String masalah = masalahShift(shift);
         long tidakTerpakai = jumlahScanTidakTerpakai(pegawaiDetail, tanggalDetail);
         setStatusDetail(
-            (shift.kosong() ? "Tidak hadir" : !masalah.isEmpty() ? masalah : statusShift(shift) + (shift.dikoreksi() ? " (dikoreksi)" : "")) +
+            (shift.kosong() ? "Tidak hadir" : !masalah.isEmpty() ? masalah + (!detailTersimpan && tidakLengkapTepi(shift) ? ", disimpan sebagai scan tidak lengkap" : "") : statusShift(shift) + (shift.dikoreksi() ? " (dikoreksi)" : "")) +
             (0 == tidakTerpakai ? "" : ", " + tidakTerpakai + " scan tidak terpakai, hapus atau pakai scan tersebut")
         );
     }
@@ -3890,7 +4504,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return;
         }
 
-        scanDetail.get(baris).masuk = MODE_MASUK.equals(tabModeScan.getValueAt(baris, KOLOM_MODE));
+        scanDetail.get(baris).masuk = modeScan(String.valueOf(tabModeScan.getValueAt(baris, KOLOM_MODE)));
         attachScan(pegawaiDetail);
         refreshDetail();
         ikutiScanTerpilih();
@@ -3932,13 +4546,14 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
 
         ScanFinger scan = scanDetail.get(tbScanLog.convertRowIndexToModel(baris));
-        if (scan.masuk) {
+        boolean masuk = sebagaiMasuk(scan);
+        if (masuk) {
             setWaktuDetail(TglDatangDetail, cmbJamDatang, cmbMenitDatang, scan.waktu);
         } else {
             setWaktuDetail(TglPulangDetail, cmbJamPulang, cmbMenitPulang, scan.waktu);
         }
 
-        if (scan.masuk ? CekDatangDetail.isSelected() : CekPulangDetail.isSelected()) {
+        if (masuk ? CekDatangDetail.isSelected() : CekPulangDetail.isSelected()) {
             terapkanKoreksi();
         }
     }
@@ -4099,8 +4714,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
             Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 
-            Color background = (KOLOM_TANGGAL_AWAL <= column && row < listImport.size())
-                ? warnaCell(listImport.get(row), importAwal.plusDays(column - KOLOM_TANGGAL_AWAL))
+            Color background = (KOLOM_TANGGAL_AWAL <= column && row < listRekap.size())
+                ? warnaCell(listRekap.get(row), importAwal.plusDays(column - KOLOM_TANGGAL_AWAL))
                 : null;
 
             if (null == background) {
@@ -4146,7 +4761,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     }
 
     private interface PenerimaScanlog {
-        void terima(String pin, LocalDateTime waktu, boolean masuk);
+        void terima(String pin, LocalDateTime waktu, String mode);
     }
 
     private static final class PresensiTersimpan {
@@ -4161,21 +4776,34 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private static final class ScanFinger {
         private final LocalDateTime waktu;
-        private final boolean masukMesin, tambahan;
-        private boolean masuk;
+        private final String modeMesin;
+        private final boolean tambahan;
+        private Boolean masuk;
         private String dipakai = "";
         private ImportShift shift, tersimpan;
         private LocalDateTime kunciRekap;
 
-        private ScanFinger(LocalDateTime waktu, boolean masuk) {
-            this(waktu, masuk, false);
+        private ScanFinger(LocalDateTime waktu, String modeMesin) {
+            this(waktu, modeMesin, modeScan(modeMesin), false);
         }
 
-        private ScanFinger(LocalDateTime waktu, boolean masuk, boolean tambahan) {
+        private ScanFinger(LocalDateTime waktu, String modeMesin, Boolean masuk, boolean tambahan) {
             this.waktu = waktu;
-            this.masukMesin = masuk;
+            this.modeMesin = modeMesin;
             this.masuk = masuk;
             this.tambahan = tambahan;
+        }
+    }
+
+    private static final class ScanImpor {
+        private final Pegawai pegawai;
+        private final ScanFinger scan;
+        private final String kodeShift;
+
+        private ScanImpor(Pegawai pegawai, ScanFinger scan, String kodeShift) {
+            this.pegawai = pegawai;
+            this.scan = scan;
+            this.kodeShift = kodeShift;
         }
     }
 
@@ -4194,8 +4822,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
     private static final class ImportShift {
         private final LocalDate tanggal;
-        private final String table, kodeAsal;
-        private String kodeShift, namaShift, shift;
+        private final String table;
+        private String kodeAsal, kodeShift, namaShift, shift;
         private LocalDateTime jadwalMasuk, jadwalPulang;
         private LocalDateTime datang, pulang, datangManual, pulangManual;
         private ScanFinger scanDatang, scanPulang;
@@ -4258,6 +4886,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         private final List<ScanFinger> scan = new ArrayList<>();
         private final List<ImportShift> jadwal = new ArrayList<>();
         private final List<ImportShift> jadwalDihapus = new ArrayList<>();
+        private final List<ImportShift> selesai = new ArrayList<>();
+        private final Set<LocalDateTime> scanSelesai = new HashSet<>();
         private final Map<LocalDate, String> keterangan = new HashMap<>();
         private final List<LocalDateTime> rekapDihapus = new ArrayList<>();
         private final boolean bebasScanlog;
@@ -4275,6 +4905,10 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return jadwal.stream()
                 .filter(shift -> shift.tanggal.equals(tanggal))
                 .collect(Collectors.toList());
+        }
+
+        private boolean selesaiPada(LocalDate tanggal, String table) {
+            return selesai.stream().anyMatch(shift -> shift.tanggal.equals(tanggal) && (null == table || shift.table.equals(table)));
         }
 
         private ImportShift jadwalPada(LocalDate tanggal, String table) {
