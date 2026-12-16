@@ -295,6 +295,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         ppPilihSemua.setText("Pilih Semua");
         ppPilihSemua.setName("ppPilihSemua"); // NOI18N
+        ppPilihSemua.setPreferredSize(new java.awt.Dimension(150, 26));
         ppPilihSemua.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ppPilihSemuaActionPerformed(evt);
@@ -304,6 +305,7 @@ public class SatuSehatBridgingTTE extends JDialog {
 
         ppHapusSemua.setText("Hapus Semua");
         ppHapusSemua.setName("ppHapusSemua"); // NOI18N
+        ppHapusSemua.setPreferredSize(new java.awt.Dimension(150, 26));
         ppHapusSemua.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ppHapusSemuaActionPerformed(evt);

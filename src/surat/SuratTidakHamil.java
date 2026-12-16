@@ -225,6 +225,7 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
         MnCetakSuratHamil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamil.setText("Cetak Surat Keterangan Hamil/ Tidak Hamil");
         MnCetakSuratHamil.setName("MnCetakSuratHamil"); // NOI18N
+        MnCetakSuratHamil.setPreferredSize(new java.awt.Dimension(280, 26));
         MnCetakSuratHamil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilActionPerformed(evt);
@@ -238,6 +239,7 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
         MnCetakSuratHamilESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamilESign.setText("Cetak Surat Keterangan Hamil/ Tidak Hamil PDF E-Sign");
         MnCetakSuratHamilESign.setName("MnCetakSuratHamilESign"); // NOI18N
+        MnCetakSuratHamilESign.setPreferredSize(new java.awt.Dimension(345, 26));
         MnCetakSuratHamilESign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilESignActionPerformed(evt);
@@ -251,6 +253,7 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
         MnCetakSuratHamilSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnCetakSuratHamilSertisign.setText("Cetak Surat Keterangan Hamil/ Tidak Hamil PDF Sertisign");
         MnCetakSuratHamilSertisign.setName("MnCetakSuratHamilSertisign"); // NOI18N
+        MnCetakSuratHamilSertisign.setPreferredSize(new java.awt.Dimension(360, 26));
         MnCetakSuratHamilSertisign.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MnCetakSuratHamilSertisignActionPerformed(evt);

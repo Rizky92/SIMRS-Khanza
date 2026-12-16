@@ -297,7 +297,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[R]Item Evaluasi Akhir ICRA","[R]Evaluasi Akhir Pengendalian Infeksi/ICRA","[R]Item Monitoring PCRA","[R]Monitoring Risiko Pra Konstruksi/PCRA","[R]Item Evaluasi Akhir PCRA",
                 "[R]Evaluasi Akhir Risiko Pra Konstruksi/PCRA","[R]Rekap Status Proyek PCRA/ICRA","[R]Jadwal Monitoring PCRA","[R]Jadwal Monitoring ICRA","[R]Pengingat Monitoring PCRA",
                 "[R]Pengingat Monitoring ICRA","[R]Analisis Temuan PCRA","[R]Analisis Temuan ICRA","[R]Rekap Kinerja Kontraktor PCRA/ICRA","[R]Rekap Kepatuhan Monitoring PCRA",
-                "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP"
+                "[R]Rekap Kepatuhan Monitoring ICRA","[C]Rekap Kepatuhan Kebersihan Tangan","[C]Rekap Kepatuhan Petugas SKP","[C]Rekap Kepatuhan Bundle HAIs","[C]Rekap Kepatuhan Audit PPI"
         };
 
         tabMode=new DefaultTableModel(null,row){
@@ -644,7 +644,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1259;i++) {
+        for (i = 0; i < 1261;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0 -> column.setPreferredWidth(130);
@@ -1722,7 +1722,9 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1255 -> column.setPreferredWidth(192);
                 case 1256 -> column.setPreferredWidth(190);
                 case 1257 -> column.setPreferredWidth(203);
-                case 1258 -> column.setPreferredWidth(175);
+                case 1258 -> column.setPreferredWidth(170);
+                case 1259 -> column.setPreferredWidth(169);
+                case 1260 -> column.setPreferredWidth(155);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -2152,7 +2154,7 @@ public class DlgUser extends javax.swing.JDialog {
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
                     "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false',"+
-                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
+                    "'false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false','false'","User")==true){
                 tabMode.addRow(new Object[]{
                     TKd.getText(),TNmUser.getText(),Jabatan.getText(),TPass.getText(),false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
@@ -2184,7 +2186,7 @@ public class DlgUser extends javax.swing.JDialog {
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
                     false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,
-                    false,false,false,false,false,false,false
+                    false,false,false,false,false,false,false,false,false
                 });
                 emptTeks();
                 LCount.setText(""+tabMode.getRowCount());
@@ -3490,7 +3492,9 @@ public class DlgUser extends javax.swing.JDialog {
                     "pcra_icra_rekap_kepatuhan_konstruksi='"+tbUser.getValueAt(i,1255).toString()+"',"+
                     "pcra_icra_rekap_kepatuhan_infeksi='"+tbUser.getValueAt(i,1256).toString()+"',"+
                     "rekap_kepatuhan_kebersihan_tangan='"+tbUser.getValueAt(i,1257).toString()+"',"+
-                    "skp_rekap_kepatuhan_petugas='"+tbUser.getValueAt(i,1258).toString()+"'")==true){
+                    "skp_rekap_kepatuhan_petugas='"+tbUser.getValueAt(i,1258).toString()+"',"+
+                    "rekap_kepatuhan_bundle_hais='"+tbUser.getValueAt(i,1259).toString()+"',"+
+                    "rekap_kepatuhan_audit_ppi='"+tbUser.getValueAt(i,1260).toString()+"'")==true){
                     emptTeks();
                 }
             }
@@ -5033,7 +5037,9 @@ public class DlgUser extends javax.swing.JDialog {
                                         "pcra_icra_rekap_kepatuhan_konstruksi='"+tbUser.getValueAt(barisdicopy,1255).toString()+"',"+
                                         "pcra_icra_rekap_kepatuhan_infeksi='"+tbUser.getValueAt(barisdicopy,1256).toString()+"',"+
                                         "rekap_kepatuhan_kebersihan_tangan='"+tbUser.getValueAt(barisdicopy,1257).toString()+"',"+
-                                        "skp_rekap_kepatuhan_petugas='"+tbUser.getValueAt(barisdicopy,1258).toString()+"'");
+                                        "skp_rekap_kepatuhan_petugas='"+tbUser.getValueAt(barisdicopy,1258).toString()+"',"+
+                                        "rekap_kepatuhan_bundle_hais='"+tbUser.getValueAt(barisdicopy,1259).toString()+"',"+
+                                        "rekap_kepatuhan_audit_ppi='"+tbUser.getValueAt(barisdicopy,1260).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5379,7 +5385,10 @@ public class DlgUser extends javax.swing.JDialog {
                             "user.hasil_usg_kepala,user.hasil_usg_mammae,user.hasil_spirometri,user.surat_pernyataan_bersedia_dirujuk,user.surat_kesediaan_menunggu_igd,user.penilaian_awal_medis_gigi_mulut,"+
                             "user.laporan_meso,user.pcra_icra_kelas_kewaspadaan,user.pcra_icra_matriks_kelas_kewaspadaan,user.pcra_icra_pengkajian_risiko_infeksi,user.pcra_icra_item_monitoring_infeksi,"+
                             "user.pcra_icra_monitoring_infeksi,user.pcra_icra_item_evaluasi,user.pcra_icra_evaluasi_akhir,user.pcra_icra_item_monitoring_konstruksi,user.pcra_icra_monitoring_konstruksi,"+
-                            "user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.pcra_icra_item_evaluasi_konstruksi,user.pcra_icra_evaluasi_konstruksi,user.pcra_icra_rekap_status_proyek,user.pcra_icra_jadwal_monitoring_konstruksi,"+
+                            "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
+                            "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
+                            "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6652,7 +6661,9 @@ public class DlgUser extends javax.swing.JDialog {
                                            rs.getBoolean("pcra_icra_rekap_kepatuhan_konstruksi"),
                                            rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi"),
                                            rs.getBoolean("rekap_kepatuhan_kebersihan_tangan"),
-                                           rs.getBoolean("skp_rekap_kepatuhan_petugas")
+                                           rs.getBoolean("skp_rekap_kepatuhan_petugas"),
+                                           rs.getBoolean("rekap_kepatuhan_bundle_hais"),
+                                           rs.getBoolean("rekap_kepatuhan_audit_ppi")
                                         });
                                     }
                                 } catch (Exception e) {
@@ -7913,7 +7924,9 @@ public class DlgUser extends javax.swing.JDialog {
                                        rs.getBoolean("pcra_icra_rekap_kepatuhan_konstruksi"),
                                        rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi"),
                                        rs.getBoolean("rekap_kepatuhan_kebersihan_tangan"),
-                                       rs.getBoolean("skp_rekap_kepatuhan_petugas")
+                                       rs.getBoolean("skp_rekap_kepatuhan_petugas"),
+                                       rs.getBoolean("rekap_kepatuhan_bundle_hais"),
+                                       rs.getBoolean("rekap_kepatuhan_audit_ppi")
                                     });
                                 }
                              }

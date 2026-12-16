@@ -1490,7 +1490,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnSimpanKeyPressed
 
-    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {
         String pilihan =(String)JOptionPane.showInputDialog(null,"Silahkan pilih cetakan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan","Laporan PDF E-Sign","Laporan PDF Sertisign"},"Laporan");
         if(pilihan==null){
             pilihan="";
@@ -2157,7 +2157,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                 }
             }
         }
-    }                                         
+    }
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
