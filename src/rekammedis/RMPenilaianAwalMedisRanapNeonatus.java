@@ -17,7 +17,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -58,6 +57,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
+    private DlgCariPasien ibubayi;
 
     /** Creates new form DlgRujuk
      * @param parent
@@ -4490,12 +4490,10 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
     }//GEN-LAST:event_EdukasiKeyPressed
 
     private void BtnIbuBayiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIbuBayiActionPerformed
-        DlgCariPasien ibubayi=new DlgCariPasien(null,false);
-        ibubayi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (ibubayi == null || !ibubayi.isDisplayable()) {
+            ibubayi=new DlgCariPasien(null,false);
+            ibubayi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ibubayi.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(ibubayi.getTable().getSelectedRow()!= -1){
@@ -4506,16 +4504,8 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
                     tampilPersalinan();
                 }
                 BtnIbuBayi.requestFocus();
+                    ibubayi=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-
         });
 
         ibubayi.getTable().addKeyListener(new KeyListener() {
@@ -4530,11 +4520,19 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        ibubayi.emptTeks();
-        ibubayi.isCek();
         ibubayi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         ibubayi.setLocationRelativeTo(internalFrame1);
-        ibubayi.setAlwaysOnTop(false);
+        }
+        if (ibubayi == null) return;
+        if (!ibubayi.isVisible()) {
+            ibubayi.emptTeks();
+            ibubayi.isCek();
+        }
+
+        if (ibubayi.isVisible()) {
+            ibubayi.toFront();
+            return;
+        }
         ibubayi.setVisible(true);
     }//GEN-LAST:event_BtnIbuBayiActionPerformed
 

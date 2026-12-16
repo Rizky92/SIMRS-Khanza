@@ -6,8 +6,8 @@ package rekammedis;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import fungsi.WarnaTable5;
 import fungsi.WarnaTable;
+import fungsi.WarnaTable5;
 import fungsi.akses;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -20,7 +20,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -83,6 +82,7 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private StringBuilder htmlContent;
     private String TANGGALMUNDUR="yes";
+    private DlgCariPasien ibubayi;
 
     /** Creates new form DlgRujuk
      * @param parent
@@ -4164,12 +4164,10 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
     }//GEN-LAST:event_tbAPGARPropertyChange
 
     private void BtnIbuBayiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnIbuBayiActionPerformed
-        DlgCariPasien ibubayi=new DlgCariPasien(null,false);
-        ibubayi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (ibubayi == null || !ibubayi.isDisplayable()) {
+            ibubayi=new DlgCariPasien(null,false);
+            ibubayi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            ibubayi.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(ibubayi.getTable().getSelectedRow()!= -1){
@@ -4181,16 +4179,8 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
                     tampilPersalinan();
                 }
                 BtnIbuBayi.requestFocus();
+                    ibubayi=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-
         });
 
         ibubayi.getTable().addKeyListener(new KeyListener() {
@@ -4205,11 +4195,19 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        ibubayi.emptTeks();
-        ibubayi.isCek();
         ibubayi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         ibubayi.setLocationRelativeTo(internalFrame1);
-        ibubayi.setAlwaysOnTop(false);
+        }
+        if (ibubayi == null) return;
+        if (!ibubayi.isVisible()) {
+            ibubayi.emptTeks();
+            ibubayi.isCek();
+        }
+
+        if (ibubayi.isVisible()) {
+            ibubayi.toFront();
+            return;
+        }
         ibubayi.setVisible(true);
     }//GEN-LAST:event_BtnIbuBayiActionPerformed
 
@@ -4625,7 +4623,6 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
                 param.put("finger","#1A");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianBayiBaruLahirTTE.jasper","report","::[ Cetak Penilaian Bayi Baru Lahir ]::",
@@ -4765,7 +4762,6 @@ public final class RMPenilaianBayiBaruLahir extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
                 param.put("finger","#");
 
                 if(Valid.MyReportqryPDF2("rptCetakPenilaianBayiBaruLahirTTE.jasper","report","::[ Cetak Penilaian Bayi Baru Lahir ]::",

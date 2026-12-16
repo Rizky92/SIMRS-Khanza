@@ -13,8 +13,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -29,6 +29,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -52,6 +53,7 @@ public final class KeuanganValidasiTagihanDapur extends javax.swing.JDialog {
     private String carisuplier="",cari="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DapurCariSuplier suplier;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -695,47 +697,50 @@ public final class KeuanganValidasiTagihanDapur extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DapurCariSuplier suplier=new DapurCariSuplier(null,false);
-        suplier.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(suplier.getTable().getSelectedRow()!= -1){
-                    kdsuplier.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),0).toString());
-                    nmsuplier.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),1).toString());
-                    runBackground(() ->tampil());
+        if (suplier == null || !suplier.isDisplayable()) {
+            suplier=new DapurCariSuplier(null,false);
+            suplier.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            suplier.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(suplier.getTable().getSelectedRow()!= -1){
+                        kdsuplier.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),0).toString());
+                        nmsuplier.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),1).toString());
+                        runBackground(() ->tampil());
+                    }
+                    kdsuplier.requestFocus();
+                    suplier=null;
                 }
-                kdsuplier.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {suplier.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+                @Override
+                public void windowActivated(WindowEvent e) {
+                    suplier.emptTeks();
+                }
+            });
 
-        suplier.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    suplier.dispose();
+            suplier.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        suplier.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        suplier.isCek();
-        suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        suplier.setLocationRelativeTo(internalFrame1);
-        suplier.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            suplier.setLocationRelativeTo(internalFrame1);
+        }
+        if (suplier == null) return;
+        if (!suplier.isVisible()) {
+            suplier.isCek();
+        }
+
+        if (suplier.isVisible()) {
+            suplier.toFront();
+            return;
+        }
         suplier.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 

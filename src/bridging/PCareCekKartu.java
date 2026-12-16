@@ -109,6 +109,20 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode nameNode;
     private JsonNode response;
+    private DlgCariSuku suku;
+    private DlgCariBahasa bahasa;
+    private DlgCariCacatFisik cacat;
+    private DlgCariPerusahaan perusahaan;
+    private DlgGolonganTNI golongantni;
+    private DlgSatuanTNI satuantni;
+    private DlgPangkatTNI pangkattni;
+    private DlgJabatanTNI jabatantni;
+    private DlgGolonganPolri golonganpolri;
+    private DlgSatuanPolri satuanpolri;
+    private DlgPangkatPolri pangkatpolri;
+    private DlgJabatanPolri jabatanpolri;
+    private PCareCekMappingPoli poli;
+    private PCareCekMappingDokter dokter;
 
     /** Creates new form DlgKamar
      * @param parent
@@ -3350,12 +3364,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCari1KeyPressed
 
     private void BtnSukuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSukuActionPerformed
-        DlgCariSuku suku=new DlgCariSuku(null,false);
-        suku.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (suku == null || !suku.isDisplayable()) {
+            suku=new DlgCariSuku(null,false);
+            suku.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            suku.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(suku.getTable().getSelectedRow()!= -1){
@@ -3363,15 +3375,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmsukubangsa.setText(suku.getTable().getValueAt(suku.getTable().getSelectedRow(),1).toString());
                 }
                 kdsuku.requestFocus();
+                    suku=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         suku.getTable().addKeyListener(new KeyListener() {
@@ -3386,9 +3391,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        suku.isCek();
         suku.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         suku.setLocationRelativeTo(internalFrame1);
+        }
+        if (suku == null) return;
+        if (!suku.isVisible()) {
+            suku.isCek();
+        }
+
+        if (suku.isVisible()) {
+            suku.toFront();
+            return;
+        }
         suku.setVisible(true);
     }//GEN-LAST:event_BtnSukuActionPerformed
 
@@ -3403,12 +3417,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSukuKeyPressed
 
     private void BtnBahasaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBahasaActionPerformed
-        DlgCariBahasa bahasa=new DlgCariBahasa(null,false);
-        bahasa.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (bahasa == null || !bahasa.isDisplayable()) {
+            bahasa=new DlgCariBahasa(null,false);
+            bahasa.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bahasa.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(bahasa.getTable().getSelectedRow()!= -1){
@@ -3416,15 +3428,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmbahasa.setText(bahasa.getTable().getValueAt(bahasa.getTable().getSelectedRow(),1).toString());
                 }
                 kdbahasa.requestFocus();
+                    bahasa=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         bahasa.getTable().addKeyListener(new KeyListener() {
@@ -3439,9 +3444,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        bahasa.isCek();
         bahasa.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         bahasa.setLocationRelativeTo(internalFrame1);
+        }
+        if (bahasa == null) return;
+        if (!bahasa.isVisible()) {
+            bahasa.isCek();
+        }
+
+        if (bahasa.isVisible()) {
+            bahasa.toFront();
+            return;
+        }
         bahasa.setVisible(true);
     }//GEN-LAST:event_BtnBahasaActionPerformed
 
@@ -3456,12 +3470,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnBahasaKeyPressed
 
     private void BtnCacatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCacatActionPerformed
-        DlgCariCacatFisik cacat=new DlgCariCacatFisik(null,false);
-        cacat.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (cacat == null || !cacat.isDisplayable()) {
+            cacat=new DlgCariCacatFisik(null,false);
+            cacat.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            cacat.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(cacat.getTable().getSelectedRow()!= -1){
@@ -3469,15 +3481,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmcacat.setText(cacat.getTable().getValueAt(cacat.getTable().getSelectedRow(),1).toString());
                 }
                 kdcacat.requestFocus();
+                    cacat=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         cacat.getTable().addKeyListener(new KeyListener() {
@@ -3492,9 +3497,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        cacat.isCek();
         cacat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         cacat.setLocationRelativeTo(internalFrame1);
+        }
+        if (cacat == null) return;
+        if (!cacat.isVisible()) {
+            cacat.isCek();
+        }
+
+        if (cacat.isVisible()) {
+            cacat.toFront();
+            return;
+        }
         cacat.setVisible(true);
     }//GEN-LAST:event_BtnCacatActionPerformed
 
@@ -3512,12 +3526,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCacatKeyPressed
 
     private void BtnPerusahaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPerusahaanActionPerformed
-        DlgCariPerusahaan perusahaan=new DlgCariPerusahaan(null,false);
-        perusahaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (perusahaan == null || !perusahaan.isDisplayable()) {
+            perusahaan=new DlgCariPerusahaan(null,false);
+            perusahaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            perusahaan.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(perusahaan.getTable().getSelectedRow()!= -1){
@@ -3525,15 +3537,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmperusahaan.setText(perusahaan.getTable().getValueAt(perusahaan.getTable().getSelectedRow(),1).toString());
                 }
                 kdperusahaan.requestFocus();
+                    perusahaan=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         perusahaan.getTable().addKeyListener(new KeyListener() {
@@ -3548,9 +3553,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        perusahaan.isCek();
         perusahaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         perusahaan.setLocationRelativeTo(internalFrame1);
+        }
+        if (perusahaan == null) return;
+        if (!perusahaan.isVisible()) {
+            perusahaan.isCek();
+        }
+
+        if (perusahaan.isVisible()) {
+            perusahaan.toFront();
+            return;
+        }
         perusahaan.setVisible(true);
     }//GEN-LAST:event_BtnPerusahaanActionPerformed
 
@@ -3715,12 +3729,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_chkTNIActionPerformed
 
     private void BtnGolonganTNIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGolonganTNIActionPerformed
-        DlgGolonganTNI golongantni=new DlgGolonganTNI(null,false);
-        golongantni.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (golongantni == null || !golongantni.isDisplayable()) {
+            golongantni=new DlgGolonganTNI(null,false);
+            golongantni.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            golongantni.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(golongantni.getTable().getSelectedRow()!= -1){
@@ -3728,15 +3740,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmgolongantni.setText(golongantni.getTable().getValueAt(golongantni.getTable().getSelectedRow(),1).toString());
                 }
                 kdgolongantni.requestFocus();
+                    golongantni=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         golongantni.getTable().addKeyListener(new KeyListener() {
@@ -3751,19 +3756,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        golongantni.isCek();
         golongantni.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         golongantni.setLocationRelativeTo(internalFrame1);
+        }
+        if (golongantni == null) return;
+        if (!golongantni.isVisible()) {
+            golongantni.isCek();
+        }
+
+        if (golongantni.isVisible()) {
+            golongantni.toFront();
+            return;
+        }
         golongantni.setVisible(true);
     }//GEN-LAST:event_BtnGolonganTNIActionPerformed
 
     private void BtnSatuanTNIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSatuanTNIActionPerformed
-        DlgSatuanTNI satuantni=new DlgSatuanTNI(null,false);
-        satuantni.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (satuantni == null || !satuantni.isDisplayable()) {
+            satuantni=new DlgSatuanTNI(null,false);
+            satuantni.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            satuantni.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(satuantni.getTable().getSelectedRow()!= -1){
@@ -3771,15 +3783,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmsatuantni.setText(satuantni.getTable().getValueAt(satuantni.getTable().getSelectedRow(),1).toString());
                 }
                 kdsatuantni.requestFocus();
+                    satuantni=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         satuantni.getTable().addKeyListener(new KeyListener() {
@@ -3794,19 +3799,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        satuantni.isCek();
         satuantni.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         satuantni.setLocationRelativeTo(internalFrame1);
+        }
+        if (satuantni == null) return;
+        if (!satuantni.isVisible()) {
+            satuantni.isCek();
+        }
+
+        if (satuantni.isVisible()) {
+            satuantni.toFront();
+            return;
+        }
         satuantni.setVisible(true);
     }//GEN-LAST:event_BtnSatuanTNIActionPerformed
 
     private void BtnPangkatTNIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPangkatTNIActionPerformed
-        DlgPangkatTNI pangkattni=new DlgPangkatTNI(null,false);
-        pangkattni.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pangkattni == null || !pangkattni.isDisplayable()) {
+            pangkattni=new DlgPangkatTNI(null,false);
+            pangkattni.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pangkattni.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pangkattni.getTable().getSelectedRow()!= -1){
@@ -3814,15 +3826,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmpangkattni.setText(pangkattni.getTable().getValueAt(pangkattni.getTable().getSelectedRow(),1).toString());
                 }
                 kdpangkattni.requestFocus();
+                    pangkattni=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         pangkattni.getTable().addKeyListener(new KeyListener() {
@@ -3837,19 +3842,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        pangkattni.isCek();
         pangkattni.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pangkattni.setLocationRelativeTo(internalFrame1);
+        }
+        if (pangkattni == null) return;
+        if (!pangkattni.isVisible()) {
+            pangkattni.isCek();
+        }
+
+        if (pangkattni.isVisible()) {
+            pangkattni.toFront();
+            return;
+        }
         pangkattni.setVisible(true);
     }//GEN-LAST:event_BtnPangkatTNIActionPerformed
 
     private void BtnJabatanTNIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJabatanTNIActionPerformed
-        DlgJabatanTNI jabatantni=new DlgJabatanTNI(null,false);
-        jabatantni.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (jabatantni == null || !jabatantni.isDisplayable()) {
+            jabatantni=new DlgJabatanTNI(null,false);
+            jabatantni.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jabatantni.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(jabatantni.getTable().getSelectedRow()!= -1){
@@ -3857,15 +3869,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmjabatantni.setText(jabatantni.getTable().getValueAt(jabatantni.getTable().getSelectedRow(),1).toString());
                 }
                 kdjabatantni.requestFocus();
+                    jabatantni=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         jabatantni.getTable().addKeyListener(new KeyListener() {
@@ -3880,9 +3885,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        jabatantni.isCek();
         jabatantni.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         jabatantni.setLocationRelativeTo(internalFrame1);
+        }
+        if (jabatantni == null) return;
+        if (!jabatantni.isVisible()) {
+            jabatantni.isCek();
+        }
+
+        if (jabatantni.isVisible()) {
+            jabatantni.toFront();
+            return;
+        }
         jabatantni.setVisible(true);
     }//GEN-LAST:event_BtnJabatanTNIActionPerformed
 
@@ -3909,12 +3923,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_chkPolriActionPerformed
 
     private void BtnGolonganPolriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGolonganPolriActionPerformed
-        DlgGolonganPolri golonganpolri=new DlgGolonganPolri(null,false);
-        golonganpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (golonganpolri == null || !golonganpolri.isDisplayable()) {
+            golonganpolri=new DlgGolonganPolri(null,false);
+            golonganpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            golonganpolri.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(golonganpolri.getTable().getSelectedRow()!= -1){
@@ -3922,15 +3934,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmgolonganpolri.setText(golonganpolri.getTable().getValueAt(golonganpolri.getTable().getSelectedRow(),1).toString());
                 }
                 kdgolonganpolri.requestFocus();
+                    golonganpolri=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         golonganpolri.getTable().addKeyListener(new KeyListener() {
@@ -3945,19 +3950,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        golonganpolri.isCek();
         golonganpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         golonganpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (golonganpolri == null) return;
+        if (!golonganpolri.isVisible()) {
+            golonganpolri.isCek();
+        }
+
+        if (golonganpolri.isVisible()) {
+            golonganpolri.toFront();
+            return;
+        }
         golonganpolri.setVisible(true);
     }//GEN-LAST:event_BtnGolonganPolriActionPerformed
 
     private void BtnSatuanPolriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSatuanPolriActionPerformed
-        DlgSatuanPolri satuanpolri=new DlgSatuanPolri(null,false);
-        satuanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (satuanpolri == null || !satuanpolri.isDisplayable()) {
+            satuanpolri=new DlgSatuanPolri(null,false);
+            satuanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            satuanpolri.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(satuanpolri.getTable().getSelectedRow()!= -1){
@@ -3965,15 +3977,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmsatuanpolri.setText(satuanpolri.getTable().getValueAt(satuanpolri.getTable().getSelectedRow(),1).toString());
                 }
                 kdsatuanpolri.requestFocus();
+                    satuanpolri=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         satuanpolri.getTable().addKeyListener(new KeyListener() {
@@ -3988,19 +3993,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        satuanpolri.isCek();
         satuanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         satuanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (satuanpolri == null) return;
+        if (!satuanpolri.isVisible()) {
+            satuanpolri.isCek();
+        }
+
+        if (satuanpolri.isVisible()) {
+            satuanpolri.toFront();
+            return;
+        }
         satuanpolri.setVisible(true);
     }//GEN-LAST:event_BtnSatuanPolriActionPerformed
 
     private void BtnPangkatPolriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPangkatPolriActionPerformed
-        DlgPangkatPolri pangkatpolri=new DlgPangkatPolri(null,false);
-        pangkatpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pangkatpolri == null || !pangkatpolri.isDisplayable()) {
+            pangkatpolri=new DlgPangkatPolri(null,false);
+            pangkatpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pangkatpolri.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pangkatpolri.getTable().getSelectedRow()!= -1){
@@ -4008,15 +4020,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmpangkatpolri.setText(pangkatpolri.getTable().getValueAt(pangkatpolri.getTable().getSelectedRow(),1).toString());
                 }
                 kdpangkatpolri.requestFocus();
+                    pangkatpolri=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         pangkatpolri.getTable().addKeyListener(new KeyListener() {
@@ -4031,19 +4036,26 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        pangkatpolri.isCek();
         pangkatpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pangkatpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (pangkatpolri == null) return;
+        if (!pangkatpolri.isVisible()) {
+            pangkatpolri.isCek();
+        }
+
+        if (pangkatpolri.isVisible()) {
+            pangkatpolri.toFront();
+            return;
+        }
         pangkatpolri.setVisible(true);
     }//GEN-LAST:event_BtnPangkatPolriActionPerformed
 
     private void BtnJabatanPolriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJabatanPolriActionPerformed
-        DlgJabatanPolri jabatanpolri=new DlgJabatanPolri(null,false);
-        jabatanpolri.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (jabatanpolri == null || !jabatanpolri.isDisplayable()) {
+            jabatanpolri=new DlgJabatanPolri(null,false);
+            jabatanpolri.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jabatanpolri.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(jabatanpolri.getTable().getSelectedRow()!= -1){
@@ -4051,15 +4063,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     nmjabatanpolri.setText(jabatanpolri.getTable().getValueAt(jabatanpolri.getTable().getSelectedRow(),1).toString());
                 }
                 kdjabatanpolri.requestFocus();
+                    jabatanpolri=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         jabatanpolri.getTable().addKeyListener(new KeyListener() {
@@ -4074,9 +4079,18 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        jabatanpolri.isCek();
         jabatanpolri.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         jabatanpolri.setLocationRelativeTo(internalFrame1);
+        }
+        if (jabatanpolri == null) return;
+        if (!jabatanpolri.isVisible()) {
+            jabatanpolri.isCek();
+        }
+
+        if (jabatanpolri.isVisible()) {
+            jabatanpolri.toFront();
+            return;
+        }
         jabatanpolri.setVisible(true);
     }//GEN-LAST:event_BtnJabatanPolriActionPerformed
 
@@ -4113,12 +4127,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_NmPoliTujuanKdPoliTujuanActionPerformed
 
     private void btnPoliTujuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPoliTujuanActionPerformed
-        PCareCekMappingPoli poli=new PCareCekMappingPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new PCareCekMappingPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(poli.getTable().getSelectedRow()!= -1){
@@ -4127,15 +4139,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
                     KdPoliTujuan.requestFocus();
                 }
+                    poli=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         poli.getTable().addKeyListener(new KeyListener() {
@@ -4152,6 +4157,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         });
         poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (poli == null) return;
+
+        if (poli.isVisible()) {
+            poli.toFront();
+            return;
+        }
         poli.setVisible(true);
     }//GEN-LAST:event_btnPoliTujuanActionPerformed
 
@@ -4184,12 +4196,10 @@ public final class PCareCekKartu extends javax.swing.JDialog {
     }//GEN-LAST:event_HeartrateKeyPressed
 
     private void BtnTenagaMedisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTenagaMedisActionPerformed
-        PCareCekMappingDokter dokter=new PCareCekMappingDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new PCareCekMappingDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(dokter.getTable().getSelectedRow()!= -1){
@@ -4197,15 +4207,8 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     NmTenagaMedis.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     KdTenagaMedis.requestFocus();
                 }
+                    dokter=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         dokter.getTable().addKeyListener(new KeyListener() {
@@ -4222,6 +4225,13 @@ public final class PCareCekKartu extends javax.swing.JDialog {
         });
         dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_BtnTenagaMedisActionPerformed
 

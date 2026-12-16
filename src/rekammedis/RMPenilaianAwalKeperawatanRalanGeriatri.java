@@ -20,11 +20,19 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -42,14 +50,6 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.net.URI;
-import java.net.URL;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
-import java.util.Base64;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -516,9 +516,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
 
         LoadHTML = new widget.editorpane();
         TanggalRegistrasi = new widget.TextBox();
-        jPopupMenu1 = new widget.PopupMenu();
-        MnCetakESign = new widget.MenuItem();
-        MnCetakSertisign = new widget.MenuItem();
         WindowURLSertisign = new javax.swing.JDialog();
         internalFrame9 = new widget.InternalFrame();
         jLabel47 = new widget.Label();
@@ -810,34 +807,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
         LoadHTML.setName("LoadHTML"); // NOI18N
 
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
-
-        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
-
-        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakESign.setText("Laporan Pengkajian Awal Keperawatan Ralan Geriatri PDF E-Sign");
-        MnCetakESign.setName("MnCetakESign"); // NOI18N
-        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakESignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakESign);
-
-        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakSertisign.setText("Laporan Pengkajian Awal Keperawatan Ralan Geriatri PDF Sertisign");
-        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
-        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakSertisignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakSertisign);
 
         WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowURLSertisign.setModal(true);
@@ -2928,7 +2897,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
-        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -5305,6 +5273,11 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
        if(tbObat.getSelectedRow()>-1){
+            String pilihan =(String)JOptionPane.showInputDialog(null,"Silahkan pilih cetakan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan","Laporan PDF E-Sign","Laporan PDF Sertisign"},"Laporan");
+            if(pilihan==null){
+                pilihan="";
+            }
+            if(pilihan.equals("Laporan")){
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
@@ -5388,13 +5361,7 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                         "inner join petugas on penilaian_awal_keperawatan_ralan_geriatri.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_BtnPrint1ActionPerformed
-
-    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF E-Sign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),86).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
                 WindowPhrase.setLocationRelativeTo(internalFrame1);
@@ -5402,13 +5369,7 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_MnCetakESignActionPerformed
-
-    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF Sertisign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),86).toString())){
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
@@ -5419,7 +5380,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),86).toString());
                 param.put("finger","#1A");
                 try {
                     masalahkeperawatangeriatri="";
@@ -5536,10 +5496,11 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
+            }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
-    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+    }//GEN-LAST:event_BtnPrint1ActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
@@ -5601,7 +5562,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),86).toString());
                 param.put("finger","#");
                 try {
                     masalahkeperawatangeriatri="";
@@ -6039,8 +5999,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     private widget.TextBox Lokasi;
     private widget.ComboBox MSA;
     private widget.ComboBox Menyebar;
-    private widget.MenuItem MnCetakESign;
-    private widget.MenuItem MnCetakSertisign;
     private widget.TextBox Nadi;
     private widget.ComboBox Nilai1;
     private widget.ComboBox Nilai2;
@@ -6215,7 +6173,6 @@ public final class RMPenilaianAwalKeperawatanRalanGeriatri extends javax.swing.J
     private widget.Label jLabel97;
     private widget.Label jLabel98;
     private widget.Label jLabel99;
-    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;

@@ -26,6 +26,8 @@ import bridging.InhealthDataSJP;
 import bridging.PCareDataPendaftaran;
 import bridging.PilihanBridgingAsuransi;
 import bridging.SisruteRujukanKeluar;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -49,6 +51,7 @@ import inventory.DlgPeresepanDokter;
 import inventory.DlgResepObat;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -62,16 +65,23 @@ import java.awt.event.WindowListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Base64;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -97,6 +107,15 @@ import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDiagnosaPenyakit;
 import laporan.DlgFrekuensiPenyakitRalan;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartFrame;
 import org.jfree.chart.JFreeChart;
@@ -320,17 +339,12 @@ import surat.SuratTidakHamil;
  */
 public final class DlgReg extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
+    private String json="",templatetandatangan="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private Connection koneksi=koneksiDB.condb();
     private DlgPasien pasien=new DlgPasien(null,false);
     private DlgKabupaten kab;
@@ -339,6 +353,7 @@ public final class DlgReg extends javax.swing.JDialog {
     private DlgCariDokter dokter;
     private DlgCariDokter2 dokter2;
     private DlgCariPoli poli;
+    private DlgRujukMasuk perujuk;
     private DlgCariPoli2 poli2;
     private DlgRawatJalan dlgrwjl;
     private DlgPeresepanDokter resepobat;
@@ -409,6 +424,8 @@ public final class DlgReg extends javax.swing.JDialog {
     public DlgReg(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
         initRegistrasi();
 
         this.setLocation(8,1);
@@ -578,7 +595,6 @@ public final class DlgReg extends javax.swing.JDialog {
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TNoRM.setDocument(new batasInput((byte)15).getKata(TNoRM));
         TNoAntrian.setDocument(new batasInput(6).getKata(TNoAntrian));
-        textNoAntrian.setDocument(new batasInput(6).getKata(textNoAntrian));
         AsalRujukan.setDocument(new batasInput((byte)60).getKata(AsalRujukan));
         KdDokter.setDocument(new batasInput((byte)20).getKata(KdDokter));
         kdpnj.setDocument(new batasInput((byte)3).getKata(kdpnj));
@@ -909,8 +925,12 @@ public final class DlgReg extends javax.swing.JDialog {
         MnLembarCasemix1 = new widget.MenuItem();
         MnLembarCasemix2 = new widget.MenuItem();
         MnSPBK = new widget.MenuItem();
+        MnSPBKESign = new widget.MenuItem();
+        MnSPBKSertisign = new widget.MenuItem();
         MnSPBK1 = new widget.MenuItem();
         MnSBT = new widget.MenuItem();
+        MnSBTESign = new widget.MenuItem();
+        MnSBTSertisign = new widget.MenuItem();
         MnJKRA = new widget.MenuItem();
         MnLembarRalan = new widget.MenuItem();
         MnBlangkoResep = new widget.MenuItem();
@@ -1078,14 +1098,24 @@ public final class DlgReg extends javax.swing.JDialog {
         kdpnj = new widget.TextBox();
         JK = new widget.TextBox();
         NoTelp = new widget.TextBox();
-        WindowInputNoAntrian = new javax.swing.JDialog();
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
         internalFrame8 = new widget.InternalFrame();
-        buttonTutupDialogAntrian = new widget.Button();
-        buttonSimpanAntrian = new widget.Button();
-        textNoRawatAntrian = new widget.TextBox();
-        textNoAntrian = new widget.TextBox();
-        label41 = new widget.Label();
-        label40 = new widget.Label();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
         internalFrame1 = new widget.InternalFrame();
         jPanel2 = new javax.swing.JPanel();
         panelGlass6 = new widget.panelisi();
@@ -3749,6 +3779,38 @@ public final class DlgReg extends javax.swing.JDialog {
         });
         jMenu8.add(MnSPBK);
 
+        MnSPBKESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSPBKESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSPBKESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSPBKESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSPBKESign.setText("Surat Bukti Pelayanan Kesehatan (SBPK) 1 PDF E-Sign");
+        MnSPBKESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSPBKESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSPBKESign.setName("MnSPBKESign"); // NOI18N
+        MnSPBKESign.setPreferredSize(new java.awt.Dimension(325, 26));
+        MnSPBKESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSPBKESignActionPerformed(evt);
+            }
+        });
+        jMenu8.add(MnSPBKESign);
+
+        MnSPBKSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSPBKSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSPBKSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSPBKSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSPBKSertisign.setText("Surat Bukti Pelayanan Kesehatan (SBPK) 1 PDF Sertisign");
+        MnSPBKSertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSPBKSertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSPBKSertisign.setName("MnSPBKSertisign"); // NOI18N
+        MnSPBKSertisign.setPreferredSize(new java.awt.Dimension(340, 26));
+        MnSPBKSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSPBKSertisignActionPerformed(evt);
+            }
+        });
+        jMenu8.add(MnSPBKSertisign);
+
         MnSPBK1.setBackground(new java.awt.Color(255, 255, 254));
         MnSPBK1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnSPBK1.setForeground(new java.awt.Color(50, 50, 50));
@@ -3784,6 +3846,40 @@ public final class DlgReg extends javax.swing.JDialog {
             }
         });
         jMenu8.add(MnSBT);
+
+        MnSBTESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSBTESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSBTESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSBTESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSBTESign.setText("Surat Bukti Tindakan PDF E-Sign");
+        MnSBTESign.setToolTipText("Z");
+        MnSBTESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSBTESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSBTESign.setName("MnSBTESign"); // NOI18N
+        MnSBTESign.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnSBTESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSBTESignActionPerformed(evt);
+            }
+        });
+        jMenu8.add(MnSBTESign);
+
+        MnSBTSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnSBTSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSBTSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnSBTSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSBTSertisign.setText("Surat Bukti Tindakan PDF Sertisign");
+        MnSBTSertisign.setToolTipText("Z");
+        MnSBTSertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSBTSertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSBTSertisign.setName("MnSBTSertisign"); // NOI18N
+        MnSBTSertisign.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnSBTSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSBTSertisignActionPerformed(evt);
+            }
+        });
+        jMenu8.add(MnSBTSertisign);
 
         MnJKRA.setBackground(new java.awt.Color(255, 255, 254));
         MnJKRA.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -6120,75 +6216,151 @@ public final class DlgReg extends javax.swing.JDialog {
         NoTelp.setName("NoTelp"); // NOI18N
         NoTelp.setPreferredSize(new java.awt.Dimension(207, 23));
 
-        WindowInputNoAntrian.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        WindowInputNoAntrian.setAlwaysOnTop(true);
-        WindowInputNoAntrian.setModal(true);
-        WindowInputNoAntrian.setName("WindowInputNoAntrian"); // NOI18N
-        WindowInputNoAntrian.setUndecorated(true);
-        WindowInputNoAntrian.setResizable(false);
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign"); // NOI18N
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
 
-        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(230, 235, 225)), "::[ Update No. Antrian ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame9.setName("internalFrame9"); // NOI18N
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43"); // NOI18N
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6"); // NOI18N
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl"); // NOI18N
+        BtnCloseUrl.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseUrlActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL"); // NOI18N
+        BtnBukaURL.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBukaURLActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44"); // NOI18N
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign"); // NOI18N
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile"); // NOI18N
+        BtnDownloadFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png"))); // NOI18N
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile"); // NOI18N
+        BtnDownloadBukaFile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDownloadBukaFileActionPerformed(evt);
+            }
+        });
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase"); // NOI18N
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame8.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame8.setName("internalFrame8"); // NOI18N
-        internalFrame8.setLayout(null);
+        internalFrame8.setLayout(new java.awt.BorderLayout());
 
-        buttonTutupDialogAntrian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
-        buttonTutupDialogAntrian.setMnemonic('P');
-        buttonTutupDialogAntrian.setText("Tutup");
-        buttonTutupDialogAntrian.setToolTipText("Alt+P");
-        buttonTutupDialogAntrian.setName("buttonTutupDialogAntrian"); // NOI18N
-        buttonTutupDialogAntrian.addActionListener(new java.awt.event.ActionListener() {
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45"); // NOI18N
+        internalFrame8.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5"); // NOI18N
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase"); // NOI18N
+        BtnClosePhrase.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                buttonTutupDialogAntrianActionPerformed(evt);
+                BtnClosePhraseActionPerformed(evt);
             }
         });
-        internalFrame8.add(buttonTutupDialogAntrian);
-        buttonTutupDialogAntrian.setBounds(36, 63, 100, 30);
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
 
-        buttonSimpanAntrian.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
-        buttonSimpanAntrian.setMnemonic('S');
-        buttonSimpanAntrian.setText("Simpan");
-        buttonSimpanAntrian.setToolTipText("Alt+S");
-        buttonSimpanAntrian.setName("buttonSimpanAntrian"); // NOI18N
-        buttonSimpanAntrian.addActionListener(new java.awt.event.ActionListener() {
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan"); // NOI18N
+        BtnSimpanTandaTangan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                buttonSimpanAntrianActionPerformed(evt);
+                BtnSimpanTandaTanganActionPerformed(evt);
             }
         });
-        buttonSimpanAntrian.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                buttonSimpanAntrianKeyPressed(evt);
-            }
-        });
-        internalFrame8.add(buttonSimpanAntrian);
-        buttonSimpanAntrian.setBounds(484, 63, 100, 30);
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
 
-        textNoRawatAntrian.setEditable(false);
-        textNoRawatAntrian.setName("textNoRawatAntrian"); // NOI18N
-        internalFrame8.add(textNoRawatAntrian);
-        textNoRawatAntrian.setBounds(108, 22, 310, 23);
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46"); // NOI18N
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
 
-        textNoAntrian.setName("textNoAntrian"); // NOI18N
-        textNoAntrian.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                textNoAntrianKeyPressed(evt);
-            }
-        });
-        internalFrame8.add(textNoAntrian);
-        textNoAntrian.setBounds(494, 22, 90, 23);
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase"); // NOI18N
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
 
-        label41.setText("No. Antrian :");
-        label41.setName("label41"); // NOI18N
-        label41.setPreferredSize(new java.awt.Dimension(35, 23));
-        internalFrame8.add(label41);
-        label41.setBounds(421, 22, 70, 23);
+        internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
 
-        label40.setText("No. Rawat :");
-        label40.setName("label40"); // NOI18N
-        label40.setPreferredSize(new java.awt.Dimension(35, 23));
-        internalFrame8.add(label40);
-        label40.setBounds(0, 22, 105, 23);
-
-        WindowInputNoAntrian.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
+        WindowPhrase.getContentPane().add(internalFrame8, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -7503,7 +7675,6 @@ public final class DlgReg extends javax.swing.JDialog {
         DlgSakit2.dispose();
         DlgDemografi.dispose();
         DlgCatatan.dispose();
-        WindowInputNoAntrian.dispose();
         akses.setAktif(false);
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
@@ -8743,7 +8914,6 @@ public final class DlgReg extends javax.swing.JDialog {
                 if (!dokter2.isVisible()) {
                     dokter2.isCek();
                     dokter2.setPoli(TPoli.getText());
-                    dokter2.isCek();
                     dokter2.SetHari(DTPReg.getDate());
                     dokter2.tampil3();
                     dokter2.TCari.requestFocus();
@@ -9015,7 +9185,6 @@ public final class DlgReg extends javax.swing.JDialog {
                             kamarinap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             kamarinap.setLocationRelativeTo(internalFrame1);
                         }
-                        if (kamarinap == null) return;
                         if (!kamarinap.isVisible()) {
                             kamarinap.emptTeks();
                             kamarinap.isCek();
@@ -9024,9 +9193,9 @@ public final class DlgReg extends javax.swing.JDialog {
 
                         if (kamarinap.isVisible()) {
                             kamarinap.toFront();
-                            return;
-                        }
+                        }else{
                         kamarinap.setVisible(true);
+                        }
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }
@@ -10084,36 +10253,37 @@ public final class DlgReg extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluar4ActionPerformed
 
     private void btnPenjab1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPenjab1ActionPerformed
-        DlgRujukMasuk rujukmasuk=new DlgRujukMasuk(null,false);
-        rujukmasuk.WindowPerujuk.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (perujuk == null || !perujuk.WindowPerujuk.isDisplayable()) {
+            perujuk=new DlgRujukMasuk(null,false);
+            perujuk.WindowPerujuk.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akses.getform().equals("DlgReg")){
-                    if(rujukmasuk.tbPerujuk.getSelectedRow()!= -1){
-                        AsalRujukan.setText(rujukmasuk.tbPerujuk.getValueAt(rujukmasuk.tbPerujuk.getSelectedRow(),0).toString());
-                        alamatperujuk=rujukmasuk.tbPerujuk.getValueAt(rujukmasuk.tbPerujuk.getSelectedRow(),1).toString();
+                        if(perujuk.tbPerujuk.getSelectedRow()!= -1){
+                            AsalRujukan.setText(perujuk.tbPerujuk.getValueAt(perujuk.tbPerujuk.getSelectedRow(),0).toString());
+                            alamatperujuk=perujuk.tbPerujuk.getValueAt(perujuk.tbPerujuk.getSelectedRow(),1).toString();
                     }
                     AsalRujukan.requestFocus();
                 }
+                    perujuk.dispose();
+                    perujuk=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        rujukmasuk.tampil4();
-        rujukmasuk.TCariPerujuk.requestFocus();
-        rujukmasuk.WindowPerujuk.setSize(this.getWidth()-20,this.getHeight()-20);
-        rujukmasuk.WindowPerujuk.setLocationRelativeTo(internalFrame1);
-        rujukmasuk.WindowPerujuk.setVisible(true);
+
+            perujuk.WindowPerujuk.setSize(this.getWidth()-20,this.getHeight()-20);
+            perujuk.WindowPerujuk.setLocationRelativeTo(internalFrame1);
+        }
+        if (perujuk == null) return;
+        if (!perujuk.WindowPerujuk.isVisible()) {
+            perujuk.tampil4();
+            perujuk.TCariPerujuk.requestFocus();
+        }
+
+        if (perujuk.WindowPerujuk.isVisible()) {
+            perujuk.WindowPerujuk.toFront();
+            return;
+        }
+        perujuk.WindowPerujuk.setVisible(true);
     }//GEN-LAST:event_btnPenjab1ActionPerformed
 
     private void AsalRujukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AsalRujukanKeyPressed
@@ -10684,16 +10854,15 @@ public final class DlgReg extends javax.swing.JDialog {
                     riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     riwayat.setLocationRelativeTo(internalFrame1);
                 }
-                if (riwayat == null) return;
                 if (!riwayat.isVisible()) {
                     riwayat.setNoRm(TNoRM.getText(),TPasien.getText());
                 }
 
                 if (riwayat.isVisible()) {
                     riwayat.toFront();
-                    return;
-                }
+                }else{
                 riwayat.setVisible(true);
+                }
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }
@@ -10915,6 +11084,143 @@ public final class DlgReg extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnSPBKActionPerformed
+
+    private void MnSPBKESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSPBKESignActionPerformed
+        if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(akses.getkode().equals(KdDokter.getText())){
+                templatetandatangan="MnSPBK";
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnSPBKESignActionPerformed
+
+    private void MnSPBKSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSPBKSertisignActionPerformed
+        if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(akses.getkode().equals(KdDokter.getText())){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                String variabel="Atas Persetujuan Dokter";
+                if(Sequel.cariInteger("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.no_rawat=?",TNoRw.getText())>0){
+                    variabel="MRS";
+                }
+                if(Sequel.cariInteger("select count(rujuk.no_rawat) from rujuk where rujuk.no_rawat=?",TNoRw.getText())>0){
+                    variabel="Dirujuk";
+                }
+                param.put("carapulang",variabel);
+                variabel=Sequel.cariIsi("select bridging_sep.tujuankunjungan from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                param.put("tujuankunjungan","- "+(variabel.equals("0")?"Konsultasi dokter(pertama)":"Kunjungan Kontrol(ulangan)"));
+                variabel=Sequel.cariIsi("select bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                param.put("flagprosedur",variabel.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan"));
+                param.put("finger","#1A");
+                param.put("fingerpasien",Sequel.cariIsi("select sha1(sidikjaripasien.sidikjari) from sidikjaripasien where sidikjaripasien.no_rkm_medis=?",TNoRM.getText()));
+
+                try {
+                    ps=koneksi.prepareStatement(
+                        "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
+                        "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
+                        "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                        "from resume_pasien where resume_pasien.no_rawat=?");
+                    try {
+                        ps.setString(1,TNoRw.getText());
+                        rs=ps.executeQuery();
+                        if(rs.next()){
+                            param.put("anamnesa",rs.getString("keluhan_utama"));
+                            param.put("diagnosa1",rs.getString("diagnosa_utama"));
+                            param.put("icdx1",rs.getString("kd_diagnosa_utama"));
+                            param.put("diagnosa2",rs.getString("diagnosa_sekunder"));
+                            param.put("icdx2",rs.getString("kd_diagnosa_sekunder"));
+                            param.put("diagnosa3",rs.getString("diagnosa_sekunder2"));
+                            param.put("icdx3",rs.getString("kd_diagnosa_sekunder2"));
+                            param.put("diagnosa4",rs.getString("diagnosa_sekunder3"));
+                            param.put("icdx4",rs.getString("kd_diagnosa_sekunder3"));
+                            param.put("prosedur1",rs.getString("prosedur_utama"));
+                            param.put("icd91",rs.getString("kd_prosedur_utama"));
+                            param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                            param.put("icd92",rs.getString("kd_prosedur_sekunder"));
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notif : "+e);
+                    } finally{
+                        if(rs!=null){
+                            rs.close();
+                        }
+                        if(ps!=null){
+                            ps.close();
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                }
+
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                if(Valid.MyReportqryPDF2("rptSBPKTTE.jasper","report","::[ Surat Bukti Pelayanan Kesehatan ]::",
+                       "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,"+
+                       "reg_periksa.jam_reg, reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli," +
+                       "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg," +
+                       "reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_peserta,pasien.tgl_lahir " +
+                       "from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab " +
+                       "on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli "+
+                       "where reg_periksa.no_rawat='"+TNoRw.getText()+"' ",param)){
+                    File f = new File("./report/rptSBPKTTE.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+TDokter.getText()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+DTPReg.getSelectedItem())
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+                this.setCursor(Cursor.getDefaultCursor());
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnSPBKSertisignActionPerformed
 
     private void MnResepDOkterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResepDOkterActionPerformed
         if(TNoRw.getText().trim().equals("")){
@@ -11308,7 +11614,6 @@ public final class DlgReg extends javax.swing.JDialog {
                             kamarinap.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             kamarinap.setLocationRelativeTo(internalFrame1);
                         }
-                        if (kamarinap == null) return;
                         if (!kamarinap.isVisible()) {
                             kamarinap.emptTeks();
                             kamarinap.isCek();
@@ -11317,9 +11622,9 @@ public final class DlgReg extends javax.swing.JDialog {
 
                         if (kamarinap.isVisible()) {
                             kamarinap.toFront();
-                            return;
-                        }
+                        }else{
                         kamarinap.setVisible(true);
+                        }
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }
@@ -12801,6 +13106,374 @@ public final class DlgReg extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_MnSBTActionPerformed
+
+    private void MnSBTESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSBTESignActionPerformed
+        if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(akses.getkode().equals(KdDokter.getText())){
+                templatetandatangan="MnSBT";
+                WindowPhrase.setAlwaysOnTop(true);
+                WindowPhrase.setLocationRelativeTo(internalFrame1);
+                WindowPhrase.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnSBTESignActionPerformed
+
+    private void MnSBTSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSBTSertisignActionPerformed
+        if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(akses.getkode().equals(KdDokter.getText())){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                Map<String, Object> param = new HashMap<>();
+                param.put("namars",akses.getnamars());
+                param.put("alamatrs",akses.getalamatrs());
+                param.put("kotars",akses.getkabupatenrs());
+                param.put("propinsirs",akses.getpropinsirs());
+                param.put("kontakrs",akses.getkontakrs());
+                param.put("emailrs",akses.getemailrs());
+                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("finger","#1A");
+                if(Valid.MyReportqryPDF2("rptSBTTTE.jasper","report","::[ Surat Bukti Tindakan ]::",
+                        "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,"+
+                        "reg_periksa.jam_reg, reg_periksa.kd_dokter,dokter.nm_dokter,"+
+                        "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,"+
+                        "pasien.no_tlp,poliklinik.nm_poli,reg_periksa.p_jawab,reg_periksa.status_lanjut,"+
+                        "reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg," +
+                        "reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_peserta,"+
+                        "pasien.tgl_lahir from reg_periksa inner join dokter inner join "+
+                        "pasien inner join poliklinik inner join penjab on "+
+                        "reg_periksa.kd_dokter=dokter.kd_dokter and "+
+                        "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and "+
+                        "reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli "+
+                        "where reg_periksa.no_rawat='"+TNoRw.getText()+"' ",param)){
+                    File f = new File("./report/rptSBTTTE.pdf");
+                    try {
+                        HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                        post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                        post.addHeader("Accept","application/json");
+                        MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                            .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                            .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                            .addTextBody("keyword","#1A")
+                            .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+TDokter.getText()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+DTPReg.getSelectedItem())
+                            .addTextBody("w", "40")
+                            .addTextBody("h", "40");
+                        HttpEntity entity = entityBuilder.build();
+                        post.setEntity(entity);
+                        System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                        try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                            if (response.getCode() == 200) {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Respon Kirim File : " + json);
+                                root = mapper.readTree(json);
+                                System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                WindowURLSertisign.setAlwaysOnTop(true);
+                                WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                WindowURLSertisign.setVisible(true);
+                            } else {
+                                json=EntityUtils.toString(response.getEntity());
+                                System.out.println("Notifikasi : " + json);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                            }
+                        } catch (Exception a) {
+                            System.out.println("Notifikasi : " + a);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi : " + e);
+                        JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                    }
+                }
+                this.setCursor(Cursor.getDefaultCursor());
+            }else{
+                JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+            }
+        }
+    }//GEN-LAST:event_MnSBTSertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(templatetandatangan.equals("MnSPBK")){
+                if(TPasien.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                }else{
+                    if(akses.getkode().equals(KdDokter.getText())){
+                        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        String variabel="Atas Persetujuan Dokter";
+                        if(Sequel.cariInteger("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.no_rawat=?",TNoRw.getText())>0){
+                            variabel="MRS";
+                        }
+                        if(Sequel.cariInteger("select count(rujuk.no_rawat) from rujuk where rujuk.no_rawat=?",TNoRw.getText())>0){
+                            variabel="Dirujuk";
+                        }
+                        param.put("carapulang",variabel);
+                        variabel=Sequel.cariIsi("select bridging_sep.tujuankunjungan from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                        param.put("tujuankunjungan","- "+(variabel.equals("0")?"Konsultasi dokter(pertama)":"Kunjungan Kontrol(ulangan)"));
+                        variabel=Sequel.cariIsi("select bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                        param.put("flagprosedur",variabel.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan"));
+                        param.put("finger","#");
+                        param.put("fingerpasien",Sequel.cariIsi("select sha1(sidikjaripasien.sidikjari) from sidikjaripasien where sidikjaripasien.no_rkm_medis=?",TNoRM.getText()));
+
+                        try {
+                            ps=koneksi.prepareStatement(
+                                "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
+                                "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
+                                "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                                "from resume_pasien where resume_pasien.no_rawat=?");
+                            try {
+                                ps.setString(1,TNoRw.getText());
+                                rs=ps.executeQuery();
+                                if(rs.next()){
+                                    param.put("anamnesa",rs.getString("keluhan_utama"));
+                                    param.put("diagnosa1",rs.getString("diagnosa_utama"));
+                                    param.put("icdx1",rs.getString("kd_diagnosa_utama"));
+                                    param.put("diagnosa2",rs.getString("diagnosa_sekunder"));
+                                    param.put("icdx2",rs.getString("kd_diagnosa_sekunder"));
+                                    param.put("diagnosa3",rs.getString("diagnosa_sekunder2"));
+                                    param.put("icdx3",rs.getString("kd_diagnosa_sekunder2"));
+                                    param.put("diagnosa4",rs.getString("diagnosa_sekunder3"));
+                                    param.put("icdx4",rs.getString("kd_diagnosa_sekunder3"));
+                                    param.put("prosedur1",rs.getString("prosedur_utama"));
+                                    param.put("icd91",rs.getString("kd_prosedur_utama"));
+                                    param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                                    param.put("icd92",rs.getString("kd_prosedur_sekunder"));
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notif : "+e);
+                            } finally{
+                                if(rs!=null){
+                                    rs.close();
+                                }
+                                if(ps!=null){
+                                    ps.close();
+                                }
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notif : "+e);
+                        }
+
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        if(Valid.MyReportqryPDF2("rptSBPKTTE.jasper","report","::[ Surat Bukti Pelayanan Kesehatan ]::",
+                               "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,"+
+                               "reg_periksa.jam_reg, reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli," +
+                               "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg," +
+                               "reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_peserta,pasien.tgl_lahir " +
+                               "from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab " +
+                               "on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli "+
+                               "where reg_periksa.no_rawat='"+TNoRw.getText()+"' ",param)){
+                            File f = new File("./report/rptSBPKTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+TDokter.getText()+" ID "+KdDokter.getText()+" Tanggal "+DTPReg.getSelectedItem())+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                        this.setCursor(Cursor.getDefaultCursor());
+                    }
+                }
+            }else if(templatetandatangan.equals("MnSBT")){
+                if(TPasien.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                }else{
+                    if(akses.getkode().equals(KdDokter.getText())){
+                        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("finger","#");
+                        if(Valid.MyReportqryPDF2("rptSBTTTE.jasper","report","::[ Surat Bukti Tindakan ]::",
+                                "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,"+
+                                "reg_periksa.jam_reg, reg_periksa.kd_dokter,dokter.nm_dokter,"+
+                                "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur,"+
+                                "pasien.no_tlp,poliklinik.nm_poli,reg_periksa.p_jawab,reg_periksa.status_lanjut,"+
+                                "reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg," +
+                                "reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_peserta,"+
+                                "pasien.tgl_lahir from reg_periksa inner join dokter inner join "+
+                                "pasien inner join poliklinik inner join penjab on "+
+                                "reg_periksa.kd_dokter=dokter.kd_dokter and "+
+                                "reg_periksa.no_rkm_medis=pasien.no_rkm_medis and "+
+                                "reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli "+
+                                "where reg_periksa.no_rawat='"+TNoRw.getText()+"' ",param)){
+                            File f = new File("./report/rptSBTTTE.pdf");
+                            try {
+                                HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                post.setHeader("Content-Type", "application/json");
+                                post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                json="{" +
+                                         "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                         "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                         "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                         "\"tampilan\":\"visible\"," +
+                                         "\"image\":\"false\"," +
+                                         "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+TDokter.getText()+" ID "+KdDokter.getText()+" Tanggal "+DTPReg.getSelectedItem())+"," +
+                                         "\"width\":\"55\"," +
+                                         "\"height\":\"55\"," +
+                                         "\"tag_koordinat\":\"#\"" +
+                                      "}";
+
+                                System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                post.setEntity(new StringEntity(json));
+                                try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                    System.out.println("Response Status : " + response.getCode());
+                                    json=EntityUtils.toString(response.getEntity());
+                                    root = mapper.readTree(json);
+                                    if (response.getCode() == 200) {
+                                        try (FileOutputStream fos = new FileOutputStream(new File("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf"))) {
+                                            byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                            fos.write(fileBytes);
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                            Desktop.getDesktop().browse(new File("DlgReg"+TNoRw.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                        } catch (Exception e) {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                            System.out.println("Notif : " +e);
+                                        }
+                                    } else {
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                    }
+                                } catch (IOException a) {
+                                    System.out.println("Notifikasi : " + a);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+a);
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Notifikasi : " + e);
+                                WindowPhrase.dispose();
+                                JOptionPane.showMessageDialog(null,""+e);
+                            }
+                        }
+                        this.setCursor(Cursor.getDefaultCursor());
+                    }
+                }
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
     private void MnCetakSuratCovidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratCovidActionPerformed
         if(tabMode.getRowCount()==0){
@@ -15395,68 +16068,9 @@ public final class DlgReg extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnCatatanPersalinanActionPerformed
 
-    private void buttonTutupDialogAntrianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonTutupDialogAntrianActionPerformed
-        WindowInputNoAntrian.dispose();
-    }//GEN-LAST:event_buttonTutupDialogAntrianActionPerformed
-
-    private void buttonSimpanAntrianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonSimpanAntrianActionPerformed
-        akses.setform("DlgReg");
-
-        if (Sequel.cariExistsSmc("select * from antriloketcetak_smc where nomor = ? and tanggal = ? and no_rawat != ?", textNoAntrian.getText().trim(), Valid.getTglSmc(DTPReg), textNoRawatAntrian.getText())) {
-            JOptionPane.showMessageDialog(null, "Maaf, no. antrian ini sudah pernah digunakan!");
-        } else if (Sequel.cariExistsSmc("select * from pasien where no_rkm_medis = ? and tgl_daftar = ?", TNoRM.getText().trim(), Valid.getTglSmc(DTPReg))) {
-            Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = null, no_rkm_medis = null", "no_rawat = ?", textNoRawatAntrian.getText());
-            Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = ?, no_rkm_medis = ?", "tanggal = ? and nomor = ?", textNoRawatAntrian.getText(), TNoRM.getText(), Valid.getTglSmc(DTPReg), textNoAntrian.getText().trim());
-        }
-
-        textNoRawatAntrian.setText("");
-        textNoAntrian.setText("");
-
-        WindowInputNoAntrian.dispose();
-        emptTeks();
-    }//GEN-LAST:event_buttonSimpanAntrianActionPerformed
-
     private void TNoAntrianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoAntrianKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_TNoAntrianKeyPressed
-
-    private void textNoAntrianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_textNoAntrianKeyPressed
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            akses.setform("DlgReg");
-
-            if (Sequel.cariExistsSmc("select * from antriloketcetak_smc where nomor = ? and tanggal = ? and no_rawat != ?", textNoAntrian.getText().trim(), Valid.getTglSmc(DTPReg), textNoRawatAntrian.getText())) {
-                JOptionPane.showMessageDialog(null, "Maaf, no. antrian ini sudah pernah digunakan!");
-            } else if (Sequel.cariExistsSmc("select * from pasien where no_rkm_medis = ? and tgl_daftar = ?", TNoRM.getText().trim(), Valid.getTglSmc(DTPReg))) {
-                Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = null, no_rkm_medis = null", "no_rawat = ?", textNoRawatAntrian.getText());
-                Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = ?, no_rkm_medis = ?", "tanggal = ? and nomor = ?", textNoRawatAntrian.getText(), TNoRM.getText(), Valid.getTglSmc(DTPReg), textNoAntrian.getText().trim());
-            }
-
-            textNoRawatAntrian.setText("");
-            textNoAntrian.setText("");
-
-            WindowInputNoAntrian.dispose();
-            emptTeks();
-        }
-    }//GEN-LAST:event_textNoAntrianKeyPressed
-
-    private void buttonSimpanAntrianKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_buttonSimpanAntrianKeyPressed
-        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
-            akses.setform("DlgReg");
-
-            if (Sequel.cariExistsSmc("select * from antriloketcetak_smc where nomor = ? and tanggal = ? and no_rawat != ?", textNoAntrian.getText().trim(), Valid.getTglSmc(DTPReg), textNoRawatAntrian.getText())) {
-                JOptionPane.showMessageDialog(null, "Maaf, no. antrian ini sudah pernah digunakan!");
-            } else if (Sequel.cariExistsSmc("select * from pasien where no_rkm_medis = ? and tgl_daftar = ?", TNoRM.getText().trim(), Valid.getTglSmc(DTPReg))) {
-                Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = null, no_rkm_medis = null", "no_rawat = ?", textNoRawatAntrian.getText());
-                Sequel.mengupdateSmc("antriloketcetak_smc", "no_rawat = ?, no_rkm_medis = ?", "tanggal = ? and nomor = ?", textNoRawatAntrian.getText(), TNoRM.getText(), Valid.getTglSmc(DTPReg), textNoAntrian.getText().trim());
-            }
-
-            textNoRawatAntrian.setText("");
-            textNoAntrian.setText("");
-
-            WindowInputNoAntrian.dispose();
-            emptTeks();
-        }
-    }//GEN-LAST:event_buttonSimpanAntrianKeyPressed
 
     private void MnRujukInternalSMCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukInternalSMCActionPerformed
         if (tabMode.getRowCount() <= 0) {
@@ -15711,11 +16325,14 @@ public final class DlgReg extends javax.swing.JDialog {
     }
 
     private void MnInputNoAntrianRegistrasiActionPerformed(java.awt.event.ActionEvent evt) {
-        textNoRawatAntrian.setText(TNoRw.getText());
-        textNoAntrian.setText(Sequel.cariIsiSmc("select max(nomor) from antriloketcetak_smc where tanggal = ? and jam_panggil is null", Valid.SetTgl(DTPReg.getSelectedItem().toString())));
-        WindowInputNoAntrian.setSize(617, 105);
-        WindowInputNoAntrian.setLocationRelativeTo(internalFrame1);
-        WindowInputNoAntrian.setVisible(true);
+        DlgInputNoAntrianSMC form = new DlgInputNoAntrianSMC(null, true);
+        form.setNoRawat(TNoRw.getText(), TNoRM.getText(), Valid.getTglSmc(DTPReg));
+        form.setSize(617, 105);
+        form.setLocationRelativeTo(internalFrame1);
+        form.setVisible(true);
+        if (form.isDiproses()) {
+            emptTeks();
+        }
     }
 
     private void MnHasilEndoskopiHidungActionPerformed(java.awt.event.ActionEvent evt) {
@@ -17807,8 +18424,13 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.TextBox AsalRujukan;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
+    private widget.Button BtnBukaURL;
     private widget.Button BtnCari;
+    private widget.Button BtnClosePhrase;
+    private widget.Button BtnCloseUrl;
     private widget.Button BtnDokter;
+    private widget.Button BtnDownloadBukaFile;
+    private widget.Button BtnDownloadFile;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
@@ -17823,6 +18445,7 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.Button BtnSeek4;
     private widget.Button BtnSeek5;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanTandaTangan;
     private widget.Button BtnUnit;
     private widget.CekBox ChkInput;
     private widget.CekBox ChkJln;
@@ -18052,10 +18675,14 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.MenuItem MnRujukSisrute;
     private widget.Menu MnRujukan;
     private widget.MenuItem MnSBT;
+    private widget.MenuItem MnSBTESign;
+    private widget.MenuItem MnSBTSertisign;
     private widget.MenuItem MnSEP;
     private widget.MenuItem MnSJP;
     private widget.MenuItem MnSPBK;
     private widget.MenuItem MnSPBK1;
+    private widget.MenuItem MnSPBKESign;
+    private widget.MenuItem MnSPBKSertisign;
     private widget.MenuItem MnSignInSebelumAnestesi;
     private widget.MenuItem MnSignOutSebelumMenutupLuka;
     private widget.Menu MnStatus;
@@ -18109,6 +18736,7 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.TextBox NoTelp;
     private widget.TextBox NomorSurat;
     private javax.swing.JPanel PanelInput;
+    private widget.PasswordBox Phrase;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.TextBox TAlmt;
@@ -18125,20 +18753,21 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.TextBox TPoli;
     private widget.TextBox TStatus;
     private widget.TabPane TabRawat;
-    private javax.swing.JDialog WindowInputNoAntrian;
+    private widget.TextBox URLSertisign;
+    private javax.swing.JDialog WindowPhrase;
+    private javax.swing.JDialog WindowURLSertisign;
     private widget.Button btnCekBridging;
     private widget.Button btnKab;
     private widget.Button btnKec;
     private widget.Button btnKel;
     private widget.Button btnPenjab;
     private widget.Button btnPenjab1;
-    private widget.Button buttonSimpanAntrian;
-    private widget.Button buttonTutupDialogAntrian;
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame4;
     private widget.InternalFrame internalFrame5;
     private widget.InternalFrame internalFrame6;
     private widget.InternalFrame internalFrame8;
+    private widget.InternalFrame internalFrame9;
     private widget.Label jLabel10;
     private widget.Label jLabel13;
     private widget.Label jLabel14;
@@ -18160,6 +18789,10 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.Label jLabel36;
     private widget.Label jLabel37;
     private widget.Label jLabel4;
+    private widget.Label jLabel43;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
@@ -18179,8 +18812,6 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.PopupMenu.Separator jSeparator12;
     private widget.TextBox kdpnj;
     private widget.TextBox kdpoli;
-    private widget.Label label40;
-    private widget.Label label41;
     private widget.Label labelKeterangan;
     private widget.TextBox nmpnj;
     private widget.PanelBiasa panelBiasa3;
@@ -18188,6 +18819,8 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.panelisi panelGlass6;
     private widget.panelisi panelGlass7;
     private widget.panelisi panelGlass8;
+    private widget.panelisi panelisi5;
+    private widget.panelisi panelisi6;
     private widget.MenuItem ppAsuhanGizi;
     private widget.MenuItem ppBerkas;
     private widget.MenuItem ppBerkasDigital;
@@ -18227,8 +18860,6 @@ public final class DlgReg extends javax.swing.JDialog {
     private widget.MenuItem ppSuratPRI;
     private widget.Table tbPetugas;
     private widget.Table tbPetugas2;
-    private widget.TextBox textNoAntrian;
-    private widget.TextBox textNoRawatAntrian;
     // End of variables declaration//GEN-END:variables
    private widget.MenuItem MnSkorAldrettePascaAnestesi,
                                  MnSkorBromagePascaAnestesi,
@@ -21370,6 +22001,14 @@ public final class DlgReg extends javax.swing.JDialog {
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }
+    }
+
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
     }
 
     @Override

@@ -75,6 +75,7 @@ public final class UTDDonor extends javax.swing.JDialog {
             sqlpsceknonmedis="select utd_penggunaan_penunjang_donor.kode_brng,ipsrsbarang.nama_brng,utd_penggunaan_penunjang_donor.jml,utd_penggunaan_penunjang_donor.harga,"+
                             "utd_penggunaan_penunjang_donor.total,ipsrsbarang.kode_sat from utd_penggunaan_penunjang_donor inner join ipsrsbarang "+
                             "on utd_penggunaan_penunjang_donor.kode_brng=ipsrsbarang.kode_brng where utd_penggunaan_penunjang_donor.no_donor=?";
+    private UTDPendonor pendonor;
 
     /** Creates new form DlgPenyakit
      * @param parent
@@ -2731,7 +2732,9 @@ public final class UTDDonor extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowActivated
 
     private void btnPendonorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPendonorActionPerformed
-        UTDPendonor pendonor=new UTDPendonor(null,false);
+        if (pendonor == null || !pendonor.isDisplayable()) {
+            pendonor=new UTDPendonor(null,false);
+            pendonor.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         pendonor.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
@@ -2746,6 +2749,7 @@ public final class UTDDonor extends javax.swing.JDialog {
                     Resus.setText(pendonor.getTable().getValueAt(pendonor.getTable().getSelectedRow(),16).toString());
                 }
                 btnPendonor.requestFocus();
+                    pendonor=null;
             }
         });
 
@@ -2757,11 +2761,19 @@ public final class UTDDonor extends javax.swing.JDialog {
                 }
             }
         });
-        pendonor.emptTeks();
-        pendonor.isCek();
         pendonor.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pendonor.setLocationRelativeTo(internalFrame1);
-        pendonor.setAlwaysOnTop(false);
+        }
+        if (pendonor == null) return;
+        if (!pendonor.isVisible()) {
+            pendonor.emptTeks();
+            pendonor.isCek();
+        }
+
+        if (pendonor.isVisible()) {
+            pendonor.toFront();
+            return;
+        }
         pendonor.setVisible(true);
     }//GEN-LAST:event_btnPendonorActionPerformed
 

@@ -11,7 +11,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -56,6 +55,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
     private double[] operator1, operator2, operator3, asisten_operator1, asisten_operator2,asisten_operator3,dokter_pjanak,dokter_umum,
                   instrumen, dokter_anak, perawaat_resusitas, dokter_anestesi, asisten_anestesi,asisten_anestesi2, bidan,bidan2,bidan3,
                   perawat_luar, sewa_ok, alat,akomodasi,bagian_rs,omloop,omloop2,omloop3,omloop4,omloop5,sarpras,ttltindakan,jmlobat,hargasatuan,ttlobat;
+    private MasterCariTemplateLaporanOperasi template;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -3373,12 +3373,10 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
     }//GEN-LAST:event_btnOperator3KeyPressed
 
     private void btnTemplateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTemplateActionPerformed
-        MasterCariTemplateLaporanOperasi template=new MasterCariTemplateLaporanOperasi(null,false);
-        template.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (template == null || !template.isDisplayable()) {
+            template=new MasterCariTemplateLaporanOperasi(null,false);
+            template.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            template.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(template.getTable().getSelectedRow()!= -1){
@@ -3390,20 +3388,23 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
                     Laporan.setText(template.getIsiTemplateSmc());
                     Laporan.requestFocus();
                 }
+                    template=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        template.emptTeks();
-        template.isCek();
+
         template.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         template.setLocationRelativeTo(internalFrame1);
+        }
+        if (template == null) return;
+        if (!template.isVisible()) {
+            template.emptTeks();
+            template.isCek();
+        }
+
+        if (template.isVisible()) {
+            template.toFront();
+            return;
+        }
         template.setVisible(true);
     }//GEN-LAST:event_btnTemplateActionPerformed
 

@@ -20,8 +20,8 @@ import fungsi.validasi;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -38,6 +38,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -64,6 +65,7 @@ public final class DlgResepPulang extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgInputResepPulang inputresep;
 
     /** Creates new form DlgResepObat
      *@param parent
@@ -1013,13 +1015,13 @@ public final class DlgResepPulang extends javax.swing.JDialog {
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
         if(Sequel.cariRegistrasi(TNoRw.getText())>0){
-                JOptionPane.showMessageDialog(rootPane,"Data billing sudah terverifikasi, data tidak boleh dihapus.\nSilahkan hubungi bagian kasir/keuangan ..!!");
-                TCari.requestFocus();
+            JOptionPane.showMessageDialog(rootPane,"Data billing sudah terverifikasi, data tidak boleh dihapus.\nSilahkan hubungi bagian kasir/keuangan ..!!");
+            TCari.requestFocus();
         }else{
             bangsal=Sequel.cariIsi(
-                "select bangsal.kd_bangsal from bangsal inner join kamar inner join kamar_inap "+
-                "on bangsal.kd_bangsal=kamar.kd_bangsal and kamar.kd_kamar=kamar_inap.kd_kamar "+
-                "where kamar_inap.no_rawat=? and kamar_inap.stts_pulang='-' order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') desc limit 1",TNoRw.getText());
+                    "select bangsal.kd_bangsal from bangsal inner join kamar inner join kamar_inap "+
+                    "on bangsal.kd_bangsal=kamar.kd_bangsal and kamar.kd_kamar=kamar_inap.kd_kamar "+
+                    "where kamar_inap.no_rawat=? and kamar_inap.stts_pulang='-' order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') desc limit 1",TNoRw.getText());
             lokasistok=Sequel.cariIsi("select set_depo_ranap.kd_depo from set_depo_ranap where set_depo_ranap.kd_bangsal=?",Sequel.cariIsi("select kamar.kd_bangsal from kamar where kamar.kd_kamar=?",bangsal));
             if(lokasistok.equals("")){
                 if(lokasidepoutama.getDepoDefault().equals("")){
@@ -1032,35 +1034,36 @@ public final class DlgResepPulang extends javax.swing.JDialog {
                 }
             }
             akses.setkdbangsal(lokasistok);
-            DlgInputResepPulang inputresep=new DlgInputResepPulang(null,false);
-            inputresep.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(inputresep.getTable().getSelectedRow()!= -1){
-                        KdBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),1).toString());
-                        NmBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),2).toString());
-                        Satuan.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),3).toString());
-                        runBackground(() ->tampil());
+            if (inputresep == null || !inputresep.isDisplayable()) {
+                inputresep=new DlgInputResepPulang(null,false);
+                inputresep.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                inputresep.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(inputresep.getTable().getSelectedRow()!= -1){
+                            KdBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),1).toString());
+                            NmBarang.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),2).toString());
+                            Satuan.setText(inputresep.getTable().getValueAt(inputresep.getTable().getSelectedRow(),3).toString());
+                            runBackground(() ->tampil());
+                        }
+                        KdBarang.requestFocus();
+                        inputresep=null;
                     }
-                    KdBarang.requestFocus();
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            inputresep.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),"-",DTPCari1.getSelectedItem().toString(),Sequel.cariIsi("select current_time()"));
-            inputresep.tampil();
-            inputresep.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            inputresep.setLocationRelativeTo(internalFrame1);
+                });
+
+                inputresep.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                inputresep.setLocationRelativeTo(internalFrame1);
+            }
+            if (inputresep == null) return;
+            if (!inputresep.isVisible()) {
+                inputresep.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),"-",DTPCari1.getSelectedItem().toString(),Sequel.cariIsi("select current_time()"));
+                inputresep.tampil();
+            }
+
+            if (inputresep.isVisible()) {
+                inputresep.toFront();
+                return;
+            }
             inputresep.setVisible(true);
         }
     }//GEN-LAST:event_btnBarangActionPerformed

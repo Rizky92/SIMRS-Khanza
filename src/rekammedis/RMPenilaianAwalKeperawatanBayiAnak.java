@@ -15,7 +15,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -84,6 +83,7 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
     private JsonNode response;
     private FileReader myObj;
     private String TANGGALMUNDUR="yes";
+    private MasterCariImunisasi imunisasi;
 
     /** Creates new form DlgRujuk
      * @param parent
@@ -581,9 +581,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
         ImunisasiKe = new widget.ComboBox();
         BtnHapusImunisasi = new widget.Button();
         TanggalRegistrasi = new widget.TextBox();
-        jPopupMenu1 = new widget.PopupMenu();
-        MnCetakESign = new widget.MenuItem();
-        MnCetakSertisign = new widget.MenuItem();
         WindowURLSertisign = new javax.swing.JDialog();
         internalFrame9 = new widget.InternalFrame();
         jLabel47 = new widget.Label();
@@ -996,34 +993,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
         DlgRiwayatImunisasi.getContentPane().add(internalFrame4, java.awt.BorderLayout.CENTER);
 
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
-
-        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
-
-        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakESign.setText("Laporan Pengkajian Awal Keperawatan Ralan Bayi/Anak PDF E-Sign");
-        MnCetakESign.setName("MnCetakESign"); // NOI18N
-        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakESignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakESign);
-
-        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakSertisign.setText("Laporan Pengkajian Awal Keperawatan Ralan Bayi/Anak PDF Sertisign");
-        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
-        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakSertisignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakSertisign);
 
         WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowURLSertisign.setModal(true);
@@ -3177,7 +3146,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
-        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -5518,6 +5486,11 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
        if(tbObat.getSelectedRow()>-1){
+            String pilihan =(String)JOptionPane.showInputDialog(null,"Silahkan pilih cetakan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan","Laporan PDF E-Sign","Laporan PDF Sertisign"},"Laporan");
+            if(pilihan==null){
+                pilihan="";
+            }
+            if(pilihan.equals("Laporan")){
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
@@ -5629,13 +5602,7 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
                         "inner join petugas on penilaian_awal_keperawatan_ralan_bayi.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_BtnPrint1ActionPerformed
-
-    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF E-Sign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),91).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
                 WindowPhrase.setLocationRelativeTo(internalFrame1);
@@ -5643,13 +5610,7 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_MnCetakESignActionPerformed
-
-    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF Sertisign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),91).toString())){
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
@@ -5660,7 +5621,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),91).toString());
                 param.put("finger","#1A");
                 try {
                     masalahkeperawatan="";
@@ -5805,10 +5765,11 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
+            }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
-    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+    }//GEN-LAST:event_BtnPrint1ActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
@@ -5870,7 +5831,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),91).toString());
                 param.put("finger","#");
                 try {
                     masalahkeperawatan="";
@@ -6397,27 +6357,18 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
     }//GEN-LAST:event_BtnSimpanImunisasiActionPerformed
 
     private void BtnImunisasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnImunisasiActionPerformed
-        MasterCariImunisasi imunisasi=new MasterCariImunisasi(null,false);
-        imunisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (imunisasi == null || !imunisasi.isDisplayable()) {
+            imunisasi=new MasterCariImunisasi(null,false);
+            imunisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            imunisasi.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(imunisasi.getTable().getSelectedRow()!= -1){
                     KdImunisasi.setText(imunisasi.getTable().getValueAt(imunisasi.getTable().getSelectedRow(),0).toString());
                     NmImunisasi.setText(imunisasi.getTable().getValueAt(imunisasi.getTable().getSelectedRow(),1).toString());
                 }
+                    imunisasi=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         imunisasi.getTable().addKeyListener(new KeyListener() {
@@ -6432,9 +6383,18 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        imunisasi.isCek();
         imunisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         imunisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (imunisasi == null) return;
+        if (!imunisasi.isVisible()) {
+            imunisasi.isCek();
+        }
+
+        if (imunisasi.isVisible()) {
+            imunisasi.toFront();
+            return;
+        }
         imunisasi.setVisible(true);
     }//GEN-LAST:event_BtnImunisasiActionPerformed
 
@@ -6702,8 +6662,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
     private widget.ComboBox Lapor;
     private widget.editorpane LoadHTML;
     private widget.TextBox Lokasi;
-    private widget.MenuItem MnCetakESign;
-    private widget.MenuItem MnCetakSertisign;
     private widget.TextBox Nadi;
     private widget.TextBox NilaiAktifitas;
     private widget.TextBox NilaiBersuara;
@@ -6892,7 +6850,6 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
     private widget.Label jLabel96;
     private widget.Label jLabel97;
     private widget.Label jLabel99;
-    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;

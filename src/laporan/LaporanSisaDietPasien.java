@@ -9,8 +9,8 @@ import fungsi.validasi;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -26,6 +26,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -49,6 +50,8 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
     private int i=0,x=0,hewani=0,nabati=0,karbo=0,sayur=0,buah=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariBangsal bangsal;
+    private DlgCariJamDiet jamdiet;
 
     /** Creates new form DlgPemberianInfus
      * @param parent
@@ -1161,32 +1164,33 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
-        bangsal.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bangsal.getTable().getSelectedRow()!= -1){
-                    NmBangsalCari.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
-                    NmBangsalCari.requestFocus();
+        if (bangsal == null || !bangsal.isDisplayable()) {
+            bangsal=new DlgCariBangsal(null,false);
+            bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bangsal.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bangsal.getTable().getSelectedRow()!= -1){
+                        NmBangsalCari.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                        NmBangsalCari.requestFocus();
+                    }
+                    bangsal=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        bangsal.emptTeks();
-        bangsal.isCek();
-        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        bangsal.setLocationRelativeTo(internalFrame1);
+            });
+
+            bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            bangsal.setLocationRelativeTo(internalFrame1);
+        }
+        if (bangsal == null) return;
+        if (!bangsal.isVisible()) {
+            bangsal.emptTeks();
+            bangsal.isCek();
+        }
+
+        if (bangsal.isVisible()) {
+            bangsal.toFront();
+            return;
+        }
         bangsal.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
@@ -1195,33 +1199,34 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSeek2KeyPressed
 
     private void BtnJam2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJam2ActionPerformed
-        DlgCariJamDiet jamdiet=new DlgCariJamDiet(null,false);
-        jamdiet.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(jamdiet.getTable().getSelectedRow()!= -1){
-                    WaktuDiet2.setText(jamdiet.getTable().getValueAt(jamdiet.getTable().getSelectedRow(),0).toString());
-                    JamDiet2.setText(jamdiet.getTable().getValueAt(jamdiet.getTable().getSelectedRow(),1).toString());
-                    BtnJam2.requestFocus();
+        if (jamdiet == null || !jamdiet.isDisplayable()) {
+            jamdiet=new DlgCariJamDiet(null,false);
+            jamdiet.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jamdiet.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(jamdiet.getTable().getSelectedRow()!= -1){
+                        WaktuDiet2.setText(jamdiet.getTable().getValueAt(jamdiet.getTable().getSelectedRow(),0).toString());
+                        JamDiet2.setText(jamdiet.getTable().getValueAt(jamdiet.getTable().getSelectedRow(),1).toString());
+                        BtnJam2.requestFocus();
+                    }
+                    jamdiet=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        jamdiet.emptTeks();
-        jamdiet.isCek();
-        jamdiet.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        jamdiet.setLocationRelativeTo(internalFrame1);
+            });
+
+            jamdiet.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            jamdiet.setLocationRelativeTo(internalFrame1);
+        }
+        if (jamdiet == null) return;
+        if (!jamdiet.isVisible()) {
+            jamdiet.emptTeks();
+            jamdiet.isCek();
+        }
+
+        if (jamdiet.isVisible()) {
+            jamdiet.toFront();
+            return;
+        }
         jamdiet.setVisible(true);
     }//GEN-LAST:event_BtnJam2ActionPerformed
 

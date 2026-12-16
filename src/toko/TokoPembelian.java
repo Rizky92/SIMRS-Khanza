@@ -26,6 +26,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -58,6 +59,8 @@ public class TokoPembelian extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode response;
     private FileReader myObj;
+    private TokoCariSuplier suplier;
+    private DlgCariPetugas petugas;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -947,7 +950,9 @@ public class TokoPembelian extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void btnSuplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuplierActionPerformed
-        TokoCariSuplier suplier=new TokoCariSuplier(null,false);
+        if (suplier == null || !suplier.isDisplayable()) {
+            suplier=new TokoCariSuplier(null,false);
+            suplier.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         suplier.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
@@ -956,6 +961,7 @@ public class TokoPembelian extends javax.swing.JDialog {
                     nmsup.setText(suplier.getTable().getValueAt(suplier.getTable().getSelectedRow(),1).toString());
                 }
                 kdsup.requestFocus();
+                    suplier=null;
             }
         });
 
@@ -967,16 +973,26 @@ public class TokoPembelian extends javax.swing.JDialog {
                 }
             }
         });
-        suplier.emptTeks();
-        suplier.isCek();
         suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         suplier.setLocationRelativeTo(internalFrame1);
-        suplier.setAlwaysOnTop(false);
+        }
+        if (suplier == null) return;
+        if (!suplier.isVisible()) {
+            suplier.emptTeks();
+            suplier.isCek();
+        }
+
+        if (suplier.isVisible()) {
+            suplier.toFront();
+            return;
+        }
         suplier.setVisible(true);
     }//GEN-LAST:event_btnSuplierActionPerformed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         petugas.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
@@ -985,12 +1001,22 @@ public class TokoPembelian extends javax.swing.JDialog {
                     nmptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
                 }
                 kdptg.requestFocus();
+                    petugas=null;
             }
         });
-        petugas.emptTeks();
+
         petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.emptTeks();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 

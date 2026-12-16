@@ -21,8 +21,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -38,6 +38,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -58,6 +59,7 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private InventarisKoleksi inventaris;
 
     /** Creates new form DlgSpesialis
      * @param parent
@@ -597,45 +599,44 @@ public class InventarisBarangCSSD extends javax.swing.JDialog {
     }//GEN-LAST:event_no_inventarisKeyPressed
 
     private void btnInvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInvActionPerformed
-        InventarisKoleksi inventaris=new InventarisKoleksi(null,false);
-        inventaris.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(inventaris.getTable().getSelectedRow()!= -1){
-                    no_inventaris.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),0).toString());
-                    nama_barang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),1).toString()+", "+inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),2).toString());
+        if (inventaris == null || !inventaris.isDisplayable()) {
+            inventaris=new InventarisKoleksi(null,false);
+            inventaris.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            inventaris.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(inventaris.getTable().getSelectedRow()!= -1){
+                        no_inventaris.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),0).toString());
+                        nama_barang.setText(inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),1).toString()+", "+inventaris.getTable().getValueAt(inventaris.getTable().getSelectedRow(),2).toString());
+                    }
+                    inventaris=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        inventaris.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    inventaris.dispose();
+            inventaris.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        inventaris.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        inventaris.isCek();
-        inventaris.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        inventaris.setLocationRelativeTo(internalFrame1);
-        inventaris.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            inventaris.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            inventaris.setLocationRelativeTo(internalFrame1);
+        }
+        if (inventaris == null) return;
+        if (!inventaris.isVisible()) {
+            inventaris.isCek();
+        }
+
+        if (inventaris.isVisible()) {
+            inventaris.toFront();
+            return;
+        }
         inventaris.setVisible(true);
     }//GEN-LAST:event_btnInvActionPerformed
 

@@ -1962,14 +1962,12 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
         if(tbObat.getSelectedRow()>-1){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString())){
                 Map<String, Object> param = new HashMap<>();
-                param.put("nm_dokterrs",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
                 param.put("finger","#1A");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningTOLACTTE.jasper","report","::[ Formulir Skrining TOLAC ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,skrining_tolac.kd_dokter,dokter.nm_dokter,skrining_tolac.tanggal,"+
@@ -2078,14 +2076,12 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
         }else{
             if(tbObat.getSelectedRow()>-1){
                 Map<String, Object> param = new HashMap<>();
-                param.put("nm_dokterrs",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
                 param.put("finger","#");
                 if(Valid.MyReportqryPDF2("rptFormulirSkriningTOLACTTE.jasper","report","::[ Formulir Skrining TOLAC ]::",
                         "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,skrining_tolac.kd_dokter,dokter.nm_dokter,skrining_tolac.tanggal,"+

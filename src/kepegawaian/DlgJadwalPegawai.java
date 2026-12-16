@@ -20,8 +20,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -41,6 +41,7 @@ import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -65,6 +66,7 @@ public class DlgJadwalPegawai extends javax.swing.JDialog {
                    h14="",h15="",h16="",h17="",h18="",h19="",h20="",h21="",h22="",h23="",h24="",h25="",h26="",h27="",h28="",h29="",h30="",h31="" ;
     private Date date = null;
     private int i=0;
+    private DlgJamMasuk jammasuk;
 
     /** Creates new form DlgJadwal
      * @param parent
@@ -1305,46 +1307,46 @@ public class DlgJadwalPegawai extends javax.swing.JDialog {
     private void tbJadwalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbJadwalKeyPressed
         if(tabMode.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-                DlgJamMasuk jammasuk=new DlgJamMasuk(null,false);
-                jammasuk.addWindowListener(new WindowListener() {
-                    @Override
-                    public void windowOpened(WindowEvent e) {}
-                    @Override
-                    public void windowClosing(WindowEvent e) {}
-                    @Override
-                    public void windowClosed(WindowEvent e) {
-                        if(jammasuk.getTable().getSelectedRow()!= -1){
-                            if(tbJadwal.getSelectedColumn()>4){
-                                tabMode.setValueAt(jammasuk.getTable().getValueAt(jammasuk.getTable().getSelectedRow(),1).toString(),tbJadwal.getSelectedRow(),tbJadwal.getSelectedColumn());
+                if (jammasuk == null || !jammasuk.isDisplayable()) {
+                    jammasuk=new DlgJamMasuk(null,false);
+                    jammasuk.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                    jammasuk.addWindowListener(new WindowAdapter() {
+                        @Override
+                        public void windowClosed(WindowEvent e) {
+                            if(jammasuk.getTable().getSelectedRow()!= -1){
+                                if(tbJadwal.getSelectedColumn()>4){
+                                    tabMode.setValueAt(jammasuk.getTable().getValueAt(jammasuk.getTable().getSelectedRow(),1).toString(),tbJadwal.getSelectedRow(),tbJadwal.getSelectedColumn());
+                                }
+                            }
+                            tbJadwal.requestFocus();
+                            jammasuk=null;
+                        }
+                    });
+
+                    jammasuk.getTable().addKeyListener(new KeyListener() {
+                        @Override
+                        public void keyTyped(KeyEvent e) {}
+                        @Override
+                        public void keyPressed(KeyEvent e) {
+                            if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                                jammasuk.dispose();
                             }
                         }
-                        tbJadwal.requestFocus();
-                    }
-                    @Override
-                    public void windowIconified(WindowEvent e) {}
-                    @Override
-                    public void windowDeiconified(WindowEvent e) {}
-                    @Override
-                    public void windowActivated(WindowEvent e) {}
-                    @Override
-                    public void windowDeactivated(WindowEvent e) {}
-                });
+                        @Override
+                        public void keyReleased(KeyEvent e) {}
+                    });
+                    jammasuk.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight());
+                    jammasuk.setLocationRelativeTo(internalFrame1);
+                }
+                if (jammasuk == null) return;
+                if (!jammasuk.isVisible()) {
+                    jammasuk.isCek();
+                }
 
-                jammasuk.getTable().addKeyListener(new KeyListener() {
-                    @Override
-                    public void keyTyped(KeyEvent e) {}
-                    @Override
-                    public void keyPressed(KeyEvent e) {
-                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                            jammasuk.dispose();
-                        }
-                    }
-                    @Override
-                    public void keyReleased(KeyEvent e) {}
-                });
-                jammasuk.isCek();
-                jammasuk.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight());
-                jammasuk.setLocationRelativeTo(internalFrame1);
+                if (jammasuk.isVisible()) {
+                    jammasuk.toFront();
+                    return;
+                }
                 jammasuk.setVisible(true);
             }else if(evt.getKeyCode()==KeyEvent.VK_DELETE){
                 tabMode.setValueAt("",tbJadwal.getSelectedRow(),tbJadwal.getSelectedColumn());

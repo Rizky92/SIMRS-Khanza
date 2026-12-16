@@ -10,8 +10,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,6 +21,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -49,6 +50,7 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariDataKonversi datakonversi;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -1119,12 +1121,10 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             y=0;
                         }
                         if(y>0){
-                            DlgCariDataKonversi datakonversi=new DlgCariDataKonversi(null,false);
-                            datakonversi.addWindowListener(new WindowListener() {
-                                @Override
-                                public void windowOpened(WindowEvent e) {}
-                                @Override
-                                public void windowClosing(WindowEvent e) {}
+                            if (datakonversi == null || !datakonversi.isDisplayable()) {
+                                datakonversi=new DlgCariDataKonversi(null,false);
+                                datakonversi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                                datakonversi.addWindowListener(new WindowAdapter() {
                                 @Override
                                 public void windowClosed(WindowEvent e) {
                                     if(datakonversi.getTable().getSelectedRow()!= -1){
@@ -1144,15 +1144,8 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                         }
                                     }
                                     tbDokter.requestFocus();
+                                        datakonversi=null;
                                 }
-                                @Override
-                                public void windowIconified(WindowEvent e) {}
-                                @Override
-                                public void windowDeiconified(WindowEvent e) {}
-                                @Override
-                                public void windowActivated(WindowEvent e) {}
-                                @Override
-                                public void windowDeactivated(WindowEvent e) {}
                             });
 
                             datakonversi.getTable().addKeyListener(new KeyListener() {
@@ -1167,11 +1160,19 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                 @Override
                                 public void keyReleased(KeyEvent e) {}
                             });
-                            datakonversi.setSatuanKecil(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
-                            datakonversi.isCek();
                             datakonversi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight());
                             datakonversi.setLocationRelativeTo(internalFrame1);
+                            }
+                            if (!datakonversi.isVisible()) {
+                                datakonversi.setSatuanKecil(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
+                                datakonversi.isCek();
+                            }
+
+                            if (datakonversi.isVisible()) {
+                                datakonversi.toFront();
+                            }else{
                             datakonversi.setVisible(true);
+                            }
                         }else{
                             JOptionPane.showMessageDialog(null,"Silahkan masukkan jumlah pembelian terelebih dahulu..!!");
                         }

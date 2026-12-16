@@ -9,8 +9,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -25,6 +25,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -44,6 +45,10 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
     private String status="",carabayar="",depo="",jenis="",bar="",tanggal="",order="order by databarang.nama_brng",pilihan="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariCaraBayar penjab;
+    private DlgCariBangsal asalstok;
+    private DlgBarang barang;
+    private DlgCariJenis jenisobat;
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -695,12 +700,10 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
 
     private void btnpenjabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnpenjabActionPerformed
         akses.setform("DlgCariPenjualan");
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(penjab.getTable().getSelectedRow()!= -1){
@@ -708,15 +711,12 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                     nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
                 }
                 kdpenjab.requestFocus();
+                    penjab=null;
             }
             @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
         });
 
         penjab.getTable().addKeyListener(new KeyListener() {
@@ -731,21 +731,27 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        penjab.isCek();
         penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_btnpenjabActionPerformed
 
     private void btndepoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btndepoActionPerformed
         akses.setform("DlgCariPenjualan");
-        DlgCariBangsal asalstok=new DlgCariBangsal(null,false);
-        asalstok.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (asalstok == null || !asalstok.isDisplayable()) {
+            asalstok=new DlgCariBangsal(null,false);
+            asalstok.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            asalstok.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(asalstok.getTable().getSelectedRow()!= -1){
@@ -753,15 +759,8 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                     nmdepo.setText(asalstok.getTable().getValueAt(asalstok.getTable().getSelectedRow(),1).toString());
                 }
                 kddepo.requestFocus();
+                    asalstok=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         asalstok.getTable().addKeyListener(new KeyListener() {
@@ -776,10 +775,18 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        asalstok.isCek();
         asalstok.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         asalstok.setLocationRelativeTo(internalFrame1);
-        asalstok.setAlwaysOnTop(false);
+        }
+        if (asalstok == null) return;
+        if (!asalstok.isVisible()) {
+            asalstok.isCek();
+        }
+
+        if (asalstok.isVisible()) {
+            asalstok.toFront();
+            return;
+        }
         asalstok.setVisible(true);
     }//GEN-LAST:event_btndepoActionPerformed
 
@@ -793,12 +800,10 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
         akses.setform("DlgCariPenjualan");
-        DlgBarang barang=new DlgBarang(null,false);
-        barang.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (barang == null || !barang.isDisplayable()) {
+            barang=new DlgBarang(null,false);
+            barang.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            barang.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akses.getform().equals("DlgCariPenjualan")){
@@ -808,15 +813,8 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                     }
                     kdbar.requestFocus();
                 }
+                    barang=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         barang.getTable().addKeyListener(new KeyListener() {
@@ -833,44 +831,50 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        barang.emptTeks();
-        barang.isCek();
         barang.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         barang.setLocationRelativeTo(internalFrame1);
-        barang.setAlwaysOnTop(false);
+        }
+        if (barang == null) return;
+        if (!barang.isVisible()) {
+            barang.emptTeks();
+            barang.isCek();
+        }
+
+        if (barang.isVisible()) {
+            barang.toFront();
+            return;
+        }
         barang.setVisible(true);
     }//GEN-LAST:event_btnBarangActionPerformed
 
     private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSatuanActionPerformed
-        DlgCariJenis jenis = new DlgCariJenis(null, false);
-        jenis.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-
+        if (jenisobat == null || !jenisobat.isDisplayable()) {
+            jenisobat=new DlgCariJenis(null, false);
+            jenisobat.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            jenisobat.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
-                if (jenis.getTable().getSelectedRow() != -1) {
-                    kdjenis.setText(jenis.getTable().getValueAt(jenis.getTable().getSelectedRow(), 0).toString());
-                    nmjenis.setText(jenis.getTable().getValueAt(jenis.getTable().getSelectedRow(), 1).toString());
+                    if (jenisobat.getTable().getSelectedRow() != -1) {
+                        kdjenis.setText(jenisobat.getTable().getValueAt(jenisobat.getTable().getSelectedRow(), 0).toString());
+                        nmjenis.setText(jenisobat.getTable().getValueAt(jenisobat.getTable().getSelectedRow(), 1).toString());
                 }
+                    jenisobat=null;
+                }
+            });
+
+            jenisobat.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            jenisobat.setLocationRelativeTo(internalFrame1);
+        }
+        if (jenisobat == null) return;
+        if (!jenisobat.isVisible()) {
+            jenisobat.isCek();
             }
 
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        jenis.isCek();
-        jenis.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
-        jenis.setLocationRelativeTo(internalFrame1);
-        jenis.setAlwaysOnTop(false);
-        jenis.setVisible(true);
+        if (jenisobat.isVisible()) {
+            jenisobat.toFront();
+            return;
+        }
+        jenisobat.setVisible(true);
     }//GEN-LAST:event_btnSatuanActionPerformed
 
     private void nmjenisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_nmjenisKeyPressed

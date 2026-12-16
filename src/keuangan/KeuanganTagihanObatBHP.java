@@ -15,7 +15,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -53,6 +52,7 @@ public final class KeuanganTagihanObatBHP extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private InventoryCariSuplier suplier;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -794,12 +794,10 @@ public final class KeuanganTagihanObatBHP extends javax.swing.JDialog {
     }//GEN-LAST:event_kdsupKeyPressed
 
     private void BtnSuplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSuplierActionPerformed
-        InventoryCariSuplier suplier=new InventoryCariSuplier(null,false);
-        suplier.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (suplier == null || !suplier.isDisplayable()) {
+            suplier=new InventoryCariSuplier(null,false);
+            suplier.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            suplier.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(suplier.getTable().getSelectedRow()!= -1){
@@ -808,15 +806,12 @@ public final class KeuanganTagihanObatBHP extends javax.swing.JDialog {
                     runBackground(() ->tampil());
                 }
                 kdsup.requestFocus();
+                    suplier=null;
             }
             @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {suplier.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
+                public void windowActivated(WindowEvent e) {
+                    suplier.emptTeks();
+                }
         });
 
         suplier.getTable().addKeyListener(new KeyListener() {
@@ -831,10 +826,18 @@ public final class KeuanganTagihanObatBHP extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        suplier.isCek();
         suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         suplier.setLocationRelativeTo(internalFrame1);
-        suplier.setAlwaysOnTop(false);
+        }
+        if (suplier == null) return;
+        if (!suplier.isVisible()) {
+            suplier.isCek();
+        }
+
+        if (suplier.isVisible()) {
+            suplier.toFront();
+            return;
+        }
         suplier.setVisible(true);
     }//GEN-LAST:event_BtnSuplierActionPerformed
 

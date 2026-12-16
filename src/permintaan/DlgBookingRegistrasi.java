@@ -63,6 +63,11 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private DlgCariDokter dokter;
+    private DlgCariDokterSMC dokter2;
+    private DlgCariPoli poli;
+    private DlgCariPoli2 poli2;
     private final String URUTNOREG = koneksiDB.URUTNOREG();
     private final boolean BOOKINGLANGSUNGREGISTRASI = koneksiDB.BOOKINGLANGSUNGREGISTRASI(),
                           JADWALDOKTERDIREGISTRASI = koneksiDB.JADWALDOKTERDIREGISTRASI().equals("aktif");
@@ -1483,67 +1488,105 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
         if (JADWALDOKTERDIREGISTRASI) {
             if (akses.getadmin()) {
-                DlgCariDokter dokter = new DlgCariDokter(null, false);
-                dokter.addWindowListener(new WindowAdapter() {
-                    @Override
-                    public void windowClosed(WindowEvent e) {
-                        if (dokter.getTable().getSelectedRow() != -1) {
-                            KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                            NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
-                            isNomer();
+                if (dokter == null || !dokter.isDisplayable()) {
+                    dokter=new DlgCariDokter(null,false);
+                    dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                    dokter.addWindowListener(new WindowAdapter() {
+                        @Override
+                        public void windowClosed(WindowEvent e) {
+                            if(dokter.getTable().getSelectedRow()!= -1){
+                                KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                                NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                                isNomer();
+                            }
+                            dokter=null;
                         }
-                    }
-                });
-                dokter.isCek();
-                dokter.TCari.requestFocus();
-                dokter.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
-                dokter.setLocationRelativeTo(internalFrame1);
+                    });
+
+                    dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                    dokter.setLocationRelativeTo(internalFrame1);
+                }
+                if (dokter == null) return;
+                if (!dokter.isVisible()) {
+                    dokter.isCek();
+                    dokter.TCari.requestFocus();
+                }
+
+                if (dokter.isVisible()) {
+                    dokter.toFront();
+                    return;
+                }
                 dokter.setVisible(true);
             } else {
                 if (KdPoli.getText().isBlank()) {
                     JOptionPane.showMessageDialog(rootPane, "Pilih poliklinik dahulu..!!");
                 } else {
-                    DlgCariDokterSMC dokter = new DlgCariDokterSMC(null, false);
-                    dokter.setJadwal(Valid.getTglSmc(TanggalPeriksa), KdPoli.getText());
-                    dokter.addWindowListener(new WindowAdapter() {
-                        @Override
-                        public void windowClosed(WindowEvent e) {
-                            if (dokter.getTable().getSelectedRow() != -1) {
-                                KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                                NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
-                                JamPraktek.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 6).toString());
-                                Kuota.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 7).toString());
-                                isNomer();
+                    if (dokter2 == null || !dokter2.isDisplayable()) {
+                        dokter2=new DlgCariDokterSMC(null,false);
+                        dokter2.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        dokter2.addWindowListener(new WindowAdapter() {
+                            @Override
+                            public void windowClosed(WindowEvent e) {
+                                if(dokter2.getTable().getSelectedRow()!= -1){
+                                    KdDokter.setText(dokter2.getTable().getValueAt(dokter2.getTable().getSelectedRow(), 0).toString());
+                                    NmDokter.setText(dokter2.getTable().getValueAt(dokter2.getTable().getSelectedRow(), 1).toString());
+                                    JamPraktek.setText(dokter2.getTable().getValueAt(dokter2.getTable().getSelectedRow(), 6).toString());
+                                    Kuota.setText(dokter2.getTable().getValueAt(dokter2.getTable().getSelectedRow(), 7).toString());
+                                    isNomer();
+                                }
+                                dokter2=null;
                             }
-                        }
-                    });
-                    dokter.isCek();
-                    dokter.TCari.requestFocus();
-                    dokter.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
-                    dokter.setLocationRelativeTo(internalFrame1);
-                    dokter.tampil();
-                    dokter.setVisible(true);
+                        });
+
+                        dokter2.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        dokter2.setLocationRelativeTo(internalFrame1);
+                    }
+                    if (dokter2 == null) return;
+                    if (!dokter2.isVisible()) {
+                        dokter2.isCek();
+                        dokter2.setJadwal(Valid.getTglSmc(TanggalPeriksa), KdPoli.getText());
+                        dokter2.TCari.requestFocus();
+                        dokter2.tampil();
+                    }
+
+                    if (dokter2.isVisible()) {
+                        dokter2.toFront();
+                        return;
+                    }
+                    dokter2.setVisible(true);
                 }
             }
         } else {
-            DlgCariDokter dokter = new DlgCariDokter(null, false);
+            if (dokter == null || !dokter.isDisplayable()) {
+                dokter=new DlgCariDokter(null,false);
+                dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 dokter.addWindowListener(new WindowAdapter() {
                     @Override
                     public void windowClosed(WindowEvent e) {
-                        if (dokter.getTable().getSelectedRow() != -1) {
-                            KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 0).toString());
-                            NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(), 1).toString());
+                        if(dokter.getTable().getSelectedRow()!= -1){
+                            KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                            NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                             isNomer();
                         }
+                        dokter=null;
                     }
                 });
+
+                dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                dokter.setLocationRelativeTo(internalFrame1);
+            }
+            if (dokter == null) return;
+            if (!dokter.isVisible()) {
                 dokter.isCek();
                 dokter.TCari.requestFocus();
-                dokter.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
-                dokter.setLocationRelativeTo(internalFrame1);
-                dokter.setVisible(true);
-        }
+            }
 
+            if (dokter.isVisible()) {
+                dokter.toFront();
+                return;
+            }
+            dokter.setVisible(true);
+        }
     }//GEN-LAST:event_BtnDokterActionPerformed
 
     private void BtnDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnDokterKeyPressed
@@ -1681,12 +1724,71 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
     private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPoliActionPerformed
         if(JADWALDOKTERDIREGISTRASI){
             if(akses.getkode().equals("Admin Utama")){
-                DlgCariPoli poli=new DlgCariPoli(null,false);
-                poli.addWindowListener(new WindowListener() {
-                    @Override
-                    public void windowOpened(WindowEvent e) {}
-                    @Override
-                    public void windowClosing(WindowEvent e) {}
+                if (poli == null || !poli.isDisplayable()) {
+                    poli=new DlgCariPoli(null,false);
+                    poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                    poli.addWindowListener(new WindowAdapter() {
+                        @Override
+                        public void windowClosed(WindowEvent e) {
+                            if(poli.getTable().getSelectedRow()!= -1){
+                                KdPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
+                                NmPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                                isNomer();
+                            }
+                            poli=null;
+                        }
+                    });
+
+                    poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                    poli.setLocationRelativeTo(internalFrame1);
+                }
+                if (poli == null) return;
+                if (!poli.isVisible()) {
+                    poli.isCek();
+                }
+
+                if (poli.isVisible()) {
+                    poli.toFront();
+                    return;
+                }
+                poli.setVisible(true);
+            }else{
+                if (poli2 == null || !poli2.isDisplayable()) {
+                    poli2=new DlgCariPoli2(null,false);
+                    poli2.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                    poli2.addWindowListener(new WindowAdapter() {
+                        @Override
+                        public void windowClosed(WindowEvent e) {
+                            if(poli2.getTable().getSelectedRow()!= -1){
+                                KdPoli.setText(poli2.getTable().getValueAt(poli2.getTable().getSelectedRow(),0).toString());
+                                NmPoli.setText(poli2.getTable().getValueAt(poli2.getTable().getSelectedRow(),1).toString());
+                                isNomer();
+                            }
+                            poli2=null;
+                        }
+                    });
+
+                    poli2.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                    poli2.setLocationRelativeTo(internalFrame1);
+                }
+                if (poli2 == null) return;
+                if (!poli2.isVisible()) {
+                    poli2.isCek();
+                    poli2.SetHari(TanggalPeriksa.getDate());
+                    poli2.tampil3();
+                }
+
+                if (poli2.isVisible()) {
+                    poli2.toFront();
+                    return;
+                }
+                poli2.setVisible(true);
+            }
+        }else{
+            if (poli == null || !poli.isDisplayable()) {
+                poli=new DlgCariPoli(null,false);
+                poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                poli.addWindowListener(new WindowAdapter() {
                     @Override
                     public void windowClosed(WindowEvent e) {
                         if(poli.getTable().getSelectedRow()!= -1){
@@ -1694,78 +1796,22 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
                             NmPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
                             isNomer();
                         }
+                        poli=null;
                     }
-                    @Override
-                    public void windowIconified(WindowEvent e) {}
-                    @Override
-                    public void windowDeiconified(WindowEvent e) {}
-                    @Override
-                    public void windowActivated(WindowEvent e) {}
-                    @Override
-                    public void windowDeactivated(WindowEvent e) {}
                 });
-                poli.isCek();
+
                 poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 poli.setLocationRelativeTo(internalFrame1);
-                poli.setVisible(true);
-            }else{
-                DlgCariPoli2 poli2=new DlgCariPoli2(null,false);
-                poli2.addWindowListener(new WindowListener() {
-                    @Override
-                    public void windowOpened(WindowEvent e) {}
-                    @Override
-                    public void windowClosing(WindowEvent e) {}
-                    @Override
-                    public void windowClosed(WindowEvent e) {
-                        if(poli2.getTable().getSelectedRow()!= -1){
-                            KdPoli.setText(poli2.getTable().getValueAt(poli2.getTable().getSelectedRow(),0).toString());
-                            NmPoli.setText(poli2.getTable().getValueAt(poli2.getTable().getSelectedRow(),1).toString());
-                            isNomer();
-                        }
-                    }
-                    @Override
-                    public void windowIconified(WindowEvent e) {}
-                    @Override
-                    public void windowDeiconified(WindowEvent e) {}
-                    @Override
-                    public void windowActivated(WindowEvent e) {}
-                    @Override
-                    public void windowDeactivated(WindowEvent e) {}
-                });
-                poli2.isCek();
-                poli2.SetHari(TanggalPeriksa.getDate());
-                poli2.tampil3();
-                poli2.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                poli2.setLocationRelativeTo(internalFrame1);
-                poli2.setVisible(true);
             }
-        }else{
-            DlgCariPoli poli=new DlgCariPoli(null,false);
-            poli.addWindowListener(new WindowListener() {
-                @Override
-                public void windowOpened(WindowEvent e) {}
-                @Override
-                public void windowClosing(WindowEvent e) {}
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if(poli.getTable().getSelectedRow()!= -1){
-                        KdPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
-                        NmPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
-                        isNomer();
-                    }
-                }
-                @Override
-                public void windowIconified(WindowEvent e) {}
-                @Override
-                public void windowDeiconified(WindowEvent e) {}
-                @Override
-                public void windowActivated(WindowEvent e) {}
-                @Override
-                public void windowDeactivated(WindowEvent e) {}
-            });
-            poli.isCek();
-            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            poli.setLocationRelativeTo(internalFrame1);
+            if (poli == null) return;
+            if (!poli.isVisible()) {
+                poli.isCek();
+            }
+
+            if (poli.isVisible()) {
+                poli.toFront();
+                return;
+            }
             poli.setVisible(true);
         }
     }//GEN-LAST:event_BtnPoliActionPerformed

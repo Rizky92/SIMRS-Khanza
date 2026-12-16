@@ -28,11 +28,19 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -50,14 +58,6 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPetugas;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.net.URI;
-import java.net.URL;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
-import java.util.Base64;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -473,9 +473,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         TanggalRegistrasi = new widget.TextBox();
-        jPopupMenu1 = new widget.PopupMenu();
-        MnCetakESign = new widget.MenuItem();
-        MnCetakSertisign = new widget.MenuItem();
         WindowURLSertisign = new javax.swing.JDialog();
         internalFrame9 = new widget.InternalFrame();
         jLabel43 = new widget.Label();
@@ -542,8 +539,8 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         BMI = new widget.TextBox();
         jLabel27 = new widget.Label();
         jLabel36 = new widget.Label();
-        jLabel37 = new widget.Label();
         Alergi = new widget.TextBox();
+        jLabel37 = new widget.Label();
         jLabel50 = new widget.Label();
         jLabel52 = new widget.Label();
         Informasi = new widget.ComboBox();
@@ -628,8 +625,8 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         jLabel90 = new widget.Label();
         RiwayatPerawatan = new widget.ComboBox();
         KetRiwayatPerawatan = new widget.TextBox();
-        jLabel91 = new widget.Label();
         KebiasaanSikatGigi = new widget.ComboBox();
+        jLabel91 = new widget.Label();
         jLabel98 = new widget.Label();
         KebiasaanLain = new widget.ComboBox();
         KetKebiasaanLain = new widget.TextBox();
@@ -669,6 +666,11 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         BtnCariRencana = new widget.Button();
         BtnAllRencana = new widget.Button();
         BtnTambahRencana = new widget.Button();
+        jLabel28 = new widget.Label();
+        jLabel29 = new widget.Label();
+        jLabel31 = new widget.Label();
+        jLabel32 = new widget.Label();
+        jLabel33 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -701,34 +703,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         LoadHTML.setName("LoadHTML"); // NOI18N
 
         TanggalRegistrasi.setName("TanggalRegistrasi"); // NOI18N
-
-        jPopupMenu1.setName("jPopupMenu1"); // NOI18N
-
-        MnCetakESign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakESign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakESign.setText("Laporan Pengkajian Awal Keperawatan Gigi PDF E-Sign");
-        MnCetakESign.setName("MnCetakESign"); // NOI18N
-        MnCetakESign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakESignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakESign);
-
-        MnCetakSertisign.setBackground(new java.awt.Color(255, 255, 254));
-        MnCetakSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCetakSertisign.setForeground(new java.awt.Color(50, 50, 50));
-        MnCetakSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCetakSertisign.setText("Laporan Pengkajian Awal Keperawatan Gigi PDF Sertisign");
-        MnCetakSertisign.setName("MnCetakSertisign"); // NOI18N
-        MnCetakSertisign.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCetakSertisignActionPerformed(evt);
-            }
-        });
-        jPopupMenu1.add(MnCetakSertisign);
 
         WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowURLSertisign.setModal(true);
@@ -1276,11 +1250,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         FormInput.add(jLabel36);
         jLabel36.setBounds(592, 40, 130, 23);
 
-        jLabel37.setText("Riwayat Alergi :");
-        jLabel37.setName("jLabel37"); // NOI18N
-        FormInput.add(jLabel37);
-        jLabel37.setBounds(0, 250, 147, 23);
-
         Alergi.setFocusTraversalPolicyProvider(true);
         Alergi.setName("Alergi"); // NOI18N
         Alergi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1289,7 +1258,13 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alergi);
-        Alergi.setBounds(151, 250, 250, 23);
+        Alergi.setBounds(126, 250, 275, 23);
+
+        jLabel37.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel37.setText("Riwayat Alergi");
+        jLabel37.setName("jLabel37"); // NOI18N
+        FormInput.add(jLabel37);
+        jLabel37.setBounds(44, 250, 147, 23);
 
         jLabel50.setText("Prothesa :");
         jLabel50.setName("jLabel50"); // NOI18N
@@ -1333,12 +1308,13 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         scrollPane1.setViewportView(KeluhanUtama);
 
         FormInput.add(scrollPane1);
-        scrollPane1.setBounds(151, 190, 250, 52);
+        scrollPane1.setBounds(129, 190, 272, 52);
 
-        jLabel30.setText("Keluhan Utama :");
+        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel30.setText("Keluhan Utama");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(0, 190, 147, 20);
+        jLabel30.setBounds(44, 190, 90, 23);
 
         AlatBantu.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         AlatBantu.setName("AlatBantu"); // NOI18N
@@ -1348,7 +1324,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }
         });
         FormInput.add(AlatBantu);
-        AlatBantu.setBounds(124, 330, 90, 23);
+        AlatBantu.setBounds(106, 330, 90, 23);
 
         KetBantu.setFocusTraversalPolicyProvider(true);
         KetBantu.setName("KetBantu"); // NOI18N
@@ -1358,7 +1334,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KetBantu);
-        KetBantu.setBounds(218, 330, 220, 23);
+        KetBantu.setBounds(200, 330, 238, 23);
 
         jLabel54.setText("a. Hubungan pasien dengan anggota keluarga :");
         jLabel54.setName("jLabel54"); // NOI18N
@@ -1385,10 +1361,11 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         FormInput.add(KetProthesa);
         KetProthesa.setBounds(634, 330, 220, 23);
 
-        jLabel55.setText("Alat Bantu :");
+        jLabel55.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel55.setText("Alat Bantu");
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
-        jLabel55.setBounds(0, 330, 120, 23);
+        jLabel55.setBounds(44, 330, 70, 23);
 
         StatusPsiko.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tenang", "Takut", "Cemas", "Depresi", "Lain-lain" }));
         StatusPsiko.setName("StatusPsiko"); // NOI18N
@@ -1686,7 +1663,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         KetDokter.setBounds(774, 790, 80, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-11-2026 14:58:01" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "14-12-2026 11:48:54" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1709,10 +1686,11 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         FormInput.add(jLabel94);
         jLabel94.setBounds(10, 170, 180, 23);
 
-        jLabel51.setText("Cacat Fisik :");
+        jLabel51.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel51.setText("Cacat Fisik");
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
-        jLabel51.setBounds(0, 360, 120, 23);
+        jLabel51.setBounds(44, 360, 70, 23);
 
         CacatFisik.setEditable(false);
         CacatFisik.setFocusTraversalPolicyProvider(true);
@@ -1723,7 +1701,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }
         });
         FormInput.add(CacatFisik);
-        CacatFisik.setBounds(124, 360, 314, 23);
+        CacatFisik.setBounds(109, 360, 329, 23);
 
         jLabel56.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel56.setText("IV. FUNGSIONAL");
@@ -1939,11 +1917,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         FormInput.add(KetRiwayatPerawatan);
         KetRiwayatPerawatan.setBounds(663, 220, 191, 23);
 
-        jLabel91.setText("Kebiasaan Sikat Gigi :");
-        jLabel91.setName("jLabel91"); // NOI18N
-        FormInput.add(jLabel91);
-        jLabel91.setBounds(0, 280, 147, 23);
-
         KebiasaanSikatGigi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1x", "2x", "3x", "Mandi", "Setelah Makan", "Sebelum Tidur" }));
         KebiasaanSikatGigi.setName("KebiasaanSikatGigi"); // NOI18N
         KebiasaanSikatGigi.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1952,7 +1925,13 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }
         });
         FormInput.add(KebiasaanSikatGigi);
-        KebiasaanSikatGigi.setBounds(151, 280, 130, 23);
+        KebiasaanSikatGigi.setBounds(154, 280, 130, 23);
+
+        jLabel91.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel91.setText("Kebiasaan Sikat Gigi");
+        jLabel91.setName("jLabel91"); // NOI18N
+        FormInput.add(jLabel91);
+        jLabel91.setBounds(44, 280, 147, 23);
 
         jLabel98.setText("Kebiasaan Lain :");
         jLabel98.setName("jLabel98"); // NOI18N
@@ -2306,6 +2285,31 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         FormInput.add(BtnTambahRencana);
         BtnTambahRencana.setBounds(806, 1060, 28, 23);
 
+        jLabel28.setText(":");
+        jLabel28.setName("jLabel28"); // NOI18N
+        FormInput.add(jLabel28);
+        jLabel28.setBounds(0, 190, 125, 23);
+
+        jLabel29.setText(":");
+        jLabel29.setName("jLabel29"); // NOI18N
+        FormInput.add(jLabel29);
+        jLabel29.setBounds(0, 250, 122, 23);
+
+        jLabel31.setText(":");
+        jLabel31.setName("jLabel31"); // NOI18N
+        FormInput.add(jLabel31);
+        jLabel31.setBounds(0, 280, 150, 23);
+
+        jLabel32.setText(":");
+        jLabel32.setName("jLabel32"); // NOI18N
+        FormInput.add(jLabel32);
+        jLabel32.setBounds(0, 330, 102, 23);
+
+        jLabel33.setText(":");
+        jLabel33.setName("jLabel33"); // NOI18N
+        FormInput.add(jLabel33);
+        jLabel33.setBounds(0, 360, 105, 23);
+
         scrollInput.setViewportView(FormInput);
 
         internalFrame2.add(scrollInput, java.awt.BorderLayout.CENTER);
@@ -2321,7 +2325,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
-        tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -2347,7 +2350,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-11-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "14-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -2360,7 +2363,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "22-11-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "14-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
@@ -4364,6 +4367,11 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
        if(tbObat.getSelectedRow()>-1){
+            String pilihan =(String)JOptionPane.showInputDialog(null,"Silahkan pilih cetakan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan","Laporan PDF E-Sign","Laporan PDF Sertisign"},"Laporan");
+            if(pilihan==null){
+                pilihan="";
+            }
+            if(pilihan.equals("Laporan")){
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
@@ -4446,13 +4454,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                         "inner join petugas on penilaian_awal_keperawatan_gigi.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_BtnPrint1ActionPerformed
-
-    private void MnCetakESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakESignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF E-Sign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),63).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
                 WindowPhrase.setLocationRelativeTo(internalFrame1);
@@ -4460,13 +4462,7 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
-        }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
-        }
-    }//GEN-LAST:event_MnCetakESignActionPerformed
-
-    private void MnCetakSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSertisignActionPerformed
-       if(tbObat.getSelectedRow()>-1){
+            }else if(pilihan.equals("Laporan PDF Sertisign")){
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),63).toString())){
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
@@ -4477,7 +4473,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),63).toString());
                 param.put("finger","#1A");
                 try {
                     masalahkeperawatan="";
@@ -4593,10 +4588,11 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
             }else{
                 JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
             }
+            }
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
-    }//GEN-LAST:event_MnCetakSertisignActionPerformed
+    }//GEN-LAST:event_BtnPrint1ActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");
@@ -4658,7 +4654,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-                finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),63).toString());
                 param.put("finger","#");
                 try {
                     masalahkeperawatan="";
@@ -5068,8 +5063,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
     private widget.editorpane LoadHTML;
     private widget.TextBox Lokasi;
     private widget.ComboBox MSA;
-    private widget.MenuItem MnCetakESign;
-    private widget.MenuItem MnCetakSertisign;
     private widget.ComboBox Mukosa;
     private widget.TextBox Nadi;
     private widget.TextBox NmPetugas;
@@ -5141,7 +5134,12 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
     private widget.Label jLabel25;
     private widget.Label jLabel26;
     private widget.Label jLabel27;
+    private widget.Label jLabel28;
+    private widget.Label jLabel29;
     private widget.Label jLabel30;
+    private widget.Label jLabel31;
+    private widget.Label jLabel32;
+    private widget.Label jLabel33;
     private widget.Label jLabel34;
     private widget.Label jLabel36;
     private widget.Label jLabel37;
@@ -5193,7 +5191,6 @@ public final class RMPenilaianAwalKeperawatanGigi extends javax.swing.JDialog {
     private widget.Label jLabel97;
     private widget.Label jLabel98;
     private widget.Label jLabel99;
-    private widget.PopupMenu jPopupMenu1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator2;

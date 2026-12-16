@@ -12,8 +12,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -26,6 +26,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -56,6 +57,8 @@ public class InventarisHibah extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode response;
     private FileReader myObj;
+    private InventarisAsalHibah asalhibah;
+    private DlgCariPetugas petugas;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -725,12 +728,10 @@ public class InventarisHibah extends javax.swing.JDialog {
     }//GEN-LAST:event_TglBeliKeyPressed
 
     private void btnSuplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuplierActionPerformed
-        InventarisAsalHibah asalhibah=new InventarisAsalHibah(null,false);
-        asalhibah.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (asalhibah == null || !asalhibah.isDisplayable()) {
+            asalhibah=new InventarisAsalHibah(null,false);
+            asalhibah.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            asalhibah.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(asalhibah.getTable().getSelectedRow()!= -1){
@@ -738,15 +739,8 @@ public class InventarisHibah extends javax.swing.JDialog {
                     nmsup.setText(asalhibah.getTable().getValueAt(asalhibah.getTable().getSelectedRow(),1).toString());
                 }
                 kdsup.requestFocus();
+                    asalhibah=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         asalhibah.getTable().addKeyListener(new KeyListener() {
@@ -761,21 +755,27 @@ public class InventarisHibah extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        asalhibah.emptTeks();
-        asalhibah.isCek();
         asalhibah.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         asalhibah.setLocationRelativeTo(internalFrame1);
-        asalhibah.setAlwaysOnTop(false);
+        }
+        if (asalhibah == null) return;
+        if (!asalhibah.isVisible()) {
+            asalhibah.emptTeks();
+            asalhibah.isCek();
+        }
+
+        if (asalhibah.isVisible()) {
+            asalhibah.toFront();
+            return;
+        }
         asalhibah.setVisible(true);
     }//GEN-LAST:event_btnSuplierActionPerformed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(petugas.getTable().getSelectedRow()!= -1){
@@ -783,21 +783,23 @@ public class InventarisHibah extends javax.swing.JDialog {
                     nmptg.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
                 }
                 kdptg.requestFocus();
+                    petugas=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        petugas.emptTeks();
-        petugas.isCek();
+
         petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         petugas.setLocationRelativeTo(internalFrame1);
-        petugas.setAlwaysOnTop(false);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.emptTeks();
+            petugas.isCek();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 

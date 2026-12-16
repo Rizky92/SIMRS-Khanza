@@ -45,14 +45,6 @@ import kepegawaian.DlgCariDokter;
  */
 public final class ApotekBPJSPermintaanIterResep extends javax.swing.JDialog {
     private Timer timerJam;
-
-    @Override
-    public void dispose() {
-        if (timerJam != null) {
-            timerJam.stop();
-        }
-        super.dispose();
-    }
     private final DefaultTableModel tabModeobat,tabModeObatRacikan,tabModeDetailObatRacikan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -1001,6 +993,14 @@ public final class ApotekBPJSPermintaanIterResep extends javax.swing.JDialog {
         // Timer
         timerJam = new javax.swing.Timer(1000, taskPerformer);
         timerJam.start();
+    }
+
+    @Override
+    public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
+        super.dispose();
     }
 
     @Override

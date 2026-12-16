@@ -22,14 +22,15 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -56,6 +57,7 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
     private JsonNode response;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private BPJSCekReferensiKabupaten kabupaten;
 
     /** Creates new form DlgKamar
      * @param parent
@@ -277,12 +279,10 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnPropinsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPropinsiActionPerformed
-        BPJSCekReferensiKabupaten kabupaten=new BPJSCekReferensiKabupaten(null,false);
-        kabupaten.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (kabupaten == null || !kabupaten.isDisplayable()) {
+            kabupaten=new BPJSCekReferensiKabupaten(null,false);
+            kabupaten.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kabupaten.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(kabupaten.getTable().getSelectedRow()!= -1){
@@ -290,15 +290,8 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
                     NmKab.setText(kabupaten.getTable().getValueAt(kabupaten.getTable().getSelectedRow(),2).toString());
                     KdKab.requestFocus();
                 }
+                    kabupaten=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         kabupaten.getTable().addKeyListener(new KeyListener() {
@@ -315,6 +308,13 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
         });
         kabupaten.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         kabupaten.setLocationRelativeTo(internalFrame1);
+        }
+        if (kabupaten == null) return;
+
+        if (kabupaten.isVisible()) {
+            kabupaten.toFront();
+            return;
+        }
         kabupaten.setVisible(true);
     }//GEN-LAST:event_BtnPropinsiActionPerformed
 

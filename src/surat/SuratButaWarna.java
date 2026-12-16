@@ -1281,6 +1281,8 @@ public final class SuratButaWarna extends javax.swing.JDialog {
     private void MnCetakSuratButaWarnaESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratButaWarnaESignActionPerformed
         if(TPasien.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else if(tbObat.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }else{
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
@@ -1295,6 +1297,8 @@ public final class SuratButaWarna extends javax.swing.JDialog {
     private void MnCetakSuratButaWarnaSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratButaWarnaSertisignActionPerformed
         if(TPasien.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else if(tbObat.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }else{
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString())){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1414,6 +1418,8 @@ public final class SuratButaWarna extends javax.swing.JDialog {
         }else{
             if(TPasien.getText().trim().equals("")){
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            }else if(tbObat.getSelectedRow()==-1){
+                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 Map<String, Object> param = new HashMap<>();

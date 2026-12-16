@@ -25,6 +25,8 @@ import bridging.INACBGPerawatanCorona;
 import bridging.InhealthDataSJP;
 import bridging.PCareDataPendaftaran;
 import bridging.SisruteRujukanKeluar;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.WarnaTableKasirRalan;
 import fungsi.akses;
@@ -43,19 +45,27 @@ import inventory.DlgPeresepanDokter;
 import inventory.DlgPiutang;
 import inventory.DlgResepObat;
 import java.awt.Cursor;
+import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.Window;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -85,6 +95,15 @@ import keuangan.Jurnal;
 import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDiagnosaPenyakit;
+import org.apache.hc.client5.http.classic.methods.HttpPost;
+import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.HttpEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.http.io.entity.StringEntity;
 import permintaan.DlgBookingOperasi;
 import permintaan.DlgPermintaanKonsultasiMedik;
 import permintaan.DlgPermintaanKonsultasiPerawat;
@@ -304,6 +323,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private final DefaultTableModel tabModekasir,tabModekasir2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
+    private String json="",templatetandatangan="";
+    private ObjectMapper mapper= new ObjectMapper();
+    private JsonNode root;
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement psotomatis,psotomatis2,pskasir,pscaripiutang;
     private ResultSet rskasir;
@@ -320,6 +342,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private boolean sukses=false,ceksukses=false;
     private Jurnal jur=new Jurnal();
     private double ttljmdokter=0,ttljmperawat=0,ttlkso=0,ttljasasarana=0,ttlbhp=0,ttlmenejemen=0,ttlpendapatan=0;
+    private DlgCariDokter dokter;
+    private DlgCariPoli poli;
+    private DlgCariCaraBayar penjab;
     private final boolean ANTRIANPOLIPERPINTU = koneksiDB.ANTRIANPOLIPERPINTU();
     private String perJenisAsuransi = "";
 
@@ -331,6 +356,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         initComponents();
         initKasirRalan();
         initFotoPasienSmc();
+        initComponentsSmc();
 
         this.setLocation(8,1);
         setSize(885,674);
@@ -649,7 +675,11 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnSuratKewaspadaanKesehatan = new widget.MenuItem();
         MnCetakSuratBebasTBC = new widget.MenuItem();
         MnCetakSuratSehat = new widget.MenuItem();
+        MnCetakSuratSehatESign = new widget.MenuItem();
+        MnCetakSuratSehatSertisign = new widget.MenuItem();
         MnCetakSuratSehat1 = new widget.MenuItem();
+        MnCetakSuratSehat1ESign = new widget.MenuItem();
+        MnCetakSuratSehat1Sertisign = new widget.MenuItem();
         MnCetakSuratSehat2 = new widget.MenuItem();
         MnCetakBebasNarkoba = new widget.MenuItem();
         MnCetakSuratSakit = new widget.MenuItem();
@@ -698,12 +728,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnSudah = new widget.MenuItem();
         MnBelum = new widget.MenuItem();
         MnBatal = new widget.MenuItem();
-        MnRujukInternalSMC = new widget.MenuItem();
         MnDirujuk = new widget.MenuItem();
         MnDIrawat = new widget.MenuItem();
         MnMeninggal = new widget.MenuItem();
         MnPulangPaksa = new widget.MenuItem();
-        MnPeriksaPenunjangSMC = new widget.MenuItem();
         jMenu7 = new widget.Menu();
         MnStatusBaru = new widget.MenuItem();
         MnStatusLama = new widget.MenuItem();
@@ -724,11 +752,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnUrutRegAsc1 = new widget.MenuItem();
         MnUrutRMDesc = new widget.MenuItem();
         MnUrutRMAsc = new widget.MenuItem();
-        MnTampilkan = new widget.Menu();
-        MnTampilkanJenisBayar = new widget.Menu();
-        ppTampilkanSeleksiBPJS = new widget.MenuItem();
-        ppTampilkanSeleksiPribadi = new widget.MenuItem();
-        ppTampilkanSeleksiAsuransi = new widget.MenuItem();
         ppTampilkanSeleksi = new widget.MenuItem();
         ppTampilkanBelumDiagnosa = new widget.MenuItem();
         MnGanti = new widget.Menu();
@@ -3316,6 +3339,38 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         });
         MnSuratSurat.add(MnCetakSuratSehat);
 
+        MnCetakSuratSehatESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSuratSehatESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSuratSehatESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSuratSehatESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSuratSehatESign.setText("Surat Keterangan Sehat 1 PDF E-Sign");
+        MnCetakSuratSehatESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnCetakSuratSehatESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnCetakSuratSehatESign.setName("MnCetakSuratSehatESign"); // NOI18N
+        MnCetakSuratSehatESign.setPreferredSize(new java.awt.Dimension(250, 26));
+        MnCetakSuratSehatESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSuratSehatESignActionPerformed(evt);
+            }
+        });
+        MnSuratSurat.add(MnCetakSuratSehatESign);
+
+        MnCetakSuratSehatSertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSuratSehatSertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSuratSehatSertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSuratSehatSertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSuratSehatSertisign.setText("Surat Keterangan Sehat 1 PDF Sertisign");
+        MnCetakSuratSehatSertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnCetakSuratSehatSertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnCetakSuratSehatSertisign.setName("MnCetakSuratSehatSertisign"); // NOI18N
+        MnCetakSuratSehatSertisign.setPreferredSize(new java.awt.Dimension(255, 26));
+        MnCetakSuratSehatSertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSuratSehatSertisignActionPerformed(evt);
+            }
+        });
+        MnSuratSurat.add(MnCetakSuratSehatSertisign);
+
         MnCetakSuratSehat1.setBackground(new java.awt.Color(255, 255, 254));
         MnCetakSuratSehat1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnCetakSuratSehat1.setForeground(new java.awt.Color(50, 50, 50));
@@ -3331,6 +3386,38 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }
         });
         MnSuratSurat.add(MnCetakSuratSehat1);
+
+        MnCetakSuratSehat1ESign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSuratSehat1ESign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSuratSehat1ESign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSuratSehat1ESign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSuratSehat1ESign.setText("Surat Keterangan Sehat 2 PDF E-Sign");
+        MnCetakSuratSehat1ESign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnCetakSuratSehat1ESign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnCetakSuratSehat1ESign.setName("MnCetakSuratSehat1ESign"); // NOI18N
+        MnCetakSuratSehat1ESign.setPreferredSize(new java.awt.Dimension(250, 26));
+        MnCetakSuratSehat1ESign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSuratSehat1ESignActionPerformed(evt);
+            }
+        });
+        MnSuratSurat.add(MnCetakSuratSehat1ESign);
+
+        MnCetakSuratSehat1Sertisign.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakSuratSehat1Sertisign.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakSuratSehat1Sertisign.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakSuratSehat1Sertisign.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakSuratSehat1Sertisign.setText("Surat Keterangan Sehat 2 PDF Sertisign");
+        MnCetakSuratSehat1Sertisign.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnCetakSuratSehat1Sertisign.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnCetakSuratSehat1Sertisign.setName("MnCetakSuratSehat1Sertisign"); // NOI18N
+        MnCetakSuratSehat1Sertisign.setPreferredSize(new java.awt.Dimension(255, 26));
+        MnCetakSuratSehat1Sertisign.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakSuratSehat1SertisignActionPerformed(evt);
+            }
+        });
+        MnSuratSurat.add(MnCetakSuratSehat1Sertisign);
 
         MnCetakSuratSehat2.setBackground(new java.awt.Color(255, 255, 254));
         MnCetakSuratSehat2.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -4073,22 +4160,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         });
         MnStatus.add(MnBatal);
 
-        MnRujukInternalSMC.setBackground(new java.awt.Color(255, 255, 254));
-        MnRujukInternalSMC.setForeground(new java.awt.Color(50, 50, 50));
-        MnRujukInternalSMC.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnRujukInternalSMC.setText("Rujuk Internal");
-        MnRujukInternalSMC.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnRujukInternalSMC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        MnRujukInternalSMC.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        MnRujukInternalSMC.setName("MnRujukInternalSMC"); // NOI18N
-        MnRujukInternalSMC.setPreferredSize(new java.awt.Dimension(180, 26));
-        MnRujukInternalSMC.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnRujukInternalSMCActionPerformed(evt);
-            }
-        });
-        MnStatus.add(MnRujukInternalSMC);
-
         MnDirujuk.setBackground(new java.awt.Color(255, 255, 254));
         MnDirujuk.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnDirujuk.setForeground(new java.awt.Color(50, 50, 50));
@@ -4152,22 +4223,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }
         });
         MnStatus.add(MnPulangPaksa);
-
-        MnPeriksaPenunjangSMC.setBackground(new java.awt.Color(255, 255, 254));
-        MnPeriksaPenunjangSMC.setForeground(new java.awt.Color(50, 50, 50));
-        MnPeriksaPenunjangSMC.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnPeriksaPenunjangSMC.setText("Pemeriksaan Penunjang");
-        MnPeriksaPenunjangSMC.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnPeriksaPenunjangSMC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        MnPeriksaPenunjangSMC.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        MnPeriksaPenunjangSMC.setName("MnPeriksaPenunjangSMC"); // NOI18N
-        MnPeriksaPenunjangSMC.setPreferredSize(new java.awt.Dimension(180, 26));
-        MnPeriksaPenunjangSMC.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnPeriksaPenunjangSMCActionPerformed(evt);
-            }
-        });
-        MnStatus.add(MnPeriksaPenunjangSMC);
 
         jMenu7.setBackground(new java.awt.Color(255, 255, 254));
         jMenu7.setForeground(new java.awt.Color(50, 50, 50));
@@ -4483,60 +4538,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
 
         jPopupMenu1.add(MnUrut);
 
-        MnTampilkan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnTampilkan.setText("Tampilkan");
-        MnTampilkan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnTampilkan.setName("MnTampilkan"); // NOI18N
-        MnTampilkan.setPreferredSize(new java.awt.Dimension(200, 26));
-
-        MnTampilkanJenisBayar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnTampilkanJenisBayar.setText("Per Jenis Jaminan");
-        MnTampilkanJenisBayar.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnTampilkanJenisBayar.setName("MnTampilkanJenisBayar"); // NOI18N
-        MnTampilkanJenisBayar.setPreferredSize(new java.awt.Dimension(200, 26));
-
-        ppTampilkanSeleksiBPJS.setBackground(new java.awt.Color(255, 255, 254));
-        ppTampilkanSeleksiBPJS.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        ppTampilkanSeleksiBPJS.setForeground(new java.awt.Color(50, 50, 50));
-        ppTampilkanSeleksiBPJS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        ppTampilkanSeleksiBPJS.setText("BPJS Kesehatan");
-        ppTampilkanSeleksiBPJS.setName("ppTampilkanSeleksiBPJS"); // NOI18N
-        ppTampilkanSeleksiBPJS.setPreferredSize(new java.awt.Dimension(200, 26));
-        ppTampilkanSeleksiBPJS.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ppTampilkanSeleksiBPJSActionPerformed(evt);
-            }
-        });
-        MnTampilkanJenisBayar.add(ppTampilkanSeleksiBPJS);
-
-        ppTampilkanSeleksiPribadi.setBackground(new java.awt.Color(255, 255, 254));
-        ppTampilkanSeleksiPribadi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        ppTampilkanSeleksiPribadi.setForeground(new java.awt.Color(50, 50, 50));
-        ppTampilkanSeleksiPribadi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        ppTampilkanSeleksiPribadi.setText("Pribadi/Umum");
-        ppTampilkanSeleksiPribadi.setName("ppTampilkanSeleksiPribadi"); // NOI18N
-        ppTampilkanSeleksiPribadi.setPreferredSize(new java.awt.Dimension(200, 26));
-        ppTampilkanSeleksiPribadi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ppTampilkanSeleksiPribadiActionPerformed(evt);
-            }
-        });
-        MnTampilkanJenisBayar.add(ppTampilkanSeleksiPribadi);
-
-        ppTampilkanSeleksiAsuransi.setBackground(new java.awt.Color(255, 255, 254));
-        ppTampilkanSeleksiAsuransi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        ppTampilkanSeleksiAsuransi.setForeground(new java.awt.Color(50, 50, 50));
-        ppTampilkanSeleksiAsuransi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        ppTampilkanSeleksiAsuransi.setText("Asuransi/COB BPJS");
-        ppTampilkanSeleksiAsuransi.setName("ppTampilkanSeleksiAsuransi"); // NOI18N
-        ppTampilkanSeleksiAsuransi.setPreferredSize(new java.awt.Dimension(200, 26));
-        ppTampilkanSeleksiAsuransi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ppTampilkanSeleksiAsuransiActionPerformed(evt);
-            }
-        });
-        MnTampilkanJenisBayar.add(ppTampilkanSeleksiAsuransi);
-
         ppTampilkanSeleksi.setBackground(new java.awt.Color(255, 255, 254));
         ppTampilkanSeleksi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         ppTampilkanSeleksi.setForeground(new java.awt.Color(50, 50, 50));
@@ -4551,9 +4552,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 ppTampilkanSeleksiActionPerformed(evt);
             }
         });
-        MnTampilkanJenisBayar.add(ppTampilkanSeleksi);
-
-        MnTampilkan.add(MnTampilkanJenisBayar);
+        jPopupMenu1.add(ppTampilkanSeleksi);
 
         ppTampilkanBelumDiagnosa.setBackground(new java.awt.Color(255, 255, 254));
         ppTampilkanBelumDiagnosa.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -4569,9 +4568,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 ppTampilkanBelumDiagnosaBtnPrintActionPerformed(evt);
             }
         });
-        MnTampilkan.add(ppTampilkanBelumDiagnosa);
-
-        jPopupMenu1.add(MnTampilkan);
+        jPopupMenu1.add(ppTampilkanBelumDiagnosa);
 
         MnGanti.setBackground(new java.awt.Color(255, 255, 254));
         MnGanti.setForeground(new java.awt.Color(50, 50, 50));
@@ -7756,63 +7753,64 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_tbKasirRalanKeyPressed
 
     private void BtnSeek3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek3ActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    CrPtg.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                    TabRawatMouseClicked(null);
-                    CrPtg.requestFocus();
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        CrPtg.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        TabRawatMouseClicked(null);
+                        CrPtg.requestFocus();
+                    }
+                    dokter=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_BtnSeek3ActionPerformed
 
     private void BtnSeek4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek4ActionPerformed
-       DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(poli.getTable().getSelectedRow()!= -1){
-                    CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
-                    CrPoli.requestFocus();
-                    TabRawatMouseClicked(null);
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new DlgCariPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(poli.getTable().getSelectedRow()!= -1){
+                        CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                        CrPoli.requestFocus();
+                        TabRawatMouseClicked(null);
+                    }
+                    poli=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        poli.isCek();
-        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        poli.setLocationRelativeTo(internalFrame1);
-        poli.setVisible(true);
+            });
+
+            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (!poli.isVisible()) {
+            poli.isCek();
+        }
+
+        if (poli.isVisible()) {
+            poli.toFront();
+        }else{
+            poli.setVisible(true);
+        }
     }//GEN-LAST:event_BtnSeek4ActionPerformed
 
     private void MnPemberianObatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPemberianObatActionPerformed
@@ -8192,33 +8190,34 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_kddokterKeyPressed
 
     private void btnCariDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariDokterActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                    TDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                    kddokter.requestFocus();
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        kddokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        TDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        kddokter.requestFocus();
+                    }
+                    dokter=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.emptTeks();
-        dokter.isCek();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.emptTeks();
+            dokter.isCek();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_btnCariDokterActionPerformed
 
@@ -8487,32 +8486,33 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_kdpoliKeyPressed
 
     private void btnCariPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariPoliActionPerformed
-        DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(poli.getTable().getSelectedRow()!= -1){
-                    kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
-                    nmpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
-                    kdpoli.requestFocus();
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new DlgCariPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(poli.getTable().getSelectedRow()!= -1){
+                        kdpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
+                        nmpoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                        kdpoli.requestFocus();
+                    }
+                    poli=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        poli.isCek();
-        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        poli.setLocationRelativeTo(internalFrame1);
+            });
+
+            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (poli == null) return;
+        if (!poli.isVisible()) {
+            poli.isCek();
+        }
+
+        if (poli.isVisible()) {
+            poli.toFront();
+            return;
+        }
         poli.setVisible(true);
     }//GEN-LAST:event_btnCariPoliActionPerformed
 
@@ -8678,46 +8678,46 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_kdpenjabKeyPressed
 
     private void btnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBayarActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
-                    nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
-                    kdpenjab.requestFocus();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        kdpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString());
+                        nmpenjab.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),2).toString());
+                        kdpenjab.requestFocus();
+                    }
+                    penjab=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
                         penjab.dispose();
                     }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.emptTeks();
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.emptTeks();
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_btnBayarActionPerformed
 
@@ -9193,16 +9193,15 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 riwayat.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                 riwayat.setLocationRelativeTo(internalFrame1);
             }
-            if (riwayat == null) return;
             if (!riwayat.isVisible()) {
                 riwayat.setNoRm(TNoRMCari.getText(),TPasienCari.getText());
             }
 
             if (riwayat.isVisible()) {
                 riwayat.toFront();
-                return;
+            }else{
+                riwayat.setVisible(true);
             }
-            riwayat.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_ppRiwayatBtnPrintActionPerformed
@@ -10395,46 +10394,46 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_ppBerkasDigital1BtnPrintActionPerformed
 
     private void ppTampilkanSeleksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppTampilkanSeleksiActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
         perJenisAsuransi = "";
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(penjab.getTable().getSelectedRow()!= -1){
-                    caripenjab=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString();
-                    tampilkasirSmc();
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(penjab.getTable().getSelectedRow()!= -1){
+                        caripenjab=penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),1).toString();
+                        tampilkasirSmc();
+                    }
+                    penjab=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        penjab.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    penjab.dispose();
+            penjab.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        penjab.emptTeks();
-        penjab.isCek();
-        penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        penjab.setLocationRelativeTo(internalFrame1);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            penjab.setLocationRelativeTo(internalFrame1);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.emptTeks();
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_ppTampilkanSeleksiActionPerformed
 
@@ -11173,6 +11172,93 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnCetakSuratSehatActionPerformed
 
+    private void MnCetakSuratSehatESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSehatESignActionPerformed
+        if(TPasienCari.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(tbKasirRalan.getSelectedRow()!= -1){
+                if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                    templatetandatangan="MnCetakSuratSehat";
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+                }
+            }
+        }
+    }//GEN-LAST:event_MnCetakSuratSehatESignActionPerformed
+
+    private void MnCetakSuratSehatSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSehatSertisignActionPerformed
+        if(TPasienCari.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(tbKasirRalan.getSelectedRow()!= -1){
+                if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("finger","#1A");
+                    if(Valid.MyReportqryPDF2("rptSuratSehatTTE.jasper","report","::[ Surat Keterangan Sehat ]::",
+                        "select reg_periksa.no_rawat,dokter.nm_dokter,pasien.tgl_lahir,pasien.jk,DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y')as tgl_registrasi,"+
+                        " pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,pasien.pekerjaan,pasien.alamat "+
+                        " from reg_periksa inner join pasien inner join dokter "+
+                        " on reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_dokter=dokter.kd_dokter  "+
+                        "where pasien.no_rkm_medis='"+TNoRMCari.getText()+"' ",param)){
+                        File f = new File("./report/rptSuratSehatTTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                    this.setCursor(Cursor.getDefaultCursor());
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+                }
+            }
+        }
+    }//GEN-LAST:event_MnCetakSuratSehatSertisignActionPerformed
+
     private void MnCetakSuratSehat1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSehat1ActionPerformed
         if(TPasienCari.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
@@ -11198,6 +11284,310 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_MnCetakSuratSehat1ActionPerformed
+
+    private void MnCetakSuratSehat1ESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSehat1ESignActionPerformed
+        if(TPasienCari.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(tbKasirRalan.getSelectedRow()!= -1){
+                if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                    templatetandatangan="MnCetakSuratSehat1";
+                    WindowPhrase.setAlwaysOnTop(true);
+                    WindowPhrase.setLocationRelativeTo(internalFrame1);
+                    WindowPhrase.setVisible(true);
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+                }
+            }
+        }
+    }//GEN-LAST:event_MnCetakSuratSehat1ESignActionPerformed
+
+    private void MnCetakSuratSehat1SertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratSehat1SertisignActionPerformed
+        if(TPasienCari.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else{
+            if(tbKasirRalan.getSelectedRow()!= -1){
+                if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    Map<String, Object> param = new HashMap<>();
+                    param.put("namars",akses.getnamars());
+                    param.put("alamatrs",akses.getalamatrs());
+                    param.put("kotars",akses.getkabupatenrs());
+                    param.put("propinsirs",akses.getpropinsirs());
+                    param.put("kontakrs",akses.getkontakrs());
+                    param.put("emailrs",akses.getemailrs());
+                    param.put("norawat",TNoRw.getText());
+                    param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                    param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                    param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("finger","#1A");
+                    if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){
+                        File f = new File("./report/rptSuratSehat2TTE.pdf");
+                        try {
+                            HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
+                            post.addHeader("apikey",koneksiDB.APIKEYSERTISIGN());
+                            post.addHeader("Accept","application/json");
+                            MultipartEntityBuilder entityBuilder = MultipartEntityBuilder.create()
+                                .addBinaryBody("document", f, ContentType.APPLICATION_PDF, f.getName())
+                                .addTextBody("signer",Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?", akses.getkode()))
+                                .addTextBody("keyword","#1A")
+                                .addTextBody("qrValue","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+"\nID "+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\n"+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()))
+                                .addTextBody("w", "40")
+                                .addTextBody("h", "40");
+                            HttpEntity entity = entityBuilder.build();
+                            post.setEntity(entity);
+                            System.out.println("URL Kirim File : "+koneksiDB.URLAPISERTISIGN());
+                            try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                if (response.getCode() == 200) {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Respon Kirim File : " + json);
+                                    root = mapper.readTree(json);
+                                    System.out.println("Id File : " +root.path("data").path("transaction_id").asText());
+                                    System.out.println("URL Callback File : "+koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    URLSertisign.setText(koneksiDB.URLDOKUMENSERTISIGN()+"/"+root.path("data").path("transaction_id").asText()+".pdf");
+                                    WindowURLSertisign.setAlwaysOnTop(true);
+                                    WindowURLSertisign.setLocationRelativeTo(internalFrame1);
+                                    WindowURLSertisign.setVisible(true);
+                                } else {
+                                    json=EntityUtils.toString(response.getEntity());
+                                    System.out.println("Notifikasi : " + json);
+                                    JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal, kode : "+response.getCode()+"\n"+json);
+                                }
+                            } catch (Exception a) {
+                                System.out.println("Notifikasi : " + a);
+                                JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+a);
+                            }
+                        } catch (Exception e) {
+                            System.out.println("Notifikasi : " + e);
+                            JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
+                        }
+                    }
+                    this.setCursor(Cursor.getDefaultCursor());
+                }else{
+                    JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
+                }
+            }
+        }
+    }//GEN-LAST:event_MnCetakSuratSehat1SertisignActionPerformed
+
+    private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
+        URLSertisign.setText("");
+        WindowURLSertisign.dispose();
+    }//GEN-LAST:event_BtnCloseUrlActionPerformed
+
+    private void BtnBukaURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBukaURLActionPerformed
+        try {
+            Desktop.getDesktop().browse(new URI(URLSertisign.getText()));
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnBukaURLActionPerformed
+
+    private void BtnDownloadFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf");
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadFileActionPerformed
+
+    private void BtnDownloadBukaFileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDownloadBukaFileActionPerformed
+        try {
+            URL url = new URL(URLSertisign.getText());
+            try (ReadableByteChannel readableByteChannel = Channels.newChannel(url.openStream()); FileOutputStream fileOutputStream = new FileOutputStream("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf")) {
+                fileOutputStream.getChannel().transferFrom(readableByteChannel, 0, Long.MAX_VALUE);
+            }
+            System.out.println("Download Selesai : " + "DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf");
+            Desktop.getDesktop().browse(new File("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf").toURI());
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(rootPane,"File belum tersedia, silahkan tunggu & ulangi beberapa saat lagi..!!");
+            System.out.println("Notifikasi : " + e);
+        }
+    }//GEN-LAST:event_BtnDownloadBukaFileActionPerformed
+
+    private void BtnClosePhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClosePhraseActionPerformed
+        Phrase.setText("");
+        WindowPhrase.dispose();
+    }//GEN-LAST:event_BtnClosePhraseActionPerformed
+
+    private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(Phrase.getText().equals("")){
+            Valid.textKosong(Phrase,"Phrase");
+        }else{
+            if(templatetandatangan.equals("MnCetakSuratSehat")){
+                if(TPasienCari.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                }else{
+                    if(tbKasirRalan.getSelectedRow()!= -1){
+                        if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("finger","#");
+                            if(Valid.MyReportqryPDF2("rptSuratSehatTTE.jasper","report","::[ Surat Keterangan Sehat ]::",
+                                "select reg_periksa.no_rawat,dokter.nm_dokter,pasien.tgl_lahir,pasien.jk,DATE_FORMAT(reg_periksa.tgl_registrasi,'%d-%m-%Y')as tgl_registrasi,"+
+                                " pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,pasien.pekerjaan,pasien.alamat "+
+                                " from reg_periksa inner join pasien inner join dokter "+
+                                " on reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_dokter=dokter.kd_dokter  "+
+                                "where pasien.no_rkm_medis='"+TNoRMCari.getText()+"' ",param)){
+                                File f = new File("./report/rptSuratSehatTTE.pdf");
+                                try {
+                                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                    post.setHeader("Content-Type", "application/json");
+                                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                    json="{" +
+                                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                             "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                             "\"tampilan\":\"visible\"," +
+                                             "\"image\":\"false\"," +
+                                             "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+" ID "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString()+" Tanggal "+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()))+"," +
+                                             "\"width\":\"55\"," +
+                                             "\"height\":\"55\"," +
+                                             "\"tag_koordinat\":\"#\"" +
+                                          "}";
+
+                                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                    post.setEntity(new StringEntity(json));
+                                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                        System.out.println("Response Status : " + response.getCode());
+                                        json=EntityUtils.toString(response.getEntity());
+                                        root = mapper.readTree(json);
+                                        if (response.getCode() == 200) {
+                                            try (FileOutputStream fos = new FileOutputStream(new File("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                fos.write(fileBytes);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                Desktop.getDesktop().browse(new File("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                            } catch (Exception e) {
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                System.out.println("Notif : " +e);
+                                            }
+                                        } else {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                        }
+                                    } catch (IOException a) {
+                                        System.out.println("Notifikasi : " + a);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,""+a);
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : " + e);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+e);
+                                }
+                            }
+                            this.setCursor(Cursor.getDefaultCursor());
+                        }
+                    }
+                }
+            }else if(templatetandatangan.equals("MnCetakSuratSehat1")){
+                if(TPasienCari.getText().trim().equals("")){
+                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+                }else{
+                    if(tbKasirRalan.getSelectedRow()!= -1){
+                        if(akses.getkode().equals(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString())){
+                            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                            Map<String, Object> param = new HashMap<>();
+                            param.put("namars",akses.getnamars());
+                            param.put("alamatrs",akses.getalamatrs());
+                            param.put("kotars",akses.getkabupatenrs());
+                            param.put("propinsirs",akses.getpropinsirs());
+                            param.put("kontakrs",akses.getkontakrs());
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("norawat",TNoRw.getText());
+                            param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                            param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                            param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("finger","#");
+                            if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){
+                                File f = new File("./report/rptSuratSehat2TTE.pdf");
+                                try {
+                                    HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
+                                    post.setHeader("Content-Type", "application/json");
+                                    post.addHeader("username", koneksiDB.USERNAMEAPIESIGN());
+                                    post.addHeader("password", koneksiDB.PASSAPIESIGN());
+                                    post.addHeader("url", koneksiDB.URLAPIESIGN());
+
+                                    byte[] fileContent = Files.readAllBytes(f.toPath());
+
+                                    json="{" +
+                                             "\"file\":\""+Base64.getEncoder().encodeToString(fileContent)+"\"," +
+                                             "\"nik\":\""+Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode())+"\"," +
+                                             "\"passphrase\":"+mapper.writeValueAsString(Phrase.getText())+"," +
+                                             "\"tampilan\":\"visible\"," +
+                                             "\"image\":\"false\"," +
+                                             "\"linkQR\":"+mapper.writeValueAsString("Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+" dan ditandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+" ID "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString()+" Tanggal "+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()))+"," +
+                                             "\"width\":\"55\"," +
+                                             "\"height\":\"55\"," +
+                                             "\"tag_koordinat\":\"#\"" +
+                                          "}";
+
+                                    System.out.println("URL Akses file :"+koneksiDB.URLAKSESFILEESIGN());
+                                    post.setEntity(new StringEntity(json));
+                                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
+                                        System.out.println("Response Status : " + response.getCode());
+                                        json=EntityUtils.toString(response.getEntity());
+                                        root = mapper.readTree(json);
+                                        if (response.getCode() == 200) {
+                                            try (FileOutputStream fos = new FileOutputStream(new File("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf"))) {
+                                                byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
+                                                fos.write(fileBytes);
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                                Desktop.getDesktop().browse(new File("DlgKasirRalan"+TNoRwCari.getText().trim().replaceAll("/","")+".pdf").toURI());
+                                            } catch (Exception e) {
+                                                WindowPhrase.dispose();
+                                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                                System.out.println("Notif : " +e);
+                                            }
+                                        } else {
+                                            WindowPhrase.dispose();
+                                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                        }
+                                    } catch (IOException a) {
+                                        System.out.println("Notifikasi : " + a);
+                                        WindowPhrase.dispose();
+                                        JOptionPane.showMessageDialog(null,""+a);
+                                    }
+                                } catch (Exception e) {
+                                    System.out.println("Notifikasi : " + e);
+                                    WindowPhrase.dispose();
+                                    JOptionPane.showMessageDialog(null,""+e);
+                                }
+                            }
+                            this.setCursor(Cursor.getDefaultCursor());
+                        }
+                    }
+                }
+            }
+            Phrase.setText("");
+            json="";
+            root=null;
+        }
+    }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
     private void MnCetakBebasNarkobaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakBebasNarkobaActionPerformed
         if(TPasienCari.getText().trim().equals("")){
@@ -11358,32 +11748,33 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluar4ActionPerformed
 
     private void BtnSeek5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek5ActionPerformed
-        DlgCariDokter dokter=new DlgCariDokter(null,false);
-        dokter.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(dokter.getTable().getSelectedRow()!= -1){
-                    CrDokter3.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                    CrDokter3.requestFocus();
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(dokter.getTable().getSelectedRow()!= -1){
+                        CrDokter3.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        CrDokter3.requestFocus();
+                    }
+                    dokter=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        dokter.isCek();
-        dokter.TCari.requestFocus();
-        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        dokter.setLocationRelativeTo(internalFrame1);
+            });
+
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
+        }
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.isCek();
+            dokter.TCari.requestFocus();
+        }
+
+        if (dokter.isVisible()) {
+            dokter.toFront();
+            return;
+        }
         dokter.setVisible(true);
     }//GEN-LAST:event_BtnSeek5ActionPerformed
 
@@ -14825,28 +15216,28 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnSkorBromagePascaAnestesiActionPerformed
 
-    private void ppTampilkanSeleksiBPJSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppTampilkanSeleksiBPJSActionPerformed
+    private void ppTampilkanSeleksiBPJSActionPerformed(java.awt.event.ActionEvent evt) {
         filter="yes";
         caripenjab = "BPJ";
         perJenisAsuransi = "";
         tampilkasirSmc();
-    }//GEN-LAST:event_ppTampilkanSeleksiBPJSActionPerformed
+    }
 
-    private void ppTampilkanSeleksiAsuransiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppTampilkanSeleksiAsuransiActionPerformed
+    private void ppTampilkanSeleksiAsuransiActionPerformed(java.awt.event.ActionEvent evt) {
         filter = "yes";
         caripenjab = "";
         perJenisAsuransi = " and reg_periksa.kd_pj not in ('BPJ', 'A09') ";
         tampilkasirSmc();
-    }//GEN-LAST:event_ppTampilkanSeleksiAsuransiActionPerformed
+    }
 
-    private void ppTampilkanSeleksiPribadiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppTampilkanSeleksiPribadiActionPerformed
+    private void ppTampilkanSeleksiPribadiActionPerformed(java.awt.event.ActionEvent evt) {
         filter="yes";
         caripenjab = "A09";
         perJenisAsuransi = "";
         tampilkasirSmc();
-    }//GEN-LAST:event_ppTampilkanSeleksiPribadiActionPerformed
+    }
 
-    private void MnRujukInternalSMCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukInternalSMCActionPerformed
+    private void MnRujukInternalSMCActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabModekasir.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
@@ -14879,9 +15270,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             }
         }
-    }//GEN-LAST:event_MnRujukInternalSMCActionPerformed
+    }
 
-    private void MnPeriksaPenunjangSMCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPeriksaPenunjangSMCActionPerformed
+    private void MnPeriksaPenunjangSMCActionPerformed(java.awt.event.ActionEvent evt) {
         if (0 == tabModekasir.getRowCount()) {
             JOptionPane.showMessageDialog(null, "Maaf, table masih kosong..!!");
         } else if (0 > tbKasirRalan.getSelectedRow()) {
@@ -14900,7 +15291,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 }
             }
         }
-    }//GEN-LAST:event_MnPeriksaPenunjangSMCActionPerformed
+    }
 
     private void MnPenilaianPreInduksiActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabModekasir.getRowCount()==0){
@@ -17235,7 +17626,11 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem MnCetakSuratSakitPihak2;
     private widget.MenuItem MnCetakSuratSehat;
     private widget.MenuItem MnCetakSuratSehat1;
+    private widget.MenuItem MnCetakSuratSehat1ESign;
+    private widget.MenuItem MnCetakSuratSehat1Sertisign;
     private widget.MenuItem MnCetakSuratSehat2;
+    private widget.MenuItem MnCetakSuratSehatESign;
+    private widget.MenuItem MnCetakSuratSehatSertisign;
     private widget.MenuItem MnCheckListKriteriaMasukHCU;
     private widget.MenuItem MnCheckListKriteriaMasukICU;
     private widget.MenuItem MnChecklistPreOperasi;
@@ -17388,7 +17783,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem MnPeriksaLabMB2;
     private widget.MenuItem MnPeriksaLabPA;
     private widget.MenuItem MnPeriksaLabPA2;
-    private widget.MenuItem MnPeriksaPenunjangSMC;
     private widget.MenuItem MnPeriksaRadiologi;
     private widget.MenuItem MnPeriksaRadiologi1;
     private widget.Menu MnPermintaan;
@@ -17435,7 +17829,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem MnRiwayatPerawatanICareNoKartu;
     private widget.MenuItem MnRiwayatPerawatanICareNoKartu1;
     private widget.MenuItem MnRujuk;
-    private widget.MenuItem MnRujukInternalSMC;
     private widget.MenuItem MnRujukSisrute;
     private widget.Menu MnRujukan;
     private widget.MenuItem MnSEP;
@@ -17454,8 +17847,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem MnSuratKewaspadaanKesehatan;
     private widget.MenuItem MnSuratKontrol;
     private widget.Menu MnSuratSurat;
-    private widget.Menu MnTampilkan;
-    private widget.Menu MnTampilkanJenisBayar;
     private widget.MenuItem MnTeridentifikasiTB;
     private widget.MenuItem MnTimeOutSebelumInsisi;
     private widget.Menu MnTindakan;
@@ -17595,9 +17986,6 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem ppSuratPRI;
     private widget.MenuItem ppTampilkanBelumDiagnosa;
     private widget.MenuItem ppTampilkanSeleksi;
-    private widget.MenuItem ppTampilkanSeleksiAsuransi;
-    private widget.MenuItem ppTampilkanSeleksiBPJS;
-    private widget.MenuItem ppTampilkanSeleksiPribadi;
     private widget.Table tbKasirRalan;
     private widget.Table tbKasirRalan2;
     // End of variables declaration//GEN-END:variables
@@ -17616,9 +18004,18 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                                   MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnProfilRingkasRawatJalan,MnHasilPemeriksaanUSGTestis,MnHasilPemeriksaanUSGKepala,
                                   MnHasilPemeriksaanUSGMammae,MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnPenilaianAwalMedisRalanGigi,MnLaporanMESO;
     private widget.Menu MnHasilUSG,MnHasilEndoskopi,MnRMSkrining,MnEdukasi,MnRehabMedik,MnRMSkriningRisikoKanker,MnRMSkriningKesehatanGigiMulut,MnSuratPersetujuan,MnSkriningInstrumen,MnSkriningParu,MnCatatanObservasi;
+    private javax.swing.JDialog WindowURLSertisign, WindowPhrase;
+    private widget.InternalFrame internalFrame9, internalFrame10;
+    private widget.Label jLabel43, jLabel44, jLabel45, jLabel46;
+    private widget.panelisi panelisi5, panelisi6;
+    private widget.Button BtnCloseUrl, BtnBukaURL, BtnDownloadFile, BtnDownloadBukaFile, BtnClosePhrase, BtnSimpanTandaTangan;
+    private widget.TextBox URLSertisign;
+    private widget.PasswordBox Phrase;
 
     private widget.MenuItem MnPengkajianInvasifNonBedahSMC;
     private widget.MenuItem ppFotoPasienSMC, ppFotoPasien1SMC;
+    private widget.MenuItem MnRujukInternalSMC, MnPeriksaPenunjangSMC, ppTampilkanSeleksiBPJS, ppTampilkanSeleksiPribadi, ppTampilkanSeleksiAsuransi;
+    private widget.Menu MnTampilkan, MnTampilkanJenisBayar;
     /*
     private void tampilkasir() {
         if(ceksukses==false){
@@ -18794,6 +19191,150 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }
 
     private void initKasirRalan() {
+        WindowURLSertisign = new javax.swing.JDialog();
+        internalFrame9 = new widget.InternalFrame();
+        jLabel43 = new widget.Label();
+        panelisi6 = new widget.panelisi();
+        BtnCloseUrl = new widget.Button();
+        BtnBukaURL = new widget.Button();
+        jLabel44 = new widget.Label();
+        URLSertisign = new widget.TextBox();
+        BtnDownloadFile = new widget.Button();
+        BtnDownloadBukaFile = new widget.Button();
+        WindowPhrase = new javax.swing.JDialog();
+        internalFrame10 = new widget.InternalFrame();
+        jLabel45 = new widget.Label();
+        panelisi5 = new widget.panelisi();
+        BtnClosePhrase = new widget.Button();
+        BtnSimpanTandaTangan = new widget.Button();
+        jLabel46 = new widget.Label();
+        Phrase = new widget.PasswordBox();
+
+        WindowURLSertisign.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowURLSertisign.setModal(true);
+        WindowURLSertisign.setName("WindowURLSertisign");
+        WindowURLSertisign.setUndecorated(true);
+        WindowURLSertisign.setResizable(false);
+
+        internalFrame9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ URL File Hasil Tanda Tangan Sertisign ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
+        internalFrame9.setName("internalFrame9");
+        internalFrame9.setLayout(new java.awt.BorderLayout());
+
+        jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel43.setText("%");
+        jLabel43.setName("jLabel43");
+        internalFrame9.add(jLabel43, java.awt.BorderLayout.CENTER);
+
+        panelisi6.setName("panelisi6");
+        panelisi6.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi6.setLayout(null);
+
+        BtnCloseUrl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png")));
+        BtnCloseUrl.setMnemonic('T');
+        BtnCloseUrl.setText("Tutup");
+        BtnCloseUrl.setToolTipText("Alt+T");
+        BtnCloseUrl.setName("BtnCloseUrl");
+        BtnCloseUrl.addActionListener(this::BtnCloseUrlActionPerformed);
+        panelisi6.add(BtnCloseUrl);
+        BtnCloseUrl.setBounds(450, 40, 100, 30);
+
+        BtnBukaURL.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnBukaURL.setMnemonic('B');
+        BtnBukaURL.setText("Buka URL");
+        BtnBukaURL.setToolTipText("Alt+B");
+        BtnBukaURL.setName("BtnBukaURL");
+        BtnBukaURL.addActionListener(this::BtnBukaURLActionPerformed);
+        panelisi6.add(BtnBukaURL);
+        BtnBukaURL.setBounds(10, 40, 105, 30);
+
+        jLabel44.setText("URL :");
+        jLabel44.setName("jLabel44");
+        panelisi6.add(jLabel44);
+        jLabel44.setBounds(0, 10, 40, 23);
+
+        URLSertisign.setEditable(false);
+        URLSertisign.setHighlighter(null);
+        URLSertisign.setName("URLSertisign");
+        panelisi6.add(URLSertisign);
+        URLSertisign.setBounds(44, 10, 505, 23);
+
+        BtnDownloadFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        BtnDownloadFile.setMnemonic('D');
+        BtnDownloadFile.setText("Download File");
+        BtnDownloadFile.setToolTipText("Alt+D");
+        BtnDownloadFile.setName("BtnDownloadFile");
+        BtnDownloadFile.addActionListener(this::BtnDownloadFileActionPerformed);
+        panelisi6.add(BtnDownloadFile);
+        BtnDownloadFile.setBounds(125, 40, 130, 30);
+
+        BtnDownloadBukaFile.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/preview-16x16.png")));
+        BtnDownloadBukaFile.setMnemonic('F');
+        BtnDownloadBukaFile.setText("Download & Buka File");
+        BtnDownloadBukaFile.setToolTipText("Alt+F");
+        BtnDownloadBukaFile.setName("BtnDownloadBukaFile");
+        BtnDownloadBukaFile.addActionListener(this::BtnDownloadBukaFileActionPerformed);
+        panelisi6.add(BtnDownloadBukaFile);
+        BtnDownloadBukaFile.setBounds(265, 40, 175, 30);
+
+        internalFrame9.add(panelisi6, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.getContentPane().add(internalFrame9, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowPhrase.setModal(true);
+        WindowPhrase.setName("WindowPhrase");
+        WindowPhrase.setUndecorated(true);
+        WindowPhrase.setResizable(false);
+
+        internalFrame10.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ E-Sign / Tanda Tangan Elektronik ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50)));
+        internalFrame10.setName("internalFrame10");
+        internalFrame10.setLayout(new java.awt.BorderLayout());
+
+        jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel45.setText("%");
+        jLabel45.setName("jLabel45");
+        internalFrame10.add(jLabel45, java.awt.BorderLayout.CENTER);
+
+        panelisi5.setName("panelisi5");
+        panelisi5.setPreferredSize(new java.awt.Dimension(100, 44));
+        panelisi5.setLayout(null);
+
+        BtnClosePhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png")));
+        BtnClosePhrase.setMnemonic('U');
+        BtnClosePhrase.setText("Batal");
+        BtnClosePhrase.setToolTipText("Alt+U");
+        BtnClosePhrase.setName("BtnClosePhrase");
+        BtnClosePhrase.addActionListener(this::BtnClosePhraseActionPerformed);
+        panelisi5.add(BtnClosePhrase);
+        BtnClosePhrase.setBounds(200, 40, 100, 30);
+
+        BtnSimpanTandaTangan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png")));
+        BtnSimpanTandaTangan.setMnemonic('S');
+        BtnSimpanTandaTangan.setText("Simpan");
+        BtnSimpanTandaTangan.setToolTipText("Alt+S");
+        BtnSimpanTandaTangan.setName("BtnSimpanTandaTangan");
+        BtnSimpanTandaTangan.addActionListener(this::BtnSimpanTandaTanganActionPerformed);
+        panelisi5.add(BtnSimpanTandaTangan);
+        BtnSimpanTandaTangan.setBounds(10, 40, 100, 30);
+
+        jLabel46.setText("Masukkan Passphrase :");
+        jLabel46.setName("jLabel46");
+        panelisi5.add(jLabel46);
+        jLabel46.setBounds(0, 10, 130, 23);
+
+        Phrase.setForeground(new java.awt.Color(0, 0, 0));
+        Phrase.setName("Phrase");
+        Phrase.setOpaque(true);
+        panelisi5.add(Phrase);
+        Phrase.setBounds(134, 10, 160, 23);
+
+        internalFrame10.add(panelisi5, java.awt.BorderLayout.CENTER);
+
+        WindowPhrase.getContentPane().add(internalFrame10, java.awt.BorderLayout.CENTER);
+
+        WindowURLSertisign.setSize(570,100);
+        WindowPhrase.setSize(320,100);
+
         MnPenilaianPreInduksi = new widget.MenuItem();
         MnPenilaianPreInduksi.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianPreInduksi.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -20641,6 +21182,87 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         ppFotoPasien1SMC.setPreferredSize(new java.awt.Dimension(200, 26));
         ppFotoPasien1SMC.addActionListener(this::ppFotoPasien1SMCActionPerformed);
         MenuInputData1.add(ppFotoPasien1SMC, MenuInputData1.getPopupMenu().getComponentIndex(ppBerkasDigital1) + 1);
+    }
+
+    private void initComponentsSmc() {
+        MnRujukInternalSMC = new widget.MenuItem();
+        MnRujukInternalSMC.setBackground(new java.awt.Color(255, 255, 254));
+        MnRujukInternalSMC.setForeground(new java.awt.Color(50, 50, 50));
+        MnRujukInternalSMC.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnRujukInternalSMC.setText("Rujuk Internal");
+        MnRujukInternalSMC.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnRujukInternalSMC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRujukInternalSMC.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRujukInternalSMC.setName("MnRujukInternalSMC");
+        MnRujukInternalSMC.setPreferredSize(new java.awt.Dimension(180, 26));
+        MnRujukInternalSMC.addActionListener(this::MnRujukInternalSMCActionPerformed);
+        MnStatus.add(MnRujukInternalSMC, MnStatus.getPopupMenu().getComponentIndex(MnBatal) + 1);
+
+        MnPeriksaPenunjangSMC = new widget.MenuItem();
+        MnPeriksaPenunjangSMC.setBackground(new java.awt.Color(255, 255, 254));
+        MnPeriksaPenunjangSMC.setForeground(new java.awt.Color(50, 50, 50));
+        MnPeriksaPenunjangSMC.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnPeriksaPenunjangSMC.setText("Pemeriksaan Penunjang");
+        MnPeriksaPenunjangSMC.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnPeriksaPenunjangSMC.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPeriksaPenunjangSMC.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPeriksaPenunjangSMC.setName("MnPeriksaPenunjangSMC");
+        MnPeriksaPenunjangSMC.setPreferredSize(new java.awt.Dimension(180, 26));
+        MnPeriksaPenunjangSMC.addActionListener(this::MnPeriksaPenunjangSMCActionPerformed);
+        MnStatus.add(MnPeriksaPenunjangSMC, MnStatus.getPopupMenu().getComponentIndex(MnPulangPaksa) + 1);
+
+        ppTampilkanSeleksiBPJS = new widget.MenuItem();
+        ppTampilkanSeleksiBPJS.setBackground(new java.awt.Color(255, 255, 254));
+        ppTampilkanSeleksiBPJS.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppTampilkanSeleksiBPJS.setForeground(new java.awt.Color(50, 50, 50));
+        ppTampilkanSeleksiBPJS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppTampilkanSeleksiBPJS.setText("BPJS Kesehatan");
+        ppTampilkanSeleksiBPJS.setName("ppTampilkanSeleksiBPJS");
+        ppTampilkanSeleksiBPJS.setPreferredSize(new java.awt.Dimension(200, 26));
+        ppTampilkanSeleksiBPJS.addActionListener(this::ppTampilkanSeleksiBPJSActionPerformed);
+
+        ppTampilkanSeleksiPribadi = new widget.MenuItem();
+        ppTampilkanSeleksiPribadi.setBackground(new java.awt.Color(255, 255, 254));
+        ppTampilkanSeleksiPribadi.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppTampilkanSeleksiPribadi.setForeground(new java.awt.Color(50, 50, 50));
+        ppTampilkanSeleksiPribadi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppTampilkanSeleksiPribadi.setText("Pribadi/Umum");
+        ppTampilkanSeleksiPribadi.setName("ppTampilkanSeleksiPribadi");
+        ppTampilkanSeleksiPribadi.setPreferredSize(new java.awt.Dimension(200, 26));
+        ppTampilkanSeleksiPribadi.addActionListener(this::ppTampilkanSeleksiPribadiActionPerformed);
+
+        ppTampilkanSeleksiAsuransi = new widget.MenuItem();
+        ppTampilkanSeleksiAsuransi.setBackground(new java.awt.Color(255, 255, 254));
+        ppTampilkanSeleksiAsuransi.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppTampilkanSeleksiAsuransi.setForeground(new java.awt.Color(50, 50, 50));
+        ppTampilkanSeleksiAsuransi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppTampilkanSeleksiAsuransi.setText("Asuransi/COB BPJS");
+        ppTampilkanSeleksiAsuransi.setName("ppTampilkanSeleksiAsuransi");
+        ppTampilkanSeleksiAsuransi.setPreferredSize(new java.awt.Dimension(200, 26));
+        ppTampilkanSeleksiAsuransi.addActionListener(this::ppTampilkanSeleksiAsuransiActionPerformed);
+
+        int indexTampilkan = jPopupMenu1.getComponentIndex(ppTampilkanSeleksi);
+
+        MnTampilkanJenisBayar = new widget.Menu();
+        MnTampilkanJenisBayar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnTampilkanJenisBayar.setText("Per Jenis Jaminan");
+        MnTampilkanJenisBayar.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnTampilkanJenisBayar.setName("MnTampilkanJenisBayar");
+        MnTampilkanJenisBayar.setPreferredSize(new java.awt.Dimension(200, 26));
+        MnTampilkanJenisBayar.add(ppTampilkanSeleksiBPJS);
+        MnTampilkanJenisBayar.add(ppTampilkanSeleksiPribadi);
+        MnTampilkanJenisBayar.add(ppTampilkanSeleksiAsuransi);
+        MnTampilkanJenisBayar.add(ppTampilkanSeleksi);
+
+        MnTampilkan = new widget.Menu();
+        MnTampilkan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnTampilkan.setText("Tampilkan");
+        MnTampilkan.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnTampilkan.setName("MnTampilkan");
+        MnTampilkan.setPreferredSize(new java.awt.Dimension(200, 26));
+        MnTampilkan.add(MnTampilkanJenisBayar);
+        MnTampilkan.add(ppTampilkanBelumDiagnosa);
+        jPopupMenu1.add(MnTampilkan, indexTampilkan);
     }
 
     private void ppFotoPasienSMCActionPerformed(java.awt.event.ActionEvent evt) {

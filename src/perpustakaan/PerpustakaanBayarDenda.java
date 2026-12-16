@@ -21,8 +21,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -37,6 +37,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
@@ -59,6 +60,9 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private double perhari=Sequel.cariIsiAngka("select denda_perhari from perpustakaan_set_peminjaman"),besardenda=0;
+    private PerpustakaanAnggota anggota;
+    private PerpustakaanInventaris perpustakaan_inventaris;
+    private PerpustakaanDenda denda;
 
     /** Creates new form DlgSpesialis
      * @param parent
@@ -1032,46 +1036,45 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
     }//GEN-LAST:event_TNoAKeyPressed
 
     private void btnAngActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAngActionPerformed
-        PerpustakaanAnggota anggota=new PerpustakaanAnggota(null,false);
-        anggota.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(anggota.getTable().getSelectedRow()!= -1){
-                    TNoA.setText(anggota.getTable().getValueAt(anggota.getTable().getSelectedRow(),0).toString());
-                    TNmA.setText(anggota.getTable().getValueAt(anggota.getTable().getSelectedRow(),1).toString());
+        if (anggota == null || !anggota.isDisplayable()) {
+            anggota=new PerpustakaanAnggota(null,false);
+            anggota.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            anggota.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(anggota.getTable().getSelectedRow()!= -1){
+                        TNoA.setText(anggota.getTable().getValueAt(anggota.getTable().getSelectedRow(),0).toString());
+                        TNmA.setText(anggota.getTable().getValueAt(anggota.getTable().getSelectedRow(),1).toString());
+                    }
+                    TNoA.requestFocus();
+                    anggota=null;
                 }
-                TNoA.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        anggota.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    anggota.dispose();
+            anggota.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        anggota.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        anggota.isCek();
-        anggota.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        anggota.setLocationRelativeTo(internalFrame1);
-        anggota.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            anggota.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            anggota.setLocationRelativeTo(internalFrame1);
+        }
+        if (anggota == null) return;
+        if (!anggota.isVisible()) {
+            anggota.isCek();
+        }
+
+        if (anggota.isVisible()) {
+            anggota.toFront();
+            return;
+        }
         anggota.setVisible(true);
     }//GEN-LAST:event_btnAngActionPerformed
 
@@ -1091,47 +1094,46 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
     }//GEN-LAST:event_TNoIKeyPressed
 
     private void btnInvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInvActionPerformed
-        PerpustakaanInventaris perpustakaan_inventaris=new PerpustakaanInventaris(null,false);
-        perpustakaan_inventaris.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(perpustakaan_inventaris.getTable().getSelectedRow()!= -1){
-                    TNoI.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),0).toString());
-                    TJudul.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),1).toString()+", "+perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),2).toString());
-                    Harga.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),11).toString());
-                    TNoI.requestFocus();
+        if (perpustakaan_inventaris == null || !perpustakaan_inventaris.isDisplayable()) {
+            perpustakaan_inventaris=new PerpustakaanInventaris(null,false);
+            perpustakaan_inventaris.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            perpustakaan_inventaris.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(perpustakaan_inventaris.getTable().getSelectedRow()!= -1){
+                        TNoI.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),0).toString());
+                        TJudul.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),1).toString()+", "+perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),2).toString());
+                        Harga.setText(perpustakaan_inventaris.getTable().getValueAt(perpustakaan_inventaris.getTable().getSelectedRow(),11).toString());
+                        TNoI.requestFocus();
+                    }
+                    perpustakaan_inventaris=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        perpustakaan_inventaris.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    perpustakaan_inventaris.dispose();
+            perpustakaan_inventaris.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        perpustakaan_inventaris.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        perpustakaan_inventaris.isCek();
-        perpustakaan_inventaris.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        perpustakaan_inventaris.setLocationRelativeTo(internalFrame1);
-        perpustakaan_inventaris.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            perpustakaan_inventaris.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            perpustakaan_inventaris.setLocationRelativeTo(internalFrame1);
+        }
+        if (perpustakaan_inventaris == null) return;
+        if (!perpustakaan_inventaris.isVisible()) {
+            perpustakaan_inventaris.isCek();
+        }
+
+        if (perpustakaan_inventaris.isVisible()) {
+            perpustakaan_inventaris.toFront();
+            return;
+        }
         perpustakaan_inventaris.setVisible(true);
     }//GEN-LAST:event_btnInvActionPerformed
 
@@ -1210,47 +1212,46 @@ public class PerpustakaanBayarDenda extends javax.swing.JDialog {
     }//GEN-LAST:event_KdJenisDendaKeyPressed
 
     private void BtnDendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDendaActionPerformed
-        PerpustakaanDenda denda=new PerpustakaanDenda(null,false);
-        denda.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(denda.getTable().getSelectedRow()!= -1){
-                    KdJenisDenda.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),0).toString());
-                    JenisDenda.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),1).toString());
-                    DendaLain.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),2).toString());
+        if (denda == null || !denda.isDisplayable()) {
+            denda=new PerpustakaanDenda(null,false);
+            denda.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            denda.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(denda.getTable().getSelectedRow()!= -1){
+                        KdJenisDenda.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),0).toString());
+                        JenisDenda.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),1).toString());
+                        DendaLain.setText(denda.getTable().getValueAt(denda.getTable().getSelectedRow(),2).toString());
+                    }
+                    KdJenisDenda.requestFocus();
+                    denda=null;
                 }
-                KdJenisDenda.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
+            });
 
-        denda.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    denda.dispose();
+            denda.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        denda.dispose();
+                    }
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        denda.isCek();
-        denda.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        denda.setLocationRelativeTo(internalFrame1);
-        denda.setAlwaysOnTop(false);
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            denda.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            denda.setLocationRelativeTo(internalFrame1);
+        }
+        if (denda == null) return;
+        if (!denda.isVisible()) {
+            denda.isCek();
+        }
+
+        if (denda.isVisible()) {
+            denda.toFront();
+            return;
+        }
         denda.setVisible(true);
     }//GEN-LAST:event_BtnDendaActionPerformed
 

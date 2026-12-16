@@ -3741,14 +3741,14 @@ public class DlgUser extends javax.swing.JDialog {
 
                 personal.setSize(460,this.getHeight()-50);
                 personal.setLocationRelativeTo(internalFrame1);
-                if (personal == null) return;
+            }
                 if (!personal.isVisible()) {
                     personal.isUser(TKd.getText(),TNmUser.getText(),TPass.getText());
                 }
+
                 if (personal.isVisible()) {
                     personal.toFront();
-                    return;
-                }
+            }else{
                 personal.setVisible(true);
             }
         }else{

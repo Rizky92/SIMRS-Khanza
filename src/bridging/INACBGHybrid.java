@@ -17,6 +17,7 @@ import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.sql.Connection;
@@ -82,6 +83,7 @@ public class INACBGHybrid extends javax.swing.JDialog {
     private DlgBilingRalan dlgbil;
     private DlgBilingRanap billing;
     private DlgDiagnosaPenyakit diagnosa;
+    private INACBGPerawatanCorona corona;
 
     public INACBGHybrid(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -237,31 +239,31 @@ public class INACBGHybrid extends javax.swing.JDialog {
                                     try {
                                         rs=ps.executeQuery();
                                         if(rs.next()){
-                                            INACBGPerawatanCorona corona=new INACBGPerawatanCorona(null,false);
-                                            corona.addWindowListener(new WindowListener() {
-                                                @Override
-                                                public void windowOpened(WindowEvent e) {}
-                                                @Override
-                                                public void windowClosing(WindowEvent e) {}
+                                            if (corona == null || !corona.isDisplayable()) {
+                                                corona=new INACBGPerawatanCorona(null,false);
+                                                corona.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                                                corona.addWindowListener(new WindowAdapter() {
                                                 @Override
                                                 public void windowClosed(WindowEvent e) {
                                                     runBackground(() ->loadURL(URL));
+                                                        corona=null;
                                                 }
-                                                @Override
-                                                public void windowIconified(WindowEvent e) {}
-                                                @Override
-                                                public void windowDeiconified(WindowEvent e) {}
-                                                @Override
-                                                public void windowActivated(WindowEvent e) {}
-                                                @Override
-                                                public void windowDeactivated(WindowEvent e) {}
                                             });
+
                                             corona.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                                             corona.setLocationRelativeTo(internalFrame1);
+                                            }
+                                            if (!corona.isVisible()) {
                                             corona.isCek();
                                             corona.setPasien(rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"));
                                             corona.tampil();
+                                            }
+
+                                            if (corona.isVisible()) {
+                                                corona.toFront();
+                                            }else{
                                             corona.setVisible(true);
+                                        }
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);

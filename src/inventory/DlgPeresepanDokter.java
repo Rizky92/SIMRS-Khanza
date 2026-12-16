@@ -37,7 +37,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -97,6 +96,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private String TANGGALMUNDUR="yes";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariMetodeRacik metoderacik;
     private Map<String, Object> map;
     private ArrayList<String> arrlist = new ArrayList<>();
     private String cariAturanPakai = "";
@@ -1390,8 +1390,8 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){
-                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }
                     KdDokter.requestFocus();
                     dokter=null;
@@ -1516,46 +1516,45 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                             JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
                             tbObatResepRacikan.requestFocus();
                         }else{
-                            DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
-
-                            metoderacik.addWindowListener(new WindowListener() {
-                                @Override
-                                public void windowOpened(WindowEvent e) {}
-                                @Override
-                                public void windowClosing(WindowEvent e) {}
-                                @Override
-                                public void windowClosed(WindowEvent e) {
-                                    if(metoderacik.getTable().getSelectedRow()!= -1){
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
-                                        tbObatResepRacikan.requestFocus();
+                            if (metoderacik == null || !metoderacik.isDisplayable()) {
+                                metoderacik=new DlgCariMetodeRacik(null,false);
+                                metoderacik.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                                metoderacik.addWindowListener(new WindowAdapter() {
+                                    @Override
+                                    public void windowClosed(WindowEvent e) {
+                                        if(metoderacik.getTable().getSelectedRow()!= -1){
+                                            tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
+                                            tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
+                                            tbObatResepRacikan.requestFocus();
+                                        }
+                                        metoderacik=null;
                                     }
-                                }
-                                @Override
-                                public void windowIconified(WindowEvent e) {}
-                                @Override
-                                public void windowDeiconified(WindowEvent e) {}
-                                @Override
-                                public void windowActivated(WindowEvent e) {}
-                                @Override
-                                public void windowDeactivated(WindowEvent e) {}
-                            });
+                                });
 
-                            metoderacik.getTable().addKeyListener(new KeyListener() {
-                                @Override
-                                public void keyTyped(KeyEvent e) {}
-                                @Override
-                                public void keyPressed(KeyEvent e) {
-                                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                                        metoderacik.dispose();
+                                metoderacik.getTable().addKeyListener(new KeyListener() {
+                                    @Override
+                                    public void keyTyped(KeyEvent e) {}
+                                    @Override
+                                    public void keyPressed(KeyEvent e) {
+                                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                                            metoderacik.dispose();
+                                        }
                                     }
-                                }
-                                @Override
-                                public void keyReleased(KeyEvent e) {}
-                            });
-                            metoderacik.isCek();
-                            metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                            metoderacik.setLocationRelativeTo(internalFrame1);
+                                    @Override
+                                    public void keyReleased(KeyEvent e) {}
+                                });
+                                metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                                metoderacik.setLocationRelativeTo(internalFrame1);
+                            }
+                            if (metoderacik == null) return;
+                            if (!metoderacik.isVisible()) {
+                                metoderacik.isCek();
+                            }
+
+                            if (metoderacik.isVisible()) {
+                                metoderacik.toFront();
+                                return;
+                            }
                             metoderacik.setVisible(true);
                         }
                     }

@@ -224,7 +224,9 @@ public final class YaskiReferensiKecamatan extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
+        if(kabupaten!=null){
         kabupaten.dispose();
+        }
         dispose();
     }//GEN-LAST:event_BtnKeluarActionPerformed
 

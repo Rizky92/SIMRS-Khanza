@@ -9,8 +9,8 @@ import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -23,6 +23,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -41,6 +42,9 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
     private FileWriter fileWriter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private LabKeslingBayarTagihanPengujianSampel bayartagihan;
+    private LabKeslingPelanggan pelanggan;
+    private LabKeslingCariMasterSampelBakuMutu sampel;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -926,32 +930,34 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
                     }finally {
                         if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
                     }
-                    LabKeslingBayarTagihanPengujianSampel form=new LabKeslingBayarTagihanPengujianSampel(null,false);
-                    form.addWindowListener(new WindowListener() {
-                        @Override
-                        public void windowOpened(WindowEvent e) {}
-                        @Override
-                        public void windowClosing(WindowEvent e) {}
+                    if (bayartagihan == null || !bayartagihan.isDisplayable()) {
+                        bayartagihan=new LabKeslingBayarTagihanPengujianSampel(null,false);
+                        bayartagihan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                        bayartagihan.addWindowListener(new WindowAdapter() {
                         @Override
                         public void windowClosed(WindowEvent e) {
-                            if(form.berhasil==true){
+                                if(bayartagihan.berhasil==true){
+                                    if(tbValidasi.getSelectedRow()!= -1){
                                 tbValidasi.setValueAt("Sudah Bayar",tbValidasi.getSelectedRow(),9);
                             }
                         }
-                        @Override
-                        public void windowIconified(WindowEvent e) {}
-                        @Override
-                        public void windowDeiconified(WindowEvent e) {}
-                        @Override
-                        public void windowActivated(WindowEvent e) {}
-                        @Override
-                        public void windowDeactivated(WindowEvent e) {}
+                                bayartagihan=null;
+                            }
                     });
-                    form.isCek();
-                    form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    form.setLocationRelativeTo(this);
-                    form.setData(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),4).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),5).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),6).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),7).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),8).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),9).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),10).toString());
-                    form.setVisible(true);
+
+                        bayartagihan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                        bayartagihan.setLocationRelativeTo(this);
+                    }
+                    if (!bayartagihan.isVisible()) {
+                        bayartagihan.isCek();
+                        bayartagihan.setData(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),4).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),5).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),6).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),7).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),8).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),9).toString(),tbValidasi.getValueAt(tbValidasi.getSelectedRow(),10).toString());
+                    }
+
+                    if (bayartagihan.isVisible()) {
+                        bayartagihan.toFront();
+                    }else{
+                        bayartagihan.setVisible(true);
+                    }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Sudah dibayar...!");
@@ -1035,12 +1041,10 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
     }//GEN-LAST:event_Tanggal2KeyPressed
 
     private void btnPelangganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPelangganActionPerformed
-        LabKeslingPelanggan pelanggan=new LabKeslingPelanggan(null,false);
-        pelanggan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pelanggan == null || !pelanggan.isDisplayable()) {
+            pelanggan=new LabKeslingPelanggan(null,false);
+            pelanggan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pelanggan.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pelanggan.getTable().getSelectedRow()!= -1){
@@ -1048,15 +1052,8 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
                     NamaPelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),1).toString());
                 }
                 btnPelanggan.requestFocus();
+                    pelanggan=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         pelanggan.getTable().addKeyListener(new KeyListener() {
@@ -1071,19 +1068,26 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        pelanggan.isCek();
         pelanggan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pelanggan.setLocationRelativeTo(internalFrame1);
+        }
+        if (pelanggan == null) return;
+        if (!pelanggan.isVisible()) {
+            pelanggan.isCek();
+        }
+
+        if (pelanggan.isVisible()) {
+            pelanggan.toFront();
+            return;
+        }
         pelanggan.setVisible(true);
     }//GEN-LAST:event_btnPelangganActionPerformed
 
     private void btnSampelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampelActionPerformed
-        LabKeslingCariMasterSampelBakuMutu sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
-        sampel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (sampel == null || !sampel.isDisplayable()) {
+            sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
+            sampel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            sampel.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(sampel.getTable().getSelectedRow()!= -1){
@@ -1091,15 +1095,8 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
                     NamaSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),1).toString());
                 }
                 btnSampel.requestFocus();
+                    sampel=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         sampel.getTable().addKeyListener(new KeyListener() {
@@ -1114,9 +1111,18 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        sampel.isCek();
         sampel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         sampel.setLocationRelativeTo(internalFrame1);
+        }
+        if (sampel == null) return;
+        if (!sampel.isVisible()) {
+            sampel.isCek();
+        }
+
+        if (sampel.isVisible()) {
+            sampel.toFront();
+            return;
+        }
         sampel.setVisible(true);
     }//GEN-LAST:event_btnSampelActionPerformed
 

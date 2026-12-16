@@ -9,6 +9,8 @@
 
 package surat;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -23,10 +25,18 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
+import java.nio.channels.Channels;
+import java.nio.channels.ReadableByteChannel;
+import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,16 +54,6 @@ import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.net.URI;
-import java.net.URL;
-import java.nio.channels.Channels;
-import java.nio.channels.ReadableByteChannel;
-import java.util.Base64;
 import org.apache.hc.client5.http.classic.methods.HttpPost;
 import org.apache.hc.client5.http.entity.mime.MultipartEntityBuilder;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
@@ -1739,7 +1739,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                 Map<String, Object> param = new HashMap<>();
                 param.put("keperluan",Keperluan.getText());
                 param.put("tanggalsurat",TanggalSurat.getSelectedItem());
-                param.put("kategori",Kategori.getSelectedItem().toString());
                 param.put("nosurat",NoSurat.getText());
                 param.put("dokter",NmDokter.getText());
                 param.put("opiat",hasil1.getSelectedItem().toString());
@@ -1871,7 +1870,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                 Map<String, Object> param = new HashMap<>();
                 param.put("keperluan",Keperluan.getText());
                 param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                param.put("kategori",Kategori.getSelectedItem().toString());
                 param.put("nosurat",NoSurat.getText());
                 param.put("dokter",NmDokter.getText());
                 param.put("opiat",hasil1.getSelectedItem().toString());
@@ -2006,7 +2004,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                 Map<String, Object> param = new HashMap<>();
                 param.put("keperluan",Keperluan.getText());
                 param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                param.put("kategori",Kategori.getSelectedItem().toString());
                 param.put("nosurat",NoSurat.getText());
                 param.put("dokter",NmDokter.getText());
                 param.put("opiat",hasil1.getSelectedItem().toString());
@@ -2201,17 +2198,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
             if(akses.getkode().equals(KdDokter.getText())){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 Map<String, Object> param = new HashMap<>();
-                param.put("keperluan",Keperluan.getText());
-                param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                param.put("kategori",Kategori.getSelectedItem().toString());
                 param.put("nosurat",NoSurat.getText());
-                param.put("dokter",NmDokter.getText());
-                param.put("opiat",hasil1.getSelectedItem().toString());
-                param.put("ganja",hasil2.getSelectedItem().toString());
-                param.put("amphetamin",hasil3.getSelectedItem().toString());
-                param.put("methamphetamin",hasil4.getSelectedItem().toString());
-                param.put("benzodiazepin",hasil5.getSelectedItem().toString());
-                param.put("cocain",hasil6.getSelectedItem().toString());
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
@@ -2331,7 +2318,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("keperluan",Keperluan.getText());
                     param.put("tanggalsurat",TanggalSurat.getSelectedItem());
-                    param.put("kategori",Kategori.getSelectedItem().toString());
                     param.put("nosurat",NoSurat.getText());
                     param.put("dokter",NmDokter.getText());
                     param.put("opiat",hasil1.getSelectedItem().toString());
@@ -2420,7 +2406,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("keperluan",Keperluan.getText());
                     param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                    param.put("kategori",Kategori.getSelectedItem().toString());
                     param.put("nosurat",NoSurat.getText());
                     param.put("dokter",NmDokter.getText());
                     param.put("opiat",hasil1.getSelectedItem().toString());
@@ -2509,7 +2494,6 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                     Map<String, Object> param = new HashMap<>();
                     param.put("keperluan",Keperluan.getText());
                     param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                    param.put("kategori",Kategori.getSelectedItem().toString());
                     param.put("nosurat",NoSurat.getText());
                     param.put("dokter",NmDokter.getText());
                     param.put("opiat",hasil1.getSelectedItem().toString());
@@ -2599,17 +2583,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
                 }else{
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     Map<String, Object> param = new HashMap<>();
-                    param.put("keperluan",Keperluan.getText());
-                    param.put("tanggalsurat",TanggalSurat.getSelectedItem().toString());
-                    param.put("kategori",Kategori.getSelectedItem().toString());
                     param.put("nosurat",NoSurat.getText());
-                    param.put("dokter",NmDokter.getText());
-                    param.put("opiat",hasil1.getSelectedItem().toString());
-                    param.put("ganja",hasil2.getSelectedItem().toString());
-                    param.put("amphetamin",hasil3.getSelectedItem().toString());
-                    param.put("methamphetamin",hasil4.getSelectedItem().toString());
-                    param.put("benzodiazepin",hasil5.getSelectedItem().toString());
-                    param.put("cocain",hasil6.getSelectedItem().toString());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
                     param.put("kotars",akses.getkabupatenrs());

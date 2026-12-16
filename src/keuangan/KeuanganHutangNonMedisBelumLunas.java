@@ -18,7 +18,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
@@ -70,6 +69,8 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private IPSRSCariSuplier suplier;
+    private MandiriCariKodeTransaksiTujuanTransfer kodetransaksibank;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -1375,12 +1376,10 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
     }//GEN-LAST:event_KodeSuplierKeyPressed
 
     private void BtnSeek2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek2ActionPerformed
-        IPSRSCariSuplier suplier=new IPSRSCariSuplier(null,false);
-        suplier.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (suplier == null || !suplier.isDisplayable()) {
+            suplier=new IPSRSCariSuplier(null,false);
+            suplier.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            suplier.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(suplier.getTable().getSelectedRow()!= -1){
@@ -1389,15 +1388,12 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
                     runBackground(() ->tampil());
                 }
                 KodeSuplier.requestFocus();
+                    suplier=null;
             }
             @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {suplier.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
+                public void windowActivated(WindowEvent e) {
+                    suplier.emptTeks();
+                }
         });
 
         suplier.getTable().addKeyListener(new KeyListener() {
@@ -1412,10 +1408,18 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        suplier.isCek();
         suplier.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         suplier.setLocationRelativeTo(internalFrame1);
-        suplier.setAlwaysOnTop(false);
+        }
+        if (suplier == null) return;
+        if (!suplier.isVisible()) {
+            suplier.isCek();
+        }
+
+        if (suplier.isVisible()) {
+            suplier.toFront();
+            return;
+        }
         suplier.setVisible(true);
     }//GEN-LAST:event_BtnSeek2ActionPerformed
 
@@ -1835,12 +1839,10 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
 
     private void BtnMetodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMetodeActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        MandiriCariKodeTransaksiTujuanTransfer kodetransaksibank=new MandiriCariKodeTransaksiTujuanTransfer(null, false);
-        kodetransaksibank.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (kodetransaksibank == null || !kodetransaksibank.isDisplayable()) {
+            kodetransaksibank=new MandiriCariKodeTransaksiTujuanTransfer(null, false);
+            kodetransaksibank.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kodetransaksibank.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(kodetransaksibank.getTable().getSelectedRow()!= -1){
@@ -1851,15 +1853,8 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
                     BankTujuan.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),4).toString());
                     KodeTransaksi.setText(kodetransaksibank.getTable().getValueAt(kodetransaksibank.getTable().getSelectedRow(),5).toString());
                 }
+                    kodetransaksibank=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         kodetransaksibank.getTable().addKeyListener(new KeyListener() {
@@ -1874,12 +1869,19 @@ public final class KeuanganHutangNonMedisBelumLunas extends javax.swing.JDialog 
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        kodetransaksibank.setCari(BankTujuan.getText());
-        kodetransaksibank.isCek();
         kodetransaksibank.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         kodetransaksibank.setLocationRelativeTo(internalFrame1);
-        kodetransaksibank.setAlwaysOnTop(false);
+        }
+        if (!kodetransaksibank.isVisible()) {
+            kodetransaksibank.setCari(BankTujuan.getText());
+            kodetransaksibank.isCek();
+        }
+
+        if (kodetransaksibank.isVisible()) {
+            kodetransaksibank.toFront();
+        }else{
         kodetransaksibank.setVisible(true);
+        }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnMetodeActionPerformed
 

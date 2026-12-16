@@ -10,8 +10,8 @@ import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -24,6 +24,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -44,6 +45,10 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
     private FileWriter fileWriter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariPetugas petugas;
+    private LabKeslingPelanggan pelanggan;
+    private LabKeslingCariMasterSampelBakuMutu sampel;
+    private LabKeslingPenugasanPengujianSampel penugasanpengujian;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -871,12 +876,10 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
     }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariPetugas petugas=new DlgCariPetugas(null,false);
-        petugas.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (petugas == null || !petugas.isDisplayable()) {
+            petugas=new DlgCariPetugas(null,false);
+            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            petugas.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(petugas.getTable().getSelectedRow()!= -1){
@@ -884,30 +887,31 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
                     NamaPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
                 }
                 btnPetugas.requestFocus();
+                    petugas=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        petugas.emptTeks();
-        petugas.isCek();
+
         petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         petugas.setLocationRelativeTo(internalFrame1);
+        }
+        if (petugas == null) return;
+        if (!petugas.isVisible()) {
+            petugas.emptTeks();
+            petugas.isCek();
+        }
+
+        if (petugas.isVisible()) {
+            petugas.toFront();
+            return;
+        }
         petugas.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 
     private void btnPelangganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPelangganActionPerformed
-        LabKeslingPelanggan pelanggan=new LabKeslingPelanggan(null,false);
-        pelanggan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pelanggan == null || !pelanggan.isDisplayable()) {
+            pelanggan=new LabKeslingPelanggan(null,false);
+            pelanggan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pelanggan.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pelanggan.getTable().getSelectedRow()!= -1){
@@ -915,15 +919,8 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
                     NamaPelanggan.setText(pelanggan.getTable().getValueAt(pelanggan.getTable().getSelectedRow(),1).toString());
                 }
                 btnPelanggan.requestFocus();
+                    pelanggan=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         pelanggan.getTable().addKeyListener(new KeyListener() {
@@ -938,19 +935,26 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        pelanggan.isCek();
         pelanggan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pelanggan.setLocationRelativeTo(internalFrame1);
+        }
+        if (pelanggan == null) return;
+        if (!pelanggan.isVisible()) {
+            pelanggan.isCek();
+        }
+
+        if (pelanggan.isVisible()) {
+            pelanggan.toFront();
+            return;
+        }
         pelanggan.setVisible(true);
     }//GEN-LAST:event_btnPelangganActionPerformed
 
     private void btnSampelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSampelActionPerformed
-        LabKeslingCariMasterSampelBakuMutu sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
-        sampel.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (sampel == null || !sampel.isDisplayable()) {
+            sampel=new LabKeslingCariMasterSampelBakuMutu(null,false);
+            sampel.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            sampel.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(sampel.getTable().getSelectedRow()!= -1){
@@ -958,15 +962,8 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
                     NamaSampel.setText(sampel.getTable().getValueAt(sampel.getTable().getSelectedRow(),1).toString());
                 }
                 btnSampel.requestFocus();
+                    sampel=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         sampel.getTable().addKeyListener(new KeyListener() {
@@ -981,9 +978,18 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        sampel.isCek();
         sampel.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         sampel.setLocationRelativeTo(internalFrame1);
+        }
+        if (sampel == null) return;
+        if (!sampel.isVisible()) {
+            sampel.isCek();
+        }
+
+        if (sampel.isVisible()) {
+            sampel.toFront();
+            return;
+        }
         sampel.setVisible(true);
     }//GEN-LAST:event_btnSampelActionPerformed
 
@@ -1014,32 +1020,34 @@ public class LabKeslingCariPermintaanPengujianSampelDapatDilayani extends javax.
                 } finally {
                     if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
                 }
-                LabKeslingPenugasanPengujianSampel form=new LabKeslingPenugasanPengujianSampel(null,false);
-                form.addWindowListener(new WindowListener() {
-                    @Override
-                    public void windowOpened(WindowEvent e) {}
-                    @Override
-                    public void windowClosing(WindowEvent e) {}
+                if (penugasanpengujian == null || !penugasanpengujian.isDisplayable()) {
+                    penugasanpengujian=new LabKeslingPenugasanPengujianSampel(null,false);
+                    penugasanpengujian.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                    penugasanpengujian.addWindowListener(new WindowAdapter() {
                     @Override
                     public void windowClosed(WindowEvent e) {
-                        if(form.berhasil==true){
+                            if(penugasanpengujian.berhasil==true){
+                                if(tbDapatDilayani.getSelectedRow()!= -1){
                             tbDapatDilayani.setValueAt("Sudah Ada Penugasan",tbDapatDilayani.getSelectedRow(),6);
                         }
                     }
-                    @Override
-                    public void windowIconified(WindowEvent e) {}
-                    @Override
-                    public void windowDeiconified(WindowEvent e) {}
-                    @Override
-                    public void windowActivated(WindowEvent e) {}
-                    @Override
-                    public void windowDeactivated(WindowEvent e) {}
+                            penugasanpengujian=null;
+                        }
                 });
-                form.isCek();
-                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                form.setLocationRelativeTo(this);
-                form.setData(tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),1).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),2).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),3).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),4).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),5).toString());
-                form.setVisible(true);
+
+                    penugasanpengujian.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                    penugasanpengujian.setLocationRelativeTo(this);
+                }
+                if (!penugasanpengujian.isVisible()) {
+                    penugasanpengujian.isCek();
+                    penugasanpengujian.setData(tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),1).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),2).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),3).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),4).toString(),tbDapatDilayani.getValueAt(tbDapatDilayani.getSelectedRow(),5).toString());
+                }
+
+                if (penugasanpengujian.isVisible()) {
+                    penugasanpengujian.toFront();
+                }else{
+                    penugasanpengujian.setVisible(true);
+                }
                 this.setCursor(Cursor.getDefaultCursor());
             }else if(ChkAccor.isSelected()==false){
                 JOptionPane.showMessageDialog(null,"Silahkan tampilkan detail permintaan...!!!");

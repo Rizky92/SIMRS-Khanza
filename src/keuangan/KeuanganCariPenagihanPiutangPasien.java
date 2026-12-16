@@ -9,8 +9,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -27,6 +27,7 @@ import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -48,6 +49,9 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private DlgCariCaraBayar penjab;
+    private DlgCariPegawai pegawai;
+    private DlgAkunPenagihanPiutang akuntagih;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -714,12 +718,10 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
     */
 
     private void btnSuplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuplierActionPerformed
-        DlgCariCaraBayar penjab=new DlgCariCaraBayar(null,false);
-        penjab.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (penjab == null || !penjab.isDisplayable()) {
+            penjab=new DlgCariCaraBayar(null,false);
+            penjab.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            penjab.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(penjab.getTable().getSelectedRow()!= -1){
@@ -730,15 +732,12 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                     NoTelp.setText(penjab.getTable().getValueAt(penjab.getTable().getSelectedRow(),5).toString());
                 }
                 kdpenjab.requestFocus();
+                    penjab=null;
             }
             @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {penjab.emptTeks();}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
+                public void windowActivated(WindowEvent e) {
+                    penjab.emptTeks();
+                }
         });
 
         penjab.getTable().addKeyListener(new KeyListener() {
@@ -753,20 +752,26 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        penjab.isCek();
         penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         penjab.setLocationRelativeTo(internalFrame1);
-        penjab.setAlwaysOnTop(false);
+        }
+        if (penjab == null) return;
+        if (!penjab.isVisible()) {
+            penjab.isCek();
+        }
+
+        if (penjab.isVisible()) {
+            penjab.toFront();
+            return;
+        }
         penjab.setVisible(true);
     }//GEN-LAST:event_btnSuplierActionPerformed
 
     private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPetugasActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pegawai == null || !pegawai.isDisplayable()) {
+            pegawai=new DlgCariPegawai(null,false);
+            pegawai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pegawai.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pegawai.getTable().getSelectedRow()!= -1){
@@ -774,20 +779,22 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                     NmPeg.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),1).toString());
                 }
                 KdPeg.requestFocus();
+                    pegawai=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
-        pegawai.emptTeks();
+
         pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
+        }
+        if (pegawai == null) return;
+        if (!pegawai.isVisible()) {
+            pegawai.emptTeks();
+        }
+
+        if (pegawai.isVisible()) {
+            pegawai.toFront();
+            return;
+        }
         pegawai.setVisible(true);
     }//GEN-LAST:event_btnPetugasActionPerformed
 
@@ -796,12 +803,10 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
     }//GEN-LAST:event_Tanggal1KeyPressed
 
     private void btnBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarangActionPerformed
-        DlgAkunPenagihanPiutang akuntagih=new DlgAkunPenagihanPiutang(null,false);
-        akuntagih.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (akuntagih == null || !akuntagih.isDisplayable()) {
+            akuntagih=new DlgAkunPenagihanPiutang(null,false);
+            akuntagih.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            akuntagih.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akuntagih.getTable().getSelectedRow()!= -1){
@@ -811,15 +816,8 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
                     NoRek.setText(akuntagih.getTable().getValueAt(akuntagih.getTable().getSelectedRow(),5).toString());
                 }
                 KdAkun.requestFocus();
+                    akuntagih=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         akuntagih.getTable().addKeyListener(new KeyListener() {
@@ -834,10 +832,18 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        akuntagih.isCek();
         akuntagih.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         akuntagih.setLocationRelativeTo(internalFrame1);
-        akuntagih.setAlwaysOnTop(false);
+        }
+        if (akuntagih == null) return;
+        if (!akuntagih.isVisible()) {
+            akuntagih.isCek();
+        }
+
+        if (akuntagih.isVisible()) {
+            akuntagih.toFront();
+            return;
+        }
         akuntagih.setVisible(true);
     }//GEN-LAST:event_btnBarangActionPerformed
 

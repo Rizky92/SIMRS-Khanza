@@ -21,8 +21,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -31,6 +31,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -48,6 +49,7 @@ public class MasterTriaseSkala3 extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private MasterTriasePemeriksaan pemeriksaan;
 
     /** Creates new form DlgSpesialis
      * @param parent
@@ -617,12 +619,10 @@ public class MasterTriaseSkala3 extends javax.swing.JDialog {
     }//GEN-LAST:event_nmpemeriksaanKeyPressed
 
     private void btnPemeriksaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPemeriksaanActionPerformed
-        MasterTriasePemeriksaan pemeriksaan=new MasterTriasePemeriksaan(null,false);
-        pemeriksaan.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
+        if (pemeriksaan == null || !pemeriksaan.isDisplayable()) {
+            pemeriksaan=new MasterTriasePemeriksaan(null,false);
+            pemeriksaan.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pemeriksaan.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(pemeriksaan.getTable().getSelectedRow()!= -1){
@@ -630,15 +630,8 @@ public class MasterTriaseSkala3 extends javax.swing.JDialog {
                     nmpemeriksaan.setText(pemeriksaan.getTable().getValueAt(pemeriksaan.getTable().getSelectedRow(),1).toString());
                 }
                 btnPemeriksaan.requestFocus();
+                    pemeriksaan=null;
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
         });
 
         pemeriksaan.getTable().addKeyListener(new KeyListener() {
@@ -653,9 +646,18 @@ public class MasterTriaseSkala3 extends javax.swing.JDialog {
             @Override
             public void keyReleased(KeyEvent e) {}
         });
-        pemeriksaan.isCek();
         pemeriksaan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         pemeriksaan.setLocationRelativeTo(internalFrame1);
+        }
+        if (pemeriksaan == null) return;
+        if (!pemeriksaan.isVisible()) {
+            pemeriksaan.isCek();
+        }
+
+        if (pemeriksaan.isVisible()) {
+            pemeriksaan.toFront();
+            return;
+        }
         pemeriksaan.setVisible(true);
     }//GEN-LAST:event_btnPemeriksaanActionPerformed
 

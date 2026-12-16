@@ -1280,6 +1280,8 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
     private void MnCetakSuratHamilESignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratHamilESignActionPerformed
         if(TPasien.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else if(tbObat.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }else{
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString())){
                 WindowPhrase.setAlwaysOnTop(true);
@@ -1294,6 +1296,8 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
     private void MnCetakSuratHamilSertisignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratHamilSertisignActionPerformed
         if(TPasien.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+        }else if(tbObat.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }else{
             if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString())){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1303,7 +1307,6 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());
                 param.put("finger","#1A");
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 if(Valid.MyReportqryPDF2("rptSuratTidakHamilTTE.jasper","report","::[ Surat Keterangan Hamil/ Tidak Hamil ]::",
@@ -1412,6 +1415,8 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
         }else{
             if(TPasien.getText().trim().equals("")){
                 JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            }else if(tbObat.getSelectedRow()==-1){
+                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 Map<String, Object> param = new HashMap<>();
@@ -1420,7 +1425,6 @@ public final class SuratTidakHamil extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
-                param.put("emailrs",akses.getemailrs());
                 param.put("finger","#");
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                 if(Valid.MyReportqryPDF2("rptSuratTidakHamilTTE.jasper","report","::[ Surat Keterangan Hamil/ Tidak Hamil ]::",
