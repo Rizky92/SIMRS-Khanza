@@ -1,2 +1,22 @@
+* text=auto
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.sh   text eol=lf
+*.java text eol=lf
+*.form text eol=lf
+*.sql  text eol=lf
+
+*.jasper binary
+*.jar    binary
+*.dll    binary
+*.exe    binary
+*.png    binary
+*.jpg    binary
+*.gif    binary
+*.ico    binary
+*.wav    binary
+*.mp3    binary
+
 *.form linguist-generated
 *.jasper linguist-generated
