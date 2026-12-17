@@ -1265,7 +1265,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
             }
             this.setCursor(Cursor.getDefaultCursor());
         }
-}//GEN-LAST:event_BtnPrintActionPerformed
+    }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnCloseUrlActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseUrlActionPerformed
         URLSertisign.setText("");

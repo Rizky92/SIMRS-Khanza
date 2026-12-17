@@ -7274,7 +7274,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         }else{
             pasien.setVisible(true);
         }
-}//GEN-LAST:event_btnPasienActionPerformed
+    }//GEN-LAST:event_btnPasienActionPerformed
 
     private void btnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPasienKeyPressed
         Valid.pindah(evt,TCariPasien,DTPCari1);
