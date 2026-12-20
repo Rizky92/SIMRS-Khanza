@@ -857,9 +857,9 @@ public final class SuratPulangAtasPermintaanSendiri extends javax.swing.JDialog 
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -1273,7 +1273,7 @@ public final class SuratPulangAtasPermintaanSendiri extends javax.swing.JDialog 
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
         if(tbObat.getSelectedRow()!= -1){
             isPhoto();
-            TabDataMouseClicked(null);
+            TabDataStateChanged(null);
         }else{
             ChkAccor.setSelected(false);
             JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pernyataan..!!!");
@@ -1304,13 +1304,16 @@ public final class SuratPulangAtasPermintaanSendiri extends javax.swing.JDialog 
         }
     }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(tbObat.getSelectedRow()>-1){
             panggilPhoto();
         }else{
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih No.Pernyataan terlebih dahulu..!!");
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
         if(tbObat.getSelectedRow()>-1){

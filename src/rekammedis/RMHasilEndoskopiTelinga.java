@@ -1291,9 +1291,9 @@ public final class RMHasilEndoskopiTelinga extends javax.swing.JDialog {
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -1796,9 +1796,12 @@ public final class RMHasilEndoskopiTelinga extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnDicomActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         tampilOrthanc();
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void LiangTelingaKananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LiangTelingaKananKeyPressed
         Valid.pindah(evt,TelingaKiri,KeteranganLiangKanan);

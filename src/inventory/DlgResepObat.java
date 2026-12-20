@@ -1119,9 +1119,9 @@ public final class DlgResepObat extends javax.swing.JDialog {
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -2146,7 +2146,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                 Valid.textKosong(TCari,"No.Resep");
             }else{
                 isPhoto();
-                TabDataMouseClicked(null);
+                TabDataStateChanged(null);
             }
         }else{
             ChkAccor.setSelected(false);
@@ -2158,13 +2158,16 @@ public final class DlgResepObat extends javax.swing.JDialog {
         panggilPhoto();
     }//GEN-LAST:event_BtnRefreshPhotoActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabData.getSelectedIndex()==0){
             panggilTelaah();
         }else if(TabData.getSelectedIndex()==1){
             panggilPhoto();
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void BtnRefreshPhoto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRefreshPhoto1ActionPerformed
         panggilTelaah();
@@ -2690,7 +2693,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                 cmbDtk.setSelectedItem(tbResep.getValueAt(tbResep.getSelectedRow(),1).toString().substring(17,19));
                 Valid.SetTgl(DTPBeri,tbResep.getValueAt(tbResep.getSelectedRow(),1).toString().substring(0,10));
 
-                TabDataMouseClicked(null);
+                TabDataStateChanged(null);
             }
             getno=0;
         }
