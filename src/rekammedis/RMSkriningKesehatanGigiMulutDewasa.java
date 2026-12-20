@@ -1191,6 +1191,9 @@ public final class RMSkriningKesehatanGigiMulutDewasa extends javax.swing.JDialo
     }//GEN-LAST:event_HasilSkriningKeyPressed
 
     private void RutinKontrolItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RutinKontrolItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         hasilInterpretasi();
     }//GEN-LAST:event_RutinKontrolItemStateChanged
 

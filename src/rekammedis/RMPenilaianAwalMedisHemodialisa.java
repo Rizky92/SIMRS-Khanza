@@ -3087,6 +3087,9 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
     }//GEN-LAST:event_TNoRwKeyPressed
 
     private void CAPDItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CAPDItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(CAPD.getSelectedIndex()==0){
             TglCAPD.setEnabled(false);
         }else{
@@ -3095,6 +3098,9 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
     }//GEN-LAST:event_CAPDItemStateChanged
 
     private void TransplantasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TransplantasiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Transplantasi.getSelectedIndex()==0){
             TglTransplantasi.setEnabled(false);
         }else{

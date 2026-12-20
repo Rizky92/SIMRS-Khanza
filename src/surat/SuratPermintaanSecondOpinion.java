@@ -1268,6 +1268,9 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
     }//GEN-LAST:event_SaksiKeluargaKeyPressed
 
     private void HubunganPemohonItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_HubunganPemohonItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(HubunganPemohon.getSelectedIndex()==0){
             try {
                 ps=koneksi.prepareStatement("select concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab) asal,"+

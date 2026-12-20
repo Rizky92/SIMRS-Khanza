@@ -1420,6 +1420,9 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
     }//GEN-LAST:event_cetakbuktiActionPerformed
 
     private void TanggalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         autoNomor();
     }//GEN-LAST:event_TanggalItemStateChanged
 

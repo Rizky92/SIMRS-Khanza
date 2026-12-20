@@ -1925,10 +1925,16 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnEditKeyPressed
 
     private void DTPTanggalKontrol1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPTanggalKontrol1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_DTPTanggalKontrol1ItemStateChanged
 
     private void DTPTanggalKontrol2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPTanggalKontrol2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R2.setSelected(true);
     }//GEN-LAST:event_DTPTanggalKontrol2ItemStateChanged
 
@@ -2032,6 +2038,9 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
     }//GEN-LAST:event_DTPTanggalSurat1KeyPressed
 
     private void DTPTanggalSurat1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPTanggalSurat1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R1.setSelected(true);
     }//GEN-LAST:event_DTPTanggalSurat1ItemStateChanged
 

@@ -1435,42 +1435,72 @@ public final class RMSkriningInstrumenESAT extends javax.swing.JDialog {
     }//GEN-LAST:event_CatatanKeyPressed
 
     private void ESAT1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT1ItemStateChanged
 
     private void ESAT2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT2ItemStateChanged
 
     private void ESAT3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT3ItemStateChanged
 
     private void ESAT4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT4ItemStateChanged
 
     private void ESAT5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT5ItemStateChanged
 
     private void ESAT6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT6ItemStateChanged
 
     private void ESAT7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT7ItemStateChanged
 
     private void ESAT8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT8ItemStateChanged
 
     private void ESAT9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT9ItemStateChanged
 
     private void ESAT10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ESAT10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isTotal();
     }//GEN-LAST:event_ESAT10ItemStateChanged
 

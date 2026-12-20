@@ -3367,6 +3367,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_HasilPeriksaLabKeyPressed
 
     private void SkalaResiko1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko1.getSelectedIndex() == 0) {
             NilaiResiko1.setText("0");
         } else if (SkalaResiko1.getSelectedIndex() == 1) {
@@ -3378,6 +3381,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko1ItemStateChanged
 
     private void SkalaResiko2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko2.getSelectedIndex() == 0) {
             NilaiResiko2.setText("0");
         } else if (SkalaResiko2.getSelectedIndex() == 1) {
@@ -3389,6 +3395,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko2ItemStateChanged
 
     private void SkalaResiko10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko10.getSelectedIndex() == 0) {
             NilaiResiko10.setText("0");
         } else {
@@ -3398,6 +3407,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko10ItemStateChanged
 
     private void SkalaResiko9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko9.getSelectedIndex() == 0) {
             NilaiResiko9.setText("0");
         } else if (SkalaResiko9.getSelectedIndex() == 1) {
@@ -3409,6 +3421,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko9ItemStateChanged
 
     private void SkalaResiko8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko8.getSelectedIndex() == 0) {
             NilaiResiko8.setText("0");
         } else if (SkalaResiko8.getSelectedIndex() == 1) {
@@ -3420,6 +3435,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko8ItemStateChanged
 
     private void SkalaResiko7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko7.getSelectedIndex() == 0) {
             NilaiResiko7.setText("0");
         } else if (SkalaResiko7.getSelectedIndex() == 1) {
@@ -3433,6 +3451,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko7ItemStateChanged
 
     private void SkalaResiko6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko6.getSelectedIndex() == 0) {
             NilaiResiko6.setText("0");
         } else if (SkalaResiko6.getSelectedIndex() == 1) {
@@ -3446,6 +3467,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko6ItemStateChanged
 
     private void SkalaResiko5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko5.getSelectedIndex() == 0) {
             NilaiResiko5.setText("0");
         } else if (SkalaResiko5.getSelectedIndex() == 1) {
@@ -3457,6 +3481,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko5ItemStateChanged
 
     private void SkalaResiko4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko4.getSelectedIndex() == 0) {
             NilaiResiko4.setText("0");
         } else if (SkalaResiko4.getSelectedIndex() == 1) {
@@ -3468,6 +3495,9 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
     }//GEN-LAST:event_SkalaResiko4ItemStateChanged
 
     private void SkalaResiko3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SkalaResiko3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (SkalaResiko3.getSelectedIndex() == 0) {
             NilaiResiko3.setText("0");
         } else {

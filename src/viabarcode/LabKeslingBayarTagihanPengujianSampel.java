@@ -848,6 +848,9 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
     }//GEN-LAST:event_BtnNotaKeyPressed
 
     private void TanggalValidasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalValidasiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

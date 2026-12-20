@@ -2290,6 +2290,9 @@ public final class K3RSPeristiwa extends javax.swing.JDialog {
     }//GEN-LAST:event_btnKorbanActionPerformed
 
     private void TglInsidenItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglInsidenItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         birthday = TglLahir.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         p = Period.between(birthday,TglInsiden.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
         Usia.setText(String.valueOf(p.getYears()));

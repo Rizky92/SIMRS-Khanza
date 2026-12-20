@@ -1230,21 +1230,33 @@ public final class RMDataSkriningGiziKehamilan extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbSkor3KeyPressed
 
     private void cmbSkor1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Skor1.setText(""+cmbSkor1.getSelectedIndex());
         isjml();
     }//GEN-LAST:event_cmbSkor1ItemStateChanged
 
     private void cmbSkor2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Skor2.setText(""+cmbSkor2.getSelectedIndex());
         isjml();
     }//GEN-LAST:event_cmbSkor2ItemStateChanged
 
     private void cmbSkor3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Skor3.setText(""+cmbSkor3.getSelectedIndex());
         isjml();
     }//GEN-LAST:event_cmbSkor3ItemStateChanged
 
     private void cmbSkor4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbSkor4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Skor4.setText(""+cmbSkor4.getSelectedIndex());
         isjml();
     }//GEN-LAST:event_cmbSkor4ItemStateChanged

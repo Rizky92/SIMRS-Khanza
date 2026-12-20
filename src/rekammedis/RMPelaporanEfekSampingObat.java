@@ -3526,6 +3526,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo10KeyPressed
 
     private void Naranjo10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo10.getSelectedIndex()==0){
             NilaiNaranjo10.setText("0");
         }else if(Naranjo10.getSelectedIndex()==1){
@@ -3542,6 +3545,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo9KeyPressed
 
     private void Naranjo9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo9.getSelectedIndex()==0){
             NilaiNaranjo9.setText("0");
         }else if(Naranjo9.getSelectedIndex()==1){
@@ -3558,6 +3564,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo8KeyPressed
 
     private void Naranjo8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo8.getSelectedIndex()==0){
             NilaiNaranjo8.setText("0");
         }else if(Naranjo8.getSelectedIndex()==1){
@@ -3574,6 +3583,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo7KeyPressed
 
     private void Naranjo7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo7.getSelectedIndex()==0){
             NilaiNaranjo7.setText("0");
         }else if(Naranjo7.getSelectedIndex()==1){
@@ -3590,6 +3602,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo6KeyPressed
 
     private void Naranjo6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo6.getSelectedIndex()==0){
             NilaiNaranjo6.setText("0");
         }else if(Naranjo6.getSelectedIndex()==1){
@@ -3606,6 +3621,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo5KeyPressed
 
     private void Naranjo5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo5.getSelectedIndex()==0){
             NilaiNaranjo5.setText("0");
         }else if(Naranjo5.getSelectedIndex()==1){
@@ -3622,6 +3640,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo4KeyPressed
 
     private void Naranjo4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo4.getSelectedIndex()==0){
             NilaiNaranjo4.setText("0");
         }else if(Naranjo4.getSelectedIndex()==1){
@@ -3638,6 +3659,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo3KeyPressed
 
     private void Naranjo3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo3.getSelectedIndex()==0){
             NilaiNaranjo3.setText("0");
         }else if(Naranjo3.getSelectedIndex()==1){
@@ -3654,6 +3678,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo2KeyPressed
 
     private void Naranjo2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo2.getSelectedIndex()==0){
             NilaiNaranjo2.setText("0");
         }else if(Naranjo2.getSelectedIndex()==1){
@@ -3670,6 +3697,9 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     }//GEN-LAST:event_Naranjo1KeyPressed
 
     private void Naranjo1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_Naranjo1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(Naranjo1.getSelectedIndex()==0){
             NilaiNaranjo1.setText("0");
         }else if(Naranjo1.getSelectedIndex()==1){

@@ -1361,6 +1361,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSkriningAdiksiNikotinActionPerformed
 
     private void RokokDihisabItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RokokDihisabItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (RokokDihisab.getSelectedItem().toString()) {
             case "1-10":
                 NilaiRokokDihisab.setText("0");
@@ -1385,6 +1388,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_RokokDihisabKeyPressed
 
     private void MenyalakanRokokItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_MenyalakanRokokItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         switch (MenyalakanRokok.getSelectedItem().toString()) {
             case "Dalam 5 Menit":
                 NilaiMenyalakanRokok.setText("3");
@@ -1417,6 +1423,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_KesimpulanKeyPressed
 
     private void TidakRelaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TidakRelaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TidakRela.getSelectedIndex()==1){
             NilaiTidakRela.setText("1");
         }else{
@@ -1430,6 +1439,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_TidakRelaKeyPressed
 
     private void JamPertamaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JamPertamaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JamPertama.getSelectedIndex()==1){
             NilaiJamPertama.setText("1");
         }else{
@@ -1443,6 +1455,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_JamPertamaKeyPressed
 
     private void RasaInginItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_RasaInginItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(RasaIngin.getSelectedIndex()==1){
             NilaiRasaIngin.setText("1");
         }else{
@@ -1456,6 +1471,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }//GEN-LAST:event_RasaInginKeyPressed
 
     private void SakitBeratItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SakitBeratItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SakitBerat.getSelectedIndex()==1){
             NilaiSakitBerat.setText("1");
         }else{

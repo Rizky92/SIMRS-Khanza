@@ -1023,6 +1023,9 @@ public final class DlgKamar extends javax.swing.JDialog {
     }//GEN-LAST:event_btnKamarCariKeyPressed
 
     private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCrIsiItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         tampilSmc();
     }//GEN-LAST:event_CmbCrIsiItemStateChanged
 

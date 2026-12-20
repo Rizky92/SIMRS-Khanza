@@ -1196,6 +1196,9 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
     }//GEN-LAST:event_DeskripsiSamplingKeyPressed
 
     private void WaktuDiterimaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_WaktuDiterimaItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         try {
             autoNomor();
         } catch (Exception e) {

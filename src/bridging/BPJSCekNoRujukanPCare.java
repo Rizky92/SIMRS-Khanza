@@ -2871,6 +2871,9 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
     }//GEN-LAST:event_CmbJkKeyPressed
 
     private void DTPLahirItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPLahirItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         lahir = DTPLahir.getDate();
         birthday = lahir.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         p = Period.between(birthday,today);
@@ -5305,6 +5308,9 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
     }//GEN-LAST:event_CatatanKeyPressed
 
     private void JenisPelayananItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisPelayananItemStateChanged
+        if (null != evt && java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(JenisPelayanan.getSelectedIndex()==1){
             LabelPoli.setText("Poli Tujuan :");
             NaikKelas.setEnabled(false);
@@ -5350,6 +5356,9 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
     }//GEN-LAST:event_KatarakKeyPressed
 
     private void NaikKelasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_NaikKelasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(NaikKelas.getSelectedIndex()>0){
             if(Pembiayaan.getSelectedIndex()==0){
                 Pembiayaan.setSelectedIndex(1);
@@ -5546,6 +5555,9 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
     }//GEN-LAST:event_btnKecamatanKeyPressed
 
     private void TujuanKunjunganItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TujuanKunjunganItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(TujuanKunjungan.getSelectedIndex()==0){
             FlagProsedur.setEnabled(false);
             FlagProsedur.setSelectedIndex(0);
@@ -5888,6 +5900,9 @@ public final class BPJSCekNoRujukanPCare extends javax.swing.JDialog {
     }//GEN-LAST:event_ppStatusFingerBtnPrintActionPerformed
 
     private void LakaLantasItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_LakaLantasItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(LakaLantas.getSelectedIndex()==0){
             TanggalKKL.setEnabled(false);
             Keterangan.setEditable(false);

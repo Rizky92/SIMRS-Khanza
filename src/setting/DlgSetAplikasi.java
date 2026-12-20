@@ -648,6 +648,9 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariLogoActionPerformed
 
     private void YesNoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_YesNoItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if (YesNo.getSelectedIndex() == 0) {
             BtnCariGb.setEnabled(true);
         } else {

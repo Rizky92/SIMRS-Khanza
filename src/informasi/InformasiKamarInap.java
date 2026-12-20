@@ -512,6 +512,9 @@ public class InformasiKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void DTPCari1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
          R2.setSelected(true);
          runBackground(() ->tampil());
 
@@ -565,6 +568,9 @@ public class InformasiKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_BangsalCariKeyPressed
 
     private void DTPCari3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DTPCari3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_DTPCari3ItemStateChanged
@@ -574,6 +580,9 @@ public class InformasiKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_DTPCari3KeyPressed
 
     private void cmbJam1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbJam1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbJam1ItemStateChanged
@@ -599,6 +608,9 @@ public class InformasiKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbMnt2KeyPressed
 
     private void cmbJam2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbJam2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbJam2ItemStateChanged
@@ -608,21 +620,33 @@ public class InformasiKamarInap extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbJam2KeyPressed
 
     private void cmbMnt1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbMnt1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbMnt1ItemStateChanged
 
     private void cmbDtk1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbDtk1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbDtk1ItemStateChanged
 
     private void cmbMnt2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbMnt2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbMnt2ItemStateChanged
 
     private void cmbDtk2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbDtk2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         R3.setSelected(true);
         runBackground(() ->tampil());
     }//GEN-LAST:event_cmbDtk2ItemStateChanged

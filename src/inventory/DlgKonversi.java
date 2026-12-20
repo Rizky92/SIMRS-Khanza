@@ -652,10 +652,16 @@ public final class DlgKonversi extends javax.swing.JDialog {
     }//GEN-LAST:event_n2KeyPressed
 
     private void kdsat1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_kdsat1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Sequel.cariIsi("select kodesatuan.satuan from kodesatuan where kodesatuan.kode_sat=?", nmsat1,kdsat1.getSelectedItem().toString());
     }//GEN-LAST:event_kdsat1ItemStateChanged
 
     private void kdsat2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_kdsat2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        Sequel.cariIsi("select kodesatuan.satuan from kodesatuan where kodesatuan.kode_sat=?", nmsat2,kdsat2.getSelectedItem().toString());
     }//GEN-LAST:event_kdsat2ItemStateChanged
 

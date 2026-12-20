@@ -1085,6 +1085,9 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
     }//GEN-LAST:event_formWindowOpened
 
     private void TanggalSuratItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TanggalSuratItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         Valid.autonomorSmc(NoSurat, "SKD", "", "surat_keterangan_sehat", "no_surat", 3, "0", TanggalSurat);
     }//GEN-LAST:event_TanggalSuratItemStateChanged
 

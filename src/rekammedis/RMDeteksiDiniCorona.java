@@ -1486,38 +1486,65 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnPtgKeyPressed
 
     private void A1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_A1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_A1ItemStateChanged
 
     private void A2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_A2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_A2ItemStateChanged
 
     private void A3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_A3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_A3ItemStateChanged
 
     private void B1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B1ItemStateChanged
 
     private void B2aItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B2aItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B2aItemStateChanged
 
     private void B2bItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B2bItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B2bItemStateChanged
 
     private void B2cItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B2cItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B2cItemStateChanged
 
     private void B2dItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B2dItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B2dItemStateChanged
 
     private void B2eItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_B2eItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         isHitung();
     }//GEN-LAST:event_B2eItemStateChanged
 

@@ -2040,6 +2040,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ20KeyPressed
 
     private void SRQ1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ1.getSelectedIndex()==1){
             NilaiSRQ1.setText("1");
         }else{
@@ -2049,6 +2052,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ1ItemStateChanged
 
     private void SRQ2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ2.getSelectedIndex()==1){
             NilaiSRQ2.setText("1");
         }else{
@@ -2058,6 +2064,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ2ItemStateChanged
 
     private void SRQ3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ3.getSelectedIndex()==1){
             NilaiSRQ3.setText("1");
         }else{
@@ -2067,6 +2076,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ3ItemStateChanged
 
     private void SRQ4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ4.getSelectedIndex()==1){
             NilaiSRQ4.setText("1");
         }else{
@@ -2076,6 +2088,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ4ItemStateChanged
 
     private void SRQ5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ5.getSelectedIndex()==1){
             NilaiSRQ5.setText("1");
         }else{
@@ -2085,6 +2100,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ5ItemStateChanged
 
     private void SRQ6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ6.getSelectedIndex()==1){
             NilaiSRQ6.setText("1");
         }else{
@@ -2094,6 +2112,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ6ItemStateChanged
 
     private void SRQ7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ7.getSelectedIndex()==1){
             NilaiSRQ7.setText("1");
         }else{
@@ -2103,6 +2124,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ7ItemStateChanged
 
     private void SRQ8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ8.getSelectedIndex()==1){
             NilaiSRQ8.setText("1");
         }else{
@@ -2112,6 +2136,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ8ItemStateChanged
 
     private void SRQ9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ9.getSelectedIndex()==1){
             NilaiSRQ9.setText("1");
         }else{
@@ -2121,6 +2148,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ9ItemStateChanged
 
     private void SRQ10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ10.getSelectedIndex()==1){
             NilaiSRQ10.setText("1");
         }else{
@@ -2130,6 +2160,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ10ItemStateChanged
 
     private void SRQ11ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ11ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ11.getSelectedIndex()==1){
             NilaiSRQ11.setText("1");
         }else{
@@ -2139,6 +2172,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ11ItemStateChanged
 
     private void SRQ12ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ12ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ12.getSelectedIndex()==1){
             NilaiSRQ12.setText("1");
         }else{
@@ -2148,6 +2184,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ12ItemStateChanged
 
     private void SRQ13ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ13ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ13.getSelectedIndex()==1){
             NilaiSRQ13.setText("1");
         }else{
@@ -2157,6 +2196,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ13ItemStateChanged
 
     private void SRQ14ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ14ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ14.getSelectedIndex()==1){
             NilaiSRQ14.setText("1");
         }else{
@@ -2166,6 +2208,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ14ItemStateChanged
 
     private void SRQ15ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ15ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ15.getSelectedIndex()==1){
             NilaiSRQ15.setText("1");
         }else{
@@ -2175,6 +2220,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ15ItemStateChanged
 
     private void SRQ16ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ16ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ16.getSelectedIndex()==1){
             NilaiSRQ16.setText("1");
         }else{
@@ -2184,6 +2232,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ16ItemStateChanged
 
     private void SRQ17ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ17ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ17.getSelectedIndex()==1){
             NilaiSRQ17.setText("1");
         }else{
@@ -2193,6 +2244,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ17ItemStateChanged
 
     private void SRQ18ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ18ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ18.getSelectedIndex()==1){
             NilaiSRQ18.setText("1");
         }else{
@@ -2202,6 +2256,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ18ItemStateChanged
 
     private void SRQ19ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ19ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(SRQ19.getSelectedIndex()==1){
             NilaiSRQ19.setText("1");
         }else{
@@ -2211,6 +2268,9 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }//GEN-LAST:event_SRQ19ItemStateChanged
 
     private void SRQ20ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_SRQ20ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        if(SRQ20.getSelectedIndex()==1){
             NilaiSRQ20.setText("1");
         }else{

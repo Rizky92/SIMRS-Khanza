@@ -1295,26 +1295,41 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
     }//GEN-LAST:event_CURB5KeyPressed
 
     private void CURB1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CURB1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiCURB1.setText(Integer.toString(CURB1.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_CURB1ItemStateChanged
 
     private void CURB2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CURB2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiCURB2.setText(Integer.toString(CURB2.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_CURB2ItemStateChanged
 
     private void CURB3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CURB3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
        NilaiCURB3.setText(Integer.toString(CURB3.getSelectedIndex()));
        isTotal();
     }//GEN-LAST:event_CURB3ItemStateChanged
 
     private void CURB4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CURB4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiCURB4.setText(Integer.toString(CURB4.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_CURB4ItemStateChanged
 
     private void CURB5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CURB5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         NilaiCURB5.setText(Integer.toString(CURB5.getSelectedIndex()));
         isTotal();
     }//GEN-LAST:event_CURB5ItemStateChanged

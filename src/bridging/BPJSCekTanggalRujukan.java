@@ -554,6 +554,9 @@ public final class BPJSCekTanggalRujukan extends javax.swing.JDialog {
     }//GEN-LAST:event_tbBangsal2KeyPressed
 
     private void cmbStatusItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbStatusItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         TabRawatMouseClicked(null);
     }//GEN-LAST:event_cmbStatusItemStateChanged
 

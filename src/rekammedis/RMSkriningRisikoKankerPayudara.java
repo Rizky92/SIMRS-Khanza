@@ -2900,6 +2900,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_MnSkriningRisikoKankerPayudaraActionPerformed
 
     private void FaktorAwal1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal1.getSelectedIndex()==1){
             NilaiFaktorAwal1.setText("1");
         }else{
@@ -2913,6 +2916,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal1KeyPressed
 
     private void FaktorAwal2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal2.getSelectedIndex()==1){
             NilaiFaktorAwal2.setText("1");
         }else{
@@ -2930,6 +2936,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_ChkInputActionPerformed
 
     private void FaktorRisikoTinggi1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi1.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi1.setText("5");
         }else{
@@ -2943,6 +2952,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi1KeyPressed
 
     private void FaktorRisikoTinggi2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi2.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi2.setText("5");
         }else{
@@ -2960,6 +2972,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_RekomendasiKeyPressed
 
     private void FaktorRisikoTinggi3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi3.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi3.setText("5");
         }else{
@@ -2973,6 +2988,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi3KeyPressed
 
     private void FaktorRisikoTinggi4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi4.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi4.setText("5");
         }else{
@@ -2986,6 +3004,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi4KeyPressed
 
     private void FaktorRisikoTinggi5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi5.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi5.setText("5");
         }else{
@@ -2999,6 +3020,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi5KeyPressed
 
     private void FaktorRisikoTinggi6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi6.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi6.setText("5");
         }else{
@@ -3012,6 +3036,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi6KeyPressed
 
     private void FaktorAwal3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal3.getSelectedIndex()==1){
             NilaiFaktorAwal3.setText("1");
         }else{
@@ -3025,6 +3052,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal3KeyPressed
 
     private void FaktorAwal4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal4.getSelectedIndex()==1){
             NilaiFaktorAwal4.setText("1");
         }else{
@@ -3038,6 +3068,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal4KeyPressed
 
     private void FaktorAwal5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal5.getSelectedIndex()==1){
             NilaiFaktorAwal5.setText("1");
         }else{
@@ -3051,6 +3084,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal5KeyPressed
 
     private void FaktorAwal6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal6.getSelectedIndex()==1){
             NilaiFaktorAwal6.setText("1");
         }else{
@@ -3064,6 +3100,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal6KeyPressed
 
     private void FaktorAwal7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal7.getSelectedIndex()==1){
             NilaiFaktorAwal7.setText("1");
         }else{
@@ -3077,6 +3116,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal7KeyPressed
 
     private void FaktorAwal8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal8.getSelectedIndex()==1){
             NilaiFaktorAwal8.setText("1");
         }else{
@@ -3090,6 +3132,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal8KeyPressed
 
     private void FaktorAwal9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal9.getSelectedIndex()==1){
             NilaiFaktorAwal9.setText("1");
         }else{
@@ -3103,6 +3148,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal9KeyPressed
 
     private void FaktorAwal10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal10.getSelectedIndex()==1){
             NilaiFaktorAwal10.setText("1");
         }else{
@@ -3116,6 +3164,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal10KeyPressed
 
     private void FaktorAwal11ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal11ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal11.getSelectedIndex()==1){
             NilaiFaktorAwal11.setText("1");
         }else{
@@ -3129,6 +3180,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal11KeyPressed
 
     private void FaktorAwal12ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal12ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal12.getSelectedIndex()==1){
             NilaiFaktorAwal12.setText("1");
         }else{
@@ -3142,6 +3196,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal12KeyPressed
 
     private void FaktorAwal13ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal13ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal13.getSelectedIndex()==1){
             NilaiFaktorAwal13.setText("1");
         }else{
@@ -3155,6 +3212,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal13KeyPressed
 
     private void FaktorAwal14ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorAwal14ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorAwal14.getSelectedIndex()==1){
             NilaiFaktorAwal14.setText("1");
         }else{
@@ -3168,6 +3228,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorAwal14KeyPressed
 
     private void FaktorRisikoTinggi7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi7.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi7.setText("5");
         }else{
@@ -3181,6 +3244,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi7KeyPressed
 
     private void FaktorRisikoTinggi8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi8.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi8.setText("5");
         }else{
@@ -3194,6 +3260,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi8KeyPressed
 
     private void FaktorRisikoTinggi9ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi9ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi9.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi9.setText("5");
         }else{
@@ -3207,6 +3276,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi9KeyPressed
 
     private void FaktorRisikoTinggi10ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi10ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi10.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi10.setText("5");
         }else{
@@ -3220,6 +3292,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi10KeyPressed
 
     private void FaktorRisikoTinggi11ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi11ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi11.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi11.setText("5");
         }else{
@@ -3233,6 +3308,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi11KeyPressed
 
     private void FaktorRisikoTinggi12ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi12ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi12.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi12.setText("5");
         }else{
@@ -3246,6 +3324,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi12KeyPressed
 
     private void FaktorRisikoTinggi13ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_FaktorRisikoTinggi13ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(FaktorRisikoTinggi13.getSelectedIndex()==1){
             NilaiFaktorRisikoTinggi13.setText("5");
         }else{
@@ -3259,6 +3340,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_FaktorRisikoTinggi13KeyPressed
 
     private void KecurigaanKeganasan1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan1ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan1.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan1.setText("10");
         }else{
@@ -3272,6 +3356,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan1KeyPressed
 
     private void KecurigaanKeganasan2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan2ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan2.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan2.setText("10");
         }else{
@@ -3285,6 +3372,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan2KeyPressed
 
     private void KecurigaanKeganasan3ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan3ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan3.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan3.setText("10");
         }else{
@@ -3298,6 +3388,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan3KeyPressed
 
     private void KecurigaanKeganasan4ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan4ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan4.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan4.setText("10");
         }else{
@@ -3311,6 +3404,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan4KeyPressed
 
     private void KecurigaanKeganasan5ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan5ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan5.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan5.setText("10");
         }else{
@@ -3324,6 +3420,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan5KeyPressed
 
     private void KecurigaanKeganasan6ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan6ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan6.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan6.setText("10");
         }else{
@@ -3337,6 +3436,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan6KeyPressed
 
     private void KecurigaanKeganasan7ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan7ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan7.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan7.setText("10");
         }else{
@@ -3350,6 +3452,9 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }//GEN-LAST:event_KecurigaanKeganasan7KeyPressed
 
     private void KecurigaanKeganasan8ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_KecurigaanKeganasan8ItemStateChanged
+        if (java.awt.event.ItemEvent.SELECTED != evt.getStateChange()) {
+            return;
+        }
         if(KecurigaanKeganasan8.getSelectedIndex()==1){
             NilaiKecurigaanKeganasan8.setText("10");
         }else{
