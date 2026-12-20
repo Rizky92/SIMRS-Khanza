@@ -735,7 +735,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                             payload.putObject("specimen").put("reference", "Specimen/"+tbObat.getValueAt(i,13).toString());
                             payload.put("effectiveDateTime", tbObat.getValueAt(i,20).toString().replace(" ","T")+"+07:00");
                             payload.put("issued", tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00");
-                            payload.put("valueString", tbObat.getValueAt(i,11).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t"," "));
+                            payload.put("valueString", tbObat.getValueAt(i,11).toString().replaceAll("\t"," "));
                             json = mapper.writeValueAsString(payload);
                             System.out.println("URL : "+link+"/Observation");
                             System.out.println("Request JSON : "+json);
@@ -877,7 +877,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                             payload.putObject("specimen").put("reference", "Specimen/"+tbObat.getValueAt(i,13).toString());
                             payload.put("effectiveDateTime", tbObat.getValueAt(i,20).toString().replace(" ","T")+"+07:00");
                             payload.put("issued", tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00");
-                            payload.put("valueString", tbObat.getValueAt(i,11).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t"," "));
+                            payload.put("valueString", tbObat.getValueAt(i,11).toString().replaceAll("\t"," "));
                             json = mapper.writeValueAsString(payload);
                             System.out.println("URL : "+link+"/Observation/"+tbObat.getValueAt(i,18).toString());
                             System.out.println("Request JSON : "+json);

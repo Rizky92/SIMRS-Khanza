@@ -40,6 +40,7 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import smc.satusehat.ResourceSender;
+import smc.utils.JSONSMC;
 
 /**
  *
@@ -658,17 +659,20 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"no-rawat\"," +
                                                             "\"text\": \"No. Rawat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,2).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,2).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,2).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"no-rm\"," +
                                                             "\"text\": \"No. RM\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,3).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,3).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,3).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"no-resep\"," +
                                                             "\"text\": \"No. Resep\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,10).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,10).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,10).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -679,82 +683,98 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"tr-1-tepat-identifikasi-pasien\"," +
                                                             "\"text\": \"1. Tepat Identifikasi Pasien\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,12).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,12).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,12).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-1-tepat-identifikasi-pasien-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,13).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-2-tepat-obat\"," +
                                                             "\"text\": \"2. Tepat Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,14).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,14).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,14).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-2-tepat-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,15).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-3-tepat-dosis\"," +
                                                             "\"text\": \"3. Tepat Dosis\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,16).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,16).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,16).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-3-tepat-dosis-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,17).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-4-tepat-cara-pemberian\"," +
                                                             "\"text\": \"4. Tepat Cara Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,18).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,18).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,18).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-4-tepat-cara-pemberian-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,19).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-5-tepat-waktu-pemberian\"," +
                                                             "\"text\": \"5. Tepat Waktu Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,20).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,20).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,20).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-5-tepat-waktu-pemberian-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,21).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-6-duplikasi-obat\"," +
                                                             "\"text\": \"6. Ada Tidak Duplikasi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,22).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,22).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,22).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-6-duplikasi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,23).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-7-interaksi-obat\"," +
                                                             "\"text\": \"7. Interaksi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,24).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,24).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-7-interaksi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,25).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-8-kontra-indikasi-obat\"," +
                                                             "\"text\": \"8. Kontra Indikasi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,26).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,26).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,26).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-8-kontra-indikasi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,27).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -765,27 +785,32 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"to-1-tepat-pasien\"," +
                                                             "\"text\": \"1. Tepat Pasien\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,28).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,28).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,28).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-2-tepat-obat\"," +
                                                             "\"text\": \"2. Tepat Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,29).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,29).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,29).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-3-tepat-dosis\"," +
                                                             "\"text\": \"3. Tepat Dosis\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,30).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,30).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,30).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-4-tepat-cara-pemberian\"," +
                                                             "\"text\": \"4. Tepat Cara Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,31).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,31).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,31).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-5-tepat-waktu-pemberian\"," +
                                                             "\"text\": \"5. Tepat Waktu Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,32).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,32).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,32).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}" +
@@ -884,17 +909,20 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"no-rawat\"," +
                                                             "\"text\": \"No. Rawat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,2).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,2).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,2).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"no-rm\"," +
                                                             "\"text\": \"No. RM\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,3).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,3).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,3).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"no-resep\"," +
                                                             "\"text\": \"No. Resep\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,10).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,10).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,10).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -905,82 +933,98 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"tr-1-tepat-identifikasi-pasien\"," +
                                                             "\"text\": \"1. Tepat Identifikasi Pasien\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,12).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,12).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,12).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-1-tepat-identifikasi-pasien-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,13).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,13).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-2-tepat-obat\"," +
                                                             "\"text\": \"2. Tepat Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,14).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,14).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,14).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-2-tepat-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,15).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,15).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-3-tepat-dosis\"," +
                                                             "\"text\": \"3. Tepat Dosis\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,16).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,16).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,16).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-3-tepat-dosis-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,17).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,17).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-4-tepat-cara-pemberian\"," +
                                                             "\"text\": \"4. Tepat Cara Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,18).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,18).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,18).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-4-tepat-cara-pemberian-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,19).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,19).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-5-tepat-waktu-pemberian\"," +
                                                             "\"text\": \"5. Tepat Waktu Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,20).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,20).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,20).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-5-tepat-waktu-pemberian-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,21).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,21).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-6-duplikasi-obat\"," +
                                                             "\"text\": \"6. Ada Tidak Duplikasi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,22).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,22).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,22).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-6-duplikasi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,23).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,23).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-7-interaksi-obat\"," +
                                                             "\"text\": \"7. Interaksi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,24).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,24).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,24).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-7-interaksi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,25).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,25).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-8-kontra-indikasi-obat\"," +
                                                             "\"text\": \"8. Kontra Indikasi Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,26).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,26).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,26).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"tr-8-kontra-indikasi-obat-ket\"," +
                                                             "\"text\": \"Keterangan\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,27).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,27).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -991,27 +1035,32 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                                         "{" +
                                                             "\"linkId\": \"to-1-tepat-pasien\"," +
                                                             "\"text\": \"1. Tepat Pasien\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,28).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,28).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,28).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-2-tepat-obat\"," +
                                                             "\"text\": \"2. Tepat Obat\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,29).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,29).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,29).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-3-tepat-dosis\"," +
                                                             "\"text\": \"3. Tepat Dosis\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,30).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,30).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,30).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-4-tepat-cara-pemberian\"," +
                                                             "\"text\": \"4. Tepat Cara Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,31).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,31).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,31).toString())+"\"}]" +
                                                         "}," +
                                                         "{" +
                                                             "\"linkId\": \"to-5-tepat-waktu-pemberian\"," +
                                                             "\"text\": \"5. Tepat Waktu Pemberian\"," +
-                                                            "\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,32).toString()+"\"}]" +
+                                                            //"\"answer\": [{\"valueString\": \""+tbObat.getValueAt(i,32).toString()+"\"}]" +
+                                                            "\"answer\": [{\"valueString\": \""+JSONSMC.escape(tbObat.getValueAt(i,32).toString())+"\"}]" +
                                                         "}" +
                                                     "]" +
                                                 "}" +
