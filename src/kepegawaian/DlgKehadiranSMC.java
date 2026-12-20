@@ -43,6 +43,7 @@ import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
@@ -346,6 +347,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         label23 = new widget.Label();
         TCariImpor = new widget.TextBox();
         BtnCariImpor = new widget.Button();
+        CekSemuaImpor = new widget.CekBox();
         label16 = new widget.Label();
         LCountImpor = new widget.Label();
         BtnKeluarImpor = new widget.Button();
@@ -693,6 +695,17 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             }
         });
         panelbawah1.add(BtnCariImpor);
+
+        CekSemuaImpor.setText("Tampilkan Semua");
+        CekSemuaImpor.setToolTipText("Centang untuk menampilkan semua pegawai di rekap, biarkan kosong untuk menampilkan pegawai yang masih perlu dikoreksi saja");
+        CekSemuaImpor.setName("CekSemuaImpor"); // NOI18N
+        CekSemuaImpor.setPreferredSize(new java.awt.Dimension(115, 23));
+        CekSemuaImpor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CekSemuaImporActionPerformed(evt);
+            }
+        });
+        panelbawah1.add(CekSemuaImpor);
 
         label16.setText("Record :");
         label16.setName("label16"); // NOI18N
@@ -1871,6 +1884,10 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbScanImporMouseClicked
 
+    private void CekSemuaImporActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CekSemuaImporActionPerformed
+        tampilHasilImport();
+    }//GEN-LAST:event_CekSemuaImporActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1908,6 +1925,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     private widget.Button BtnTerapkan;
     private widget.CekBox CekDatangDetail;
     private widget.CekBox CekPulangDetail;
+    private widget.CekBox CekSemuaImpor;
     private smc.ui.swing.ComboBoxSMC Departemen;
     private widget.TextBox JamShiftDetail;
     private widget.ComboBox JenisDetail;
@@ -2392,7 +2410,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         listRekap.clear();
         tabModeImport.setRowCount(0);
         for (Pegawai pegawai : listImport) {
-            if (!cocok(kata, pegawai.nik, pegawai.nama)) {
+            if (!cocok(kata, pegawai.nik, pegawai.nama) || (!CekSemuaImpor.isSelected() && !adaOranye(pegawai))) {
                 continue;
             }
 
@@ -3552,6 +3570,8 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
 
         for (ImportShift shift : pegawai.jadwal) {
             shift.datang = null;
+            shift.gandaLuarJadwal = false;
+            shift.modeOtomatis = false;
             shift.pulang = null;
             shift.scanDatang = null;
             shift.scanPulang = null;
@@ -3622,9 +3642,237 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
                 batas = berikutnya.getDatang();
             }
 
+            LocalDateTime batasLanjut = null;
+            if (null != shift.getDatang()) {
+                batasLanjut = shift.getDatang().plusHours(24);
+
+                LocalDateTime awalBerikutnya = null == berikutnya ? null : null == berikutnya.getDatang() ? berikutnya.jadwalMasuk : berikutnya.getDatang();
+                if (null != awalBerikutnya && awalBerikutnya.isBefore(batasLanjut)) {
+                    batasLanjut = awalBerikutnya;
+                }
+            }
+
             ScanFinger scan = cariScan(pegawai, false, dasar.plusSeconds(1), batas, true);
-            if (null != scan) {
+            if (null == scan && null != batasLanjut) {
+                scan = cariScan(pegawai, false, dasar.plusSeconds(1), batasLanjut, true);
+            }
+
+            if (null == scan) {
+                continue;
+            }
+
+            if (null == batasLanjut) {
                 pakaiScan(scan, shift, false);
+
+                continue;
+            }
+
+            List<ScanFinger> ganda = scanGanda(pegawai, scan, true, dasar.plusSeconds(1), scan.waktu);
+            ScanFinger terawal = ganda.isEmpty() ? scan : ganda.remove(ganda.size() - 1);
+            if (scan != terawal) {
+                ganda.add(scan);
+            }
+
+            ganda.addAll(scanGanda(pegawai, scan, false, scan.waktu, batasLanjut));
+
+            pakaiScan(terawal, shift, false);
+            ganda.forEach(item -> tandaiScanGanda(item, shift, false));
+        }
+
+        serapScanTetangga(pegawai);
+
+        for (ImportShift shift : pegawai.jadwal) {
+            if (null != shift.scanDatang && null == shift.datangManual && null != shift.getPulang()) {
+                scanGanda(pegawai, shift.scanDatang, false, shift.scanDatang.waktu, shift.getPulang()).forEach(item -> tandaiScanGanda(item, shift, true));
+            }
+        }
+
+        for (ImportShift shift : pegawai.jadwal) {
+            if (!shift.tanggal.isBefore(awalPasang(pegawai))) {
+                koreksiModeOtomatis(pegawai, shift);
+            }
+        }
+
+        serapScanTetangga(pegawai);
+        tandaiGandaLuarJadwal(pegawai);
+    }
+
+    private void serapScanTetangga(Pegawai pegawai) {
+        for (ImportShift shift : pegawai.jadwal) {
+            if (!shift.tanggal.isBefore(awalPasang(pegawai)) && null != shift.getDatang() && null != shift.getPulang()) {
+                serapScanTetangga(pegawai, shift, true);
+                serapScanTetangga(pegawai, shift, false);
+            }
+        }
+    }
+
+    private void serapScanTetangga(Pegawai pegawai, ImportShift shift, boolean datang) {
+        ScanFinger dipakai = datang ? shift.scanDatang : shift.scanPulang;
+        if (null == dipakai || null != (datang ? shift.datangManual : shift.pulangManual)) {
+            return;
+        }
+
+        String sisi = datang ? "Datang " : "Pulang ";
+        List<ScanFinger> kelompok = pegawai.scan.stream()
+            .filter(item -> item.shift == shift && item.dipakai.startsWith(sisi) && !item.dipakai.endsWith(" (koreksi)"))
+            .collect(Collectors.toList());
+        int awal = pegawai.scan.indexOf(kelompok.get(0)), akhir = pegawai.scan.indexOf(kelompok.get(kelompok.size() - 1));
+        boolean diserap = false, bedaMode = false, lanjut = true;
+
+        while (lanjut) {
+            lanjut = false;
+
+            for (int i : new int[] {awal - 1, akhir + 1}) {
+                if (0 > i || i >= pegawai.scan.size()) {
+                    continue;
+                }
+
+                ScanFinger lain = pegawai.scan.get(i), dekat = pegawai.scan.get(i < awal ? awal : akhir);
+                if (lain.dipakai.isEmpty() && null == lain.kunciRekap && 0 >= Duration.between(dekat.waktu, lain.waktu).abs().compareTo(Duration.ofMinutes(30))) {
+                    tandaiScanGanda(lain, shift, datang);
+                    bedaMode = bedaMode || !Boolean.valueOf(datang).equals(lain.masuk);
+                    awal = Math.min(awal, i);
+                    akhir = Math.max(akhir, i);
+                    diserap = true;
+                    lanjut = true;
+                }
+            }
+        }
+
+        ScanFinger terawal = pegawai.scan.get(awal);
+        if (diserap && terawal != dipakai) {
+            tandaiScanGanda(dipakai, shift, datang);
+            pakaiScan(terawal, shift, datang);
+        }
+
+        if (bedaMode) {
+            shift.modeOtomatis = true;
+        }
+    }
+
+    private void koreksiModeOtomatis(Pegawai pegawai, ImportShift shift) {
+        if (null != shift.datangManual || null != shift.pulangManual || (null == shift.scanDatang) == (null == shift.scanPulang)) {
+            return;
+        }
+
+        boolean masuk = null != shift.scanDatang;
+        ScanFinger scan = masuk ? shift.scanDatang : shift.scanPulang;
+        LocalDateTime dari = shift.jadwalMasuk.minusHours(3), sampai = shift.jadwalPulang.plusHours(3).plusSeconds(1);
+
+        List<ScanFinger> rangkaian = scanGanda(pegawai, scan, true, dari, sampai);
+        Collections.reverse(rangkaian);
+        rangkaian.add(scan);
+        rangkaian.addAll(scanGanda(pegawai, scan, false, dari, sampai));
+
+        LocalDateTime tengah = shift.jadwalMasuk.plus(Duration.between(shift.jadwalMasuk, shift.jadwalPulang).dividedBy(2));
+        ScanFinger pinjaman = null;
+        if (rangkaian.stream().allMatch(item -> masuk == item.waktu.isBefore(tengah))) {
+            pinjaman = scanPinjaman(pegawai, shift, rangkaian.get(masuk ? rangkaian.size() - 1 : 0), masuk);
+            if (null == pinjaman) {
+                return;
+            }
+
+            rangkaian.add(masuk ? rangkaian.size() : 0, pinjaman);
+        }
+
+        List<ScanFinger> awal = rangkaian.stream().filter(item -> item.waktu.isBefore(tengah)).collect(Collectors.toList());
+        List<ScanFinger> akhir = rangkaian.stream().filter(item -> !item.waktu.isBefore(tengah)).collect(Collectors.toList());
+        LocalDateTime tepi = masuk ? shift.jadwalPulang : shift.jadwalMasuk;
+
+        if (awal.isEmpty() || akhir.isEmpty() || (masuk ? akhir : awal).stream().anyMatch(item -> 0 < Duration.between(tepi, item.waktu).abs().compareTo(Duration.ofHours(3)))) {
+            return;
+        }
+
+        if (null != pinjaman) {
+            lepasPinjaman(pegawai, pinjaman);
+        }
+
+        scan.dipakai = "";
+        scan.shift = null;
+        shift.datang = null;
+        shift.pulang = null;
+        shift.scanDatang = null;
+        shift.scanPulang = null;
+
+        pakaiScan(awal.get(0), shift, true);
+        pakaiScan(akhir.get(0), shift, false);
+        awal.subList(1, awal.size()).forEach(item -> tandaiScanGanda(item, shift, true));
+        akhir.subList(1, akhir.size()).forEach(item -> tandaiScanGanda(item, shift, false));
+
+        shift.modeOtomatis = true;
+    }
+
+    private ScanFinger scanPinjaman(Pegawai pegawai, ImportShift shift, ScanFinger ujung, boolean maju) {
+        int posisi = pegawai.scan.indexOf(ujung) + (maju ? 1 : -1);
+        if (null == ujung.masuk || 0 > posisi || posisi >= pegawai.scan.size()) {
+            return null;
+        }
+
+        ScanFinger lain = pegawai.scan.get(posisi);
+        ImportShift tetangga = lain.shift;
+        String sisi = maju ? "Datang " : "Pulang ";
+        if (null == tetangga || shift == tetangga || null != lain.kunciRekap || !ujung.masuk.equals(lain.masuk) || !lain.dipakai.startsWith(sisi) || null != (maju ? tetangga.datangManual : tetangga.pulangManual)) {
+            return null;
+        }
+
+        boolean adaGanda = pegawai.scan.stream().anyMatch(item -> item != lain && item.shift == tetangga && item.dipakai.startsWith(sisi) && item.dipakai.endsWith(" (ganda)"));
+
+        return lain == (maju ? tetangga.scanDatang : tetangga.scanPulang) && !adaGanda ? null : lain;
+    }
+
+    private void lepasPinjaman(Pegawai pegawai, ScanFinger pinjaman) {
+        ImportShift tetangga = pinjaman.shift;
+        boolean datang = pinjaman.dipakai.startsWith("Datang ");
+        String sisi = datang ? "Datang " : "Pulang ";
+
+        pinjaman.dipakai = "";
+        pinjaman.shift = null;
+
+        if (pinjaman == (datang ? tetangga.scanDatang : tetangga.scanPulang)) {
+            pegawai.scan.stream()
+                .filter(item -> item.shift == tetangga && item.dipakai.startsWith(sisi) && item.dipakai.endsWith(" (ganda)"))
+                .findFirst()
+                .ifPresent(item -> pakaiScan(item, tetangga, datang));
+
+            tetangga.modeOtomatis = true;
+        }
+    }
+
+    private List<ScanFinger> scanGanda(Pegawai pegawai, ScanFinger scan, boolean mundur, LocalDateTime dari, LocalDateTime sampai) {
+        List<ScanFinger> hasil = new ArrayList<>();
+        int posisi = pegawai.scan.indexOf(scan);
+        if (null == scan.masuk || -1 == posisi) {
+            return hasil;
+        }
+
+        for (int i = mundur ? posisi - 1 : posisi + 1; 0 <= i && i < pegawai.scan.size(); i += mundur ? -1 : 1) {
+            ScanFinger lain = pegawai.scan.get(i);
+            if (!scan.masuk.equals(lain.masuk) || !lain.dipakai.isEmpty() || lain.waktu.isBefore(dari) || !lain.waktu.isBefore(sampai)) {
+                break;
+            }
+
+            hasil.add(lain);
+        }
+
+        return hasil;
+    }
+
+    private void tandaiScanGanda(ScanFinger scan, ImportShift shift, boolean datang) {
+        scan.dipakai = (datang ? "Datang " : "Pulang ") + namaShiftScan(shift) + " (ganda)";
+        scan.shift = shift;
+    }
+
+    private void tandaiGandaLuarJadwal(Pegawai pegawai) {
+        for (ScanFinger scan : pegawai.scan) {
+            ImportShift shift = scan.shift;
+            if (null == shift || !scan.dipakai.endsWith(" (ganda)")) {
+                continue;
+            }
+
+            boolean datang = scan.dipakai.startsWith("Datang ");
+            ScanFinger dipakai = datang ? shift.scanDatang : shift.scanPulang;
+            if (null != dipakai && shift.dalamWindow(dipakai.waktu, datang) && !shift.dalamWindow(scan.waktu, datang)) {
+                shift.gandaLuarJadwal = true;
             }
         }
     }
@@ -3848,7 +4096,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         return jadwal.stream()
             .map(shift -> "[" + shift.kodeShift + "] " +
                 (shift.kosong() && null != keterangan ? labelKeterangan(keterangan) : rentangJam(shift.getDatang(), shift.getPulang())) +
-                (shift.dikoreksi() ? "*" : ""))
+                (shift.dikoreksi() || shift.gandaLuarJadwal || shift.modeOtomatis ? "*" : ""))
             .collect(Collectors.joining(", ")) + (tersimpan.isEmpty() ? "" : ", " + tersimpan);
     }
 
@@ -4469,7 +4717,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         String masalah = masalahShift(shift);
         long tidakTerpakai = jumlahScanTidakTerpakai(pegawaiDetail, tanggalDetail);
         setStatusDetail(
-            (shift.kosong() ? "Tidak hadir" : !masalah.isEmpty() ? masalah + (!detailTersimpan && tidakLengkapTepi(shift) ? ", disimpan sebagai scan tidak lengkap" : "") : statusShift(shift) + (shift.dikoreksi() ? " (dikoreksi)" : "")) +
+            (shift.kosong() ? "Tidak hadir" : !masalah.isEmpty() ? masalah + (!detailTersimpan && tidakLengkapTepi(shift) ? ", disimpan sebagai scan tidak lengkap" : "") : statusShift(shift) + (shift.dikoreksi() ? " (dikoreksi)" : "") + (shift.modeOtomatis ? " (mode scan dikoreksi otomatis)" : "") + (shift.gandaLuarJadwal ? " (ada scan ganda di luar jam shift)" : "")) +
             (0 == tidakTerpakai ? "" : ", " + tidakTerpakai + " scan tidak terpakai, hapus atau pakai scan tersebut")
         );
     }
@@ -4827,6 +5075,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
         private LocalDateTime jadwalMasuk, jadwalPulang;
         private LocalDateTime datang, pulang, datangManual, pulangManual;
         private ScanFinger scanDatang, scanPulang;
+        private boolean gandaLuarJadwal, modeOtomatis;
         private String keteranganTersimpan;
 
         private ImportShift(LocalDate tanggal, String table, String kodeAsal, MasterShift master) {
@@ -4878,6 +5127,10 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
             return null != getDatang() && getDatang().isAfter(jadwalMasuk)
                 ? batas.plus(Duration.between(jadwalMasuk, getDatang()))
                 : batas;
+        }
+
+        private boolean dalamWindow(LocalDateTime waktu, boolean datang) {
+            return datang ? !waktu.isBefore(windowSebelumMasuk()) && waktu.isBefore(jadwalPulang) : !waktu.isAfter(windowSetelahPulang());
         }
     }
 
