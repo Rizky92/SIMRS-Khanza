@@ -166,6 +166,7 @@ import bridging.SatuSehatKirimMedication;
 import bridging.SatuSehatKirimMedicationDispense;
 import bridging.SatuSehatKirimMedicationRequest;
 import bridging.SatuSehatKirimMedicationStatement;
+import bridging.SatuSehatKirimNutritionOrderSMC;
 import bridging.SatuSehatKirimObservationLabMB;
 import bridging.SatuSehatKirimObservationLabPK;
 import bridging.SatuSehatKirimObservationRadiologi;
@@ -179,6 +180,7 @@ import bridging.SatuSehatKirimSpecimenLabMB;
 import bridging.SatuSehatKirimSpecimenLabPK;
 import bridging.SatuSehatKirimSpecimenRadiologi;
 import bridging.SatuSehatKirimVaksin;
+import bridging.SatuSehatMapingDietSMC;
 import bridging.SatuSehatMapingLaboratSMC;
 import bridging.SatuSehatMapingLokasi;
 import bridging.SatuSehatMapingObatAlkesSMC;
@@ -50655,7 +50657,8 @@ public class frmUtama extends javax.swing.JFrame {
     private widget.ButtonBig btnBPJSKompilasiBerkasKlaimSmc, btnUserSmc, btnSetAksesEditSementaraSmc, btnBPJSAntreanPerKodebookingMobileJKNSmc, btnSetTampilJenisObatResepSmc, btnSetPintuPoliSmc,
                              btnBPJSDaftarPelayananObat2ApotekSmc, btnBPJSKirimObatApotekSmc, btnBPJSKirimEditObatApotekSmc, btnBPJSRiwayatPelayananResepApotekSmc, btnPintuPoliSmc, btnBPJSRiwayatSuratKontrolSmc,
                              btnPengkajianInvasifNonBedahSmc, btnPengajuanIzinAdminSmc, btnJadwalDinasSmc, btnJadwalDinasPegawaiSmc, btnRekapKehadiranSmc, btnIPSRSStokAkhirPerTanggalSmc, btnTemplatePaketMCUSmc,
-                             btnSetAturanPasswordSMC, btnTemplateUmumSmc, btnSetHargaNonMedisSMC;
+                             btnSetAturanPasswordSMC, btnTemplateUmumSmc, btnSetHargaNonMedisSMC, btnSatuSehatMapingDietSmc,
+                             btnSatuSehatKirimNutritionOrderSmc;
 
     private void initSMC() {
         btnBPJSKompilasiBerkasKlaimSmc = new widget.ButtonBig();
@@ -50741,6 +50744,22 @@ public class frmUtama extends javax.swing.JFrame {
         btnBPJSRiwayatSuratKontrolSmc.setName("btnBPJSRiwayatSuratKontrolSmc");
         btnBPJSRiwayatSuratKontrolSmc.setPreferredSize(new java.awt.Dimension(200, 90));
         btnBPJSRiwayatSuratKontrolSmc.addActionListener(this::btnBPJSRiwayatSuratKontrolSmcActionPerformed);
+
+        btnSatuSehatMapingDietSmc = new widget.ButtonBig();
+        btnSatuSehatMapingDietSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnSatuSehatMapingDietSmc.setText("Mapping Diet Satu Sehat");
+        btnSatuSehatMapingDietSmc.setIconTextGap(0);
+        btnSatuSehatMapingDietSmc.setName("btnSatuSehatMapingDietSmc");
+        btnSatuSehatMapingDietSmc.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSatuSehatMapingDietSmc.addActionListener(this::btnSatuSehatMapingDietSmcActionPerformed);
+
+        btnSatuSehatKirimNutritionOrderSmc = new widget.ButtonBig();
+        btnSatuSehatKirimNutritionOrderSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnSatuSehatKirimNutritionOrderSmc.setText("Kirim Diet (Nutrition Order) Satu Sehat");
+        btnSatuSehatKirimNutritionOrderSmc.setIconTextGap(0);
+        btnSatuSehatKirimNutritionOrderSmc.setName("btnSatuSehatKirimNutritionOrderSmc");
+        btnSatuSehatKirimNutritionOrderSmc.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnSatuSehatKirimNutritionOrderSmc.addActionListener(this::btnSatuSehatKirimNutritionOrderSmcActionPerformed);
 
         btnPengkajianInvasifNonBedahSmc = new widget.ButtonBig();
         btnPengkajianInvasifNonBedahSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/6088726_bed_hospital_icu_medical_treatment_icon.png")));
@@ -51030,6 +51049,16 @@ public class frmUtama extends javax.swing.JFrame {
                 Panelmenu.add(btnBPJSRiwayatSuratKontrolSmc);
                 jmlmenu++;
             }
+
+            if (akses.getsatu_sehat_mapping_diet_smc()) {
+                Panelmenu.add(btnSatuSehatMapingDietSmc);
+                jmlmenu++;
+            }
+
+            if (akses.getsatu_sehat_kirim_nutritionorder_smc()) {
+                Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
+                jmlmenu++;
+            }
         } else if (cmbMenu.getSelectedIndex() == 12) {
             if (akses.getpengkajian_tindakan_invasif_non_bedah_smc()) {
                 Panelmenu.add(btnPengkajianInvasifNonBedahSmc);
@@ -51136,6 +51165,16 @@ public class frmUtama extends javax.swing.JFrame {
 
         if (akses.getbpjs_riwayat_surat_smc()) {
             Panelmenu.add(btnBPJSRiwayatSuratKontrolSmc);
+            jmlmenu++;
+        }
+
+        if (akses.getsatu_sehat_mapping_diet_smc()) {
+            Panelmenu.add(btnSatuSehatMapingDietSmc);
+            jmlmenu++;
+        }
+
+        if (akses.getsatu_sehat_kirim_nutritionorder_smc()) {
+            Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
             jmlmenu++;
         }
 
@@ -51275,6 +51314,20 @@ public class frmUtama extends javax.swing.JFrame {
         if (akses.getbpjs_riwayat_surat_smc()) {
             if (btnBPJSRiwayatSuratKontrolSmc.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
                 Panelmenu.add(btnBPJSRiwayatSuratKontrolSmc);
+                jmlmenu++;
+            }
+        }
+
+        if (akses.getsatu_sehat_mapping_diet_smc()) {
+            if (btnSatuSehatMapingDietSmc.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
+                Panelmenu.add(btnSatuSehatMapingDietSmc);
+                jmlmenu++;
+            }
+        }
+
+        if (akses.getsatu_sehat_kirim_nutritionorder_smc()) {
+            if (btnSatuSehatKirimNutritionOrderSmc.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())) {
+                Panelmenu.add(btnSatuSehatKirimNutritionOrderSmc);
                 jmlmenu++;
             }
         }
@@ -51508,6 +51561,31 @@ public class frmUtama extends javax.swing.JFrame {
         isTutup();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BPJSCekRiwayatSuratKontrolSMC aplikasi = new BPJSCekRiwayatSuratKontrolSMC(this, false);
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnSatuSehatMapingDietSmcActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingDietSMC aplikasi = new SatuSehatMapingDietSMC(this, false);
+        aplikasi.isCek();
+        aplikasi.emptTeks();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
+    private void btnSatuSehatKirimNutritionOrderSmcActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimNutritionOrderSMC aplikasi = new SatuSehatKirimNutritionOrderSMC(this, false);
+        aplikasi.isCek();
         aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
         aplikasi.setLocationRelativeTo(PanelUtama);
         aplikasi.setVisible(true);

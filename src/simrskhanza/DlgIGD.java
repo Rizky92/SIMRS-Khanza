@@ -88,6 +88,7 @@ import keuangan.DlgBilingParsialRalan;
 import keuangan.DlgBilingRalan;
 import keuangan.DlgLhtPiutang;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDiagnosaPenyakit;
 import laporan.DlgFrekuensiPenyakitRalan;
@@ -8340,6 +8341,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             tbPetugas.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            /*
             DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
             berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
             try {
@@ -8351,6 +8353,9 @@ public final class DlgIGD extends javax.swing.JDialog {
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
             }
+            */
+            DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+            berkas.tampil(TNoRw.getText());
 
             berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             berkas.setLocationRelativeTo(internalFrame1);

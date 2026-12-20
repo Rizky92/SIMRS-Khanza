@@ -48,6 +48,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDiagnosaPenyakit;
 
 
@@ -1834,6 +1835,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
             if(tbObat.getSelectedRow()>-1){
                 if(!tbObat.getValueAt(tbObat.getSelectedRow(),1).toString().equals("")){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    /*
                     DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                     berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
                     try {
@@ -1845,6 +1847,9 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                     } catch (Exception ex) {
                         System.out.println("Notifikasi : "+ex);
                     }
+                    */
+                    DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                    berkas.tampil(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
 
                     berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     berkas.setLocationRelativeTo(internalFrame1);

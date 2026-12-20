@@ -88,6 +88,7 @@ import keuangan.DlgKamar;
 import keuangan.DlgLhtPiutang;
 import keuangan.DlgPerkiraanBiayaRanap;
 import laporan.DlgBerkasRawat;
+import laporan.DlgBerkasRawatNonListSMC;
 import laporan.DlgDataHAIs;
 import laporan.DlgDataInsidenKeselamatan;
 import laporan.DlgDataKlasifikasiPasienRanap;
@@ -9710,6 +9711,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                             rs2=psanak.executeQuery();
                             if(rs2.next()){
                                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                                /*
                                 DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                                 berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
 
@@ -9722,6 +9724,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                 } catch (Exception ex) {
                                     System.out.println("Notifikasi : "+ex);
                                 }
+                                */
+                                DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                                berkas.tampil(rs2.getString("no_rawat2"));
 
                                 berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                                 berkas.setLocationRelativeTo(internalFrame1);
@@ -9746,6 +9751,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     }
                 }else{
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    /*
                     DlgBerkasRawat berkas=new DlgBerkasRawat(null,true);
                     berkas.setJudul("::[ Berkas Digital Perawatan ]::","berkasrawat/pages");
 
@@ -9758,6 +9764,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                     } catch (Exception ex) {
                         System.out.println("Notifikasi : "+ex);
                     }
+                    */
+                    DlgBerkasRawatNonListSMC berkas = new DlgBerkasRawatNonListSMC(null, true);
+                    berkas.tampil(norawat.getText());
                     berkas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                     berkas.setLocationRelativeTo(internalFrame1);
                     berkas.setVisible(true);
