@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.0.0  -->
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="557" leftMargin="19" rightMargin="19" topMargin="19" bottomMargin="19" uuid="34c13d5a-cd6b-451e-8001-9fd298d2274a">
 	<property name="ireport.zoom" value="2.0"/>
 	<property name="ireport.x" value="0"/>
@@ -16,6 +16,7 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SIK LOCALHOST UPD"/>
 	<parameter name="namars" class="java.lang.String"/>
 	<parameter name="alamatrs" class="java.lang.String"/>
 	<parameter name="kotars" class="java.lang.String"/>
@@ -29,468 +30,1041 @@
 	<parameter name="finger" class="java.lang.String"/>
 	<parameter name="rencana" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,
-			penilaian_awal_keperawatan_ranap.tanggal,penilaian_awal_keperawatan_ranap.informasi,penilaian_awal_keperawatan_ranap.ket_informasi,penilaian_awal_keperawatan_ranap.tiba_diruang_rawat,
-			penilaian_awal_keperawatan_ranap.kasus_trauma,penilaian_awal_keperawatan_ranap.cara_masuk,penilaian_awal_keperawatan_ranap.rps,penilaian_awal_keperawatan_ranap.rpd,penilaian_awal_keperawatan_ranap.rpk,
-			penilaian_awal_keperawatan_ranap.rpo,penilaian_awal_keperawatan_ranap.riwayat_pembedahan,penilaian_awal_keperawatan_ranap.riwayat_dirawat_dirs,penilaian_awal_keperawatan_ranap.alat_bantu_dipakai,
-			penilaian_awal_keperawatan_ranap.riwayat_kehamilan,penilaian_awal_keperawatan_ranap.riwayat_kehamilan_perkiraan,penilaian_awal_keperawatan_ranap.riwayat_tranfusi,penilaian_awal_keperawatan_ranap.riwayat_alergi,
-			penilaian_awal_keperawatan_ranap.riwayat_merokok,penilaian_awal_keperawatan_ranap.riwayat_merokok_jumlah,penilaian_awal_keperawatan_ranap.riwayat_alkohol,penilaian_awal_keperawatan_ranap.riwayat_alkohol_jumlah,
-			penilaian_awal_keperawatan_ranap.riwayat_narkoba,penilaian_awal_keperawatan_ranap.riwayat_olahraga,penilaian_awal_keperawatan_ranap.pemeriksaan_mental,penilaian_awal_keperawatan_ranap.pemeriksaan_keadaan_umum,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_gcs,penilaian_awal_keperawatan_ranap.pemeriksaan_td,penilaian_awal_keperawatan_ranap.pemeriksaan_nadi,penilaian_awal_keperawatan_ranap.pemeriksaan_rr,penilaian_awal_keperawatan_ranap.pemeriksaan_suhu,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_spo2,penilaian_awal_keperawatan_ranap.pemeriksaan_bb,penilaian_awal_keperawatan_ranap.pemeriksaan_tb,penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kepala,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kepala_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_wajah,penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_wajah_keterangan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_leher,penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kejang,penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kejang_keterangan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_sensorik,penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_denyut_nadi,penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_sirkulasi,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_sirkulasi_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_pulsasi,penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_pola_nafas,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_retraksi,penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_suara_nafas,penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_volume_pernafasan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_jenis_pernafasan,penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_jenis_pernafasan_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_irama_nafas,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_batuk,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_mulut,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_mulut_keterangan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_gigi,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_gigi_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_lidah,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_lidah_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_tenggorokan,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_tenggorokan_keterangan, 
-			penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_abdomen,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_abdomen_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_peistatik_usus,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_anus,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pengelihatan,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pengelihatan_keterangan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_alat_bantu_penglihatan,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pendengaran,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_bicara,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_bicara_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_sensorik,penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_motorik,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_kekuatan_otot,penilaian_awal_keperawatan_ranap.pemeriksaan_integument_warnakulit,penilaian_awal_keperawatan_ranap.pemeriksaan_integument_turgor,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_integument_kulit,penilaian_awal_keperawatan_ranap.pemeriksaan_integument_dekubitas,penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_pergerakan_sendi,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_kekauatan_otot,penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_nyeri_sendi,penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_nyeri_sendi_keterangan,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_oedema,penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_oedema_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_fraktur,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_fraktur_keterangan,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_frekuensi_jumlah,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_frekuensi_durasi,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_konsistensi,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_warna,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_frekuensi_jumlah,
-			penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_frekuensi_durasi,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_warna,penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_lainlain,
-			penilaian_awal_keperawatan_ranap.pola_aktifitas_makanminum,penilaian_awal_keperawatan_ranap.pola_aktifitas_mandi,penilaian_awal_keperawatan_ranap.pola_aktifitas_eliminasi,penilaian_awal_keperawatan_ranap.pola_aktifitas_berpakaian,
-			penilaian_awal_keperawatan_ranap.pola_aktifitas_berpindah,penilaian_awal_keperawatan_ranap.pola_nutrisi_frekuesi_makan,penilaian_awal_keperawatan_ranap.pola_nutrisi_jenis_makanan,penilaian_awal_keperawatan_ranap.pola_nutrisi_porsi_makan,
-			penilaian_awal_keperawatan_ranap.pola_tidur_lama_tidur,penilaian_awal_keperawatan_ranap.pola_tidur_gangguan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_kemampuan_sehari,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_aktifitas,
-			penilaian_awal_keperawatan_ranap.pengkajian_fungsi_berjalan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_berjalan_keterangan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ambulasi,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_atas,
-			penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_atas_keterangan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_bawah,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_bawah_keterangan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_menggenggam,
-			penilaian_awal_keperawatan_ranap.pengkajian_fungsi_menggenggam_keterangan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_koordinasi,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_koordinasi_keterangan,penilaian_awal_keperawatan_ranap.pengkajian_fungsi_kesimpulan,penilaian_awal_keperawatan_ranap.riwayat_psiko_kondisi_psiko,
-			penilaian_awal_keperawatan_ranap.riwayat_psiko_gangguan_jiwa,penilaian_awal_keperawatan_ranap.riwayat_psiko_perilaku,penilaian_awal_keperawatan_ranap.riwayat_psiko_perilaku_keterangan,penilaian_awal_keperawatan_ranap.riwayat_psiko_hubungan_keluarga,penilaian_awal_keperawatan_ranap.riwayat_psiko_tinggal,
-			penilaian_awal_keperawatan_ranap.riwayat_psiko_tinggal_keterangan,penilaian_awal_keperawatan_ranap.riwayat_psiko_nilai_kepercayaan,penilaian_awal_keperawatan_ranap.riwayat_psiko_nilai_kepercayaan_keterangan,penilaian_awal_keperawatan_ranap.riwayat_psiko_pendidikan_pj,penilaian_awal_keperawatan_ranap.riwayat_psiko_edukasi_diberikan,
-			penilaian_awal_keperawatan_ranap.riwayat_psiko_edukasi_diberikan_keterangan,penilaian_awal_keperawatan_ranap.penilaian_nyeri,penilaian_awal_keperawatan_ranap.penilaian_nyeri_penyebab,penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_penyebab,penilaian_awal_keperawatan_ranap.penilaian_nyeri_kualitas,
-			penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_kualitas,penilaian_awal_keperawatan_ranap.penilaian_nyeri_lokasi,penilaian_awal_keperawatan_ranap.penilaian_nyeri_menyebar,penilaian_awal_keperawatan_ranap.penilaian_nyeri_skala,penilaian_awal_keperawatan_ranap.penilaian_nyeri_waktu,penilaian_awal_keperawatan_ranap.penilaian_nyeri_hilang,
-			penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_hilang,penilaian_awal_keperawatan_ranap.penilaian_nyeri_diberitahukan_dokter,penilaian_awal_keperawatan_ranap.penilaian_nyeri_jam_diberitahukan_dokter,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala1,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai1,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala2,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai2,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala3,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai3,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala4,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai4,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala5,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai5,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala6,penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai6,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_totalnilai,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala1,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai1,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala2,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai2,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala3,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai3,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala4,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai4,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala5,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai5,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala6,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai6,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala7,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai7,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala8,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai8,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala9,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai9,
-			penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala10,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai10,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala11,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai11,penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,
-			penilaian_awal_keperawatan_ranap.skrining_gizi1,penilaian_awal_keperawatan_ranap.nilai_gizi1,penilaian_awal_keperawatan_ranap.skrining_gizi2,penilaian_awal_keperawatan_ranap.nilai_gizi2,penilaian_awal_keperawatan_ranap.nilai_total_gizi,penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,
-			penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,penilaian_awal_keperawatan_ranap.rencana,penilaian_awal_keperawatan_ranap.nip1,
-			penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter 
-                from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
-                inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat 
-                inner join petugas on penilaian_awal_keperawatan_ranap.nip=petugas.nip 
-                inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien]]>
+		<![CDATA[select penilaian_awal_keperawatan_ranap.no_rawat,
+    penilaian_awal_keperawatan_ranap.tanggal,
+    penilaian_awal_keperawatan_ranap.informasi,
+    penilaian_awal_keperawatan_ranap.ket_informasi,
+    penilaian_awal_keperawatan_ranap.tiba_diruang_rawat,
+    penilaian_awal_keperawatan_ranap.kasus_trauma,
+    penilaian_awal_keperawatan_ranap.cara_masuk,
+    penilaian_awal_keperawatan_ranap.rps,
+    penilaian_awal_keperawatan_ranap.rpd,
+    penilaian_awal_keperawatan_ranap.rpk,
+    penilaian_awal_keperawatan_ranap.rpo,
+    penilaian_awal_keperawatan_ranap.riwayat_pembedahan,
+    penilaian_awal_keperawatan_ranap.riwayat_dirawat_dirs,
+    penilaian_awal_keperawatan_ranap.alat_bantu_dipakai,
+    penilaian_awal_keperawatan_ranap.riwayat_kehamilan,
+    penilaian_awal_keperawatan_ranap.riwayat_kehamilan_perkiraan,
+    penilaian_awal_keperawatan_ranap.riwayat_tranfusi,
+    penilaian_awal_keperawatan_ranap.riwayat_alergi,
+    penilaian_awal_keperawatan_ranap.riwayat_merokok,
+    penilaian_awal_keperawatan_ranap.riwayat_merokok_jumlah,
+    penilaian_awal_keperawatan_ranap.riwayat_alkohol,
+    penilaian_awal_keperawatan_ranap.riwayat_alkohol_jumlah,
+    penilaian_awal_keperawatan_ranap.riwayat_narkoba,
+    penilaian_awal_keperawatan_ranap.riwayat_olahraga,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_mental,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_keadaan_umum,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gcs,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_td,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_nadi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_rr,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_suhu,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_spo2,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_bb,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_tb,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kepala,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kepala_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_wajah,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_wajah_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_leher,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kejang,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_kejang_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_susunan_sensorik,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_denyut_nadi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_sirkulasi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_sirkulasi_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_kardiovaskuler_pulsasi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_pola_nafas,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_retraksi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_suara_nafas,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_volume_pernafasan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_jenis_pernafasan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_jenis_pernafasan_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_irama_nafas,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_respirasi_batuk,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_mulut,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_mulut_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_gigi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_gigi_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_lidah,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_lidah_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_tenggorokan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_tenggorokan_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_abdomen,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_abdomen_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_peistatik_usus,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_gastrointestinal_anus,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pengelihatan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pengelihatan_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_alat_bantu_penglihatan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_pendengaran,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_bicara,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_bicara_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_sensorik,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_motorik,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_neurologi_kekuatan_otot,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_integument_warnakulit,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_integument_turgor,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_integument_kulit,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_integument_dekubitas,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_pergerakan_sendi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_kekauatan_otot,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_nyeri_sendi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_nyeri_sendi_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_oedema,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_oedema_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_fraktur,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_muskuloskletal_fraktur_keterangan,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_frekuensi_jumlah,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_frekuensi_durasi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_konsistensi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bab_warna,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_frekuensi_jumlah,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_frekuensi_durasi,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_warna,
+    penilaian_awal_keperawatan_ranap.pemeriksaan_eliminasi_bak_lainlain,
+    penilaian_awal_keperawatan_ranap.pola_aktifitas_makanminum,
+    penilaian_awal_keperawatan_ranap.pola_aktifitas_mandi,
+    penilaian_awal_keperawatan_ranap.pola_aktifitas_eliminasi,
+    penilaian_awal_keperawatan_ranap.pola_aktifitas_berpakaian,
+    penilaian_awal_keperawatan_ranap.pola_aktifitas_berpindah,
+    penilaian_awal_keperawatan_ranap.pola_nutrisi_frekuesi_makan,
+    penilaian_awal_keperawatan_ranap.pola_nutrisi_jenis_makanan,
+    penilaian_awal_keperawatan_ranap.pola_nutrisi_porsi_makan,
+    penilaian_awal_keperawatan_ranap.pola_tidur_lama_tidur,
+    penilaian_awal_keperawatan_ranap.pola_tidur_gangguan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_kemampuan_sehari,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_aktifitas,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_berjalan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_berjalan_keterangan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ambulasi,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_atas,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_atas_keterangan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_bawah,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_ekstrimitas_bawah_keterangan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_menggenggam,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_menggenggam_keterangan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_koordinasi,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_koordinasi_keterangan,
+    penilaian_awal_keperawatan_ranap.pengkajian_fungsi_kesimpulan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_kondisi_psiko,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_gangguan_jiwa,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_perilaku,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_perilaku_keterangan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_hubungan_keluarga,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_tinggal,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_tinggal_keterangan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_nilai_kepercayaan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_nilai_kepercayaan_keterangan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_pendidikan_pj,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_edukasi_diberikan,
+    penilaian_awal_keperawatan_ranap.riwayat_psiko_edukasi_diberikan_keterangan,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_penyebab,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_penyebab,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_kualitas,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_kualitas,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_lokasi,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_menyebar,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_skala,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_waktu,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_hilang,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_ket_hilang,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_diberitahukan_dokter,
+    penilaian_awal_keperawatan_ranap.penilaian_nyeri_jam_diberitahukan_dokter,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala1,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai1,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala2,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai2,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala3,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai3,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala4,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai4,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala5,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai5,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_skala6,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_nilai6,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhmorse_totalnilai,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala1,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai1,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala2,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai2,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala3,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai3,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala4,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai4,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala5,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai5,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala6,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai6,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala7,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai7,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala8,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai8,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala9,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai9,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala10,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai10,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_skala11,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_nilai11,
+    penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,
+    penilaian_awal_keperawatan_ranap.skrining_gizi1,
+    penilaian_awal_keperawatan_ranap.nilai_gizi1,
+    penilaian_awal_keperawatan_ranap.skrining_gizi2,
+    penilaian_awal_keperawatan_ranap.nilai_gizi2,
+    penilaian_awal_keperawatan_ranap.nilai_total_gizi,
+    penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,
+    penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,
+    penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,
+    penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,
+    penilaian_awal_keperawatan_ranap.rencana,
+    penilaian_awal_keperawatan_ranap.nip1,
+    penilaian_awal_keperawatan_ranap.nip2,
+    penilaian_awal_keperawatan_ranap.kd_dokter,
+    pasien.tgl_lahir,
+    pasien.jk,
+    pengkaji1.nama as pengkaji1,
+    pengkaji2.nama as pengkaji2,
+    dokter.nm_dokter,
+    reg_periksa.no_rkm_medis,
+    pasien.nm_pasien,
+    pasien.agama,
+    pasien.pekerjaan,
+    pasien.pnd,
+    penjab.png_jawab,
+    bahasa_pasien.nama_bahasa
+from reg_periksa
+    inner join pasien on reg_periksa.no_rkm_medis = pasien.no_rkm_medis
+    inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat = penilaian_awal_keperawatan_ranap.no_rawat
+    inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap.nip1 = pengkaji1.nip
+    inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2 = pengkaji2.nip
+    inner join dokter on penilaian_awal_keperawatan_ranap.kd_dokter = dokter.kd_dokter
+    inner join bahasa_pasien on bahasa_pasien.id = pasien.bahasa_pasien
+    inner join penjab on penjab.kd_pj = reg_periksa.kd_pj]]>
 	</queryString>
 	<field name="no_rawat" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="no_rawat"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
 	</field>
-	<field name="no_rkm_medis" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	<field name="tanggal" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<field name="nm_pasien" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nm_pasien"/>
+	<field name="informasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="informasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="ket_informasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ket_informasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="tiba_diruang_rawat" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="tiba_diruang_rawat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="kasus_trauma" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="kasus_trauma"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="cara_masuk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="cara_masuk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="rps" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rps"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="rpd" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rpd"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="rpk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rpk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="rpo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rpo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_pembedahan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_pembedahan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_dirawat_dirs" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_dirawat_dirs"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="alat_bantu_dipakai" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="alat_bantu_dipakai"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_kehamilan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_kehamilan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_kehamilan_perkiraan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_kehamilan_perkiraan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_tranfusi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_tranfusi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_alergi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_alergi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_merokok" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_merokok"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_merokok_jumlah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_merokok_jumlah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_alkohol" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_alkohol"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_alkohol_jumlah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_alkohol_jumlah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_narkoba" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_narkoba"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_olahraga" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_olahraga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_mental" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_mental"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_keadaan_umum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_keadaan_umum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gcs" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gcs"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_td" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_td"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_nadi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_nadi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_rr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_rr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_suhu" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_suhu"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_spo2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_spo2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_bb" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_bb"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_tb" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_tb"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_kepala" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_kepala"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_kepala_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_kepala_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_wajah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_wajah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_wajah_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_wajah_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_leher" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_leher"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_kejang" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_kejang"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_kejang_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_kejang_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_susunan_sensorik" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_susunan_sensorik"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_kardiovaskuler_denyut_nadi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_kardiovaskuler_denyut_nadi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_kardiovaskuler_sirkulasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_kardiovaskuler_sirkulasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_kardiovaskuler_sirkulasi_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_kardiovaskuler_sirkulasi_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_kardiovaskuler_pulsasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_kardiovaskuler_pulsasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_pola_nafas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_pola_nafas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_retraksi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_retraksi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_suara_nafas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_suara_nafas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_volume_pernafasan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_volume_pernafasan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_jenis_pernafasan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_jenis_pernafasan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_jenis_pernafasan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_jenis_pernafasan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_irama_nafas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_irama_nafas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_respirasi_batuk" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_respirasi_batuk"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_mulut" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_mulut"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_mulut_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_mulut_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_gigi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_gigi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_gigi_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_gigi_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_lidah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_lidah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_lidah_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_lidah_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_tenggorokan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_tenggorokan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_tenggorokan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_tenggorokan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_abdomen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_abdomen"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_abdomen_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_abdomen_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_peistatik_usus" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_peistatik_usus"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_gastrointestinal_anus" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_gastrointestinal_anus"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_pengelihatan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_pengelihatan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_pengelihatan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_pengelihatan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_alat_bantu_penglihatan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_alat_bantu_penglihatan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_pendengaran" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_pendengaran"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_bicara" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_bicara"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_bicara_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_bicara_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_sensorik" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_sensorik"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_motorik" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_motorik"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_neurologi_kekuatan_otot" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_neurologi_kekuatan_otot"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_integument_warnakulit" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_integument_warnakulit"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_integument_turgor" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_integument_turgor"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_integument_kulit" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_integument_kulit"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_integument_dekubitas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_integument_dekubitas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_pergerakan_sendi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_pergerakan_sendi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_kekauatan_otot" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_kekauatan_otot"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_nyeri_sendi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_nyeri_sendi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_nyeri_sendi_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_nyeri_sendi_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_oedema" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_oedema"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_oedema_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_oedema_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_fraktur" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_fraktur"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_muskuloskletal_fraktur_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_muskuloskletal_fraktur_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bab_frekuensi_jumlah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bab_frekuensi_jumlah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bab_frekuensi_durasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bab_frekuensi_durasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bab_konsistensi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bab_konsistensi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bab_warna" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bab_warna"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bak_frekuensi_jumlah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bak_frekuensi_jumlah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bak_frekuensi_durasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bak_frekuensi_durasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bak_warna" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bak_warna"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pemeriksaan_eliminasi_bak_lainlain" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pemeriksaan_eliminasi_bak_lainlain"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_aktifitas_makanminum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_aktifitas_makanminum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_aktifitas_mandi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_aktifitas_mandi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_aktifitas_eliminasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_aktifitas_eliminasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_aktifitas_berpakaian" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_aktifitas_berpakaian"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_aktifitas_berpindah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_aktifitas_berpindah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_nutrisi_frekuesi_makan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_nutrisi_frekuesi_makan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_nutrisi_jenis_makanan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_nutrisi_jenis_makanan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_nutrisi_porsi_makan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_nutrisi_porsi_makan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_tidur_lama_tidur" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_tidur_lama_tidur"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pola_tidur_gangguan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pola_tidur_gangguan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_kemampuan_sehari" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_kemampuan_sehari"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_aktifitas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_aktifitas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_berjalan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_berjalan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_berjalan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_berjalan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_ambulasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_ambulasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_ekstrimitas_atas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_ekstrimitas_atas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_ekstrimitas_atas_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_ekstrimitas_atas_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_ekstrimitas_bawah" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_ekstrimitas_bawah"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_ekstrimitas_bawah_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_ekstrimitas_bawah_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_menggenggam" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_menggenggam"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_menggenggam_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_menggenggam_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_koordinasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_koordinasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_koordinasi_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_koordinasi_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="pengkajian_fungsi_kesimpulan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkajian_fungsi_kesimpulan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_kondisi_psiko" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_kondisi_psiko"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_gangguan_jiwa" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_gangguan_jiwa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_perilaku" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_perilaku"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_perilaku_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_perilaku_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_hubungan_keluarga" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_hubungan_keluarga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_tinggal" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_tinggal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_tinggal_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_tinggal_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_nilai_kepercayaan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_nilai_kepercayaan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_nilai_kepercayaan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_nilai_kepercayaan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_pendidikan_pj" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_pendidikan_pj"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_edukasi_diberikan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_edukasi_diberikan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="riwayat_psiko_edukasi_diberikan_keterangan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="riwayat_psiko_edukasi_diberikan_keterangan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_penyebab" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_penyebab"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_ket_penyebab" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_ket_penyebab"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_kualitas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_kualitas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_ket_kualitas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_ket_kualitas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_lokasi" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_lokasi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_menyebar" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_menyebar"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_skala" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_skala"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_waktu" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_waktu"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_hilang" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_hilang"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_ket_hilang" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_ket_hilang"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_diberitahukan_dokter" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_diberitahukan_dokter"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_nyeri_jam_diberitahukan_dokter" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_nyeri_jam_diberitahukan_dokter"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai1" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai2" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala3"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai3" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai3"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala4" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala4"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai4" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai4"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala5"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai5" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai5"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_skala6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_skala6"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_nilai6" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_nilai6"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhmorse_totalnilai" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhmorse_totalnilai"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai1" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai2" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala3"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai3" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai3"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala4" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala4"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai4" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai4"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala5" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala5"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai5" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai5"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala6" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala6"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai6" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai6"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala7" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala7"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai7" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai7"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala8" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala8"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai8" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai8"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala9" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala9"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai9" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai9"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala10" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala10"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai10" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai10"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_skala11" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_skala11"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_nilai11" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_nilai11"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="penilaian_jatuhsydney_totalnilai" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="penilaian_jatuhsydney_totalnilai"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="nilai_gizi1" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="nilai_gizi1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="nilai_gizi2" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.label" value="nilai_gizi2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="nilai_total_gizi" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.label" value="nilai_total_gizi"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi_diagnosa_khusus" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi_diagnosa_khusus"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi_ket_diagnosa_khusus" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi_ket_diagnosa_khusus"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi_diketahui_dietisen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi_diketahui_dietisen"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="skrining_gizi_jam_diketahui_dietisen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="skrining_gizi_jam_diketahui_dietisen"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="rencana" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="rencana"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="nip1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nip1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="nip2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nip2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="kd_dokter" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="kd_dokter"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ranap"/>
+	</field>
+	<field name="tgl_lahir" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
 	</field>
 	<field name="jk" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="jk"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
 	</field>
-	<field name="tgl_lahir" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.label" value="tgl_lahir"/>
+	<field name="pengkaji1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkaji1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="petugas"/>
+	</field>
+	<field name="pengkaji2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pengkaji2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="petugas"/>
+	</field>
+	<field name="nm_dokter" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nm_dokter"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="dokter"/>
+	</field>
+	<field name="no_rkm_medis" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="no_rkm_medis"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="reg_periksa"/>
+	</field>
+	<field name="nm_pasien" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="nm_pasien"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
 	</field>
 	<field name="agama" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="agama"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
 	</field>
+	<field name="pekerjaan" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pekerjaan"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="pnd" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="pnd"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pasien"/>
+	</field>
+	<field name="png_jawab" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="png_jawab"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="penjab"/>
+	</field>
 	<field name="nama_bahasa" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="nama_bahasa"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="bahasa_pasien"/>
 	</field>
-	<field name="tanggal" class="java.sql.Timestamp">
-		<property name="com.jaspersoft.studio.field.label" value="tanggal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="informasi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="informasi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="ket_informasi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="td"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="tiba_diruang_rawat" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nadi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="kasus_trauma" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rr"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="cara_masuk" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="suhu"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="rps" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="bb"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="rpd" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="tb"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="rpk" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nadi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="rpo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rr"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_pembedahan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="suhu"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_dirawat_dirs" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="gcs"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="alat_bantu_dipakai" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="bb"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_kehamilan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="tb"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_kehamilan_perkiraan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="bmi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_tranfusi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="keluhan_utama"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_alergi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rpd"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_merokok" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rpk"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_merokok_jumlah" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rpo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_alkohol" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="alergi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_alkohol_jumlah" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="alat_bantu"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_narkoba" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_bantu"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="riwayat_olahraga" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="prothesa"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_mental" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_pro"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_keadaan_umum" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="adl"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gcs" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="status_psiko"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_td" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_psiko"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_nadi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="hub_keluarga"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_rr" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="tinggal_dengan"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_suhu" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_tinggal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_spo2" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ekonomi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_bb" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="edukasi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_tb" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_edukasi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_kepala" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="berjalan_a"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_kepala_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="berjalan_b"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_wajah" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="berjalan_c"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_wajah_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="hasil"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_leher" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="lapor"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_kejang" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_lapor"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_kejang_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="sg1"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_susunan_sensorik" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nilai1"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_kardiovaskuler_denyut_nadi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="sg2"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_kardiovaskuler_sirkulasi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nilai2"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_kardiovaskuler_sirkulasi_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="total_hasil"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_kardiovaskuler_pulsasi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nyeri"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_pola_nafas" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="provokes"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_retraksi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_provokes"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_suara_nafas" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="quality"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_volume_pernafasan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_quality"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_jenis_pernafasan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="lokasi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_jenis_pernafasan_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="menyebar"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_irama_nafas" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="skala_nyeri"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_respirasi_batuk" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="durasi"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_mulut" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nyeri_hilang"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_mulut_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_nyeri"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_gigi" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="pada_dokter"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_gigi_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_dokter"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_lidah" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="rencana"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_lidah_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nip"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_tenggorokan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="nama"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="petugas"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_tenggorokan_keterangan" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="budaya"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_abdomen" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="ket_budaya"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="penilaian_awal_keperawatan_ralan"/>
-	</field>
-	<field name="pemeriksaan_gastrointestinal_abdomen_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_gastrointestinal_peistatik_usus" class="java.lang.String"/>
-	<field name="pemeriksaan_gastrointestinal_anus" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_pengelihatan" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_pengelihatan_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_alat_bantu_penglihatan" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_pendengaran" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_bicara" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_bicara_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_sensorik" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_motorik" class="java.lang.String"/>
-	<field name="pemeriksaan_neurologi_kekuatan_otot" class="java.lang.String"/>
-	<field name="pemeriksaan_integument_warnakulit" class="java.lang.String"/>
-	<field name="pemeriksaan_integument_turgor" class="java.lang.String"/>
-	<field name="pemeriksaan_integument_kulit" class="java.lang.String"/>
-	<field name="pemeriksaan_integument_dekubitas" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_pergerakan_sendi" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_kekauatan_otot" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_nyeri_sendi" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_nyeri_sendi_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_oedema" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_oedema_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_fraktur" class="java.lang.String"/>
-	<field name="pemeriksaan_muskuloskletal_fraktur_keterangan" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bab_frekuensi_jumlah" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bab_frekuensi_durasi" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bab_konsistensi" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bab_warna" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bak_frekuensi_jumlah" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bak_frekuensi_durasi" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bak_warna" class="java.lang.String"/>
-	<field name="pemeriksaan_eliminasi_bak_lainlain" class="java.lang.String"/>
-	<field name="pola_aktifitas_makanminum" class="java.lang.String"/>
-	<field name="pola_aktifitas_mandi" class="java.lang.String"/>
-	<field name="pola_aktifitas_eliminasi" class="java.lang.String"/>
-	<field name="pola_aktifitas_berpakaian" class="java.lang.String"/>
-	<field name="pola_aktifitas_berpindah" class="java.lang.String"/>
-	<field name="pola_nutrisi_frekuesi_makan" class="java.lang.String"/>
-	<field name="pola_nutrisi_jenis_makanan" class="java.lang.String"/>
-	<field name="pola_nutrisi_porsi_makan" class="java.lang.String"/>
-	<field name="pola_tidur_lama_tidur" class="java.lang.String"/>
-	<field name="pola_tidur_gangguan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_kemampuan_sehari" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_aktifitas" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_berjalan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_berjalan_keterangan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_ambulasi" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_ekstrimitas_atas" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_ekstrimitas_atas_keterangan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_ekstrimitas_bawah" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_ekstrimitas_bawah_keterangan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_menggenggam" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_menggenggam_keterangan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_koordinasi" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_koordinasi_keterangan" class="java.lang.String"/>
-	<field name="pengkajian_fungsi_kesimpulan" class="java.lang.String"/>
-	<field name="riwayat_psiko_kondisi_psiko" class="java.lang.String"/>
-	<field name="riwayat_psiko_gangguan_jiwa" class="java.lang.String"/>
-	<field name="riwayat_psiko_perilaku" class="java.lang.String"/>
-	<field name="riwayat_psiko_perilaku_keterangan" class="java.lang.String"/>
-	<field name="riwayat_psiko_hubungan_keluarga" class="java.lang.String"/>
-	<field name="riwayat_psiko_tinggal" class="java.lang.String"/>
-	<field name="riwayat_psiko_tinggal_keterangan" class="java.lang.String"/>
-	<field name="riwayat_psiko_nilai_kepercayaan" class="java.lang.String"/>
-	<field name="riwayat_psiko_nilai_kepercayaan_keterangan" class="java.lang.String"/>
-	<field name="riwayat_psiko_pendidikan_pj" class="java.lang.String"/>
-	<field name="riwayat_psiko_edukasi_diberikan" class="java.lang.String"/>
-	<field name="riwayat_psiko_edukasi_diberikan_keterangan" class="java.lang.String"/>
-	<field name="penilaian_nyeri" class="java.lang.String"/>
-	<field name="penilaian_nyeri_penyebab" class="java.lang.String"/>
-	<field name="penilaian_nyeri_ket_penyebab" class="java.lang.String"/>
-	<field name="penilaian_nyeri_kualitas" class="java.lang.String"/>
-	<field name="penilaian_nyeri_ket_kualitas" class="java.lang.String"/>
-	<field name="penilaian_nyeri_lokasi" class="java.lang.String"/>
-	<field name="penilaian_nyeri_menyebar" class="java.lang.String"/>
-	<field name="penilaian_nyeri_skala" class="java.lang.String"/>
-	<field name="penilaian_nyeri_waktu" class="java.lang.String"/>
-	<field name="penilaian_nyeri_hilang" class="java.lang.String"/>
-	<field name="penilaian_nyeri_ket_hilang" class="java.lang.String"/>
-	<field name="penilaian_nyeri_diberitahukan_dokter" class="java.lang.String"/>
-	<field name="penilaian_nyeri_jam_diberitahukan_dokter" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala1" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai1" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala2" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai2" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala3" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai3" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala4" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai4" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala5" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai5" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_skala6" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_nilai6" class="java.lang.String"/>
-	<field name="penilaian_jatuhmorse_totalnilai" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala1" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai1" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala2" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai2" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala3" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai3" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala4" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai4" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala5" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai5" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala6" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai6" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala7" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai7" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala8" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai8" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala9" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai9" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala10" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai10" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_skala11" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_nilai11" class="java.lang.String"/>
-	<field name="penilaian_jatuhsydney_totalnilai" class="java.lang.String"/>
-	<field name="skrining_gizi1" class="java.lang.String"/>
-	<field name="nilai_gizi1" class="java.lang.String"/>
-	<field name="skrining_gizi2" class="java.lang.String"/>
-	<field name="nilai_gizi2" class="java.lang.String"/>
-	<field name="nilai_total_gizi" class="java.lang.String"/>
-	<field name="skrining_gizi_diagnosa_khusus" class="java.lang.String"/>
-	<field name="skrining_gizi_ket_diagnosa_khusus" class="java.lang.String"/>
-	<field name="skrining_gizi_diketahui_dietisen" class="java.lang.String"/>
-	<field name="skrining_gizi_jam_diketahui_dietisen" class="java.lang.String"/>
-	<field name="rencana" class="java.lang.String"/>
-	<field name="nip1" class="java.lang.String"/>
-	<field name="nip2" class="java.lang.String"/>
-	<field name="kd_dokter" class="java.lang.String"/>
 	<title>
 		<band height="630">
 			<rectangle>
@@ -569,7 +1143,7 @@
 				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement x="346" y="583" width="103" height="44" isRemoveLineWhenBlank="true" uuid="045c70d9-18fe-44f4-a5b9-ff5aa8bcd7e0">
+				<reportElement x="258" y="582" width="83" height="42" isRemoveLineWhenBlank="true" uuid="045c70d9-18fe-44f4-a5b9-ff5aa8bcd7e0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
@@ -1864,6 +2438,17 @@
 					<pen lineWidth="0.75"/>
 				</graphicElement>
 			</line>
+			<textField>
+				<reportElement mode="Transparent" x="346" y="595" width="202" height="29" uuid="8bae105c-e1fc-4c77-a388-fb368eb557e6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box bottomPadding="2"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom" markup="none">
+					<font fontName="Tahoma" size="8" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pengkaji1}]]></textFieldExpression>
+			</textField>
 		</band>
 	</title>
 </jasperReport>
