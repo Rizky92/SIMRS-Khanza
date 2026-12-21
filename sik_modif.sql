@@ -3645,6 +3645,8 @@ ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `satu_sehat_mapping_diet_smc` enum('
 
 ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `satu_sehat_kirim_nutritionorder_smc` enum('true','false') NULL DEFAULT NULL AFTER `satu_sehat_mapping_diet_smc`;
 
+ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `hapus_penagihan_piutang_smc` enum('true','false') NULL DEFAULT NULL AFTER `satu_sehat_kirim_nutritionorder_smc`;
+
 ALTER TABLE `user` MODIFY COLUMN IF EXISTS `penyakit` enum('true','false') NULL DEFAULT NULL AFTER `password`;
 
 ALTER TABLE `user` MODIFY COLUMN IF EXISTS `obat_penyakit` enum('true','false') NULL DEFAULT NULL AFTER `penyakit`;
