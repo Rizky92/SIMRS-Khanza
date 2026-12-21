@@ -586,13 +586,28 @@ public final class sekuel {
     }
 
     public boolean gabungNoRawatSmc(String norawatasal, String norawattujuan) {
+        if (norawatasal == null || norawattujuan == null || norawatasal.isBlank() || norawattujuan.isBlank()) {
+            JOptionPane.showMessageDialog(null, "Nomor rawat asal dan tujuan harus diisi, nomor rawat tidak digabung..!!");
+            return false;
+        }
+
+        if (norawatasal.trim().equalsIgnoreCase(norawattujuan.trim())) {
+            JOptionPane.showMessageDialog(null, "Nomor rawat asal dan tujuan sama, nomor rawat tidak digabung..!!");
+            return false;
+        }
+
         List<String[]> kolom = new ArrayList<>();
         try (PreparedStatement ps = connect.prepareStatement(
-            "select distinct k.table_name, k.column_name from information_schema.key_column_usage k where k.constraint_schema = database() and k.referenced_table_schema = database() " +
+            "select distinct k.table_name, k.column_name from information_schema.key_column_usage k where k.constraint_schema = ? and k.referenced_table_schema = ? " +
             "and k.referenced_table_name = 'reg_periksa' and k.referenced_column_name = 'no_rawat' order by k.table_name, k.column_name"
-        ); ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                kolom.add(new String[] {rs.getString(1), rs.getString(2)});
+        )) {
+            int p = 0;
+            ps.setString(++p, koneksiDB.DATABASE());
+            ps.setString(++p, koneksiDB.DATABASE());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    kolom.add(new String[] {rs.getString(1), rs.getString(2)});
+                }
             }
         } catch (Exception e) {
             System.out.println("Notif : " + e);
@@ -606,9 +621,9 @@ public final class sekuel {
         List<String> bentrok = new ArrayList<>();
         boolean sukses = false;
         try {
-            connect.setAutoCommit(false);
+            AutoComitFalse();
             for (String[] k : kolom) {
-                try (PreparedStatement ps = connect.prepareStatement("update `" + k[0] + "` set `" + k[1] + "` = ? where `" + k[1] + "` = ?")) {
+                try (PreparedStatement ps = connect.prepareStatement("update " + k[0] + " set " + k[1] + " = ? where " + k[1] + " = ?")) {
                     ps.setString(1, norawattujuan);
                     ps.setString(2, norawatasal);
                     if (ps.executeUpdate() > 0) {
@@ -620,7 +635,7 @@ public final class sekuel {
                         throw e;
                     }
                     if ("rujuk".equals(k[0]) || "rujuk_masuk".equals(k[0])) {
-                        try (PreparedStatement ps = connect.prepareStatement("delete from `" + k[0] + "` where `" + k[1] + "` = ?")) {
+                        try (PreparedStatement ps = connect.prepareStatement("delete from " + k[0] + " where " + k[1] + " = ?")) {
                             ps.setString(1, norawatasal);
                             ps.executeUpdate();
                             track = ps.toString();
@@ -642,24 +657,20 @@ public final class sekuel {
             }
 
             if (sukses) {
-                connect.commit();
+                Commit();
             } else {
-                connect.rollback();
+                RollBack();
             }
         } catch (Exception e) {
             System.out.println("Notif : " + e);
             sukses = false;
             try {
-                connect.rollback();
+                RollBack();
             } catch (Exception ex) {
                 System.out.println("Notif : " + ex);
             }
         } finally {
-            try {
-                connect.setAutoCommit(true);
-            } catch (Exception e) {
-                System.out.println("Notif : " + e);
-            }
+            AutoComitTrue();
         }
 
         if (!bentrok.isEmpty()) {
