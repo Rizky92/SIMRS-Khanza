@@ -1458,10 +1458,10 @@ public class DlgCariPermintaanLabPA extends javax.swing.JDialog {
                     if(NoPermintaan.trim().equals("")){
                         Valid.textKosong(TCari,"No.Permintaan");
                     }else{
-                        if(Sampel.equals("")||akses.getkode().equals("Admin Utama")){
+                        if(Sampel.equals("")||akses.getkode().equals("Admin Utama") || akses.gethapus_permintaan_lab_smc()){
                             if(Sequel.cariInteger("select count(permintaan_pemeriksaan_labpa.noorder) from permintaan_pemeriksaan_labpa where permintaan_pemeriksaan_labpa.stts_bayar='Sudah' and permintaan_pemeriksaan_labpa.noorder=?",NoPermintaan)>0){
                                 JOptionPane.showMessageDialog(null,"Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
-                            }else{
+                            }else if("".equals(Sampel)||"Admin Utama".equals(akses.getkode())||JOptionPane.YES_OPTION==JOptionPane.showConfirmDialog(null,"Permintaan ini sudah dilakukan pengambilan sampel.\nYakin ingin menghapus permintaan ini..?","Peringatan",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE)){
                                 Sequel.meghapus("permintaan_labpa","noorder",NoPermintaan);
                                 TeksKosong();
                                 runBackground(() ->tampil());
@@ -1485,10 +1485,10 @@ public class DlgCariPermintaanLabPA extends javax.swing.JDialog {
                     if(NoPermintaan.trim().equals("")){
                         Valid.textKosong(TCari,"No.Permintaan");
                     }else{
-                        if(Sampel.equals("")||akses.getkode().equals("Admin Utama")){
+                        if(Sampel.equals("")||akses.getkode().equals("Admin Utama") || akses.gethapus_permintaan_lab_smc()){
                             if(Sequel.cariInteger("select count(permintaan_pemeriksaan_labpa.noorder) from permintaan_pemeriksaan_labpa where permintaan_pemeriksaan_labpa.stts_bayar='Sudah' and permintaan_pemeriksaan_labpa.noorder=?",NoPermintaan)>0){
                                 JOptionPane.showMessageDialog(null,"Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
-                            }else{
+                            }else if("".equals(Sampel)||"Admin Utama".equals(akses.getkode())||JOptionPane.YES_OPTION==JOptionPane.showConfirmDialog(null,"Permintaan ini sudah dilakukan pengambilan sampel.\nYakin ingin menghapus permintaan ini..?","Peringatan",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE)){
                                 Sequel.meghapus("permintaan_labpa","noorder",NoPermintaan);
                                 TeksKosong();
                                 runBackground(() ->tampil3());
