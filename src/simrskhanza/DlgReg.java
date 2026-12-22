@@ -7285,6 +7285,7 @@ public final class DlgReg extends javax.swing.JDialog {
                             JOptionPane.showMessageDialog(rootPane,"Data billing sudah terverifikasi..!!");
                         }else{
                             if(normdipilih.equals(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),7).toString())){
+                                /*
                                 Sequel.queryu2("update asuhan_gizi set no_rawat=? where no_rawat=?",2,
                                     new String[]{
                                         tbPetugas.getValueAt(tbPetugas.getSelectedRow(),2).toString(),norawatdipilih
@@ -8192,6 +8193,16 @@ public final class DlgReg extends javax.swing.JDialog {
                                     }
                                     emptTeks();
                                     LCount.setText(""+tabMode.getRowCount());
+                                }
+                                */
+                                if (Sequel.gabungNoRawatSmc(norawatdipilih, tbPetugas.getValueAt(tbPetugas.getSelectedRow(), 2).toString())) {
+                                    for (int brs = tabMode.getRowCount() - 1; brs >= 0; brs--) {
+                                        if (norawatdipilih.equals(tabMode.getValueAt(brs, 2).toString())) {
+                                            tabMode.removeRow(brs);
+                                        }
+                                    }
+                                    emptTeks();
+                                    LCount.setText("" + tabMode.getRowCount());
                                 }
                             }else{
                                 JOptionPane.showMessageDialog(rootPane,"Tidak bisa digabung karena No.RM berbeda");

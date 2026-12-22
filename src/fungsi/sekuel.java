@@ -41,6 +41,7 @@ import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -582,6 +583,103 @@ public final class sekuel {
 
     public boolean menghapustfSmc(String table) {
         return menghapustfSmc(table, null);
+    }
+
+    public boolean gabungNoRawatSmc(String norawatasal, String norawattujuan) {
+        if (norawatasal == null || norawattujuan == null || norawatasal.isBlank() || norawattujuan.isBlank()) {
+            JOptionPane.showMessageDialog(null, "Nomor rawat asal dan tujuan harus diisi, nomor rawat tidak digabung..!!");
+            return false;
+        }
+
+        if (norawatasal.trim().equalsIgnoreCase(norawattujuan.trim())) {
+            JOptionPane.showMessageDialog(null, "Nomor rawat asal dan tujuan sama, nomor rawat tidak digabung..!!");
+            return false;
+        }
+
+        List<String[]> kolom = new ArrayList<>();
+        try (PreparedStatement ps = connect.prepareStatement(
+            "select distinct k.table_name, k.column_name from information_schema.key_column_usage k where k.constraint_schema = ? and k.referenced_table_schema = ? " +
+            "and k.referenced_table_name = 'reg_periksa' and k.referenced_column_name = 'no_rawat' order by k.table_name, k.column_name"
+        )) {
+            int p = 0;
+            ps.setString(++p, koneksiDB.DATABASE());
+            ps.setString(++p, koneksiDB.DATABASE());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    kolom.add(new String[] {rs.getString(1), rs.getString(2)});
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+        }
+
+        if (kolom.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Gagal membaca relasi tabel nomor rawat, nomor rawat tidak digabung..!!");
+            return false;
+        }
+
+        List<String> bentrok = new ArrayList<>();
+        boolean sukses = false;
+        try {
+            AutoComitFalse();
+            for (String[] k : kolom) {
+                try (PreparedStatement ps = connect.prepareStatement("update " + k[0] + " set " + k[1] + " = ? where " + k[1] + " = ?")) {
+                    ps.setString(1, norawattujuan);
+                    ps.setString(2, norawatasal);
+                    if (ps.executeUpdate() > 0) {
+                        track = ps.toString();
+                        SimpanTrack(track.substring(track.indexOf("update")));
+                    }
+                } catch (SQLException e) {
+                    if (1062 != e.getErrorCode()) {
+                        throw e;
+                    }
+                    if ("rujuk".equals(k[0]) || "rujuk_masuk".equals(k[0])) {
+                        try (PreparedStatement ps = connect.prepareStatement("delete from " + k[0] + " where " + k[1] + " = ?")) {
+                            ps.setString(1, norawatasal);
+                            ps.executeUpdate();
+                            track = ps.toString();
+                            SimpanTrack(track.substring(track.indexOf("delete")));
+                        }
+                    } else {
+                        bentrok.add(k[0]);
+                    }
+                }
+            }
+
+            if (bentrok.isEmpty()) {
+                try (PreparedStatement ps = connect.prepareStatement("delete from reg_periksa where no_rawat = ?")) {
+                    ps.setString(1, norawatasal);
+                    sukses = ps.executeUpdate() > 0;
+                    track = ps.toString();
+                    SimpanTrack(track.substring(track.indexOf("delete")));
+                }
+            }
+
+            if (sukses) {
+                Commit();
+            } else {
+                RollBack();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            sukses = false;
+            try {
+                RollBack();
+            } catch (Exception ex) {
+                System.out.println("Notif : " + ex);
+            }
+        } finally {
+            AutoComitTrue();
+        }
+
+        if (!bentrok.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Tidak bisa digabung karena data berikut sudah ada di nomor rawat tujuan :\n- " + String.join("\n- ", bentrok));
+        } else if (!sukses) {
+            JOptionPane.showMessageDialog(null, "Gagal menggabungkan nomor rawat..!!");
+        }
+
+        return sukses;
     }
 
     public boolean executeRawSmc(String sql, String... values) {
