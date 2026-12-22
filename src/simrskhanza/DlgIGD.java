@@ -81,7 +81,6 @@ import java.util.Base64;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
@@ -89,7 +88,6 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingWorker;
 import javax.swing.Timer;
-import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -111,13 +109,10 @@ import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.io.entity.StringEntity;
 import permintaan.DlgBookingOperasi;
-import permintaan.DlgPermintaanKonsultasiMedik;
-import permintaan.DlgPermintaanKonsultasiPerawat;
 import permintaan.DlgPermintaanLaboratorium;
 import permintaan.DlgPermintaanPelayananInformasiObat;
 import permintaan.DlgPermintaanRadiologi;
 import permintaan.DlgPermintaanRanap;
-import rekammedis.RMAdmisiSkoringTOLAC;
 import rekammedis.RMCatatanADIMEGizi;
 import rekammedis.RMCatatanAnastesiSedasi;
 import rekammedis.RMCatatanPengkajianPaskaOperasi;
@@ -125,7 +120,6 @@ import rekammedis.RMCatatanPersalinan;
 import rekammedis.RMChecklistKesiapanAnestesi;
 import rekammedis.RMChecklistKriteriaMasukHCU;
 import rekammedis.RMChecklistKriteriaMasukICU;
-import rekammedis.RMChecklistKriteriaMasukIsolasi;
 import rekammedis.RMChecklistKriteriaMasukNICU;
 import rekammedis.RMChecklistKriteriaMasukPICU;
 import rekammedis.RMChecklistPemberianFibrinolitik;
@@ -141,14 +135,9 @@ import rekammedis.RMDataCatatanObservasiCHBP;
 import rekammedis.RMDataCatatanObservasiHemodialisa;
 import rekammedis.RMDataCatatanObservasiIGD;
 import rekammedis.RMDataCatatanObservasiInduksiPersalinan;
-import rekammedis.RMDataCatatanObservasiRuangOperasi;
-import rekammedis.RMDataIntervensiNyeriFarmakologi;
-import rekammedis.RMDataIntervensiNyeriNonFarmakologi;
 import rekammedis.RMDataMonitoringAsuhanGizi;
 import rekammedis.RMDataMonitoringReaksiTranfusi;
-import rekammedis.RMDataMonitoringTOLAC;
 import rekammedis.RMDataResumePasien;
-import rekammedis.RMDataSkriningGiziKehamilan;
 import rekammedis.RMDataSkriningGiziLanjut;
 import rekammedis.RMDeteksiDiniCorona;
 import rekammedis.RMEdukasiPasienKeluargaRawatJalan;
@@ -157,12 +146,9 @@ import rekammedis.RMHasilPemeriksaanEcho;
 import rekammedis.RMHasilPemeriksaanEchoPediatrik;
 import rekammedis.RMHasilPemeriksaanOCT;
 import rekammedis.RMHasilPemeriksaanSlitLamp;
-import rekammedis.RMHasilPemeriksaanSpirometri;
 import rekammedis.RMHasilPemeriksaanTreadmill;
-import rekammedis.RMHasilPersalinanTOLAC;
 import rekammedis.RMHemodialisa;
 import rekammedis.RMKonselingFarmasi;
-import rekammedis.RMLaporanMESO;
 import rekammedis.RMLaporanTindakan;
 import rekammedis.RMMonitoringAldrettePascaAnestesi;
 import rekammedis.RMMonitoringBromagePascaAnestesi;
@@ -178,10 +164,8 @@ import rekammedis.RMPenilaianAwalMedisHemodialisa;
 import rekammedis.RMPenilaianAwalMedisIGD;
 import rekammedis.RMPenilaianAwalMedisIGDPsikiatri;
 import rekammedis.RMPenilaianBayiBaruLahir;
-import rekammedis.RMPenilaianBishop;
 import rekammedis.RMPenilaianDerajatDehidrasi;
 import rekammedis.RMPenilaianFisioterapi;
-import rekammedis.RMPenilaianGRACE;
 import rekammedis.RMPenilaianKorbanKekerasan;
 import rekammedis.RMPenilaianLanjutanRisikoJatuhAnak;
 import rekammedis.RMPenilaianLanjutanRisikoJatuhDewasa;
@@ -205,8 +189,6 @@ import rekammedis.RMPenilaianTambahanMelarikanDiri;
 import rekammedis.RMPenilaianTambahanPerilakuKekerasan;
 import rekammedis.RMPenilaianTindakanInvasifNonBedahSMC;
 import rekammedis.RMPenilaianUlangNyeri;
-import rekammedis.RMProfilRingkasRawatJalan;
-import rekammedis.RMReaksiTransfusi;
 import rekammedis.RMRekonsiliasiObat;
 import rekammedis.RMRiwayatPerawatan;
 import rekammedis.RMSignInSebelumAnastesi;
@@ -242,7 +224,6 @@ import rekammedis.RMSkriningRisikoKankerPayudara;
 import rekammedis.RMSkriningRisikoKankerServiks;
 import rekammedis.RMSkriningSRQ;
 import rekammedis.RMSkriningTBC;
-import rekammedis.RMSkriningTOLAC;
 import rekammedis.RMSkriningTalasemia;
 import rekammedis.RMTimeOutSebelumInsisi;
 import rekammedis.RMTransferPasienAntarRuang;
@@ -251,21 +232,12 @@ import surat.SuratBebasNarkoba;
 import surat.SuratBebasTato;
 import surat.SuratButaWarna;
 import surat.SuratCutiHamil;
-import surat.SuratKesediaanMenungguIGD;
 import surat.SuratKeteranganBebasTBC;
-import surat.SuratKeteranganBerobat;
 import surat.SuratKeteranganCovid;
 import surat.SuratKeteranganLayakTerbang;
 import surat.SuratKewaspadaanKesehatan;
 import surat.SuratKontrol;
-import surat.SuratPengajuanCutiPerawatan;
 import surat.SuratPenolakanAnjuranMedis;
-import surat.SuratPenolakanResusitasi;
-import surat.SuratPermintaanBinrohtal;
-import surat.SuratPermintaanPerlindunganDariKekerasan;
-import surat.SuratPermintaanSecondOpinion;
-import surat.SuratPermohonanPrivasi;
-import surat.SuratPernyataanBersediaDirujuk;
 import surat.SuratPernyataanMemilihDPJP;
 import surat.SuratPernyataanPasienUmum;
 import surat.SuratPersetujuanPemeriksaanHIV;
@@ -276,6 +248,36 @@ import surat.SuratPersetujuanUmum;
 import surat.SuratPulangAtasPermintaanSendiri;
 import surat.SuratSakit;
 import surat.SuratSakitPihak2;
+import java.util.List;
+import javax.swing.WindowConstants;
+import permintaan.DlgPermintaanKonsultasiMedik;
+import permintaan.DlgPermintaanKonsultasiPerawat;
+import rekammedis.RMAdmisiSkoringTOLAC;
+import rekammedis.RMChecklistKriteriaMasukIsolasi;
+import rekammedis.RMDataCatatanObservasiRuangOperasi;
+import rekammedis.RMDataIntervensiNyeriFarmakologi;
+import rekammedis.RMDataIntervensiNyeriNonFarmakologi;
+import rekammedis.RMDataMonitoringTOLAC;
+import rekammedis.RMDataSkriningGiziKehamilan;
+import rekammedis.RMHasilPemeriksaanSpirometri;
+import rekammedis.RMHasilPersalinanTOLAC;
+import rekammedis.RMLaporanMESO;
+import rekammedis.RMPenilaianBishop;
+import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
+import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
+import rekammedis.RMPenilaianGRACE;
+import rekammedis.RMProfilRingkasRawatJalan;
+import rekammedis.RMReaksiTransfusi;
+import rekammedis.RMSkriningTOLAC;
+import surat.SuratKesediaanMenungguIGD;
+import surat.SuratKeteranganBerobat;
+import surat.SuratPengajuanCutiPerawatan;
+import surat.SuratPenolakanResusitasi;
+import surat.SuratPermintaanBinrohtal;
+import surat.SuratPermintaanPerlindunganDariKekerasan;
+import surat.SuratPermintaanSecondOpinion;
+import surat.SuratPermohonanPrivasi;
+import surat.SuratPernyataanBersediaDirujuk;
 import surat.SuratSerahTerimaBarangAnggotaTubuh;
 import surat.SuratTidakHamil;
 
@@ -941,7 +943,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnDataTriaseIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnDataTriaseIGD);
 
         MnPenilaianAwalKeperawatanIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianAwalKeperawatanIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -957,7 +958,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPenilaianAwalKeperawatanIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPenilaianAwalKeperawatanIGD);
 
         MnPeniliaianAwalMedisIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -973,7 +973,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPeniliaianAwalMedisIGDActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPeniliaianAwalMedisIGD);
 
         MnPeniliaianAwalMedisIGDPsikiatri.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisIGDPsikiatri.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -989,7 +988,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPeniliaianAwalMedisIGDPsikiatriActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPeniliaianAwalMedisIGDPsikiatri);
 
         MnPenilaianPasienKeracunan.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianPasienKeracunan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1005,7 +1003,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPenilaianPasienKeracunanActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPenilaianPasienKeracunan);
 
         MnCatatanObservasiIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnCatatanObservasiIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1037,7 +1034,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPengkajianRestrainActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPengkajianRestrain);
 
         MnPemantauanPEWSAnak.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanPEWSAnak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1053,7 +1049,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanPEWSAnakActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanPEWSAnak);
 
         MnPemantauanPEWSDewasa.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanPEWSDewasa.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1069,7 +1064,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanPEWSDewasaActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanPEWSDewasa);
 
         MnPemantauanMEOWS.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanMEOWS.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1085,7 +1079,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanMEOWSActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanMEOWS);
 
         MnPemantauanEWSNeonatus.setBackground(new java.awt.Color(255, 255, 254));
         MnPemantauanEWSNeonatus.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -1101,7 +1094,6 @@ public final class DlgIGD extends javax.swing.JDialog {
                 MnPemantauanEWSNeonatusActionPerformed(evt);
             }
         });
-        MnRMIGD.add(MnPemantauanEWSNeonatus);
 
         MnPeniliaianAwalMedisHemodialisa.setBackground(new java.awt.Color(255, 255, 254));
         MnPeniliaianAwalMedisHemodialisa.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -5546,58 +5538,58 @@ public final class DlgIGD extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='20' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='20' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTMLCetak.setText(
                             "<html>"+
@@ -5620,58 +5612,58 @@ public final class DlgIGD extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='20' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='20' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTMLCetak.setText(
                             "<html>"+
@@ -5694,58 +5686,58 @@ public final class DlgIGD extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='20' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='20' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA REGISTRASI PERIKSA<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Reg</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd.Dokter</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Dituju</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomer RM</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pasien</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Penanggung Jawab</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alamat P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hubungan dg P.J.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Biaya Regristrasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kd PJ</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status Bayar</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,14).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,15).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,16).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,17).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,18).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,19).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbPetugas.getValueAt(i,20).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTMLCetak.setText(
                             "<html>"+
@@ -13724,6 +13716,50 @@ public final class DlgIGD extends javax.swing.JDialog {
         }
     }
 
+    private void MnPenilaianAwalKeperawatanInvasifNonBedahActionPerformed(java.awt.event.ActionEvent evt) {
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
+            TNoRM.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        }else{
+            if(tbPetugas.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                RMPenilaianAwalKeperawatanInvasifNonBedah form=new RMPenilaianAwalKeperawatanInvasifNonBedah(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.setVisible(true);
+                form.emptTeks();
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }
+
+    private void MnPenilaianAwalFungsiKognitifMoCAINAActionPerformed(java.awt.event.ActionEvent evt) {
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
+            TNoRM.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        }else{
+            if(tbPetugas.getSelectedRow()!= -1){
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                RMPenilaianAwalFungsiKognitifMoCAINA form=new RMPenilaianAwalFungsiKognitifMoCAINA(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.setVisible(true);
+                form.emptTeks();
+                form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
+                this.setCursor(Cursor.getDefaultCursor());
+            }
+        }
+    }
+
     private void MnProfilRingkasRawatJalanActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data registrasi sudah habis...!!!!");
@@ -14191,7 +14227,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                                   MnHasilPemeriksaanTreadmill,MnHasilPemeriksaanECHOPediatrik,MnSkriningInstrumenESAT,MnSkriningCURB65,MnSkriningGiziKehamilan,MnSerahTerimaBarangAnggotaTubuh,MnPermintaanKonsultasiMedik,
                                   MnPermintaanKonsultasiPerawat,MnPersetujuanBimbinganRohani,MnPermintaanPerlindunganDariKekerasan,MnSuratPermohonanPrivasi,MnSuratPermintaanSecondOpinion,MnCetakSuratKeteranganBerobat,
                                   MnSuratPenolakanResusitasi,MnCatatanObservasiRuangOperasi,MnIntervensiNyeriFarmakologi,MnIntervensiNyeriNonFarmakologi,MnPengajuanCutiPerawatanPasien,MnCheckListKriteriaMasukIsolasi,
-                                  MnSkriningTOLAC,MnAdmisiSkoringTOLAC,MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnProfilRingkasRawatJalan,
+                                  MnSkriningTOLAC,MnAdmisiSkoringTOLAC,MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnPenilaianAwalKeperawatanInvasifNonBedah,MnPenilaianAwalFungsiKognitifMoCAINA,MnProfilRingkasRawatJalan,
                                   MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnLaporanMESO;
     private widget.Menu MnRMSkrining,MnEdukasi,MnRMSkriningRisikoKanker,MnRMSkriningKesehatanGigiMulut,MnSuratPersetujuan,MnSkriningInstrumen,MnSkriningParu,MnCatatanObservasi,MnHasilPemeriksaanAlat;
 
@@ -14674,6 +14710,8 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnLaporanReaksiTranfusi.setEnabled(akses.getlaporan_reaksi_transfusi());
         MnPenilaianGRACEScore.setEnabled(akses.getpenilaian_grace_scor());
         MnPenilaianBISHOPScore.setEnabled(akses.getpenilaian_bishop_scor());
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setEnabled(akses.getpenilaian_awal_keperawatan_invasif_non_bedah());
+        MnPenilaianAwalFungsiKognitifMoCAINA.setEnabled(akses.getpenilaian_awal_fungsi_kognitif_moca_ina());
         MnProfilRingkasRawatJalan.setEnabled(akses.getprofil_ringkas_rawat_jalan());
         MnSkorAldrettePascaAnestesi.setEnabled(akses.getskor_aldrette_pasca_anestesi());
         MnSkorStewardPascaAnestesi.setEnabled(akses.getskor_steward_pasca_anestesi());
@@ -15426,6 +15464,18 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnPenilaianBayiBaruLahir.setPreferredSize(new java.awt.Dimension(260, 26));
         MnPenilaianBayiBaruLahir.addActionListener(this::MnPenilaianBayiBaruLahirActionPerformed);
 
+        MnPenilaianAwalFungsiKognitifMoCAINA = new widget.MenuItem();
+        MnPenilaianAwalFungsiKognitifMoCAINA.setBackground(new java.awt.Color(255, 255, 254));
+        MnPenilaianAwalFungsiKognitifMoCAINA.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnPenilaianAwalFungsiKognitifMoCAINA.setForeground(new java.awt.Color(50, 50, 50));
+        MnPenilaianAwalFungsiKognitifMoCAINA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnPenilaianAwalFungsiKognitifMoCAINA.setText("Pengkajian Awal Fungsi Kognitif MoCA-INA");
+        MnPenilaianAwalFungsiKognitifMoCAINA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPenilaianAwalFungsiKognitifMoCAINA.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPenilaianAwalFungsiKognitifMoCAINA.setName("MnPenilaianAwalFungsiKognitifMoCAINA");
+        MnPenilaianAwalFungsiKognitifMoCAINA.setPreferredSize(new java.awt.Dimension(250, 26));
+        MnPenilaianAwalFungsiKognitifMoCAINA.addActionListener(this::MnPenilaianAwalFungsiKognitifMoCAINAActionPerformed);
+
         MnPenilaianDerajatDehidrasi = new widget.MenuItem();
         MnPenilaianDerajatDehidrasi.setBackground(new java.awt.Color(255, 255, 254));
         MnPenilaianDerajatDehidrasi.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -15954,6 +16004,18 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnPenilaianBISHOPScore.setPreferredSize(new java.awt.Dimension(240, 26));
         MnPenilaianBISHOPScore.addActionListener(this::MnPenilaianBISHOPScoreActionPerformed);
 
+        MnPenilaianAwalKeperawatanInvasifNonBedah = new widget.MenuItem();
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setBackground(new java.awt.Color(255, 255, 254));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setForeground(new java.awt.Color(50, 50, 50));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setText("Pengkajian Awal Keperawatan Invasif Non Bedah");
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setName("MnPenilaianAwalKeperawatanInvasifNonBedah");
+        MnPenilaianAwalKeperawatanInvasifNonBedah.setPreferredSize(new java.awt.Dimension(300, 26));
+        MnPenilaianAwalKeperawatanInvasifNonBedah.addActionListener(this::MnPenilaianAwalKeperawatanInvasifNonBedahActionPerformed);
+
         MnProfilRingkasRawatJalan = new widget.MenuItem();
         MnProfilRingkasRawatJalan.setBackground(new java.awt.Color(255, 255, 254));
         MnProfilRingkasRawatJalan.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -16106,6 +16168,18 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnRMOperasi.add(MnCatatanPengkajianPaskaOperasi);
         MnRMOperasi.add(MnCatatanObservasiRuangOperasi);
 
+        MnRMIGD.add(MnDataTriaseIGD);
+        MnRMIGD.add(MnPenilaianAwalKeperawatanIGD);
+        MnRMIGD.add(MnPenilaianAwalKeperawatanInvasifNonBedah);
+        MnRMIGD.add(MnPeniliaianAwalMedisIGD);
+        MnRMIGD.add(MnPeniliaianAwalMedisIGDPsikiatri);
+        MnRMIGD.add(MnPenilaianPasienKeracunan);
+        MnRMIGD.add(MnPengkajianRestrain);
+        MnRMIGD.add(MnPemantauanPEWSAnak);
+        MnRMIGD.add(MnPemantauanPEWSDewasa);
+        MnRMIGD.add(MnPemantauanMEOWS);
+        MnRMIGD.add(MnPemantauanEWSNeonatus);
+        MnRMIGD.add(MnPeniliaianAwalMedisHemodialisa);
         MnRMIGD.add(MnPenilaianGRACEScore);
         MnRMIGD.add(MnPenilaianBISHOPScore);
         MnRMIGD.add(MnHasilPemeriksaanAlat);
@@ -16150,6 +16224,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnPenilaianLain.add(MnPenilaianPsikologKlinis);
         MnPenilaianLain.add(MnHemodialisa);
         MnPenilaianLain.add(MnPenilaianBayiBaruLahir);
+        MnPenilaianLain.add(MnPenilaianAwalFungsiKognitifMoCAINA);
 
         MnRMCatatanMonitoring.add(MnPenilaianUlangNyeri);
         MnRMCatatanMonitoring.add(MnIntervensiNyeriFarmakologi);

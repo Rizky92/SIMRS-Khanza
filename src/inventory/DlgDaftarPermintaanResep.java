@@ -7176,7 +7176,6 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     if (!telaahresep.isVisible()) {
                         telaahresep.emptTeks();
                         telaahresep.isCek();
-                        telaahresep.setNoRm(NoResep,NoRawat,DTPCari2.getDate());
                     }
 
                     if (telaahresep.isVisible()) {
@@ -7184,6 +7183,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         return;
                     }
                     telaahresep.setVisible(true);
+                    telaahresep.setNoRm(NoResep,NoRawat,DTPCari2.getDate());
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
                 JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
