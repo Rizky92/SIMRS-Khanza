@@ -1981,9 +1981,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -2035,9 +2035,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TabRawatTindakanDokter.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatTindakanDokter.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatTindakanDokter.setName("TabRawatTindakanDokter"); // NOI18N
-        TabRawatTindakanDokter.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatTindakanDokterMouseClicked(evt);
+        TabRawatTindakanDokter.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatTindakanDokterStateChanged(evt);
             }
         });
 
@@ -2126,9 +2126,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TabRawatTindakanPetugas.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatTindakanPetugas.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatTindakanPetugas.setName("TabRawatTindakanPetugas"); // NOI18N
-        TabRawatTindakanPetugas.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatTindakanPetugasMouseClicked(evt);
+        TabRawatTindakanPetugas.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatTindakanPetugasStateChanged(evt);
             }
         });
 
@@ -2249,9 +2249,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TabRawatTindakanDokterPetugas.setForeground(new java.awt.Color(50, 50, 50));
         TabRawatTindakanDokterPetugas.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatTindakanDokterPetugas.setName("TabRawatTindakanDokterPetugas"); // NOI18N
-        TabRawatTindakanDokterPetugas.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatTindakanDokterPetugasMouseClicked(evt);
+        TabRawatTindakanDokterPetugas.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatTindakanDokterPetugasStateChanged(evt);
             }
         });
 
@@ -8627,8 +8627,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnCariKeyPressed
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
-        if (null != evt && -1 == TabRawat.indexAtLocation(evt.getX(), evt.getY())) {
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
             return;
         }
         switch (TabRawat.getSelectedIndex()) {
@@ -8639,7 +8639,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 BtnPrint.setEnabled(akses.gettindakan_ralan());
                 BtnTambahTindakan.setVisible(true);
                 TCari.setPreferredSize(new Dimension(207,23));
-                TabRawatTindakanDokterMouseClicked(null);
+                TabRawatTindakanDokterStateChanged(null);
                 break;
             case 1:
                 BtnSimpan.setEnabled(akses.gettindakan_ralan());
@@ -8648,7 +8648,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 BtnPrint.setEnabled(akses.gettindakan_ralan());
                 BtnTambahTindakan.setVisible(true);
                 TCari.setPreferredSize(new Dimension(207,23));
-                TabRawatTindakanPetugasMouseClicked(null);
+                TabRawatTindakanPetugasStateChanged(null);
                 break;
             case 2:
                 BtnSimpan.setEnabled(akses.gettindakan_ralan());
@@ -8657,7 +8657,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 BtnPrint.setEnabled(akses.gettindakan_ralan());
                 BtnTambahTindakan.setVisible(true);
                 TCari.setPreferredSize(new Dimension(207,23));
-                TabRawatTindakanDokterPetugasMouseClicked(null);
+                TabRawatTindakanDokterPetugasStateChanged(null);
                 break;
             case 3:
                 BtnSimpan.setEnabled(akses.gettindakan_ralan());
@@ -8718,7 +8718,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             default:
                 break;
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     private void tbRawatDrMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRawatDrMouseClicked
         if(tabModeDr.getRowCount()!=0){
@@ -9751,8 +9751,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbPemeriksaanGinekologiKeyReleased
 
-    private void TabRawatTindakanDokterMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatTindakanDokterMouseClicked
-        if (null != evt && -1 == TabRawatTindakanDokter.indexAtLocation(evt.getX(), evt.getY())) {
+    private void TabRawatTindakanDokterStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatTindakanDokterStateChanged
+        if (null != evt && !isShowing()) {
             return;
         }
         if(TabRawatTindakanDokter.getSelectedIndex()==0){
@@ -9763,7 +9763,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
         TCari.requestFocus();
         tampilkanPenangananDokter();
-    }//GEN-LAST:event_TabRawatTindakanDokterMouseClicked
+    }//GEN-LAST:event_TabRawatTindakanDokterStateChanged
 
     private void tbTindakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbTindakanKeyPressed
         if(tbTindakan.getRowCount()!=0){
@@ -9807,8 +9807,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbTindakan2KeyPressed
 
-    private void TabRawatTindakanPetugasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatTindakanPetugasMouseClicked
-        if (null != evt && -1 == TabRawatTindakanPetugas.indexAtLocation(evt.getX(), evt.getY())) {
+    private void TabRawatTindakanPetugasStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatTindakanPetugasStateChanged
+        if (null != evt && !isShowing()) {
             return;
         }
         if(TabRawatTindakanPetugas.getSelectedIndex()==0){
@@ -9819,7 +9819,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
         TCari.requestFocus();
         tampilkanPenangananPetugas();
-    }//GEN-LAST:event_TabRawatTindakanPetugasMouseClicked
+    }//GEN-LAST:event_TabRawatTindakanPetugasStateChanged
 
     private void tbTindakan3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbTindakan3KeyPressed
         if(tbTindakan3.getRowCount()!=0){
@@ -9842,8 +9842,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbTindakan3KeyPressed
 
-    private void TabRawatTindakanDokterPetugasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatTindakanDokterPetugasMouseClicked
-        if (null != evt && -1 == TabRawatTindakanDokterPetugas.indexAtLocation(evt.getX(), evt.getY())) {
+    private void TabRawatTindakanDokterPetugasStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatTindakanDokterPetugasStateChanged
+        if (null != evt && !isShowing()) {
             return;
         }
         if(TabRawatTindakanDokterPetugas.getSelectedIndex()==0){
@@ -9854,7 +9854,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         }
         TCari.requestFocus();
         tampilkanPenangananDokterPetugas();
-    }//GEN-LAST:event_TabRawatTindakanDokterPetugasMouseClicked
+    }//GEN-LAST:event_TabRawatTindakanDokterPetugasStateChanged
 
     private void BtnTambahTindakanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahTindakanActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -14799,7 +14799,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         isForm3();
         ChkInput3.setSelected(true);
         isForm4();
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }
 
     private void isForm(){
@@ -16010,7 +16010,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TDokter.setText(namadokter);
         TDokter2.setText(namadokter);
         TDokter3.setText(namadokter);
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }
 
     public void SetPoli(String KodePoli){

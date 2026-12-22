@@ -789,9 +789,9 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
-        TabData.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabDataMouseClicked(evt);
+        TabData.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabDataStateChanged(evt);
             }
         });
 
@@ -2287,7 +2287,10 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnSimpanTandaTanganActionPerformed
 
-    private void TabDataMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabDataMouseClicked
+    private void TabDataStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabDataStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabData.getSelectedIndex()==0){
             if(lokasifile.equals("")){
                 LoadHTML2.setText("<html><body><center><br><br><font face='tahoma' size='2' color='#434343'>Kosong</font></center></body></html>");
@@ -2301,7 +2304,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
                 LoadHTML3.setText("<html><body><center><img src='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pernyataanmemilihdpjp/"+lokasifile2+"' alt='photo' width='450' height='550'/></center></body></html>");
             }
         }
-    }//GEN-LAST:event_TabDataMouseClicked
+    }//GEN-LAST:event_TabDataStateChanged
 
     private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkInputActionPerformed
         isForm();

@@ -6624,9 +6624,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
-        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatMouseClicked(evt);
+        TabRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatStateChanged(evt);
             }
         });
 
@@ -6771,13 +6771,13 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         perJenisAsuransi = "";
         filter="no";
         terbitsep="";
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             TCari.setText("");
-            TabRawatMouseClicked(null);
+            TabRawatStateChanged(null);
         }else{
             Valid.pindah(evt, TCari, BtnKeluar);
         }
@@ -6800,7 +6800,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -7761,7 +7761,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){
                         CrPtg.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
-                        TabRawatMouseClicked(null);
+                    TabRawatStateChanged(null);
                         CrPtg.requestFocus();
                     }
                     dokter=null;
@@ -7793,7 +7793,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                     if(poli.getTable().getSelectedRow()!= -1){
                         CrPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
                         CrPoli.requestFocus();
-                        TabRawatMouseClicked(null);
+                    TabRawatStateChanged(null);
                     }
                     poli=null;
                 }
@@ -9442,13 +9442,16 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         tampilkasirSmc();
     }//GEN-LAST:event_MnUrutStatusAscActionPerformed
 
-    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+    private void TabRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         if(TabRawat.getSelectedIndex()==0){
             tampilkasirSmc();
         }else if(TabRawat.getSelectedIndex()==1){
             tampilkasir2Smc();
         }
-    }//GEN-LAST:event_TabRawatMouseClicked
+    }//GEN-LAST:event_TabRawatStateChanged
 
     /*
     private void formWindowClosed(java.awt.event.WindowEvent evt) {
@@ -9524,19 +9527,19 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabRawatMouseClicked(null);
+                        TabRawatStateChanged(null);
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabRawatMouseClicked(null);
+                        TabRawatStateChanged(null);
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        TabRawatMouseClicked(null);
+                        TabRawatStateChanged(null);
                     }
                 }
             });
@@ -14599,7 +14602,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
 
     private void MnBelumTerbitSEPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnBelumTerbitSEPActionPerformed
         terbitsep="and reg_periksa.kd_pj in (select password_asuransi.kd_pj from password_asuransi) and reg_periksa.no_rawat not in (select bridging_sep.no_rawat from bridging_sep)";
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }//GEN-LAST:event_MnBelumTerbitSEPActionPerformed
 
     private void MnPenilaianAwalKeperawatanRalanGeriatriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPenilaianAwalKeperawatanRalanGeriatriActionPerformed
@@ -15405,7 +15408,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
 
     private void MnSudahTerbitSEPActionPerformed(java.awt.event.ActionEvent evt) {
         terbitsep="and reg_periksa.kd_pj in (select password_asuransi.kd_pj from password_asuransi) and reg_periksa.no_rawat in (select bridging_sep.no_rawat from bridging_sep)";
-        TabRawatMouseClicked(null);
+        TabRawatStateChanged(null);
     }
 
     private void MnPenatalaksanaanTerapiOkupasiActionPerformed(java.awt.event.ActionEvent evt) {

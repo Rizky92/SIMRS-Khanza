@@ -43,6 +43,8 @@ import org.springframework.web.client.RestTemplate;
  * @author dosen
  */
 public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
+    public static final String ECL_BENTUK_DIET = "ecl/<<229961002 |Food consistency types|";
+    public static final String ECL_JENIS_DIET = "ecl/<<182922004 |Dietary regime| OR <<41829006 |Dietary finding|";
     private final DefaultTableModel tabMode;
     private final DefaultTableModel tabModeDetail;
     private final validasi Valid = new validasi();
@@ -742,12 +744,24 @@ public final class DlgPencarianSnomedSMC extends javax.swing.JDialog {
         return tbKamar;
     }
 
+    public Object getSelectedValue(int col) {
+        return tbKamar.getValueAt(tbKamar.getSelectedRow(), col);
+    }
+
+    public boolean hasSelectedRow() {
+        return tbKamar.getSelectedRow() >= 0;
+    }
+
     public void emptTeks() {
         TCari.setText("");
     }
 
     public void setCari(String kata) {
         TCari.setText(null == kata ? "" : kata.trim());
+    }
+
+    public void setParameter(String parameter) {
+        TParameter.setText(null == parameter ? "" : parameter.trim());
     }
 
     private RestTemplate http() throws NoSuchAlgorithmException, KeyManagementException {

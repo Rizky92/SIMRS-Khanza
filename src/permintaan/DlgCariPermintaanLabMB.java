@@ -895,9 +895,9 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         TabPilihRawat.setBackground(new java.awt.Color(255, 255, 254));
         TabPilihRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabPilihRawat.setName("TabPilihRawat"); // NOI18N
-        TabPilihRawat.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabPilihRawatMouseClicked(evt);
+        TabPilihRawat.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabPilihRawatStateChanged(evt);
             }
         });
 
@@ -959,9 +959,9 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         TabRawatJalan.setBackground(new java.awt.Color(255, 255, 254));
         TabRawatJalan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatJalan.setName("TabRawatJalan"); // NOI18N
-        TabRawatJalan.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatJalanMouseClicked(evt);
+        TabRawatJalan.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatJalanStateChanged(evt);
             }
         });
 
@@ -1087,9 +1087,9 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         TabRawatInap.setBackground(new java.awt.Color(255, 255, 254));
         TabRawatInap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawatInap.setName("TabRawatInap"); // NOI18N
-        TabRawatInap.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                TabRawatInapMouseClicked(evt);
+        TabRawatInap.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                TabRawatInapStateChanged(evt);
             }
         });
 
@@ -2959,7 +2959,10 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_tbLabRalanKeyPressed
 
-    private void TabRawatJalanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatJalanMouseClicked
+    private void TabRawatJalanStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatJalanStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         TeksKosong();
         if(TabRawatJalan.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
@@ -2970,7 +2973,7 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
                 runBackground(() -> tampil2());
             }
         }
-    }//GEN-LAST:event_TabRawatJalanMouseClicked
+    }//GEN-LAST:event_TabRawatJalanStateChanged
 
     private void BtnHasilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHasilActionPerformed
         if(TabPilihRawat.getSelectedIndex()==0){
@@ -3359,7 +3362,10 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         ruang.setVisible(true);
     }//GEN-LAST:event_BtnSeek6ActionPerformed
 
-    private void TabPilihRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabPilihRawatMouseClicked
+    private void TabPilihRawatStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabPilihRawatStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         TeksKosong();
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
@@ -3382,7 +3388,7 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
                 }
             }
         }
-    }//GEN-LAST:event_TabPilihRawatMouseClicked
+    }//GEN-LAST:event_TabPilihRawatStateChanged
 
     private void tbLabRanapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbLabRanapMouseClicked
         if(tabMode3.getRowCount()!=0){
@@ -3412,7 +3418,10 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_tbLabRanap2KeyPressed
 
-    private void TabRawatInapMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatInapMouseClicked
+    private void TabRawatInapStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_TabRawatInapStateChanged
+        if (null != evt && !isShowing()) {
+            return;
+        }
         TeksKosong();
         if(TabRawatInap.getSelectedIndex()==0){
             if(tabMode3.getRowCount()==0){
@@ -3423,7 +3432,7 @@ public class DlgCariPermintaanLabMB extends javax.swing.JDialog {
                 runBackground(() -> tampil4());
             }
         }
-    }//GEN-LAST:event_TabRawatInapMouseClicked
+    }//GEN-LAST:event_TabRawatInapStateChanged
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         aktif=true;
