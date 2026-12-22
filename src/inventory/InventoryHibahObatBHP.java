@@ -47,6 +47,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                      ralan,kelas1,kelas2,kelas3,utama,vip,vvip,beliluar,jualbebas,karyawan,dasar;
     private WarnaTable2 warna=new WarnaTable2();
     private String aktifkanbatch="no",pengaturanharga=Sequel.cariIsi("select setharga from set_harga_obat");
+    private String batchGagalSmc="";
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -601,6 +602,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatSMC.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 11, 5, NoFaktur.getText(), true)) {
+            return;
+        }
+
         jml=tbDokter.getRowCount();
         index=0;
         for(i=0;i<jml;i++){
@@ -715,6 +720,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
+                    if (!batchGagalSmc.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Maaf, data batch gagal disimpan, periksa kembali harga dan kadaluarsa barang berikut..!!\n- " + batchGagalSmc);
+                        batchGagalSmc = "";
+                    }
                     autoNomor();
                 } catch (Exception ex) {
                     System.out.println(ex);
@@ -1388,6 +1397,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                 tbDokter.getValueAt(i,16).toString(),tbDokter.getValueAt(i,17).toString(),tbDokter.getValueAt(i,18).toString(),tbDokter.getValueAt(i,19).toString(),tbDokter.getValueAt(i,20).toString(),tbDokter.getValueAt(i,21).toString(),
                 tbDokter.getValueAt(i,10).toString(),tbDokter.getValueAt(i,10).toString()
             });
+        }
+        if ("yes".equals(aktifkanbatch) && !BatchObatSMC.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
+            sukses = false;
+            batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 11).toString();
         }
     }
 

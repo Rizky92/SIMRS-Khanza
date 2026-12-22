@@ -1237,6 +1237,10 @@ public class DlgCariPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_nmjenisKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatSMC.dokumenBolehDibatalkan(aktifkanbatch, "Penerimaan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpesan", "no_faktur", "no_faktur")) {
+            return;
+        }
+
         if(tbDokter.getSelectedRow()!= -1){
             if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),10).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Faktur");

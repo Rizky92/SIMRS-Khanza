@@ -28,6 +28,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -160,6 +161,7 @@ public class DlgInputStok extends javax.swing.JDialog {
             hppfarmasi="dasar";
         }
 
+        ppKoreksiBatch.setVisible("yes".equals(aktifkanbatch));
     }
 
 
@@ -193,6 +195,28 @@ public class DlgInputStok extends javax.swing.JDialog {
         ppBatch9Bulan = new widget.MenuItem();
         ppBatch12Bulan = new widget.MenuItem();
         ppBatch24Bulan = new widget.MenuItem();
+        ppKoreksiBatch = new widget.MenuItem();
+        WindowKoreksiBatch = new javax.swing.JDialog();
+        internalFrameKoreksi = new widget.InternalFrame();
+        labelKoreksiBarang = new widget.Label();
+        KoreksiKode = new widget.TextBox();
+        KoreksiNama = new widget.TextBox();
+        labelKoreksiBatchLama = new widget.Label();
+        KoreksiBatchLama = new widget.TextBox();
+        labelKoreksiFakturLama = new widget.Label();
+        KoreksiFakturLama = new widget.TextBox();
+        labelKoreksiBatchBaru = new widget.Label();
+        KoreksiBatchBaru = new widget.TextBox();
+        labelKoreksiFakturBaru = new widget.Label();
+        KoreksiFakturBaru = new widget.TextBox();
+        labelKoreksiKadaluarsa = new widget.Label();
+        KoreksiKadaluarsa = new widget.Tanggal();
+        labelKoreksiStok = new widget.Label();
+        KoreksiStok = new widget.TextBox();
+        labelKoreksiJumlah = new widget.Label();
+        KoreksiJumlah = new widget.TextBox();
+        BtnSimpanKoreksi = new widget.Button();
+        BtnTutupKoreksi = new widget.Button();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -527,6 +551,147 @@ public class DlgInputStok extends javax.swing.JDialog {
             }
         });
         Popup.add(ppBatch24Bulan);
+
+        ppKoreksiBatch.setBackground(new java.awt.Color(255, 255, 254));
+        ppKoreksiBatch.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppKoreksiBatch.setForeground(new java.awt.Color(50, 50, 50));
+        ppKoreksiBatch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppKoreksiBatch.setText("Koreksi No. Batch");
+        ppKoreksiBatch.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppKoreksiBatch.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppKoreksiBatch.setName("ppKoreksiBatch"); // NOI18N
+        ppKoreksiBatch.setPreferredSize(new java.awt.Dimension(250, 26));
+        ppKoreksiBatch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppKoreksiBatchActionPerformed(evt);
+            }
+        });
+        Popup.add(ppKoreksiBatch);
+
+        WindowKoreksiBatch.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        WindowKoreksiBatch.setName("WindowKoreksiBatch"); // NOI18N
+        WindowKoreksiBatch.setUndecorated(true);
+        WindowKoreksiBatch.setResizable(false);
+
+        internalFrameKoreksi.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Koreksi No. Batch ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrameKoreksi.setName("internalFrameKoreksi"); // NOI18N
+        internalFrameKoreksi.setLayout(null);
+
+        labelKoreksiBarang.setText("Barang :");
+        labelKoreksiBarang.setName("labelKoreksiBarang"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiBarang);
+        labelKoreksiBarang.setBounds(0, 20, 110, 23);
+
+        KoreksiKode.setEditable(false);
+        KoreksiKode.setName("KoreksiKode"); // NOI18N
+        internalFrameKoreksi.add(KoreksiKode);
+        KoreksiKode.setBounds(114, 20, 100, 23);
+
+        KoreksiNama.setEditable(false);
+        KoreksiNama.setName("KoreksiNama"); // NOI18N
+        internalFrameKoreksi.add(KoreksiNama);
+        KoreksiNama.setBounds(217, 20, 343, 23);
+
+        labelKoreksiBatchLama.setText("Batch Salah :");
+        labelKoreksiBatchLama.setName("labelKoreksiBatchLama"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiBatchLama);
+        labelKoreksiBatchLama.setBounds(0, 50, 110, 23);
+
+        KoreksiBatchLama.setEditable(false);
+        KoreksiBatchLama.setName("KoreksiBatchLama"); // NOI18N
+        internalFrameKoreksi.add(KoreksiBatchLama);
+        KoreksiBatchLama.setBounds(114, 50, 150, 23);
+
+        labelKoreksiFakturLama.setText("No. Faktur :");
+        labelKoreksiFakturLama.setName("labelKoreksiFakturLama"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiFakturLama);
+        labelKoreksiFakturLama.setBounds(270, 50, 110, 23);
+
+        KoreksiFakturLama.setEditable(false);
+        KoreksiFakturLama.setName("KoreksiFakturLama"); // NOI18N
+        internalFrameKoreksi.add(KoreksiFakturLama);
+        KoreksiFakturLama.setBounds(384, 50, 176, 23);
+
+        labelKoreksiBatchBaru.setText("Batch Benar :");
+        labelKoreksiBatchBaru.setName("labelKoreksiBatchBaru"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiBatchBaru);
+        labelKoreksiBatchBaru.setBounds(0, 80, 110, 23);
+
+        KoreksiBatchBaru.setName("KoreksiBatchBaru"); // NOI18N
+        KoreksiBatchBaru.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KoreksiBatchBaruKeyPressed(evt);
+            }
+        });
+        internalFrameKoreksi.add(KoreksiBatchBaru);
+        KoreksiBatchBaru.setBounds(114, 80, 150, 23);
+
+        labelKoreksiFakturBaru.setText("No. Faktur :");
+        labelKoreksiFakturBaru.setName("labelKoreksiFakturBaru"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiFakturBaru);
+        labelKoreksiFakturBaru.setBounds(270, 80, 110, 23);
+
+        KoreksiFakturBaru.setName("KoreksiFakturBaru"); // NOI18N
+        KoreksiFakturBaru.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KoreksiFakturBaruKeyPressed(evt);
+            }
+        });
+        internalFrameKoreksi.add(KoreksiFakturBaru);
+        KoreksiFakturBaru.setBounds(384, 80, 176, 23);
+
+        labelKoreksiKadaluarsa.setText("Kadaluarsa :");
+        labelKoreksiKadaluarsa.setName("labelKoreksiKadaluarsa"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiKadaluarsa);
+        labelKoreksiKadaluarsa.setBounds(0, 110, 110, 23);
+
+        KoreksiKadaluarsa.setDisplayFormat("dd-MM-yyyy");
+        KoreksiKadaluarsa.setName("KoreksiKadaluarsa"); // NOI18N
+        internalFrameKoreksi.add(KoreksiKadaluarsa);
+        KoreksiKadaluarsa.setBounds(114, 110, 95, 23);
+
+        labelKoreksiStok.setText("Stok :");
+        labelKoreksiStok.setName("labelKoreksiStok"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiStok);
+        labelKoreksiStok.setBounds(210, 110, 50, 23);
+
+        KoreksiStok.setEditable(false);
+        KoreksiStok.setName("KoreksiStok"); // NOI18N
+        internalFrameKoreksi.add(KoreksiStok);
+        KoreksiStok.setBounds(264, 110, 80, 23);
+
+        labelKoreksiJumlah.setText("Jml. Dipindah :");
+        labelKoreksiJumlah.setName("labelKoreksiJumlah"); // NOI18N
+        internalFrameKoreksi.add(labelKoreksiJumlah);
+        labelKoreksiJumlah.setBounds(350, 110, 110, 23);
+
+        KoreksiJumlah.setName("KoreksiJumlah"); // NOI18N
+        internalFrameKoreksi.add(KoreksiJumlah);
+        KoreksiJumlah.setBounds(464, 110, 96, 23);
+
+        BtnSimpanKoreksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
+        BtnSimpanKoreksi.setText("Simpan");
+        BtnSimpanKoreksi.setName("BtnSimpanKoreksi"); // NOI18N
+        BtnSimpanKoreksi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSimpanKoreksiActionPerformed(evt);
+            }
+        });
+        internalFrameKoreksi.add(BtnSimpanKoreksi);
+        BtnSimpanKoreksi.setBounds(10, 150, 100, 30);
+
+        BtnTutupKoreksi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cross.png"))); // NOI18N
+        BtnTutupKoreksi.setText("Tutup");
+        BtnTutupKoreksi.setName("BtnTutupKoreksi"); // NOI18N
+        BtnTutupKoreksi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnTutupKoreksiActionPerformed(evt);
+            }
+        });
+        internalFrameKoreksi.add(BtnTutupKoreksi);
+        BtnTutupKoreksi.setBounds(460, 150, 100, 30);
+
+        WindowKoreksiBatch.getContentPane().add(internalFrameKoreksi, java.awt.BorderLayout.CENTER);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -870,16 +1035,23 @@ public class DlgInputStok extends javax.swing.JDialog {
                 }else if(tbDokter.getSelectedColumn()==11){
                     try {
                         if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString().equals("")){
-                            psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                            // psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                            psstok=BatchObatSMC.cariBatchOpname(aktifkanbatch, tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString(), kdgudang.getText());
                             try {
-                                psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString());
-                                psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
+                                // psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString());
+                                // psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
                                 rsstok=psstok.executeQuery();
                                 if(rsstok.next()){
                                     tbDokter.setValueAt(rsstok.getString("no_faktur"), tbDokter.getSelectedRow(),12);
                                     tbDokter.setValueAt(rsstok.getString("tgl_kadaluarsa"), tbDokter.getSelectedRow(),13);
-                                    tbDokter.setValueAt(rsstok.getDouble("dasar"), tbDokter.getSelectedRow(),5);
+                                    tbDokter.setValueAt(rsstok.getDouble(hppfarmasi), tbDokter.getSelectedRow(),5);
                                     getData();
+                                } else if ("yes".equals(aktifkanbatch)) {
+                                    final String noBatch = tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString();
+                                    tbDokter.setValueAt("", tbDokter.getSelectedRow(), 11);
+                                    tbDokter.setValueAt("", tbDokter.getSelectedRow(), 12);
+                                    tbDokter.setValueAt("", tbDokter.getSelectedRow(), 13);
+                                    JOptionPane.showMessageDialog(null, "Maaf, no. batch " + noBatch + " belum terdaftar untuk barang ini..!!");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
@@ -929,6 +1101,10 @@ public class DlgInputStok extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 11, 12)) {
+            return;
+        }
+
         if(nmgudang.getText().trim().equals("")||kdgudang.getText().trim().equals("")){
             Valid.textKosong(kdgudang,"Lokasi");
         }else if(catatan.getText().trim().equals("")){
@@ -954,6 +1130,7 @@ public class DlgInputStok extends javax.swing.JDialog {
                                         Trackobat.catatRiwayat(tbDokter.getValueAt(i,1).toString(),Valid.SetAngka(tbDokter.getValueAt(i,0).toString()),0,"Opname",akses.getkode(),kdgudang.getText(),"Simpan",tbDokter.getValueAt(i,11).toString(),tbDokter.getValueAt(i,12).toString(),catatan.getText());
                                         Sequel.menyimpan("gudangbarang","'"+tbDokter.getValueAt(i,1).toString()+"','"+kdgudang.getText()+"','"+tbDokter.getValueAt(i,0).toString()+"','"+tbDokter.getValueAt(i,11).toString()+"','"+tbDokter.getValueAt(i,12).toString()+"'",
                                                          "stok='"+tbDokter.getValueAt(i,0).toString()+"'","kode_brng='"+tbDokter.getValueAt(i,1).toString()+"' and kd_bangsal='"+kdgudang.getText()+"' and no_batch='"+tbDokter.getValueAt(i,11).toString()+"' and no_faktur='"+tbDokter.getValueAt(i,12).toString()+"'");
+                                        BatchObatSMC.sesuaikanSisa(Sequel, tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 11).toString(), tbDokter.getValueAt(i, 12).toString());
                                     }else{
                                         Trackobat.catatRiwayat(tbDokter.getValueAt(i,1).toString(),Valid.SetAngka(tbDokter.getValueAt(i,0).toString()),0,"Opname",akses.getkode(),kdgudang.getText(),"Simpan","","",catatan.getText());
                                         Sequel.menyimpan("gudangbarang","'"+tbDokter.getValueAt(i,1).toString()+"','"+kdgudang.getText()+"','"+tbDokter.getValueAt(i,0).toString()+"','',''",
@@ -2028,6 +2205,144 @@ public class DlgInputStok extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void BtnSimpanKoreksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanKoreksiActionPerformed
+        final String batchBaru = KoreksiBatchBaru.getText().trim(), fakturBaru = KoreksiFakturBaru.getText().trim();
+        final double jumlah = Valid.SetAngka(KoreksiJumlah.getText().trim().replace(",", "."));
+        cekBatchTujuanSmc();
+        final boolean terdaftar = BatchObatSMC.terdaftar(Sequel, KoreksiKode.getText(), batchBaru, fakturBaru);
+        if (batchBaru.isEmpty() || batchBaru.length() > 20) {
+            Valid.textKosong(KoreksiBatchBaru, "Batch Benar (maksimal 20 karakter)");
+        } else if (fakturBaru.isEmpty()) {
+            Valid.textKosong(KoreksiFakturBaru, "No. Faktur");
+        } else if (batchBaru.equalsIgnoreCase(KoreksiBatchLama.getText()) && fakturBaru.equalsIgnoreCase(KoreksiFakturLama.getText())) {
+            JOptionPane.showMessageDialog(null, "Maaf, batch yang benar masih sama dengan batch yang salah..!!");
+        } else if (!terdaftar && !fakturBaru.equalsIgnoreCase(KoreksiFakturLama.getText())) {
+            JOptionPane.showMessageDialog(null, "Maaf, batch " + batchBaru + " belum terdaftar di faktur " + fakturBaru + "..!!");
+        } else if (jumlah <= 0 || jumlah > stokBatchSmc(KoreksiKode.getText(), KoreksiBatchLama.getText(), KoreksiFakturLama.getText())) {
+            JOptionPane.showMessageDialog(null, "Maaf, jumlah yang dipindah harus lebih dari 0 dan tidak melebihi stok..!!");
+            KoreksiJumlah.requestFocus();
+        } else if (JOptionPane.showConfirmDialog(WindowKoreksiBatch, "Pindahkan " + angkaSmc(jumlah) + " stok dari batch " + KoreksiBatchLama.getText() + " ke batch " + batchBaru + "..??", "Konfirmasi", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+            if (koreksiBatchSmc(batchBaru, fakturBaru, jumlah, terdaftar)) {
+                WindowKoreksiBatch.dispose();
+                JOptionPane.showMessageDialog(null, "No. batch berhasil dikoreksi..!!");
+                runBackground(() -> tampil());
+            } else {
+                JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+            }
+        }
+    }//GEN-LAST:event_BtnSimpanKoreksiActionPerformed
+
+    private void BtnTutupKoreksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTutupKoreksiActionPerformed
+        WindowKoreksiBatch.dispose();
+    }//GEN-LAST:event_BtnTutupKoreksiActionPerformed
+
+    private void KoreksiBatchBaruKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KoreksiBatchBaruKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            cekBatchTujuanSmc();
+            KoreksiJumlah.requestFocus();
+        }
+    }//GEN-LAST:event_KoreksiBatchBaruKeyPressed
+
+    private void KoreksiFakturBaruKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KoreksiFakturBaruKeyPressed
+        if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
+            cekBatchTujuanSmc();
+            KoreksiJumlah.requestFocus();
+        }
+    }//GEN-LAST:event_KoreksiFakturBaruKeyPressed
+
+    private void ppKoreksiBatchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKoreksiBatchActionPerformed
+        if (kdgudang.getText().isBlank()) {
+            Valid.textKosong(kdgudang, "Lokasi");
+            return;
+        }
+        if (tbDokter.getSelectedRow() < 0) {
+            JOptionPane.showMessageDialog(null, "Maaf, silahkan pilih dulu barang yang mau dikoreksi..!!");
+            return;
+        }
+
+        final int baris = tbDokter.convertRowIndexToModel(tbDokter.getSelectedRow());
+        final String kode = tabMode.getValueAt(baris, 1).toString(), batch = String.valueOf(tabMode.getValueAt(baris, 11)).trim(), faktur = String.valueOf(tabMode.getValueAt(baris, 12)).trim();
+        if (!BatchObatSMC.terdaftar(Sequel, kode, batch, faktur)) {
+            JOptionPane.showMessageDialog(null, "Maaf, silahkan isi dulu no. batch yang salah di baris barang tersebut..!!");
+            return;
+        }
+
+        final double stokBatch = stokBatchSmc(kode, batch, faktur);
+        if (stokBatch <= 0) {
+            JOptionPane.showMessageDialog(null, "Maaf, batch " + batch + " tidak punya stok di lokasi ini..!!");
+            return;
+        }
+
+        KoreksiKode.setText(kode);
+        KoreksiNama.setText(tabMode.getValueAt(baris, 2).toString());
+        KoreksiBatchLama.setText(batch);
+        KoreksiFakturLama.setText(faktur);
+        KoreksiBatchBaru.setText("");
+        KoreksiFakturBaru.setText(faktur);
+        KoreksiStok.setText(angkaSmc(stokBatch));
+        KoreksiJumlah.setText(angkaSmc(stokBatch));
+        Valid.SetTgl(KoreksiKadaluarsa, Sequel.cariIsiSmc("select data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.no_faktur=?", batch, kode, faktur));
+        KoreksiKadaluarsa.setEnabled(true);
+        WindowKoreksiBatch.setSize(580, 200);
+        WindowKoreksiBatch.setLocationRelativeTo(internalFrame1);
+        WindowKoreksiBatch.setAlwaysOnTop(false);
+        WindowKoreksiBatch.setVisible(true);
+        KoreksiBatchBaru.requestFocus();
+    }//GEN-LAST:event_ppKoreksiBatchActionPerformed
+
+    private double stokBatchSmc(String kode, String batch, String faktur) {
+        return Sequel.cariDoubleSmc("select gudangbarang.stok from gudangbarang where gudangbarang.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch=? and gudangbarang.no_faktur=?", kode, kdgudang.getText(), batch, faktur);
+    }
+
+    private String angkaSmc(double nilai) {
+        return new BigDecimal(String.valueOf(nilai)).stripTrailingZeros().toPlainString();
+    }
+
+    private void cekBatchTujuanSmc() {
+        final String kadaluarsa = Sequel.cariIsiSmc("select data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.no_faktur=?",
+            KoreksiBatchBaru.getText().trim(), KoreksiKode.getText(), KoreksiFakturBaru.getText().trim());
+        if (!kadaluarsa.isEmpty()) {
+            Valid.SetTgl(KoreksiKadaluarsa, kadaluarsa);
+        }
+        KoreksiKadaluarsa.setEnabled(kadaluarsa.isEmpty());
+    }
+
+    private boolean koreksiBatchSmc(String batchBaru, String fakturBaru, double jumlah, boolean terdaftar) {
+        final String kode = KoreksiKode.getText(), batchLama = KoreksiBatchLama.getText(), fakturLama = KoreksiFakturLama.getText(), qty = angkaSmc(jumlah);
+        final String keterangan = "Koreksi batch " + batchLama + " ke " + batchBaru + (catatan.getText().isBlank() ? "" : ", " + catatan.getText().trim());
+        boolean berhasil = true;
+
+        Sequel.AutoComitFalse();
+        try {
+            if (!terdaftar) {
+                berhasil = Sequel.executeRawSmc("insert into data_batch (no_batch,kode_brng,tgl_beli,tgl_kadaluarsa,asal,no_faktur,dasar,h_beli,ralan,kelas1,kelas2,kelas3,utama,vip,vvip,beliluar,jualbebas,karyawan,jumlahbeli,sisa) "
+                    + "select ?,kode_brng,tgl_beli,?,asal,no_faktur,dasar,h_beli,ralan,kelas1,kelas2,kelas3,utama,vip,vvip,beliluar,jualbebas,karyawan,?,0 from data_batch where no_batch=? and kode_brng=? and no_faktur=?",
+                    batchBaru, Valid.SetTgl(KoreksiKadaluarsa.getSelectedItem().toString()), qty, batchLama, kode, fakturLama)
+                    && Sequel.mengupdatetfSmc("data_batch", "jumlahbeli=greatest(jumlahbeli-?,0)", "no_batch=? and kode_brng=? and no_faktur=?", qty, batchLama, kode, fakturLama);
+            }
+            if (berhasil) {
+                Trackobat.catatRiwayat(kode, stokBatchSmc(kode, batchLama, fakturLama) - jumlah, 0, "Opname", akses.getkode(), kdgudang.getText(), "Simpan", batchLama, fakturLama, keterangan);
+                Trackobat.catatRiwayat(kode, stokBatchSmc(kode, batchBaru, fakturBaru) + jumlah, 0, "Opname", akses.getkode(), kdgudang.getText(), "Simpan", batchBaru, fakturBaru, keterangan);
+                berhasil = Sequel.mengupdatetfSmc("gudangbarang", "stok=stok-?", "kode_brng=? and kd_bangsal=? and no_batch=? and no_faktur=? and stok>=?", qty, kode, kdgudang.getText(), batchLama, fakturLama, qty)
+                    && Sequel.executeRawSmc("insert into gudangbarang (kode_brng,kd_bangsal,stok,no_batch,no_faktur) values (?,?,?,?,?) on duplicate key update stok=stok+values(stok)", kode, kdgudang.getText(), qty, batchBaru, fakturBaru);
+            }
+            if (berhasil) {
+                BatchObatSMC.sesuaikanSisa(Sequel, kode, batchLama, fakturLama);
+                BatchObatSMC.sesuaikanSisa(Sequel, kode, batchBaru, fakturBaru);
+                Sequel.Commit();
+            } else {
+                Sequel.RollBack();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+            berhasil = false;
+            Sequel.RollBack();
+        }
+        Sequel.AutoComitTrue();
+
+        return berhasil;
+    }
+
     /**
     * @param args the command line arguments
     */
@@ -2052,8 +2367,19 @@ public class DlgInputStok extends javax.swing.JDialog {
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
+    private widget.Button BtnSimpanKoreksi;
     private widget.Button BtnTambah;
+    private widget.Button BtnTutupKoreksi;
     private widget.TextBox Kd2;
+    private widget.TextBox KoreksiBatchBaru;
+    private widget.TextBox KoreksiBatchLama;
+    private widget.TextBox KoreksiFakturBaru;
+    private widget.TextBox KoreksiFakturLama;
+    private widget.TextBox KoreksiJumlah;
+    private widget.Tanggal KoreksiKadaluarsa;
+    private widget.TextBox KoreksiKode;
+    private widget.TextBox KoreksiNama;
+    private widget.TextBox KoreksiStok;
     private widget.Label LTotal;
     private widget.Label LTotal1;
     private widget.MenuItem MnKategoriAsc;
@@ -2068,8 +2394,10 @@ public class DlgInputStok extends javax.swing.JDialog {
     private widget.PopupMenu Popup;
     private widget.TextBox TCari;
     private widget.Tanggal Tgl;
+    private javax.swing.JDialog WindowKoreksiBatch;
     private widget.TextBox catatan;
     private widget.InternalFrame internalFrame1;
+    private widget.InternalFrame internalFrameKoreksi;
     private javax.swing.JPanel jPanel1;
     private widget.TextBox kdgudang;
     private widget.Label label10;
@@ -2078,6 +2406,14 @@ public class DlgInputStok extends javax.swing.JDialog {
     private widget.Label label18;
     private widget.Label label21;
     private widget.Label label9;
+    private widget.Label labelKoreksiBarang;
+    private widget.Label labelKoreksiBatchBaru;
+    private widget.Label labelKoreksiBatchLama;
+    private widget.Label labelKoreksiFakturBaru;
+    private widget.Label labelKoreksiFakturLama;
+    private widget.Label labelKoreksiJumlah;
+    private widget.Label labelKoreksiKadaluarsa;
+    private widget.Label labelKoreksiStok;
     private widget.TextBox nmgudang;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
@@ -2090,6 +2426,7 @@ public class DlgInputStok extends javax.swing.JDialog {
     private widget.MenuItem ppBatch9Bulan;
     private widget.MenuItem ppBelumOpname;
     private widget.MenuItem ppBersihkan;
+    private widget.MenuItem ppKoreksiBatch;
     private widget.MenuItem ppStok;
     private widget.MenuItem ppSudahOpname;
     private widget.ScrollPane scrollPane1;

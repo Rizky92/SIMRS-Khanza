@@ -466,6 +466,10 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 8, 9)) {
+            return;
+        }
+
         if(aktifkanbatch.equals("yes")){
             index=0;
             jml=tbDokter.getRowCount();

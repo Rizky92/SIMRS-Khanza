@@ -53,6 +53,7 @@ public class DlgPembelian extends javax.swing.JDialog {
     private WarnaTable2 warna=new WarnaTable2();
     private String aktifkanbatch="no",pengaturanharga="",hargadasar="",Pengadaan_Obat=Sequel.cariIsi("select set_akun.Pengadaan_Obat from set_akun"),
             PPN_Masukan=Sequel.cariIsi("select set_akun.PPN_Masukan from set_akun"),kode_akun_bayar="",pakaippn="";
+    private String batchGagalSmc="";
     private boolean sukses=true;
     private File file;
     private FileWriter fileWriter;
@@ -723,6 +724,10 @@ public class DlgPembelian extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatSMC.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 13, 6, NoFaktur.getText(), true)) {
+            return;
+        }
+
         if(aktifkanbatch.equals("yes")){
             row=0;
             jml=tbDokter.getRowCount();
@@ -849,6 +854,10 @@ public class DlgPembelian extends javax.swing.JDialog {
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
+                    if (!batchGagalSmc.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Maaf, data batch gagal disimpan, periksa kembali harga dan kadaluarsa barang berikut..!!\n- " + batchGagalSmc);
+                        batchGagalSmc = "";
+                    }
                     if(sukses==true){
                         jml=tbDokter.getRowCount();
                         if(aktifkanbatch.equals("yes")){
@@ -1772,6 +1781,10 @@ public class DlgPembelian extends javax.swing.JDialog {
                     tbDokter.getValueAt(i,27).toString(),tbDokter.getValueAt(i,2).toString()
                 });
             }
+        }
+        if ("yes".equals(aktifkanbatch) && !BatchObatSMC.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 13).toString(), NoFaktur.getText())) {
+            sukses = false;
+            batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 13).toString();
         }
     }
 

@@ -1591,6 +1591,10 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
     }
 
     private void hapus() {
+        if (tbKamar.getSelectedRow() > -1 && !BatchObatSMC.bolehDibatalkan(aktifkanbatch, "Mutasi", Keterangan.getText(), kdbarang.getText(), nobatch.getText(), nofaktur.getText())) {
+            return;
+        }
+
         if(tbKamar.getSelectedRow()!= -1){
             Sequel.AutoComitFalse();
             sukses=true;

@@ -810,6 +810,10 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     }//GEN-LAST:event_btnObat1ActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbPemberianObat.getSelectedRow() > -1 && !BatchObatSMC.bolehDibatalkan(aktifkanbatch, "Pemberian Obat", tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 2).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 5).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 14).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 15).toString())) {
+            return;
+        }
+
         if(tbPemberianObat.getSelectedRow()!= -1){
             int[] selected = tbPemberianObat.getSelectedRows();
             if (selected.length > 1) {

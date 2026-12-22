@@ -1031,6 +1031,10 @@ public class DlgCariPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatSMC.dokumenBolehDibatalkan(aktifkanbatch, "Piutang", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpiutang", "nota_piutang", "no_faktur")) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

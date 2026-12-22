@@ -547,15 +547,22 @@ public class DlgPengeluaranApotek extends javax.swing.JDialog {
             if(evt.getKeyCode()==KeyEvent.VK_ENTER){
                 if(tbDokter.getSelectedColumn()==2){
                     try {
-                        if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString().equals("")){
-                            psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                        // if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString().equals("")){
+                        if(aktifkanbatch.equals("yes")&&(!tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString().equals(""))){
+                            // psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                            psstok=BatchObatSMC.cariBatch(aktifkanbatch, true, tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString(), kdgudang.getText());
                             try {
-                                psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString());
-                                psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
+                                // psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString());
+                                // psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
                                 rsstok=psstok.executeQuery();
                                 if(rsstok.next()){
                                     tbDokter.setValueAt(rsstok.getString("no_faktur"), tbDokter.getSelectedRow(),9);
-                                    tbDokter.setValueAt(rsstok.getDouble("dasar"), tbDokter.getSelectedRow(),6);
+                                    tbDokter.setValueAt(rsstok.getDouble(hppfarmasi), tbDokter.getSelectedRow(),6);
+                                } else if ("yes".equals(aktifkanbatch)) {
+                                    final String noBatch = tbDokter.getValueAt(tbDokter.getSelectedRow(),2).toString();
+                                    tbDokter.setValueAt("", tbDokter.getSelectedRow(), 2);
+                                    tbDokter.setValueAt("", tbDokter.getSelectedRow(), 9);
+                                    BatchObatSMC.infoBatchTidakDitemukan(true, noBatch, tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString(), kdgudang.getText());
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
@@ -615,6 +622,10 @@ public class DlgPengeluaranApotek extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 3, 2, 9)) {
+            return;
+        }
+
         jml=tbDokter.getRowCount();
         index=0;
         for(i=0;i<jml;i++){
@@ -1381,7 +1392,8 @@ public class DlgPengeluaranApotek extends javax.swing.JDialog {
                                 "from gudangbarang inner join data_batch on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
                                 "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and gudangbarang.kode_brng=? and "+
                                 "gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' "+
-                                "order by data_batch.tgl_kadaluarsa desc limit 1");
+                                // "order by data_batch.tgl_kadaluarsa desc limit 1");
+                                BatchObatSMC.BELUM_KADALUARSA+BatchObatSMC.URUTAN_BATCH+"limit 1");
                         try {
                             psstok.setString(1,kdgudang.getText());
                             psstok.setString(2,tbDokter.getValueAt(i,1).toString());
