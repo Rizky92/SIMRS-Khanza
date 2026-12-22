@@ -977,6 +977,8 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
         if(tbDokter.getSelectedRow()> -1){
             if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
                 Valid.textKosong(TCari,"pilihan data");
+            }else if(!"Proses Penagihan".equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 9))){
+                JOptionPane.showMessageDialog(null,"Penagihan piutang tidak bisa dihapus karena sudah ada tagihan yang divalidasi..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             }else{
                 Sequel.queryu("delete from penagihan_piutang where no_tagihan=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString().trim());
                 tampilSmc();
@@ -1396,11 +1398,14 @@ public class KeuanganCariPenagihanPiutangPasien extends javax.swing.JDialog {
 
     public void isCek(){
         TCari.requestFocus();
+        /*
         if(akses.getkode().equals("Admin Utama")){
             ppHapus.setEnabled(true);
         }else{
             ppHapus.setEnabled(false);
         }
+        */
+        ppHapus.setEnabled(akses.gethapus_penagihan_piutang_smc());
         ppVerifikasi.setEnabled(akses.getbayar_piutang());
     }
 

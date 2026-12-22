@@ -916,6 +916,7 @@ public class DlgUpdateUserSmc extends javax.swing.JDialog {
         namaakses.put("buku_besar", "[K] Buku Besar");
         namaakses.put("cashflow", "[K] Cash Flow");
         namaakses.put("deposit_pasien", "[K] Deposit Pasien");
+        namaakses.put("hapus_penagihan_piutang_smc", "[K] Hapus Penagihan Piutang");
         namaakses.put("hutang_aset_inventaris", "[K] Hutang Aset/Inventaris");
         namaakses.put("hutang_dapur", "[K] Hutang Barang Dapur");
         namaakses.put("hutang_barang_non_medis", "[K] Hutang Barang Non Medis");
