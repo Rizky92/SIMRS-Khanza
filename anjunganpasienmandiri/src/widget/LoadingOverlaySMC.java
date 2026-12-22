@@ -81,7 +81,7 @@ public final class LoadingOverlaySMC extends JComponent {
     private static final int VK_ESCAPE = 0x1B;
     private static final int PM_REMOVE = 0x0001;
     private static final int HWND_NOTOPMOST = -2;
-    private static final String CANCEL_TEXT = "Batalkan (Esc)";
+    private static final String CANCEL_TEXT = "Batalkan";
     private static final int CANCEL_WIDTH = 220;
     private static final int CANCEL_HEIGHT = 52;
     private static final int CANCEL_GAP = 24;

@@ -14,6 +14,7 @@ import com.sun.jna.win32.StdCallLibrary;
 import com.sun.jna.win32.W32APIOptions;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import widget.LoadingOverlaySMC;
@@ -197,6 +198,8 @@ public final class PembacaUIASMC {
                 }
                 return tugas.jalankan();
             }).get());
+        } catch (CancellationException e) {
+            throw e;
         } catch (Exception e) {
             System.out.println("Notif : UI Automation tidak dapat dipakai, " + e);
             gagal = true;
