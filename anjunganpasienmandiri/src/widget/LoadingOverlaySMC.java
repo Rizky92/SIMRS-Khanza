@@ -46,7 +46,8 @@ import javax.swing.Timer;
  * <p>
  * While a window is busy, this component replaces its glass pane. Every mouse and key event aimed at the window is swallowed, including the ones
  * queued while the event dispatch thread was blocked, so a patient tapping a button twice cannot submit twice. When the work lasts longer than
- * {@link #SHOW_DELAY} milliseconds, the window is dimmed and an animated spinner with a message is shown.
+ * {@link #SHOW_DELAY} milliseconds, the window is dimmed and an animated spinner with a message is shown. {@link #runOverScreen} always drives a
+ * slow external application, so it shows them after {@link #SCREEN_SHOW_DELAY} milliseconds instead. Time spent in {@link #suspend} does not count.
  * <p>
  * {@link #run} and {@link #call} keep their task on the event dispatch thread, so existing handlers can be wrapped as they are. Slow I/O inside
  * them should go through {@link #background}, which hands the work to a {@link SwingWorker} and keeps the event queue pumping until it finishes,
@@ -56,7 +57,8 @@ import javax.swing.Timer;
  * coalescing timer of about 33 ms, which would add that delay to every database query routed through here.
  */
 public final class LoadingOverlaySMC extends JComponent {
-    private static final int SHOW_DELAY = 200;
+    private static final int SHOW_DELAY = 2000;
+    private static final int SCREEN_SHOW_DELAY = 200;
     private static final int FRAME_DELAY = 40;
     private static final int SPINNER_SIZE = 56;
     private static final int CARD_PADDING = 36;
@@ -357,6 +359,9 @@ public final class LoadingOverlaySMC extends JComponent {
         cover.setBounds(configuration.getBounds());
 
         boolean ownerBlocked = begin(owner, message);
+        if (ownerBlocked) {
+            OVERLAYS.get(ownerWindow).showAfter(SCREEN_SHOW_DELAY);
+        }
         cover.setVisible(true);
         ScreenScope scope = new ScreenScope(cover, handleOf(cover), System.nanoTime() + SCREEN_TIMEOUT * 1_000_000L);
         screenScope = scope;
@@ -371,6 +376,7 @@ public final class LoadingOverlaySMC extends JComponent {
         raise.start();
         boolean coverBlocked = begin(cover, message);
         if (coverBlocked) {
+            OVERLAYS.get(cover).showAfter(SCREEN_SHOW_DELAY);
             OVERLAYS.get(cover).enableCancel(() -> scope.stop(ScreenOutcome.CANCELLED));
         }
         try {
@@ -564,22 +570,22 @@ public final class LoadingOverlaySMC extends JComponent {
      */
     public static void suspend() {
         suspendDepth++;
-        repaintAll();
+        for (LoadingOverlaySMC overlay : OVERLAYS.values()) {
+            overlay.conceal();
+        }
     }
 
     /**
-     * Ends one {@link #suspend()} call.
+     * Ends one {@link #suspend()} call. The dimming and spinner return only if the work goes on for another full show delay.
      */
     public static void resume() {
         if (suspendDepth > 0) {
             suspendDepth--;
         }
-        repaintAll();
-    }
-
-    private static void repaintAll() {
-        for (LoadingOverlaySMC overlay : OVERLAYS.values()) {
-            overlay.repaint();
+        if (suspendDepth == 0) {
+            for (LoadingOverlaySMC overlay : OVERLAYS.values()) {
+                overlay.showTimer.restart();
+            }
         }
     }
 
@@ -610,6 +616,20 @@ public final class LoadingOverlaySMC extends JComponent {
         setVisible(true);
         revalidate();
         showTimer.start();
+    }
+
+    private void showAfter(int delay) {
+        showTimer.setInitialDelay(delay);
+        if (!revealed && suspendDepth == 0) {
+            showTimer.restart();
+        }
+    }
+
+    private void conceal() {
+        showTimer.stop();
+        frameTimer.stop();
+        revealed = false;
+        repaint();
     }
 
     private void enableCancel(Runnable action) {
