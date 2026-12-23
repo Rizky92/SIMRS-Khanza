@@ -80,7 +80,7 @@ import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
-import smc.utils.ExcelSMC;
+import smc.utils.ExcelReader;
 import widget.LookAndFeelSMC;
 
 public final class DlgKehadiranSMC extends javax.swing.JDialog {
@@ -2901,7 +2901,7 @@ public final class DlgKehadiranSMC extends javax.swing.JDialog {
     }
 
     private void bacaBerkasScanlog(File file, PenerimaScanlog penerima) throws Exception {
-        try (Workbook workbook = ExcelSMC.openExcel(file)) {
+        try (Workbook workbook = ExcelReader.openExcel(file)) {
             Sheet sheet = workbook.getSheetAt(0);
             Map<String, Integer> col = new HashMap<>();
             int rowJudul = cariRowJudul(sheet, col);

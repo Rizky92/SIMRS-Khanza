@@ -78,13 +78,13 @@ import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
-import smc.ui.swing.JasperViewerSMC;
+import smc.ui.swing.CustomJasperViewer;
 /*
 import uz.ncipro.calendar.JDateTimePicker;
 */
 import widget.Button;
 import widget.ComboBox;
-import widget.DateTimePickerSMC;
+import smc.ui.swing.CustomFlatDateTimePicker;
 import widget.Tanggal;
 import widget.TextArea;
 import widget.TextBox;
@@ -309,7 +309,7 @@ public final class validasi {
             for (int i = 0; i < values.length; i++) {
                 ps.setString(i + 1, values[i]);
             }
-            JasperViewer jasperViewer = new JasperViewerSMC(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, new JRResultSetDataSource(ps.executeQuery())), false);
+            JasperViewer jasperViewer = new CustomJasperViewer(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, new JRResultSetDataSource(ps.executeQuery())), false);
             jasperViewer.setTitle(judul);
             Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
             jasperViewer.setSize(screen.width - 50, screen.height - 50);
@@ -324,7 +324,7 @@ public final class validasi {
 
     public void reportSmc(String reportName, String reportDirName, String judul, Map reportParams) {
         try {
-            JasperViewer jv = new JasperViewerSMC(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, connect), false);
+            JasperViewer jv = new CustomJasperViewer(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, connect), false);
             jv.setTitle(judul);
             Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
             jv.setSize(screen.width - 50, screen.height - 50);
@@ -374,7 +374,7 @@ public final class validasi {
                     exporter.exportReport();
                 } else {
                     JOptionPane.showMessageDialog(null, "Printer tidak ditemukan!");
-                    JasperViewer jv = new JasperViewerSMC(jp, false);
+                    JasperViewer jv = new CustomJasperViewer(jp, false);
                     jv.setTitle(judul);
                     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
                     jv.setSize(screen.width - 50, screen.height - 50);
@@ -421,7 +421,7 @@ public final class validasi {
                 exporter.exportReport();
             } else {
                 JOptionPane.showMessageDialog(null, "Printer tidak ditemukan!");
-                JasperViewer jv = new JasperViewerSMC(jp, false);
+                JasperViewer jv = new CustomJasperViewer(jp, false);
                 jv.setTitle(judul);
                 Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
                 jv.setSize(screen.width - 50, screen.height - 50);
@@ -1970,7 +1970,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,JComboBox kiri,DateTimePickerSMC kanan){
+    public void pindah(java.awt.event.KeyEvent evt,JComboBox kiri,CustomFlatDateTimePicker kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1978,7 +1978,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,JCheckBox kiri,DateTimePickerSMC kanan){
+    public void pindah(java.awt.event.KeyEvent evt,JCheckBox kiri,CustomFlatDateTimePicker kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1994,7 +1994,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,DateTimePickerSMC kiri,JTextField kanan){
+    public void pindah(java.awt.event.KeyEvent evt,CustomFlatDateTimePicker kiri,JTextField kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -2090,7 +2090,7 @@ public final class validasi {
         }
     }
 
-    public void SetTgl(DefaultTableModel tabMode,JTable table,DateTimePickerSMC dtp,int i){
+    public void SetTgl(DefaultTableModel tabMode,JTable table,CustomFlatDateTimePicker dtp,int i){
         j=table.getSelectedRow();
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd").parse(tabMode.getValueAt(j,i).toString().replaceAll("'",""));
@@ -2168,7 +2168,7 @@ public final class validasi {
         return original;
     }
 
-    public void SetTgl(DateTimePickerSMC dtp,String tgl){
+    public void SetTgl(CustomFlatDateTimePicker dtp,String tgl){
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd").parse(tgl.replaceAll("'",""));
            dtp.setDate(dtpa);
@@ -2177,7 +2177,7 @@ public final class validasi {
         }
     }
 
-    public void SetTgl2(DateTimePickerSMC dtp,String tgl){
+    public void SetTgl2(CustomFlatDateTimePicker dtp,String tgl){
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(tgl.replaceAll("'",""));
            dtp.setDate(dtpa);

@@ -33,7 +33,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
-import smc.satusehat.ResourceSender;
+import smc.bridging.satusehat.ResourceSender;
 
 public final class SatuSehatKirimNutritionOrderSMC extends javax.swing.JDialog {
     private static final int KOLOM_NORAWAT = 1, KOLOM_NAMA = 3, KOLOM_NIK = 4, KOLOM_ENCOUNTER = 5, KOLOM_TANGGAL = 6, KOLOM_KDDIET = 7, KOLOM_NMDIET = 8,

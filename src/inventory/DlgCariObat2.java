@@ -63,7 +63,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
-import widget.TanggalCellEditorSMC;
+import smc.ui.swing.CustomDateCellEditor;
 
 /**
  *
@@ -189,7 +189,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                 column.setPreferredWidth(100);
             }else if(i==18){
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             }
         }
         warna.kolom=1;
@@ -239,7 +239,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                 column.setPreferredWidth(250);
             }else if(i==7){
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             }
         }
 
@@ -4274,7 +4274,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
             Calendar kalender = Calendar.getInstance();
             kalender.setTime(DTPTgl.getDate());
             kalender.add(Calendar.DATE, hariKadaluarsaRacikanSmc);
-            return new SimpleDateFormat(TanggalCellEditorSMC.FORMAT).format(kalender.getTime());
+            return new SimpleDateFormat(CustomDateCellEditor.FORMAT).format(kalender.getTime());
         } catch (Exception e) {
             System.out.println("Notif : " + e);
             return "";

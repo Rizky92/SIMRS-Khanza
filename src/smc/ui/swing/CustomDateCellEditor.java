@@ -1,4 +1,4 @@
-package widget;
+package smc.ui.swing;
 
 import java.awt.Component;
 import java.awt.Font;
@@ -20,7 +20,7 @@ import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.table.TableCellEditor;
 
-public final class TanggalCellEditorSMC extends AbstractCellEditor implements TableCellEditor {
+public final class CustomDateCellEditor extends AbstractCellEditor implements TableCellEditor {
 
     private static final long serialVersionUID = 1L;
 
@@ -34,7 +34,7 @@ public final class TanggalCellEditorSMC extends AbstractCellEditor implements Ta
     private boolean isSetting = false;
     private boolean isEditing = false;
 
-    public TanggalCellEditorSMC() {
+    public CustomDateCellEditor() {
         format = new SimpleDateFormat(FORMAT);
         format.setLenient(false);
 
@@ -153,7 +153,7 @@ public final class TanggalCellEditorSMC extends AbstractCellEditor implements Ta
      * menggantikan actionPerformed dengan versi JComboBox ditambah pembaruan kalender
      * yang ketat, sehingga tidak ada lagi keluaran liar.
      */
-    private final class DateChooser extends DateTimePickerSMC {
+    private final class DateChooser extends CustomFlatDateTimePicker {
 
         /*
          * Serial version UID

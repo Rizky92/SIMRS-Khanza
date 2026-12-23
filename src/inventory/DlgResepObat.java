@@ -51,7 +51,7 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import smc.kirimwa.DlgKirimWA;
-import widget.TanggalCellEditorSMC;
+import smc.ui.swing.CustomDateCellEditor;
 
 
 /**
@@ -146,7 +146,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                 column.setPreferredWidth(200);
             } else if (i == 6) {
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             }
         }
         tbTambahan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -187,7 +187,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                 column.setPreferredWidth(200);
             } else if (i == 6) {
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             }
         }
         tbTambahan1.setDefaultRenderer(Object.class, new WarnaTable());

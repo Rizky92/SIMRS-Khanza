@@ -1,4 +1,4 @@
-package smc.satusehat;
+package smc.bridging.satusehat;
 
 public interface ResourceStatusWatcher {
     boolean isProcessStopped();

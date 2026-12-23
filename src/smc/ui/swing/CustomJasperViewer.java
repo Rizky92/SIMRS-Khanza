@@ -17,9 +17,9 @@ import net.sf.jasperreports.view.JasperViewer;
  *
  * @author smc
  */
-public class JasperViewerSMC extends JasperViewer {
+public class CustomJasperViewer extends JasperViewer {
 
-    public JasperViewerSMC(JasperPrint jasperPrint, boolean isExitOnClose) {
+    public CustomJasperViewer(JasperPrint jasperPrint, boolean isExitOnClose) {
         super(jasperPrint, isExitOnClose);
     }
 
