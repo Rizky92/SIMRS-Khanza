@@ -84,7 +84,7 @@ import uz.ncipro.calendar.JDateTimePicker;
 */
 import widget.Button;
 import widget.ComboBox;
-import widget.DateTimePickerSMC;
+import smc.ui.swing.DateTimePickerSMC;
 import widget.Tanggal;
 import widget.TextArea;
 import widget.TextBox;

@@ -1,4 +1,4 @@
-package widget;
+package smc.ui.swing;
 
 import java.awt.Component;
 import java.awt.Font;

@@ -52,7 +52,7 @@ import javax.swing.table.TableModel;
 /*
 import uz.ncipro.calendar.JDateTimePicker;
 */
-import widget.DateTimePickerSMC;
+import smc.ui.swing.DateTimePickerSMC;
 
 /**
  *

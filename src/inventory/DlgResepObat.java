@@ -51,7 +51,7 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import smc.kirimwa.DlgKirimWA;
-import widget.TanggalCellEditorSMC;
+import smc.ui.swing.TanggalCellEditorSMC;
 
 
 /**

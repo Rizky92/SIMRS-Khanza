@@ -66,7 +66,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
-import widget.TanggalCellEditorSMC;
+import smc.ui.swing.TanggalCellEditorSMC;
 
 /**
  *

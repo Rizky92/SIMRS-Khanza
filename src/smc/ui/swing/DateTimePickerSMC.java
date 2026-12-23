@@ -1,4 +1,4 @@
-package widget;
+package smc.ui.swing;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.FlatLaf;
@@ -45,6 +45,7 @@ import javax.swing.plaf.ComboBoxUI;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
+import widget.LookAndFeelSMC;
 
 /**
  * Editable combo box that picks a date from a calendar popup.

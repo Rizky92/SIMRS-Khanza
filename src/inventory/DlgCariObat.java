@@ -75,7 +75,7 @@ import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
 import smc.kirimwa.DlgKirimWA;
 import widget.Button;
-import widget.TanggalCellEditorSMC;
+import smc.ui.swing.TanggalCellEditorSMC;
 
 /**
  *
