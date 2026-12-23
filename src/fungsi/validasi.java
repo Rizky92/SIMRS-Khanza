@@ -84,7 +84,7 @@ import uz.ncipro.calendar.JDateTimePicker;
 */
 import widget.Button;
 import widget.ComboBox;
-import smc.ui.swing.DateTimePickerSMC;
+import smc.ui.swing.CustomFlatDateTimePicker;
 import widget.Tanggal;
 import widget.TextArea;
 import widget.TextBox;
@@ -1970,7 +1970,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,JComboBox kiri,DateTimePickerSMC kanan){
+    public void pindah(java.awt.event.KeyEvent evt,JComboBox kiri,CustomFlatDateTimePicker kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1978,7 +1978,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,JCheckBox kiri,DateTimePickerSMC kanan){
+    public void pindah(java.awt.event.KeyEvent evt,JCheckBox kiri,CustomFlatDateTimePicker kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1994,7 +1994,7 @@ public final class validasi {
         }
     }
 
-    public void pindah(java.awt.event.KeyEvent evt,DateTimePickerSMC kiri,JTextField kanan){
+    public void pindah(java.awt.event.KeyEvent evt,CustomFlatDateTimePicker kiri,JTextField kanan){
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             kanan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -2090,7 +2090,7 @@ public final class validasi {
         }
     }
 
-    public void SetTgl(DefaultTableModel tabMode,JTable table,DateTimePickerSMC dtp,int i){
+    public void SetTgl(DefaultTableModel tabMode,JTable table,CustomFlatDateTimePicker dtp,int i){
         j=table.getSelectedRow();
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd").parse(tabMode.getValueAt(j,i).toString().replaceAll("'",""));
@@ -2168,7 +2168,7 @@ public final class validasi {
         return original;
     }
 
-    public void SetTgl(DateTimePickerSMC dtp,String tgl){
+    public void SetTgl(CustomFlatDateTimePicker dtp,String tgl){
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd").parse(tgl.replaceAll("'",""));
            dtp.setDate(dtpa);
@@ -2177,7 +2177,7 @@ public final class validasi {
         }
     }
 
-    public void SetTgl2(DateTimePickerSMC dtp,String tgl){
+    public void SetTgl2(CustomFlatDateTimePicker dtp,String tgl){
         try {
            Date dtpa = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(tgl.replaceAll("'",""));
            dtp.setDate(dtpa);

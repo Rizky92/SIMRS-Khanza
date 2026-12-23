@@ -1,7 +1,7 @@
 package inventory;
 
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -467,7 +467,7 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 8, 9)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 8, 9)) {
             return;
         }
 

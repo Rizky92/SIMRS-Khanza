@@ -10,7 +10,7 @@
   dak pernah rela karya kami dibajak tanpa ijin.
  */
 package inventory;
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -1238,7 +1238,7 @@ public class DlgCariPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_nmjenisKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
-        if (tbDokter.getSelectedRow() > -1 && !BatchObatSMC.dokumenBolehDibatalkan(aktifkanbatch, "Penerimaan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpesan", "no_faktur", "no_faktur")) {
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Penerimaan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpesan", "no_faktur", "no_faktur")) {
             return;
         }
 

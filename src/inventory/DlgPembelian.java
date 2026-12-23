@@ -2,7 +2,7 @@ package inventory;
 
 
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable2;
@@ -725,7 +725,7 @@ public class DlgPembelian extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatSMC.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 13, 6, NoFaktur.getText(), true)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 13, 6, NoFaktur.getText(), true)) {
             return;
         }
 
@@ -1783,7 +1783,7 @@ public class DlgPembelian extends javax.swing.JDialog {
                 });
             }
         }
-        if ("yes".equals(aktifkanbatch) && !BatchObatSMC.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 13).toString(), NoFaktur.getText())) {
+        if ("yes".equals(aktifkanbatch) && !BatchObatHelper.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 13).toString(), NoFaktur.getText())) {
             sukses = false;
             batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 13).toString();
         }

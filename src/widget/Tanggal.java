@@ -1,11 +1,11 @@
 package widget;
 
-import smc.ui.swing.DateTimePickerSMC;
+import smc.ui.swing.CustomFlatDateTimePicker;
 import java.awt.Font;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-public final class Tanggal extends DateTimePickerSMC {
+public final class Tanggal extends CustomFlatDateTimePicker {
     /*
     private static final long serialVersionUID = 2L;
     private static final Color AKSEN     = new Color(0x16A05D);

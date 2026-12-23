@@ -11,7 +11,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -1592,7 +1592,7 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
     }
 
     private void hapus() {
-        if (tbKamar.getSelectedRow() > -1 && !BatchObatSMC.bolehDibatalkan(aktifkanbatch, "Mutasi", Keterangan.getText(), kdbarang.getText(), nobatch.getText(), nofaktur.getText())) {
+        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Mutasi", Keterangan.getText(), kdbarang.getText(), nobatch.getText(), nofaktur.getText())) {
             return;
         }
 

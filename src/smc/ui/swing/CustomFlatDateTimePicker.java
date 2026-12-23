@@ -62,7 +62,7 @@ import widget.LookAndFeelSMC;
  * @author smc
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
-public class DateTimePickerSMC extends JComboBox {
+public class CustomFlatDateTimePicker extends JComboBox {
 
     private static final long serialVersionUID = 1L;
 
@@ -73,7 +73,7 @@ public class DateTimePickerSMC extends JComboBox {
     private String displayFormat;
     private Calendar calendar;
 
-    public DateTimePickerSMC() {
+    public CustomFlatDateTimePicker() {
         super();
         format = new SimpleDateFormat();
         setEditable(true);
@@ -210,7 +210,7 @@ public class DateTimePickerSMC extends JComboBox {
 
         private static final long serialVersionUID = 1L;
 
-        private final DateTimePickerSMC picker;
+        private final CustomFlatDateTimePicker picker;
         private final JSpinner month;
         private final JSpinner year;
         private final JLabel[] weekdays;
@@ -220,7 +220,7 @@ public class DateTimePickerSMC extends JComboBox {
 
         CalendarPopup(JComboBox comboBox) {
             super(comboBox);
-            picker = (DateTimePickerSMC) comboBox;
+            picker = (CustomFlatDateTimePicker) comboBox;
 
             WheelRedirect.install();
             addPopupMenuListener(new PopupMenuListener() {

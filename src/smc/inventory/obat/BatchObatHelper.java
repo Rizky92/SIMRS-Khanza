@@ -20,7 +20,7 @@ import javax.swing.table.TableModel;
  * diproses di aplikasi dengan AKTIFKANBATCHOBAT=yes, dan barang lain hanya di aplikasi dengan AKTIFKANBATCHOBAT=no.
  * Selama mapping vaksin masih kosong, pemisahan ini tidak berlaku.
  */
-public final class BatchObatSMC {
+public final class BatchObatHelper {
     public static final String BELUM_KADALUARSA = " and data_batch.tgl_kadaluarsa>=current_date() ";
     public static final String URUTAN_BATCH = " order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc ";
     public static final String BATCH_TERPILIH = " and (gudangbarang.no_batch,gudangbarang.no_faktur)=(select batchpilih.no_batch,batchpilih.no_faktur from data_batch batchpilih inner join gudangbarang stokpilih on stokpilih.kode_brng=batchpilih.kode_brng "
@@ -32,7 +32,7 @@ public final class BatchObatSMC {
 
     private static final int MAKS_BARIS_PESAN = 15;
 
-    private BatchObatSMC() {}
+    private BatchObatHelper() {}
 
     public static PreparedStatement cariBatch(String aktifkanbatch, boolean bolehKadaluarsa, String noBatch, String kodeBarang, String kodeBangsal) throws SQLException {
         final Connection koneksi = koneksiDB.condb();

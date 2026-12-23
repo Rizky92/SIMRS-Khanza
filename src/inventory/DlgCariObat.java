@@ -12,7 +12,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import bridging.ApiPcare;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -75,7 +75,7 @@ import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
 import smc.kirimwa.DlgKirimWA;
 import widget.Button;
-import smc.ui.swing.TanggalCellEditorSMC;
+import smc.ui.swing.CustomDateCellEditor;
 
 /**
  *
@@ -225,7 +225,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                 column.setPreferredWidth(50);
             } else if (i == 18) {
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             } else if (i == 19) {
                 if (VALIDASIRESEPKRONIS) {
                     column.setPreferredWidth(70);
@@ -297,7 +297,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                 column.setPreferredWidth(250);
             } else if (i == 7) {
                 column.setPreferredWidth(95);
-                column.setCellEditor(new TanggalCellEditorSMC());
+                column.setCellEditor(new CustomDateCellEditor());
             }
         }
 
@@ -1293,7 +1293,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabModeobat, 1, 2, 3) || !BatchObatSMC.bolehDiproses(aktifkanbatch, tabModeDetailObatRacikan, 10, 1, 2)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeobat, 1, 2, 3) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailObatRacikan, 10, 1, 2)) {
             return;
         }
 
@@ -2390,7 +2390,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                             " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur ";
                     }
-                    psobat=koneksi.prepareStatement(sql+" where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa asc");
+                    psobat=koneksi.prepareStatement(sql+" where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa asc");
                     try{
                         psobat.setDouble(1,kenaikan);
                         psobat.setString(2,kdgudang.getText());
@@ -2512,7 +2512,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                             " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur ";
                     }
-                    psobat=koneksi.prepareStatement(sql+" where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa asc");
+                    psobat=koneksi.prepareStatement(sql+" where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa asc");
                     try{
                         psobat.setString(1,kdgudang.getText());
                         rsobat=psobat.executeQuery();
@@ -2824,11 +2824,10 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         rsobat=psobat.executeQuery();
                         while(rsobat.next()){
                             no_batchcari="";tgl_kadaluarsacari="";no_fakturcari="";h_belicari=0;hargacari=0;sisacari=0;
-                            psbatch=koneksi.prepareStatement(
-                                "select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
+                            psbatch=koneksi.prepareStatement("select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
                                 "data_batch.h_beli,(data_batch.h_beli+(data_batch.h_beli*?)) as harga, gudangbarang.stok,data_batch."+hppfarmasi+" as dasar from data_batch inner join gudangbarang "+
                                 "on data_batch.kode_brng=gudangbarang.kode_brng and data_batch.no_batch=gudangbarang.no_batch and data_batch.no_faktur=gudangbarang.no_faktur where "+
-                                "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
+                                "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
                             try {
                                 psbatch.setDouble(1,kenaikan);
                                 psbatch.setString(2,rsobat.getString("kode_brng"));
@@ -2952,12 +2951,11 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         rsobat=psobat.executeQuery();
                         while(rsobat.next()){
                             no_batchcari="";tgl_kadaluarsacari="";no_fakturcari="";h_belicari=0;hargacari=0;sisacari=0;
-                            psbatch=koneksi.prepareStatement(
-                                "select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
+                            psbatch=koneksi.prepareStatement("select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
                                 "data_batch.h_beli, data_batch.ralan, data_batch.kelas1, data_batch.kelas2, data_batch.kelas3, data_batch.utama, data_batch.vip, data_batch.vvip, data_batch.beliluar, "+
                                 "data_batch.jualbebas, data_batch.karyawan, data_batch.jumlahbeli,gudangbarang.stok,data_batch."+hppfarmasi+" as dasar from data_batch inner join gudangbarang "+
                                 "on data_batch.kode_brng=gudangbarang.kode_brng and data_batch.no_batch=gudangbarang.no_batch and data_batch.no_faktur=gudangbarang.no_faktur where "+
-                                "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
+                                "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
                             try {
                                 psbatch.setString(1,rsobat.getString("kode_brng"));
                                 psbatch.setString(2,kdgudang.getText());
@@ -3121,11 +3119,10 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
                                         no_batchcari="";tgl_kadaluarsacari="";no_fakturcari="";h_belicari=0;hargacari=0;sisacari=0;
-                                        psbatch=koneksi.prepareStatement(
-                                            "select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
+                                        psbatch=koneksi.prepareStatement("select data_batch.no_batch, data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
                                             "data_batch.h_beli,(data_batch.h_beli+(data_batch.h_beli*?)) as harga, gudangbarang.stok,data_batch."+hppfarmasi+" as dasar from data_batch inner join gudangbarang "+
                                             "on data_batch.kode_brng=gudangbarang.kode_brng and data_batch.no_batch=gudangbarang.no_batch and data_batch.no_faktur=gudangbarang.no_faktur where "+
-                                            "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
+                                            "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
                                         try {
                                             psbatch.setDouble(1,kenaikan);
                                             psbatch.setString(2,rs2.getString("kode_brng"));
@@ -3251,12 +3248,11 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
                                         no_batchcari="";tgl_kadaluarsacari="";no_fakturcari="";h_belicari=0;hargacari=0;sisacari=0;
-                                        psbatch=koneksi.prepareStatement(
-                                            "select data_batch.no_batch,data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
+                                        psbatch=koneksi.prepareStatement("select data_batch.no_batch,data_batch.tgl_kadaluarsa, data_batch.asal, data_batch.no_faktur, "+
                                             "data_batch.h_beli, data_batch.ralan, data_batch.kelas1, data_batch.kelas2, data_batch.kelas3, data_batch.utama, data_batch.vip, data_batch.vvip, data_batch.beliluar, "+
                                             "data_batch.jualbebas, data_batch.karyawan, data_batch.jumlahbeli,gudangbarang.stok,data_batch."+hppfarmasi+" as dasar from data_batch inner join gudangbarang "+
                                             "on data_batch.kode_brng=gudangbarang.kode_brng and data_batch.no_batch=gudangbarang.no_batch and data_batch.no_faktur=gudangbarang.no_faktur where "+
-                                            "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatSMC.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
+                                            "gudangbarang.stok>0 and data_batch.kode_brng=? and gudangbarang.kd_bangsal=? and gudangbarang.no_batch != '' and gudangbarang.no_faktur != '' "+BatchObatHelper.BELUM_KADALUARSA+" order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
                                         try {
                                             psbatch.setString(1,rs2.getString("kode_brng"));
                                             psbatch.setString(2,kdgudang.getText());
@@ -4129,7 +4125,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
             try {
                 if(!tbObat.getValueAt(tbObat.getSelectedRow(),16).toString().equals("")){
                     // ps2=koneksi.prepareStatement("select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                    ps2=BatchObatSMC.cariBatch(aktifkanbatch, false, tbObat.getValueAt(tbObat.getSelectedRow(), 16).toString(), tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString(), kdgudang.getText());
+                    ps2=BatchObatHelper.cariBatch(aktifkanbatch, false, tbObat.getValueAt(tbObat.getSelectedRow(), 16).toString(), tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString(), kdgudang.getText());
                     try {
                         // ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
                         // ps2.setString(2,tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
@@ -4154,7 +4150,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             tbObat.setValueAt("", tbObat.getSelectedRow(), 16);
                             tbObat.setValueAt("", tbObat.getSelectedRow(), 17);
                             tbObat.setValueAt("", tbObat.getSelectedRow(), 18);
-                            BatchObatSMC.infoBatchTidakDitemukan(false, noBatch, tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString(), kdgudang.getText());
+                            BatchObatHelper.infoBatchTidakDitemukan(false, noBatch, tbObat.getValueAt(tbObat.getSelectedRow(), 2).toString(), kdgudang.getText());
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -4235,7 +4231,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
             try {
                 if(!tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),16).toString().equals("")){
                     // ps2=koneksi.prepareStatement("select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                    ps2=BatchObatSMC.cariBatch(aktifkanbatch, false, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 16).toString(), tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
+                    ps2=BatchObatHelper.cariBatch(aktifkanbatch, false, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 16).toString(), tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
                     try {
                         // ps2.setString(1,tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),16).toString());
                         // ps2.setString(2,tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),1).toString());
@@ -4260,7 +4256,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 16);
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 17);
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 18);
-                            BatchObatSMC.infoBatchTidakDitemukan(false, noBatch, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
+                            BatchObatHelper.infoBatchTidakDitemukan(false, noBatch, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -4587,7 +4583,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
             Calendar kalender = Calendar.getInstance();
             kalender.setTime(DTPTgl.getDate());
             kalender.add(Calendar.DATE, hariKadaluarsaRacikanSmc);
-            return new SimpleDateFormat(TanggalCellEditorSMC.FORMAT).format(kalender.getTime());
+            return new SimpleDateFormat(CustomDateCellEditor.FORMAT).format(kalender.getTime());
         } catch (Exception e) {
             System.out.println("Notif : " + e);
             return "";
@@ -4604,13 +4600,13 @@ public final class DlgCariObat extends javax.swing.JDialog {
         if (tbDetailObatRacikan.isEditing()) tbDetailObatRacikan.getCellEditor().stopCellEditing();
 
         for (int baris = 0; baris < tabModeobat.getRowCount(); baris++) {
-            if (Valid.SetAngka(String.valueOf(tabModeobat.getValueAt(baris, 1))) > 0 && !BatchObatSMC.terdaftar(Sequel, tabModeobat.getValueAt(baris, 2).toString(), String.valueOf(tabModeobat.getValueAt(baris, 16)).trim(), String.valueOf(tabModeobat.getValueAt(baris, 17)).trim())) {
+            if (Valid.SetAngka(String.valueOf(tabModeobat.getValueAt(baris, 1))) > 0 && !BatchObatHelper.terdaftar(Sequel, tabModeobat.getValueAt(baris, 2).toString(), String.valueOf(tabModeobat.getValueAt(baris, 16)).trim(), String.valueOf(tabModeobat.getValueAt(baris, 17)).trim())) {
                 obat.add(tabModeobat.getValueAt(baris, 3).toString());
             }
         }
 
         for (int baris = 0; baris < tabModeDetailObatRacikan.getRowCount(); baris++) {
-            if (Valid.SetAngka(String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 10))) > 0 && !BatchObatSMC.terdaftar(Sequel, tabModeDetailObatRacikan.getValueAt(baris, 1).toString(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 16)).trim(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 17)).trim())) {
+            if (Valid.SetAngka(String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 10))) > 0 && !BatchObatHelper.terdaftar(Sequel, tabModeDetailObatRacikan.getValueAt(baris, 1).toString(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 16)).trim(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 17)).trim())) {
                 obat.add(tabModeDetailObatRacikan.getValueAt(baris, 2).toString());
             }
         }

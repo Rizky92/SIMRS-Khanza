@@ -12,7 +12,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1120,7 +1120,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.resepTidakCampuran(BatchObatSMC.kodeTerisi(tabModeResep, 1, 3), BatchObatSMC.kodeTerisi(tabModeDetailResepRacikan, 13, 1))) {
+        if (!BatchObatHelper.resepTidakCampuran(BatchObatHelper.kodeTerisi(tabModeResep, 1, 3), BatchObatHelper.kodeTerisi(tabModeDetailResepRacikan, 13, 1))) {
             return;
         }
 
@@ -1873,7 +1873,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas, kategori_barang.nama as kategori, databarang.kdjns "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
@@ -1937,14 +1937,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " group by gudangbarang.kode_brng order by databarang.nama_brng");
                 }else{
-                    psresep=koneksi.prepareStatement(
-                        "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
                         " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1," +
                         " databarang.kelas2,databarang.kelas3,databarang.vip,databarang.vvip,"+
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas, kategori_barang.nama as kategori, databarang.kdjns "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
@@ -2641,7 +2640,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         + " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "
                         + " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "
                         + " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "
-                        + " inner join " + BatchObatSMC.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
+                        + " inner join " + BatchObatHelper.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
                         + " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "
                         + " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "
                         + " where databarang.status='1' " + qrystokkosong + " and gudangbarang.kd_bangsal=? and "
@@ -2724,14 +2723,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                     if (STOKKOSONGRESEP.equals("no")) {
                         qrystokkosong = " and gudangbarang.stok>0 ";
                     }
-                    psresep = koneksi.prepareStatement(
-                        "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"
+                    psresep = koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"
                         + " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1,"
                         + " databarang.kelas2,databarang.kelas3,databarang.vip,databarang.vvip,"
                         + " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "
                         + " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "
                         + " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "
-                        + " inner join " + BatchObatSMC.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
+                        + " inner join " + BatchObatHelper.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
                         + " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "
                         + " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "
                         + " where  databarang.status='1' " + qrystokkosong + " and gudangbarang.kd_bangsal=? and "
@@ -3117,7 +3115,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                         " where databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? and "+
@@ -3188,14 +3186,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                     if(STOKKOSONGRESEP.equals("no")){
                         qrystokkosong=" and gudangbarang.stok>0 ";
                     }
-                    psresep=koneksi.prepareStatement(
-                        "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
                         " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1," +
                         " databarang.kelas2,databarang.kelas3,databarang.vip,databarang.vvip,"+
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                         " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? and "+
@@ -3928,7 +3925,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' and gudangbarang.kd_bangsal=? and "+
@@ -3992,14 +3989,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " where databarang.status='1' and gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' and gudangbarang.kd_bangsal=? and "+
                         " resep_dokter.no_resep=? group by gudangbarang.kode_brng order by databarang.nama_brng");
                 }else{
-                    psresep=koneksi.prepareStatement(
-                        "select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
+                    psresep=koneksi.prepareStatement("select databarang.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,"+
                         " databarang.karyawan,databarang.ralan,databarang.beliluar,databarang.kelas1," +
                         " databarang.kelas2,databarang.kelas3,databarang.vip,databarang.vvip,"+
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatSMC.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' and gudangbarang.kd_bangsal=? and "+

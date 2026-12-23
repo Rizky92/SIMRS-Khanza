@@ -2,7 +2,7 @@ package inventory;
 
 
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -603,7 +603,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatSMC.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 11, 5, NoFaktur.getText(), true)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 11, 5, NoFaktur.getText(), true)) {
             return;
         }
 
@@ -1399,7 +1399,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                 tbDokter.getValueAt(i,10).toString(),tbDokter.getValueAt(i,10).toString()
             });
         }
-        if ("yes".equals(aktifkanbatch) && !BatchObatSMC.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
+        if ("yes".equals(aktifkanbatch) && !BatchObatHelper.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
             sukses = false;
             batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 11).toString();
         }

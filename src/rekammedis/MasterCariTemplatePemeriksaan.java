@@ -19,7 +19,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -1070,7 +1070,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterMouseClicked
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatSMC.resepTidakCampuran(BatchObatSMC.kodeTerisi(tabModeObatUmum, 0, 1), BatchObatSMC.kodeTerisi(tabModeDetailObatRacikan, 10, 1))) {
+        if (!BatchObatHelper.resepTidakCampuran(BatchObatHelper.kodeTerisi(tabModeObatUmum, 0, 1), BatchObatHelper.kodeTerisi(tabModeDetailObatRacikan, 10, 1))) {
             return;
         }
 

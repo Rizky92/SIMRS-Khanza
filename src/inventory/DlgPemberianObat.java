@@ -12,7 +12,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatSMC;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.akunobatralan;
@@ -811,7 +811,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     }//GEN-LAST:event_btnObat1ActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if (tbPemberianObat.getSelectedRow() > -1 && !BatchObatSMC.bolehDibatalkan(aktifkanbatch, "Pemberian Obat", tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 2).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 5).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 14).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 15).toString())) {
+        if (tbPemberianObat.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Pemberian Obat", tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 2).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 5).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 14).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 15).toString())) {
             return;
         }
 
