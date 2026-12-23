@@ -3,7 +3,7 @@ package smc.bridging.satusehat;
 /**
  * Jenis imunisasi beserta kode grup vaksin KFA dan nama vaksin CVX, sesuai lampiran 2.1 dan 2.2 playbook imunisasi SATUSEHAT.
  */
-public enum JenisImunisasi {
+public enum JenisImunisasiKFA {
     HEPATITIS_B("Hepatitis B", "", "", new String[][] {{"VG45", "HepB"}}),
     BCG("BCG", "", "", new String[][] {{"VG19", "BCG"}}),
     DPT_HB_HIB("DPT-HB-Hib", "198", "DTP-hepB-Hib Pentavalent Non-US", new String[][] {{"VG45", "HepB"}, {"VG17", "HIB"}, {"VG107", "DTAP"}}),
@@ -37,7 +37,7 @@ public enum JenisImunisasi {
     private final String namaCVX;
     private final String[][] grup;
 
-    JenisImunisasi(String nama, String kodeCVX, String namaCVX, String[][] grup) {
+    JenisImunisasiKFA(String nama, String kodeCVX, String namaCVX, String[][] grup) {
         this.nama = nama;
         this.kodeCVX = kodeCVX;
         this.namaCVX = namaCVX;
@@ -60,8 +60,8 @@ public enum JenisImunisasi {
         return grup;
     }
 
-    public static JenisImunisasi cari(String nama) {
-        for (JenisImunisasi jenis : values()) {
+    public static JenisImunisasiKFA cari(String nama) {
+        for (JenisImunisasiKFA jenis : values()) {
             if (jenis.nama.equals(nama)) {
                 return jenis;
             }
