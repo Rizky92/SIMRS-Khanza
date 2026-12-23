@@ -78,7 +78,7 @@ import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.streaming.SXSSFSheet;
 import org.apache.poi.xssf.streaming.SXSSFWorkbook;
-import smc.ui.swing.JasperViewerSMC;
+import smc.ui.swing.CustomJasperViewer;
 /*
 import uz.ncipro.calendar.JDateTimePicker;
 */
@@ -309,7 +309,7 @@ public final class validasi {
             for (int i = 0; i < values.length; i++) {
                 ps.setString(i + 1, values[i]);
             }
-            JasperViewer jasperViewer = new JasperViewerSMC(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, new JRResultSetDataSource(ps.executeQuery())), false);
+            JasperViewer jasperViewer = new CustomJasperViewer(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, new JRResultSetDataSource(ps.executeQuery())), false);
             jasperViewer.setTitle(judul);
             Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
             jasperViewer.setSize(screen.width - 50, screen.height - 50);
@@ -324,7 +324,7 @@ public final class validasi {
 
     public void reportSmc(String reportName, String reportDirName, String judul, Map reportParams) {
         try {
-            JasperViewer jv = new JasperViewerSMC(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, connect), false);
+            JasperViewer jv = new CustomJasperViewer(JasperFillManager.fillReport("./" + reportDirName + "/" + reportName, reportParams, connect), false);
             jv.setTitle(judul);
             Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
             jv.setSize(screen.width - 50, screen.height - 50);
@@ -374,7 +374,7 @@ public final class validasi {
                     exporter.exportReport();
                 } else {
                     JOptionPane.showMessageDialog(null, "Printer tidak ditemukan!");
-                    JasperViewer jv = new JasperViewerSMC(jp, false);
+                    JasperViewer jv = new CustomJasperViewer(jp, false);
                     jv.setTitle(judul);
                     Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
                     jv.setSize(screen.width - 50, screen.height - 50);
@@ -421,7 +421,7 @@ public final class validasi {
                 exporter.exportReport();
             } else {
                 JOptionPane.showMessageDialog(null, "Printer tidak ditemukan!");
-                JasperViewer jv = new JasperViewerSMC(jp, false);
+                JasperViewer jv = new CustomJasperViewer(jp, false);
                 jv.setTitle(judul);
                 Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
                 jv.setSize(screen.width - 50, screen.height - 50);

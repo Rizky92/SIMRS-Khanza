@@ -4,7 +4,7 @@
  */
 
 package bridging;
-import smc.satusehat.JenisImunisasiSMC;
+import smc.bridging.satusehat.JenisImunisasi;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -132,7 +132,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         CVXDisplay.setDocument(new batasInput(100).getKata(CVXDisplay));
         DoseValue.setDocument(new batasInput(10).getKata(DoseValue));
         JenisImunisasi.addItem("-");
-        for (JenisImunisasiSMC jenis : JenisImunisasiSMC.values()) {
+        for (JenisImunisasi jenis : JenisImunisasi.values()) {
             JenisImunisasi.addItem(jenis.getNama());
         }
 
@@ -1083,7 +1083,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
 
     private void JenisImunisasiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisImunisasiItemStateChanged
         if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
-            JenisImunisasiSMC jenis = JenisImunisasiSMC.cari(JenisImunisasi.getSelectedItem().toString());
+            JenisImunisasi jenis = JenisImunisasi.cari(JenisImunisasi.getSelectedItem().toString());
             CVXCode.setText(jenis == null ? "" : jenis.getKodeCVX());
             CVXDisplay.setText(jenis == null ? "" : jenis.getNamaCVX());
         }
@@ -1196,8 +1196,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-           ps=koneksi.prepareStatement(
-                   "select satu_sehat_mapping_vaksin.kode_brng,databarang.nama_brng,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
+           ps=koneksi.prepareStatement("select satu_sehat_mapping_vaksin.kode_brng,databarang.nama_brng,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
                    "satu_sehat_mapping_vaksin.vaksin_display,satu_sehat_mapping_vaksin.route_code,satu_sehat_mapping_vaksin.route_system,"+
                    "satu_sehat_mapping_vaksin.route_display,satu_sehat_mapping_vaksin.dose_quantity_code,satu_sehat_mapping_vaksin.dose_quantity_system,"+
                    "satu_sehat_mapping_vaksin.dose_quantity_unit,ifnull(satu_sehat_mapping_vaksin_smc.jenis_imunisasi,'-') as jenis_imunisasi,"+
@@ -1205,7 +1204,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
                    "ifnull(cvx.display,'') as cvx_display from satu_sehat_mapping_vaksin inner join databarang "+
                    "on satu_sehat_mapping_vaksin.kode_brng=databarang.kode_brng "+
                    "left join satu_sehat_mapping_vaksin_smc on satu_sehat_mapping_vaksin_smc.kode_brng=satu_sehat_mapping_vaksin.kode_brng "+
-                   "left join satu_sehat_mapping_vaksin_coding_smc as cvx on cvx.kode_brng=satu_sehat_mapping_vaksin.kode_brng and cvx.system='"+JenisImunisasiSMC.SYSTEM_CVX+"' "+
+                   "left join satu_sehat_mapping_vaksin_coding_smc as cvx on cvx.kode_brng=satu_sehat_mapping_vaksin.kode_brng and cvx.system='"+JenisImunisasi.SYSTEM_CVX+"' "+
                    (TCari.getText().equals("")?"":"where satu_sehat_mapping_vaksin.kode_brng like ? or databarang.nama_brng like ? or "+
                    "satu_sehat_mapping_vaksin.vaksin_code like ? or satu_sehat_mapping_vaksin.vaksin_display like ? or satu_sehat_mapping_vaksin.route_display like ? ")+
                    " order by satu_sehat_mapping_vaksin.vaksin_code");
@@ -1283,7 +1282,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
     }
 
     private String keteranganTambahanSmc() {
-        if (JenisImunisasiSMC.cari(JenisImunisasi.getSelectedItem().toString()) == null) {
+        if (JenisImunisasi.cari(JenisImunisasi.getSelectedItem().toString()) == null) {
             return "Maaf, silahkan pilih jenis imunisasi terlebih dahulu..!!";
         }
         if (CVXCode.getText().isBlank() != CVXDisplay.getText().isBlank()) {
@@ -1304,7 +1303,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
     }
 
     private boolean simpanDataSmc(String kodeLama) {
-        JenisImunisasiSMC jenis = JenisImunisasiSMC.cari(JenisImunisasi.getSelectedItem().toString());
+        JenisImunisasi jenis = JenisImunisasi.cari(JenisImunisasi.getSelectedItem().toString());
         boolean sukses;
         Sequel.AutoComitFalse();
         try {
@@ -1329,12 +1328,12 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             );
             for (String[] grup : jenis.getGrup()) {
                 sukses = sukses && Sequel.menyimpantfSmc("satu_sehat_mapping_vaksin_coding_smc", "kode_brng, system, code, display",
-                    KodeBarang.getText(), JenisImunisasiSMC.SYSTEM_GRUP, grup[0], grup[1]
+                    KodeBarang.getText(), JenisImunisasi.SYSTEM_GRUP, grup[0], grup[1]
                 );
             }
             if (!CVXCode.getText().isBlank()) {
                 sukses = sukses && Sequel.menyimpantfSmc("satu_sehat_mapping_vaksin_coding_smc", "kode_brng, system, code, display",
-                    KodeBarang.getText(), JenisImunisasiSMC.SYSTEM_CVX, CVXCode.getText().trim(), CVXDisplay.getText().trim()
+                    KodeBarang.getText(), JenisImunisasi.SYSTEM_CVX, CVXCode.getText().trim(), CVXDisplay.getText().trim()
                 );
             }
 
@@ -1363,7 +1362,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
             SwingUtilities.invokeLater(() -> {
                 VaksinCode.setText(kode);
-                VaksinSystem.setText(JenisImunisasiSMC.SYSTEM_GRUP);
+                VaksinSystem.setText(JenisImunisasi.SYSTEM_GRUP);
                 VaksinDisplay.setText(nama);
                 RouteCode.setText(produk.path("rute_pemberian").path("code").asText(""));
                 RouteSystem.setText("http://www.whocc.no/atc");
