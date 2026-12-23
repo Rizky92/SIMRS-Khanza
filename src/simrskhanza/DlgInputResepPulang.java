@@ -17,7 +17,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import inventory.BatchObatSMC;
+import smc.inventory.obat.BatchObatSMC;
 import inventory.DlgCariAturanPakai;
 import inventory.DlgCariKonversi;
 import inventory.riwayatobat;

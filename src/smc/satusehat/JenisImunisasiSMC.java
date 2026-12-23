@@ -1,4 +1,4 @@
-package bridging;
+package smc.satusehat;
 
 /**
  * Jenis imunisasi beserta kode grup vaksin KFA dan nama vaksin CVX, sesuai lampiran 2.1 dan 2.2 playbook imunisasi SATUSEHAT.

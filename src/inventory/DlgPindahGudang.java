@@ -11,6 +11,7 @@
 
 package inventory;
 
+import smc.inventory.obat.BatchObatSMC;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;

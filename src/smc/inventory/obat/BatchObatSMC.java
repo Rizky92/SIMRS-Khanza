@@ -1,4 +1,4 @@
-package inventory;
+package smc.inventory.obat;
 
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -229,7 +229,7 @@ public final class BatchObatSMC {
             "no_batch=? and kode_brng=? and no_faktur=?", noBatch, kodeBarang, noFaktur);
     }
 
-    static Set<String> kodeVaksin() {
+    public static Set<String> kodeVaksin() {
         final Set<String> kode = new HashSet<>();
         try (PreparedStatement ps = koneksiDB.condb().prepareStatement("select satu_sehat_mapping_vaksin.kode_brng from satu_sehat_mapping_vaksin"); var rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -250,7 +250,7 @@ public final class BatchObatSMC {
         }
     }
 
-    static double angka(Object nilai) {
+    public static double angka(Object nilai) {
         try {
             return Double.parseDouble(teks(nilai));
         } catch (NumberFormatException e) {
@@ -258,7 +258,7 @@ public final class BatchObatSMC {
         }
     }
 
-    static String teks(Object nilai) {
+    public static String teks(Object nilai) {
         return null == nilai ? "" : nilai.toString().trim();
     }
 
@@ -281,7 +281,7 @@ public final class BatchObatSMC {
             : "Maaf, transaksi ini disimpan dengan no. batch, silahkan batalkan di aplikasi dengan no. batch aktif..!!") + daftar(barang));
     }
 
-    static String daftar(Collection<String> baris) {
+    public static String daftar(Collection<String> baris) {
         final StringBuilder pesan = new StringBuilder();
         baris.stream().limit(MAKS_BARIS_PESAN).forEach(isi -> pesan.append("\n- ").append(isi));
         if (baris.size() > MAKS_BARIS_PESAN) {

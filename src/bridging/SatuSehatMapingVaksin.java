@@ -4,6 +4,7 @@
  */
 
 package bridging;
+import smc.satusehat.JenisImunisasiSMC;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;

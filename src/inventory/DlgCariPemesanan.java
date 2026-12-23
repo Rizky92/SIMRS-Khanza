@@ -10,6 +10,7 @@
   dak pernah rela karya kami dibajak tanpa ijin.
  */
 package inventory;
+import smc.inventory.obat.BatchObatSMC;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
