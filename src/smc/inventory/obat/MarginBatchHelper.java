@@ -10,10 +10,6 @@ import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
-/**
- * Memastikan harga jual di data batch selalu memakai margin dari pengaturan harga obat (Umum, Per Jenis, atau Per Barang).
- * Kolom "G" pada form penerimaan hanya menentukan apakah harga di master barang ikut diubah.
- */
 public final class MarginBatchHelper {
     private static final String KOLOM_MARGIN = "ralan, kelas1, kelas2, kelas3, utama, vip, vvip, beliluar, jualbebas, karyawan";
     private static final int JUMLAH_KOLOM = 10;
@@ -22,13 +18,8 @@ public final class MarginBatchHelper {
     private static final int KOLOM_NAMA = 3;
     private static final int MAKS_BARIS_PESAN = 15;
 
-    private MarginBatchHelper() {
-    }
+    private MarginBatchHelper() {}
 
-    /**
-     * Mengisi kolom harga jual, mulai dari kolomAwal dengan urutan ralan sampai karyawan. Harga di tabel tidak diubah kalau marginnya belum diatur,
-     * karena baris tersebut akan ditolak oleh marginLengkap sebelum disimpan.
-     */
     public static void terapkan(validasi valid, JTable tabel, int baris, int kolomAwal, String kodeBarang, String pengaturanHarga, double harga) {
         final double[] margin = cariMargin(pengaturanHarga, kodeBarang);
         if (margin == null) {
@@ -39,9 +30,6 @@ public final class MarginBatchHelper {
         }
     }
 
-    /**
-     * Menampilkan pesan dan mengembalikan false kalau ada barang yang akan disimpan sebagai batch tetapi marginnya belum diatur.
-     */
     public static boolean marginLengkap(JTable tabel, int kolomBatch, String pengaturanHarga) {
         final Set<String> barang = tanpaMargin(tabel, kolomBatch, pengaturanHarga);
         if (barang.isEmpty()) {
