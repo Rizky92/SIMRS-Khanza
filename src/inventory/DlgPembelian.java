@@ -37,6 +37,7 @@ import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import setting.DlgSetHarga;
 import simrskhanza.DlgCariBangsal;
+import smc.inventory.obat.MarginBatchHelper;
 
 public class DlgPembelian extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -751,6 +752,8 @@ public class DlgPembelian extends javax.swing.JDialog {
         }else if(ttl<=0){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan pembelian...!!!!");
             tbDokter.requestFocus();
+        } else if (!MarginBatchHelper.marginLengkap(tbDokter, 13, pengaturanharga)) {
+            TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
@@ -2121,6 +2124,7 @@ public class DlgPembelian extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
+                            MarginBatchHelper.terapkan(Valid, tbDokter, baris, 14, tbDokter.getValueAt(baris, 2).toString(), pengaturanharga, hargappn);
                         }else{
                             try {
                                 jmlkonversi=Double.parseDouble(tbDokter.getValueAt(baris,0).toString())*(Double.parseDouble(tbDokter.getValueAt(baris,25).toString())/Double.parseDouble(tbDokter.getValueAt(baris,26).toString()));
@@ -2161,6 +2165,7 @@ public class DlgPembelian extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
+                            MarginBatchHelper.terapkan(Valid, tbDokter, baris, 14, tbDokter.getValueAt(baris, 2).toString(), pengaturanharga, hargakonversi);
                         }
                     }
                 }
@@ -2508,6 +2513,7 @@ public class DlgPembelian extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
+                            MarginBatchHelper.terapkan(Valid, tbDokter, baris, 14, tbDokter.getValueAt(baris, 2).toString(), pengaturanharga, hargappn);
                         }else{
                             try {
                                 jmlkonversi=Double.parseDouble(tbDokter.getValueAt(baris,0).toString())*(Double.parseDouble(tbDokter.getValueAt(baris,25).toString())/Double.parseDouble(tbDokter.getValueAt(baris,26).toString()));
@@ -2548,6 +2554,7 @@ public class DlgPembelian extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
+                            MarginBatchHelper.terapkan(Valid, tbDokter, baris, 14, tbDokter.getValueAt(baris, 2).toString(), pengaturanharga, hargakonversi);
                         }
                     }
                 }

@@ -30,6 +30,7 @@ import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
+import smc.inventory.obat.MarginBatchHelper;
 
 public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -633,6 +634,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         }else if(index<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data hibah...!!!!");
             tbDokter.requestFocus();
+        } else if (!MarginBatchHelper.marginLengkap(tbDokter, 11, pengaturanharga)) {
+            TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
