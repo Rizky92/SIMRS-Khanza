@@ -4123,6 +4123,10 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                 }else if(Jeniskelas.getSelectedItem().equals("Utama/BPJS")){
                                     tbObat.setValueAt(rs2.getDouble("utama"), tbObat.getSelectedRow(),6);
                                 }
+                                if (kenaikan > 0) {
+                                    tbObat.setValueAt(rs2.getDouble("h_beli") * (1 + kenaikan), tbObat.getSelectedRow(), 6);
+                                }
+                                tbObat.setValueAt(Valid.roundUp(Valid.SetAngka(tbObat.getValueAt(tbObat.getSelectedRow(), 6).toString()), 100), tbObat.getSelectedRow(), 6);
                             }
                         }
                     } catch (Exception e) {
@@ -4222,6 +4226,10 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                 }else if(Jeniskelas.getSelectedItem().equals("Utama/BPJS")){
                                     tbDetailObatRacikan.setValueAt(rs2.getDouble("utama"), tbDetailObatRacikan.getSelectedRow(),4);
                                 }
+                                if (kenaikan > 0) {
+                                    tbDetailObatRacikan.setValueAt(rs2.getDouble("h_beli") * (1 + kenaikan), tbDetailObatRacikan.getSelectedRow(), 4);
+                                }
+                                tbDetailObatRacikan.setValueAt(Valid.roundUp(Valid.SetAngka(tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 4).toString()), 100), tbDetailObatRacikan.getSelectedRow(), 4);
                             }
                         }
                     } catch (Exception e) {
