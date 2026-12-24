@@ -30,18 +30,25 @@ public final class CustomDateCellEditor extends AbstractCellEditor implements Ta
     private final DateChooser chooser;
     private final DateEditor editor;
     private final SimpleDateFormat format;
+    private final String emptyValue;
 
     private boolean isSetting = false;
     private boolean isEditing = false;
 
     public CustomDateCellEditor() {
-        format = new SimpleDateFormat(FORMAT);
+        this(FORMAT, KOSONG);
+    }
+
+    public CustomDateCellEditor(String pattern, String emptyValue) {
+        this.emptyValue = emptyValue;
+
+        format = new SimpleDateFormat(pattern);
         format.setLenient(false);
 
         editor = new DateEditor();
 
         chooser = new DateChooser();
-        chooser.setDisplayFormat(FORMAT);
+        chooser.setDisplayFormat(pattern);
         chooser.setEditable(true);
         chooser.setEditor(editor);
         chooser.putClientProperty("JComboBox.isTableCellEditor", Boolean.TRUE);
@@ -85,7 +92,8 @@ public final class CustomDateCellEditor extends AbstractCellEditor implements Ta
 
     @Override
     public Object getCellEditorValue() {
-        return normalize(editor.getItem());
+        String value = normalize(editor.getItem());
+        return value.isEmpty() ? emptyValue : value;
     }
 
     @Override

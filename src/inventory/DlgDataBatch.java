@@ -1108,6 +1108,9 @@ public class DlgDataBatch extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        NoFaktur.setText(NoFaktur.getText().trim());
+        NoBatch.setText(NoBatch.getText().trim());
+
         if (Kd.getText().trim().equals("")) {
             Valid.textKosong(Kd, "Kode Barang");
         } else if (Nm.getText().trim().equals("")) {
@@ -1282,6 +1285,9 @@ public class DlgDataBatch extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        NoFaktur.setText(NoFaktur.getText().trim());
+        NoBatch.setText(NoBatch.getText().trim());
+
         if (Kd.getText().trim().equals("")) {
             Valid.textKosong(Kd, "Kode Barang");
         } else if (Nm.getText().trim().equals("")) {

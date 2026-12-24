@@ -27,6 +27,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import keuangan.Jurnal;
+import smc.inventory.obat.MarginBatch;
+import smc.ui.swing.CustomDateCellEditor;
 
 public class DlgUbahPemesanan extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -52,6 +54,7 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private final MarginBatch marginBatch;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -59,6 +62,7 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
     public DlgUbahPemesanan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        marginBatch = new MarginBatch(Valid, tbDokter, 13);
 
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();
@@ -113,7 +117,8 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
             }else if(i==5){
                 column.setPreferredWidth(22);
             }else if(i==6){
-                column.setPreferredWidth(75);
+                column.setPreferredWidth(95);
+                column.setCellEditor(new CustomDateCellEditor("dd-MM-yyyy", "00-00-0000"));
             }else if(i==7){
                 column.setPreferredWidth(80);
             }else if(i==8){
@@ -653,6 +658,13 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
             return;
         }
 
+        NoFaktur.setText(NoFaktur.getText().trim());
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (Valid.SetAngka(tbDokter.getValueAt(i, 0).toString()) > 0) {
+                tbDokter.setValueAt(tbDokter.getValueAt(i, 13).toString().trim(), i, 13);
+            }
+        }
+
         if(aktifkanbatch.equals("yes")){
             row=0;
             jml=tbDokter.getRowCount();
@@ -681,9 +693,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
         }else if(ttl<=0){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penerimaan...!!!!");
             tbDokter.requestFocus();
+        } else if (!marginBatch.lengkap(pengaturanharga)) {
+            TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(null,"Eeiiiiiits, udah bener belum data yang mau disimpan..??\nBisa jadi stok menjadi tidak sinkron karena data stok sudah digunakan..!!","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
+                sukses=false;
                 try {
                     pscaripesan=koneksi.prepareStatement(
                         "select pemesanan.no_faktur, pemesanan.tagihan, pemesanan.kd_bangsal,pemesanan.tgl_faktur,pemesanan.status,pemesanan.no_order,pemesanan.ppn,(pemesanan.total2+pemesanan.meterai) as total from pemesanan where pemesanan.no_faktur=?");
@@ -759,6 +774,9 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                         jml=tbDokter.getRowCount();
                                         for(i=0;i<jml;i++){
                                             setKonversi(i);
+                                            if (!sukses) {
+                                                break;
+                                            }
                                             try {
                                                 if(Valid.SetAngka(tbDokter.getValueAt(i,0).toString())>0){
                                                     if(Sequel.menyimpantf2("detailpesan","?,?,?,?,?,?,?,?,?,?,?,?","Transaksi Penerimaan",12,new String[]{
@@ -786,12 +804,18 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                                         }
 
                                                         simpanbatch();
+                                                        if (!sukses) {
+                                                            break;
+                                                        }
                                                     }else{
                                                         sukses=false;
+                                                        break;
                                                     }
                                                 }
                                             } catch (Exception e) {
                                                 System.out.println("Notifikasi : "+e);
+                                                sukses=false;
+                                                break;
                                             }
                                         }
                                         if(sukses==true){
@@ -861,8 +885,13 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             }
                         }
                     } catch (Exception e) {
+                        sukses=false;
                         System.out.println("Notif : "+e);
                     } finally{
+                        if (!koneksi.getAutoCommit()) {
+                            Sequel.RollBack();
+                            Sequel.AutoComitTrue();
+                        }
                         if(rs!=null){
                             rs.close();
                         }
@@ -878,7 +907,8 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                     JOptionPane.showMessageDialog(null, "Proses simpan selesai...!!");
                     dispose();
                 } else {
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    // JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat pemrosesan data, perubahan gagal disimpan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 }
             }
         }
@@ -1597,12 +1627,27 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
             (!tbDokter.getValueAt(i,21).toString().equals(""))&&(!tbDokter.getValueAt(i,22).toString().equals(""))&&
             (!tbDokter.getValueAt(i,23).toString().equals(""))&&(!tbDokter.getValueAt(i,24).toString().equals(""))&&
             (!tbDokter.getValueAt(i,27).toString().equals(""))){
+            /*
             Sequel.menyimpan2("data_batch","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Batch",20,new String[]{
                 tbDokter.getValueAt(i,13).toString(),tbDokter.getValueAt(i,2).toString(),Valid.SetTgl(TglPesan.getSelectedItem()+""),Valid.SetTgl(tbDokter.getValueAt(i,6).toString()),"Penerimaan",NoFaktur.getText(),
                 tbDokter.getValueAt(i,27).toString(),tbDokter.getValueAt(i,24).toString(),tbDokter.getValueAt(i,14).toString(),tbDokter.getValueAt(i,15).toString(),tbDokter.getValueAt(i,16).toString(),tbDokter.getValueAt(i,17).toString(),
                 tbDokter.getValueAt(i,18).toString(),tbDokter.getValueAt(i,19).toString(),tbDokter.getValueAt(i,20).toString(),tbDokter.getValueAt(i,21).toString(),tbDokter.getValueAt(i,22).toString(),tbDokter.getValueAt(i,23).toString(),
                 tbDokter.getValueAt(i,12).toString(),tbDokter.getValueAt(i,12).toString()
             });
+            */
+            if (!Sequel.mengupdatetfSmc("data_batch", "tgl_beli = ?, tgl_kadaluarsa = ?, dasar = ?, h_beli = ?, ralan = ?, kelas1 = ?, kelas2 = ?, kelas3 = ?, utama = ?, vip = ?, vvip = ?, beliluar = ?, jualbebas = ?, karyawan = ?, sisa = sisa + ? - jumlahbeli, jumlahbeli = ?", "no_batch = ? and kode_brng = ? and no_faktur = ?",
+                Valid.SetTgl(TglPesan.getSelectedItem().toString()), Valid.SetTgl(tbDokter.getValueAt(i, 6).toString()),
+                tbDokter.getValueAt(i, 27).toString(), tbDokter.getValueAt(i, 24).toString(), tbDokter.getValueAt(i, 14).toString(), tbDokter.getValueAt(i, 15).toString(), tbDokter.getValueAt(i, 16).toString(), tbDokter.getValueAt(i, 17).toString(),
+                tbDokter.getValueAt(i, 18).toString(), tbDokter.getValueAt(i, 19).toString(), tbDokter.getValueAt(i, 20).toString(), tbDokter.getValueAt(i, 21).toString(), tbDokter.getValueAt(i, 22).toString(), tbDokter.getValueAt(i, 23).toString(),
+                tbDokter.getValueAt(i, 12).toString(), tbDokter.getValueAt(i, 12).toString(), tbDokter.getValueAt(i, 13).toString(), tbDokter.getValueAt(i, 2).toString(), NoFaktur.getText()
+            ) && !Sequel.menyimpantfSmc("data_batch", null,
+                tbDokter.getValueAt(i, 13).toString(), tbDokter.getValueAt(i, 2).toString(), Valid.SetTgl(TglPesan.getSelectedItem().toString()), Valid.SetTgl(tbDokter.getValueAt(i, 6).toString()), "Penerimaan", NoFaktur.getText(),
+                tbDokter.getValueAt(i, 27).toString(), tbDokter.getValueAt(i, 24).toString(), tbDokter.getValueAt(i, 14).toString(), tbDokter.getValueAt(i, 15).toString(), tbDokter.getValueAt(i, 16).toString(), tbDokter.getValueAt(i, 17).toString(),
+                tbDokter.getValueAt(i, 18).toString(), tbDokter.getValueAt(i, 19).toString(), tbDokter.getValueAt(i, 20).toString(), tbDokter.getValueAt(i, 21).toString(), tbDokter.getValueAt(i, 22).toString(), tbDokter.getValueAt(i, 23).toString(),
+                tbDokter.getValueAt(i, 12).toString(), tbDokter.getValueAt(i, 12).toString()
+            )) {
+                sukses = false;
+            }
         }
         if(akses.getobat()==true){
             if(tbDokter.getValueAt(i,5).toString().equals("true")){
@@ -1716,10 +1761,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -1813,10 +1860,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan harga umum masih kosong..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -1910,10 +1959,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -1922,6 +1973,7 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             default:
                                 tbDokter.setValueAt(false,baris,5);
                                 JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp belum disetting..!!");
+                                sukses=false;
                                 break;
                         }
                     }else{
@@ -1965,6 +2017,9 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
+                            if (!marginBatch.terapkan(baris, pengaturanharga, hargappn)) {
+                                sukses = false;
+                            }
                         }else{
                             try {
                                 jmlkonversi=Double.parseDouble(tbDokter.getValueAt(baris,0).toString())*(Double.parseDouble(tbDokter.getValueAt(baris,25).toString())/Double.parseDouble(tbDokter.getValueAt(baris,26).toString()));
@@ -2005,6 +2060,9 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
+                            if (!marginBatch.terapkan(baris, pengaturanharga, hargakonversi)) {
+                                sukses = false;
+                            }
                         }
                     }
                 }
@@ -2103,10 +2161,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -2200,10 +2260,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan harga umum masih kosong..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -2297,10 +2359,12 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
                                         JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
+                                        sukses=false;
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
                                     System.out.println("Notifikasi : "+e);
+                                    sukses=false;
                                 }finally{
                                     if(rs!=null){
                                         rs.close();
@@ -2309,6 +2373,7 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             default:
                                 tbDokter.setValueAt(false,baris,5);
                                 JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp belum disetting..!!");
+                                sukses=false;
                                 break;
                         }
                     }else{
@@ -2352,6 +2417,9 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
+                            if (!marginBatch.terapkan(baris, pengaturanharga, hargappn)) {
+                                sukses = false;
+                            }
                         }else{
                             try {
                                 jmlkonversi=Double.parseDouble(tbDokter.getValueAt(baris,0).toString())*(Double.parseDouble(tbDokter.getValueAt(baris,25).toString())/Double.parseDouble(tbDokter.getValueAt(baris,26).toString()));
@@ -2392,11 +2460,15 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
+                            if (!marginBatch.terapkan(baris, pengaturanharga, hargakonversi)) {
+                                sukses = false;
+                            }
                         }
                     }
                 }
             }
         } catch (Exception e) {
+            sukses=false;
             tbDokter.setValueAt("",baris,0);
         }
     }

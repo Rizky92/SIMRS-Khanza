@@ -3970,6 +3970,12 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                                 }else if(Jeniskelas.getSelectedItem().equals("VVIP")){
                                     tbObat.setValueAt(rs2.getDouble("vvip"), tbObat.getSelectedRow(),6);
                                 }
+                                if (kenaikan > 0) {
+                                    tbObat.setValueAt(rs2.getDouble("h_beli") * (1 + kenaikan), tbObat.getSelectedRow(), 6);
+                                } else if ("Beli Luar".equals(Jeniskelas.getSelectedItem())) {
+                                    tbObat.setValueAt(rs2.getDouble("beliluar"), tbObat.getSelectedRow(), 6);
+                                }
+                                tbObat.setValueAt(Valid.roundUp(Valid.SetAngka(tbObat.getValueAt(tbObat.getSelectedRow(), 6).toString()), 100), tbObat.getSelectedRow(), 6);
                             }
                         } else if ("yes".equals(aktifkanbatch)) {
                             final String noBatch = tbObat.getValueAt(tbObat.getSelectedRow(), 16).toString();
@@ -4084,6 +4090,10 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                                 }else if(Jeniskelas.getSelectedItem().equals("VVIP")){
                                     tbDetailObatRacikan.setValueAt(rs2.getDouble("vvip"), tbDetailObatRacikan.getSelectedRow(),4);
                                 }
+                                if (kenaikan > 0) {
+                                    tbDetailObatRacikan.setValueAt(rs2.getDouble("h_beli") * (1 + kenaikan), tbDetailObatRacikan.getSelectedRow(), 4);
+                                }
+                                tbDetailObatRacikan.setValueAt(Valid.roundUp(Valid.SetAngka(tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 4).toString()), 100), tbDetailObatRacikan.getSelectedRow(), 4);
                             }
                         } else if ("yes".equals(aktifkanbatch)) {
                             final String noBatch = tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 16).toString();

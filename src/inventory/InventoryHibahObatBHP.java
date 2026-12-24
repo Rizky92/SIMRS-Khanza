@@ -31,6 +31,8 @@ import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
+import smc.inventory.obat.MarginBatch;
+import smc.ui.swing.CustomDateCellEditor;
 
 public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -52,6 +54,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private final MarginBatch marginBatch;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -59,6 +62,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     public InventoryHibahObatBHP(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        marginBatch = new MarginBatch(Valid, tbDokter, 11);
 
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();
@@ -112,7 +116,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
             }else if(i==4){
                 column.setPreferredWidth(50);
             }else if(i==5){
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(95);
+                column.setCellEditor(new CustomDateCellEditor("dd-MM-yyyy", "00-00-0000"));
             }else if(i==6){
                 column.setPreferredWidth(85);
             }else if(i==7){
@@ -607,6 +612,13 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
             return;
         }
 
+        NoFaktur.setText(NoFaktur.getText().trim());
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (Valid.SetAngka(tbDokter.getValueAt(i, 0).toString()) > 0) {
+                tbDokter.setValueAt(tbDokter.getValueAt(i, 11).toString().trim(), i, 11);
+            }
+        }
+
         jml=tbDokter.getRowCount();
         index=0;
         for(i=0;i<jml;i++){
@@ -639,6 +651,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         }else if(index<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data hibah...!!!!");
             tbDokter.requestFocus();
+        } else if (!marginBatch.lengkap(pengaturanharga)) {
+            TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
@@ -651,6 +665,9 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                         jml=tbDokter.getRowCount();
                         for(i=0;i<jml;i++){
                             setKonversi(i);
+                            if (!sukses) {
+                                break;
+                            }
                             try {
                                 if(Valid.SetAngka(tbDokter.getValueAt(i,0).toString())>0){
                                     if(Sequel.menyimpantf2("detailhibah_obat_bhp","?,?,?,?,?,?,?,?,?,?,?","Transaksi Hibah",11,new String[]{
@@ -678,10 +695,13 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                                         simpanbatch();
                                     }else{
                                         sukses=false;
+                                        break;
                                     }
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notifikasi : "+e);
+                                sukses=false;
+                                break;
                             }
                         }
                         if(sukses==true){
@@ -1469,10 +1489,12 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                                 }
                             }else{
                                 JOptionPane.showMessageDialog(null,"Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
+                                sukses=false;
                                 TCari.requestFocus();
                             }
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
+                            sukses=false;
                         }finally{
                             if(rs!=null){
                                 rs.close();
@@ -1538,10 +1560,12 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                                 }
                             }else{
                                 JOptionPane.showMessageDialog(null,"Pengaturan harga umum masih kosong..!!");
+                                sukses=false;
                                 TCari.requestFocus();
                             }
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
+                            sukses=false;
                         }finally{
                             if(rs!=null){
                                 rs.close();
@@ -1607,10 +1631,12 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                                 }
                             }else{
                                 JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
+                                sukses=false;
                                 TCari.requestFocus();
                             }
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
+                            sukses=false;
                         }finally{
                             if(rs!=null){
                                 rs.close();
@@ -1618,10 +1644,12 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                         }   break;
                     default:
                         JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp belum disetting..!!");
+                        sukses=false;
                         break;
                 }
             }
         } catch (Exception e) {
+            sukses=false;
             tbDokter.setValueAt("",baris,0);
         }
     }
