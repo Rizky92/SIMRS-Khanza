@@ -606,6 +606,13 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        NoFaktur.setText(NoFaktur.getText().trim());
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (Valid.SetAngka(tbDokter.getValueAt(i, 0).toString()) > 0) {
+                tbDokter.setValueAt(tbDokter.getValueAt(i, 11).toString().trim(), i, 11);
+            }
+        }
+
         jml=tbDokter.getRowCount();
         index=0;
         for(i=0;i<jml;i++){

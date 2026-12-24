@@ -652,6 +652,13 @@ public class DlgUbahPemesanan extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        NoFaktur.setText(NoFaktur.getText().trim());
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (Valid.SetAngka(tbDokter.getValueAt(i, 0).toString()) > 0) {
+                tbDokter.setValueAt(tbDokter.getValueAt(i, 13).toString().trim(), i, 13);
+            }
+        }
+
         if(aktifkanbatch.equals("yes")){
             row=0;
             jml=tbDokter.getRowCount();
