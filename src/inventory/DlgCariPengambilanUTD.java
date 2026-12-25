@@ -38,6 +38,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import keuangan.Jurnal;
+import smc.inventory.obat.BatchObatHelper;
 
 /**
  *
@@ -348,6 +349,10 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Pengambilan Medis", "UTD/BD", tbKamar.getValueAt(tbKamar.getSelectedRow(), 0).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

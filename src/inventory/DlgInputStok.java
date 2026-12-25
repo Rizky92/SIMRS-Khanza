@@ -1102,7 +1102,7 @@ public class DlgInputStok extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 11, 12)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 11, 12)) {
             return;
         }
 

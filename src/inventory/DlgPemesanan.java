@@ -37,7 +37,6 @@ import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import setting.DlgSetHarga;
 import simrskhanza.DlgCariBangsal;
-import smc.inventory.obat.MarginBatch;
 import smc.ui.swing.CustomDateCellEditor;
 
 public class DlgPemesanan extends javax.swing.JDialog {
@@ -68,7 +67,6 @@ public class DlgPemesanan extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private final MarginBatch marginBatch;
     private final String DEPOAKTIFOBAT = koneksiDB.DEPOAKTIFOBAT();
 
     /** Creates new form DlgProgramStudi
@@ -77,7 +75,6 @@ public class DlgPemesanan extends javax.swing.JDialog {
     public DlgPemesanan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        marginBatch = new MarginBatch(Valid, tbDokter, 13);
 
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();
@@ -799,7 +796,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 13, 6, NoFaktur.getText(), true)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 13, 6, NoFaktur.getText(), true)) {
             return;
         }
 
@@ -840,7 +837,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
         }else if(ttl<=0){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penerimaan...!!!!");
             tbDokter.requestFocus();
-        } else if (!marginBatch.lengkap(pengaturanharga)) {
+        } else if (!BatchObatHelper.marginLengkap(tbDokter, 13, pengaturanharga)) {
             TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -2279,7 +2276,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
-                            if (!marginBatch.terapkan(baris, pengaturanharga, hargappn)) {
+                            if (!BatchObatHelper.terapkanMargin(tbDokter, 13, baris, pengaturanharga, hargappn)) {
                                 sukses = false;
                             }
                         }else{
@@ -2322,7 +2319,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
-                            if (!marginBatch.terapkan(baris, pengaturanharga, hargakonversi)) {
+                            if (!BatchObatHelper.terapkanMargin(tbDokter, 13, baris, pengaturanharga, hargakonversi)) {
                                 sukses = false;
                             }
                         }
@@ -2679,7 +2676,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargappn,100),baris,23);
-                            if (!marginBatch.terapkan(baris, pengaturanharga, hargappn)) {
+                            if (!BatchObatHelper.terapkanMargin(tbDokter, 13, baris, pengaturanharga, hargappn)) {
                                 sukses = false;
                             }
                         }else{
@@ -2722,7 +2719,7 @@ public class DlgPemesanan extends javax.swing.JDialog {
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,21);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,22);
                             tbDokter.setValueAt(Valid.roundUp(hargakonversi,100),baris,23);
-                            if (!marginBatch.terapkan(baris, pengaturanharga, hargakonversi)) {
+                            if (!BatchObatHelper.terapkanMargin(tbDokter, 13, baris, pengaturanharga, hargakonversi)) {
                                 sukses = false;
                             }
                         }

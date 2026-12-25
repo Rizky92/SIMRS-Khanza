@@ -2,23 +2,26 @@ package smc.inventory.obat;
 
 import fungsi.koneksiDB;
 import fungsi.sekuel;
+import fungsi.validasi;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.table.TableModel;
 
 /**
  * Aturan bersama untuk obat/BHP yang dikelola dengan no. batch. Barang yang ada di satu_sehat_mapping_vaksin hanya boleh
  * diproses di aplikasi dengan AKTIFKANBATCHOBAT=yes, dan barang lain hanya di aplikasi dengan AKTIFKANBATCHOBAT=no.
- * Selama mapping vaksin masih kosong, pemisahan ini tidak berlaku.
+ * Selama mapping vaksin masih kosong, pemisahan ini tidak berlaku. Pemeriksaan berhenti di barang pertama yang bermasalah,
+ * dan mapping vaksin yang gagal dibaca dianggap tidak lolos.
  */
 public final class BatchObatHelper {
     public static final String BELUM_KADALUARSA = " and data_batch.tgl_kadaluarsa>=current_date() ";
@@ -30,7 +33,10 @@ public final class BatchObatHelper {
         + "where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch='' and stokresep.no_faktur='') or (satu_sehat_mapping_vaksin.kode_brng is not null and exists(select 1 from data_batch where data_batch.no_batch=stokresep.no_batch "
         + "and data_batch.kode_brng=stokresep.kode_brng and data_batch.no_faktur=stokresep.no_faktur and data_batch.no_batch<>'' and data_batch.no_faktur<>'' " + BELUM_KADALUARSA + ")) group by stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang ";
 
-    private static final int MAKS_BARIS_PESAN = 15;
+    private static final String KOLOM_MARGIN = "ralan, kelas1, kelas2, kelas3, utama, vip, vvip, beliluar, jualbebas, karyawan";
+    private static final int JUMLAH_KOLOM_MARGIN = 10;
+    private static final int KOLOM_JUMLAH_PENERIMAAN = 0;
+    private static final int KOLOM_KODE_PENERIMAAN = 2;
 
     private BatchObatHelper() {}
 
@@ -76,57 +82,53 @@ public final class BatchObatHelper {
         JOptionPane.showMessageDialog(null, "Maaf, no. batch " + noBatch + " " + alasan + "..!!");
     }
 
-    public static boolean bolehDiproses(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode, int kolomNama) {
+    public static boolean bolehDiproses(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode) {
         final Set<String> vaksin = kodeVaksin();
-        if (vaksin.isEmpty()) {
-            return true;
-        }
-        final boolean aktif = "yes".equals(aktifkanbatch);
-        final Set<String> ditolak = new LinkedHashSet<>();
-        for (int baris = 0; baris < model.getRowCount(); baris++) {
-            if (angka(model.getValueAt(baris, kolomJumlah)) > 0 && aktif != vaksin.contains(teks(model.getValueAt(baris, kolomKode)))) {
-                ditolak.add(teks(model.getValueAt(baris, kolomKode)) + " " + teks(model.getValueAt(baris, kolomNama)));
-            }
-        }
-        if (ditolak.isEmpty()) {
-            return true;
-        }
-        JOptionPane.showMessageDialog(null, (aktif
-            ? "Maaf, barang berikut belum ada di mapping vaksin, sehingga tidak bisa diproses di aplikasi dengan no. batch aktif..!!"
-            : "Maaf, vaksin berikut hanya bisa diproses di aplikasi dengan no. batch aktif..!!") + daftar(ditolak));
-        return false;
-    }
-
-    public static boolean bolehDiproses(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode, int kolomNama, int kolomBatch, int kolomFaktur) {
-        if (!bolehDiproses(aktifkanbatch, model, kolomJumlah, kolomKode, kolomNama)) {
+        if (null == vaksin) {
             return false;
         }
-        final Set<String> ditolak = batchTidakTerdaftar(aktifkanbatch, model, kolomJumlah, kolomKode, kolomNama, kolomBatch, kolomFaktur);
-        if (ditolak.isEmpty()) {
-            return true;
+        for (int baris = 0; baris < model.getRowCount(); baris++) {
+            if (angka(model.getValueAt(baris, kolomJumlah)) > 0 && !sesuaiAplikasi(aktifkanbatch, vaksin, teks(model.getValueAt(baris, kolomKode)))) {
+                return false;
+            }
         }
-        JOptionPane.showMessageDialog(null, "Maaf, no. batch dan no. faktur barang berikut masih kosong atau belum terdaftar..!!" + daftar(ditolak));
-        return false;
+        return true;
     }
 
-    public static Set<String> batchTidakTerdaftar(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode, int kolomNama, int kolomBatch, int kolomFaktur) {
-        final Set<String> barang = new LinkedHashSet<>();
+    public static boolean bolehDiproses(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode, int kolomBatch, int kolomFaktur) {
+        return bolehDiproses(aktifkanbatch, model, kolomJumlah, kolomKode) && batchLengkap(aktifkanbatch, model, kolomJumlah, kolomKode, kolomBatch, kolomFaktur);
+    }
+
+    public static boolean barangBolehDiproses(String aktifkanbatch, String kodeBarang, String noBatch, String noFaktur) {
+        final Set<String> vaksin = kodeVaksin();
+        if (null == vaksin || !sesuaiAplikasi(aktifkanbatch, vaksin, kodeBarang)) {
+            return false;
+        }
+        if ("yes".equals(aktifkanbatch) && !terdaftar(new sekuel(), kodeBarang, noBatch, noFaktur)) {
+            pesanBatchTidakTerdaftar();
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean batchLengkap(String aktifkanbatch, TableModel model, int kolomJumlah, int kolomKode, int kolomBatch, int kolomFaktur) {
         if (!"yes".equals(aktifkanbatch)) {
-            return barang;
+            return true;
         }
         final sekuel Sequel = new sekuel();
         for (int baris = 0; baris < model.getRowCount(); baris++) {
             if (angka(model.getValueAt(baris, kolomJumlah)) > 0 && !terdaftar(Sequel, teks(model.getValueAt(baris, kolomKode)), teks(model.getValueAt(baris, kolomBatch)), teks(model.getValueAt(baris, kolomFaktur)))) {
-                barang.add((teks(model.getValueAt(baris, kolomNama)) + " " + teks(model.getValueAt(baris, kolomBatch))).trim());
+                pesanBatchTidakTerdaftar();
+                return false;
             }
         }
-        return barang;
+        return true;
     }
 
     public static boolean resepTidakCampuran(Collection<String> obat, Collection<String> obatRacikan) {
         final Set<String> vaksin = kodeVaksin();
-        if (vaksin.isEmpty()) {
-            return true;
+        if (null == vaksin) {
+            return false;
         }
         if (obatRacikan.stream().anyMatch(vaksin::contains)) {
             JOptionPane.showMessageDialog(null, "Maaf, vaksin tidak bisa dimasukkan ke dalam obat racikan..!!");
@@ -154,18 +156,18 @@ public final class BatchObatHelper {
         if (sesuaiRiwayat(aktifkanbatch, posisi, nomor, kodeBarang, noBatch, noFaktur)) {
             return true;
         }
-        pesanBatal(aktifkanbatch, Set.of(kodeBarang + " batch " + noBatch));
+        pesanBatal(aktifkanbatch);
         return false;
     }
 
     public static boolean dokumenBolehDibatalkan(String aktifkanbatch, String posisi, String nomor, String tabelDetail, String kolomNomor, String kolomFaktur) {
-        final Set<String> ditolak = new LinkedHashSet<>();
         try (PreparedStatement ps = koneksiDB.condb().prepareStatement("select kode_brng,no_batch," + kolomFaktur + " from " + tabelDetail + " where " + kolomNomor + "=? and no_batch<>''")) {
             ps.setString(1, nomor);
-            try (var rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     if (!sesuaiRiwayat(aktifkanbatch, posisi, nomor, rs.getString(1), rs.getString(2), rs.getString(3))) {
-                        ditolak.add(rs.getString(1) + " batch " + rs.getString(2));
+                        pesanBatal(aktifkanbatch);
+                        return false;
                     }
                 }
             }
@@ -174,45 +176,61 @@ public final class BatchObatHelper {
             JOptionPane.showMessageDialog(null, "Maaf, riwayat no. batch gagal diperiksa. Silahkan coba lagi..!!");
             return false;
         }
-        if (ditolak.isEmpty()) {
-            return true;
-        }
-        pesanBatal(aktifkanbatch, ditolak);
-        return false;
+        return true;
     }
 
-    public static boolean penerimaanLengkap(String aktifkanbatch, TableModel model, int kolomKode, int kolomNama, int kolomBatch, int kolomKadaluarsa, String noFaktur, boolean fakturBaru) {
+    public static boolean penerimaanLengkap(String aktifkanbatch, TableModel model, int kolomKode, int kolomBatch, int kolomKadaluarsa, String noFaktur, boolean fakturBaru) {
         if (!"yes".equals(aktifkanbatch)) {
             return true;
         }
         final sekuel Sequel = new sekuel();
-        final Set<String> ditolak = new LinkedHashSet<>(), batch = new HashSet<>();
+        final Set<String> batch = new HashSet<>();
         for (int baris = 0; baris < model.getRowCount(); baris++) {
-            if (angka(model.getValueAt(baris, 0)) <= 0) {
+            if (angka(model.getValueAt(baris, KOLOM_JUMLAH_PENERIMAAN)) <= 0) {
                 continue;
             }
             final String kode = teks(model.getValueAt(baris, kolomKode)), noBatch = teks(model.getValueAt(baris, kolomBatch));
-            final String barang = kode + " " + teks(model.getValueAt(baris, kolomNama)) + " batch " + noBatch;
-            if (noBatch.length() > 20) {
-                ditolak.add(barang + " : no. batch lebih dari 20 karakter");
-            }
             final LocalDate kadaluarsa = tanggal(teks(model.getValueAt(baris, kolomKadaluarsa)));
-            if (null == kadaluarsa) {
-                ditolak.add(barang + " : tanggal kadaluarsa belum diisi dengan benar (dd-mm-yyyy)");
+            final String masalah;
+            if (noBatch.length() > 20) {
+                masalah = "ada no. batch yang lebih dari 20 karakter";
+            } else if (null == kadaluarsa) {
+                masalah = "ada tanggal kadaluarsa yang belum diisi dengan benar (dd-mm-yyyy)";
             } else if (kadaluarsa.isBefore(LocalDate.now())) {
-                ditolak.add(barang + " : tanggal kadaluarsa sudah lewat");
-            }
-            if (!batch.add((kode + "|" + noBatch).toLowerCase())) {
-                ditolak.add(barang + " : diisi lebih dari satu kali");
+                masalah = "ada tanggal kadaluarsa yang sudah lewat";
+            } else if (!batch.add((kode + "|" + noBatch).toLowerCase())) {
+                masalah = "ada no. batch yang diisi lebih dari satu kali untuk barang yang sama";
             } else if (fakturBaru && terdaftar(Sequel, kode, noBatch, noFaktur)) {
-                ditolak.add(barang + " : sudah terdaftar di faktur ini");
+                masalah = "ada no. batch yang sudah terdaftar di faktur ini";
+            } else {
+                continue;
+            }
+            JOptionPane.showMessageDialog(null, "Maaf, " + masalah + "..!!");
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean terapkanMargin(JTable tabel, int kolomBatch, int baris, String pengaturanHarga, double harga) {
+        final double[] margin = cariMargin(pengaturanHarga, tabel.getValueAt(baris, KOLOM_KODE_PENERIMAAN).toString());
+        if (null == margin) {
+            return tabel.getValueAt(baris, kolomBatch).toString().isEmpty();
+        }
+        final validasi Valid = new validasi();
+        for (int i = 0; i < JUMLAH_KOLOM_MARGIN; i++) {
+            tabel.setValueAt(Valid.roundUp(harga + (harga * (margin[i] / 100)), 100), baris, kolomBatch + 1 + i);
+        }
+        return true;
+    }
+
+    public static boolean marginLengkap(JTable tabel, int kolomBatch, String pengaturanHarga) {
+        for (int i = 0; i < tabel.getRowCount(); i++) {
+            if (angka(tabel.getValueAt(i, KOLOM_JUMLAH_PENERIMAAN)) > 0 && !tabel.getValueAt(i, kolomBatch).toString().isEmpty() && null == cariMargin(pengaturanHarga, tabel.getValueAt(i, KOLOM_KODE_PENERIMAAN).toString())) {
+                JOptionPane.showMessageDialog(null, "Maaf, ada obat/alkes/bhp yang margin harga jualnya belum diatur..!!");
+                return false;
             }
         }
-        if (ditolak.isEmpty()) {
-            return true;
-        }
-        JOptionPane.showMessageDialog(null, "Maaf, data batch berikut belum bisa disimpan..!!" + daftar(ditolak));
-        return false;
+        return true;
     }
 
     public static boolean terdaftar(sekuel Sequel, String kodeBarang, String noBatch, String noFaktur) {
@@ -229,16 +247,63 @@ public final class BatchObatHelper {
             "no_batch=? and kode_brng=? and no_faktur=?", noBatch, kodeBarang, noFaktur);
     }
 
-    public static Set<String> kodeVaksin() {
+    private static Set<String> kodeVaksin() {
         final Set<String> kode = new HashSet<>();
-        try (PreparedStatement ps = koneksiDB.condb().prepareStatement("select satu_sehat_mapping_vaksin.kode_brng from satu_sehat_mapping_vaksin"); var rs = ps.executeQuery()) {
+        try (PreparedStatement ps = koneksiDB.condb().prepareStatement("select satu_sehat_mapping_vaksin.kode_brng from satu_sehat_mapping_vaksin"); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 kode.add(rs.getString(1));
             }
         } catch (Exception e) {
             System.out.println("Notif : " + e);
+            JOptionPane.showMessageDialog(null, "Maaf, mapping vaksin gagal diperiksa. Silahkan coba lagi..!!");
+            return null;
         }
         return kode;
+    }
+
+    private static boolean sesuaiAplikasi(String aktifkanbatch, Set<String> vaksin, String kodeBarang) {
+        final boolean aktif = "yes".equals(aktifkanbatch);
+        if (vaksin.isEmpty() || aktif == vaksin.contains(kodeBarang)) {
+            return true;
+        }
+        JOptionPane.showMessageDialog(null, aktif
+            ? "Maaf, ada barang yang belum dimapping sebagai vaksin, sehingga tidak bisa diproses di aplikasi dengan no. batch aktif..!!"
+            : "Maaf, vaksin hanya bisa diproses di aplikasi dengan no. batch aktif..!!");
+        return false;
+    }
+
+    private static double[] cariMargin(String pengaturanHarga, String kodeBarang) {
+        final String sql;
+        switch (pengaturanHarga) {
+            case "Umum":
+                sql = "select " + KOLOM_MARGIN + " from setpenjualanumum";
+                break;
+            case "Per Jenis":
+                sql = "select " + KOLOM_MARGIN + " from setpenjualan where kdjns = (select databarang.kdjns from databarang where databarang.kode_brng = ?)";
+                break;
+            case "Per Barang":
+                sql = "select " + KOLOM_MARGIN + " from setpenjualanperbarang where kode_brng = ?";
+                break;
+            default:
+                return null;
+        }
+        try (PreparedStatement ps = koneksiDB.condb().prepareStatement(sql)) {
+            if (!"Umum".equals(pengaturanHarga)) {
+                ps.setString(1, kodeBarang);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    final double[] margin = new double[JUMLAH_KOLOM_MARGIN];
+                    for (int i = 0; i < JUMLAH_KOLOM_MARGIN; i++) {
+                        margin[i] = rs.getDouble(i + 1);
+                    }
+                    return margin;
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Notif : " + e);
+        }
+        return null;
     }
 
     private static LocalDate tanggal(String nilai) {
@@ -275,18 +340,13 @@ public final class BatchObatHelper {
             + "and riwayat_barang_medis.no_faktur=? and (riwayat_barang_medis.keterangan like concat(?,' %') or riwayat_barang_medis.keterangan like concat(?,', %'))", kodeBarang, posisi, noBatch, noFaktur, nomor, nomor);
     }
 
-    private static void pesanBatal(String aktifkanbatch, Collection<String> barang) {
-        JOptionPane.showMessageDialog(null, ("yes".equals(aktifkanbatch)
-            ? "Maaf, transaksi ini disimpan tanpa no. batch, silahkan batalkan di aplikasi tanpa no. batch..!!"
-            : "Maaf, transaksi ini disimpan dengan no. batch, silahkan batalkan di aplikasi dengan no. batch aktif..!!") + daftar(barang));
+    private static void pesanBatchTidakTerdaftar() {
+        JOptionPane.showMessageDialog(null, "Maaf, ada no. batch atau no. faktur yang masih kosong atau belum terdaftar..!!");
     }
 
-    public static String daftar(Collection<String> baris) {
-        final StringBuilder pesan = new StringBuilder();
-        baris.stream().limit(MAKS_BARIS_PESAN).forEach(isi -> pesan.append("\n- ").append(isi));
-        if (baris.size() > MAKS_BARIS_PESAN) {
-            pesan.append("\ndan ").append(baris.size() - MAKS_BARIS_PESAN).append(" lainnya");
-        }
-        return pesan.toString();
+    private static void pesanBatal(String aktifkanbatch) {
+        JOptionPane.showMessageDialog(null, "yes".equals(aktifkanbatch)
+            ? "Maaf, transaksi ini disimpan tanpa no. batch, silahkan batalkan di aplikasi tanpa no. batch..!!"
+            : "Maaf, transaksi ini disimpan dengan no. batch, silahkan batalkan di aplikasi dengan no. batch aktif..!!");
     }
 }

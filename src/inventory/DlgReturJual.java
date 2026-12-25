@@ -890,7 +890,7 @@ public class DlgReturJual extends javax.swing.JDialog {
     }//GEN-LAST:event_TglReturKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 5, 1, 2)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 5, 1)) {
             return;
         }
 

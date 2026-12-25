@@ -770,9 +770,11 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             if (Sequel.cariExistsSmc("select * from satu_sehat_mapping_vaksin where satu_sehat_mapping_vaksin.kode_brng = ?", KodeBarang.getText())) {
                 JOptionPane.showMessageDialog(null, "Vaksin " + NamaBarang.getText() + " sudah dimapping sebelumnya..!!");
             } else if (simpanDataSmc("")) {
+                final String kodeBarang = KodeBarang.getText();
                 tabMode.addRow(dataBarisSmc());
                 emptTeks();
                 LCount.setText("" + tabMode.getRowCount());
+                cekStokTanpaBatchSmc(kodeBarang);
             } else {
                 JOptionPane.showMessageDialog(null, "Gagal menyimpan mapping vaksin..!!");
             }
@@ -857,12 +859,16 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
                 }
                 */
                 int baris = tbJnsPerawatan.convertRowIndexToModel(tbJnsPerawatan.getSelectedRow());
-                if (simpanDataSmc(tabMode.getValueAt(baris, 2).toString())) {
+                final String kodeLama = tabMode.getValueAt(baris, 2).toString(), kodeBarang = KodeBarang.getText();
+                if (simpanDataSmc(kodeLama)) {
                     Object[] data = dataBarisSmc();
                     for (int kolom = 0; kolom < data.length; kolom++) {
                         tabMode.setValueAt(data[kolom], baris, kolom);
                     }
                     emptTeks();
+                    if (!kodeLama.equals(kodeBarang)) {
+                        cekStokTanpaBatchSmc(kodeBarang);
+                    }
                 } else {
                     JOptionPane.showMessageDialog(null, "Gagal mengganti mapping vaksin..!!");
                 }
@@ -1300,6 +1306,12 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             RouteCode.getText(), RouteSystem.getText(), RouteDisplay.getText(), DoseCode.getText(), DoseSystem.getText(), DoseUnit.getText(),
             JenisImunisasi.getSelectedItem().toString(), CVXCode.getText().trim(), CVXDisplay.getText().trim(), DoseValue.getText().trim().replace(',', '.')
         };
+    }
+
+    private void cekStokTanpaBatchSmc(String kodeBarang) {
+        if (Sequel.cariExistsSmc("select 1 from gudangbarang where gudangbarang.kode_brng = ? and gudangbarang.no_batch = '' and gudangbarang.stok <> 0", kodeBarang)) {
+            JOptionPane.showMessageDialog(null, "Vaksin ini masih punya stok tanpa no. batch, silahkan nolkan lewat stok opname di aplikasi tanpa no. batch..!!");
+        }
     }
 
     private boolean simpanDataSmc(String kodeLama) {

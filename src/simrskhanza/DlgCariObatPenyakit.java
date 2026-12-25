@@ -44,6 +44,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import laporan.DlgCariPenyakit;
+import smc.inventory.obat.BatchObatHelper;
 
 /**
  *
@@ -621,6 +622,10 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
     }//GEN-LAST:event_tbKamarMouseClicked
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 4, 0, 17, 18)) {
+            return;
+        }
+
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(bangsal.equals("")){
@@ -779,7 +784,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
                            "inner join databarang on obat_penyakit.kode_brng=databarang.kode_brng "+
                            "inner join data_batch on data_batch.kode_brng=databarang.kode_brng "+
                            "inner join jenis on databarang.kdjns=jenis.kdjns "+
-                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+BatchObatHelper.BELUM_KADALUARSA+
                            "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and penyakit.nm_penyakit like ? order by databarang.nama_brng LIMIT "+awal+",500");
                 }else{
                     ps=koneksi.prepareStatement(
@@ -791,7 +796,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
                            "inner join databarang on obat_penyakit.kode_brng=databarang.kode_brng "+
                            "inner join data_batch on data_batch.kode_brng=databarang.kode_brng "+
                            "inner join jenis on databarang.kdjns=jenis.kdjns "+
-                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+BatchObatHelper.BELUM_KADALUARSA+
                            "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and penyakit.nm_penyakit like ? order by databarang.nama_brng LIMIT "+awal+",500");
                 }
 

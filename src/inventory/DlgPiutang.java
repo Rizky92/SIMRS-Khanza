@@ -1378,7 +1378,7 @@ public class DlgPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnBrgActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 4, 0, 1, 9, 10)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 4, 0, 9, 10)) {
             return;
         }
 

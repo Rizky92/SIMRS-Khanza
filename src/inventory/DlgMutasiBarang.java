@@ -526,7 +526,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 3, 4, 8, 9)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 3, 8, 9)) {
             return;
         }
 

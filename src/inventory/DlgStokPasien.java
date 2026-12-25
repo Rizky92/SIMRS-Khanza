@@ -40,6 +40,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import smc.inventory.obat.BatchObatHelper;
 
 /**
  *
@@ -475,6 +476,10 @@ public final class DlgStokPasien extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Stok Pasien Ranap", tbKamar.getValueAt(tbKamar.getSelectedRow(), 2).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
+            return;
+        }
+
         if(tbKamar.getSelectedRow()!= -1){
             if(Sequel.cariInteger(
                     "select count(kode_brng) from detail_pemberian_obat where status='Ranap' and "+

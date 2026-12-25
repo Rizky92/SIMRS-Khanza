@@ -32,9 +32,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -1079,24 +1077,23 @@ public class DlgDataBatch extends javax.swing.JDialog {
     }//GEN-LAST:event_NmKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        final Set<String> masihAdaStok = new LinkedHashSet<>();
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (tbDokter.getValueAt(i, 0).toString().equals("true") && BatchObatHelper.masihAdaStok(Sequel, tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 4).toString())) {
+                JOptionPane.showMessageDialog(null, "Maaf, ada batch yang masih punya stok, sehingga tidak bisa dihapus..!!");
+                return;
+            }
+        }
+
         for (i = 0; i < tbDokter.getRowCount(); i++) {
             if (tbDokter.getValueAt(i, 0).toString().equals("true")) {
                 // Sequel.queryu2("delete from data_batch where no_batch=? and kode_brng=?",2,new String[]{
                 //     tbDokter.getValueAt(i, 3).toString(),tbDokter.getValueAt(i, 1).toString()
                 // });
-                if (BatchObatHelper.masihAdaStok(Sequel, tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 4).toString())) {
-                    masihAdaStok.add(tbDokter.getValueAt(i, 2).toString() + " batch " + tbDokter.getValueAt(i, 3).toString());
-                } else {
-                    Sequel.menghapusSmc("data_batch", "no_batch = ? and kode_brng = ? and no_faktur = ?", tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 4).toString());
-                }
+                Sequel.menghapusSmc("data_batch", "no_batch = ? and kode_brng = ? and no_faktur = ?", tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 4).toString());
             }
         }
         runBackground(() ->tampil());
         emptTeks();
-        if (!masihAdaStok.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Maaf, batch berikut masih punya stok, sehingga tidak bisa dihapus..!!" + BatchObatHelper.daftar(masihAdaStok));
-        }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed

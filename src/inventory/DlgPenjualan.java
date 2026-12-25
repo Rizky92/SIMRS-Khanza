@@ -1232,7 +1232,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 2, 16, 17) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailRacikan, 8, 1, 2, 18, 19)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 16, 17) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailRacikan, 8, 1, 18, 19)) {
             return;
         }
 

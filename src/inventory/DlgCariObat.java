@@ -49,9 +49,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -1293,7 +1291,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeobat, 1, 2, 3) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailObatRacikan, 10, 1, 2)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeobat, 1, 2) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailObatRacikan, 10, 1)) {
             return;
         }
 
@@ -1316,7 +1314,6 @@ public final class DlgCariObat extends javax.swing.JDialog {
             }
         }
 
-        final Set<String> obatTanpaBatch = obatTanpaBatchSmc();
         if(TNoRw.getText().trim().equals("")){
             Valid.textKosong(TCari,"Data");
         }else if(kdgudang.getText().equals("")){
@@ -1324,8 +1321,8 @@ public final class DlgCariObat extends javax.swing.JDialog {
         }else if(ttl<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan terlebih dahulu obat yang mau diberikan...!!!");
             TCari.requestFocus();
-        }else if(! obatTanpaBatch.isEmpty()){
-            JOptionPane.showMessageDialog(null,"Maaf, no. batch dan no. faktur obat berikut masih kosong atau belum terdaftar..!!\n- " + String.join("\n- ", obatTanpaBatch));
+        }else if(! batchLengkapSmc()){
+            TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane, "Eeiiiiiits, udah bener belum data yang mau disimpan..??", "Konfirmasi", JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
@@ -2802,7 +2799,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         this.load = true;
         this.noresep=no_resep;
         adaObatKronis = false;
-        final Set<String> obatKurangStok = new LinkedHashSet<>();
+        boolean stokKurang = false;
         try {
             Valid.tabelKosong(tabModeobat);
             Valid.tabelKosong(tabModeObatRacikan);
@@ -2853,7 +2850,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             }
                             if(rsobat.getDouble("jml")>sisacari){
                                 // JOptionPane.showMessageDialog(rootPane,"Maaf stok " + rsobat.getString("nama_brng") + " tidak mencukupi..!!");
-                                obatKurangStok.add(rsobat.getString("nama_brng"));
+                                stokKurang = true;
                             }
                             tabModeobat.addRow(new Object[] {
                                 false,rsobat.getString("jml"),rsobat.getString("kode_brng"),rsobat.getString("nama_brng"),
@@ -2912,7 +2909,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             }
                             if(rsobat.getDouble("jml")>sisacari){
                                 // JOptionPane.showMessageDialog(rootPane,"Maaf stok " + rsobat.getString("nama_brng") + " tidak mencukupi..!!");
-                                obatKurangStok.add(rsobat.getString("nama_brng"));
+                                stokKurang = true;
                             }
                             tabModeobat.addRow(new Object[] {
                                 false,rsobat.getString("jml"),rsobat.getString("kode_brng"),rsobat.getString("nama_brng"),
@@ -2989,7 +2986,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
 
                             if(rsobat.getDouble("jml")>sisacari){
                                 // JOptionPane.showMessageDialog(rootPane,"Maaf stok " + rsobat.getString("nama_brng") + " tidak mencukupi..!!");
-                                obatKurangStok.add(rsobat.getString("nama_brng"));
+                                stokKurang = true;
                             }
                             tabModeobat.addRow(new Object[] {
                                 false,rsobat.getString("jml"),rsobat.getString("kode_brng"),rsobat.getString("nama_brng"),
@@ -3047,7 +3044,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                             }
                             if(rsobat.getDouble("jml")>sisacari){
                                 // JOptionPane.showMessageDialog(rootPane,"Maaf stok " + rsobat.getString("nama_brng") + " tidak mencukupi..!!");
-                                obatKurangStok.add(rsobat.getString("nama_brng"));
+                                stokKurang = true;
                             }
 
                             switch (Jeniskelas.getSelectedItem().toString()) {
@@ -3148,7 +3145,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                         }
                                         if(rs2.getDouble("jml")>sisacari){
                                             // JOptionPane.showMessageDialog(rootPane,"Maaf stok "+rs2.getString("nama_brng")+" tidak mencukupi..!!");
-                                            obatKurangStok.add(rs2.getString("nama_brng"));
+                                            stokKurang = true;
                                         }
                                         tabModeDetailObatRacikan.addRow(new Object[]{
                                             rsobat.getString("no_racik"),rs2.getString("kode_brng"),rs2.getString("nama_brng"),
@@ -3208,7 +3205,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                         }
                                         if(rs2.getDouble("jml")>sisacari){
                                             // JOptionPane.showMessageDialog(rootPane,"Maaf stok "+rs2.getString("nama_brng")+" tidak mencukupi..!!");
-                                            obatKurangStok.add(rs2.getString("nama_brng"));
+                                            stokKurang = true;
                                         }
                                         tabModeDetailObatRacikan.addRow(new Object[]{
                                             rsobat.getString("no_racik"),rs2.getString("kode_brng"),rs2.getString("nama_brng"),
@@ -3285,7 +3282,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                         }
                                         if(rs2.getDouble("jml")>sisacari){
                                             // JOptionPane.showMessageDialog(rootPane,"Maaf stok "+rs2.getString("nama_brng")+" tidak mencukupi..!!");
-                                            obatKurangStok.add(rs2.getString("nama_brng"));
+                                            stokKurang = true;
                                         }
                                         tabModeDetailObatRacikan.addRow(new Object[]{
                                             rsobat.getString("no_racik"),rs2.getString("kode_brng"),rs2.getString("nama_brng"),
@@ -3344,7 +3341,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                                         }
                                         if(rs2.getDouble("jml")>sisacari){
                                             // JOptionPane.showMessageDialog(rootPane,"Maaf stok "+rs2.getString("nama_brng")+" tidak mencukupi..!!");
-                                            obatKurangStok.add(rs2.getString("nama_brng"));
+                                            stokKurang = true;
                                         }
                                         switch (Jeniskelas.getSelectedItem().toString()) {
                                             case "Karyawan": kolomHarga = "karyawan"; break;
@@ -3407,9 +3404,8 @@ public final class DlgCariObat extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null, "Ditemukan obat kronis diresepkan oleh dokter, silahkan dilakukan review dahulu..!!");
         }
 
-        if (!obatKurangStok.isEmpty()) {
-            final String pesan = "Maaf stok obat berikut tidak mencukupi..!!\n- " + String.join("\n- ", obatKurangStok);
-            SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(null, pesan));
+        if (stokKurang) {
+            SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(null, "Maaf, ada obat yang stoknya tidak mencukupi..!!"));
         }
     }
 
@@ -4598,28 +4594,11 @@ public final class DlgCariObat extends javax.swing.JDialog {
         }
     }
 
-    private Set<String> obatTanpaBatchSmc() {
-        final Set<String> obat = new LinkedHashSet<>();
-        if (! "yes".equals(aktifkanbatch)) {
-            return obat;
-        }
-
+    private boolean batchLengkapSmc() {
         if (tbObat.isEditing()) tbObat.getCellEditor().stopCellEditing();
         if (tbDetailObatRacikan.isEditing()) tbDetailObatRacikan.getCellEditor().stopCellEditing();
 
-        for (int baris = 0; baris < tabModeobat.getRowCount(); baris++) {
-            if (Valid.SetAngka(String.valueOf(tabModeobat.getValueAt(baris, 1))) > 0 && !BatchObatHelper.terdaftar(Sequel, tabModeobat.getValueAt(baris, 2).toString(), String.valueOf(tabModeobat.getValueAt(baris, 16)).trim(), String.valueOf(tabModeobat.getValueAt(baris, 17)).trim())) {
-                obat.add(tabModeobat.getValueAt(baris, 3).toString());
-            }
-        }
-
-        for (int baris = 0; baris < tabModeDetailObatRacikan.getRowCount(); baris++) {
-            if (Valid.SetAngka(String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 10))) > 0 && !BatchObatHelper.terdaftar(Sequel, tabModeDetailObatRacikan.getValueAt(baris, 1).toString(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 16)).trim(), String.valueOf(tabModeDetailObatRacikan.getValueAt(baris, 17)).trim())) {
-                obat.add(tabModeDetailObatRacikan.getValueAt(baris, 2).toString());
-            }
-        }
-
-        return obat;
+        return BatchObatHelper.batchLengkap(aktifkanbatch, tabModeobat, 1, 2, 16, 17) && BatchObatHelper.batchLengkap(aktifkanbatch, tabModeDetailObatRacikan, 10, 1, 16, 17);
     }
 
     private void cetakAturanPakai() {

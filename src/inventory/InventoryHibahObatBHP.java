@@ -31,7 +31,6 @@ import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
-import smc.inventory.obat.MarginBatch;
 import smc.ui.swing.CustomDateCellEditor;
 
 public class InventoryHibahObatBHP extends javax.swing.JDialog {
@@ -54,7 +53,6 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private final MarginBatch marginBatch;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -62,7 +60,6 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     public InventoryHibahObatBHP(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        marginBatch = new MarginBatch(Valid, tbDokter, 11);
 
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();
@@ -608,7 +605,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2, 3) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 3, 11, 5, NoFaktur.getText(), true)) {
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 11, 5, NoFaktur.getText(), true)) {
             return;
         }
 
@@ -651,7 +648,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         }else if(index<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data hibah...!!!!");
             tbDokter.requestFocus();
-        } else if (!marginBatch.lengkap(pengaturanharga)) {
+        } else if (!BatchObatHelper.marginLengkap(tbDokter, 11, pengaturanharga)) {
             TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
