@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObatHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -1190,6 +1191,10 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Penjualan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailjual", "nota_jual", "no_faktur")) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

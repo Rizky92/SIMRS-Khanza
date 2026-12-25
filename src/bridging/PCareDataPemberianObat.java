@@ -548,7 +548,8 @@ public class PCareDataPemberianObat extends javax.swing.JDialog {
                         "and jam='"+tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString()+"'");
 
                     if(aktifkanbatch.equals("yes")){
-                        Sequel.mengedit("data_batch","no_batch=? and kode_brng=? and no_faktur=?","sisa=sisa+?",3,new String[]{
+                        // Sequel.mengedit("data_batch","no_batch=? and kode_brng=? and no_faktur=?","sisa=sisa+?",3,new String[]{
+                        Sequel.mengedit("data_batch","no_batch=? and kode_brng=? and no_faktur=?","sisa=sisa+?",4,new String[]{
                             tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString(),
                             tbDokter.getValueAt(tbDokter.getSelectedRow(),16).toString(),
                             tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString(),

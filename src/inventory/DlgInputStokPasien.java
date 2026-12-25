@@ -11,6 +11,7 @@
  */
 
 package inventory;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.akunobatranap;
@@ -670,6 +671,10 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 10, 11)) {
+            return;
+        }
+
         if(aktifkanbatch.equals("yes")){
             index=0;
             jml=tbDokter.getRowCount();
@@ -1634,12 +1639,13 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join detail_permintaan_stok_obat_pasien on detail_permintaan_stok_obat_pasien.kode_brng=databarang.kode_brng "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+BatchObatHelper.BATCH_TERPILIH+
                             " where gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.nama_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_sat like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and jenis.nama like ? "+
-                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            // " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa");
                     try{
                         pstampil.setDouble(1,kenaikan);
                         pstampil.setString(2,kdgudang.getText());
@@ -1766,12 +1772,13 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join detail_permintaan_stok_obat_pasien on detail_permintaan_stok_obat_pasien.kode_brng=databarang.kode_brng "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+BatchObatHelper.BATCH_TERPILIH+
                             " where gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.nama_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_sat like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and jenis.nama like ? "+
-                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            // " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa");
                     try{
                         pstampil.setString(1,kdgudang.getText());
                         pstampil.setString(2,nopermintaan);

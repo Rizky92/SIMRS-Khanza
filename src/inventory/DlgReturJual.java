@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -889,6 +890,10 @@ public class DlgReturJual extends javax.swing.JDialog {
     }//GEN-LAST:event_TglReturKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 5, 1)) {
+            return;
+        }
+
         if(NoRetur.getText().trim().equals("")){
             Valid.textKosong(NoRetur,"No.Retur");
         }else if(Nmptg.getText().trim().equals("")){

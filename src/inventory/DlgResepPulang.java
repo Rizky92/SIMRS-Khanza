@@ -42,6 +42,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgInputResepPulang;
+import smc.inventory.obat.BatchObatHelper;
 
 
 /**
@@ -536,6 +537,10 @@ public final class DlgResepPulang extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbResep.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Resep Pulang", tbResep.getValueAt(tbResep.getSelectedRow(), 0).toString(), KdBarang.getText(), tbResep.getValueAt(tbResep.getSelectedRow(), 9).toString(), tbResep.getValueAt(tbResep.getSelectedRow(), 10).toString())) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
              JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
              TNoRw.requestFocus();

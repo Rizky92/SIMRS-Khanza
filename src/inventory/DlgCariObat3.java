@@ -39,6 +39,7 @@ import javax.swing.WindowConstants;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import simrskhanza.DlgCariBangsal;
+import smc.inventory.obat.BatchObatHelper;
 
 /**
  *
@@ -441,6 +442,10 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!returBolehDiprosesSmc()) {
+            return;
+        }
+
         if(TNoRw.getText().trim().equals("")){
             Valid.textKosong(Jeniskelas,"Data");
         }else if(kdgudang.getText().equals("")){
@@ -1190,6 +1195,18 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
 
     public JTable getTable(){
         return tbObat;
+    }
+
+    private boolean returBolehDiprosesSmc() {
+        for (int baris = 0; baris < tabMode.getRowCount(); baris++) {
+            final double jumlah = BatchObatHelper.angka(tabMode.getValueAt(baris, 10));
+            final String kode = BatchObatHelper.teks(tabMode.getValueAt(baris, 1)), batch = BatchObatHelper.teks(tabMode.getValueAt(baris, 13)), faktur = BatchObatHelper.teks(tabMode.getValueAt(baris, 14));
+            if (jumlah > 0 && jumlah != Sequel.cariDoubleSmc("select ifnull(sum(returpasien.jml),0) from returpasien where returpasien.no_rawat=? and returpasien.kode_brng=? and returpasien.no_batch=? and returpasien.no_faktur=?", TNoRw.getText(), kode, batch, faktur)
+                && !BatchObatHelper.barangBolehDiproses(aktifkanbatch, kode, batch, faktur)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void runBackground(Runnable task) {

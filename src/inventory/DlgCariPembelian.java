@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -926,6 +927,10 @@ public class DlgCariPembelian extends javax.swing.JDialog {
     }//GEN-LAST:event_nmjenisKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Pengadaan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString().trim(), "detailbeli", "no_faktur", "no_faktur")) {
+            return;
+        }
+
         if(tbDokter.getSelectedRow()>-1){
             if(tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Faktur");

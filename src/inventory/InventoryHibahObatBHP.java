@@ -2,6 +2,7 @@ package inventory;
 
 
 
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -30,7 +31,6 @@ import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
-import smc.inventory.obat.MarginBatch;
 import smc.ui.swing.CustomDateCellEditor;
 
 public class InventoryHibahObatBHP extends javax.swing.JDialog {
@@ -49,10 +49,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                      ralan,kelas1,kelas2,kelas3,utama,vip,vvip,beliluar,jualbebas,karyawan,dasar;
     private WarnaTable2 warna=new WarnaTable2();
     private String aktifkanbatch="no",pengaturanharga=Sequel.cariIsi("select setharga from set_harga_obat");
+    private String batchGagalSmc="";
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private final MarginBatch marginBatch;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -60,7 +60,6 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     public InventoryHibahObatBHP(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        marginBatch = new MarginBatch(Valid, tbDokter, 11);
 
         try {
             aktifkanbatch = koneksiDB.AKTIFKANBATCHOBAT();
@@ -606,6 +605,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 11, 5, NoFaktur.getText(), true)) {
+            return;
+        }
+
         NoFaktur.setText(NoFaktur.getText().trim());
         for (i = 0; i < tbDokter.getRowCount(); i++) {
             if (Valid.SetAngka(tbDokter.getValueAt(i, 0).toString()) > 0) {
@@ -645,7 +648,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         }else if(index<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data hibah...!!!!");
             tbDokter.requestFocus();
-        } else if (!marginBatch.lengkap(pengaturanharga)) {
+        } else if (!BatchObatHelper.marginLengkap(tbDokter, 11, pengaturanharga)) {
             TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -735,6 +738,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
+                    if (!batchGagalSmc.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Maaf, data batch gagal disimpan, periksa kembali harga dan kadaluarsa barang berikut..!!\n- " + batchGagalSmc);
+                        batchGagalSmc = "";
+                    }
                     autoNomor();
                 } catch (Exception ex) {
                     System.out.println(ex);
@@ -1408,6 +1415,10 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                 tbDokter.getValueAt(i,16).toString(),tbDokter.getValueAt(i,17).toString(),tbDokter.getValueAt(i,18).toString(),tbDokter.getValueAt(i,19).toString(),tbDokter.getValueAt(i,20).toString(),tbDokter.getValueAt(i,21).toString(),
                 tbDokter.getValueAt(i,10).toString(),tbDokter.getValueAt(i,10).toString()
             });
+        }
+        if ("yes".equals(aktifkanbatch) && !BatchObatHelper.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
+            sukses = false;
+            batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 11).toString();
         }
     }
 

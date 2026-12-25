@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObatHelper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -930,6 +931,10 @@ public class InventoryCariHibahObatBHP extends javax.swing.JDialog {
     }//GEN-LAST:event_nmjenisKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Hibah", tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString().trim(), "detailhibah_obat_bhp", "no_hibah", "no_hibah")) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

@@ -34,6 +34,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
+import smc.inventory.obat.BatchObatHelper;
 
 public class DlgCariReturBeli extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -813,6 +814,10 @@ public class DlgCariReturBeli extends javax.swing.JDialog {
     }//GEN-LAST:event_TglRetur2KeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Retur Beli", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detreturbeli", "no_retur_beli", "no_faktur")) {
+            return;
+        }
+
         if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
             Valid.textKosong(TCari,"No.Faktur");
         }else{
