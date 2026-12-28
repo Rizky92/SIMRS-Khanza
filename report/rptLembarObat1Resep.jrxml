@@ -22,7 +22,8 @@
 detail_pemberian_obat.biaya_obat,detail_pemberian_obat.embalase,databarang.kode_sat,
 detail_pemberian_obat.tuslah,detail_pemberian_obat.total from
 detail_pemberian_obat inner join databarang on detail_pemberian_obat.kode_brng=databarang.kode_brng
-where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.jam=$P{jam} and detail_pemberian_obat.no_rawat=$P{norawat}]]>
+where detail_pemberian_obat.tgl_perawatan=$P{tanggal} and detail_pemberian_obat.jam=$P{jam} and detail_pemberian_obat.no_rawat=$P{norawat}
+order by databarang.nama_brng]]>
 	</queryString>
 	<field name="kode_brng" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="kode_brng"/>

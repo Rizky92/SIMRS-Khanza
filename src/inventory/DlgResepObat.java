@@ -1565,7 +1565,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "resep_obat.jam=aturan_pakai.jam and resep_obat.no_rawat=detail_pemberian_obat.no_rawat "+
                     "and resep_obat.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and " +
                     "resep_obat.jam=detail_pemberian_obat.jam and kodesatuan.kode_sat=databarang.kode_sat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>''",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>'' order by databarang.nama_brng",param);
             }
 
             if(Sequel.cariInteger(
@@ -1584,7 +1584,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "and resep_obat.no_rawat=obat_racikan.no_rawat and " +
                     "resep_obat.tgl_perawatan=obat_racikan.tgl_perawatan and " +
                     "resep_obat.jam=obat_racikan.jam and resep_obat.no_rawat=obat_racikan.no_rawat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"'",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' order by obat_racikan.nama_racik,obat_racikan.no_racik",param);
             }
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -1830,7 +1830,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "resep_obat.jam=aturan_pakai.jam and resep_obat.no_rawat=detail_pemberian_obat.no_rawat "+
                     "and resep_obat.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and " +
                     "resep_obat.jam=detail_pemberian_obat.jam and kodesatuan.kode_sat=databarang.kode_sat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>''",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>'' order by databarang.nama_brng",param);
             }
 
             if(Sequel.cariInteger(
@@ -1849,7 +1849,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "and resep_obat.no_rawat=obat_racikan.no_rawat and " +
                     "resep_obat.tgl_perawatan=obat_racikan.tgl_perawatan and " +
                     "resep_obat.jam=obat_racikan.jam and resep_obat.no_rawat=obat_racikan.no_rawat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"'",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' order by obat_racikan.nama_racik,obat_racikan.no_racik",param);
             }
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -1891,7 +1891,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "resep_obat.jam=aturan_pakai.jam and resep_obat.no_rawat=detail_pemberian_obat.no_rawat "+
                     "and resep_obat.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and " +
                     "resep_obat.jam=detail_pemberian_obat.jam and kodesatuan.kode_sat=databarang.kode_sat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>''",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' and aturan_pakai.aturan<>'' order by databarang.nama_brng",param);
             }
 
             if(Sequel.cariInteger(
@@ -1910,7 +1910,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "and resep_obat.no_rawat=obat_racikan.no_rawat and " +
                     "resep_obat.tgl_perawatan=obat_racikan.tgl_perawatan and " +
                     "resep_obat.jam=obat_racikan.jam and resep_obat.no_rawat=obat_racikan.no_rawat "+
-                    "where resep_obat.no_resep='"+NoResep.getText()+"'",param);
+                    "where resep_obat.no_resep='"+NoResep.getText()+"' order by obat_racikan.nama_racik,obat_racikan.no_racik",param);
             }
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -1948,7 +1948,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "resep_obat.jam=aturan_pakai.jam and resep_obat.no_rawat=detail_pemberian_obat.no_rawat "+
                     "and resep_obat.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and " +
                     "resep_obat.jam=detail_pemberian_obat.jam and kodesatuan.kode_sat=databarang.kode_sat "+
-                    "where resep_obat.no_resep=? and aturan_pakai.aturan<>''");
+                    "where resep_obat.no_resep=? and aturan_pakai.aturan<>'' order by databarang.nama_brng");
                 try {
                     ps.setString(1,NoResep.getText());
                     rs=ps.executeQuery();
@@ -1978,7 +1978,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "and resep_obat.no_rawat=obat_racikan.no_rawat and " +
                     "resep_obat.tgl_perawatan=obat_racikan.tgl_perawatan and " +
                     "resep_obat.jam=obat_racikan.jam and resep_obat.no_rawat=obat_racikan.no_rawat "+
-                    "where resep_obat.no_resep=?");
+                    "where resep_obat.no_resep=? order by obat_racikan.nama_racik,obat_racikan.no_racik");
                 try {
                     psracikan.setString(1,NoResep.getText());
                     rsracikan=psracikan.executeQuery();
@@ -2217,7 +2217,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "resep_obat.jam=aturan_pakai.jam and resep_obat.no_rawat=detail_pemberian_obat.no_rawat "+
                     "and resep_obat.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and " +
                     "resep_obat.jam=detail_pemberian_obat.jam and kodesatuan.kode_sat=databarang.kode_sat "+
-                    "where resep_obat.no_resep=? and aturan_pakai.aturan<>''");
+                    "where resep_obat.no_resep=? and aturan_pakai.aturan<>'' order by databarang.nama_brng");
                 try {
                     ps.setString(1,NoResep.getText());
                     rs=ps.executeQuery();
@@ -2247,7 +2247,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
                     "and resep_obat.no_rawat=obat_racikan.no_rawat and " +
                     "resep_obat.tgl_perawatan=obat_racikan.tgl_perawatan and " +
                     "resep_obat.jam=obat_racikan.jam and resep_obat.no_rawat=obat_racikan.no_rawat "+
-                    "where resep_obat.no_resep=?");
+                    "where resep_obat.no_resep=? order by obat_racikan.nama_racik,obat_racikan.no_racik");
                 try {
                     psracikan.setString(1,NoResep.getText());
                     rsracikan=psracikan.executeQuery();
