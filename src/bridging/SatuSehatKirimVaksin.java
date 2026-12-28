@@ -1050,7 +1050,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                    "left join satu_sehat_immunization on satu_sehat_immunization.no_rawat=detail_pemberian_obat.no_rawat and satu_sehat_immunization.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and "+
                    "satu_sehat_immunization.jam=detail_pemberian_obat.jam and satu_sehat_immunization.kode_brng=detail_pemberian_obat.kode_brng and "+
                    "satu_sehat_immunization.no_batch=detail_pemberian_obat.no_batch and satu_sehat_immunization.no_faktur=detail_pemberian_obat.no_faktur "+
-                   "where detail_pemberian_obat.no_batch<>'' and reg_periksa.tgl_registrasi between ? and ? "+
+                   "where detail_pemberian_obat.no_batch<>'' and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.status_lanjut = 'Ralan' "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or satu_sehat_mapping_vaksin.kode_brng like ? or satu_sehat_mapping_vaksin.vaksin_display like ? or "+
                    "reg_periksa.stts like ? or reg_periksa.status_lanjut like ?)"));
@@ -1090,7 +1090,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             }
 
             ps=koneksi.prepareStatement(
-                   "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
+                /*
+                "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "reg_periksa.stts,reg_periksa.status_lanjut,satu_sehat_encounter.id_encounter,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
                    "satu_sehat_mapping_vaksin.kode_brng,satu_sehat_mapping_vaksin.vaksin_display,satu_sehat_mapping_vaksin.route_code,satu_sehat_mapping_vaksin.route_system,"+
                    "satu_sehat_mapping_vaksin.route_display,satu_sehat_mapping_vaksin.dose_quantity_code,satu_sehat_mapping_vaksin.dose_quantity_system,"+
@@ -1112,6 +1113,27 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or satu_sehat_mapping_vaksin.kode_brng like ? or satu_sehat_mapping_vaksin.vaksin_display like ? or "+
                    "reg_periksa.stts like ? or reg_periksa.status_lanjut like ?)"));
+                */
+                    "with kp as (select row_number() over (partition by reg_periksa.no_rawat order by kamar_inap.tgl_masuk desc, kamar_inap.jam_masuk desc) as rn, reg_periksa.tgl_registrasi, " +
+                    "reg_periksa.jam_reg, reg_periksa.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, reg_periksa.stts, reg_periksa.status_lanjut, satu_sehat_encounter.id_encounter, " +
+                    "ifnull((select dpjp_ranap.kd_dokter from dpjp_ranap where dpjp_ranap.no_rawat = reg_periksa.no_rawat limit 1), '-') as kd_dokter, satu_sehat_mapping_lokasi_ranap.id_lokasi_satusehat, " +
+                    "concat(kamar_inap.kd_kamar, ' ', bangsal.nm_bangsal) as nm_kamar from reg_periksa inner join pasien on reg_periksa.no_rkm_medis = pasien.no_rkm_medis inner join kamar_inap on " +
+                    "reg_periksa.no_rawat = kamar_inap.no_rawat inner join kamar on kamar_inap.kd_kamar = kamar.kd_kamar inner join bangsal on kamar.kd_bangsal = bangsal.kd_bangsal inner join " +
+                    "satu_sehat_encounter on satu_sehat_encounter.no_rawat = reg_periksa.no_rawat inner join satu_sehat_mapping_lokasi_ranap on kamar_inap.kd_kamar = satu_sehat_mapping_lokasi_ranap.kd_kamar " +
+                    "where reg_periksa.tgl_registrasi between ? and ? and kamar_inap.stts_pulang != 'Pindah Kamar') select kp.tgl_registrasi, kp.jam_reg, kp.no_rawat, kp.no_rkm_medis, kp.nm_pasien, " +
+                    "kp.no_ktp, kp.stts, kp.status_lanjut, kp.id_encounter, satu_sehat_mapping_vaksin.vaksin_code, satu_sehat_mapping_vaksin.vaksin_system, satu_sehat_mapping_vaksin.kode_brng, " +
+                    "satu_sehat_mapping_vaksin.vaksin_display, satu_sehat_mapping_vaksin.route_code, satu_sehat_mapping_vaksin.route_system, satu_sehat_mapping_vaksin.route_display, " +
+                    "satu_sehat_mapping_vaksin.dose_quantity_code, satu_sehat_mapping_vaksin.dose_quantity_system, satu_sehat_mapping_vaksin.dose_quantity_unit, detail_pemberian_obat.no_batch, " +
+                    "detail_pemberian_obat.tgl_perawatan, detail_pemberian_obat.jam, detail_pemberian_obat.jml, aturan_pakai.aturan, kp.id_lokasi_satusehat, kp.nm_kamar as nm_poli, " +
+                    "pegawai.nama, pegawai.no_ktp as ktppraktisi, ifnull(satu_sehat_immunization.id_immunization, '') as id_immunization, detail_pemberian_obat.no_faktur from kp " +
+                    "inner join detail_pemberian_obat on kp.no_rawat = detail_pemberian_obat.no_rawat inner join satu_sehat_mapping_vaksin on detail_pemberian_obat.kode_brng = " +
+                    "satu_sehat_mapping_vaksin.kode_brng inner join aturan_pakai on detail_pemberian_obat.tgl_perawatan = aturan_pakai.tgl_perawatan and detail_pemberian_obat.jam = " +
+                    "aturan_pakai.jam and kp.no_rawat = aturan_pakai.no_rawat and detail_pemberian_obat.kode_brng = aturan_pakai.kode_brng inner join pegawai on kp.kd_dokter = " +
+                    "pegawai.nik left join satu_sehat_immunization on kp.no_rawat = satu_sehat_immunization.no_rawat and detail_pemberian_obat.tgl_perawatan = satu_sehat_immunization.tgl_perawatan " +
+                    "and detail_pemberian_obat.jam = satu_sehat_immunization.jam and detail_pemberian_obat.kode_brng = satu_sehat_immunization.kode_brng and detail_pemberian_obat.no_batch = " +
+                    "satu_sehat_immunization.no_batch and detail_pemberian_obat.no_faktur = satu_sehat_immunization.no_faktur where detail_pemberian_obat.no_batch != '' " +
+                    (TCari.getText().isBlank() ? "" : "and (kp.no_rawat like ? or kp.no_rkm_medis like ? or kp.nm_pasien like ? or kp.no_ktp like ? or satu_sehat_mapping_vaksin.kode_brng like ? " +
+                    "or satu_sehat_mapping_vaksin.vaksin_display like ? or kp.stts like ? or kp.status_lanjut like ? or kp.nm_kamar like ?)"));
             try {
                 ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
@@ -1124,6 +1146,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     ps.setString(8,"%"+TCari.getText()+"%");
                     ps.setString(9,"%"+TCari.getText()+"%");
                     ps.setString(10,"%"+TCari.getText()+"%");
+                    ps.setString(11,"%"+TCari.getText()+"%");
                 }
                 rs=ps.executeQuery();
                 while(rs.next()){
