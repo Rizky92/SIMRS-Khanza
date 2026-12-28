@@ -2,7 +2,7 @@ package inventory;
 
 
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -53,6 +53,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -136,6 +138,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         NoFaktur.setDocument(new batasInput((byte)20).getKata(NoFaktur));
         kdsup.setDocument(new batasInput((byte)5).getKata(kdsup));
         kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -605,7 +609,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 2) || !BatchObatHelper.penerimaanLengkap(aktifkanbatch, tabMode, 2, 11, 5, NoFaktur.getText(), true)) {
+        if (!batchobatSmc.bolehDiproses(tabMode, 0, 2) || !batchobatSmc.penerimaanLengkap(tabMode, 2, 11, 5, Valid.SetTgl(TglBeli.getSelectedItem().toString()), NoFaktur.getText(), true)) {
             return;
         }
 
@@ -648,7 +652,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
         }else if(index<=0){
             JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data hibah...!!!!");
             tbDokter.requestFocus();
-        } else if (!BatchObatHelper.marginLengkap(tbDokter, 11, pengaturanharga)) {
+        } else if (!batchobatSmc.marginLengkap(tbDokter, 11, pengaturanharga)) {
             TCari.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -1416,7 +1420,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                 tbDokter.getValueAt(i,10).toString(),tbDokter.getValueAt(i,10).toString()
             });
         }
-        if ("yes".equals(aktifkanbatch) && !BatchObatHelper.terdaftar(Sequel, tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
+        if ("yes".equals(aktifkanbatch) && !batchobatSmc.terdaftar(tbDokter.getValueAt(i, 2).toString(), tbDokter.getValueAt(i, 11).toString(), NoFaktur.getText())) {
             sukses = false;
             batchGagalSmc = tbDokter.getValueAt(i, 3).toString() + " batch " + tbDokter.getValueAt(i, 11).toString();
         }

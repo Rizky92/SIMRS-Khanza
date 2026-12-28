@@ -34,7 +34,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 
 public class DlgCariReturBeli extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -56,6 +56,8 @@ public class DlgCariReturBeli extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -119,8 +121,9 @@ public class DlgCariReturBeli extends javax.swing.JDialog {
         NoRetur.setDocument(new batasInput((byte)25).getKata(NoRetur));
         NoFaktur.setDocument(new batasInput((byte)25).getKata(NoFaktur));
         Kdptg.setDocument(new batasInput((byte)25).getKata(Kdptg));
-    }
 
+        batchobatSmc = new BatchObat();
+    }
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -814,7 +817,7 @@ public class DlgCariReturBeli extends javax.swing.JDialog {
     }//GEN-LAST:event_TglRetur2KeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
-        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Retur Beli", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detreturbeli", "no_retur_beli", "no_faktur")) {
+        if (tbDokter.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Retur Beli", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detreturbeli", "no_retur_beli", "no_faktur")) {
             return;
         }
 

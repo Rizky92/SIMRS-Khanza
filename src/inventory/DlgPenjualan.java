@@ -1,5 +1,5 @@
 package inventory;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable2;
@@ -68,6 +68,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -303,6 +304,8 @@ public class DlgPenjualan extends javax.swing.JDialog {
             System.out.println("E : "+e);
             DEPOAKTIFOBAT = "";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -1232,7 +1235,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 16, 17) || !BatchObatHelper.bolehDiproses(aktifkanbatch, tabModeDetailRacikan, 8, 1, 18, 19)) {
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 16, 17) || !batchobatSmc.bolehDiproses(aktifkanbatch, tabModeDetailRacikan, 8, 1, 18, 19)) {
             return;
         }
 
@@ -4008,7 +4011,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
             try {
                 if(!tabMode.getValueAt(tbObat.getSelectedRow(),16).toString().equals("")){
                     // pscaribatch=koneksi.prepareStatement("select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                    pscaribatch=BatchObatHelper.cariBatch(aktifkanbatch, false, tabMode.getValueAt(tbObat.getSelectedRow(), 16).toString(), tabMode.getValueAt(tbObat.getSelectedRow(), 1).toString(), kdgudang.getText());
+                    pscaribatch=batchobatSmc.cariBatch(tabMode.getValueAt(tbObat.getSelectedRow(), 1).toString(), tabMode.getValueAt(tbObat.getSelectedRow(), 16).toString(), kdgudang.getText(), Valid.getTglSmc(Tgl), false);
                     try {
                         // pscaribatch.setString(1,tabMode.getValueAt(tbObat.getSelectedRow(),16).toString());
                         // pscaribatch.setString(2,tabMode.getValueAt(tbObat.getSelectedRow(),1).toString());
@@ -4045,7 +4048,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
                             tabMode.setValueAt("", tbObat.getSelectedRow(), 16);
                             tabMode.setValueAt("", tbObat.getSelectedRow(), 17);
                             tabMode.setValueAt("", tbObat.getSelectedRow(), 18);
-                            BatchObatHelper.infoBatchTidakDitemukan(false, noBatch, tabMode.getValueAt(tbObat.getSelectedRow(), 1).toString(), kdgudang.getText());
+                            batchobatSmc.infoBatchTidakDitemukan(tabMode.getValueAt(tbObat.getSelectedRow(), 1).toString(), noBatch, kdgudang.getText());
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);
@@ -4123,7 +4126,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
             try {
                 if(!tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),18).toString().equals("")){
                     // pscaribatch=koneksi.prepareStatement("select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                    pscaribatch=BatchObatHelper.cariBatch(aktifkanbatch, false, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 18).toString(), tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
+                    pscaribatch=batchobatSmc.cariBatch(tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 18).toString(), kdgudang.getText(), Valid.getTglSmc(Tgl), false);
                     try {
                         // pscaribatch.setString(1,tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),18).toString());
                         // pscaribatch.setString(2,tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(),1).toString());
@@ -4160,7 +4163,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 18);
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 19);
                             tbDetailObatRacikan.setValueAt("", tbDetailObatRacikan.getSelectedRow(), 20);
-                            BatchObatHelper.infoBatchTidakDitemukan(false, noBatch, tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), kdgudang.getText());
+                            batchobatSmc.infoBatchTidakDitemukan(tbDetailObatRacikan.getValueAt(tbDetailObatRacikan.getSelectedRow(), 1).toString(), noBatch, kdgudang.getText());
                         }
                     } catch (Exception e) {
                         System.out.println("Notif : "+e);

@@ -1,7 +1,7 @@
 package inventory;
 
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -46,6 +46,8 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
     private riwayatobat Trackobat=new riwayatobat();
     private boolean sukses=true;
     private String aktifkanbatch="no",hppfarmasi="";
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -121,6 +123,8 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
         } catch (Exception e) {
             hppfarmasi="dasar";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -467,7 +471,7 @@ public class DlgPengambilanUTD extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 8, 9)) {
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 8, 9)) {
             return;
         }
 

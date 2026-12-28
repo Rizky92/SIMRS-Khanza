@@ -38,7 +38,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import keuangan.Jurnal;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 
 /**
  *
@@ -58,6 +58,9 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -114,8 +117,8 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
             aktifkanbatch = "no";
         }
 
+        batchobatSmc = new BatchObat();
     }
-
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -349,7 +352,7 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Pengambilan Medis", "UTD/BD", tbKamar.getValueAt(tbKamar.getSelectedRow(), 0).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
+        if (tbKamar.getSelectedRow() > -1 && !batchobatSmc.bolehDibatalkan("Pengambilan Medis", "UTD/BD", tbKamar.getValueAt(tbKamar.getSelectedRow(), 0).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
             return;
         }
 

@@ -40,7 +40,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 
 /**
  *
@@ -57,6 +57,9 @@ public final class DlgStokPasien extends javax.swing.JDialog {
     private String aktifkanbatch="no";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+    
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -163,6 +166,8 @@ public final class DlgStokPasien extends javax.swing.JDialog {
             System.out.println("E : "+e);
             aktifkanbatch = "no";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -476,7 +481,7 @@ public final class DlgStokPasien extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Stok Pasien Ranap", tbKamar.getValueAt(tbKamar.getSelectedRow(), 2).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
+        if (tbKamar.getSelectedRow() > -1 && !batchobatSmc.bolehDibatalkan("Stok Pasien Ranap", tbKamar.getValueAt(tbKamar.getSelectedRow(), 2).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 9).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 10).toString())) {
             return;
         }
 

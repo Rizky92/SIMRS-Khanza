@@ -11,7 +11,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -61,6 +61,9 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
     private boolean sukses=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+    
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -135,6 +138,8 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
             aktifkanbatch = "no";
             DEPOAKTIFOBAT = "";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -1592,7 +1597,7 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
     }
 
     private void hapus() {
-        if (tbKamar.getSelectedRow() > -1 && !BatchObatHelper.bolehDibatalkan(aktifkanbatch, "Mutasi", Keterangan.getText(), kdbarang.getText(), nobatch.getText(), nofaktur.getText())) {
+        if (tbKamar.getSelectedRow() > -1 && !batchobatSmc.bolehDibatalkan("Mutasi", Keterangan.getText(), kdbarang.getText(), nobatch.getText(), nofaktur.getText())) {
             return;
         }
 

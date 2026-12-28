@@ -1,5 +1,5 @@
 package inventory;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -65,6 +65,9 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -147,6 +150,8 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
         Document doc = kit.createDefaultDocument();
         LoadHTML1.setDocument(doc);
         LoadHTML1.setEditable(false);
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1191,7 +1196,7 @@ public class DlgCariPenjualan extends javax.swing.JDialog {
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
-        if (tbDokter.getSelectedRow() > -1 && !BatchObatHelper.dokumenBolehDibatalkan(aktifkanbatch, "Penjualan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailjual", "nota_jual", "no_faktur")) {
+        if (tbDokter.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Penjualan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailjual", "nota_jual", "no_faktur")) {
             return;
         }
 

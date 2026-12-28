@@ -12,7 +12,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -100,6 +100,8 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private Map<String, Object> map;
     private ArrayList<String> arrlist = new ArrayList<>();
     private String cariAturanPakai = "";
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgPenyakit
      * @param parent
@@ -360,6 +362,8 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         if(resepdokter.getResepPerCaraBayar().equals("")){
             resepdokter.SetResepPerCaraBayar();
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -1120,7 +1124,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.resepTidakCampuran(BatchObatHelper.kodeTerisi(tabModeResep, 1, 3), BatchObatHelper.kodeTerisi(tabModeDetailResepRacikan, 13, 1))) {
+        if (!batchobatSmc.resepTidakCampuran(batchobatSmc.kodeTerisi(tabModeResep, 1, 3), batchobatSmc.kodeTerisi(tabModeDetailResepRacikan, 13, 1))) {
             return;
         }
 
@@ -1873,17 +1877,25 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas, kategori_barang.nama as kategori, databarang.kdjns "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
                 }
 
                 try{
-                    psresep.setDouble(1,kenaikan);
-                    psresep.setString(2,bangsal);
+                    int kolom = 1;
+                    psresep.setDouble(kolom++,kenaikan);
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
                     if(resepdokter.getResepPerCaraBayar().equals("Yes")){
-                        psresep.setString(3,KdPj.getText());
+                        psresep.setString(kolom++,KdPj.getText());
                     }
                     rsobat=psresep.executeQuery();
                     ArrayNode arraynode = mapper.createArrayNode();
@@ -1943,16 +1955,24 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,databarang.kapasitas, kategori_barang.nama as kategori, databarang.kdjns "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+joinresepdokter+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? "+carabayarpasien+
                         " order by databarang.nama_brng");
                 }
 
                 try{
-                    psresep.setString(1,bangsal);
+                    int kolom = 1;
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
                     if(resepdokter.getResepPerCaraBayar().equals("Yes")){
-                        psresep.setString(2,KdPj.getText());
+                        psresep.setString(kolom++,KdPj.getText());
                     }
                     rsobat=psresep.executeQuery();
                     ArrayNode arraynode = mapper.createArrayNode();
@@ -2640,7 +2660,9 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         + " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "
                         + " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "
                         + " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "
-                        + " inner join " + BatchObatHelper.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
+                        + " inner join (select stokresep.kode_brng,stokresep.kd_bangsal,sum(stokresep.stok) as stok from gudangbarang stokresep left join satu_sehat_mapping_vaksin on satu_sehat_mapping_vaksin.kode_brng=stokresep.kode_brng "
+        + "where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch='' and stokresep.no_faktur='') or (satu_sehat_mapping_vaksin.kode_brng is not null and exists(select 1 from data_batch where data_batch.no_batch=stokresep.no_batch "
+        + "and data_batch.kode_brng=stokresep.kode_brng and data_batch.no_faktur=stokresep.no_faktur and data_batch.no_batch<>'' and data_batch.no_faktur<>''  and data_batch.tgl_kadaluarsa>=? )) group by stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "
                         + " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "
                         + " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "
                         + " where databarang.status='1' " + qrystokkosong + " and gudangbarang.kd_bangsal=? and "
@@ -2648,9 +2670,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 }
 
                 try {
-                    psresep.setDouble(1, kenaikan);
-                    psresep.setString(2, bangsal);
-                    psresep.setString(3, noResep);
+                    int kolom = 1;
+                    psresep.setDouble(kolom++, kenaikan);
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++, bangsal);
+                    psresep.setString(kolom++, noResep);
 
                     rsobat = psresep.executeQuery();
 
@@ -2729,7 +2755,9 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         + " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "
                         + " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "
                         + " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "
-                        + " inner join " + BatchObatHelper.STOK_RESEP + " on databarang.kode_brng=gudangbarang.kode_brng "
+                        + " inner join (select stokresep.kode_brng,stokresep.kd_bangsal,sum(stokresep.stok) as stok from gudangbarang stokresep left join satu_sehat_mapping_vaksin on satu_sehat_mapping_vaksin.kode_brng=stokresep.kode_brng "
+        + "where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch='' and stokresep.no_faktur='') or (satu_sehat_mapping_vaksin.kode_brng is not null and exists(select 1 from data_batch where data_batch.no_batch=stokresep.no_batch "
+        + "and data_batch.kode_brng=stokresep.kode_brng and data_batch.no_faktur=stokresep.no_faktur and data_batch.no_batch<>'' and data_batch.no_faktur<>''  and data_batch.tgl_kadaluarsa>=? )) group by stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "
                         + " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "
                         + " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "
                         + " where  databarang.status='1' " + qrystokkosong + " and gudangbarang.kd_bangsal=? and "
@@ -2737,8 +2765,12 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 }
 
                 try {
-                    psresep.setString(1, bangsal);
-                    psresep.setString(2, noResep);
+                    int kolom = 1;
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++, bangsal);
+                    psresep.setString(kolom++, noResep);
 
                     rsobat = psresep.executeQuery();
 
@@ -3115,16 +3147,24 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                         " where databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? and "+
                         " resep_dokter.no_resep=? order by databarang.nama_brng");
                 }
                 try{
-                    psresep.setDouble(1,kenaikan);
-                    psresep.setString(2,bangsal);
-                    psresep.setString(3,no_resep);
+                    int kolom = 1;
+                    psresep.setDouble(kolom++,kenaikan);
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
+                    psresep.setString(kolom++,no_resep);
                     rsobat=psresep.executeQuery();
                     if(STOKKOSONGRESEP.equals("no")){
                         while(rsobat.next()){
@@ -3192,15 +3232,23 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori=kategori_barang.kode "+
                         " where  databarang.status='1' "+qrystokkosong+" and gudangbarang.kd_bangsal=? and "+
                         " resep_dokter.no_resep=? order by databarang.nama_brng");
                 }
                 try{
-                    psresep.setString(1,bangsal);
-                    psresep.setString(2,no_resep);
+                    int kolom = 1;
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
+                    psresep.setString(kolom++,no_resep);
                     rsobat=psresep.executeQuery();
                     if(STOKKOSONGRESEP.equals("no")){
                         if(Jeniskelas.getSelectedItem().equals("Karyawan")){
@@ -3925,7 +3973,11 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' and gudangbarang.kd_bangsal=? and "+
@@ -3933,9 +3985,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 }
 
                 try{
-                    psresep.setDouble(1,kenaikan);
-                    psresep.setString(2,bangsal);
-                    psresep.setString(3,no_resep);
+                    int kolom = 1;
+                    psresep.setDouble(kolom++,kenaikan);
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
+                    psresep.setString(kolom++,no_resep);
                     rsobat=psresep.executeQuery();
                     if(STOKKOSONGRESEP.equals("no")){
                         while(rsobat.next()){
@@ -3995,7 +4051,11 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                         " databarang.letak_barang,databarang.utama,industrifarmasi.nama_industri,databarang.h_beli,gudangbarang.stok,resep_dokter.jml, resep_dokter.aturan_pakai, kategori_barang.nama as kategori "+
                         " from databarang inner join jenis on databarang.kdjns=jenis.kdjns "+
                         " inner join industrifarmasi on industrifarmasi.kode_industri=databarang.kode_industri "+
-                        " inner join "+BatchObatHelper.STOK_RESEP+" on databarang.kode_brng=gudangbarang.kode_brng "+
+                        " inner join (select stokresep.kode_brng, stokresep.kd_bangsal, sum(stokresep.stok) as stok from gudangbarang as stokresep left join satu_sehat_mapping_vaksin on " +
+        "satu_sehat_mapping_vaksin.kode_brng = stokresep.kode_brng where (satu_sehat_mapping_vaksin.kode_brng is null and stokresep.no_batch = '' and stokresep.no_faktur = '') or " +
+        "(satu_sehat_mapping_vaksin.kode_brng is not null and exists(select * from data_batch where data_batch.no_batch = stokresep.no_batch and data_batch.kode_brng = stokresep.kode_brng and " +
+        "data_batch.no_faktur = stokresep.no_faktur and data_batch.no_batch != '' and data_batch.no_faktur != '' and data_batch.tgl_kadaluarsa >= ?)) group by " +
+        "stokresep.kode_brng,stokresep.kd_bangsal) as gudangbarang  on databarang.kode_brng=gudangbarang.kode_brng "+
                         " inner join resep_dokter on resep_dokter.kode_brng=databarang.kode_brng "+
                         " inner join kategori_barang on databarang.kode_kategori = kategori_barang.kode "+
                         " where databarang.status='1' and gudangbarang.kd_bangsal=? and "+
@@ -4003,8 +4063,12 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 }
 
                 try{
-                    psresep.setString(1,bangsal);
-                    psresep.setString(2,no_resep);
+                    int kolom = 1;
+                    if (!"yes".equals(aktifkanbatch)) {
+                        psresep.setString(kolom++, Valid.getTglSmc(DTPBeri));
+                    }
+                    psresep.setString(kolom++,bangsal);
+                    psresep.setString(kolom++,no_resep);
                     rsobat=psresep.executeQuery();
                     String hargaobat = "h_beli";
                     switch (Jeniskelas.getSelectedItem().toString()) {

@@ -12,7 +12,7 @@
 
 package inventory;
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -54,6 +54,8 @@ public class DlgDataBatch extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String pengaturanharga=Sequel.cariIsi("select set_harga_obat.setharga from set_harga_obat"),kodejenis="";
+
+    private final BatchObat batchobatSmc;
 
     public DlgDataBatch(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -167,6 +169,8 @@ public class DlgDataBatch extends javax.swing.JDialog {
 
         ChkInput.setSelected(false);
         isForm();
+
+        batchobatSmc = new BatchObat();
     }
 
     /**
@@ -1078,7 +1082,7 @@ public class DlgDataBatch extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         for (i = 0; i < tbDokter.getRowCount(); i++) {
-            if (tbDokter.getValueAt(i, 0).toString().equals("true") && BatchObatHelper.masihAdaStok(Sequel, tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 4).toString())) {
+            if (tbDokter.getValueAt(i, 0).toString().equals("true") && batchobatSmc.masihAdaStok(tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 4).toString())) {
                 JOptionPane.showMessageDialog(null, "Maaf, ada batch yang masih punya stok, sehingga tidak bisa dihapus..!!");
                 return;
             }
@@ -1146,7 +1150,7 @@ public class DlgDataBatch extends javax.swing.JDialog {
             Valid.textKosong(NoBatch, "Kategori");
         } else {
             if (tbDokter.getSelectedRow() > -1 && !(NoBatch.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString()) && Kd.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString()) && NoFaktur.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 4).toString()))
-                && BatchObatHelper.masihAdaStok(Sequel, tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 4).toString())) {
+                && batchobatSmc.masihAdaStok(tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 4).toString())) {
                 JOptionPane.showMessageDialog(null, "Maaf, batch ini masih punya stok. Silahkan ganti no. batch atau no. faktur lewat menu Koreksi No. Batch di stok opname..!!");
                 return;
             }

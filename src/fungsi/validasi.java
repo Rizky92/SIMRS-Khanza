@@ -655,7 +655,7 @@ public final class validasi {
         }
 
         try {
-            return Double.parseDouble(value.toString());
+            return Double.parseDouble(String.valueOf(value));
         } catch (NumberFormatException e) {
             return 0d;
         }

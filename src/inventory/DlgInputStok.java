@@ -11,7 +11,7 @@
  */
 
 package inventory;
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable2;
@@ -69,6 +69,8 @@ public class DlgInputStok extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -163,6 +165,8 @@ public class DlgInputStok extends javax.swing.JDialog {
         }
 
         ppKoreksiBatch.setVisible("yes".equals(aktifkanbatch));
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -1037,7 +1041,7 @@ public class DlgInputStok extends javax.swing.JDialog {
                     try {
                         if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString().equals("")){
                             // psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,data_batch.tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                            psstok=BatchObatHelper.cariBatchOpname(aktifkanbatch, tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString(), kdgudang.getText());
+                            psstok=batchobatSmc.cariBatchOpname(tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString(), kdgudang.getText());
                             try {
                                 // psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),11).toString());
                                 // psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString());
@@ -1102,7 +1106,7 @@ public class DlgInputStok extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 11, 12)) {
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 11, 12)) {
             return;
         }
 
@@ -1131,7 +1135,7 @@ public class DlgInputStok extends javax.swing.JDialog {
                                         Trackobat.catatRiwayat(tbDokter.getValueAt(i,1).toString(),Valid.SetAngka(tbDokter.getValueAt(i,0).toString()),0,"Opname",akses.getkode(),kdgudang.getText(),"Simpan",tbDokter.getValueAt(i,11).toString(),tbDokter.getValueAt(i,12).toString(),catatan.getText());
                                         Sequel.menyimpan("gudangbarang","'"+tbDokter.getValueAt(i,1).toString()+"','"+kdgudang.getText()+"','"+tbDokter.getValueAt(i,0).toString()+"','"+tbDokter.getValueAt(i,11).toString()+"','"+tbDokter.getValueAt(i,12).toString()+"'",
                                                          "stok='"+tbDokter.getValueAt(i,0).toString()+"'","kode_brng='"+tbDokter.getValueAt(i,1).toString()+"' and kd_bangsal='"+kdgudang.getText()+"' and no_batch='"+tbDokter.getValueAt(i,11).toString()+"' and no_faktur='"+tbDokter.getValueAt(i,12).toString()+"'");
-                                        BatchObatHelper.sesuaikanSisa(Sequel, tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 11).toString(), tbDokter.getValueAt(i, 12).toString());
+                                        batchobatSmc.sesuaikanSisa(tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 11).toString(), tbDokter.getValueAt(i, 12).toString());
                                     }else{
                                         Trackobat.catatRiwayat(tbDokter.getValueAt(i,1).toString(),Valid.SetAngka(tbDokter.getValueAt(i,0).toString()),0,"Opname",akses.getkode(),kdgudang.getText(),"Simpan","","",catatan.getText());
                                         Sequel.menyimpan("gudangbarang","'"+tbDokter.getValueAt(i,1).toString()+"','"+kdgudang.getText()+"','"+tbDokter.getValueAt(i,0).toString()+"','',''",
@@ -2210,7 +2214,7 @@ public class DlgInputStok extends javax.swing.JDialog {
         final String batchBaru = KoreksiBatchBaru.getText().trim(), fakturBaru = KoreksiFakturBaru.getText().trim();
         final double jumlah = Valid.SetAngka(KoreksiJumlah.getText().trim().replace(",", "."));
         cekBatchTujuanSmc();
-        final boolean terdaftar = BatchObatHelper.terdaftar(Sequel, KoreksiKode.getText(), batchBaru, fakturBaru);
+        final boolean terdaftar = batchobatSmc.terdaftar(KoreksiKode.getText(), batchBaru, fakturBaru);
         if (batchBaru.isEmpty() || batchBaru.length() > 20) {
             Valid.textKosong(KoreksiBatchBaru, "Batch Benar (maksimal 20 karakter)");
         } else if (fakturBaru.isEmpty()) {
@@ -2263,7 +2267,7 @@ public class DlgInputStok extends javax.swing.JDialog {
 
         final int baris = tbDokter.convertRowIndexToModel(tbDokter.getSelectedRow());
         final String kode = tabMode.getValueAt(baris, 1).toString(), batch = String.valueOf(tabMode.getValueAt(baris, 11)).trim(), faktur = String.valueOf(tabMode.getValueAt(baris, 12)).trim();
-        if (!BatchObatHelper.terdaftar(Sequel, kode, batch, faktur)) {
+        if (!batchobatSmc.terdaftar(kode, batch, faktur)) {
             JOptionPane.showMessageDialog(null, "Maaf, silahkan isi dulu no. batch yang salah di baris barang tersebut..!!");
             return;
         }
@@ -2328,8 +2332,8 @@ public class DlgInputStok extends javax.swing.JDialog {
                     && Sequel.executeRawSmc("insert into gudangbarang (kode_brng,kd_bangsal,stok,no_batch,no_faktur) values (?,?,?,?,?) on duplicate key update stok=stok+values(stok)", kode, kdgudang.getText(), qty, batchBaru, fakturBaru);
             }
             if (berhasil) {
-                BatchObatHelper.sesuaikanSisa(Sequel, kode, batchLama, fakturLama);
-                BatchObatHelper.sesuaikanSisa(Sequel, kode, batchBaru, fakturBaru);
+                batchobatSmc.sesuaikanSisa(kode, batchLama, fakturLama);
+                batchobatSmc.sesuaikanSisa(kode, batchBaru, fakturBaru);
                 Sequel.Commit();
             } else {
                 Sequel.RollBack();

@@ -1,7 +1,7 @@
 package inventory;
 
 
-import smc.inventory.obat.BatchObatHelper;
+import smc.inventory.obat.BatchObat;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable2;
@@ -57,6 +57,8 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode response;
     private FileReader myObj;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -140,6 +142,8 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
         } catch (Exception e) {
             hppfarmasi="dasar";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -526,7 +530,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if (!BatchObatHelper.bolehDiproses(aktifkanbatch, tabMode, 0, 3, 8, 9)) {
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 3, 8, 9)) {
             return;
         }
 
@@ -810,7 +814,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
                     try {
                         if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),8).toString().equals("")){
                             // psstok=koneksi.prepareStatement("select data_batch.no_faktur,data_batch."+hppfarmasi+" as dasar,ifnull(data_batch.tgl_kadaluarsa,'0000-00-00') as tgl_kadaluarsa from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
-                            psstok=BatchObatHelper.cariBatch(aktifkanbatch, true, tbDokter.getValueAt(tbDokter.getSelectedRow(),8).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(), kddari.getText());
+                            psstok=batchobatSmc.cariBatch(tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 8).toString(), kddari.getText(), Valid.getTglSmc(Tanggal), false);
                             try {
                                 // psstok.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),8).toString());
                                 // psstok.setString(2,tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString());
@@ -825,7 +829,7 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
                                     tbDokter.setValueAt("", tbDokter.getSelectedRow(), 8);
                                     tbDokter.setValueAt("", tbDokter.getSelectedRow(), 9);
                                     tbDokter.setValueAt("", tbDokter.getSelectedRow(), 10);
-                                    BatchObatHelper.infoBatchTidakDitemukan(true, noBatch, tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(), kddari.getText());
+                                    batchobatSmc.infoBatchTidakDitemukan(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(), noBatch, kddari.getText());
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
@@ -1347,10 +1351,11 @@ public class DlgMutasiBarang extends javax.swing.JDialog {
                                 "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and gudangbarang.kode_brng=? and "+
                                 // "gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>''"+
                                 // "order by data_batch.tgl_kadaluarsa desc limit 1");
-                                "gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>'' "+BatchObatHelper.BELUM_KADALUARSA+BatchObatHelper.URUTAN_BATCH+"limit 1");
+                                "gudangbarang.no_batch<>'' and gudangbarang.no_faktur<>''  and data_batch.tgl_kadaluarsa>=?  order by data_batch.tgl_kadaluarsa,gudangbarang.stok desc limit 1");
                         try {
                             psstok.setString(1,kddari.getText());
                             psstok.setString(2,rs.getString("kode_brng"));
+                            psstok.setString(3,Valid.getTglSmc(Tanggal));
                             rsstok=psstok.executeQuery();
                             if(rsstok.next()){
                                 tabMode.addRow(new Object[]{
