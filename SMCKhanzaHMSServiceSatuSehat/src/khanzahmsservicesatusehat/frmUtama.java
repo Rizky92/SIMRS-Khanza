@@ -21,6 +21,8 @@ import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.Timer;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -2764,7 +2766,9 @@ public class frmUtama extends javax.swing.JFrame {
                    "satu_sehat_mapping_vaksin.route_display,satu_sehat_mapping_vaksin.dose_quantity_code,satu_sehat_mapping_vaksin.dose_quantity_system,"+
                    "satu_sehat_mapping_vaksin.dose_quantity_unit,detail_pemberian_obat.no_batch,detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam,"+
                    "detail_pemberian_obat.jml,aturan_pakai.aturan,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,poliklinik.nm_poli,pegawai.no_ktp as ktppraktisi,"+
-                   "ifnull(satu_sehat_immunization.id_immunization,'') as id_immunization,detail_pemberian_obat.no_faktur from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                   "ifnull(satu_sehat_immunization.id_immunization,'') as id_immunization,detail_pemberian_obat.no_faktur,ifnull(nullif(detail_pemberian_obat.tgl_kadaluarsa,'0000-00-00'),ifnull(nullif(data_batch.tgl_kadaluarsa,'0000-00-00'),'')) as tgl_kadaluarsa,"+
+                   "ifnull((select group_concat(json_object('system',satu_sehat_mapping_vaksin_coding_smc.system,'code',satu_sehat_mapping_vaksin_coding_smc.code,'display',satu_sehat_mapping_vaksin_coding_smc.display) order by satu_sehat_mapping_vaksin_coding_smc.system desc,satu_sehat_mapping_vaksin_coding_smc.code separator ',') from satu_sehat_mapping_vaksin_coding_smc where satu_sehat_mapping_vaksin_coding_smc.kode_brng=satu_sehat_mapping_vaksin.kode_brng),'') as vaksin_coding,ifnull(satu_sehat_mapping_vaksin_smc.dose_quantity_value,'') as dose_quantity_value "+
+                   "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat "+
                    "inner join satu_sehat_mapping_vaksin on satu_sehat_mapping_vaksin.kode_brng=detail_pemberian_obat.kode_brng "+
@@ -2777,13 +2781,24 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_immunization on satu_sehat_immunization.no_rawat=detail_pemberian_obat.no_rawat and satu_sehat_immunization.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and "+
                    "satu_sehat_immunization.jam=detail_pemberian_obat.jam and satu_sehat_immunization.kode_brng=detail_pemberian_obat.kode_brng and "+
                    "satu_sehat_immunization.no_batch=detail_pemberian_obat.no_batch and satu_sehat_immunization.no_faktur=detail_pemberian_obat.no_faktur "+
+                   "left join data_batch on data_batch.no_batch=detail_pemberian_obat.no_batch and data_batch.kode_brng=detail_pemberian_obat.kode_brng and data_batch.no_faktur=detail_pemberian_obat.no_faktur "+
+                   "left join satu_sehat_mapping_vaksin_smc on satu_sehat_mapping_vaksin_smc.kode_brng=satu_sehat_mapping_vaksin.kode_brng "+
                    "where detail_pemberian_obat.no_batch<>'' and reg_periksa.tgl_registrasi between ? and ?");
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
                 rs=ps.executeQuery();
                 while(rs.next()){
-                    if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&rs.getString("id_immunization").equals("")){
+                    if(rs.getString("id_immunization").equals("")&&rs.getString("tgl_kadaluarsa").equals("")){
+                        TeksArea.append("Imunisasi "+rs.getString("no_rawat")+" "+rs.getString("kode_brng")+" dilewati : tgl. kadaluarsa batch kosong\n");
+                    }
+                    if(rs.getString("id_immunization").equals("")&&nomorDosisSmc(rs.getString("aturan")).equals("")){
+                        TeksArea.append("Imunisasi "+rs.getString("no_rawat")+" "+rs.getString("kode_brng")+" dilewati : aturan pakai bukan nomor dosis\n");
+                    }
+                    if(rs.getString("id_immunization").equals("")&&(rs.getString("vaksin_coding").equals("")||rs.getString("dose_quantity_value").equals(""))){
+                        TeksArea.append("Imunisasi "+rs.getString("no_rawat")+" "+rs.getString("kode_brng")+" dilewati : jenis imunisasi & dose value belum diisi di mapping vaksin\n");
+                    }
+                    if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&rs.getString("id_immunization").equals("")&&(!rs.getString("vaksin_coding").equals(""))&&(!rs.getString("dose_quantity_value").equals(""))&&(!rs.getString("tgl_kadaluarsa").equals(""))&&(!nomorDosisSmc(rs.getString("aturan")).equals(""))){
                         try {
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktppraktisi"));
@@ -2800,7 +2815,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                         "\"system\": \""+rs.getString("vaksin_system")+"\"," +
                                                         "\"code\": \""+rs.getString("vaksin_code")+"\"," +
                                                         "\"display\": \""+rs.getString("vaksin_display")+"\"" +
-                                                    "}" +
+                                                    "}," +
+                                                    rs.getString("vaksin_coding") +
                                                 "]" +
                                             "}," +
                                             "\"patient\": {" +
@@ -2810,7 +2826,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "\"reference\": \"Encounter/"+rs.getString("id_encounter")+"\"" +
                                             "}," +
                                             "\"occurrenceDateTime\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00"+"\"," +
-                                            "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+rs.getString("no_batch")+"' and data_batch.kode_brng='"+rs.getString("kode_brng")+"' and data_batch.no_faktur='"+rs.getString("no_faktur")+"'")+"\"," +
+                                            // "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+rs.getString("no_batch")+"' and data_batch.kode_brng='"+rs.getString("kode_brng")+"' and data_batch.no_faktur='"+rs.getString("no_faktur")+"'")+"\"," +
+                                            "\"expirationDate\": \""+rs.getString("tgl_kadaluarsa")+"\"," +
                                             "\"recorded\": \""+rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00"+"\"," +
                                             "\"primarySource\": true," +
                                             "\"location\": {" +
@@ -2828,7 +2845,8 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "]" +
                                             "}," +
                                             "\"doseQuantity\": {" +
-                                                "\"value\": "+rs.getString("jml")+"," +
+                                                // "\"value\": "+rs.getString("jml")+"," +
+                                                "\"value\": "+rs.getString("dose_quantity_value")+"," +
                                                 "\"unit\": \""+rs.getString("dose_quantity_unit")+"\"," +
                                                 "\"system\": \""+rs.getString("dose_quantity_system")+"\"," +
                                                 "\"code\": \""+rs.getString("dose_quantity_code")+"\"" +
@@ -2849,6 +2867,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "}" +
                                                 "}" +
                                             "],"+
+                                            /*
                                             "\"reasonCode\": [" +
                                                 "{" +
                                                     "\"coding\": [" +
@@ -2860,9 +2879,11 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "]" +
                                                 "}" +
                                             "]," +
+                                            */
                                             "\"protocolApplied\" : ["+
                                                 "{"+
-                                                    "\"doseNumberPositiveInt\" : "+rs.getString("aturan").replaceAll("[^0-9.]", "")+
+                                                    // "\"doseNumberPositiveInt\" : "+rs.getString("aturan").replaceAll("[^0-9.]", "")+
+                                                    "\"doseNumberPositiveInt\" : "+nomorDosisSmc(rs.getString("aturan"))+
                                                 "}"+
                                             "]"+
                                         "}";
@@ -2897,6 +2918,7 @@ public class frmUtama extends javax.swing.JFrame {
                 }
             }
 
+            /*
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,pasien.no_ktp,satu_sehat_encounter.id_encounter,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
                    "satu_sehat_mapping_vaksin.kode_brng,satu_sehat_mapping_vaksin.vaksin_display,satu_sehat_mapping_vaksin.route_code,satu_sehat_mapping_vaksin.route_system,"+
@@ -3035,9 +3057,22 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
+            */
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+    }
+
+    private String nomorDosisSmc(String aturan) {
+        String nomor = "";
+        Matcher matcher = Pattern.compile("\\d+(?:[.,]\\d+)?").matcher(null == aturan ? "" : aturan);
+        while (matcher.find()) {
+            if (!nomor.isEmpty()) {
+                return "";
+            }
+            nomor = matcher.group();
+        }
+        return nomor.matches("0*[1-9]\\d?") ? String.valueOf(Integer.parseInt(nomor)) : "";
     }
 
     public void prosedur(){

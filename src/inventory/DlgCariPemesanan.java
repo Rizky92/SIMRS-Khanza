@@ -10,6 +10,7 @@
   dak pernah rela karya kami dibajak tanpa ijin.
  */
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -63,6 +64,8 @@ public class DlgCariPemesanan extends javax.swing.JDialog {
     private int i=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -149,6 +152,8 @@ public class DlgCariPemesanan extends javax.swing.JDialog {
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
         LoadHTML2.setDocument(doc);
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1237,6 +1242,10 @@ public class DlgCariPemesanan extends javax.swing.JDialog {
     }//GEN-LAST:event_nmjenisKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Penerimaan", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpesan", "no_faktur", "no_faktur")) {
+            return;
+        }
+
         if(tbDokter.getSelectedRow()!= -1){
             if(!tbDokter.getValueAt(tbDokter.getSelectedRow(),10).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Faktur");

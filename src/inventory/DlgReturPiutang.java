@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -46,6 +47,8 @@ public class DlgReturPiutang extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -133,6 +136,8 @@ public class DlgReturPiutang extends javax.swing.JDialog {
             @Override
             public void changedUpdate(DocumentEvent e) {isHitung();}
         });
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -829,6 +834,10 @@ public class DlgReturPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_TglReturKeyPressed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.bolehDiproses(tabMode, 5, 1)) {
+            return;
+        }
+
         if(NoRetur.getText().trim().equals("")){
             Valid.textKosong(NoRetur,"No.Retur");
         }else if(Nmptg.getText().trim().equals("")){

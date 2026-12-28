@@ -39,6 +39,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import smc.inventory.obat.BatchObat;
 
 /**
  *
@@ -55,6 +56,8 @@ public final class DlgReturObatPasien extends javax.swing.JDialog {
     private String aktifkanbatch="no";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgPenyakit
      * @param parent
@@ -107,6 +110,8 @@ public final class DlgReturObatPasien extends javax.swing.JDialog {
             System.out.println("E : "+e);
             aktifkanbatch = "no";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -330,6 +335,10 @@ public final class DlgReturObatPasien extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbKamar.getSelectedRow() > -1 && !batchobatSmc.bolehDibatalkan("Retur Pasien", tbKamar.getValueAt(tbKamar.getSelectedRow(), 1).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 5).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 8).toString())) {
+            return;
+        }
+
         if(tbKamar.getRowCount()==0){
              JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
              TCari.requestFocus();

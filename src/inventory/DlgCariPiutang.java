@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -57,6 +58,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -117,6 +120,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
         kdbar.setDocument(new batasInput((byte)15).getKata(kdbar));
         kdjenis.setDocument(new batasInput((byte)3).getKata(kdjenis));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1031,6 +1036,10 @@ public class DlgCariPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Piutang", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detailpiutang", "nota_piutang", "no_faktur")) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

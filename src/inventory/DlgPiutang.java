@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -54,6 +55,8 @@ public class DlgPiutang extends javax.swing.JDialog {
     private boolean sukses=true, piutangBPJS = true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -226,6 +229,8 @@ public class DlgPiutang extends javax.swing.JDialog {
             System.out.println("E : "+e);
             DEPOAKTIFOBAT = "";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1377,6 +1382,10 @@ public class DlgPiutang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnBrgActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 4, 0, 9, 10)) {
+            return;
+        }
+
         isSisaPiutang();
         if(NoNota.getText().trim().equals("")){
             Valid.textKosong(NoNota,"No.Nota");
@@ -2062,13 +2071,17 @@ public class DlgPiutang extends javax.swing.JDialog {
     private void cariBatch() {
         try {
             if((!NoBatch.getText().equals(""))&&NoFaktur.getText().equals("")){
-                ps=koneksi.prepareStatement(
-                        "select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                // ps=koneksi.prepareStatement(
+                //         "select * from data_batch where data_batch.no_batch=? and data_batch.kode_brng=? and data_batch.sisa>0 order by data_batch.tgl_kadaluarsa limit 1");
+                ps=batchobatSmc.cariBatch(kdbar.getText(), NoBatch.getText(), kdgudang.getText(), Valid.getTglSmc(TglJual), false);
                 try {
-                    ps.setString(1,NoBatch.getText());
-                    ps.setString(2,kdbar.getText());
+                    // ps.setString(1,NoBatch.getText());
+                    // ps.setString(2,kdbar.getText());
                     rs=ps.executeQuery();
                     if(rs.next()){
+                        if ("yes".equals(aktifkanbatch)) {
+                            NoFaktur.setText(rs.getString("no_faktur"));
+                        }
                         if(Jenisjual.getSelectedItem().equals("Karyawan")){
                             HrgJual.setText(rs.getString("karyawan"));
                         }else if(Jenisjual.getSelectedItem().equals("Jual Bebas")){
@@ -2100,6 +2113,10 @@ public class DlgPiutang extends javax.swing.JDialog {
                         }else{
                             Stok.setText(Double.toString(Sequel.cariIsiAngka("select gudangbarang.stok from gudangbarang where gudangbarang.kd_bangsal='"+kdgudang.getText()+"' and gudangbarang.kode_brng='"+kdbar.getText()+"' and gudangbarang.no_batch='' and gudangbarang.no_faktur=''")));
                         }
+                    } else if ("yes".equals(aktifkanbatch)) {
+                        final String noBatch = NoBatch.getText();
+                        NoBatch.setText("");
+                        batchobatSmc.infoBatchTidakDitemukan(kdbar.getText(), noBatch, kdgudang.getText());
                     }
                 } catch (Exception e) {
                     System.out.println("Notif : "+e);

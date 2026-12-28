@@ -2765,6 +2765,25 @@ ALTER TABLE `satu_sehat_mapping_radiologi` MODIFY COLUMN IF EXISTS `sampel_displ
 
 ALTER TABLE `satu_sehat_mapping_obat` MODIFY COLUMN IF EXISTS `obat_display` varchar(500) NULL DEFAULT NULL AFTER `obat_system`;
 
+ALTER TABLE `satu_sehat_mapping_vaksin` MODIFY COLUMN IF EXISTS `vaksin_display` varchar(500) NULL DEFAULT NULL AFTER `vaksin_system`;
+
+CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_vaksin_coding_smc`  (
+  `kode_brng` varchar(15) NOT NULL,
+  `system` varchar(100) NOT NULL,
+  `code` varchar(15) NOT NULL,
+  `display` varchar(100) NOT NULL,
+  PRIMARY KEY (`kode_brng`, `system`, `code`) USING BTREE,
+  CONSTRAINT `satu_sehat_mapping_vaksin_coding_smc_ibfk_1` FOREIGN KEY (`kode_brng`) REFERENCES `satu_sehat_mapping_vaksin` (`kode_brng`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
+CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_vaksin_smc`  (
+  `kode_brng` varchar(15) NOT NULL,
+  `jenis_imunisasi` varchar(50) NOT NULL,
+  `dose_quantity_value` double NOT NULL,
+  PRIMARY KEY (`kode_brng`) USING BTREE,
+  CONSTRAINT `satu_sehat_mapping_vaksin_smc_ibfk_1` FOREIGN KEY (`kode_brng`) REFERENCES `satu_sehat_mapping_vaksin` (`kode_brng`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
 CREATE TABLE IF NOT EXISTS `satu_sehat_nutritionorder_smc`  (
   `no_rawat` varchar(17) NOT NULL,
   `tanggal` date NOT NULL,

@@ -12,6 +12,7 @@
 
 package inventory;
 
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.akunobatralan;
@@ -82,6 +83,8 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     private boolean sukses=true,hapusdata=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgPemberianObat
      * @param parent
@@ -165,10 +168,11 @@ public class DlgPemberianObat extends javax.swing.JDialog {
             aktifkanparsial="no";
             aktifkanbatch = "no";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
     //private DlgCariObatPenyakit dlgobtpny=new DlgCariObatPenyakit(null,false);
-
 
     /** This method is called from within the constructor to
      * initialize the form.
@@ -810,6 +814,10 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     }//GEN-LAST:event_btnObat1ActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if (tbPemberianObat.getSelectedRow() > -1 && !batchobatSmc.bolehDibatalkan("Pemberian Obat", tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 2).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 5).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 14).toString(), tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(), 15).toString())) {
+            return;
+        }
+
         if(tbPemberianObat.getSelectedRow()!= -1){
             int[] selected = tbPemberianObat.getSelectedRows();
             if (selected.length > 1) {

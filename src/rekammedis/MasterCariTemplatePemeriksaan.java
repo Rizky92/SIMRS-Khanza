@@ -19,6 +19,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import smc.inventory.obat.BatchObat;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -57,6 +58,9 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+    
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -490,6 +494,8 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
         tbTindakan.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1069,6 +1075,10 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
     }//GEN-LAST:event_tbDokterMouseClicked
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.resepTidakCampuran(batchobatSmc.kodeTerisi(tabModeObatUmum, 0, 1), batchobatSmc.kodeTerisi(tabModeDetailObatRacikan, 10, 1))) {
+            return;
+        }
+
         if(Asesmen.getText().trim().equals("")){
             Valid.textKosong(Asesmen,"Asesmen");
         }else{

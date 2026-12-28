@@ -21,9 +21,13 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
@@ -80,7 +84,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                 "ID Encounter","Vaksin Code","Vaksin System","Kode Vaksin","Vaksin Display","Route Code","Route System",
                 "Route Display","Dose Code","Dose System","Dose Unit","No.Batch","Tanggal & Jam Beri","Jml/Kps","Dosis/No",
                 "ID Lokasi Satu Sehat","Nama Unit/Poli","Dokter Penanggung Jawab","No.KTP Praktisi","ID Imunisasi Satu Sehat",
-                "No.Faktur"
+                "No.Faktur","Tgl.Kadaluarsa","Keterangan","Kode Grup & CVX","Dose Value"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -95,7 +99,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
                  java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
-                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class
+                 java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,java.lang.String.class,
+                 java.lang.String.class,java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -108,7 +113,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 29; i++) {
+        for (i = 0; i < 33; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -169,6 +174,15 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             }else if(i==28){
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
+            }else if(i==29){
+                column.setPreferredWidth(90);
+            }else if(i==30){
+                column.setPreferredWidth(260);
+            }else if(i==31){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            }else if(i==32){
+                column.setPreferredWidth(66);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -686,7 +700,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     break;
                 }
                 pengirim.incrementIfSelected(tbObat,i);
-                if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,8).toString().equals(""))&&tbObat.getValueAt(i,27).toString().equals("")){
+                if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,8).toString().equals(""))&&tbObat.getValueAt(i,27).toString().equals("")&&tbObat.getValueAt(i,30).toString().equals("")){
                     try {
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,26).toString());
@@ -711,7 +725,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                     "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
-                                                "}" +
+                                                "}," +
+                                                tbObat.getValueAt(i,31).toString() +
                                             "]" +
                                         "}," +
                                         "\"patient\": {" +
@@ -721,7 +736,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
                                         "\"occurrenceDateTime\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                        "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+tbObat.getValueAt(i,19).toString()+"' and data_batch.kode_brng='"+tbObat.getValueAt(i,11).toString()+"' and data_batch.no_faktur='"+tbObat.getValueAt(i,28).toString()+"'")+"\"," +
+                                        // "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+tbObat.getValueAt(i,19).toString()+"' and data_batch.kode_brng='"+tbObat.getValueAt(i,11).toString()+"' and data_batch.no_faktur='"+tbObat.getValueAt(i,28).toString()+"'")+"\"," +
+                                        "\"expirationDate\": \""+tbObat.getValueAt(i,29).toString()+"\"," +
                                         "\"recorded\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                         "\"primarySource\": true," +
                                         "\"location\": {" +
@@ -739,7 +755,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "]" +
                                         "}," +
                                         "\"doseQuantity\": {" +
-                                            "\"value\": "+tbObat.getValueAt(i,21).toString()+"," +
+                                            // "\"value\": "+tbObat.getValueAt(i,21).toString()+"," +
+                                            "\"value\": "+tbObat.getValueAt(i,32).toString()+"," +
                                             "\"unit\": \""+tbObat.getValueAt(i,18).toString()+"\"," +
                                             "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
                                             "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"" +
@@ -760,6 +777,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "}" +
                                             "}" +
                                         "],"+
+                                        /*
                                         "\"reasonCode\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -771,9 +789,11 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        */
                                         "\"protocolApplied\" : ["+
                                             "{"+
-                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                // "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                "\"doseNumberPositiveInt\" : "+nomorDosisSmc(tbObat.getValueAt(i,22).toString())+
                                             "}"+
                                         "]"+
                                     "}";
@@ -826,7 +846,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     break;
                 }
                 pengirim.incrementIfSelected(tbObat,i);
-                if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,8).toString().equals(""))&&(!tbObat.getValueAt(i,27).toString().equals(""))){
+                if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,8).toString().equals(""))&&(!tbObat.getValueAt(i,27).toString().equals(""))&&tbObat.getValueAt(i,30).toString().equals("")){
                     try {
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,26).toString());
@@ -852,7 +872,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                     "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
-                                                "}" +
+                                                "}," +
+                                                tbObat.getValueAt(i,31).toString() +
                                             "]" +
                                         "}," +
                                         "\"patient\": {" +
@@ -862,7 +883,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
                                         "\"occurrenceDateTime\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                        "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+tbObat.getValueAt(i,19).toString()+"' and data_batch.kode_brng='"+tbObat.getValueAt(i,11).toString()+"' and data_batch.no_faktur='"+tbObat.getValueAt(i,28).toString()+"'")+"\"," +
+                                        // "\"expirationDate\": \""+Sequel.cariIsi("SELECT data_batch.tgl_kadaluarsa FROM data_batch WHERE data_batch.no_batch='"+tbObat.getValueAt(i,19).toString()+"' and data_batch.kode_brng='"+tbObat.getValueAt(i,11).toString()+"' and data_batch.no_faktur='"+tbObat.getValueAt(i,28).toString()+"'")+"\"," +
+                                        "\"expirationDate\": \""+tbObat.getValueAt(i,29).toString()+"\"," +
                                         "\"recorded\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
                                         "\"primarySource\": true," +
                                         "\"location\": {" +
@@ -880,7 +902,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                             "]" +
                                         "}," +
                                         "\"doseQuantity\": {" +
-                                            "\"value\": "+tbObat.getValueAt(i,21).toString()+"," +
+                                            // "\"value\": "+tbObat.getValueAt(i,21).toString()+"," +
+                                            "\"value\": "+tbObat.getValueAt(i,32).toString()+"," +
                                             "\"unit\": \""+tbObat.getValueAt(i,18).toString()+"\"," +
                                             "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
                                             "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"" +
@@ -901,6 +924,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "}" +
                                             "}" +
                                         "],"+
+                                        /*
                                         "\"reasonCode\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -912,9 +936,11 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        */
                                         "\"protocolApplied\" : ["+
                                             "{"+
-                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                // "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                "\"doseNumberPositiveInt\" : "+nomorDosisSmc(tbObat.getValueAt(i,22).toString())+
                                             "}"+
                                         "]"+
                                     "}";
@@ -978,7 +1004,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
 
     private void ppPilihBelumDikirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPilihBelumDikirimActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
-            if (tbObat.getValueAt(i, 27).toString().isBlank()) {
+            if (tbObat.getValueAt(i, 27).toString().isBlank() && tbObat.getValueAt(i, 30).toString().isBlank()) {
                 tbObat.setValueAt(true,i,0);
             }
         }
@@ -1038,7 +1064,9 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                    "satu_sehat_mapping_vaksin.route_display,satu_sehat_mapping_vaksin.dose_quantity_code,satu_sehat_mapping_vaksin.dose_quantity_system,"+
                    "satu_sehat_mapping_vaksin.dose_quantity_unit,detail_pemberian_obat.no_batch,detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam,"+
                    "detail_pemberian_obat.jml,aturan_pakai.aturan,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,poliklinik.nm_poli,pegawai.nama,pegawai.no_ktp as ktppraktisi,"+
-                   "ifnull(satu_sehat_immunization.id_immunization,'') as id_immunization,detail_pemberian_obat.no_faktur from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                   "ifnull(satu_sehat_immunization.id_immunization,'') as id_immunization,detail_pemberian_obat.no_faktur,ifnull(nullif(detail_pemberian_obat.tgl_kadaluarsa,'0000-00-00'),ifnull(nullif(data_batch.tgl_kadaluarsa,'0000-00-00'),'')) as tgl_kadaluarsa,"+
+                   "ifnull((select group_concat(json_object('system',satu_sehat_mapping_vaksin_coding_smc.system,'code',satu_sehat_mapping_vaksin_coding_smc.code,'display',satu_sehat_mapping_vaksin_coding_smc.display) order by satu_sehat_mapping_vaksin_coding_smc.system desc,satu_sehat_mapping_vaksin_coding_smc.code separator ',') from satu_sehat_mapping_vaksin_coding_smc where satu_sehat_mapping_vaksin_coding_smc.kode_brng=satu_sehat_mapping_vaksin.kode_brng),'') as vaksin_coding,ifnull(satu_sehat_mapping_vaksin_smc.dose_quantity_value,'') as dose_quantity_value "+
+                   "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat "+
                    "inner join satu_sehat_mapping_vaksin on satu_sehat_mapping_vaksin.kode_brng=detail_pemberian_obat.kode_brng "+
@@ -1050,6 +1078,8 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                    "left join satu_sehat_immunization on satu_sehat_immunization.no_rawat=detail_pemberian_obat.no_rawat and satu_sehat_immunization.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and "+
                    "satu_sehat_immunization.jam=detail_pemberian_obat.jam and satu_sehat_immunization.kode_brng=detail_pemberian_obat.kode_brng and "+
                    "satu_sehat_immunization.no_batch=detail_pemberian_obat.no_batch and satu_sehat_immunization.no_faktur=detail_pemberian_obat.no_faktur "+
+                   "left join data_batch on data_batch.no_batch=detail_pemberian_obat.no_batch and data_batch.kode_brng=detail_pemberian_obat.kode_brng and data_batch.no_faktur=detail_pemberian_obat.no_faktur "+
+                   "left join satu_sehat_mapping_vaksin_smc on satu_sehat_mapping_vaksin_smc.kode_brng=satu_sehat_mapping_vaksin.kode_brng "+
                    "where detail_pemberian_obat.no_batch<>'' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or satu_sehat_mapping_vaksin.kode_brng like ? or satu_sehat_mapping_vaksin.vaksin_display like ? or "+
@@ -1075,7 +1105,9 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                         rs.getString("kode_brng"),rs.getString("vaksin_display"),rs.getString("route_code"),rs.getString("route_system"),rs.getString("route_display"),rs.getString("dose_quantity_code"),
                         rs.getString("dose_quantity_system"),rs.getString("dose_quantity_unit"),rs.getString("no_batch"),rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00",
                         rs.getString("jml"),rs.getString("aturan"),rs.getString("id_lokasi_satusehat"),rs.getString("nm_poli"),rs.getString("nama"),rs.getString("ktppraktisi"),
-                        rs.getString("id_immunization"),rs.getString("no_faktur")
+                        rs.getString("id_immunization"),rs.getString("no_faktur"),rs.getString("tgl_kadaluarsa"),
+                        keteranganSmc(rs.getString("tgl_kadaluarsa"),rs.getString("aturan"),rs.getString("vaksin_coding"),rs.getString("dose_quantity_value")),
+                        rs.getString("vaksin_coding"),rs.getString("dose_quantity_value")
                     });
                 }
             } catch (Exception e) {
@@ -1089,6 +1121,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                 }
             }
 
+            /*
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "reg_periksa.stts,reg_periksa.status_lanjut,satu_sehat_encounter.id_encounter,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
@@ -1146,10 +1179,37 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     ps.close();
                 }
             }
+            */
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
+    }
+
+    private String nomorDosisSmc(String aturan) {
+        String nomor = "";
+        Matcher matcher = Pattern.compile("\\d+(?:[.,]\\d+)?").matcher(null == aturan ? "" : aturan);
+        while (matcher.find()) {
+            if (!nomor.isEmpty()) {
+                return "";
+            }
+            nomor = matcher.group();
+        }
+        return nomor.matches("0*[1-9]\\d?") ? String.valueOf(Integer.parseInt(nomor)) : "";
+    }
+
+    private String keteranganSmc(String kadaluarsa, String aturan, String coding, String dosis) {
+        List<String> keterangan = new ArrayList<>();
+        if (kadaluarsa.isBlank()) {
+            keterangan.add("Tgl. kadaluarsa batch kosong");
+        }
+        if (nomorDosisSmc(aturan).isBlank()) {
+            keterangan.add("Aturan pakai bukan nomor dosis");
+        }
+        if (coding.isBlank() || dosis.isBlank()) {
+            keterangan.add("Jenis imunisasi & dose value belum diisi di mapping vaksin");
+        }
+        return String.join(", ", keterangan);
     }
 
     public void isCek(){

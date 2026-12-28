@@ -12,6 +12,7 @@
 
 package inventory;
 
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -53,6 +54,8 @@ public class DlgDataBatch extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String pengaturanharga=Sequel.cariIsi("select set_harga_obat.setharga from set_harga_obat"),kodejenis="";
+
+    private final BatchObat batchobatSmc;
 
     public DlgDataBatch(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -166,6 +169,8 @@ public class DlgDataBatch extends javax.swing.JDialog {
 
         ChkInput.setSelected(false);
         isForm();
+
+        batchobatSmc = new BatchObat();
     }
 
     /**
@@ -1077,10 +1082,18 @@ public class DlgDataBatch extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         for (i = 0; i < tbDokter.getRowCount(); i++) {
+            if (tbDokter.getValueAt(i, 0).toString().equals("true") && batchobatSmc.masihAdaStok(tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 4).toString())) {
+                JOptionPane.showMessageDialog(null, "Maaf, ada batch yang masih punya stok, sehingga tidak bisa dihapus..!!");
+                return;
+            }
+        }
+
+        for (i = 0; i < tbDokter.getRowCount(); i++) {
             if (tbDokter.getValueAt(i, 0).toString().equals("true")) {
-                Sequel.queryu2("delete from data_batch where no_batch=? and kode_brng=?",2,new String[]{
-                    tbDokter.getValueAt(i, 3).toString(),tbDokter.getValueAt(i, 1).toString()
-                });
+                // Sequel.queryu2("delete from data_batch where no_batch=? and kode_brng=?",2,new String[]{
+                //     tbDokter.getValueAt(i, 3).toString(),tbDokter.getValueAt(i, 1).toString()
+                // });
+                Sequel.menghapusSmc("data_batch", "no_batch = ? and kode_brng = ? and no_faktur = ?", tbDokter.getValueAt(i, 3).toString(), tbDokter.getValueAt(i, 1).toString(), tbDokter.getValueAt(i, 4).toString());
             }
         }
         runBackground(() ->tampil());
@@ -1136,6 +1149,12 @@ public class DlgDataBatch extends javax.swing.JDialog {
         } else if (NoBatch.getText().trim().equals("")) {
             Valid.textKosong(NoBatch, "Kategori");
         } else {
+            if (tbDokter.getSelectedRow() > -1 && !(NoBatch.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString()) && Kd.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString()) && NoFaktur.getText().equals(tbDokter.getValueAt(tbDokter.getSelectedRow(), 4).toString()))
+                && batchobatSmc.masihAdaStok(tbDokter.getValueAt(tbDokter.getSelectedRow(), 1).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 3).toString(), tbDokter.getValueAt(tbDokter.getSelectedRow(), 4).toString())) {
+                JOptionPane.showMessageDialog(null, "Maaf, batch ini masih punya stok. Silahkan ganti no. batch atau no. faktur lewat menu Koreksi No. Batch di stok opname..!!");
+                return;
+            }
+
             if(tbDokter.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("data_batch","no_batch=? and kode_brng=? and no_faktur=?","no_batch=?,kode_brng=?,tgl_beli=?,tgl_kadaluarsa=?,asal=?,no_faktur=?,dasar=?,h_beli=?,ralan=?,kelas1=?,kelas2=?,kelas3=?,utama=?,vip=?,vvip=?,beliluar=?,jualbebas=?,karyawan=?,jumlahbeli=?,sisa=?",23,new String[]{
                         NoBatch.getText(),Kd.getText(),Valid.SetTgl(TanggalDatang.getSelectedItem()+ ""),Valid.SetTgl(DTPExpired.getSelectedItem() + ""),

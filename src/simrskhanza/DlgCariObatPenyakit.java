@@ -44,6 +44,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import laporan.DlgCariPenyakit;
+import smc.inventory.obat.BatchObat;
 
 /**
  *
@@ -65,6 +66,9 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
+    
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -152,6 +156,8 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         }
 
         jam();
+
+        batchobatSmc = new BatchObat();
     }
 
     private String[] hlm;
@@ -621,6 +627,10 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
     }//GEN-LAST:event_tbKamarMouseClicked
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 4, 0, 17, 18)) {
+            return;
+        }
+
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(bangsal.equals("")){
@@ -770,8 +780,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
         try{
             if(aktifkanbatch.equals("yes")){
                 if(kenaikan>0){
-                    ps=koneksi.prepareStatement(
-                           "select obat_penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
+                    ps=koneksi.prepareStatement("select obat_penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
                            "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum,obat_penyakit.kode_brng,databarang.nama_brng,"+
                            "jenis.nama,(data_batch.h_beli+(data_batch.h_beli*?)) as harga,obat_penyakit.referensi,databarang."+hppfarmasi+" as dasar,gudangbarang.stok,gudangbarang.no_batch,gudangbarang.no_faktur "+
                            "from obat_penyakit inner join penyakit on obat_penyakit.kd_penyakit=penyakit.kd_penyakit "+
@@ -779,11 +788,10 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
                            "inner join databarang on obat_penyakit.kode_brng=databarang.kode_brng "+
                            "inner join data_batch on data_batch.kode_brng=databarang.kode_brng "+
                            "inner join jenis on databarang.kdjns=jenis.kdjns "+
-                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur  and data_batch.tgl_kadaluarsa>=? "+
                            "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and penyakit.nm_penyakit like ? order by databarang.nama_brng LIMIT "+awal+",500");
                 }else{
-                    ps=koneksi.prepareStatement(
-                           "select obat_penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
+                    ps=koneksi.prepareStatement("select obat_penyakit.kd_penyakit,penyakit.nm_penyakit,penyakit.ciri_ciri,penyakit.keterangan, "+
                            "kategori_penyakit.nm_kategori,kategori_penyakit.ciri_umum,obat_penyakit.kode_brng,databarang.nama_brng,"+
                            "jenis.nama,databarang.ralan,obat_penyakit.referensi,databarang."+hppfarmasi+" as dasar,gudangbarang.stok,gudangbarang.no_batch,gudangbarang.no_faktur "+
                            "from obat_penyakit inner join penyakit on obat_penyakit.kd_penyakit=penyakit.kd_penyakit "+
@@ -791,7 +799,7 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
                            "inner join databarang on obat_penyakit.kode_brng=databarang.kode_brng "+
                            "inner join data_batch on data_batch.kode_brng=databarang.kode_brng "+
                            "inner join jenis on databarang.kdjns=jenis.kdjns "+
-                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                           "inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur  and data_batch.tgl_kadaluarsa>=? "+
                            "where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and penyakit.nm_penyakit like ? order by databarang.nama_brng LIMIT "+awal+",500");
                 }
 
@@ -803,8 +811,9 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
 
                     if(kenaikan>0){
                         ps.setDouble(1,kenaikan);
-                        ps.setString(2,bangsal);
-                        ps.setString(3,"%"+PenyakitCari.getText()+"%");
+                        ps.setString(2,Valid.getTglSmc(DTPBeri));
+                        ps.setString(3,bangsal);
+                        ps.setString(4,"%"+PenyakitCari.getText()+"%");
                         rs=ps.executeQuery();
                         while(rs.next()){
                             tabMode.addRow(new Object[]{
@@ -814,8 +823,9 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
                             });
                         }
                     }else{
-                        ps.setString(1,bangsal);
-                        ps.setString(2,"%"+PenyakitCari.getText()+"%");
+                        ps.setString(1,Valid.getTglSmc(DTPBeri));
+                        ps.setString(2,bangsal);
+                        ps.setString(3,"%"+PenyakitCari.getText()+"%");
                         rs=ps.executeQuery();
                         while(rs.next()){
                             tabMode.addRow(new Object[]{

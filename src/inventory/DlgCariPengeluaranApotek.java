@@ -1,4 +1,5 @@
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -55,6 +56,8 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -155,6 +158,8 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
             aktifkanbatch = "no";
             DEPOAKTIFOBAT = "";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -1040,6 +1045,10 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbDokter.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Stok Keluar", tbDokter.getValueAt(tbDokter.getSelectedRow(), 0).toString().trim(), "detail_pengeluaran_obat_bhp", "no_keluar", "no_faktur")) {
+            return;
+        }
+
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();

@@ -11,6 +11,7 @@
  */
 
 package inventory;
+import smc.inventory.obat.BatchObat;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.akunobatranap;
@@ -65,6 +66,8 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
     private boolean sukses=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -210,6 +213,8 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
         } catch (Exception e) {
             hppfarmasi="dasar";
         }
+
+        batchobatSmc = new BatchObat();
     }
 
 
@@ -670,6 +675,10 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
     */
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 10, 11)) {
+            return;
+        }
+
         if(aktifkanbatch.equals("yes")){
             index=0;
             jml=tbDokter.getRowCount();
@@ -1634,26 +1643,31 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join detail_permintaan_stok_obat_pasien on detail_permintaan_stok_obat_pasien.kode_brng=databarang.kode_brng "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur and (gudangbarang.no_batch, gudangbarang.no_faktur) = (select batchpilih.no_batch, batchpilih.no_faktur from data_batch as batchpilih " +
+        "inner join gudangbarang as stokpilih on stokpilih.kode_brng = batchpilih.kode_brng and stokpilih.no_batch = batchpilih.no_batch and stokpilih.no_faktur = batchpilih.no_faktur " +
+        "where stokpilih.kd_bangsal = gudangbarang.kd_bangsal and batchpilih.kode_brng = gudangbarang.kode_brng and stokpilih.stok > 0 and batchpilih.no_batch != '' and batchpilih.no_faktur != '' " +
+        "and batchpilih.tgl_kadaluarsa >= ? order by batchpilih.tgl_kadaluarsa, stokpilih.stok desc limit 1) "+
                             " where gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.nama_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_sat like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and jenis.nama like ? "+
-                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            // " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa");
                     try{
                         pstampil.setDouble(1,kenaikan);
-                        pstampil.setString(2,kdgudang.getText());
-                        pstampil.setString(3,nopermintaan);
-                        pstampil.setString(4,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(5,kdgudang.getText());
-                        pstampil.setString(6,nopermintaan);
-                        pstampil.setString(7,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(8,kdgudang.getText());
-                        pstampil.setString(9,nopermintaan);
-                        pstampil.setString(10,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(11,kdgudang.getText());
-                        pstampil.setString(12,nopermintaan);
-                        pstampil.setString(13,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(2,Valid.getTglSmc(Tgl));
+                        pstampil.setString(3,kdgudang.getText());
+                        pstampil.setString(4,nopermintaan);
+                        pstampil.setString(5,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(6,kdgudang.getText());
+                        pstampil.setString(7,nopermintaan);
+                        pstampil.setString(8,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(9,kdgudang.getText());
+                        pstampil.setString(10,nopermintaan);
+                        pstampil.setString(11,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(12,kdgudang.getText());
+                        pstampil.setString(13,nopermintaan);
+                        pstampil.setString(14,"%"+TCari.getText().trim()+"%");
                         rstampil=pstampil.executeQuery();
                         while(rstampil.next()){
                             if(rstampil.getDouble("jml")>rstampil.getDouble("stok")){
@@ -1766,25 +1780,30 @@ public class DlgInputStokPasien extends javax.swing.JDialog {
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join detail_permintaan_stok_obat_pasien on detail_permintaan_stok_obat_pasien.kode_brng=databarang.kode_brng "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur and (gudangbarang.no_batch, gudangbarang.no_faktur) = (select batchpilih.no_batch, batchpilih.no_faktur from data_batch as batchpilih " +
+        "inner join gudangbarang as stokpilih on stokpilih.kode_brng = batchpilih.kode_brng and stokpilih.no_batch = batchpilih.no_batch and stokpilih.no_faktur = batchpilih.no_faktur " +
+        "where stokpilih.kd_bangsal = gudangbarang.kd_bangsal and batchpilih.kode_brng = gudangbarang.kode_brng and stokpilih.stok > 0 and batchpilih.no_batch != '' and batchpilih.no_faktur != '' " +
+        "and batchpilih.tgl_kadaluarsa >= ? order by batchpilih.tgl_kadaluarsa, stokpilih.stok desc limit 1) "+
                             " where gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.nama_brng like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and databarang.kode_sat like ? or "+
                             " gudangbarang.kd_bangsal=? and detail_permintaan_stok_obat_pasien.no_permintaan=? and jenis.nama like ? "+
-                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            // " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa desc");
+                            " group by databarang.kode_brng order by data_batch.tgl_kadaluarsa");
                     try{
-                        pstampil.setString(1,kdgudang.getText());
-                        pstampil.setString(2,nopermintaan);
-                        pstampil.setString(3,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(4,kdgudang.getText());
-                        pstampil.setString(5,nopermintaan);
-                        pstampil.setString(6,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(7,kdgudang.getText());
-                        pstampil.setString(8,nopermintaan);
-                        pstampil.setString(9,"%"+TCari.getText().trim()+"%");
-                        pstampil.setString(10,kdgudang.getText());
-                        pstampil.setString(11,nopermintaan);
-                        pstampil.setString(12,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(1,Valid.getTglSmc(Tgl));
+                        pstampil.setString(2,kdgudang.getText());
+                        pstampil.setString(3,nopermintaan);
+                        pstampil.setString(4,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(5,kdgudang.getText());
+                        pstampil.setString(6,nopermintaan);
+                        pstampil.setString(7,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(8,kdgudang.getText());
+                        pstampil.setString(9,nopermintaan);
+                        pstampil.setString(10,"%"+TCari.getText().trim()+"%");
+                        pstampil.setString(11,kdgudang.getText());
+                        pstampil.setString(12,nopermintaan);
+                        pstampil.setString(13,"%"+TCari.getText().trim()+"%");
                         rstampil=pstampil.executeQuery();
                         while(rstampil.next()){
                             if(rstampil.getDouble("jml")>rstampil.getDouble("stok")){

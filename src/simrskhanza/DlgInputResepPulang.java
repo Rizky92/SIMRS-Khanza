@@ -17,6 +17,7 @@ import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import smc.inventory.obat.BatchObat;
 import inventory.DlgCariAturanPakai;
 import inventory.DlgCariKonversi;
 import inventory.riwayatobat;
@@ -60,6 +61,8 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private DlgCariBangsal lokasidepo;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgPenyakit
      * @param parent
@@ -119,6 +122,8 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
             System.out.println("E : "+e);
             aktifkanbatch = "no";
         }
+
+        batchobatSmc = new BatchObat();
     }
     private double y=0,stokbarang=0,kenaikan=0;
     private int jml=0,i=0,index;
@@ -445,6 +450,10 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarActionPerformed
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (!batchobatSmc.bolehDiproses(aktifkanbatch, tabMode, 0, 1, 8, 9)) {
+            return;
+        }
+
         if(aktifkanbatch.equals("yes")){
             index=0;
             jml=tbKamar.getRowCount();
@@ -861,20 +870,20 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         try{
             if(aktifkanbatch.equals("yes")){
                 if(kenaikan>0){
-                    psobat=koneksi.prepareStatement(
-                            " select data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(data_batch.h_beli+(data_batch.h_beli*?)) as harga,gudangbarang.stok,"+
+                    psobat=koneksi.prepareStatement(" select data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(data_batch.h_beli+(data_batch.h_beli*?)) as harga,gudangbarang.stok,"+
                             " databarang.letak_barang,data_batch.no_batch,data_batch.no_faktur from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
                             " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and "+
-                            " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) order by data_batch.tgl_kadaluarsa desc");
+                            // " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) order by data_batch.tgl_kadaluarsa desc");
+                            " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) and data_batch.tgl_kadaluarsa >= ? order by data_batch.tgl_kadaluarsa");
                 }else{
-                    psobat=koneksi.prepareStatement(
-                            " select data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,data_batch.kelas1,data_batch.kelas2,data_batch.kelas3,data_batch.utama,"+
+                    psobat=koneksi.prepareStatement(" select data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,data_batch.kelas1,data_batch.kelas2,data_batch.kelas3,data_batch.utama,"+
                             " data_batch.vip,data_batch.vvip,data_batch.beliluar,data_batch.karyawan,data_batch.h_beli,databarang.letak_barang,gudangbarang.stok,data_batch.no_batch,data_batch.no_faktur "+
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
                             " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and "+
-                            " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) order by data_batch.tgl_kadaluarsa desc");
+                            // " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) order by data_batch.tgl_kadaluarsa desc");
+                            " (databarang.kode_brng like ? or databarang.nama_brng like ? or jenis.nama like ?) and data_batch.tgl_kadaluarsa >= ? order by data_batch.tgl_kadaluarsa");
                 }
 
                 try {
@@ -884,6 +893,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                         psobat.setString(3,"%"+TCari.getText().trim()+"%");
                         psobat.setString(4,"%"+TCari.getText().trim()+"%");
                         psobat.setString(5,"%"+TCari.getText().trim()+"%");
+                        psobat.setString(6,Tanggal.getText());
                         rs=psobat.executeQuery();
                         while(rs.next()){
                             tabMode.addRow(new Object[]{"",rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_sat"),"",rs.getString("letak_barang"),Valid.SetAngka2(Valid.roundUp(rs.getDouble("harga"),100)),rs.getString("nama"),rs.getString("no_batch"),rs.getString("no_faktur"),rs.getDouble("stok")});
@@ -893,6 +903,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                         psobat.setString(2,"%"+TCari.getText().trim()+"%");
                         psobat.setString(3,"%"+TCari.getText().trim()+"%");
                         psobat.setString(4,"%"+TCari.getText().trim()+"%");
+                        psobat.setString(5,Tanggal.getText());
                         rs=psobat.executeQuery();
                         if(Jeniskelas.getSelectedItem().equals("Kelas 1")){
                             while(rs.next()){
@@ -1058,7 +1069,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         TNoRw.setText(norwt);
         TNoRM.setText(norm);
         TPasien.setText(pasien);
-        Tanggal.setText(Valid.SetTgl(tanggal));
+        Tanggal.setText(tanggal.indexOf("-") == 4 ? tanggal : Valid.SetTgl(tanggal));
         Jam.setText(jam);
         KdPj.setText(Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norwt));
         kelas.setText(Sequel.cariIsi(
@@ -1087,31 +1098,38 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
         try{
             if(aktifkanbatch.equals("yes")){
                 if(kenaikan>0){
-                    psobat=koneksi.prepareStatement(
-                            " select DISTINCT data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(data_batch.h_beli+(data_batch.h_beli*?)) as harga,gudangbarang.stok,"+
+                    psobat=koneksi.prepareStatement(" select DISTINCT data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,(data_batch.h_beli+(data_batch.h_beli*?)) as harga,gudangbarang.stok,"+
                             " databarang.letak_barang,data_batch.no_batch,data_batch.no_faktur,detail_permintaan_resep_pulang.jml,detail_permintaan_resep_pulang.dosis, "+
                             " if(gudangbarang.stok>detail_permintaan_resep_pulang.jml,detail_permintaan_resep_pulang.jml,gudangbarang.stok) as sisa "+
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur and (gudangbarang.no_batch, gudangbarang.no_faktur) = (select batchpilih.no_batch, batchpilih.no_faktur from data_batch as batchpilih " +
+        "inner join gudangbarang as stokpilih on stokpilih.kode_brng = batchpilih.kode_brng and stokpilih.no_batch = batchpilih.no_batch and stokpilih.no_faktur = batchpilih.no_faktur " +
+        "where stokpilih.kd_bangsal = gudangbarang.kd_bangsal and batchpilih.kode_brng = gudangbarang.kode_brng and stokpilih.stok > 0 and batchpilih.no_batch != '' and batchpilih.no_faktur != '' " +
+        "and batchpilih.tgl_kadaluarsa >= ? order by batchpilih.tgl_kadaluarsa, stokpilih.stok desc limit 1) "+
                             " inner join detail_permintaan_resep_pulang on detail_permintaan_resep_pulang.kode_brng=databarang.kode_brng "+
-                            " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa desc");
+                            // " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa desc");
+                            " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa");
                 }else{
-                    psobat=koneksi.prepareStatement(
-                            " select DISTINCT data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,data_batch.kelas1,data_batch.kelas2,data_batch.kelas3,data_batch.utama,"+
+                    psobat=koneksi.prepareStatement(" select DISTINCT data_batch.kode_brng, databarang.nama_brng,jenis.nama, databarang.kode_sat,data_batch.kelas1,data_batch.kelas2,data_batch.kelas3,data_batch.utama,"+
                             " data_batch.vip,data_batch.vvip,data_batch.beliluar,data_batch.karyawan,data_batch.h_beli,databarang.letak_barang,gudangbarang.stok,data_batch.no_batch,"+
                             " data_batch.no_faktur,detail_permintaan_resep_pulang.jml,detail_permintaan_resep_pulang.dosis, "+
                             " if(gudangbarang.stok>detail_permintaan_resep_pulang.jml,detail_permintaan_resep_pulang.jml,gudangbarang.stok) as sisa "+
                             " from data_batch inner join databarang on data_batch.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns "+
-                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur "+
+                            " inner join gudangbarang on gudangbarang.kode_brng=data_batch.kode_brng and gudangbarang.no_batch=data_batch.no_batch and gudangbarang.no_faktur=data_batch.no_faktur and (gudangbarang.no_batch, gudangbarang.no_faktur) = (select batchpilih.no_batch, batchpilih.no_faktur from data_batch as batchpilih " +
+        "inner join gudangbarang as stokpilih on stokpilih.kode_brng = batchpilih.kode_brng and stokpilih.no_batch = batchpilih.no_batch and stokpilih.no_faktur = batchpilih.no_faktur " +
+        "where stokpilih.kd_bangsal = gudangbarang.kd_bangsal and batchpilih.kode_brng = gudangbarang.kode_brng and stokpilih.stok > 0 and batchpilih.no_batch != '' and batchpilih.no_faktur != '' " +
+        "and batchpilih.tgl_kadaluarsa >= ? order by batchpilih.tgl_kadaluarsa, stokpilih.stok desc limit 1) "+
                             " inner join detail_permintaan_resep_pulang on detail_permintaan_resep_pulang.kode_brng=databarang.kode_brng "+
-                            " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa desc");
+                            // " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa desc");
+                            " where gudangbarang.stok>0 and gudangbarang.kd_bangsal=? and detail_permintaan_resep_pulang.no_permintaan=? order by data_batch.tgl_kadaluarsa");
                 }
 
                 try {
                     if(kenaikan>0){
                         psobat.setDouble(1,kenaikan);
-                        psobat.setString(2,kdgudang.getText());
-                        psobat.setString(3,nopermintaan);
+                        psobat.setString(2,Tanggal.getText());
+                        psobat.setString(3,kdgudang.getText());
+                        psobat.setString(4,nopermintaan);
                         rs=psobat.executeQuery();
                         while(rs.next()){
                             if(rs.getDouble("jml")>rs.getDouble("stok")){
@@ -1120,8 +1138,9 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                             tabMode.addRow(new Object[]{rs.getString("sisa"),rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_sat"),rs.getString("dosis"),rs.getString("letak_barang"),Valid.SetAngka2(Valid.roundUp(rs.getDouble("harga"),100)),rs.getString("nama"),rs.getString("no_batch"),rs.getString("no_faktur"),rs.getDouble("stok")});
                         }
                     }else{
-                        psobat.setString(1,kdgudang.getText());
-                        psobat.setString(2,nopermintaan);
+                        psobat.setString(1,Tanggal.getText());
+                        psobat.setString(2,kdgudang.getText());
+                        psobat.setString(3,nopermintaan);
                         rs=psobat.executeQuery();
                         if(Jeniskelas.getSelectedItem().equals("Kelas 1")){
                             while(rs.next()){

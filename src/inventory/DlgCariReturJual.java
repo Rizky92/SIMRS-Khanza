@@ -32,6 +32,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariPetugas;
 import keuangan.Jurnal;
+import smc.inventory.obat.BatchObat;
 
 public class DlgCariReturJual extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
@@ -52,6 +53,8 @@ public class DlgCariReturJual extends javax.swing.JDialog {
     private boolean sukses=true;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+
+    private final BatchObat batchobatSmc;
 
     /** Creates new form DlgProgramStudi
      * @param parent
@@ -107,6 +110,8 @@ public class DlgCariReturJual extends javax.swing.JDialog {
         NoNota.setDocument(new batasInput((byte)25).getKata(NoNota));
         Kdptg.setDocument(new batasInput((byte)25).getKata(Kdptg));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+
+        batchobatSmc = new BatchObat();
     }
 
     /** This method is called from within the constructor to
@@ -795,6 +800,10 @@ public class DlgCariReturJual extends javax.swing.JDialog {
     }//GEN-LAST:event_TglRetur2KeyPressed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
+        if (tbRetur.getSelectedRow() > -1 && !batchobatSmc.dokumenBolehDibatalkan("Retur Jual", tbRetur.getValueAt(tbRetur.getSelectedRow(), 0).toString().trim(), "detreturjual", "no_retur_jual", "no_faktur")) {
+            return;
+        }
+
         if(tbRetur.getValueAt(tbRetur.getSelectedRow(),0).toString().trim().equals("")){
             Valid.textKosong(TCari,"No.Faktur");
         }else{
