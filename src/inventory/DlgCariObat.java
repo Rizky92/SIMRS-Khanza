@@ -4588,7 +4588,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "detail_pemberian_obat dpo on rx.no_rawat = dpo.no_rawat and rx.tgl_perawatan = dpo.tgl_perawatan and " +
                         "rx.jam = dpo.jam join aturan_pakai a on rx.no_rawat = a.no_rawat and rx.tgl_perawatan = a.tgl_perawatan and " +
                         "rx.jam = a.jam and dpo.kode_brng = a.kode_brng join databarang o on dpo.kode_brng = o.kode_brng join " +
-                        "kodesatuan k on k.kode_sat = o.kode_sat where rx.no_resep = ? and a.aturan != ''", noresep);
+                        "kodesatuan k on k.kode_sat = o.kode_sat where rx.no_resep = ? and a.aturan != '' order by o.nama_brng", noresep);
                 }
 
                 if (Sequel.cariExistsSmc("select * from resep_obat r join obat_racikan ro on r.no_rawat = ro.no_rawat and " +
@@ -4599,7 +4599,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "ro.nama_racik, ro.aturan_pakai, ro.jml_dr, ro.tgl_kadaluarsa, mr.nm_racik, px.jk, r.umurdaftar, r.sttsumur from resep_obat rx " +
                         "join reg_periksa r on rx.no_rawat = r.no_rawat join pasien px on r.no_rkm_medis = px.no_rkm_medis join " +
                         "obat_racikan ro on rx.no_rawat = ro.no_rawat and rx.tgl_perawatan = ro.tgl_perawatan and rx.jam = ro.jam " +
-                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ?", noresep);
+                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ? order by ro.nama_racik, ro.no_racik", noresep);
                 }
                 break;
             case "Model 2":
@@ -4613,7 +4613,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "detail_pemberian_obat dpo on rx.no_rawat = dpo.no_rawat and rx.tgl_perawatan = dpo.tgl_perawatan and " +
                         "rx.jam = dpo.jam join aturan_pakai a on rx.no_rawat = a.no_rawat and rx.tgl_perawatan = a.tgl_perawatan " +
                         "and rx.jam = a.jam and dpo.kode_brng = a.kode_brng join databarang o on dpo.kode_brng = o.kode_brng join " +
-                        "kodesatuan k on o.kode_sat = k.kode_sat join jenis j on o.kdjns = j.kdjns where rx.no_resep = ? and a.aturan != ''",
+                        "kodesatuan k on o.kode_sat = k.kode_sat join jenis j on o.kdjns = j.kdjns where rx.no_resep = ? and a.aturan != '' order by o.nama_brng",
                         noresep);
                 }
 
@@ -4625,7 +4625,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "ro.nama_racik, ro.aturan_pakai, ro.jml_dr, ro.tgl_kadaluarsa, mr.nm_racik, px.jk, r.umurdaftar, r.sttsumur from resep_obat rx " +
                         "join reg_periksa r on rx.no_rawat = r.no_rawat join pasien px on r.no_rkm_medis = px.no_rkm_medis join " +
                         "obat_racikan ro on rx.no_rawat = ro.no_rawat and rx.tgl_perawatan = ro.tgl_perawatan and rx.jam = ro.jam " +
-                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ?", noresep);
+                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ? order by ro.nama_racik, ro.no_racik", noresep);
                 }
                 break;
             case "Model 3":
@@ -4639,7 +4639,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "detail_pemberian_obat dpo on rx.no_rawat = dpo.no_rawat and rx.tgl_perawatan = dpo.tgl_perawatan and " +
                         "rx.jam = dpo.jam join aturan_pakai a on rx.no_rawat = a.no_rawat and rx.tgl_perawatan = a.tgl_perawatan and " +
                         "rx.jam = a.jam and dpo.kode_brng = a.kode_brng join databarang o on dpo.kode_brng = o.kode_brng join " +
-                        "kodesatuan k on k.kode_sat = o.kode_sat where rx.no_resep = ? and a.aturan != ''", noresep);
+                        "kodesatuan k on k.kode_sat = o.kode_sat where rx.no_resep = ? and a.aturan != '' order by o.nama_brng", noresep);
                 }
 
                 if (Sequel.cariExistsSmc("select * from resep_obat r join obat_racikan ro on r.no_rawat = ro.no_rawat and " +
@@ -4650,7 +4650,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "ro.nama_racik, ro.aturan_pakai, ro.jml_dr, ro.tgl_kadaluarsa, mr.nm_racik, px.jk, r.umurdaftar, r.sttsumur from resep_obat rx " +
                         "join reg_periksa r on rx.no_rawat = r.no_rawat join pasien px on r.no_rkm_medis = px.no_rkm_medis join " +
                         "obat_racikan ro on rx.no_rawat = ro.no_rawat and rx.tgl_perawatan = ro.tgl_perawatan and rx.jam = ro.jam " +
-                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ?", noresep);
+                        "join metode_racik mr on ro.kd_racik = mr.kd_racik where rx.no_resep = ? order by ro.nama_racik, ro.no_racik", noresep);
                 }
                 break;
         }
@@ -4698,7 +4698,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "rx.no_rawat = d.no_rawat and rx.tgl_perawatan = d.tgl_perawatan and rx.jam = d.jam join databarang b on " +
                         "d.kode_brng = b.kode_brng join kodesatuan k on b.kode_sat = k.kode_sat join aturan_pakai a on " +
                         "d.kode_brng = a.kode_brng and rx.no_rawat = a.no_rawat and rx.tgl_perawatan = a.tgl_perawatan and " +
-                        "rx.jam = a.jam where rx.no_resep = ? and a.aturan != ''"
+                        "rx.jam = a.jam where rx.no_resep = ? and a.aturan != '' order by b.nama_brng"
                     )) {
                         ps.setString(1, noresep);
                         try (ResultSet rs = ps.executeQuery()) {
@@ -4712,7 +4712,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "select r.no_racik, r.nama_racik, r.tgl_perawatan, r.jam, r.no_rawat, r.aturan_pakai, " +
                         "r.jml_dr, m.nm_racik from resep_obat rx join obat_racikan r on rx.no_rawat = r.no_rawat " +
                         "and rx.tgl_perawatan = r.tgl_perawatan and rx.jam = r.jam and rx.no_rawat = r.no_rawat " +
-                        "join metode_racik m on r.kd_racik = m.kd_racik where rx.no_resep = ?"
+                        "join metode_racik m on r.kd_racik = m.kd_racik where rx.no_resep = ? order by r.nama_racik, r.no_racik"
                     )) {
                         ps.setString(1, noresep);
                         try (ResultSet rs = ps.executeQuery()) {
@@ -4772,7 +4772,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "rx.no_rawat = d.no_rawat and rx.tgl_perawatan = d.tgl_perawatan and rx.jam = d.jam join databarang b on " +
                         "d.kode_brng = b.kode_brng join kodesatuan k on b.kode_sat = k.kode_sat join aturan_pakai a on " +
                         "d.kode_brng = a.kode_brng and rx.no_rawat = a.no_rawat and rx.tgl_perawatan = a.tgl_perawatan and " +
-                        "rx.jam = a.jam where rx.no_resep = ? and a.aturan != ''"
+                        "rx.jam = a.jam where rx.no_resep = ? and a.aturan != '' order by b.nama_brng"
                     )) {
                         ps.setString(1, noresep);
                         try (ResultSet rs = ps.executeQuery()) {
@@ -4786,7 +4786,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                         "select r.no_racik, r.nama_racik, r.tgl_perawatan, r.jam, r.no_rawat, r.aturan_pakai, " +
                         "r.jml_dr, m.nm_racik from resep_obat rx join obat_racikan r on rx.no_rawat = r.no_rawat " +
                         "and rx.tgl_perawatan = r.tgl_perawatan and rx.jam = r.jam and rx.no_rawat = r.no_rawat " +
-                        "join metode_racik m on r.kd_racik = m.kd_racik where rx.no_resep = ?"
+                        "join metode_racik m on r.kd_racik = m.kd_racik where rx.no_resep = ? order by r.nama_racik, r.no_racik"
                     )) {
                         ps.setString(1, noresep);
                         try (ResultSet rs = ps.executeQuery()) {
