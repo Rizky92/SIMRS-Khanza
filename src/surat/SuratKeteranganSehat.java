@@ -154,6 +154,7 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
         Suhu.setDocument(new batasInput((byte)4).getKata(Suhu));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Keperluan.setDocument(new batasInput((byte)100).getKata(Keperluan));
         ChkInput.setSelected(false);
         isForm();
     }
@@ -1332,14 +1333,15 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
                         }else{
                             Valid.MyReportqry("rptDataSuratKeteranganSehat.jasper","report","::[ Data Surat Keterangan Sehat ]::",
                                  "select surat_keterangan_sehat.no_surat,surat_keterangan_sehat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                                 "surat_keterangan_sehat.tanggalawal,surat_keterangan_sehat.tanggalakhir "+
+                                 "surat_keterangan_sehat.tanggalsurat,surat_keterangan_sehat.berat,surat_keterangan_sehat.tinggi,surat_keterangan_sehat.tensi,surat_keterangan_sehat.suhu,surat_keterangan_sehat.butawarna, "+
+                                 "surat_keterangan_sehat.keperluan,surat_keterangan_sehat.kesimpulan "+
                                  "from surat_keterangan_sehat inner join reg_periksa on surat_keterangan_sehat.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                  "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
                                  tgl+"and surat_keterangan_sehat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
                                  tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
                                  tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_keterangan_sehat.tanggalakhir like '%"+TCari.getText().trim()+"%' "+
+                                 tgl+"and surat_keterangan_sehat.tanggalsurat like '%"+TCari.getText().trim()+"%' "+
                                  "order by surat_keterangan_sehat.no_surat",param);
                         }
 
@@ -1457,8 +1459,8 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

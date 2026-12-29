@@ -3461,6 +3461,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         Wicara.setText("");
         Akupuntur.setText("");
         Tatalainnya.setText("");
+        Frekuensiterapi.setText("");
         ChkFisioterapi.setSelected(false);
         ChkOkupasi.setSelected(false);
         ChkWicara.setSelected(false);
@@ -3484,8 +3485,6 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
-            KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             Anamnesis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Hubungan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
             KeluhanUtama.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
@@ -3602,7 +3601,6 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         BtnHapus.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
-        BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         BtnEdit.setEnabled(akses.getpenilaian_medis_ralan_rehab_medik());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

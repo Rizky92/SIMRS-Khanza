@@ -1164,7 +1164,7 @@ public class DlgRL4B extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.getrl4bsebab());
+        BtnPrint.setEnabled(akses.getrl4b());
     }
 
     private void isForm(){

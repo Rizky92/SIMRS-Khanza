@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=InputDansos&action=TAMBAH>| Set Dana Sosial |</a>
@@ -7,7 +12,7 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action     = isset($_GET['action'])?$_GET['action']:NULL;
+                $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $dana       = validangka(isset($_GET['dana'])?$_GET['dana']:NULL);
                 $stts       = validTeks(isset($_GET['stts'])?$_GET['stts']:NULL);
                 echo "<input type=hidden name=stts  value=$stts><input type=hidden name=action value=$action>";
@@ -24,7 +29,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $dana = validangka(trim($_POST['dana']));
+                    $dana = validangka(trim(isset($_POST['dana'])?$_POST['dana']:""));
                     if (isset($dana)) {
                         switch($action) {
                             case "TAMBAH":

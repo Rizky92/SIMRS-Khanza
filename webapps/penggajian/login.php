@@ -6,22 +6,42 @@
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
     $level      = trim(isset($_GET['level']))?trim($_GET['level']):NULL;
     $url        = "index.php?act=Kontak";
-    if ($_GET['act']=="login"){
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="admin")){
+    if (isset($_GET['act'])&&($_GET['act']=="login")){
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)&&($level=="admin")){
+            ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="admin";
             $_SESSION["level"]=encrypt_decrypt($level,"e");
             $url = "index.php?act=HomeAdmin";
-        }elseif((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)&&($level=="user")){
+        }elseif((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)&&($level=="user")){
+            ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_kepegawaian']="paijo";
             $_SESSION["level"]=encrypt_decrypt($level,"e");
             $url = "index.php?act=HomeAdmin";
         }else{
+            ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
             session_destroy();
             if (cekSessiAdmin()){
-                session_unregister("ses_admin_kepegawaian");
+                unset($_SESSION["ses_admin_kepegawaian"]);
             }
             $url = "index.php?act=Kontak";
         }

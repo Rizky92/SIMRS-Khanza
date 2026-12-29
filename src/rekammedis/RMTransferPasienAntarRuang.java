@@ -1457,8 +1457,6 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         }else if(NmPetugasMenyerahkan.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Petugas Yang Menyerahkan");
         }else if(NmPetugasMenerima.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Petugas Yang Menerima");
-        }else if(AsalRuang.getText().trim().equals("")){
             Valid.textKosong(BtnMenerima,"Petugas Yang Menerima");
         }else if(AsalRuang.getText().trim().equals("")){
             Valid.textKosong(AsalRuang,"Asal Ruang");
@@ -1552,8 +1550,6 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         }else if(NmPetugasMenyerahkan.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Petugas Yang Menyerahkan");
         }else if(NmPetugasMenerima.getText().trim().equals("")){
-            Valid.textKosong(BtnDokter,"Petugas Yang Menerima");
-        }else if(AsalRuang.getText().trim().equals("")){
             Valid.textKosong(BtnMenerima,"Petugas Yang Menerima");
         }else if(AsalRuang.getText().trim().equals("")){
             Valid.textKosong(AsalRuang,"Asal Ruang");

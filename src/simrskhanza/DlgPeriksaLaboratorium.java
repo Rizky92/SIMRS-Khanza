@@ -1279,6 +1279,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                 param.put("kamar",kamar);
                 param.put("namakamar",namakamar);
                 param.put("diagnosa",diagnosa);
+                param.put("kesan","");
+                param.put("saran","");
                 param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
@@ -1480,6 +1482,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1683,6 +1687,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -1976,6 +1982,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -2209,6 +2217,8 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                     param.put("kamar",kamar);
                     param.put("namakamar",namakamar);
                     param.put("diagnosa",diagnosa);
+                    param.put("kesan","");
+                    param.put("saran","");
                     param.put("jam",CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem());
                     param.put("namars",akses.getnamars());
                     param.put("alamatrs",akses.getalamatrs());
@@ -2520,7 +2530,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         try{
-            for(i=0;i<tbPemeriksaan.getRowCount();i++){
+       for(i=tbPemeriksaan.getRowCount()-1;i>=0;i--){
                if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
                    tabMode.removeRow(i);
                }
@@ -3747,7 +3757,7 @@ public final class DlgPeriksaLaboratorium extends javax.swing.JDialog {
                                 rstampil.getString("kd_jenis_prw")
                             });
                         }else{
-                            tabMode.addRow(new Object[]{false,rslica.getString("temp2"),"","","","","",0,0,0,0,0,0,0,0,""});
+                            tabMode.addRow(new Object[]{false,rslica.getString("temp2"),"","","","","","",0,0,0,0,0,0,0,0,""});
                         }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);

@@ -3434,9 +3434,14 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpan3ActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        Sequel.queryu("delete from tambahan_biaya where no_rawat='"+norawattambahan.getText()+"' and nama_biaya='"+tbTambahan.getValueAt(tbTambahan.getSelectedRow(),0).toString() +"'");
-        tabModeTambahan.removeRow(tbTambahan.getSelectedRow());
-        isRawat();
+        if(tbTambahan.getSelectedRow()!= -1){
+            Sequel.queryu("delete from tambahan_biaya where no_rawat='"+norawattambahan.getText()+
+                    "' and nama_biaya='"+tbTambahan.getValueAt(tbTambahan.getSelectedRow(),0).toString() +"'");
+            tabModeTambahan.removeRow(tbTambahan.getSelectedRow());
+            isRawat();
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnKeluar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluar1ActionPerformed
@@ -3497,9 +3502,14 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanPotonganActionPerformed
 
     private void BtnHapusPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusPotonganActionPerformed
-        Sequel.queryu("delete from pengurangan_biaya where no_rawat='"+norawatpotongan.getText()+"' and nama_pengurangan='"+tbPotongan.getValueAt(tbPotongan.getSelectedRow(),0).toString() +"'");
-        tabModePotongan.removeRow(tbPotongan.getSelectedRow());
-        isRawat();
+        if(tbPotongan.getSelectedRow()!= -1){
+            Sequel.queryu("delete from pengurangan_biaya where no_rawat='"+norawatpotongan.getText()+
+                    "' and nama_pengurangan='"+tbPotongan.getValueAt(tbPotongan.getSelectedRow(),0).toString() +"'");
+            tabModePotongan.removeRow(tbPotongan.getSelectedRow());
+            isRawat();
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_BtnHapusPotonganActionPerformed
 
     private void BtnKeluarPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarPotonganActionPerformed
@@ -7419,6 +7429,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                     no_nota=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(nota_inap.no_nota,4),signed)),0) from nota_inap where nota_inap.tanggal='"+Valid.SetTgl(DTPTgl.getSelectedItem()+"").substring(0,10)+"' ",Valid.SetTgl(DTPTgl.getSelectedItem()+"").substring(0,10).replaceAll("-","/")+"/RI",4);
                     Sequel.meghapus("nota_inap","no_rawat",TNoRw.getText());
                     tbBilling.setValueAt(": "+no_nota,0,2);
+                    psnota.close();
                     psnota=koneksi.prepareStatement(sqlpsnota);
                     try {
                         psnota.setString(1,TNoRw.getText());

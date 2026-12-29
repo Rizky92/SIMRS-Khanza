@@ -731,8 +731,8 @@ public final class TokoBarang extends javax.swing.JDialog {
             if(Sequel.menyimpantf("tokobarang","?,?,?,?,?,?,?,?,?,?,'1'","Kode Barang",10,new String[]{
                 kode_brng.getText(),nama_brng.getText(), kode_sat.getText(), kdjenis.getText(),stok.getText(),dasar.getText(),beli.getText(),distributor.getText(),grosir.getText(),retail.getText()
             })==true){
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -797,8 +797,8 @@ public final class TokoBarang extends javax.swing.JDialog {
                 if(Sequel.mengedittf("tokobarang","kode_brng=?","kode_brng=?,nama_brng=?,kode_sat=?,jenis=?,stok=?,dasar=?,h_beli=?,distributor=?,grosir=?,retail=?",11,new String[]{
                     kode_brng.getText(),nama_brng.getText(), kode_sat.getText(), kdjenis.getText(),stok.getText(),dasar.getText(),beli.getText(),distributor.getText(),grosir.getText(),retail.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
                 })==true){
-                    runBackground(() ->tampil());
                     emptTeks();
+                    runBackground(() ->tampil());
                 }
             }
         }
@@ -883,11 +883,11 @@ public final class TokoBarang extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -937,11 +937,11 @@ public final class TokoBarang extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -991,11 +991,11 @@ public final class TokoBarang extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("</td>").
                                 append("</tr>");
                         }
                         LoadHTML.setText(
@@ -1022,7 +1022,7 @@ public final class TokoBarang extends javax.swing.JDialog {
                             "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Stok\";\"H. Dasar\";\"H. Beli\";\"H. Distributor\";\"H. Grosir\";\"H. Retail\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJnsPerawatan.getValueAt(i,9).toString()))).append("\"\n");
                         }
                         f = new File("DataBarangTokoMinimarketKoperasi.csv");
                         bw = new BufferedWriter(new FileWriter(f));

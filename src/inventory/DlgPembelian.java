@@ -149,7 +149,7 @@ public class DlgPembelian extends javax.swing.JDialog {
 
         NoFaktur.setDocument(new batasInput((byte)20).getKata(NoFaktur));
         kdsup.setDocument(new batasInput((byte)5).getKata(kdsup));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         tppn.setDocument(new batasInput((byte)5).getOnlyAngka(tppn));
     }
 
@@ -1234,7 +1234,8 @@ public class DlgPembelian extends javax.swing.JDialog {
                 case KeyEvent.VK_DELETE:
                     try {
                         if(tbDokter.getSelectedColumn()==0){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }else if(tbDokter.getSelectedColumn()==7){
                             tbDokter.setValueAt("", tbDokter.getSelectedRow(),7);
                         }else if(tbDokter.getSelectedColumn()==9){
@@ -1731,7 +1732,7 @@ public class DlgPembelian extends javax.swing.JDialog {
         autoNomor();
         TCari.requestFocus();
         tppn.setText("11");
-        BtnSimpan.setEnabled(akses.getpemesanan_obat());
+        BtnSimpan.setEnabled(akses.getpengadaan_obat());
         BtnTambah.setEnabled(akses.getobat());
         BtnSetHarga.setEnabled(akses.getset_harga_obat());
         if(akses.getjml2()>=1){

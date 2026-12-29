@@ -1,7 +1,8 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $kodeperusahaan = encrypt_decrypt($_SESSION["ses_emcu"],"d");
 ?>
 <div class="block-header">
     <h2><center>Ubah Password</center></h2>
@@ -34,13 +35,18 @@
                 <?php
                     $btnSimpan=isset($_POST['btnSimpan'])?$_POST['btnSimpan']:NULL;
                     if (isset($btnSimpan)) {
-                         $passwordlama        = validTeks4($_POST['passwordlama'],25);
-                         $passwordbaru        = validTeks4($_POST['passwordbaru'],25);
-                         $passwordbaruulangi  = validTeks4($_POST['passwordbaruulangi'],25);
-                         if(getOne2("select AES_DECRYPT(password_perusahaan_pasien.password,'windi') from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='".validTeks4(encrypt_decrypt($_SESSION["ses_emcu"],"d"),20)."'")==$passwordlama){
+                         $passwordlama        = validTeks4((isset($_POST['passwordlama'])?$_POST['passwordlama']:""),25);
+                         $passwordbaru        = validTeks4((isset($_POST['passwordbaru'])?$_POST['passwordbaru']:""),25);
+                         $passwordbaruulangi  = validTeks4((isset($_POST['passwordbaruulangi'])?$_POST['passwordbaruulangi']:""),25);
+                         if(($passwordlama!="")&&((string)getOne2("select AES_DECRYPT(password_perusahaan_pasien.password,'windi') from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='".validTeks4($kodeperusahaan,20)."'")===$passwordlama)){
                              if($passwordbaru==$passwordbaruulangi){
                                  if(strlen($passwordbaru)>5){
-                                     if(bukaquery2("update password_perusahaan_pasien set password=AES_ENCRYPT('$passwordbaru','windi') where password_perusahaan_pasien.kode_perusahaan='".validTeks4(encrypt_decrypt($_SESSION["ses_emcu"],"d"),20)."'")){
+                                     try{
+                                         $ubahpassword = bukaquery2("update password_perusahaan_pasien set password=AES_ENCRYPT('$passwordbaru','windi') where password_perusahaan_pasien.kode_perusahaan='".validTeks4($kodeperusahaan,20)."'");
+                                     }catch(mysqli_sql_exception $e){
+                                         $ubahpassword = false;
+                                     }
+                                     if($ubahpassword){
                                          echo "<div class='row clearfix'>
                                                     <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                                                         <div class='card'>
@@ -100,5 +106,3 @@
         </div>
     </div>
 </div>
-
-<script src="plugins/jquery/jquery.min.js" type="text/javascript"></script>

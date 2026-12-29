@@ -1,8 +1,13 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action         = isset($_GET['action'])?$_GET['action']:NULL;
+                $action         = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id             = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $tanggal        = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
                 $pinjaman       = validangka(isset($_GET['pinjaman'])?$_GET['pinjaman']:NULL);
@@ -20,11 +25,11 @@
                 $_sqlnext       = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext      = bukaquery($_sqlnext);
                 $barisnext      = mysqli_fetch_row($hasilnext);
-                @$next          = $barisnext[0];
+                $next          = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev       = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev      = bukaquery($_sqlprev);
                 $barisprev      = mysqli_fetch_row($hasilprev);
-                @$prev          = $barisprev[0];
+                $prev          = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($prev)){
                     $prev=$next;
                 }
@@ -55,26 +60,17 @@
                     <td width="67%">
                         <select name="Tgl" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1" autofocus>
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Tgl>$Tgl</option>";
-                               }
                                loadTgl2();
                             ?>
                         </select>
                         <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
 			<select name="Bln" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Bln>$Bln</option>";
-                               }
                                loadBln2();
                             ?>
                         </select>
 			<select name="Thn" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" id="TxtIsi1">
                             <?php
-                               if($action == "UBAH"){
-                                   echo "<option id='TxtIsi1' value=$Thn>$Thn</option>";
-                               }
                                loadThn4();
                             ?>
                         </select>
@@ -98,17 +94,17 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
-                    $banyak_angsur      = validangka(trim($_POST['banyak_angsur']));
-                    $pinjaman           = validangka(trim($_POST['pinjaman']));
-                    @$pokok             = $pinjaman/$banyak_angsur;
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $banyak_angsur      = validangka(trim(isset($_POST['banyak_angsur'])?$_POST['banyak_angsur']:""));
+                    $pinjaman           = validangka(trim(isset($_POST['pinjaman'])?$_POST['pinjaman']:""));
+                    $pokok              = ($banyak_angsur>0)?($pinjaman/$banyak_angsur):0;
                     $jasa               = 0.01*$pinjaman;
-                    $Tgl                = validTeks(trim($_POST['Tgl']));
-                    $Bln                = validTeks(trim($_POST['Bln']));
-                    $Thn                = validTeks(trim($_POST['Thn']));
+                    $Tgl                = validTeks(trim(isset($_POST['Tgl'])?$_POST['Tgl']:""));
+                    $Bln                = validTeks(trim(isset($_POST['Bln'])?$_POST['Bln']:""));
+                    $Thn                = validTeks(trim(isset($_POST['Thn'])?$_POST['Thn']:""));
                     $tgl_pinjam         = $Thn.'-'.$Bln.'-'.$Tgl;
                     $status             = 'Belum Lunas';
-                    if ((isset($id))&&(isset($banyak_angsur))&&(isset($pinjaman))) {
+                    if ((!empty($id))&&($banyak_angsur>0)&&($pinjaman>0)) {
                         switch($action) {
                             case "TAMBAH":
                                 try {
@@ -133,8 +129,6 @@
                 $_sql       = "select peminjaman_koperasi.id,peminjaman_koperasi.tanggal,peminjaman_koperasi.pinjaman,peminjaman_koperasi.banyak_angsur,peminjaman_koperasi.pokok,peminjaman_koperasi.jasa,peminjaman_koperasi.status from peminjaman_koperasi where peminjaman_koperasi.id='$id' order by peminjaman_koperasi.tanggal ";
                 $hasil      = bukaquery($_sql);
                 $jumlah     = mysqli_num_rows($hasil);
-                $ttllembur  = 0;
-                $ttlhr      = 0;
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
@@ -186,13 +180,15 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    $_sql  = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='".validTeks($_GET['id'])."' and angsuran_koperasi.tanggal_pinjam='".validTeks($_GET['tanggal'])."'";
+                    $idhapus      = validTeks(isset($_GET["id"])?$_GET["id"]:"");
+                    $tanggalhapus = validTeks(isset($_GET["tanggal"])?$_GET["tanggal"]:"");
+                    $_sql  = "select angsuran_koperasi.id,angsuran_koperasi.tanggal_pinjam,angsuran_koperasi.tanggal_angsur,angsuran_koperasi.pokok,angsuran_koperasi.jasa from angsuran_koperasi where angsuran_koperasi.id='$idhapus' and angsuran_koperasi.tanggal_pinjam='$tanggalhapus'";
                     $hasil = bukaquery($_sql);
                     while($baris = mysqli_fetch_array($hasil)) {
-                        EditData(" potongan "," angkop='0' WHERE id='".$baris["id"]."' and tahun=year('".$baris["tanggal_angsur"]."') and bulan=(MONTH('".$baris["tanggal_angsur"]."')-1) ");
+                        EditData(" potongan "," angkop='0' WHERE id='".$baris["id"]."' and tahun=year(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) and bulan=MONTH(DATE_SUB('".$baris["tanggal_angsur"]."',INTERVAL 1 MONTH)) ");
                     }
-                    HapusAll(" angsuran_koperasi where id ='".validTeks($_GET['id'])."' and tanggal_pinjam ='".validTeks($_GET['tanggal'])."'");
-                    Hapus(" peminjaman_koperasi "," id ='".validTeks($_GET['id'])."' and tanggal ='".validTeks($_GET['tanggal'])."'","?act=DetailPinjam&action=TAMBAH&id=".validTeks($_GET['id']));
+                    HapusAll(" angsuran_koperasi where id ='$idhapus' and tanggal_pinjam ='$tanggalhapus'");
+                    Hapus(" peminjaman_koperasi "," id ='$idhapus' and tanggal ='$tanggalhapus'","?act=DetailPinjam&action=TAMBAH&id=$idhapus");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

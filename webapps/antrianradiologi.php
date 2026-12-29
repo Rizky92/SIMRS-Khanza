@@ -1,4 +1,10 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
@@ -7,8 +13,6 @@
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Makassar");
- $tanggal= mktime(date("m"),date("d"),date("Y"));
- $jam=date("H:i");
 ?>
 <!doctype html>
 <html lang="en">
@@ -98,9 +102,8 @@
             </div>
         </div>
     </footer>
-    <script type="text/javascript" src="assets/js/jquery-2.1.1.min.js"></script>
+    <script type="text/javascript" src="assets/js/jquery.min.js"></script>
     <script type="text/javascript" src="assets/js/materialize.min.js"></script>
-    <script type="text/javascript" src="assets/js/jquery-ui.min.js"></script>
     <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
     <script data-pace-options='{ "ajax": false }' src='assets/js/pace.min.js'></script>
     <script type="text/javascript" src="assets/js/marquee.js"></script>
@@ -125,7 +128,6 @@
       }
     </script>
 
-    <script type="text/javascript" src="assets/js/jquery.js"></script>
     <script type="text/javascript">
         var auto_refresh = setInterval(
             function() {

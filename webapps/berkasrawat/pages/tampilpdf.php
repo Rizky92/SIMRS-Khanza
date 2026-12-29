@@ -1,5 +1,11 @@
 <?php
      require_once("../../conf/conf.php");
+     ini_set("session.cookie_httponly","1");
+     ini_set("session.cookie_samesite","Lax");
+     ini_set("session.use_strict_mode","1");
+     if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+         ini_set("session.cookie_secure","1");
+     }
      session_start();
      header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
      header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT");
@@ -18,8 +24,8 @@
     <?php
         $norawat      = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
         $norawat      = json_decode(encrypt_decrypt($norawat,"d"),true);
-        if (isset($norawat["no_rawat"])&&isset($_SESSION['ses_vedika'])) {
-            $no_rawat = validTeks4($norawat["no_rawat"],20);
+        $no_rawat     = validTeks4(isset($norawat["no_rawat"])?$norawat["no_rawat"]:"",20);
+        if (($no_rawat!="")&&isset($_SESSION['ses_vedika'])&&(getOne("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.no_rawat='$no_rawat' and reg_periksa.kd_pj='".validTeks4(encrypt_decrypt($_SESSION["carabayar"],"d"),3)."'")>0)) {
             $_sql2 = "SELECT berkas_digital_perawatan.no_rawat,berkas_digital_perawatan.kode,
                       master_berkas_digital.nama,berkas_digital_perawatan.lokasi_file
                       from berkas_digital_perawatan inner join master_berkas_digital

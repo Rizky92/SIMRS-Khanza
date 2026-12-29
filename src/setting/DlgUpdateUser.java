@@ -238,7 +238,9 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,
             pcra_icra_rekap_kinerja_kontraktor=false,pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,
             rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,satu_sehat_mapping_diet=false,satu_sehat_mapping_obat=false,
-            dapur_ringkasan_pembelian=false,penilaian_awal_fungsi_kognitif_moca_ina=false;
+            dapur_ringkasan_pembelian=false,penilaian_awal_fungsi_kognitif_moca_ina=false,satu_sehat_mapping_penjab=false,satu_sehat_coverage=false,penilaian_awal_keperawatan_intensif_dewasa=false,
+            master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,master_masalah_keperawatan_intensif_anak=false,
+            master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,master_rencana_keperawatan_intensif_neonatus=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -918,7 +920,9 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         pcra_icra_jadwal_monitoring_infeksi=false;pcra_icra_pengingat_monitoring_konstruksi=false;pcra_icra_pengingat_monitoring_infeksi=false;pcra_icra_analisis_temuan_konstruksi=false;pcra_icra_analisis_temuan_infeksi=false;
         pcra_icra_rekap_kinerja_kontraktor=false;pcra_icra_rekap_kepatuhan_konstruksi=false;pcra_icra_rekap_kepatuhan_infeksi=false;rekap_kepatuhan_kebersihan_tangan=false;skp_rekap_kepatuhan_petugas=false;
         rekap_kepatuhan_bundle_hais=false;rekap_kepatuhan_audit_ppi=false;rekap_pasien_isolasi=false;penilaian_awal_keperawatan_invasif_non_bedah=false;satu_sehat_mapping_diet=false;satu_sehat_mapping_obat=false;
-        dapur_ringkasan_pembelian=false;penilaian_awal_fungsi_kognitif_moca_ina=false;
+        dapur_ringkasan_pembelian=false;penilaian_awal_fungsi_kognitif_moca_ina=false;satu_sehat_mapping_penjab=false;satu_sehat_coverage=false;penilaian_awal_keperawatan_intensif_dewasa=false;
+        master_masalah_keperawatan_intensif=false;master_rencana_keperawatan_intensif=false;penilaian_awal_keperawatan_intensif_anak=false;master_masalah_keperawatan_intensif_anak=false;master_rencana_keperawatan_intensif_anak=false;
+        penilaian_awal_keperawatan_intensif_neonatus=false;master_masalah_keperawatan_intensif_neonatus=false;master_rencana_keperawatan_intensif_neonatus=false;
         try{
             jml=0;
             for(i=0;i<tbUser.getRowCount();i++){
@@ -1198,7 +1202,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 "user.pcra_icra_jadwal_monitoring_infeksi,user.pcra_icra_pengingat_monitoring_konstruksi,user.pcra_icra_pengingat_monitoring_infeksi,user.pcra_icra_analisis_temuan_konstruksi,"+
                 "user.pcra_icra_analisis_temuan_infeksi,user.pcra_icra_rekap_kinerja_kontraktor,user.pcra_icra_rekap_kepatuhan_konstruksi,user.pcra_icra_rekap_kepatuhan_infeksi,"+
                 "user.rekap_kepatuhan_kebersihan_tangan,user.skp_rekap_kepatuhan_petugas,user.rekap_kepatuhan_bundle_hais,user.rekap_kepatuhan_audit_ppi,user.rekap_pasien_isolasi,"+
-                "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina from user where user.id_user=AES_ENCRYPT(?,'nur')");
+                "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_mapping_diet,user.satu_sehat_mapping_obat,user.penilaian_awal_fungsi_kognitif_moca_ina,user.satu_sehat_mapping_penjab,"+
+                "user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
+                "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
+                "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus from user where user.id_user=AES_ENCRYPT(?,'nur')");
             try {
                 ps.setString(1,user);
                 rs=ps.executeQuery();
@@ -1345,7 +1352,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                     pcra_icra_evaluasi_akhir=rs.getBoolean("pcra_icra_evaluasi_akhir");pcra_icra_item_monitoring_konstruksi=rs.getBoolean("pcra_icra_item_monitoring_konstruksi");pcra_icra_monitoring_konstruksi=rs.getBoolean("pcra_icra_monitoring_konstruksi");pcra_icra_item_evaluasi_konstruksi=rs.getBoolean("pcra_icra_item_evaluasi_konstruksi");pcra_icra_evaluasi_konstruksi=rs.getBoolean("pcra_icra_evaluasi_konstruksi");pcra_icra_rekap_status_proyek=rs.getBoolean("pcra_icra_rekap_status_proyek");pcra_icra_jadwal_monitoring_konstruksi=rs.getBoolean("pcra_icra_jadwal_monitoring_konstruksi");
                     pcra_icra_jadwal_monitoring_infeksi=rs.getBoolean("pcra_icra_jadwal_monitoring_infeksi");pcra_icra_pengingat_monitoring_konstruksi=rs.getBoolean("pcra_icra_pengingat_monitoring_konstruksi");pcra_icra_pengingat_monitoring_infeksi=rs.getBoolean("pcra_icra_pengingat_monitoring_infeksi");pcra_icra_analisis_temuan_konstruksi=rs.getBoolean("pcra_icra_analisis_temuan_konstruksi");pcra_icra_analisis_temuan_infeksi=rs.getBoolean("pcra_icra_analisis_temuan_infeksi");pcra_icra_rekap_kinerja_kontraktor=rs.getBoolean("pcra_icra_rekap_kinerja_kontraktor");pcra_icra_rekap_kepatuhan_konstruksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_konstruksi");
                     pcra_icra_rekap_kepatuhan_infeksi=rs.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");rekap_kepatuhan_kebersihan_tangan=rs.getBoolean("rekap_kepatuhan_kebersihan_tangan");skp_rekap_kepatuhan_petugas=rs.getBoolean("skp_rekap_kepatuhan_petugas");rekap_kepatuhan_bundle_hais=rs.getBoolean("rekap_kepatuhan_bundle_hais");rekap_kepatuhan_audit_ppi=rs.getBoolean("rekap_kepatuhan_audit_ppi");rekap_pasien_isolasi=rs.getBoolean("rekap_pasien_isolasi");penilaian_awal_keperawatan_invasif_non_bedah=rs.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");satu_sehat_kirim_nutritionorder=rs.getBoolean("satu_sehat_kirim_nutritionorder");
-                    satu_sehat_mapping_diet=rs.getBoolean("satu_sehat_mapping_diet");penilaian_awal_fungsi_kognitif_moca_ina=rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");
+                    satu_sehat_mapping_diet=rs.getBoolean("satu_sehat_mapping_diet");penilaian_awal_fungsi_kognitif_moca_ina=rs.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");satu_sehat_mapping_penjab=rs.getBoolean("satu_sehat_mapping_penjab");satu_sehat_coverage=rs.getBoolean("satu_sehat_coverage");penilaian_awal_keperawatan_intensif_dewasa=rs.getBoolean("penilaian_awal_keperawatan_intensif_dewasa");master_masalah_keperawatan_intensif=rs.getBoolean("master_masalah_keperawatan_intensif");master_rencana_keperawatan_intensif=rs.getBoolean("master_rencana_keperawatan_intensif");
+                    penilaian_awal_keperawatan_intensif_anak=rs.getBoolean("penilaian_awal_keperawatan_intensif_anak");master_masalah_keperawatan_intensif_anak=rs.getBoolean("master_masalah_keperawatan_intensif_anak");master_rencana_keperawatan_intensif_anak=rs.getBoolean("master_rencana_keperawatan_intensif_anak");penilaian_awal_keperawatan_intensif_neonatus=rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");master_masalah_keperawatan_intensif_neonatus=rs.getBoolean("master_masalah_keperawatan_intensif_neonatus");master_rencana_keperawatan_intensif_neonatus=rs.getBoolean("master_rencana_keperawatan_intensif_neonatus");
                     setTampil();setTampil2();
                 }
                 LCount.setText(""+tabMode.getRowCount());
@@ -2207,7 +2215,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         }
 
         if("[E]Sirkulasi Non Medis 2".toLowerCase().contains(TCari.getText().toLowerCase())){
-            tabMode.addRow(new Object[]{false,"[E]Sirkulasi Non Medis 2",sirkulasi_non_medis});
+            tabMode.addRow(new Object[]{false,"[E]Sirkulasi Non Medis 2",sirkulasi_non_medis2});
         }
 
         if("[E]Retur Ke Suplier Non Medis".toLowerCase().contains(TCari.getText().toLowerCase())){
@@ -6152,6 +6160,50 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             tabMode.addRow(new Object[]{false,"[M]Pengkajian Awal Fungsi Kognitif MoCA-INA",penilaian_awal_fungsi_kognitif_moca_ina});
         }
 
+        if("[L]Mapping Jenis Bayar Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Mapping Jenis Bayar Satu Sehat",satu_sehat_mapping_penjab});
+        }
+
+        if("[L]Coverage/Kepesertaan Pasien Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[L]Coverage/Kepesertaan Pasien Satu Sehat",satu_sehat_coverage});
+        }
+
+        if("[M]Pengkajian Awal Keperawatan Intensif Dewasa".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Pengkajian Awal Keperawatan Intensif Dewasa",penilaian_awal_keperawatan_intensif_dewasa});
+        }
+
+        if("[M]Master Masalah Keperawatan HCU/ICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Masalah Keperawatan HCU/ICU",master_masalah_keperawatan_intensif});
+        }
+
+        if("[M]Master Rencana Keperawatan HCU/ICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Rencana Keperawatan HCU/ICU",master_rencana_keperawatan_intensif});
+        }
+
+        if("[M]Pengkajian Awal Keperawatan Intensif Anak".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Pengkajian Awal Keperawatan Intensif Anak",penilaian_awal_keperawatan_intensif_anak});
+        }
+
+        if("[M]Master Masalah Keperawatan PICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Masalah Keperawatan PICU",master_masalah_keperawatan_intensif_anak});
+        }
+
+        if("[M]Master Rencana Keperawatan PICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Rencana Keperawatan PICU",master_rencana_keperawatan_intensif_anak});
+        }
+
+        if("[M]Pengkajian Awal Keperawatan Intensif Neonatus".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Pengkajian Awal Keperawatan Intensif Neonatus",penilaian_awal_keperawatan_intensif_neonatus});
+        }
+
+        if("[M]Master Masalah Keperawatan NICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Masalah Keperawatan NICU",master_masalah_keperawatan_intensif_neonatus});
+        }
+
+        if("[M]Master Rencana Keperawatan NICU".toLowerCase().contains(TCari.getText().toLowerCase())){
+            tabMode.addRow(new Object[]{false,"[M]Master Rencana Keperawatan NICU",master_rencana_keperawatan_intensif_neonatus});
+        }
+                
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[S]Suplier Toko",toko_suplier});
         }
@@ -11219,6 +11271,50 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","penilaian_awal_fungsi_kognitif_moca_ina='"+tbUser.getValueAt(i,2).toString()+"'");
             }
 
+            if("[L]Mapping Jenis Bayar Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_mapping_penjab='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[L]Coverage/Kepesertaan Pasien Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_coverage='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Pengkajian Awal Keperawatan Intensif Dewasa".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","penilaian_awal_keperawatan_intensif_dewasa='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Masalah Keperawatan HCU/ICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_masalah_keperawatan_intensif='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Rencana Keperawatan HCU/ICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_rencana_keperawatan_intensif='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Pengkajian Awal Keperawatan Intensif Anak".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","penilaian_awal_keperawatan_intensif_anak='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Masalah Keperawatan PICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_masalah_keperawatan_intensif_anak='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Rencana Keperawatan PICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_rencana_keperawatan_intensif_anak='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Pengkajian Awal Keperawatan Intensif Neonatus".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","penilaian_awal_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Masalah Keperawatan NICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+
+            if("[M]Master Rencana Keperawatan NICU".equals(tbUser.getValueAt(i,1).toString())){
+                Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,2).toString()+"'");
+            }
+                    
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","toko_suplier='"+tbUser.getValueAt(i,2).toString()+"'");
             }

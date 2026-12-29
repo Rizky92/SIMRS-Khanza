@@ -1,4 +1,14 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
     include '../../../conf/conf.php';
 ?>
 <html>
@@ -7,7 +17,7 @@
     </head>
     <body>
    <?php
-        $keyword = validTeks($_GET['keyword']);
+        $keyword = validTeks((isset($_GET['keyword'])?$_GET['keyword']:""));
         $_sql    = "SELECT pencapaian_kinerja.kode_pencapaian,pencapaian_kinerja.nama_pencapaian,pencapaian_kinerja.indek FROM pencapaian_kinerja where pencapaian_kinerja.kode_pencapaian like '%".$keyword."%' or pencapaian_kinerja.nama_pencapaian like '%".$keyword."%' ORDER BY pencapaian_kinerja.indek desc";
         $hasil   = bukaquery($_sql);
         $jumlah  = mysqli_num_rows($hasil);

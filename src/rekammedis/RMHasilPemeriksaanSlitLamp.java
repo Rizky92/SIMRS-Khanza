@@ -1582,7 +1582,7 @@ public final class RMHasilPemeriksaanSlitLamp extends javax.swing.JDialog {
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),4).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()));
 
-            Valid.MyReportqry("rptCetakHasilPemeriksaanSLitLamp.jasper","report","::[ Formulir Hasil Pemeriksaan Slit Lamp ]::",
+            Valid.MyReportqry("rptCetakHasilPemeriksaanSlitLamp.jasper","report","::[ Formulir Hasil Pemeriksaan Slit Lamp ]::",
                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,hasil_pemeriksaan_slit_lamp.tanggal,"+
                 "hasil_pemeriksaan_slit_lamp.kd_dokter,dokter.nm_dokter,hasil_pemeriksaan_slit_lamp.diagnosa_klinis,hasil_pemeriksaan_slit_lamp.kiriman_dari,"+
                 "hasil_pemeriksaan_slit_lamp.hasil_pemeriksaan from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1909,7 +1909,6 @@ public final class RMHasilPemeriksaanSlitLamp extends javax.swing.JDialog {
                 ApiOrthanc orthanc=new ApiOrthanc();
                 orthanc.AmbilJpg2(tbListDicom.getValueAt(tbListDicom.getSelectedRow(),2).toString());
                 try {
-                    CloseableHttpClient httpClient = HttpClients.createDefault();
                     HttpPost post = new HttpPost("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/hasilpemeriksaanslitlamp/pages/upload/service.php");
                     System.out.println("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/hasilpemeriksaanslitlamp/pages/upload/service.php");
                     post.setHeader("Content-Type", "application/json");
@@ -1923,7 +1922,7 @@ public final class RMHasilPemeriksaanSlitLamp extends javax.swing.JDialog {
                                     "\"norawat\":\""+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"\"" +
                                 "}";
                     post.setEntity(new StringEntity(json));
-                    try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
+                    try (CloseableHttpClient httpClient = HttpClients.createDefault(); CloseableHttpResponse response = httpClient.execute(post)) {
                         json=EntityUtils.toString(response.getEntity());
                         root = mapper.readTree(json);
                         JOptionPane.showMessageDialog(null,root.path("metadata").path("message").asText());
@@ -2171,7 +2170,6 @@ public final class RMHasilPemeriksaanSlitLamp extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.gethasil_pemeriksaan_slit_lamp());
         BtnHapus.setEnabled(akses.gethasil_pemeriksaan_slit_lamp());
-        BtnEdit.setEnabled(akses.gethasil_pemeriksaan_slit_lamp());
         BtnEdit.setEnabled(akses.gethasil_pemeriksaan_slit_lamp());
         if(akses.getjml2()>=1){
             KdDokter.setEditable(false);

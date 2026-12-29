@@ -1,13 +1,18 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
-    <div class="entry">
+    <div class="entry"> 
         <div align="center" class="link">
             <a href=?act=InputPendidikan&action=TAMBAH>| Input Data |</a>
             <a href=?act=ListPendidikan>| List Data |</a>
             <a href=?act=HomeAdmin>| Menu Utama |</a>
-        </div>
+        </div>   
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                    $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                    $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                     $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                     $keyword = validTeks($keyword);
                     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -26,8 +31,8 @@
         <?php
             $_sql   = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan where pendidikan.tingkat like '%".$keyword."%' ORDER BY pendidikan.indek DESC,pendidikan.tingkat";
             $hasil  = bukaquery($_sql);
-            $jumlah = mysqli_num_rows($hasil);
-            if(mysqli_num_rows($hasil)!=0) {
+            $jumlah = mysqli_num_rows($hasil);       
+            if(mysqli_num_rows($hasil)!=0) {            
                 echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='12%'><div align='center'>Proses</div></td>
@@ -41,8 +46,8 @@
                             echo "<tr class='isi'>
                                     <td>
                                         <center>
-                                           <a href=?act=InputPendidikan&action=UBAH&tingkat=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                           <a href="?act=ListPendidikan&action=HAPUS&tingkat=<?php print $baris[0] ?>" >[hapus]</a>
+                                           <a href=?act=InputPendidikan&action=UBAH&tingkat=".urlencode(str_replace(" ","_",$baris[0])).">[edit]</a>";?>
+                                           <a href="?act=ListPendidikan&action=HAPUS&tingkat=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
                                 <?php
                                 echo "</center>
                                     </td>
@@ -68,9 +73,9 @@
             }
 
             $hapus=isset($_GET['action'])?$_GET['action']:NULL;
-            if ($hapus) {
+            if ($hapus=="HAPUS") {
                 try {
-                    Hapus(" pendidikan "," tingkat ='".validTeks($_GET['tingkat'])."' ","?act=ListPendidikan");
+                    Hapus(" pendidikan "," tingkat ='".validTeks(isset($_GET['tingkat'])?$_GET['tingkat']:"")."' ","?act=ListPendidikan");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
@@ -80,8 +85,8 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                      <tr class='head'>
-                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?&keyword=$keyword>Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?&keyword=$keyword>Excel</a> |</div></td>
-                     </tr>
+                        <td width='12%'><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikan.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/pendidikan/LaporanPendidikanExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
+                     </tr>     
                   </table>");
         ?>
     </div>

@@ -139,8 +139,8 @@ public final class SuratBebasTato extends javax.swing.JDialog {
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
-        NoSurat.setDocument(new batasInput((byte)25).getKata(NoSurat));
-        TNoRw.setDocument(new batasInput((byte)25).getKata(TNoRw));
+        NoSurat.setDocument(new batasInput((byte)20).getKata(NoSurat));
+        TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         Keperluan.setDocument(new batasInput((byte)50).getKata(Keperluan));
         ChkInput.setSelected(false);
@@ -812,7 +812,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else{
             if(Sequel.menyimpantf("surat_bebas_tato","?,?,?,?,?","No.Surat",5,new String[]{
                     NoSurat.getText(),TNoRw.getText(),Valid.SetTgl(TanggalPeriksa.getSelectedItem()+""),HasilPeriksa.getSelectedItem()+"",Keperluan.getText()
@@ -868,7 +868,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         }else if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"pasien");
         }else if(Keperluan.getText().trim().equals("")){
-            Valid.textKosong(TNoRw,"Keperluan");
+            Valid.textKosong(Keperluan,"Keperluan");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("surat_bebas_tato","no_surat=?","no_surat=?,no_rawat=?,tanggalperiksa=?,hasilperiksa=?,keperluan=?",6,new String[]{
@@ -1249,8 +1249,8 @@ public final class SuratBebasTato extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1707,6 +1707,7 @@ public final class SuratBebasTato extends javax.swing.JDialog {
         TNoRM.setText("");
         TPasien.setText("");
         NoSurat.setText("");
+        HasilPeriksa.setSelectedIndex(0);
         Keperluan.setText("");
         TanggalPeriksa.setDate(new Date());
         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(surat_bebas_tato.no_surat,3),signed)),0) from surat_bebas_tato where surat_bebas_tato.tanggalperiksa='"+Valid.SetTgl(TanggalPeriksa.getSelectedItem()+"")+"' ",

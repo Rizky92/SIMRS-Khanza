@@ -61,7 +61,6 @@ public class DlgHarianKlasifikasiPasienRanap extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
     }
 
     /** This method is called from within the constructor to
@@ -425,6 +424,19 @@ public class DlgHarianKlasifikasiPasienRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        runBackground(() ->prosesCari());
+}//GEN-LAST:event_btnCariActionPerformed
+
+private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnCariKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            btnCariActionPerformed(null);
+        }else{
+            Valid.pindah(evt, Tgl2, BtnPrint);
+        }
+}//GEN-LAST:event_btnCariKeyPressed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        runBackground(() ->prosesCari());
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -447,18 +459,6 @@ public class DlgHarianKlasifikasiPasienRanap extends javax.swing.JDialog {
                 }
             });
         }
-    }//GEN-LAST:event_btnCariActionPerformed
-
-    private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnCariKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            btnCariActionPerformed(null);
-        }else{
-            Valid.pindah(evt, Tgl2, BtnPrint);
-        }
-    }//GEN-LAST:event_btnCariKeyPressed
-
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->prosesCari());
     }//GEN-LAST:event_formWindowOpened
 
     private void TCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariKeyPressed
@@ -684,15 +684,15 @@ public class DlgHarianKlasifikasiPasienRanap extends javax.swing.JDialog {
                     }
 
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='middle' align='center'>").append(i).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
-                            append("<td valign='middle' align='center'>").append(minimal).append("</td>").
-                            append("<td valign='middle' align='center'>").append(partial).append("</td>").
-                            append("<td valign='middle' align='center'>").append(total).append("</td>").
-                            append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
-                        append("</tr>");
+                                    append("<td valign='middle' align='center'>").append(i).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(minimal).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(partial).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(total).append("</td>").
+                                    append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
+                                append("</tr>");
                     i++;
                 }
                 if(i>1){

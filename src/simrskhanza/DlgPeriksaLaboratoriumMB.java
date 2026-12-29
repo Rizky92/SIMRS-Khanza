@@ -2055,7 +2055,7 @@ public final class DlgPeriksaLaboratoriumMB extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         try{
-            for(i=0;i<tbPemeriksaan.getRowCount();i++){
+       for(i=tbPemeriksaan.getRowCount()-1;i>=0;i--){
                 if(tbPemeriksaan.getValueAt(i,0).toString().equals("true")){
                     tabMode.removeRow(i);
                 }

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -83,7 +83,7 @@
                         $datadokter     = "";
                         $querydokter=bukaquery("select dokter.kd_dokter,left(dokter.nm_dokter,20) as dokter,spesialis.nm_sps,dokter.no_ijn_praktek,pegawai.photo,dokter.no_telp from dokter inner join spesialis on dokter.kd_sps=spesialis.kd_sps inner join pegawai on dokter.kd_dokter=pegawai.nik where dokter.status='1' and dokter.kd_dokter<>'-' group by spesialis.nm_sps limit 5");
                         while($rsquerydokter = mysqli_fetch_array($querydokter)) {
-                            @$src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/penggajian/$rsquerydokter[4]"));
+                            $src = "fotodokter.php?kd=".urlencode($rsquerydokter[0]);
                             $datadokter=$datadokter.
                                "<div class='col-md-4 col-sm-6'>
                                     <div class='team-thumb wow fadeInUp' data-wow-delay='".$delay."s'>
@@ -106,12 +106,13 @@
                             $delay=$delay+0.2;
                         }
                         $_SESSION["dokter"]=$datadokter;
+                        $_SESSION["dokterdelay"]=$delay;
                     }
 
                     echo $_SESSION["dokter"];
                 ?>
                 <div class="col-md-4 col-sm-6">
-                     <div class="wow fadeInUp" data-wow-delay="<?=$delay;?>s">
+                     <div class="wow fadeInUp" data-wow-delay="<?=isset($_SESSION["dokterdelay"])?$_SESSION["dokterdelay"]:0.2;?>s">
                          <br/><br/><br/><br/><center><a href='index.php?act=DokterKami' class="btn btn-warning" >Tampilkan Semua Dokter</a></center>
                      </div>
                 </div>

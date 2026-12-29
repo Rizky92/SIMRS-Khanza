@@ -2954,7 +2954,6 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             ChkCari.setSelected(true);
             chkPolri.setSelected(false);
             chkTNI.setSelected(false);
-            chkTNI.setSelected(false);
             chkPolri.setSelected(false);
             BtnGolonganPolri.setEnabled(false);
             BtnSatuanPolri.setEnabled(false);
@@ -4820,7 +4819,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                     ps.setString(1,root.path("NOKAPST").asText());
                     rs=ps.executeQuery();
                     if(rs.next()){
-                        statuspasien="lama";
+                        statuspasien="Lama";                        
                         TNo.setText(rs.getString("no_rkm_medis"));
                         TNm.setText(rs.getString("nm_pasien"));
                         CMbGd.setSelectedItem(rs.getString("gol_darah"));
@@ -4943,7 +4942,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        statuspasien="baru";
+                        statuspasien="Baru";
                         autoNomor();
                     }
                 } catch (Exception e) {
@@ -5317,8 +5316,8 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                     klg,TBiaya.getText(),"Belum","Lama","Ralan",Kdpnj.getText(),umur,sttsumur,"Belum Bayar",status
                 })==true){
                     UpdateUmur();
+                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?,'1','Y','0','0'","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+NoRujukan.getText()+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
-                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     if(Sequel.cariInteger(
                             "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien "+
                             "inner join reg_periksa inner join pasien on "+
@@ -5350,8 +5349,8 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                     klg,Sequel.cariIsi("select poliklinik.registrasilama from poliklinik where poliklinik.kd_poli='IGDK'"),"Belum","Lama","Ralan",Kdpnj.getText(),umur,sttsumur,"Belum Bayar",status
                 })==true){
                     UpdateUmur();
+                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?,'1','Y','0','0'","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+NoRujukan.getText()+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
-                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     if(Sequel.cariInteger(
                             "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien "+
                             "inner join reg_periksa inner join pasien on "+
@@ -5410,10 +5409,10 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
         Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0",Kelurahan.getText()});
         Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0",Kecamatan.getText()});
         Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0",Kabupaten.getText()});
-        Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{Kdpnj.getText(),nmpnj.getText()});
+        Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{Kdpnj.getText(),nmpnj.getText()});
         Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0",Propinsi.getText()});
 
-        if(statuspasien.equals("baru")){
+        if(statuspasien.equals("Baru")){
             autoNomor();
             if(Sequel.menyimpantf2("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
                     TNo.getText(),TNm.getText(),TKtp.getText(),CmbJk.getSelectedItem().toString().substring(0,1),TTmp.getText(),
@@ -5433,7 +5432,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                         });
                     }
                     if(chkPolri.isSelected()==true){
-                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                             TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                             kdsatuanpolri.getText(),kdjabatanpolri.getText()
                         });
@@ -5447,7 +5446,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             }else{
                 autoNomor();
             }
-        }else if(statuspasien.equals("lama")){
+        }else if(statuspasien.equals("Lama")){
             Sequel.mengedit("pasien","no_rkm_medis=?","no_rkm_medis=?,nm_pasien=?,no_ktp=?,jk=?,tmp_lahir=?,"+
                 "tgl_lahir=?,alamat=?,gol_darah=?,pekerjaan=?,stts_nikah=?,agama=?,tgl_daftar=?,no_tlp=?,umur=?"+
                 ",pnd=?,keluarga=?,namakeluarga=?,kd_pj=?,no_peserta=?,kd_kel=?,kd_kec=?,kd_kab=?,nm_ibu=?,pekerjaanpj=?,"+

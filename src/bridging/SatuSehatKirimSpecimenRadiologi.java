@@ -466,42 +466,42 @@ public final class SatuSehatKirimSpecimenRadiologi extends javax.swing.JDialog {
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi2'>").
-                    append("<td valign='top' colspan='12' align='center'>").
-                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                        append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SPECIMEN RADIOLOGI<br><br></font>").
-                    append("</td>").
-                append("</tr>").
-                append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Sampel</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pemeriksaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Code</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi System</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Display</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Service Request</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
-                append("</tr>");
+                            append("<td valign='top' colspan='12' align='center'>").
+                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT SPECIMEN RADIOLOGI<br><br></font>").
+                            append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Sampel</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pemeriksaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Code</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi System</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Display</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Service Request</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
+                        append("</tr>");
             for (i = 0; i < tabMode.getRowCount(); i++) {
                 htmlContent.append("<tr class='isi'>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                    append("</tr>");
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                            append("</tr>");
             }
             LoadHTML.setText(
                 "<html>"+
@@ -702,13 +702,13 @@ public final class SatuSehatKirimSpecimenRadiologi extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,3).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"request\": [" +
                                             "{" +
@@ -796,13 +796,13 @@ public final class SatuSehatKirimSpecimenRadiologi extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,3).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"request\": [" +
                                             "{" +
@@ -944,55 +944,7 @@ public final class SatuSehatKirimSpecimenRadiologi extends javax.swing.JDialog {
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=permintaan_pemeriksaan_radiologi.kd_jenis_prw "+
                    "left join satu_sehat_specimen_radiologi on satu_sehat_servicerequest_radiologi.noorder=satu_sehat_specimen_radiologi.noorder "+
                    "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=satu_sehat_specimen_radiologi.kd_jenis_prw "+
-                   "where reg_periksa.tgl_registrasi between ? and ? "+
-                   (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
-                   "pasien.nm_pasien like ? or pasien.no_ktp like ? or jns_perawatan_radiologi.nm_perawatan like ? or "+
-                   "satu_sehat_mapping_radiologi.sampel_code like ? or permintaan_radiologi.noorder like ?)"));
-            try {
-                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
-                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                if(!TCari.getText().equals("")){
-                    ps.setString(3,"%"+TCari.getText()+"%");
-                    ps.setString(4,"%"+TCari.getText()+"%");
-                    ps.setString(5,"%"+TCari.getText()+"%");
-                    ps.setString(6,"%"+TCari.getText()+"%");
-                    ps.setString(7,"%"+TCari.getText()+"%");
-                    ps.setString(8,"%"+TCari.getText()+"%");
-                    ps.setString(9,"%"+TCari.getText()+"%");
-                }
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("noorder"),
-                        rs.getString("tgl_sampel")+" "+rs.getString("jam_sampel"),rs.getString("nm_perawatan"),rs.getString("sampel_code"),rs.getString("sampel_system"),
-                        rs.getString("sampel_display"),rs.getString("id_servicerequest"),rs.getString("kd_jenis_prw"),rs.getString("id_specimen"),accession.getNoACSN(rs.getString("noorder"),rs.getString("kd_jenis_prw"))
-                    });
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
-            }
-
-            ps=koneksi.prepareStatement(
-                   "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_radiologi.noorder,"+
-                   "permintaan_radiologi.tgl_sampel,permintaan_radiologi.jam_sampel,jns_perawatan_radiologi.nm_perawatan,"+
-                   "satu_sehat_mapping_radiologi.sampel_code,satu_sehat_mapping_radiologi.sampel_system,satu_sehat_mapping_radiologi.sampel_display,satu_sehat_servicerequest_radiologi.id_servicerequest,"+
-                   "permintaan_pemeriksaan_radiologi.kd_jenis_prw,ifnull(satu_sehat_specimen_radiologi.id_specimen,'') as id_specimen "+
-                   "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join permintaan_radiologi on permintaan_radiologi.no_rawat=reg_periksa.no_rawat "+
-                   "inner join permintaan_pemeriksaan_radiologi on permintaan_pemeriksaan_radiologi.noorder=permintaan_radiologi.noorder "+
-                   "inner join jns_perawatan_radiologi on jns_perawatan_radiologi.kd_jenis_prw=permintaan_pemeriksaan_radiologi.kd_jenis_prw "+
-                   "inner join satu_sehat_mapping_radiologi on satu_sehat_mapping_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw "+
-                   "inner join satu_sehat_servicerequest_radiologi on satu_sehat_servicerequest_radiologi.noorder=permintaan_pemeriksaan_radiologi.noorder "+
-                   "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=permintaan_pemeriksaan_radiologi.kd_jenis_prw "+
-                   "left join satu_sehat_specimen_radiologi on satu_sehat_servicerequest_radiologi.noorder=satu_sehat_specimen_radiologi.noorder "+
-                   "and satu_sehat_servicerequest_radiologi.kd_jenis_prw=satu_sehat_specimen_radiologi.kd_jenis_prw "+
-                   "where reg_periksa.tgl_registrasi between ? and ? "+
+                   "where permintaan_radiologi.tgl_sampel<>'0000-00-00' and reg_periksa.tgl_registrasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or jns_perawatan_radiologi.nm_perawatan like ? or "+
                    "satu_sehat_mapping_radiologi.sampel_code like ? or permintaan_radiologi.noorder like ?)"));

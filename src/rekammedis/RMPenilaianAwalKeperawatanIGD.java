@@ -5717,7 +5717,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             CacatFisik.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()); 
             KeluhanUtama.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
             RPD.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             RPO.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
@@ -5857,7 +5857,6 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnHapus.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
-        BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnEdit.setEnabled(akses.getpenilaian_awal_keperawatan_igd());
         BtnTambahMasalah.setEnabled(akses.getmaster_masalah_keperawatan_igd());
         BtnTambahRencana.setEnabled(akses.getmaster_rencana_keperawatan_igd());
@@ -6061,7 +6060,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 for(i=0;i<tbMasalahKeperawatan.getRowCount();i++){
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
                         for(JsonNode list:response){
-                            if(list.path("KodeMasalah").asText().toLowerCase().equals(tbMasalahKeperawatan.getValueAt(i,1).toString())&&
+                            if(list.path("KodeMasalah").asText().equals(tbMasalahKeperawatan.getValueAt(i,1).toString())&&
                                     list.path("NamaRencana").asText().toLowerCase().contains(TCariRencana.getText().toLowerCase())){
                                 tabModeRencana.addRow(new Object[]{
                                     false,list.path("KodeRencana").asText(),list.path("NamaRencana").asText()

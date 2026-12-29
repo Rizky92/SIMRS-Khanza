@@ -1039,7 +1039,7 @@ public final class DlgAuditKepatuhanAPD extends javax.swing.JDialog {
                                 "from audit_kepatuhan_apd inner join pegawai on audit_kepatuhan_apd.nik=pegawai.nik where audit_kepatuhan_apd.tanggal between "+
                                 "'"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59' "+
                                 "and (audit_kepatuhan_apd.nik like '%"+TCari.getText().trim()+"%' or pegawai.nama like '%"+TCari.getText().trim()+"%' or "+
-                                "pegawai.jbtn like '%"+TCari.getText().trim()+"%' audit_kepatuhan_apd.tindakan like '%"+TCari.getText().trim()+"%') order by audit_kepatuhan_apd.tanggal",param);
+                                "pegawai.jbtn like '%"+TCari.getText().trim()+"%' or audit_kepatuhan_apd.tindakan like '%"+TCari.getText().trim()+"%') order by audit_kepatuhan_apd.tanggal",param);
                         }
                         break;
                 }
@@ -1521,6 +1521,9 @@ public final class DlgAuditKepatuhanAPD extends javax.swing.JDialog {
                 SarungTangan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
                 Apron.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
                 Sepatu.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+                Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(11,13));
+                Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(14,16));
+                Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(17,19));
                 Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
         }

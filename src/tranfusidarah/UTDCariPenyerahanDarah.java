@@ -1170,6 +1170,7 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void ppCetakNotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCetakNotaActionPerformed
+        if(tbDokter.getSelectedRow()!= -1){
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
             Valid.textKosong(TCari,"No.Nota");
@@ -1180,6 +1181,9 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
             Valid.panggilUrl("billing/NotaDarah2.php?nopenyerahan="+tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
         }
         this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_ppCetakNotaActionPerformed
 
     private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusActionPerformed
@@ -1473,8 +1477,8 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
                         }
                         Sequel.meghapus("utd_penggunaan_medis_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
 
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -1519,8 +1523,8 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
                         }
                         Sequel.meghapus("utd_penggunaan_penunjang_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
 
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -1585,8 +1589,8 @@ public class UTDCariPenyerahanDarah extends javax.swing.JDialog {
                         Sequel.meghapus("utd_penggunaan_medis_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         Sequel.meghapus("utd_penggunaan_penunjang_penyerahan_darah","no_penyerahan",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
 
-                        runBackground(() ->tampil());
                         emptTeks();
+                        runBackground(() ->tampil());
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }

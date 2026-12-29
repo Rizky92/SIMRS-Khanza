@@ -304,7 +304,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         TCariMB.setDocument(new batasInput((byte)100).getKata(TCariMB));
         TNoPermintaanPK.setDocument(new batasInput((byte)15).getKata(TNoPermintaanPK));
         TNoPermintaanPA.setDocument(new batasInput((int)15).getKata(TNoPermintaanPA));
-        TNoPermintaanMB.setDocument(new batasInput((int)15).getKata(TNoPermintaanPA));
+        TNoPermintaanMB.setDocument(new batasInput((int)15).getKata(TNoPermintaanMB));
         InformasiTambahan.setDocument(new batasInput((int)60).getKata(InformasiTambahan));
         DiagnosisKlinis.setDocument(new batasInput((int)80).getKata(DiagnosisKlinis));
         DiperolehDengan.setDocument(new batasInput((int)40).getKata(DiperolehDengan));
@@ -2444,7 +2444,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         try{
-            for(i=0;i<tbDetailPK.getRowCount();i++){
+       for(i=tbDetailPK.getRowCount()-1;i>=0;i--){
                 if(tbDetailPK.getValueAt(i,0).toString().equals("true")){
                     tabMode.removeRow(i);
                 }
@@ -2452,7 +2452,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
         }catch(Exception ex){
         }
         try{
-            for(i=0;i<tbDetailMB.getRowCount();i++){
+       for(i=tbDetailMB.getRowCount()-1;i>=0;i--){
                 if(tbDetailMB.getValueAt(i,0).toString().equals("true")){
                     tabModeDetailMB.removeRow(i);
                 }
@@ -2637,7 +2637,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
             autoNomor();
         }else if(TabRawat.getSelectedIndex()==1){
             autoNomor2();
-        }else if(TabRawat.getSelectedIndex()==1){
+        }else if(TabRawat.getSelectedIndex()==2){
             autoNomor3();
         }
     }//GEN-LAST:event_TabRawatStateChanged
@@ -3021,7 +3021,7 @@ public final class DlgPermintaanLaboratorium extends javax.swing.JDialog {
 
             for(i2=0;i2<tbTarifPK.getRowCount();i2++){
                 if(tbTarifPK.getValueAt(i2,0).toString().equals("true")){
-                    tabMode.addRow(new Object[]{false,tbTarifPK.getValueAt(i2,2).toString(),"","",""});
+                    tabMode.addRow(new Object[]{false,tbTarifPK.getValueAt(i2,2).toString(),"","","",""});
                     pstampil=koneksi.prepareStatement(
                         "select template_laboratorium.id_template,template_laboratorium.Pemeriksaan,template_laboratorium.satuan,template_laboratorium.nilai_rujukan_ld,template_laboratorium.nilai_rujukan_la,template_laboratorium.nilai_rujukan_pd,"+
                         "template_laboratorium.nilai_rujukan_pa from template_laboratorium where template_laboratorium.kd_jenis_prw=? "+(TCari.getText().trim().equals("")?"":"and template_laboratorium.Pemeriksaan like ? ")+

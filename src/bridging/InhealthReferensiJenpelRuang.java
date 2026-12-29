@@ -685,7 +685,7 @@ public class InhealthReferensiJenpelRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_KdJenisPelayananKeyPressed
 
     private void NmJenisPelayananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmJenisPelayananKeyPressed
-        Valid.pindah(evt,NmJenisPelayanan,BtnSimpan);
+        Valid.pindah(evt,Tarif,BtnSimpan);
     }//GEN-LAST:event_NmJenisPelayananKeyPressed
 
     private void NmJenisPelayananActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NmJenisPelayananActionPerformed

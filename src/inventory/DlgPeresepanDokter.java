@@ -1583,7 +1583,9 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     }//GEN-LAST:event_tbObatResepRacikanKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if (tbObatResepRacikan.getSelectedRow() != -1) {
+        if(tbObatResepRacikan.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if (tbObatResepRacikan.getSelectedRow() != -1) {
             if (JOptionPane.showConfirmDialog(null, "Apakah anda yakin ingin menghapus resep racikan ini?", "Hapus Racikan", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 for (int i = tbDetailResepObatRacikan.getRowCount() - 1; i >= 0; i--) {
                     if (tbDetailResepObatRacikan.getValueAt(i, 0).toString().equals(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(), 0).toString())) {

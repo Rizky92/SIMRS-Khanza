@@ -3,7 +3,6 @@
     header("Content-Disposition: attachment; filename=LaporanBank.xls");
     header("Pragma: no-cache");
     header("Expires: 0");
-    print isset($header)?$header:NULL;
     include '../../../conf/conf.php';
 ?>
 <html>
@@ -16,8 +15,8 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT bidang.nama FROM bidang where bidang.nama like '%".$keyword."%' ORDER BY bidang.nama ASC ";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);

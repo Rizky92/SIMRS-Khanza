@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -17,7 +17,7 @@
    }else{
 	$bulan=$baris[1];
    }
-   $action      =$_GET['action'];
+   $action      =validTeks(isset($_GET['action'])?$_GET['action']:"");
 
     $_sqllibur = "select `tanggal`, `ktg`
                         from set_hari_libur
@@ -32,8 +32,7 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action      =$_GET['action'];
-                $keyword     =validTeks($_GET['keyword']);
+                $keyword     =validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
         ?>
             <table width="100%" align="center">
@@ -47,7 +46,7 @@
             <div align="center"><input name=BtnCari type=submit class="button" value="&nbsp;&nbsp;Cari&nbsp;&nbsp;"></div><br>
         <div style="width: 598px; height: 400px; overflow: auto;">
     <?php
-        $keyword=trim($_POST['keyword']);
+        $keyword=trim(isset($_POST['keyword'])?$_POST['keyword']:"");
         $keyword= validTeks($keyword);
         if (empty($awal)) $awal=0;
         $_sql = "select id,nik,nama,jk,jbtn,jnj_jabatan,departemen,bidang,stts_wp,stts_kerja,
@@ -108,10 +107,10 @@
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Mulai Kontrak</strong></font></div></td>
                          <td width='100px'><div align='center'><font size='2' face='Tahoma'><strong>Photo</strong></font></div></td>
                     </tr>";
+                    $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
+                    $hasil2        = bukaquery($_sql2);
+                    $baris2        = mysqli_fetch_row($hasil2);
                     while($baris = mysqli_fetch_array($hasil)) {
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
 			 $jmlmsk         = $baris2[0];
 			 if($baris["wajibmasuk"]==-1){
 			     $jmlmsk=0;
@@ -119,8 +118,6 @@
 			     $jmlmsk=$baris2[1]-4;
 			 }else if($baris["wajibmasuk"]!=0){
 			     $jmlmsk=$baris["wajibmasuk"];
-			 }else if(!($baris["wajibmasuk"]==0)){
-			     $jmlmsk=$baris2[0];
 			 }
 
                          $gb="-";
@@ -168,38 +165,7 @@
 
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $_sql = "select id,nik,nama,jk,jbtn,jnj_jabatan,departemen,bidang,stts_wp,stts_kerja,
-                npwp, pendidikan, gapok,tmp_lahir,tgl_lahir,alamat,kota,mulai_kerja,ms_kerja,
-                indexins,bpd,rekening,stts_aktif,wajibmasuk,mulai_kontrak from pegawai
-                 where
-                 nik like '%".$keyword."%' or
-                 nama like '%".$keyword."%' or
-                 jk like '%".$keyword."%' or
-                 jbtn like '%".$keyword."%' or
-                 jnj_jabatan like '%".$keyword."%' or
-                 departemen like '%".$keyword."%' or
-                 bidang like '%".$keyword."%' or
-                 stts_wp like '%".$keyword."%' or
-                 stts_kerja like '%".$keyword."%' or
-                 npwp like '%".$keyword."%' or
-                 pendidikan like '%".$keyword."%' or
-                 gapok like '%".$keyword."%' or
-                 tmp_lahir like '%".$keyword."%' or
-                 tgl_lahir like '%".$keyword."%' or
-                 alamat like '%".$keyword."%' or
-                 kota like '%".$keyword."%' or
-                 mulai_kerja like '%".$keyword."%' or
-                 ms_kerja like '%".$keyword."%' or
-                 indexins like '%".$keyword."%' or
-                 bpd like '%".$keyword."%' or
-                 rekening like '%".$keyword."%' or
-                 stts_aktif like '%".$keyword."%'
-                 order by nik ASC ";
-                $hasil2=bukaquery($_sql);
-                $jumladiv=mysqli_num_rows($hasil2);
-                $i=$jumladiv/19;
-                $i=ceil($i);
-                echo("Jumlah Record : $jumladiv ");
+                echo("Jumlah Record : $jumlah ");
 
              }
        ?>

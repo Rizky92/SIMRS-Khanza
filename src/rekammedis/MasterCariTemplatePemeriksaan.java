@@ -490,6 +490,12 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
         tbTindakan.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Evaluasi.setDocument(new batasInput((int)2000).getKata(Evaluasi));
+        Instruksi.setDocument(new batasInput((int)2000).getKata(Instruksi));
+        Subjek.setDocument(new batasInput((int)2000).getKata(Subjek));
+        Objek.setDocument(new batasInput((int)2000).getKata(Objek));
+        Asesmen.setDocument(new batasInput((int)2000).getKata(Asesmen));
+        Plan.setDocument(new batasInput((int)2000).getKata(Plan));
     }
 
     /** This method is called from within the constructor to
@@ -1113,7 +1119,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
                     if(tabModeRadiologi.getRowCount()>0){
                         nomor=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(permintaan_radiologi.noorder,4),signed)),0) from permintaan_radiologi where permintaan_radiologi.tgl_permintaan='"+tanggaldilakukan+"'","PR"+tanggaldilakukan.replaceAll("-",""),4);
                         if(Sequel.menyimpantf2("permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan Radiologi",12,new String[]{
-                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",Asesmen.getText()
+                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",(Asesmen.getText().length()>80?Asesmen.getText().substring(0,80):Asesmen.getText())
                             })==true){
                             for(i=0;i<tbPermintaanRadiologi.getRowCount();i++){
                                 if(Sequel.menyimpantfSmc("permintaan_pemeriksaan_radiologi","noorder, kd_jenis_prw, stts_bayar",
@@ -1130,7 +1136,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
                     if(tabModePK.getRowCount()>0){
                         nomor=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(permintaan_lab.noorder,4),signed)),0) from permintaan_lab where permintaan_lab.tgl_permintaan='"+tanggaldilakukan+"' ","PK"+tanggaldilakukan.replaceAll("-",""),4);
                         if(Sequel.menyimpantf2("permintaan_lab","?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan",12,new String[]{
-                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",Asesmen.getText()
+                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",(Asesmen.getText().length()>80?Asesmen.getText().substring(0,80):Asesmen.getText())
                             })==true){
                             for(i=0;i<tbPermintaanPK.getRowCount();i++){
                                 if(Sequel.menyimpantf2("permintaan_pemeriksaan_lab","?,?,?","Permintaan Lab "+tbPermintaanPK.getValueAt(i,1).toString(),3,new String[]{
@@ -1157,7 +1163,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
                     if(tabModePA.getRowCount()>0){
                         nomor=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(permintaan_labpa.noorder,4),signed)),0) from permintaan_labpa where permintaan_labpa.tgl_permintaan='"+tanggaldilakukan+"' ","PA"+tanggaldilakukan.replaceAll("-",""),4);
                         if(Sequel.menyimpantf2("permintaan_labpa","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan",20,new String[]{
-                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",Asesmen.getText(),tanggaldilakukan,"-","-","-","-","0000-00-00","-","-"
+                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",(Asesmen.getText().length()>80?Asesmen.getText().substring(0,80):Asesmen.getText()),tanggaldilakukan,"-","-","-","-","0000-00-00","-","-"
                             })==true){
                             for(i=0;i<tbPermintaanPA.getRowCount();i++){
                                 if(Sequel.menyimpantf2("permintaan_pemeriksaan_labpa","?,?,?","Pemeriksaan Lab PA "+tbPermintaanPA.getValueAt(i,1).toString(),3,new String[]{
@@ -1174,7 +1180,7 @@ public final class MasterCariTemplatePemeriksaan extends javax.swing.JDialog {
                     if(tabModeMB.getRowCount()>0){
                         nomor=Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(permintaan_labmb.noorder,4),signed)),0) from permintaan_labmb where permintaan_labmb.tgl_permintaan='"+tanggaldilakukan+"' ","MB"+tanggaldilakukan.replaceAll("-",""),4);
                         if(Sequel.menyimpantf2("permintaan_labmb","?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan",12,new String[]{
-                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",Asesmen.getText()
+                                nomor,noperawatan,tanggaldilakukan,jamdilakukan,"0000-00-00","00:00:00","0000-00-00","00:00:00",kodedokter,"ralan","-",(Asesmen.getText().length()>80?Asesmen.getText().substring(0,80):Asesmen.getText())
                             })==true){
                             for(i=0;i<tbPermintaanMB.getRowCount();i++){
                                 if(Sequel.menyimpantf2("permintaan_pemeriksaan_labmb","?,?,?","Permintaan Lab MB"+tbPermintaanMB.getValueAt(i,1).toString(),3,new String[]{

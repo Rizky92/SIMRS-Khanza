@@ -1,4 +1,14 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
     include '../../../conf/conf.php';
 ?>
 <html>
@@ -8,7 +18,7 @@
     <body>
     <?php
         /*
-        $keyword = $_GET['keyword'];
+        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_kerja.stts,stts_kerja.ktg,stts_kerja.indek,stts_kerja.hakcuti FROM stts_kerja ".(!empty($keyword)?"where stts_kerja.stts like '%".$keyword."%' or stts_kerja.ktg like '%".$keyword."%'":"")." ORDER BY stts_kerja.indek desc";
         $hasil   = bukaquery($_sql);

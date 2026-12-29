@@ -77,7 +77,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
 
         tabMode=new DefaultTableModel(null,new String[]{
                 "P","Tanggal Registrasi","No.Rawat","No.RM","Nama Pasien","No.KTP Pasien","Stts Rawat","Stts Lanjut",
-                "Tanggal Pulang","ID Encounter","ICD 10","Nama Penyakit","ID Condition"
+                "Tanggal Pulang","ID Encounter","ICD 10","Nama Penyakit","ID Condition","Status"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -89,7 +89,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
              Class[] types = new Class[] {
                  java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
                  java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
-                 java.lang.String.class, java.lang.String.class, java.lang.String.class
+                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -102,7 +102,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < 14; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -130,6 +130,8 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                 column.setPreferredWidth(225);
             }else if(i==12){
                 column.setPreferredWidth(215);
+            }else if(i==13){
+                column.setPreferredWidth(50);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -458,42 +460,42 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi2'>").
-                    append("<td valign='top' colspan='12' align='center'>").
-                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                        append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT CONDITION<br><br></font>").
-                    append("</td>").
-                append("</tr>").
-                append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Lanjut</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pulang</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ICD 10</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Condition</b></td>").
-                append("</tr>");
+                            append("<td valign='top' colspan='12' align='center'>").
+                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT CONDITION<br><br></font>").
+                            append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Lanjut</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Pulang</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ICD 10</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Condition</b></td>").
+                        append("</tr>");
             for (i = 0; i < tabMode.getRowCount(); i++) {
                 htmlContent.append("<tr class='isi'>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
-                    append("</tr>");
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                            append("</tr>");
             }
             LoadHTML.setText(
                 "<html>"+
@@ -701,17 +703,17 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://hl7.org/fhir/sid/icd-10\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\"," +
-                                            "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString()+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString()+" sampai "+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" sampai "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "}";
                             System.out.println("URL : "+link+"/Condition");
@@ -723,7 +725,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                             response = root.path("id");
                             if(!response.asText().equals("")){
                                 if(Sequel.menyimpantf2("satu_sehat_condition","?,?,?,?","Diagnosa",4,new String[]{
-                                    tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,10).toString(),tbObat.getValueAt(i,7).toString(),response.asText()
+                                    tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,10).toString(),tbObat.getValueAt(i,13).toString(),response.asText()
                                 })==true){
                                     pengirim.setValueAt(tbObat,response.asText(),i,12);
                                     pengirim.setValueAt(tbObat,false,i,0);
@@ -801,17 +803,17 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \"http://hl7.org/fhir/sid/icd-10\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,11).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
                                         "\"subject\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,9).toString()+"\"," +
-                                            "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString()+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString()+" sampai "+tbObat.getValueAt(i,8).toString()+"\"" +
+                                            "\"display\": \"Diagnosa "+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'")+" selama kunjungan/dirawat dari tanggal "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+" sampai "+tbObat.getValueAt(i,8).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}" +
                                     "}";
                             System.out.println("URL : "+link+"/Condition/"+tbObat.getValueAt(i,12).toString());
@@ -930,7 +932,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "reg_periksa.stts,reg_periksa.status_lanjut,concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) as pulang,satu_sehat_encounter.id_encounter, "+
-                   "diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit,ifnull(satu_sehat_condition.id_condition,'') as id_condition "+
+                   "diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit,ifnull(satu_sehat_condition.id_condition,'') as id_condition,diagnosa_pasien.status "+
                    "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat inner join diagnosa_pasien on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
                    "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit left join satu_sehat_condition on satu_sehat_condition.no_rawat=diagnosa_pasien.no_rawat "+
@@ -957,7 +959,7 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                     tabMode.addRow(new Object[]{
                         false,rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"),rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
                         rs.getString("no_ktp"),rs.getString("stts"),rs.getString("status_lanjut"),rs.getString("pulang"),rs.getString("id_encounter"),rs.getString("kd_penyakit"),
-                        rs.getString("nm_penyakit"),rs.getString("id_condition")
+                        rs.getString("nm_penyakit"),rs.getString("id_condition"),rs.getString("status")
                     });
                 }
             } catch (Exception e) {

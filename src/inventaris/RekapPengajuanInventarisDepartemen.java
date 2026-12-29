@@ -11,12 +11,23 @@
 
 package inventaris;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
+import fungsi.akses;
+import java.awt.Desktop;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import javax.swing.text.Document;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
@@ -54,22 +65,18 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private int i=0,ttljan=0,ttlfeb=0,ttlmar=0,ttlapr=0,ttlmei=0,ttljun=0,ttljul=0,ttlagu=0,ttlsep=0,ttlokt=0,ttlnov=0,ttldes=0,
-            jan=0,feb=0,mar=0,apr=0,mei=0,jun=0,jul=0,agu=0,sep=0,okt=0,nov=0,des=0,
-            jmljan=0,jmlfeb=0,jmlmar=0,jmlapr=0,jmlmei=0,jmljun=0,jmljul=0,jmlagu=0,jmlsep=0,jmlokt=0,jmlnov=0,jmldes=0,
-            ttljmljan=0,ttljmlfeb=0,ttljmlmar=0,ttljmlapr=0,ttljmlmei=0,ttljmljun=0,ttljmljul=0,ttljmlagu=0,ttljmlsep=0,ttljmlokt=0,ttljmlnov=0,ttljmldes=0,
-            ttljanproses=0,ttlfebproses=0,ttlmarproses=0,ttlaprproses=0,ttlmeiproses=0,ttljunproses=0,ttljulproses=0,ttlaguproses=0,ttlsepproses=0,ttloktproses=0,ttlnovproses=0,ttldesproses=0,
-            janproses=0,febproses=0,marproses=0,aprproses=0,meiproses=0,junproses=0,julproses=0,aguproses=0,sepproses=0,oktproses=0,novproses=0,desproses=0,
-            jmljanproses=0,jmlfebproses=0,jmlmarproses=0,jmlaprproses=0,jmlmeiproses=0,jmljunproses=0,jmljulproses=0,jmlaguproses=0,jmlsepproses=0,jmloktproses=0,jmlnovproses=0,jmldesproses=0,
-            ttljmljanproses=0,ttljmlfebproses=0,ttljmlmarproses=0,ttljmlaprproses=0,ttljmlmeiproses=0,ttljmljunproses=0,ttljmljulproses=0,ttljmlaguproses=0,ttljmlsepproses=0,ttljmloktproses=0,ttljmlnovproses=0,ttljmldesproses=0,
-            ttljandisetujui=0,ttlfebdisetujui=0,ttlmardisetujui=0,ttlaprdisetujui=0,ttlmeidisetujui=0,ttljundisetujui=0,ttljuldisetujui=0,ttlagudisetujui=0,ttlsepdisetujui=0,ttloktdisetujui=0,ttlnovdisetujui=0,ttldesdisetujui=0,
-            jandisetujui=0,febdisetujui=0,mardisetujui=0,aprdisetujui=0,meidisetujui=0,jundisetujui=0,juldisetujui=0,agudisetujui=0,sepdisetujui=0,oktdisetujui=0,novdisetujui=0,desdisetujui=0,
-            jmljandisetujui=0,jmlfebdisetujui=0,jmlmardisetujui=0,jmlaprdisetujui=0,jmlmeidisetujui=0,jmljundisetujui=0,jmljuldisetujui=0,jmlagudisetujui=0,jmlsepdisetujui=0,jmloktdisetujui=0,jmlnovdisetujui=0,jmldesdisetujui=0,
-            ttljmljandisetujui=0,ttljmlfebdisetujui=0,ttljmlmardisetujui=0,ttljmlaprdisetujui=0,ttljmlmeidisetujui=0,ttljmljundisetujui=0,ttljmljuldisetujui=0,ttljmlagudisetujui=0,ttljmlsepdisetujui=0,ttljmloktdisetujui=0,ttljmlnovdisetujui=0,ttljmldesdisetujui=0,
-            ttljanditolak=0,ttlfebditolak=0,ttlmarditolak=0,ttlaprditolak=0,ttlmeiditolak=0,ttljunditolak=0,ttljulditolak=0,ttlaguditolak=0,ttlsepditolak=0,ttloktditolak=0,ttlnovditolak=0,ttldesditolak=0,
-            janditolak=0,febditolak=0,marditolak=0,aprditolak=0,meiditolak=0,junditolak=0,julditolak=0,aguditolak=0,sepditolak=0,oktditolak=0,novditolak=0,desditolak=0,
-            jmljanditolak=0,jmlfebditolak=0,jmlmarditolak=0,jmlaprditolak=0,jmlmeiditolak=0,jmljunditolak=0,jmljulditolak=0,jmlaguditolak=0,jmlsepditolak=0,jmloktditolak=0,jmlnovditolak=0,jmldesditolak=0,
-            ttljmljanditolak=0,ttljmlfebditolak=0,ttljmlmarditolak=0,ttljmlaprditolak=0,ttljmlmeiditolak=0,ttljmljunditolak=0,ttljmljulditolak=0,ttljmlaguditolak=0,ttljmlsepditolak=0,ttljmloktditolak=0,ttljmlnovditolak=0,ttljmldesditolak=0;
+    private int i=0,a=0,bulan=0;
+    private final String[] JENIS={"Pengajuan","Proses","Disetujui","Ditolak"};
+    private final Map<String,double[][][]> rekap=new HashMap<>();
+    private double[][][] datadepartemen,datatotal;
+    private String tahun="";
+    private boolean berhasil=true;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root;
+    private FileReader myObj;
+    private FileWriter fileWriter;
+    private StringBuilder iyembuilder;
+    private File file;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -316,48 +323,48 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -380,48 +387,48 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -444,48 +451,48 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN REKAP PENGAJUAN ASET/INVENTARIS PER DEPARTEMEN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Feb</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Apr</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jun</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jul</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agu</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Sep</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Okt</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nov</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Des</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,9).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,10).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,11).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,12).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,13).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbBangsal.getValueAt(i,14).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -529,6 +536,7 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
@@ -677,7 +685,11 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
            TCari.setText("");
-           runBackground(() ->tampil());
+           runBackground(() ->{
+               tahun=ThnCari.getSelectedItem().toString();
+               unduhData();
+               tampil();
+           });
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -746,277 +758,22 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){
+    private void unduhData(){
         try{
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Valid.tabelKosong(tabMode);
-            ps=koneksi.prepareStatement(
-                "select dep_id,nama from departemen where nama like ? order by nama");
+            berhasil=true;
+            file=new File("./cache/rekappengajuaninventaris"+tahun+".iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement("select departemen.dep_id,departemen.nama from departemen order by departemen.nama");
             try {
-                ps.setString(1,"%"+TCari.getText()+"%");
                 rs=ps.executeQuery();
-                i=1;
-                ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
-                ttljmljan=0;ttljmlfeb=0;ttljmlmar=0;ttljmlapr=0;ttljmlmei=0;ttljmljun=0;ttljmljul=0;ttljmlagu=0;ttljmlsep=0;ttljmlokt=0;ttljmlnov=0;ttljmldes=0;
-                ttljanproses=0;ttlfebproses=0;ttlmarproses=0;ttlaprproses=0;ttlmeiproses=0;ttljunproses=0;ttljulproses=0;ttlaguproses=0;ttlsepproses=0;ttloktproses=0;ttlnovproses=0;ttldesproses=0;
-                ttljmljanproses=0;ttljmlfebproses=0;ttljmlmarproses=0;ttljmlaprproses=0;ttljmlmeiproses=0;ttljmljunproses=0;ttljmljulproses=0;ttljmlaguproses=0;ttljmlsepproses=0;ttljmloktproses=0;ttljmlnovproses=0;ttljmldesproses=0;
-                ttljandisetujui=0;ttlfebdisetujui=0;ttlmardisetujui=0;ttlaprdisetujui=0;ttlmeidisetujui=0;ttljundisetujui=0;ttljuldisetujui=0;ttlagudisetujui=0;ttlsepdisetujui=0;ttloktdisetujui=0;ttlnovdisetujui=0;ttldesdisetujui=0;
-                ttljmljandisetujui=0;ttljmlfebdisetujui=0;ttljmlmardisetujui=0;ttljmlaprdisetujui=0;ttljmlmeidisetujui=0;ttljmljundisetujui=0;ttljmljuldisetujui=0;ttljmlagudisetujui=0;ttljmlsepdisetujui=0;ttljmloktdisetujui=0;ttljmlnovdisetujui=0;ttljmldesdisetujui=0;
-                ttljanditolak=0;ttlfebditolak=0;ttlmarditolak=0;ttlaprditolak=0;ttlmeiditolak=0;ttljunditolak=0;ttljulditolak=0;ttlaguditolak=0;ttlsepditolak=0;ttloktditolak=0;ttlnovditolak=0;ttldesditolak=0;
-                ttljmljanditolak=0;ttljmlfebditolak=0;ttljmlmarditolak=0;ttljmlaprditolak=0;ttljmlmeiditolak=0;ttljmljunditolak=0;ttljmljulditolak=0;ttljmlaguditolak=0;ttljmlsepditolak=0;ttljmloktditolak=0;ttljmlnovditolak=0;ttljmldesditolak=0;
                 while(rs.next()){
-                    tabMode.addRow(new Object[]{i+"",rs.getString("nama"),"","","","","","","","","","","","",""});
-                    jan=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    feb=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    mar=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    apr=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    mei=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jun=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jul=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    agu=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    sep=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    okt=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    nov=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    des=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-                    jmljan=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    jmlfeb=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    jmlmar=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    jmlapr=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    jmlmei=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jmljun=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jmljul=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    jmlagu=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    jmlsep=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    jmlokt=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    jmlnov=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    jmldes=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-
-                    ttljan=ttljan+jan;
-                    ttlfeb=ttlfeb+feb;
-                    ttlmar=ttlmar+mar;
-                    ttlapr=ttlapr+apr;
-                    ttlmei=ttlmei+mei;
-                    ttljun=ttljun+jun;
-                    ttljul=ttljul+jul;
-                    ttlagu=ttlagu+agu;
-                    ttlsep=ttlsep+sep;
-                    ttlokt=ttlokt+okt;
-                    ttlnov=ttlnov+nov;
-                    ttldes=ttldes+des;
-
-                    ttljmljan=ttljmljan+jmljan;
-                    ttljmlfeb=ttljmlfeb+jmlfeb;
-                    ttljmlmar=ttljmlmar+jmlmar;
-                    ttljmlapr=ttljmlapr+jmlapr;
-                    ttljmlmei=ttljmlmei+jmlmei;
-                    ttljmljun=ttljmljun+jmljun;
-                    ttljmljul=ttljmljul+jmljul;
-                    ttljmlagu=ttljmlagu+jmlagu;
-                    ttljmlsep=ttljmlsep+jmlsep;
-                    ttljmlokt=ttljmlokt+jmlokt;
-                    ttljmlnov=ttljmlnov+jmlnov;
-                    ttljmldes=ttljmldes+jmldes;
-
-                    tabMode.addRow(new Object[]{
-                        "","  Pengajuan",jmljan+"("+Valid.SetAngka(jan)+")",jmlfeb+"("+Valid.SetAngka(feb)+")",jmlmar+"("+Valid.SetAngka(mar)+")",jmlapr+"("+Valid.SetAngka(apr)+")",jmlmei+"("+Valid.SetAngka(mei)+")",jmljun+"("+Valid.SetAngka(jun)+")",jmljul+"("+Valid.SetAngka(jul)+")",jmlagu+"("+Valid.SetAngka(agu)+")",jmlsep+"("+Valid.SetAngka(sep)+")",jmlokt+"("+Valid.SetAngka(okt)+")",jmlnov+"("+Valid.SetAngka(nov)+")",jmldes+"("+Valid.SetAngka(des)+")",
-                        (jmljan+jmlfeb+jmlmar+jmlapr+jmlmei+jmljun+jmljul+jmlagu+jmlsep+jmlokt+jmlnov+jmldes)+"("+Valid.SetAngka((jan+feb+mar+apr+mei+jun+jul+agu+sep+okt+nov+des))+")"
-                    });
-
-                    janproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    febproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    marproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    aprproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    meiproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    junproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    julproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    aguproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    sepproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    oktproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    novproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    desproses=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-                    jmljanproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    jmlfebproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    jmlmarproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    jmlaprproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    jmlmeiproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jmljunproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jmljulproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    jmlaguproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    jmlsepproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    jmloktproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    jmlnovproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    jmldesproses=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Proses Pengajuan' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-
-                    ttljanproses=ttljanproses+janproses;
-                    ttlfebproses=ttlfebproses+febproses;
-                    ttlmarproses=ttlmarproses+marproses;
-                    ttlaprproses=ttlaprproses+aprproses;
-                    ttlmeiproses=ttlmeiproses+meiproses;
-                    ttljunproses=ttljunproses+junproses;
-                    ttljulproses=ttljulproses+julproses;
-                    ttlaguproses=ttlaguproses+aguproses;
-                    ttlsepproses=ttlsepproses+sepproses;
-                    ttloktproses=ttloktproses+oktproses;
-                    ttlnovproses=ttlnovproses+novproses;
-                    ttldesproses=ttldesproses+desproses;
-
-                    ttljmljanproses=ttljmljanproses+jmljanproses;
-                    ttljmlfebproses=ttljmlfebproses+jmlfebproses;
-                    ttljmlmarproses=ttljmlmarproses+jmlmarproses;
-                    ttljmlaprproses=ttljmlaprproses+jmlaprproses;
-                    ttljmlmeiproses=ttljmlmeiproses+jmlmeiproses;
-                    ttljmljunproses=ttljmljunproses+jmljunproses;
-                    ttljmljulproses=ttljmljulproses+jmljulproses;
-                    ttljmlaguproses=ttljmlaguproses+jmlaguproses;
-                    ttljmlsepproses=ttljmlsepproses+jmlsepproses;
-                    ttljmloktproses=ttljmloktproses+jmloktproses;
-                    ttljmlnovproses=ttljmlnovproses+jmlnovproses;
-                    ttljmldesproses=ttljmldesproses+jmldesproses;
-
-                    tabMode.addRow(new Object[]{
-                        "","  Proses",jmljanproses+"("+Valid.SetAngka(janproses)+")",jmlfebproses+"("+Valid.SetAngka(febproses)+")",jmlmarproses+"("+Valid.SetAngka(marproses)+")",jmlaprproses+"("+Valid.SetAngka(aprproses)+")",jmlmeiproses+"("+Valid.SetAngka(meiproses)+")",jmljunproses+"("+Valid.SetAngka(junproses)+")",jmljulproses+"("+Valid.SetAngka(julproses)+")",jmlaguproses+"("+Valid.SetAngka(aguproses)+")",jmlsepproses+"("+Valid.SetAngka(sepproses)+")",jmloktproses+"("+Valid.SetAngka(oktproses)+")",jmlnovproses+"("+Valid.SetAngka(novproses)+")",jmldesproses+"("+Valid.SetAngka(desproses)+")",
-                        (jmljanproses+jmlfebproses+jmlmarproses+jmlaprproses+jmlmeiproses+jmljunproses+jmljulproses+jmlaguproses+jmlsepproses+jmloktproses+jmlnovproses+jmldesproses)+"("+Valid.SetAngka((janproses+febproses+marproses+aprproses+meiproses+junproses+julproses+aguproses+sepproses+oktproses+novproses+desproses))+")"
-                    });
-
-                    jandisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    febdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    mardisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    aprdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    meidisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jundisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    juldisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    agudisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    sepdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    oktdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    novdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    desdisetujui=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-                    jmljandisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    jmlfebdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    jmlmardisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    jmlaprdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    jmlmeidisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jmljundisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jmljuldisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    jmlagudisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    jmlsepdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    jmloktdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    jmlnovdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    jmldesdisetujui=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Disetujui' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-
-                    ttljandisetujui=ttljandisetujui+jandisetujui;
-                    ttlfebdisetujui=ttlfebdisetujui+febdisetujui;
-                    ttlmardisetujui=ttlmardisetujui+mardisetujui;
-                    ttlaprdisetujui=ttlaprdisetujui+aprdisetujui;
-                    ttlmeidisetujui=ttlmeidisetujui+meidisetujui;
-                    ttljundisetujui=ttljundisetujui+jundisetujui;
-                    ttljuldisetujui=ttljuldisetujui+juldisetujui;
-                    ttlagudisetujui=ttlagudisetujui+agudisetujui;
-                    ttlsepdisetujui=ttlsepdisetujui+sepdisetujui;
-                    ttloktdisetujui=ttloktdisetujui+oktdisetujui;
-                    ttlnovdisetujui=ttlnovdisetujui+novdisetujui;
-                    ttldesdisetujui=ttldesdisetujui+desdisetujui;
-
-                    ttljmljandisetujui=ttljmljandisetujui+jmljandisetujui;
-                    ttljmlfebdisetujui=ttljmlfebdisetujui+jmlfebdisetujui;
-                    ttljmlmardisetujui=ttljmlmardisetujui+jmlmardisetujui;
-                    ttljmlaprdisetujui=ttljmlaprdisetujui+jmlaprdisetujui;
-                    ttljmlmeidisetujui=ttljmlmeidisetujui+jmlmeidisetujui;
-                    ttljmljundisetujui=ttljmljundisetujui+jmljundisetujui;
-                    ttljmljuldisetujui=ttljmljuldisetujui+jmljuldisetujui;
-                    ttljmlagudisetujui=ttljmlagudisetujui+jmlagudisetujui;
-                    ttljmlsepdisetujui=ttljmlsepdisetujui+jmlsepdisetujui;
-                    ttljmloktdisetujui=ttljmloktdisetujui+jmloktdisetujui;
-                    ttljmlnovdisetujui=ttljmlnovdisetujui+jmlnovdisetujui;
-                    ttljmldesdisetujui=ttljmldesdisetujui+jmldesdisetujui;
-
-                    tabMode.addRow(new Object[]{
-                        "","  Disetujui",jmljandisetujui+"("+Valid.SetAngka(jandisetujui)+")",jmlfebdisetujui+"("+Valid.SetAngka(febdisetujui)+")",jmlmardisetujui+"("+Valid.SetAngka(mardisetujui)+")",jmlaprdisetujui+"("+Valid.SetAngka(aprdisetujui)+")",jmlmeidisetujui+"("+Valid.SetAngka(meidisetujui)+")",jmljundisetujui+"("+Valid.SetAngka(jundisetujui)+")",jmljuldisetujui+"("+Valid.SetAngka(juldisetujui)+")",jmlagudisetujui+"("+Valid.SetAngka(agudisetujui)+")",jmlsepdisetujui+"("+Valid.SetAngka(sepdisetujui)+")",jmloktdisetujui+"("+Valid.SetAngka(oktdisetujui)+")",jmlnovdisetujui+"("+Valid.SetAngka(novdisetujui)+")",jmldesdisetujui+"("+Valid.SetAngka(desdisetujui)+")",
-                        (jmljandisetujui+jmlfebdisetujui+jmlmardisetujui+jmlaprdisetujui+jmlmeidisetujui+jmljundisetujui+jmljuldisetujui+jmlagudisetujui+jmlsepdisetujui+jmloktdisetujui+jmlnovdisetujui+jmldesdisetujui)+"("+Valid.SetAngka((jandisetujui+febdisetujui+mardisetujui+aprdisetujui+meidisetujui+jundisetujui+juldisetujui+agudisetujui+sepdisetujui+oktdisetujui+novdisetujui+desdisetujui))+")"
-                    });
-
-                    janditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    febditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    marditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    aprditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    meiditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    junditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    julditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    aguditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    sepditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    oktditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    novditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    desditolak=Sequel.cariInteger("select sum(pengajuan_inventaris.total) as total from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-                    jmljanditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-01%");
-                    jmlfebditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-02%");
-                    jmlmarditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-03%");
-                    jmlaprditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-04%");
-                    jmlmeiditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-05%");
-                    jmljunditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-06%");
-                    jmljulditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-07%");
-                    jmlaguditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-08%");
-                    jmlsepditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-09%");
-                    jmloktditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-10%");
-                    jmlnovditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-11%");
-                    jmldesditolak=Sequel.cariInteger("select count(departemen.dep_id) as jumlah from pengajuan_inventaris inner join pegawai inner join departemen on pengajuan_inventaris.nik=pegawai.nik and pegawai.departemen=departemen.dep_id  where pengajuan_inventaris.status='Ditolak' and departemen.dep_id=? and tanggal like ?",rs.getString("dep_id"),"%"+ThnCari.getSelectedItem()+"-12%");
-
-                    ttljanditolak=ttljanditolak+janditolak;
-                    ttlfebditolak=ttlfebditolak+febditolak;
-                    ttlmarditolak=ttlmarditolak+marditolak;
-                    ttlaprditolak=ttlaprditolak+aprditolak;
-                    ttlmeiditolak=ttlmeiditolak+meiditolak;
-                    ttljunditolak=ttljunditolak+junditolak;
-                    ttljulditolak=ttljulditolak+julditolak;
-                    ttlaguditolak=ttlaguditolak+aguditolak;
-                    ttlsepditolak=ttlsepditolak+sepditolak;
-                    ttloktditolak=ttloktditolak+oktditolak;
-                    ttlnovditolak=ttlnovditolak+novditolak;
-                    ttldesditolak=ttldesditolak+desditolak;
-
-                    ttljmljanditolak=ttljmljanditolak+jmljanditolak;
-                    ttljmlfebditolak=ttljmlfebditolak+jmlfebditolak;
-                    ttljmlmarditolak=ttljmlmarditolak+jmlmarditolak;
-                    ttljmlaprditolak=ttljmlaprditolak+jmlaprditolak;
-                    ttljmlmeiditolak=ttljmlmeiditolak+jmlmeiditolak;
-                    ttljmljunditolak=ttljmljunditolak+jmljunditolak;
-                    ttljmljulditolak=ttljmljulditolak+jmljulditolak;
-                    ttljmlaguditolak=ttljmlaguditolak+jmlaguditolak;
-                    ttljmlsepditolak=ttljmlsepditolak+jmlsepditolak;
-                    ttljmloktditolak=ttljmloktditolak+jmloktditolak;
-                    ttljmlnovditolak=ttljmlnovditolak+jmlnovditolak;
-                    ttljmldesditolak=ttljmldesditolak+jmldesditolak;
-
-                    tabMode.addRow(new Object[]{
-                        "","  Ditolak",jmljanditolak+"("+Valid.SetAngka(janditolak)+")",jmlfebditolak+"("+Valid.SetAngka(febditolak)+")",jmlmarditolak+"("+Valid.SetAngka(marditolak)+")",jmlaprditolak+"("+Valid.SetAngka(aprditolak)+")",jmlmeiditolak+"("+Valid.SetAngka(meiditolak)+")",jmljunditolak+"("+Valid.SetAngka(junditolak)+")",jmljulditolak+"("+Valid.SetAngka(julditolak)+")",jmlaguditolak+"("+Valid.SetAngka(aguditolak)+")",jmlsepditolak+"("+Valid.SetAngka(sepditolak)+")",jmloktditolak+"("+Valid.SetAngka(oktditolak)+")",jmlnovditolak+"("+Valid.SetAngka(novditolak)+")",jmldesditolak+"("+Valid.SetAngka(desditolak)+")",
-                        (jmljanditolak+jmlfebditolak+jmlmarditolak+jmlaprditolak+jmlmeiditolak+jmljunditolak+jmljulditolak+jmlaguditolak+jmlsepditolak+jmloktditolak+jmlnovditolak+jmldesditolak)+"("+Valid.SetAngka((janditolak+febditolak+marditolak+aprditolak+meiditolak+junditolak+julditolak+aguditolak+sepditolak+oktditolak+novditolak+desditolak))+")"
-                    });
-
-                    i++;
-                }
-                if(i>1){
-                    tabMode.addRow(new Object[]{"","","","","","","","","","","","","","",""});
-                    tabMode.addRow(new Object[]{
-                        "","Jumlah Pengajuan",ttljmljan+"("+Valid.SetAngka(ttljan)+")",ttljmlfeb+"("+Valid.SetAngka(ttlfeb)+")",ttljmlmar+"("+Valid.SetAngka(ttlmar)+")",ttljmlapr+"("+Valid.SetAngka(ttlapr)+")",ttljmlmei+"("+Valid.SetAngka(ttlmei)+")",ttljmljun+"("+Valid.SetAngka(ttljun)+")",
-                        ttljmljul+"("+Valid.SetAngka(ttljul)+")",ttljmlagu+"("+Valid.SetAngka(ttlagu)+")",ttljmlsep+"("+Valid.SetAngka(ttlsep)+")",ttljmlokt+"("+Valid.SetAngka(ttlokt)+")",ttljmlnov+"("+Valid.SetAngka(ttlnov)+")",ttljmldes+"("+Valid.SetAngka(ttldes)+")",
-                        (ttljmljan+ttljmlfeb+ttljmlmar+ttljmlapr+ttljmlmei+ttljmljun+ttljmljul+ttljmlagu+ttljmlsep+ttljmlokt+ttljmlnov+ttljmldes)+"("+Valid.SetAngka((ttljan+ttlfeb+ttlmar+ttlapr+ttlmei+ttljun+ttljul+ttlagu+ttlsep+ttlokt+ttlnov+ttldes))+")"
-                    });
-                    tabMode.addRow(new Object[]{
-                        "","Jumlah Proses",ttljmljanproses+"("+Valid.SetAngka(ttljanproses)+")",ttljmlfebproses+"("+Valid.SetAngka(ttlfebproses)+")",ttljmlmarproses+"("+Valid.SetAngka(ttlmarproses)+")",ttljmlaprproses+"("+Valid.SetAngka(ttlaprproses)+")",ttljmlmeiproses+"("+Valid.SetAngka(ttlmeiproses)+")",ttljmljunproses+"("+Valid.SetAngka(ttljunproses)+")",
-                        ttljmljulproses+"("+Valid.SetAngka(ttljulproses)+")",ttljmlaguproses+"("+Valid.SetAngka(ttlaguproses)+")",ttljmlsepproses+"("+Valid.SetAngka(ttlsepproses)+")",ttljmloktproses+"("+Valid.SetAngka(ttloktproses)+")",ttljmlnovproses+"("+Valid.SetAngka(ttlnovproses)+")",ttljmldesproses+"("+Valid.SetAngka(ttldesproses)+")",
-                        (ttljmljanproses+ttljmlfebproses+ttljmlmarproses+ttljmlaprproses+ttljmlmeiproses+ttljmljunproses+ttljmljulproses+ttljmlaguproses+ttljmlsepproses+ttljmloktproses+ttljmlnovproses+ttljmldesproses)+"("+Valid.SetAngka((ttljanproses+ttlfebproses+ttlmarproses+ttlaprproses+ttlmeiproses+ttljunproses+ttljulproses+ttlaguproses+ttlsepproses+ttloktproses+ttlnovproses+ttldesproses))+")"
-                    });
-                    tabMode.addRow(new Object[]{
-                        "","Jumlah Disetujui",ttljmljandisetujui+"("+Valid.SetAngka(ttljandisetujui)+")",ttljmlfebdisetujui+"("+Valid.SetAngka(ttlfebdisetujui)+")",ttljmlmardisetujui+"("+Valid.SetAngka(ttlmardisetujui)+")",ttljmlaprdisetujui+"("+Valid.SetAngka(ttlaprdisetujui)+")",ttljmlmeidisetujui+"("+Valid.SetAngka(ttlmeidisetujui)+")",ttljmljundisetujui+"("+Valid.SetAngka(ttljundisetujui)+")",
-                        ttljmljuldisetujui+"("+Valid.SetAngka(ttljuldisetujui)+")",ttljmlagudisetujui+"("+Valid.SetAngka(ttlagudisetujui)+")",ttljmlsepdisetujui+"("+Valid.SetAngka(ttlsepdisetujui)+")",ttljmloktdisetujui+"("+Valid.SetAngka(ttloktdisetujui)+")",ttljmlnovdisetujui+"("+Valid.SetAngka(ttlnovdisetujui)+")",ttljmldesdisetujui+"("+Valid.SetAngka(ttldesdisetujui)+")",
-                        (ttljmljandisetujui+ttljmlfebdisetujui+ttljmlmardisetujui+ttljmlaprdisetujui+ttljmlmeidisetujui+ttljmljundisetujui+ttljmljuldisetujui+ttljmlagudisetujui+ttljmlsepdisetujui+ttljmloktdisetujui+ttljmlnovdisetujui+ttljmldesdisetujui)+"("+Valid.SetAngka((ttljandisetujui+ttlfebdisetujui+ttlmardisetujui+ttlaprdisetujui+ttlmeidisetujui+ttljundisetujui+ttljuldisetujui+ttlagudisetujui+ttlsepdisetujui+ttloktdisetujui+ttlnovdisetujui+ttldesdisetujui))+")"
-                    });
-                    tabMode.addRow(new Object[]{
-                        "","Jumlah Ditolak",ttljmljanditolak+"("+Valid.SetAngka(ttljanditolak)+")",ttljmlfebditolak+"("+Valid.SetAngka(ttlfebditolak)+")",ttljmlmarditolak+"("+Valid.SetAngka(ttlmarditolak)+")",ttljmlaprditolak+"("+Valid.SetAngka(ttlaprditolak)+")",ttljmlmeiditolak+"("+Valid.SetAngka(ttlmeiditolak)+")",ttljmljunditolak+"("+Valid.SetAngka(ttljunditolak)+")",
-                        ttljmljulditolak+"("+Valid.SetAngka(ttljulditolak)+")",ttljmlaguditolak+"("+Valid.SetAngka(ttlaguditolak)+")",ttljmlsepditolak+"("+Valid.SetAngka(ttlsepditolak)+")",ttljmloktditolak+"("+Valid.SetAngka(ttloktditolak)+")",ttljmlnovditolak+"("+Valid.SetAngka(ttlnovditolak)+")",ttljmldesditolak+"("+Valid.SetAngka(ttldesditolak)+")",
-                        (ttljmljanditolak+ttljmlfebditolak+ttljmlmarditolak+ttljmlaprditolak+ttljmlmeiditolak+ttljmljunditolak+ttljmljulditolak+ttljmlaguditolak+ttljmlsepditolak+ttljmloktditolak+ttljmlnovditolak+ttljmldesditolak)+"("+Valid.SetAngka((ttljanditolak+ttlfebditolak+ttlmarditolak+ttlaprditolak+ttlmeiditolak+ttljunditolak+ttljulditolak+ttlaguditolak+ttlsepditolak+ttloktditolak+ttlnovditolak+ttldesditolak))+")"
-                    });
+                    iyembuilder.append("{\"DepId\":\"").append(String.valueOf(rs.getString("dep_id")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Nama\":\"").append(String.valueOf(rs.getString("nama")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
-                System.out.println("Notif : "+e);
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -1025,10 +782,136 @@ public final class RekapPengajuanInventarisDepartemen extends javax.swing.JDialo
                     ps.close();
                 }
             }
-            this.setCursor(Cursor.getDefaultCursor());
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"departemen\":["+iyembuilder+"]");
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                "select pegawai.departemen,pengajuan_inventaris.tanggal,pengajuan_inventaris.status,pengajuan_inventaris.total from pengajuan_inventaris "+
+                "inner join pegawai on pengajuan_inventaris.nik=pegawai.nik "+
+                "where pengajuan_inventaris.tanggal between ? and ?"
+            );
+            try {
+                ps.setString(1,tahun+"-01-01");
+                ps.setString(2,tahun+"-12-31");
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"DepId\":\"").append(String.valueOf(rs.getString("departemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tanggal\":\"").append(rs.getString("tanggal")).append("\",\"Status\":\"").append(rs.getString("status")).append("\",\"Total\":\"").append(rs.getString("total")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+                berhasil=false;
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write(",\"rekappengajuaninventaris\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            iyembuilder=null;
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+            berhasil=false;
+        }finally{
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                file.delete();
+            }
+        }
+    }
+
+    private void tampil(){
+        try{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            berhasil=true;
+            tahun=ThnCari.getSelectedItem().toString();
+            if((new File("./cache/rekappengajuaninventaris"+tahun+".iyem").exists()==false)||(Valid.minutesOld("./cache/rekappengajuaninventaris"+tahun+".iyem")>60)){
+                unduhData();
+            }
+
+            Valid.tabelKosong(tabMode);
+            rekap.clear();
+            datatotal=new double[JENIS.length][13][2];
+            myObj = new FileReader("./cache/rekappengajuaninventaris"+tahun+".iyem");
+            root = mapper.readTree(myObj);
+            myObj.close();
+            for(JsonNode list:root.path("departemen")){
+                if(TCari.getText().trim().equals("")||list.path("Nama").asText().toLowerCase().contains(TCari.getText().trim().toLowerCase())){
+                    rekap.put(list.path("DepId").asText().toLowerCase(),new double[JENIS.length][13][2]);
+                }
+            }
+            for(JsonNode list:root.path("rekappengajuaninventaris")){
+                datadepartemen=rekap.get(list.path("DepId").asText().toLowerCase());
+                if(datadepartemen!=null){
+                    bulan=Integer.parseInt(list.path("Tanggal").asText().substring(5,7));
+                    tambahData(0,bulan,list.path("Total").asDouble());
+                    if(list.path("Status").asText().equals("Proses Pengajuan")){
+                        tambahData(1,bulan,list.path("Total").asDouble());
+                    }else if(list.path("Status").asText().equals("Disetujui")){
+                        tambahData(2,bulan,list.path("Total").asDouble());
+                    }else if(list.path("Status").asText().equals("Ditolak")){
+                        tambahData(3,bulan,list.path("Total").asDouble());
+                    }
+                }
+            }
+
+            i=1;
+            for(JsonNode list:root.path("departemen")){
+                datadepartemen=rekap.get(list.path("DepId").asText().toLowerCase());
+                if(datadepartemen!=null){
+                    tabMode.addRow(new Object[]{i+"",list.path("Nama").asText(),"","","","","","","","","","","","",""});
+                    for(a=0;a<JENIS.length;a++){
+                        tampilBaris("  "+JENIS[a],datadepartemen[a]);
+                    }
+                    i++;
+                }
+            }
+            if(i>1){
+                tabMode.addRow(new Object[]{"","","","","","","","","","","","","","",""});
+                for(a=0;a<JENIS.length;a++){
+                    tampilBaris("Jumlah "+JENIS[a],datatotal[a]);
+                }
+            }
         }catch(Exception e){
             System.out.println("Notif : "+e);
+            berhasil=false;
+        }finally{
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            if(berhasil==false){
+                new File("./cache/rekappengajuaninventaris"+tahun+".iyem").delete();
+            }
+            root = null;
+            this.setCursor(Cursor.getDefaultCursor());
         }
+    }
+
+    private void tambahData(int jenis,int bulan,double total){
+        datadepartemen[jenis][bulan][0]++;
+        datadepartemen[jenis][bulan][1]=datadepartemen[jenis][bulan][1]+total;
+        datadepartemen[jenis][0][0]++;
+        datadepartemen[jenis][0][1]=datadepartemen[jenis][0][1]+total;
+        datatotal[jenis][bulan][0]++;
+        datatotal[jenis][bulan][1]=datatotal[jenis][bulan][1]+total;
+        datatotal[jenis][0][0]++;
+        datatotal[jenis][0][1]=datatotal[jenis][0][1]+total;
+    }
+
+    private void tampilBaris(String nama,double[][] data){
+        Object[] baris=new Object[15];
+        baris[0]="";
+        baris[1]=nama;
+        for(bulan=1;bulan<=12;bulan++){
+            baris[bulan+1]=Math.round(data[bulan][0])+"("+Valid.SetAngka(data[bulan][1])+")";
+        }
+        baris[14]=Math.round(data[0][0])+"("+Valid.SetAngka(data[0][1])+")";
+        tabMode.addRow(baris);
     }
 
     private void runBackground(Runnable task) {

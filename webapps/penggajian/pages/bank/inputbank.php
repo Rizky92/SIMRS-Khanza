@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -8,18 +8,20 @@
         <a href=?act=InputBank&action=TAMBAH>| Input Data |</a>
         <a href=?act=ListBank>| List Data |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
+    </div>  
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:null;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):null;
                 $namabank    = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);
                 if($action == "TAMBAH"){
-                    $namabank     = validTeks(str_replace("_"," ",isset($_GET['namabank']))?str_replace("_"," ",$_GET['namabank']):NULL);
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT * FROM bank WHERE namabank='$namabank'";
                     $hasil        = bukaquery($_sql);
                     $baris        = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,1,"");
+                    }
                     $namabank     = $baris[0];
                 }
                 echo"<input type=hidden name=namabank value=$namabank><input type=hidden name=action value=$action>";
@@ -36,8 +38,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $namabank    = trim($_POST['namabank']);
-                    $namabank    = validTeks($namabank);
+                    $namabank    = trim(isset($_POST['namabank'])?$_POST['namabank']:"");
+                    $namabank    = validTeks($namabank);   
                     if (!empty($namabank)) {
                         switch($action) {
                             case "TAMBAH":

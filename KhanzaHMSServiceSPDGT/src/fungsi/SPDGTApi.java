@@ -20,17 +20,18 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
-public class SPDGTApi {
+public class SPDGTApi {        
+    private RestTemplate rest;
     private static final Properties prop = new Properties();
     private String user,pass,url,token;
     private HttpHeaders header ;
     private JsonNode root;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
-
+    
     public SPDGTApi(){
-        try {
-            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+        try {            
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));   
             url  = koneksiDB.URLAPISPDGT();
             pass = koneksiDB.PASSSPDGT();
             user = koneksiDB.USERSPDGT();
@@ -38,9 +39,9 @@ public class SPDGTApi {
             System.out.println("Notifikasi : "+ex);
         }
     }
-
+    
     public String TokenSPDGT(){
-        try {
+        try {    
             header = new HttpHeaders();
             header.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
             requestEntity = new HttpEntity("username="+user+"&password="+pass,header);
@@ -51,22 +52,26 @@ public class SPDGTApi {
         }
         return token;
     }
-
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
-        SSLContext sslContext = SSLContext.getInstance("SSL");
-        javax.net.ssl.TrustManager[] trustManagers= {
-            new X509TrustManager() {
-                public X509Certificate[] getAcceptedIssuers() {return null;}
-                public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-                public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-            }
-        };
-        sslContext.init(null,trustManagers , new SecureRandom());
-        SSLSocketFactory sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
-        Scheme scheme=new Scheme("https",443,sslFactory);
-        HttpComponentsClientHttpRequestFactory factory=new HttpComponentsClientHttpRequestFactory();
-        factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+    
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
+            SSLContext sslContext = SSLContext.getInstance("SSL");
+            javax.net.ssl.TrustManager[] trustManagers= {
+                new X509TrustManager() {
+                    public X509Certificate[] getAcceptedIssuers() {return null;}
+                    public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                    public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                }
+            };
+            sslContext.init(null,trustManagers , new SecureRandom());
+            SSLSocketFactory sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+            Scheme scheme=new Scheme("https",443,sslFactory);
+            HttpComponentsClientHttpRequestFactory factory=new HttpComponentsClientHttpRequestFactory();
+            factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
 
 }

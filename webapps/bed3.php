@@ -1,5 +1,11 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
@@ -8,7 +14,7 @@
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Makassar");
- $tanggal= mktime(date("m"),date("d"),date("Y"));
+ $tanggal= time();
  $jam=date("H:i");
 ?>
 <head>
@@ -17,8 +23,6 @@
     <script type="text/javascript" src="conf/validator.js"></script>
     <meta http-equiv="refresh" content="20"/>
     <title>Informasi Ketersediaan Kamar</title>
-    <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-    <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 	<style type="text/css">
 	<!--
 	body {
@@ -32,16 +36,8 @@
 <body>
 
 <div align="left">
-	<script type="text/javascript">
-		AC_AX_RunContent( 'width','32','height','32' ); //end AC code
-	</script>
-	<noscript>
-       <object width="32" height="32">
-         <embed width="32" height="32"></embed>
-       </object>
-     </noscript>
      <?php
-		$setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
+		$setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.logo from setting"));
 		echo "
 		   <table width='100%' align='center' border='0' class='tbl_form' cellspacing='0' cellpadding='0'>
 			  <tr>
@@ -81,7 +77,7 @@
          </tr>
 
 	<?php
-		$_sql="Select * From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;
+		$_sql="Select bangsal.*,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal) as jumlah,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='ISI') as isi,(select count(kamar.kd_bangsal) from kamar where kamar.statusdata='1' and kamar.kd_bangsal=bangsal.kd_bangsal and kamar.status='KOSONG') as kosong From bangsal where status='1' and kd_bangsal in(select kd_bangsal from kamar)" ;
 		$hasil=bukaquery($_sql);
 
 		while ($data = mysqli_fetch_array ($hasil)){
@@ -90,24 +86,21 @@
 					<td align='center'>
 					     <font size='6' color='red' face='Tahoma'>
 					      <b>";
-					       $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."'"));
-					       echo $data2[0];
+					       echo $data['jumlah'];
 					echo "</b>
 					      </font>
 					</td>
 					<td align='center'>
 					     <font color='#DDDD00' size='6'  face='Tahoma'>
 					      <b>";
-						   $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."' and status='ISI'"));
-						   echo $data2[0];
+						   echo $data['isi'];
 					echo "</b>
 					      </font>
 					</td>
 					<td align='center'>
 					      <font color='gren' size='6'  face='Tahoma'>
 					      <b>";
-						   $data2=mysqli_fetch_array(bukaquery("select count(kd_bangsal) from kamar where kamar.statusdata='1' and kd_bangsal='".$data['kd_bangsal']."' and status='KOSONG'"));
-						   echo $data2[0];
+						   echo $data['kosong'];
 					echo "</b>
 					     </font>
 					</td>

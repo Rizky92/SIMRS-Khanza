@@ -252,7 +252,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
 
         ChkCari.setSelected(false);
         isForm();
-        NoKartu.setDocument(new batasInput((int)80).getKata(NoKartu));
+        NoKartu.setDocument(new batasInput((int)25).getKata(NoKartu));
         TNo.setDocument(new batasInput((byte)15).getKata(TNo));
         TNm.setDocument(new batasInput((byte)40).getKata(TNm));
         NmIbu.setDocument(new batasInput((byte)40).getKata(NmIbu));
@@ -3271,7 +3271,6 @@ public final class PCareCekKartu extends javax.swing.JDialog {
             ChkCari.setSelected(true);
             chkPolri.setSelected(false);
             chkTNI.setSelected(false);
-            chkTNI.setSelected(false);
             chkPolri.setSelected(false);
             BtnGolonganPolri.setEnabled(false);
             BtnSatuanPolri.setEnabled(false);
@@ -5248,7 +5247,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                     });
                 }
                 if(chkPolri.isSelected()==true){
-                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                     });
@@ -5275,7 +5274,7 @@ public final class PCareCekKartu extends javax.swing.JDialog {
                         });
                     }
                     if(chkPolri.isSelected()==true){
-                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                             TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                             kdsatuanpolri.getText(),kdjabatanpolri.getText()
                         });

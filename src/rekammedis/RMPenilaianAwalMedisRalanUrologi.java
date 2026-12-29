@@ -3381,6 +3381,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Nyeri.setText("");
         StatusNutrisi.setText("");
         TB.setText("");
+        Keadaan.setSelectedIndex(0);
         Thoraks.setSelectedIndex(2);
         Abdomen.setSelectedIndex(2);
         Ekstrimitas.setSelectedIndex(2);
@@ -3396,8 +3397,6 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         Radiologi.setText("");
         PenunjangLainnya.setText("");
         USGUrologi.setText("");
-        Radiologi.setText("");
-        PenunjangLainnya.setText("");
         Diagnosis.setText("");
         Diagnosis2.setText("");
         Permasalahan.setText("");

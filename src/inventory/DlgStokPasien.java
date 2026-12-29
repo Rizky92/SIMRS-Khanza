@@ -2057,6 +2057,7 @@ public final class DlgStokPasien extends javax.swing.JDialog {
     }//GEN-LAST:event_ppResepObat2ActionPerformed
 
     private void ppLabelObatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppLabelObatActionPerformed
+        if(tbKamar.getSelectedRow()!= -1){
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
@@ -2079,6 +2080,9 @@ public final class DlgStokPasien extends javax.swing.JDialog {
                     "inner join databarang on stok_obat_pasien.kode_brng=databarang.kode_brng "+
                     "where  stok_obat_pasien.no_rawat='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString()+"' and stok_obat_pasien.tanggal='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),0).toString()+"' and stok_obat_pasien.jam='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),1).toString()+"'",param);
             this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_ppLabelObatActionPerformed
 
     private void ppLabelObat2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppLabelObat2ActionPerformed

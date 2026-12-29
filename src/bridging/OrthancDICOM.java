@@ -12,6 +12,7 @@
 package bridging;
 
 import fungsi.batasInput;
+import fungsi.koneksiDB;
 import fungsi.validasi;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
@@ -65,6 +66,7 @@ public class OrthancDICOM extends javax.swing.JDialog {
     private final ApiOrthanc orthanc=new ApiOrthanc();
     private final validasi Valid=new validasi();
     private OrthancDataACSN dataacsn;
+    private OrthancDICOMEditor editor;
 
     public OrthancDICOM(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -217,6 +219,7 @@ public class OrthancDICOM extends javax.swing.JDialog {
         BtnBmp = new widget.Button();
         BtnDcm = new widget.Button();
         BtnACSN = new widget.Button();
+        BtnOlah = new widget.Button();
         BtnKeluar = new widget.Button();
         WindowGantiACSN = new javax.swing.JDialog();
         internalFrame5 = new widget.InternalFrame();
@@ -295,6 +298,19 @@ public class OrthancDICOM extends javax.swing.JDialog {
             }
         });
         PanelMenu.add(BtnACSN);
+
+        BtnOlah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/file-edit-16x16.png"))); // NOI18N
+        BtnOlah.setMnemonic('O');
+        BtnOlah.setText("Olah Gambar");
+        BtnOlah.setToolTipText("Alt+O");
+        BtnOlah.setName("BtnOlah"); // NOI18N
+        BtnOlah.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnOlah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnOlahActionPerformed(evt);
+            }
+        });
+        PanelMenu.add(BtnOlah);
 
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
@@ -445,6 +461,35 @@ public class OrthancDICOM extends javax.swing.JDialog {
         WindowGantiACSN.setVisible(true);
     }//GEN-LAST:event_BtnACSNActionPerformed
 
+    private void BtnOlahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnOlahActionPerformed
+        if(series.equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, series DICOM tidak ditemukan..!!");
+        }else{
+            if (editor == null || !editor.isDisplayable()) {
+                this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                editor=new OrthancDICOMEditor(null,false);
+                editor.addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent e) {
+                        if(editor.isBerubah()&&isDisplayable()){
+                            series=editor.getSeries();
+                            study=editor.getStudy();
+                            loadURL(koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/web-viewer/app/viewer.html?series="+series);
+                        }
+                        editor=null;
+                    }
+                });
+                editor.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
+                editor.setLocationRelativeTo(internalFrame1);
+                editor.setVisible(true);
+                editor.setSeries(series);
+                this.setCursor(Cursor.getDefaultCursor());
+            }else{
+                editor.toFront();
+            }
+        }
+    }//GEN-LAST:event_BtnOlahActionPerformed
+
     private void BtnCloseIn4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseIn4ActionPerformed
         WindowGantiACSN.dispose();
     }//GEN-LAST:event_BtnCloseIn4ActionPerformed
@@ -531,6 +576,7 @@ public class OrthancDICOM extends javax.swing.JDialog {
     private widget.Button BtnDcm;
     private widget.Button BtnJpg;
     private widget.Button BtnKeluar;
+    private widget.Button BtnOlah;
     private widget.Button BtnPng;
     private widget.Button BtnSimpan4;
     private widget.panelisi PanelMenu;

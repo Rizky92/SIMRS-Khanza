@@ -135,6 +135,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
         catatan.setDocument(new batasInput((byte)40).getKata(catatan));
         Bayar.setDocument(new batasInput((byte)14).getOnlyAngka(Bayar));
         Ongkir.setDocument(new batasInput((byte)14).getOnlyAngka(Ongkir));
+        nmmem.setDocument(new batasInput((byte)50).getKata(nmmem));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
         Bayar.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -808,7 +809,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
             Valid.textKosong(NoNota,"No.Nota");
         }else if(nmmem.getText().trim().equals("")||kdmem.getText().trim().equals("")){
             Valid.textKosong(kdmem,"Member");
-        }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
+        }else if(kdptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(AkunBayar.getSelectedItem().toString().trim().equals("")){
             Valid.textKosong(AkunBayar,"Akun Bayar");
@@ -909,7 +910,7 @@ public class TokoPenjualan extends javax.swing.JDialog {
             Valid.textKosong(NoNota,"No.Nota");
         }else if(nmmem.getText().trim().equals("")||kdmem.getText().trim().equals("")){
             Valid.textKosong(kdmem,"Member");
-        }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
+        }else if(kdptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");

@@ -204,6 +204,7 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
         KeteranganYangPalingSeringMerokokDiSekolah.setDocument(new batasInput((byte)40).getKata(KeteranganYangPalingSeringMerokokDiSekolah));
         HasilPemeriksaanCO.setDocument(new batasInput((byte)5).getKata(HasilPemeriksaanCO));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        KeteranganJenisRokokDigunakan.setDocument(new batasInput((byte)40).getKata(KeteranganJenisRokokDigunakan));
 
         ChkInput.setSelected(false);
         isForm();
@@ -2193,8 +2194,8 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -3081,7 +3082,7 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
             KdAsalSekolah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             NmAsalSekolah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString().substring(17,19));
             ApakahAndaMerokok.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             JumlahRokok.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());

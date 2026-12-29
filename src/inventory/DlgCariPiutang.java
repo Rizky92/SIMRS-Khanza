@@ -2410,9 +2410,9 @@ public class DlgCariPiutang extends javax.swing.JDialog {
 
                     cicilan=Sequel.cariIsiAngka("select (sum(bayar_piutang.besar_cicilan)+sum(bayar_piutang.diskon_piutang)+sum(bayar_piutang.tidak_terbayar)) from bayar_piutang where bayar_piutang.no_rawat='"+rs.getString(1)+"' ");
                     sisapiutang=rs.getDouble(12)-cicilan;
-                    if(sisapiutang<1){
+                    if(sisapiutang<=1){
                         status="Lunas";
-                    }else if(sisapiutang>1){
+                    }else{
                         telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString(13)+"')-TO_DAYS(current_date()) as day");
                         status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }

@@ -914,7 +914,7 @@ public class LabKeslingPembayaranPengujianSampel extends javax.swing.JDialog {
                         StringBuilder iyembuilder = new StringBuilder();
 
                         for(i=0;i<tbDetailValidasi.getRowCount();i++){
-                            iyembuilder.append("{\"NamaParameter\":\"").append(tbDetailValidasi.getValueAt(i,1).toString()).append("\",\"Total\":\"").append(tbDetailValidasi.getValueAt(i,20).toString()).append("\"},");
+                            iyembuilder.append("{\"NamaParameter\":\"").append(tbDetailValidasi.getValueAt(i,1).toString()).append("\",\"Total\":\"").append(Valid.SetAngka(Valid.SetAngka(tbDetailValidasi.getValueAt(i,20).toString()))).append("\"},");
                         }
 
                         if (iyembuilder.length() > 0) {

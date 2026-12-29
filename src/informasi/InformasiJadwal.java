@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -40,6 +41,8 @@ import javax.swing.table.TableColumn;
 public class InformasiJadwal extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
+    private PreparedStatement ps;
+    private ResultSet rs;
     private validasi Valid=new validasi();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -222,7 +225,7 @@ public class InformasiJadwal extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        tampil2();
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -234,16 +237,14 @@ public class InformasiJadwal extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-        // runBackground(() ->tampil());
         TCari.setText("");
-        tampil();
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
-            tampil();
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari,BtnKeluar);
         }
@@ -315,66 +316,46 @@ public class InformasiJadwal extends javax.swing.JDialog {
 
     private void tampil() {
         Valid.tabelKosong(tabMode);
-        try (ResultSet rs = koneksi.createStatement().executeQuery(
-            "select dokter.nm_dokter, jadwal.hari_kerja, jadwal.jam_mulai, jadwal.jam_selesai, poliklinik.nm_poli " +
-            "from jadwal, poliklinik, dokter where jadwal.kd_dokter = dokter.kd_dokter and jadwal.kd_poli = poliklinik.kd_poli " +
-            "order by jadwal.kd_dokter, poliklinik.nm_poli, field(jadwal.hari_kerja, 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU', 'AKHAD')"
-        )) {
-            String iyem = "";
-            File f = new File("./cache/informasijadwal.iyem");
-            f.createNewFile();
-            try (FileWriter fw = new FileWriter(f)) {
-                while (rs.next()) {
-                    tabMode.addRow(new String[] {rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5)});
-                    iyem = iyem + "{\"namaDokter\":\""+rs.getString(1)+"\",\"hariKerja\":\""+rs.getString(2)+"\",\"jamMulai\":\""+rs.getString(3)+"\",\"jamSelesai\":\""+rs.getString(4)+"\",\"namaPoli\":\""+rs.getString(5)+"\"},";
+        try{
+            ps=koneksi.prepareStatement(
+                "select dokter.nm_dokter,jadwal.hari_kerja,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.nm_poli from jadwal "+
+                "inner join dokter on jadwal.kd_dokter=dokter.kd_dokter "+
+                "inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli "+
+                (TCari.getText().trim().equals("")?"":"where jadwal.kd_dokter like ? or "+
+                "dokter.nm_dokter like ? or "+
+                "jadwal.hari_kerja like ? or "+
+                "jadwal.jam_mulai like ? or "+
+                "jadwal.jam_selesai like ? or "+
+                "poliklinik.nm_poli like ? ")+
+                "order by jadwal.kd_dokter");
+            try {
+                if(!TCari.getText().trim().equals("")){
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
+                    ps.setString(3,"%"+TCari.getText().trim()+"%");
+                    ps.setString(4,"%"+TCari.getText().trim()+"%");
+                    ps.setString(5,"%"+TCari.getText().trim()+"%");
+                    ps.setString(6,"%"+TCari.getText().trim()+"%");
                 }
-                fw.write("{\"data\":[" + iyem.substring(0, iyem.length() - 1) + "]}");
-            }
-        } catch (Exception e) {
-            System.out.println("Notif : " + e);
-        }
-
-        LCount.setText(tabMode.getRowCount() + "");
-    }
-
-    private void tampil2() {
-        if (Valid.daysOld("./cache/informasijadwal.iyem") > 7) {
-            tampil();
-        }
-
-        Valid.tabelKosong(tabMode);
-        try (FileReader fr = new FileReader("./cache/informasijadwal.iyem")) {
-            JsonNode root = new ObjectMapper().readTree(fr).path("data");
-            if (root.isArray()) {
-                if (TCari.getText().isBlank()) {
-                    for (JsonNode leaf : root) {
-                        tabMode.addRow(new String[] {
-                            leaf.path("namaDokter").asText(),
-                            leaf.path("hariKerja").asText(),
-                            leaf.path("jamMulai").asText(),
-                            leaf.path("jamSelesai").asText(),
-                            leaf.path("namaPoli").asText(),
-                        });
-                    }
-                } else {
-                    for (JsonNode leaf : root) {
-                        if (leaf.path("namaDokter").asText().toLowerCase().contains(TCari.getText().toLowerCase())
-                            || leaf.path("hariKerja").asText().toLowerCase().contains(TCari.getText().toLowerCase())
-                            || leaf.path("namaPoli").asText().toLowerCase().contains(TCari.getText().toLowerCase())
-                            ) {
-                            tabMode.addRow(new String[] {
-                                leaf.path("namaDokter").asText(),
-                                leaf.path("hariKerja").asText(),
-                                leaf.path("jamMulai").asText(),
-                                leaf.path("jamSelesai").asText(),
-                                leaf.path("namaPoli").asText(),
-                            });
-                        }
-                    }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("nm_dokter"),rs.getString("hari_kerja"),rs.getString("jam_mulai"),
+                        rs.getString("jam_selesai"),rs.getString("nm_poli")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
                 }
             }
-        } catch (Exception e) {
-            System.out.println("Notif : " + e);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
     }

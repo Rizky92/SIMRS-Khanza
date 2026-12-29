@@ -19,7 +19,7 @@
     if ($method == 'POST') {
         if ((!empty($header['token']))) {
             $iyem = trim(isset($header['token']))?trim($header['token']):NULL;
-            $iyem = json_decode(encrypt_decrypt($iyem,"d"),true);
+            $iyem = json_decode(encrypt_decrypt($iyem,"d",true),true);
             if (!isset($iyem["norm"])) {
                 $response = array(
                     'metadata' => array(
@@ -28,7 +28,7 @@
                     )
                 );
                 http_response_code(201);
-            }else if (!isset($iyem["password"])) {
+            }else if (!isset($iyem["tanda"])) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'token salah..!!',
@@ -37,7 +37,7 @@
                 );
                 http_response_code(201);
             }else {
-                if (strpos($iyem['norm'], "'") || strpos($iyem['norm'], "\\")) {
+                if ((!is_string($iyem['norm'])) || (strpos($iyem['norm'],"'")!==false) || (strpos($iyem['norm'],"\\")!==false)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',
@@ -45,7 +45,7 @@
                         )
                     );
                     http_response_code(201);
-                } else if (strpos($iyem['password'], "'") || strpos($iyem['password'], "\\")) {
+                } else if ((!is_string($iyem['tanda'])) || (strlen($iyem['tanda'])!=64)) {
                     $response = array(
                         'metadata' => array(
                             'message' => 'token salah..!!',
@@ -55,10 +55,18 @@
                     http_response_code(201);
                 } else {
                     $norm       = validTeks4($iyem['norm'],15);
-                    $password   = validTeks4($iyem['password'],25);
-                    if(getOne2("select count(personal_pasien.no_rkm_medis) from personal_pasien where personal_pasien.no_rkm_medis='$norm' and personal_pasien.password=AES_ENCRYPT('$password','windi')")==1){
+                    $kunci      = getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$norm'");
+                    if(($kunci!="")&&hash_equals(hash_hmac('sha256',$iyem['norm'],$kunci),$iyem['tanda'])){
                         $konten = trim(file_get_contents("php://input"));
                         $decode = json_decode($konten, true);
+                        if(!is_array($decode)){
+                            $decode = array();
+                        }
+                        foreach($decode as $kuncijson=>$nilaijson){
+                            if(is_array($nilaijson)){
+                                $decode[$kuncijson]="";
+                            }
+                        }
 
                         if(empty($decode['tanggal'])) {
                             $response = array(

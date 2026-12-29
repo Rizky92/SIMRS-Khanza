@@ -1,13 +1,13 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
-
-    $action     = isset($_GET['action'])?$_GET['action']:NULL;
+    
+    $action     = isset($_GET['action'])?validTeks($_GET['action']):NULL;
     $keyword    = str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL;
     $keyword    = validTeks($keyword);
     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
-?>
+?> 
 <div style="width: 100%; height: 99%; overflow: auto;">
 <?php
     $_sql   = "SELECT pegawai.id,pegawai.nik,pegawai.nama FROM pegawai where pegawai.stts_aktif='AKTIF' and (pegawai.nik like '%".$keyword."%' or pegawai.nama like '%".$keyword."%') order by pegawai.id ASC ";
@@ -21,6 +21,11 @@
                     <td width='25%'><div align='center'>Nama</div></td>
                     <td width='59%'><div align='center'>Riwayat Naik Gaji Pegawai</div></td>
                 </tr>";
+        $datariwayat = array();
+        $hasilprefetch = bukaquery("SELECT riwayat_naik_gaji.pangkatjabatan,riwayat_naik_gaji.gapok,riwayat_naik_gaji.tmt_berkala,riwayat_naik_gaji.tmt_berkala_yad,riwayat_naik_gaji.id as idpegawai from riwayat_naik_gaji ORDER BY riwayat_naik_gaji.id,riwayat_naik_gaji.tmt_berkala,riwayat_naik_gaji.pangkatjabatan,riwayat_naik_gaji.gapok ASC");
+        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+            $datariwayat[$barisprefetch["idpegawai"]][] = $barisprefetch;
+        }
         while($baris = mysqli_fetch_array($hasil)) {
             echo "<tr class='isi' title='$baris[1] $baris[2]'>
                     <td valign='top'>
@@ -32,9 +37,8 @@
                     <td valign='top'><a href=?act=InputRiwayatGaji&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
                     <td valign='top'>
                        <table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
-            $_sql2 = "SELECT riwayat_naik_gaji.pangkatjabatan,riwayat_naik_gaji.gapok,riwayat_naik_gaji.tmt_berkala,riwayat_naik_gaji.tmt_berkala_yad from riwayat_naik_gaji where riwayat_naik_gaji.id='$baris[0]' ORDER BY riwayat_naik_gaji.tmt_berkala ASC ";
-            $hasil2=bukaquery($_sql2);
-            if(mysqli_num_rows($hasil2)!=0) {
+            $barisriwayat = isset($datariwayat[$baris[0]])?$datariwayat[$baris[0]]:array();
+            if(count($barisriwayat)!=0) {
                 echo "    <tr class='isi7'>
                             <td width='5%'><div align='center'>NO.</div></td>
                             <td width='40%'><div align='center'>Jabatan/Pangkat</div></td>
@@ -44,8 +48,8 @@
                           </tr>";
             }
             $no=1;
-            while($baris2 = mysqli_fetch_array($hasil2)) {
-                echo "    <tr>
+            foreach($barisriwayat as $baris2) { 
+                echo "    <tr> 
                             <td>$no</td>
                             <td>$baris2[0]</td>
                             <td>".formatDuit($baris2[1])."</td>
@@ -57,7 +61,7 @@
                     </td>
                  </tr>";
         }
-        echo "</table>";
+        echo "</table>";           
     } else {
         echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head2'>

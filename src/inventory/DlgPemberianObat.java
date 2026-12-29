@@ -987,12 +987,12 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,4).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,5).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,7).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,8).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,9).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,10).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,11).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,12).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,10).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,11).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,12).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,13).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,14).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,15).toString()).append("</td>").
@@ -1053,12 +1053,12 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,4).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,5).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,7).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,8).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,9).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,10).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,11).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,12).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,10).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,11).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,12).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,13).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,14).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,15).toString()).append("</td>").
@@ -1119,12 +1119,12 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,4).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,5).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,6).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,7).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,7).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,8).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,9).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,10).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,11).toString()).append("</td>").
-                                        append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,12).toString()).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,10).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,11).toString()))).append("</td>").
+                                                append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,12).toString()))).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,13).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,14).toString()).append("</td>").
                                         append("<td valign='top'>").append(tbPemberianObat.getValueAt(i,15).toString()).append("</td>").
@@ -1154,7 +1154,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                                 "\"Tgl.Beri\";\"Jam Beri\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode Obat\";\"Nama Obat/Alkes\";\"Embalase\";\"Tuslah\";\"Jml\";\"Biaya Obat\";\"Total\";\"Harga Beli\";\"Gudang\";\"No.Batch\";\"No.Faktur\"\n"
                             );
                             for (int i = 0; i < tabModePO.getRowCount(); i++) {
-                                htmlContent.append("\"").append(tbPemberianObat.getValueAt(i,0).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,1).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,2).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,3).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,4).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,5).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,6).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,7).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,8).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,9).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,10).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,11).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,12).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,13).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,14).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,15).toString()).append("\"\n");
+                                htmlContent.append("\"").append(tbPemberianObat.getValueAt(i,0).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,1).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,2).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,3).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,4).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,5).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,6).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,8).toString()))).append("\";\"").append(tbPemberianObat.getValueAt(i,9).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbPemberianObat.getValueAt(i,12).toString()))).append("\";\"").append(tbPemberianObat.getValueAt(i,13).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,14).toString()).append("\";\"").append(tbPemberianObat.getValueAt(i,15).toString()).append("\"\n");
                             }
                             f = new File("RekamDataPemberianObatUMUM.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -1485,7 +1485,6 @@ public class DlgPemberianObat extends javax.swing.JDialog {
 
     private void ppNoRawatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppNoRawatActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        tampilPO();
         if(tabModePO.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
@@ -1498,6 +1497,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            pas="";
             if(!TCariPasien.getText().equals("")){
                pas=" and reg_periksa.no_rkm_medis='"+TCariPasien.getText()+"' ";
             }

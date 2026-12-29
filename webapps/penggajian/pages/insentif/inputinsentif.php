@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -19,13 +19,12 @@
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $pendapatan  = validangka(str_replace("_"," ",isset($_GET['pendapatan']))?str_replace("_"," ",$_GET['pendapatan']):NULL);
-                if($action == "TAMBAH"){
-                    $pendapatan      = validangka(str_replace("_"," ",isset($_GET['pendapatan']))?str_replace("_"," ",$_GET['pendapatan']):NULL);
+                if($action != "UBAH"){
                     $persen          = "";
 		    $total_insentif  = "";
-                }else if($action == "UBAH"){
+                }else{
                     $_sql            = "SELECT set_insentif.pendapatan,set_insentif.persen FROM set_insentif WHERE set_insentif.tahun='$tahun' and set_insentif.bulan='$bulan'";
                     $hasil           = bukaquery($_sql);
                     $baris           = mysqli_fetch_row($hasil);
@@ -53,9 +52,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $pendapatan = trim($_POST['pendapatan']);
+                    $pendapatan = trim(isset($_POST['pendapatan'])?$_POST['pendapatan']:"");
                     $pendapatan = validangka($pendapatan);
-                    $persen     = trim($_POST['persen']);
+                    $persen     = trim(isset($_POST['persen'])?$_POST['persen']:"");
                     $persen     = validangka($persen);
                     $total_insentif=($persen/100)*$pendapatan;
                     if ((isset($pendapatan))&&(isset($persen))) {

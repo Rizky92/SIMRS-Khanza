@@ -1,17 +1,17 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
-
+    
     $iyem = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
-    $iyem = json_decode(encrypt_decrypt($iyem,"d"),true);
+    $iyem = json_decode(encrypt_decrypt($iyem,"d"),true); 
     if (isset($iyem["norawat"])) {
         $norawat    = validTeks3($iyem["norawat"],20);
         $tglperiksa = validTeks3($iyem["tglperiksa"],10);
         $jam        = validTeks4($iyem["jam"],10);
         $querytanggalradiologi = bukaquery(
             "select periksa_radiologi.tgl_periksa,periksa_radiologi.jam from periksa_radiologi where periksa_radiologi.no_rawat='".$norawat."' and periksa_radiologi.tgl_periksa='".$tglperiksa."' ".
-            "and periksa_radiologi.jam='".$jam."' group by concat(periksa_radiologi.no_rawat,periksa_radiologi.tgl_periksa,periksa_radiologi.jam) order by periksa_radiologi.tgl_periksa,periksa_radiologi.jam"
+            "and periksa_radiologi.jam='".$jam."' group by concat(periksa_radiologi.no_rawat,periksa_radiologi.tgl_periksa,periksa_radiologi.jam) order by periksa_radiologi.tgl_periksa,periksa_radiologi.jam" 
         );
         if(mysqli_num_rows($querytanggalradiologi)!=0) {
             echo "<div class='row clearfix'>
@@ -44,50 +44,49 @@
                                         <td valign='top'>".$rsqueryradiologi["nm_perawatan"]."</td>
                                         <td valign='top'>".$rsqueryradiologi["nm_dokter"]."</td>
                                         <td valign='top'>".$rsqueryradiologi["nama"]."</td>
-                                    </tr>";
+                                    </tr>"; 
                     }else{
                         echo"       <tr>
                                         <td valign='top' align='center'></td>
                                         <td valign='top'>".$rsqueryradiologi["nm_perawatan"]."</td>
                                         <td valign='top'>".$rsqueryradiologi["nm_dokter"]."</td>
                                         <td valign='top'>".$rsqueryradiologi["nama"]."</td>
-                                    </tr>";
-                    }
-
-                    $querydetailradiologi = bukaquery(
-                        "select hasil_radiologi.hasil from hasil_radiologi where hasil_radiologi.no_rawat='".$norawat."' and hasil_radiologi.tgl_periksa='".$tglperiksa."' and hasil_radiologi.jam='".$jam."'"
-                    );
-                    if(mysqli_num_rows($querydetailradiologi)!=0) {
-                        echo "      <tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Hasil Pemeriksaan</td>
-                                    </tr>";
-                        while($rsquerydetailradiologi = mysqli_fetch_array($querydetailradiologi)){
-                            echo "  <tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' colspan='3'>".$rsquerydetailradiologi["hasil"]."</td>
-                                    </tr>";
-                            $querygambarradiologi = bukaquery(
-                                "select gambar_radiologi.tgl_periksa,gambar_radiologi.jam,gambar_radiologi.lokasi_gambar from gambar_radiologi where gambar_radiologi.no_rawat='".$norawat."' ".
-                                "and gambar_radiologi.tgl_periksa='".$tglperiksa."' and gambar_radiologi.jam='".$jam."' order by gambar_radiologi.tgl_periksa,gambar_radiologi.jam"
-                            );
-                            if(mysqli_num_rows($querygambarradiologi)!=0) {
-                                echo "<tr>
-                                        <td valign='top' align='center'></td>
-                                        <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Gambar Radiologi</td>
-                                      </tr>";
-                                while($rsquerygambarradiologi= mysqli_fetch_array($querygambarradiologi)){
-                                    $src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/radiologi/".$rsquerygambarradiologi["lokasi_gambar"]));
-                                    echo "<tr>
-                                            <td valign='top' align='center'></td>
-                                            <td valign='top' colspan='3' align='center'><img alt='Gambar Radiologi' src='$src' width='100%' height='500px'/></td>
-                                          </tr>";
-                                }
-                            }
-
-                        }
+                                    </tr>"; 
                     }
                     $s++;
+                }
+
+                $querydetailradiologi = bukaquery(
+                    "select hasil_radiologi.hasil from hasil_radiologi where hasil_radiologi.no_rawat='".$norawat."' and hasil_radiologi.tgl_periksa='".$tglperiksa."' and hasil_radiologi.jam='".$jam."'"
+                );
+                if(mysqli_num_rows($querydetailradiologi)!=0) {
+                    echo "      <tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Hasil Pemeriksaan</td>
+                                </tr>";
+                    while($rsquerydetailradiologi = mysqli_fetch_array($querydetailradiologi)){
+                        echo "  <tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' colspan='3'>".$rsquerydetailradiologi["hasil"]."</td>
+                                </tr>"; 
+                    }
+                    $querygambarradiologi = bukaquery(
+                        "select gambar_radiologi.tgl_periksa,gambar_radiologi.jam,gambar_radiologi.lokasi_gambar from gambar_radiologi where gambar_radiologi.no_rawat='".$norawat."' ".
+                        "and gambar_radiologi.tgl_periksa='".$tglperiksa."' and gambar_radiologi.jam='".$jam."' order by gambar_radiologi.tgl_periksa,gambar_radiologi.jam"
+                    );
+                    if(mysqli_num_rows($querygambarradiologi)!=0) {
+                        echo "<tr>
+                                <td valign='top' align='center'></td>
+                                <td valign='top' align='center' bgcolor='#FCFCFC' colspan='3'>Gambar Radiologi</td>
+                              </tr>";
+                        while($rsquerygambarradiologi= mysqli_fetch_array($querygambarradiologi)){
+                            $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$rsquerygambarradiologi["lokasi_gambar"]));
+                            echo "<tr>
+                                    <td valign='top' align='center'></td>
+                                    <td valign='top' colspan='3' align='center'><img alt='Gambar Radiologi' src='$src' width='100%' height='500px'/></td>
+                                  </tr>";
+                        }
+                    }
                 }
                 $w++;
             }

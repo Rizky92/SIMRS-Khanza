@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -13,6 +18,7 @@
     <div class="container">
         <h5 class="text-danger"><center>Pengambilan photo pasin No.RM : <?=$_SESSION['pasien'];?></center></h5>
         <form method="POST" action="pages/storeImage.php" onsubmit="return validasiIsi();" enctype=multipart/form-data>
+            <input type="hidden" name="pasien" value="<?=htmlspecialchars((string)(isset($_SESSION['pasien'])?$_SESSION['pasien']:""),ENT_QUOTES);?>">
             <div class="row">
                 <div class="col-md-6">
                     <div id="my_camera"></div>

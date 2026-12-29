@@ -21,8 +21,8 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -39,6 +39,8 @@ import javax.swing.table.TableColumn;
 public class InventarisJenis extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
+    private PreparedStatement ps;
+    private ResultSet rs;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -378,8 +380,8 @@ public class InventarisJenis extends javax.swing.JDialog {
             Valid.textKosong(TNm,"Nama Jenis");
         }else{
             Sequel.menyimpan("inventaris_jenis","'"+TKd.getText()+"','"+TNm.getText()+"'","ID Jenis");
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -403,8 +405,8 @@ public class InventarisJenis extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,TKd,"inventaris_jenis","id_jenis");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -460,8 +462,7 @@ public class InventarisJenis extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        prosesCari("select * from inventaris_jenis where id_jenis like '%"+TCari.getText().trim()+"%' "+
-                "or nama_jenis like '%"+TCari.getText().trim()+"%' ");
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -478,7 +479,7 @@ public class InventarisJenis extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        prosesCari("select * from inventaris_jenis order by id_jenis");
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -590,19 +591,35 @@ public class InventarisJenis extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
-        String sql="select * from inventaris_jenis order by id_jenis";
-        prosesCari(sql);
-    }
-
-    private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
         try{
-            ResultSet rs=koneksi.prepareStatement(sql).executeQuery();
-            while(rs.next()){
-                String[] data={rs.getString(1),rs.getString(2)};
-                tabMode.addRow(data);
-             }
-        }catch(SQLException e){
+            ps=koneksi.prepareStatement(
+                "select inventaris_jenis.id_jenis,inventaris_jenis.nama_jenis from inventaris_jenis "+
+                (TCari.getText().trim().equals("")?"":"where inventaris_jenis.id_jenis like ? or "+
+                "inventaris_jenis.nama_jenis like ? ")+
+                "order by inventaris_jenis.id_jenis");
+            try {
+                if(!TCari.getText().trim().equals("")){
+                    ps.setString(1,"%"+TCari.getText().trim()+"%");
+                    ps.setString(2,"%"+TCari.getText().trim()+"%");
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    tabMode.addRow(new Object[]{
+                        rs.getString("id_jenis"),rs.getString("nama_jenis")
+                    });
+                }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
@@ -613,7 +630,7 @@ public class InventarisJenis extends javax.swing.JDialog {
         TNm.setText("");
         TCari.setText("");
         TKd.requestFocus();
-        Valid.autoNomer(tabMode,"JI",3,TKd);
+        Valid.autoNomer("inventaris_jenis","JI",3,TKd);
         TKd.requestFocus();
     }
 

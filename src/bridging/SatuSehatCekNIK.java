@@ -15,6 +15,8 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 
@@ -34,6 +36,8 @@ public class SatuSehatCekNIK {
     private JsonNode root;
     private JsonNode response;
     private FileReader dataPropinsi,dataKabupaten,dataKecamatan,dataKelurahan;
+    private final Map<String,String> cacheIDPasien=new ConcurrentHashMap<>();
+    private final Map<String,String> cacheIDPraktisi=new ConcurrentHashMap<>();
     private final sekuel Sequel = new sekuel();
 
     public SatuSehatCekNIK(){
@@ -246,6 +250,10 @@ public class SatuSehatCekNIK {
     }
 
     public String tampilIDPasien(String cari) {
+        idpasien=cacheIDPasien.get(cari);
+        if(idpasien!=null){
+            return idpasien;
+        }
         idpasien = Sequel.cariIsiSmc("select patient_ihs_number from satu_sehat_referensi_patient where no_ktp = ?", cari);
         if (idpasien.isBlank()) {
             try{
@@ -263,6 +271,9 @@ public class SatuSehatCekNIK {
                         Sequel.menyimpanSmc("satu_sehat_referensi_patient", null, cari, idpasien);
                     }
                 }
+            if(!idpasien.equals("")){
+                cacheIDPasien.put(cari,idpasien);
+            }
             } catch (HttpClientErrorException | HttpServerErrorException e) {
                 idpasien="";
                 System.out.println("ERROR JSON : " + e.getResponseBodyAsString());
@@ -275,6 +286,10 @@ public class SatuSehatCekNIK {
     }
 
     public String tampilIDParktisi(String cari) {
+        idpasien=cacheIDPraktisi.get(cari);
+        if(idpasien!=null){
+            return idpasien;
+        }
         idpasien = Sequel.cariIsiSmc("select practition_his_number from satu_sehat_referensi_practitioneer where no_ktp = ?", cari);
         if (idpasien.isBlank()) {
             try{
@@ -293,6 +308,9 @@ public class SatuSehatCekNIK {
                         Sequel.menyimpanSmc("satu_sehat_referensi_practitioneer", null, cari, idpasien);
                     }
                 }
+            if(!idpasien.equals("")){
+                cacheIDPraktisi.put(cari,idpasien);
+            }
             } catch (HttpClientErrorException | HttpServerErrorException e) {
                 idpasien="";
                 System.out.println("ERROR JSON : " + e.getResponseBodyAsString());

@@ -1,19 +1,19 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 
 <div id="post">
-    <div class="entry">
+    <div class="entry">   
     <div align="center" class="link">
         <a href=?act=InputBank&action=TAMBAH>| Input Data |</a>
         <a href=?act=ListBank>| List Data |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
+    </div>   
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -30,12 +30,10 @@
     </form>
     <div style="width: 100%; height: 78%; overflow: auto;">
     <?php
-        $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
-        $keyword = validTeks($keyword);
         $_sql = "SELECT bank.namabank FROM bank where bank.namabank like '%".$keyword."%' ORDER BY bank.namabank ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
-
+        
         if(mysqli_num_rows($hasil)!=0) {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
@@ -46,7 +44,7 @@
                         echo "<tr class='isi'>
 			        <td width='120'>
                                     <center>";?>
-                                        <a href="?act=ListBank&action=HAPUS&namabank=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href="?act=ListBank&action=HAPUS&namabank=<?php print urlencode($baris[0]) ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -54,7 +52,7 @@
                              </tr>";
                     }
             echo "</table>";
-
+            
         } else {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
@@ -63,11 +61,11 @@
                     </tr>
                   </table>";
         }
-
+        
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try{
-                Hapus(" bank "," namabank ='".validTeks($_GET['namabank'])."' ","?act=ListBank");
+                Hapus(" bank "," namabank ='".validTeks(isset($_GET['namabank'])?$_GET['namabank']:"")."' ","?act=ListBank");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -76,10 +74,11 @@
     </div>
     <?php
         if(mysqli_num_rows($hasil)!=0) {
+            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bank/LaporanBank.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Laporan</a> | <a target=_blank href=../penggajian/pages/bank/LaporanBankExel.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Excel</a> |</div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/bank/LaporanBank.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/bank/LaporanBankExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                    </tr>     
                  </table>");
         }
     ?>

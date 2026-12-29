@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
@@ -14,7 +18,7 @@
         </div>
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-               $action      = isset($_GET['action'])?$_GET['action']:NULL;
+               $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                $keyword     = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
                echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
             ?>
@@ -28,37 +32,24 @@
             </table><br>
             <div style="width: 100%; height: 78%; overflow: auto;">
             <?php
-                $_sqlcari  = "select pegawai.id from pegawai";
-                $hasilcari = bukaquery($_sqlcari);
+                $_sqldansos     = "SELECT dansos.dana FROM dansos";
+                $hasildansos    = bukaquery($_sqldansos);
+                $barisdansos    = mysqli_fetch_row($hasildansos);
+                $danadansos     = isset($barisdansos[0])?$barisdansos[0]:0;
+                $_sqlcari       = "select pegawai.id,pegawai.stts_kerja,koperasi.wajib,jamsostek.biaya as biayajamsostek,bpjs.biaya as biayabpjs,
+                                   exists(select potongan.id from potongan where potongan.tahun='$tahun' and potongan.bulan='$bulan' and potongan.id=pegawai.id) as adapotongan
+                                   from pegawai inner join keanggotaan on keanggotaan.id=pegawai.id inner join jamsostek on keanggotaan.jamsostek=jamsostek.stts
+                                   inner join koperasi on keanggotaan.koperasi=koperasi.stts inner join bpjs on keanggotaan.bpjs=bpjs.stts";
+                $hasilcari      = bukaquery($_sqlcari);
                 while($bariscari = mysqli_fetch_array($hasilcari)) {
-                    $_sqlkon        = "SELECT pegawai.stts_kerja FROM pegawai WHERE pegawai.id='$bariscari[0]'";
-                    $hasilkon       = bukaquery($_sqlkon);
-                    $bariskon       = mysqli_fetch_row($hasilkon);
-                    $_sqldansos     = "SELECT dansos.dana FROM dansos";
-                    $hasildansos    = bukaquery($_sqldansos);
-                    $barisdansos    = mysqli_fetch_row($hasildansos);
-                    $dansos         = 0;
-                    if($bariskon[0]!="Poc"){
-                        $dansos     = isset($barisdansos[0])?$barisdansos[0]:0;
-                    }else if($bariskon[0]=="Poc"){
-                        $dansos     = 0;
-                    }
-                    $_sqlpot        = "SELECT koperasi.wajib,jamsostek.biaya,bpjs.biaya from keanggotaan inner join jamsostek on keanggotaan.jamsostek=jamsostek.stts
-                                       inner join koperasi on keanggotaan.koperasi=koperasi.stts inner join bpjs on keanggotaan.bpjs=bpjs.stts where keanggotaan.id='$bariscari[0]'";
-                    $hasilpot       = bukaquery($_sqlpot);
-                    $barispot       = mysqli_fetch_row($hasilpot);
-                    @$simwajib	    = $barispot[0];
-                    @$jamsostek     = $barispot[1];
-                    @$bpjs          = $barispot[2];
-
-                    if(mysqli_num_rows($hasilpot)!=0) {
-                        $_sqlcari2      = "select potongan.id from potongan where potongan.tahun='$tahun' and potongan.bulan='$bulan' and id='$bariscari[0]'";
-                        $hasilvalidasi  = bukaquery($_sqlcari2);
-                        if(mysqli_num_rows($hasilvalidasi)!=0) {
-                            EditData(" potongan ","bpjs='$bpjs',jamsostek='$jamsostek',dansos='$dansos',simwajib='$simwajib' where potongan.tahun='$tahun' and potongan.bulan='$bulan' and id='$bariscari[0]'  ");
-                        }elseif(mysqli_num_rows($hasilvalidasi)==0) {
-                            InsertData(" potongan ","'$tahun','$bulan','$bariscari[0]','$bpjs','$jamsostek','$dansos','$simwajib','0','0','0','0','0','0','-' ");
-                        }
+                    $dansos         = ($bariscari["stts_kerja"]!="Poc")?$danadansos:0;
+                    $simwajib       = $bariscari["wajib"];
+                    $jamsostek      = $bariscari["biayajamsostek"];
+                    $bpjs           = $bariscari["biayabpjs"];
+                    if($bariscari["adapotongan"]==1) {
+                        EditData(" potongan ","bpjs='$bpjs',jamsostek='$jamsostek',dansos='$dansos',simwajib='$simwajib' where potongan.tahun='$tahun' and potongan.bulan='$bulan' and id='$bariscari[0]'  ");
+                    }else{
+                        InsertData(" potongan ","'$tahun','$bulan','$bariscari[0]','$bpjs','$jamsostek','$dansos','$simwajib','0','0','0','0','0','0','-' ");
                     }
                 }
 
@@ -159,7 +150,7 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=../penggajian/pages/potongan/LaporanPotongan.php?&keyword=$keyword>| Laporan |</a> </div></td>
+                        <td><div align='left'>Data : $jumlah, Jml.Ptg : ".formatDuit($jml)." <a target=_blank href=../penggajian/pages/potongan/LaporanPotongan.php?&keyword=".urlencode($keyword).">| Laporan |</a> </div></td>
                     </tr>
                  </table>");
         ?>

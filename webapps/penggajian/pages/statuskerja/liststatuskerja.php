@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div class="entry">
         <div align="center" class="link">
@@ -43,8 +48,8 @@
                                 echo "<tr class='isi'>
                                         <td>
                                             <center>
-                                                <a href=?act=InputSttskerja&action=UBAH&stts=".str_replace(" ","_",$baris[0]).">[edit]</a>
-                                                <a href=?act=ListSttskerja&action=HAPUS&stts=".str_replace(" ","_",$baris[0]).">[hapus]</a>
+                                                <a href=?act=InputSttskerja&action=UBAH&stts=".urlencode(str_replace(" ","_",$baris[0])).">[edit]</a>
+                                                <a href=?act=ListSttskerja&action=HAPUS&stts=".urlencode(str_replace(" ","_",$baris[0])).">[hapus]</a>
                                         </center>
                                         </td>
                                         <td>$baris[0]</td>
@@ -69,7 +74,7 @@
                 $aksi=isset($_GET['action'])?$_GET['action']:NULL;
                 if ($aksi=="HAPUS") {
                     try {
-                        Hapus(" stts_kerja "," stts ='".validTeks(str_replace("_"," ",$_GET['stts']))."' ","?act=ListSttskerja");
+                        Hapus(" stts_kerja "," stts ='".validTeks(str_replace("_"," ",(isset($_GET['stts'])?$_GET['stts']:"")))."' ","?act=ListSttskerja");
                     } catch(mysqli_sql_exception $e) {
                         echo "<b style='color:red'>Gagal menghapus</b>";
                     }
@@ -140,9 +145,9 @@
                 <td align="left">
                     Data : <?= $jumlah ?>
                     <span>&nbsp;|&nbsp;</span>
-                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerja.php?keyword=<?= $keyword ?>">Laporan</a>
+                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerja.php?keyword=<?= urlencode($keyword) ?>">Laporan</a>
                     <span>&nbsp;|&nbsp;</span>
-                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerjaExcel.php?keyword=<?= $keyword ?>">Excel</a>
+                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerjaExcel.php?keyword=<?= urlencode($keyword)$keyword ?>">Excel</a>
                 </td>
             </tr>
         </table>

@@ -1,17 +1,21 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
    $tahun        = empty($baris[0])?date("Y"):$baris[0];
    $bulan        = empty($baris[1])?date("m"):$baris[1];
 ?>
-<div id="post">
+<div id="post">  
     <div align="center" class="link">
         <a href=?act=InputResume&action=TAMBAH>| Input Pendapatan Resume |</a>
         <a href=?act=InputPenerimaResume&action=TAMBAH>| Input Bagian Resume |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
-    &nbsp;Pendapatan Resume :
+    </div>   
+    &nbsp;Pendapatan Resume : 
     <div style="width: 100%; height: 65px;overflow: auto;">
     <?php
         $_sql         = "SELECT set_resume.pendapatan_resume,set_resume.persen_rs,set_resume.bagian_rs,set_resume.persen_kry,set_resume.bagian_kry FROM set_resume WHERE set_resume.tahun='$tahun' and set_resume.bulan='$bulan'";
@@ -27,7 +31,7 @@
 			<td width='25%'><div align='center'>Bagian RS</div></td>
                         <td width='7%'><div align='center'>% Kry</div></td>
                         <td width='25%'><div align='center'>Bagian Kry</div></td>
-                    </tr>";
+                    </tr>";					
                     while($baris = mysqli_fetch_array($hasil)) {
                         $total_resume=$baris[0];
                         echo "<tr class='isi'>
@@ -44,7 +48,7 @@
                                 <td>".formatDuit($baris[4])."</td>
                              </tr>";
                     }
-            echo "</table>";
+            echo "</table>";    
         } else {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
@@ -55,14 +59,14 @@
                         <td width='7%'><div align='center'>% Kry</div></td>
                         <td width='25%'><div align='center'>Bagian Kry</div></td>
                     </tr>
-                </table>";
+                </table>";	
         }
-    ?>
+    ?>      
     </div>
-    &nbsp;Pembagian Resume :
+    &nbsp;Pembagian Resume : 
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $action  = isset($_GET['action'])?$_GET['action']:NULL;
+            $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
             $keyword = validTeks($keyword);
             echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -120,28 +124,28 @@
                     </tr>
                   </table>";
         }
-    ?>
+    ?>    
     </div>
     <?php
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
             try {
-                Hapus(" set_resume  "," pendapatan_resume ='".validTeks($_GET['pendapatan_resume'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListResume");
+                Hapus(" set_resume  "," pendapatan_resume ='".validTeks(isset($_GET['pendapatan_resume'])?$_GET['pendapatan_resume']:"")."' and tahun='$tahun' and bulan='$bulan' ","?act=ListResume");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         if ($aksi=="HAPUSPENERIMA") {
             try {
-                Hapus(" pembagian_resume "," id ='".validTeks($_GET['id'])."'","?act=ListResume");
+                Hapus(" pembagian_resume "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."'","?act=ListResume");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?&keyword=$keyword>Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?&keyword=$keyword>Excel</a> |</div></td>
-                </tr>
+                    <td><div align='left'>Data : $jumlah, Ttl Prosen : ".$prosen."%, Ttl Bagian : ".formatDuit($ttl)." | <a target=_blank href=../penggajian/pages/resume/LaporanResume.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/resume/LaporanResumeExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>                        
+                </tr>     
              </table>");
     ?>
 </div>

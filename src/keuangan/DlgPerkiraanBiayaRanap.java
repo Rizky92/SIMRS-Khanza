@@ -1935,10 +1935,10 @@ public final class DlgPerkiraanBiayaRanap extends javax.swing.JDialog {
                 }
             }
 
-            this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        this.setCursor(Cursor.getDefaultCursor());
     }
 
     public void isCek(){

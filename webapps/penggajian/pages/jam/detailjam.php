@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -23,7 +23,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action = isset($_GET['action'])?$_GET['action']:NULL;
+                $action = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_id  = validTeks(isset($_GET['no_id'])?$_GET['no_id']:NULL);
                 echo "<input type=hidden name=no_id  value=$no_id><input type=hidden name=action value=$action>";
             ?>
@@ -92,13 +92,13 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_id              = validTeks(trim($_POST['no_id']));
-                    $dep_id             = validTeks(trim($_POST['dep_id']));
-                    $shift              = validTeks(trim($_POST['shift']));
-                    $jam_masuk          = validTeks(trim($_POST['jam_masuk']));
-                    $menit_masuk        = validTeks(trim($_POST['menit_masuk']));
-                    $jam_pulang         = validTeks(trim($_POST['jam_pulang']));
-                    $menit_pulang       = validTeks(trim($_POST['menit_pulang']));
+                    $no_id              = validTeks(trim(isset($_POST['no_id'])?$_POST['no_id']:""));
+                    $dep_id             = validTeks(trim(isset($_POST['dep_id'])?$_POST['dep_id']:""));
+                    $shift              = validTeks(trim(isset($_POST['shift'])?$_POST['shift']:""));
+                    $jam_masuk          = validTeks(trim(isset($_POST['jam_masuk'])?$_POST['jam_masuk']:""));
+                    $menit_masuk        = validTeks(trim(isset($_POST['menit_masuk'])?$_POST['menit_masuk']:""));
+                    $jam_pulang         = validTeks(trim(isset($_POST['jam_pulang'])?$_POST['jam_pulang']:""));
+                    $menit_pulang       = validTeks(trim(isset($_POST['menit_pulang'])?$_POST['menit_pulang']:""));
 
                     if (!empty($dep_id)) {
                         switch($action) {

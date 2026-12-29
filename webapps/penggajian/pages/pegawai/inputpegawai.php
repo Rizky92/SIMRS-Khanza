@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/pegawai/photo/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/pegawai/photo/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -9,18 +9,20 @@
     <div class="entry">
         <form name="frm_unit" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      =isset($_GET['action'])?$_GET['action']:NULL;
+                $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          =validTeks4((isset($_GET['id'])?$_GET['id']:NULL),11);
                 $nik2        =validTeks4((isset($_GET['nik'])?$_GET['nik']:NULL),20);
 
                 if($action == "TAMBAH"){
-                    $id    	= validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                     $nik        ='';
                     $goto       =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 }else if($action == "UBAH"){
                     $_sql           = "SELECT `id`, `nik`, `nama`, `jk`, `jbtn`, `jnj_jabatan`, `departemen`, `bidang`, `stts_wp`, `stts_kerja`, `npwp`, `pendidikan`, `gapok`, `tmp_lahir`, `tgl_lahir`, `alamat`, `kota`, `mulai_kerja`, `ms_kerja`, `indexins`, `bpd`, `rekening`, `stts_aktif`, `wajibmasuk`, `pengurang`, `indek`, `mulai_kontrak`, `cuti_diambil`,`photo`,no_ktp,`kode_kelompok`, `kode_resiko`, `kode_emergency`, `agama` FROM pegawai WHERE id='$id'";
                     $hasil          = bukaquery($_sql);
                     $baris          = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,33,"");
+                    }
 
                     $id             = $baris[0];
                     $nik            = $baris[1];
@@ -514,7 +516,7 @@
                         <select name="stts_aktif" class="text2" onkeydown="setDefault(this, document.getElementById('MsgIsi24'));" id="TxtIsi24">
                             <?php
                                 if($action == "UBAH"){
-                                    echo "<option id='TxtIsi24' value=$stts_aktif>$stts_aktif</option>";
+                                    echo "<option id='TxtIsi24' value='$stts_aktif'>$stts_aktif</option>";
                                 }
                             ?>
                             <option id='TxtIsi24' value='AKTIF'>AKTIF</option>
@@ -572,7 +574,7 @@
                 <tr class="head">
                     <td width="25%" >Photo</td><td width="">:</td>
                     <td width="75%">
-                        <input name="photo" class="text2"  type=file  value="<?php echo $photo;?>" size="15" maxlength="250" accept="image/jpeg,image/jpg"/>
+                        <input name="photo" class="text2"  type=file size="15" maxlength="250" accept="image/jpeg,image/jpg"/>
                     </td>
                 </tr>
                 <tr class="head">
@@ -588,40 +590,41 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id             = validTeks4(str_replace("'","`",trim($_POST['id'])),11);
-                    $nik            = validTeks4(str_replace("'","`",trim($_POST['nik'])),20);
-                    $nik2           = validTeks4(str_replace("'","`",trim($_POST['nik2'])),20);
-                    $nama           = validTeks6(str_replace("'","`",trim($_POST['nama'])),50);
-                    $jk             = validTeks4(str_replace("'","`",trim($_POST['jk'])),10);
-                    $jbtn           = validTeks4(str_replace("'","`",trim($_POST['jbtn'])),25);
-                    $jnj_jabatan    = validTeks4(str_replace("'","`",trim($_POST['jnj_jabatan'])),5);
-                    $departemen     = validTeks4(str_replace("'","`",trim($_POST['departemen'])),4);
-                    $bidang         = validTeks4(str_replace("'","`", trim($_POST['bidang'])),15);
-                    $stts_wp        = validTeks4(trim($_POST['stts_wp']),5);
-                    $stts_kerja     = validTeks4(trim($_POST['stts_kerja']),3);
-                    $npwp           = validTeks4(trim($_POST['npwp']),15);
-                    $pendidikan     = validTeks6(str_replace("'","`",trim($_POST['pendidikan'])),80);
-                    $tmp_lahir      = validTeks4(str_replace("'","`",trim($_POST['tmp_lahir'])),20);
-                    $tgl_lahir      = validTeks4(trim($_POST['Thnlahir'])."-".trim($_POST['Blnlahir'])."-".trim($_POST['Tgllahir']),20);
-                    $alamat         = validTeks6(str_replace("'","`",trim($_POST['alamat'])),60);
-                    $kota           = validTeks4(str_replace("'","`",trim($_POST['kota'])),20);
-                    $mulai_kerja    = validTeks4(trim($_POST['ThnMulai'])."-".trim($_POST['BlnMulai'])."-".trim($_POST['TglMulai']),20);
-                    $ms_kerja       = validTeks7(str_replace("'","`",trim($_POST['ms_kerja'])),6);
-                    $indexins       = validTeks4(trim($_POST['indexins']),4);
-                    $bpd            = validTeks4(str_replace("'","`",trim($_POST['bpd'])),50);
-                    $rekening       = validTeks4(str_replace("'","`",trim($_POST['rekening'])),25);
-                    $stts_aktif     = validTeks4(trim($_POST['stts_aktif']),15);
-                    $wajibmasuk     = validangka(trim($_POST['wajibmasuk']));
-                    $kode_kelompok  = validTeks4(trim($_POST['kode_kelompok']),3);
-                    $kode_resiko    = validTeks4(trim($_POST['kode_resiko']),3);
-                    $kode_emergency = validTeks4(trim($_POST['kode_emergency']),3);
-                    $mulai_kontrak  = validTeks(trim($_POST['ThnKontrak'])."-".trim($_POST['BlnKontrak'])."-".trim($_POST['TglKontrak']));
-                    $photo          = "pages/pegawai/photo/".validTeks($_FILES['photo']['name']);
-                    $no_ktp         = validTeks(trim($_POST['no_ktp']));
-                    $agama          = validTeks6(str_replace("'","`",trim($_POST['agama'])),12);
-                    if((strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
-                        if(($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
-                            if((mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg')){
+                    $id             = validTeks4(str_replace("'","`",trim(isset($_POST['id'])?$_POST['id']:"")),11);
+                    $nik            = validTeks4(str_replace("'","`",trim(isset($_POST['nik'])?$_POST['nik']:"")),20);
+                    $nik2           = validTeks4(str_replace("'","`",trim(isset($_POST['nik2'])?$_POST['nik2']:"")),20);
+                    $nama           = validTeks6(str_replace("'","`",trim(isset($_POST['nama'])?$_POST['nama']:"")),50);
+                    $jk             = validTeks4(str_replace("'","`",trim(isset($_POST['jk'])?$_POST['jk']:"")),10);
+                    $jbtn           = validTeks4(str_replace("'","`",trim(isset($_POST['jbtn'])?$_POST['jbtn']:"")),25);
+                    $jnj_jabatan    = validTeks4(str_replace("'","`",trim(isset($_POST['jnj_jabatan'])?$_POST['jnj_jabatan']:"")),5);
+                    $departemen     = validTeks4(str_replace("'","`",trim(isset($_POST['departemen'])?$_POST['departemen']:"")),4);
+                    $bidang         = validTeks4(str_replace("'","`", trim(isset($_POST['bidang'])?$_POST['bidang']:"")),15);
+                    $stts_wp        = validTeks4(trim(isset($_POST['stts_wp'])?$_POST['stts_wp']:""),5);
+                    $stts_kerja     = validTeks4(trim(isset($_POST['stts_kerja'])?$_POST['stts_kerja']:""),3);
+                    $npwp           = validTeks4(trim(isset($_POST['npwp'])?$_POST['npwp']:""),15);
+                    $pendidikan     = validTeks6(str_replace("'","`",trim(isset($_POST['pendidikan'])?$_POST['pendidikan']:"")),80);
+                    $tmp_lahir      = validTeks4(str_replace("'","`",trim(isset($_POST['tmp_lahir'])?$_POST['tmp_lahir']:"")),20);
+                    $tgl_lahir      = validTeks4(trim(isset($_POST['Thnlahir'])?$_POST['Thnlahir']:"")."-".trim(isset($_POST['Blnlahir'])?$_POST['Blnlahir']:"")."-".trim(isset($_POST['Tgllahir'])?$_POST['Tgllahir']:""),20);
+                    $alamat         = validTeks6(str_replace("'","`",trim(isset($_POST['alamat'])?$_POST['alamat']:"")),60);
+                    $kota           = validTeks4(str_replace("'","`",trim(isset($_POST['kota'])?$_POST['kota']:"")),20);
+                    $mulai_kerja    = validTeks4(trim(isset($_POST['ThnMulai'])?$_POST['ThnMulai']:"")."-".trim(isset($_POST['BlnMulai'])?$_POST['BlnMulai']:"")."-".trim(isset($_POST['TglMulai'])?$_POST['TglMulai']:""),20);
+                    $ms_kerja       = validTeks7(str_replace("'","`",trim(isset($_POST['ms_kerja'])?$_POST['ms_kerja']:"")),6);
+                    $indexins       = validTeks4(trim(isset($_POST['indexins'])?$_POST['indexins']:""),4);
+                    $bpd            = validTeks4(str_replace("'","`",trim(isset($_POST['bpd'])?$_POST['bpd']:"")),50);
+                    $rekening       = validTeks4(str_replace("'","`",trim(isset($_POST['rekening'])?$_POST['rekening']:"")),25);
+                    $stts_aktif     = validTeks4(trim(isset($_POST['stts_aktif'])?$_POST['stts_aktif']:""),15);
+                    $wajibmasuk     = validangka(trim(isset($_POST['wajibmasuk'])?$_POST['wajibmasuk']:""));
+                    $kode_kelompok  = validTeks4(trim(isset($_POST['kode_kelompok'])?$_POST['kode_kelompok']:""),3);
+                    $kode_resiko    = validTeks4(trim(isset($_POST['kode_resiko'])?$_POST['kode_resiko']:""),3);
+                    $kode_emergency = validTeks4(trim(isset($_POST['kode_emergency'])?$_POST['kode_emergency']:""),3);
+                    $mulai_kontrak  = validTeks(trim(isset($_POST['ThnKontrak'])?$_POST['ThnKontrak']:"")."-".trim(isset($_POST['BlnKontrak'])?$_POST['BlnKontrak']:"")."-".trim(isset($_POST['TglKontrak'])?$_POST['TglKontrak']:""));
+                    $photo          = "pages/pegawai/photo/".(isset($_FILES['photo']['name'])?namaUploadAcak($_FILES['photo']['name']):"");
+                    $no_ktp         = validTeks(trim(isset($_POST['no_ktp'])?$_POST['no_ktp']:""));
+                    $agama          = validTeks6(str_replace("'","`",trim(isset($_POST['agama'])?$_POST['agama']:"")),12);
+                    $tanpaphoto     = ($action=="UBAH")&&($photo=="pages/pegawai/photo/");
+                    if($tanpaphoto||(strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
+                        if($tanpaphoto||($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
+                            if($tanpaphoto||(((mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name']))){
                                 if ((!empty($nik))&&(!empty($jnj_jabatan))&&(!empty($departemen))&&(!empty($bidang))&&(!empty($stts_wp))&&(!empty($stts_kerja))&&
                                     (!empty($pendidikan))&&(!empty($tgl_lahir))&&(!empty($mulai_kerja))&&(!empty($indexins))&&(!empty($bpd))&&(!empty($kode_kelompok))&&
                                      (!empty($kode_resiko))&&(!empty($kode_emergency))) {
@@ -632,9 +635,15 @@
                                                    '$departemen','$bidang','$stts_wp','$stts_kerja','$npwp','$pendidikan','0','$tmp_lahir','$tgl_lahir','$alamat',
                                                    '$kota','$mulai_kerja','$ms_kerja','$indexins','$bpd','$rekening','$stts_aktif','$wajibmasuk','0','0',
                                                    '$mulai_kontrak','0','0','$photo','$no_ktp', '$agama' "," pegawai ")){
-                                                    move_uploaded_file($_FILES['photo']['tmp_name'],$photo);
+                                                    if(!@move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
+                                                        EditData(" pegawai "," photo='pages/pegawai/photo/' WHERE nik='$nik' and photo='$photo' ");
+                                                        $gagalphoto = true;
+                                                        echo "<br/><b style='color:red'>Photo gagal diupload, data pegawai tersimpan tanpa photo. Silahkan ubah data untuk upload ulang photo</b>";
+                                                    }
                                                 }
-                                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=TAMBAH'></head><body></body></html>";
+                                                if(empty($gagalphoto)){
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=TAMBAH'></head><body></body></html>";
+                                                }
                                             } catch(mysqli_sql_exception $e) {
                                                 if($e->getCode()==1062){
                                                     echo "<b style='color:red'>Data pegawai sudah ada..!!!</b>";
@@ -645,10 +654,12 @@
                                             break;
                                         case "UBAH":
                                             try {
+                                                $photolama = "";
                                                 if($photo=="pages/pegawai/photo/"){
                                                     $ph="";
                                                 }else if($photo<>"pages/pegawai/photo/"){
                                                     $ph=",photo='$photo'";
+                                                    $photolama = getOne("select pegawai.photo from pegawai where pegawai.id='$id'");
                                                 }
 
                                                 Ubah2(" dokter ","nm_dokter='$nama',jk='".str_replace("Wanita","P",str_replace("Pria","L",$jk))."',
@@ -662,10 +673,18 @@
                                                    stts_aktif='$stts_aktif',no_ktp='$no_ktp',wajibmasuk='$wajibmasuk',kode_kelompok='$kode_kelompok',
                                                    kode_resiko='$kode_resiko',kode_emergency='$kode_emergency', agama='$agama' ".$ph." WHERE id='$id' "," pegawai ")){
                                                     if($photo<>"pages/pegawai/photo/"){
-                                                        move_uploaded_file($_FILES['photo']['tmp_name'],$photo);
+                                                        if(@move_uploaded_file($_FILES['photo']['tmp_name'],$photo)){
+                                                            hapusBerkasLama("pages/pegawai/photo/",$photolama,"pegawai","photo");
+                                                        }else{
+                                                            EditData(" pegawai "," photo='$photolama' WHERE id='$id' ");
+                                                            $gagalphoto = true;
+                                                            echo "<br/><b style='color:red'>Photo gagal diupload, photo lama tetap dipakai</b>";
+                                                        }
                                                     }
                                                 }
-                                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                if(empty($gagalphoto)){
+                                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPegawai&action=UBAH&id=$id'></head><body></body></html>";
+                                                }
                                             } catch(mysqli_sql_exception $e) {
                                                 echo "<b style='color:red'>Gagal mengubah</b>";
                                             }

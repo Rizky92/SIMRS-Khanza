@@ -424,36 +424,36 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
             try{
                 htmlContent = new StringBuilder();
                 htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='9' align='center'>").
-                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                            append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT MEDICATION<br><br></font>").
-                        append("</td>").
-                    append("</tr>").
-                    append("<tr class='isi'>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA Code</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA System</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA Display</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form Code</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form System</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form Display</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Medication Satu Sehat</b></td>").
-                    append("</tr>");
+                                append("<td valign='top' colspan='9' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT MEDICATION<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Barang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>KFA Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Form Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Medication Satu Sehat</b></td>").
+                            append("</tr>");
                 for (i = 0; i < tabMode.getRowCount(); i++) {
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                        append("</tr>");
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("</tr>");
                 }
                 LoadHTML.setText(
                     "<html>"+
@@ -649,7 +649,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,2).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,1).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -659,7 +659,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,6).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,5).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -752,7 +752,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,2).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,1).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,4).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -762,7 +762,7 @@ public final class SatuSehatKirimMedication extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,6).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,5).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +

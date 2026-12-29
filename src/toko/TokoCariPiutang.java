@@ -690,12 +690,12 @@ public class TokoCariPiutang extends javax.swing.JDialog {
 
     private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdmemKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());      
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());   
             NoNota.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nm_member from member where no_member=?", nmmem,kdmem.getText());
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());   
             Tgl1.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPasienActionPerformed(null);
@@ -1681,11 +1681,11 @@ public class TokoCariPiutang extends javax.swing.JDialog {
                     cicilan=Sequel.cariIsiAngka("select sum(besar_cicilan) from toko_bayar_piutang where nota_piutang='"+rs.getString("nota_piutang")+"' ");
                     ttlcicilan=ttlcicilan+cicilan;
                     sisapiutang=rs.getDouble("ongkir")+subttlpiutang-rs.getDouble("uangmuka")-cicilan;
-                    if(sisapiutang<1){
+                    if(sisapiutang<=1){
                         status="Lunas";
-                    }else if(sisapiutang>1){
+                    }else{
                         telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString("tgltempo")+"')-TO_DAYS(current_date()) as day");
-                        status="Belum Lunas"+Sequel.cariIsi("select if("+telat+" < 0,', Telat Bayar','')");
+                        status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     tabMode.addRow(new Object[]{"","Status",": "+status,"","","Cicilan :",df2.format(cicilan)});
                     tabMode.addRow(new Object[]{
@@ -1846,11 +1846,11 @@ public class TokoCariPiutang extends javax.swing.JDialog {
                     cicilan=Sequel.cariIsiAngka("select sum(besar_cicilan) from toko_bayar_piutang where nota_piutang='"+rs.getString("nota_piutang")+"' ");
                     ttlcicilan=ttlcicilan+cicilan;
                     sisapiutang=rs.getDouble("ongkir")+subttlpiutang-rs.getDouble("uangmuka")-cicilan;
-                    if(sisapiutang<1){
+                    if(sisapiutang<=1){
                         status="Lunas";
-                    }else if(sisapiutang>1){
+                    }else{
                         telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString("tgltempo")+"')-TO_DAYS(current_date()) as day");
-                        status="Belum Lunas"+Sequel.cariIsi("select if("+telat+" < 0,', Telat Bayar','')");
+                        status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     htmlContent.append("<tr class='isi'>").
                             append("<td valign='top' align='center' colspan='5'>Ongkir : ").append(df2.format(rs.getDouble("ongkir"))).append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uang Muka : ").append(df2.format(rs.getDouble("uangmuka"))).append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cicilan : ").append(df2.format(cicilan)).append("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status : ").append(status).append("</td>").

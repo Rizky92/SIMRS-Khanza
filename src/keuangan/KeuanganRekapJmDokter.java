@@ -475,18 +475,18 @@ public class KeuanganRekapJmDokter extends javax.swing.JDialog {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.html");
@@ -518,18 +518,18 @@ public class KeuanganRekapJmDokter extends javax.swing.JDialog {
                     case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                       append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.wps");
@@ -561,18 +561,18 @@ public class KeuanganRekapJmDokter extends javax.swing.JDialog {
                     case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
-                                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
-                                append("</tr>");
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>No</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Kode Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='55%'>Nama Dokter</td>").
+                                           append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%'>Pendapatan Jasa</td>").
+                                       append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
                                 htmlContent.append("<tr class='isi'>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
-                                        append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
-                                        append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,3)).append("</td>").
-                                    append("</tr>");
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                                append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                                append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("</td>").
+                                            append("</tr>");
                             }
 
                             f = new File("RekapJasaDokter.xls");
@@ -607,7 +607,7 @@ public class KeuanganRekapJmDokter extends javax.swing.JDialog {
                                 "\"No.\";\"Kode Dokter\";\"Nama Dokter\";\"Pendapatan Jasa\"\n"
                             );
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\"\n");
+                                htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,3).toString()))).append("\"\n");
                             }
 
                             f = new File("RekapJasaDokter.csv");

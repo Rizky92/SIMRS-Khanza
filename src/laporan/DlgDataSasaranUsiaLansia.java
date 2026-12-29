@@ -1284,7 +1284,7 @@ public class DlgDataSasaranUsiaLansia extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.getdata_sasaran_usiaproduktif());
+        BtnPrint.setEnabled(akses.getdata_sasaran_usialansia());
     }
 
     private void isForm(){

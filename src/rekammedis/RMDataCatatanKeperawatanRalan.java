@@ -694,7 +694,7 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else if(Uraian.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Uraian");
+            Valid.textKosong(Uraian,"Uraian");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -761,7 +761,7 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else if(Uraian.getText().trim().equals("")){
-            Valid.textKosong(KdPetugas,"Uraian");
+            Valid.textKosong(Uraian,"Uraian");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1162,8 +1162,8 @@ public final class RMDataCatatanKeperawatanRalan extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }

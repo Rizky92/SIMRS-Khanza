@@ -1453,7 +1453,7 @@ public class LaporanBulananIRJ extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.getlaporan_tahunan_irj());
+        BtnPrint.setEnabled(akses.getlaporan_bulanan_irj());
     }
 
     private void prosesCari3() {

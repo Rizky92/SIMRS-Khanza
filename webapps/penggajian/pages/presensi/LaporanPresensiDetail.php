@@ -1,4 +1,14 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
  include '../../../conf/conf.php';
 ?>
 <html>
@@ -18,10 +28,13 @@
         }else{
             $bulan    = $bulan;
         }
-        $id           = validTeks($_GET['id']);
+        $id           = validTeks((isset($_GET['id'])?$_GET['id']:""));
         $_sqlc        = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasilc       = bukaquery($_sqlc);
         $barisc       = mysqli_fetch_row($hasilc);
+        if(!$barisc){
+            $barisc = array_fill(0,2,"");
+        }
         $_sql         = "SELECT presensi.tgl,presensi.id,presensi.jns,presensi.lembur from presensi where presensi.id='$id' and presensi.tgl like '%".$tahun."-".$bulan."%' ORDER BY presensi.tgl ASC ";
         $hasil        = bukaquery($_sql);
         $jumlah       = mysqli_num_rows($hasil);

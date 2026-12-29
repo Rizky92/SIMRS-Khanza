@@ -157,6 +157,7 @@ public final class RMDataCatatanKeseimbanganCairan extends javax.swing.JDialog {
         IWL.setDocument(new batasInput((byte)15).getOnlyAngka(IWL));
         Keseimbangan.setDocument(new batasInput((byte)15).getNilai(Keseimbangan));
         Keterangan.setDocument(new batasInput((int)200).getKata(Keterangan));
+        TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
         ChkInput.setSelected(false);
         isForm();

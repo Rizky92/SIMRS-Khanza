@@ -96,11 +96,6 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                 }
             });
         }
-        try {
-            ps=koneksi.prepareStatement("select * from parkir_barcode where kode_barcode like ? or nomer_kartu like ? order by kode_barcode");
-        } catch (Exception e) {
-            System.out.println(e);
-        }
     }
 
     /** This method is called from within the constructor to
@@ -707,6 +702,8 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
+            ps=koneksi.prepareStatement("select * from parkir_barcode where kode_barcode like ? or nomer_kartu like ? order by kode_barcode");
+            try {
             ps.setString(1,"%"+TCari.getText().trim()+"%");
             ps.setString(2,"%"+TCari.getText().trim()+"%");
             rs=ps.executeQuery();
@@ -715,6 +712,16 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
                     rs.getString(1),rs.getString(2)
                 });
              }
+            } catch (Exception e) {
+                System.out.println("Notifikasi : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
         }catch(SQLException e){
             System.out.println("Notifikasi : "+e);
         }
@@ -725,7 +732,7 @@ public class DlgParkirBarcode extends javax.swing.JDialog {
         barcode.setText("");
         TCari.setText("");
         barcode.requestFocus();
-        Valid.autoNomer(tabMode,"K",4,nomer_kartu);
+        Valid.autoNomer("parkir_barcode","K",4,nomer_kartu);
         barcode.requestFocus();
     }
 

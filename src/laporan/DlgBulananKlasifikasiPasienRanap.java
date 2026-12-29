@@ -61,7 +61,6 @@ public class DlgBulananKlasifikasiPasienRanap extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
     }
 
     /** This method is called from within the constructor to
@@ -606,7 +605,6 @@ public class DlgBulananKlasifikasiPasienRanap extends javax.swing.JDialog {
                             append("<td valign='middle' align='center'>").append(minimal).append("</td>").
                             append("<td valign='middle' align='center'>").append(partial).append("</td>").
                             append("<td valign='middle' align='center'>").append(total).append("</td>").
-
                         append("</tr>");
                     i++;
                 }

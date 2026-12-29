@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -43,7 +43,7 @@
         $hasil_kesimpulan     = array();
         $hasil_anjuran        = array();
         $anjuran_terpakai     = array();
-        $master_anjuran_cache = array();
+        static $master_anjuran_cache = array();
 
         if(!empty($kesimpulan_list)){
             foreach($kesimpulan_list as $idx => $kesimpulan_item){
@@ -184,5 +184,4 @@
         </div>
     </div>
 </div>
-<script src="plugins/jquery/jquery.min.js" type="text/javascript"></script>
 <script src="plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript"></script>

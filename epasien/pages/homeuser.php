@@ -1,7 +1,9 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $normpasien = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
+    $jumlahperiksa = mysqli_fetch_array(bukaquery("select count(reg_periksa.no_rkm_medis),ifnull(sum(reg_periksa.status_lanjut='Ralan'),0),ifnull(sum(reg_periksa.status_lanjut='Ranap'),0),ifnull(sum(reg_periksa.tgl_registrasi like '%".date('Y-m')."%'),0) from reg_periksa where reg_periksa.no_rkm_medis='$normpasien'"));
 
     $querypengumuman = bukaquery("select pegawai.nama,date_format(pengumuman_epasien.tanggal,'%d/%m/%Y')as tanggal,pengumuman_epasien.pengumuman from pengumuman_epasien inner join pegawai on pengumuman_epasien.nik=pegawai.nik order by pengumuman_epasien.tanggal desc limit 1");
     if($pengumuman = mysqli_fetch_array($querypengumuman)) {
@@ -36,7 +38,7 @@
             </div>
             <div class="content">
                 <div class="text">KUNJUNGAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'");?>" data-speed="3000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[0];?>" data-speed="3000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -47,7 +49,7 @@
             </div>
             <div class="content">
                 <div class="text">RAWAT JALAN</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' AND reg_periksa.status_lanjut = 'Ralan'");?>" data-speed="2000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[1];?>" data-speed="2000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -58,7 +60,7 @@
             </div>
             <div class="content">
                 <div class="text">RAWAT INAP</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.no_rkm_medis = '".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' AND reg_periksa.status_lanjut = 'Ranap'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[2];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -69,7 +71,7 @@
             </div>
             <div class="content">
                 <div class="text">BULAN INI</div>
-                <div class="number count-to" data-from="0" data-to="<?=getOne("SELECT count(reg_periksa.no_rkm_medis) FROM reg_periksa WHERE reg_periksa.tgl_registrasi LIKE '%".date('Y-m')."%' AND reg_periksa.no_rkm_medis = '".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'");?>" data-speed="1000" data-fresh-interval="20"></div>
+                <div class="number count-to" data-from="0" data-to="<?=$jumlahperiksa[3];?>" data-speed="1000" data-fresh-interval="20"></div>
             </div>
         </div>
     </div>
@@ -103,7 +105,7 @@
                         </thead>
                         <tbody>
                         <?php
-                            $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
+                            $queryjadwal = bukaquery("Select dokter.nm_dokter,poliklinik.nm_poli,jadwal.jam_mulai,jadwal.jam_selesai,poliklinik.kd_poli,jadwal.kuota,dokter.kd_dokter,(select count(*) from reg_periksa where reg_periksa.kd_poli=jadwal.kd_poli and reg_periksa.kd_dokter=jadwal.kd_dokter and reg_periksa.tgl_registrasi='".date("Y-m-d")."') as cekin from jadwal inner join dokter on dokter.kd_dokter=jadwal.kd_dokter inner join poliklinik on jadwal.kd_poli=poliklinik.kd_poli where jadwal.hari_kerja like '%".konversiHari($hari)."%'");
                             while($rsqueryjadwal = mysqli_fetch_array($queryjadwal)) {
                                 echo "<tr>
                                         <td align='left'>".$rsqueryjadwal["nm_dokter"]."</td>
@@ -111,7 +113,7 @@
                                         <td align='center'>".$rsqueryjadwal["jam_mulai"]."</td>
                                         <td align='center'>".$rsqueryjadwal["jam_selesai"]."</td>
                                         <td align='center'>".$rsqueryjadwal["kuota"]."</td>
-                                        <td align='center'>".getOne("select count(*) from reg_periksa where kd_poli='".$rsqueryjadwal["kd_poli"]."' and kd_dokter='".$rsqueryjadwal["kd_dokter"]."' and tgl_registrasi='".date("Y-m-d")."'")."</td>
+                                        <td align='center'>".$rsqueryjadwal["cekin"]."</td>
                                       </tr>";
                             }
                         ?>
@@ -124,7 +126,7 @@
 </div>
 
 <?php
-    $querybooking = bukaquery("select booking_registrasi.tanggal_booking,booking_registrasi.jam_booking,booking_registrasi.tanggal_periksa,booking_registrasi.kd_dokter,dokter.nm_dokter,booking_registrasi.kd_poli,poliklinik.nm_poli,booking_registrasi.no_reg,booking_registrasi.kd_pj,penjab.png_jawab,booking_registrasi.status from booking_registrasi inner join dokter on booking_registrasi.kd_dokter=dokter.kd_dokter inner join poliklinik on booking_registrasi.kd_poli=poliklinik.kd_poli inner join penjab on booking_registrasi.kd_pj=penjab.kd_pj where booking_registrasi.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' and booking_registrasi.status='Belum' and booking_registrasi.tanggal_periksa=current_date()");
+    $querybooking = bukaquery("select booking_registrasi.tanggal_booking,booking_registrasi.jam_booking,booking_registrasi.tanggal_periksa,booking_registrasi.kd_dokter,dokter.nm_dokter,booking_registrasi.kd_poli,poliklinik.nm_poli,booking_registrasi.no_reg,booking_registrasi.kd_pj,penjab.png_jawab,booking_registrasi.status from booking_registrasi inner join dokter on booking_registrasi.kd_dokter=dokter.kd_dokter inner join poliklinik on booking_registrasi.kd_poli=poliklinik.kd_poli inner join penjab on booking_registrasi.kd_pj=penjab.kd_pj where booking_registrasi.no_rkm_medis='$normpasien' and booking_registrasi.status='Belum' and booking_registrasi.tanggal_periksa=current_date()");
     if(mysqli_num_rows($querybooking)!=0) {
         echo "<div class='block-header'>
                  <h2><center>BOOKING ANDA</center></h2>
@@ -170,7 +172,7 @@
               </div>";
     }
 
-    $queryregistrasi = bukaquery("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli,reg_periksa.stts_daftar,penjab.png_jawab from reg_periksa inner join dokter inner join poliklinik inner join penjab on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' and reg_periksa.tgl_registrasi=current_date()");
+    $queryregistrasi = bukaquery("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.kd_poli,poliklinik.nm_poli,reg_periksa.stts_daftar,penjab.png_jawab from reg_periksa inner join dokter inner join poliklinik inner join penjab on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rkm_medis='$normpasien' and reg_periksa.tgl_registrasi=current_date()");
     if($rsqueryregistrasi = mysqli_fetch_array($queryregistrasi)) {
         $PNG_TEMP_DIR           = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
         $PNG_WEB_DIR            = 'temp/';
@@ -185,6 +187,7 @@
         $_SESSION["kd_dokter"]      = $rsqueryregistrasi["kd_dokter"];
         $_SESSION["tgl_registrasi"] = $rsqueryregistrasi["tgl_registrasi"];
         $_SESSION["no_reg"]         = $rsqueryregistrasi["no_reg"];
+        $iyembaris = encrypt_decrypt("{\"norawat\":\"".$rsqueryregistrasi["no_rawat"]."\"}","e");
         echo "<div class='block-header'>
                 <h2><center>PENDAFTARAN ANDA</center></h2>
             </div>
@@ -231,10 +234,10 @@
                                     <tr>
                                        <td colspan='2'>
                                             <center>
-                                                <a href='index.php?act=BuktiRegistrasi2&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryregistrasi["no_rawat"]."\"}","e")."' class='btn btn-success waves-effect'>Lapar?</a>
+                                                <a href='index.php?act=BuktiRegistrasi2&iyem=".$iyembaris."' class='btn btn-success waves-effect'>Lapar?</a>
                                                 <a href='index.php?act=Perpustakaan' class='btn btn-primary waves-effect'>Bosan?</a>
-                                                <a href='index.php?act=BuktiRegistrasi2&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryregistrasi["no_rawat"]."\"}","e")."' class='btn btn-warning waves-effect'>Detail</a>
-                                                <a href='index.php?act=CekBilling2&iyem=".encrypt_decrypt("{\"norawat\":\"".$rsqueryregistrasi["no_rawat"]."\"}","e")."' class='btn btn-danger waves-effect' >Billing</a>
+                                                <a href='index.php?act=BuktiRegistrasi2&iyem=".$iyembaris."' class='btn btn-warning waves-effect'>Detail</a>
+                                                <a href='index.php?act=CekBilling2&iyem=".$iyembaris."' class='btn btn-danger waves-effect' >Billing</a>
                                             </center>
                                        </td>
                                     </tr>
@@ -247,7 +250,6 @@
     }
 ?>
 
-<script src="js/jquery.js"></script>
 <script type="text/javascript">
     $(document).ready(my_function());
 

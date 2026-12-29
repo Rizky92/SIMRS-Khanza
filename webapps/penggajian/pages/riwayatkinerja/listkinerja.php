@@ -1,17 +1,17 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
-    <div class="entry">
+    </div>   
+    <div class="entry">   
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
-                $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
+                $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;        
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
             ?>
@@ -37,6 +37,11 @@
                                 <td width='8%'><div align='center'>Depart</div></td>
                                 <td width='48%'><div align='center'>Riwayat Evaluasi</div></td>
                             </tr>";
+                            $datakinerja = array();
+                            $hasilprefetch = bukaquery("Select evaluasi_kinerja_pegawai.tahun,evaluasi_kinerja_pegawai.bulan,evaluasi_kinerja.nama_evaluasi,evaluasi_kinerja_pegawai.keterangan,evaluasi_kinerja_pegawai.id as idpegawai from evaluasi_kinerja_pegawai inner join evaluasi_kinerja on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi order by evaluasi_kinerja_pegawai.id,evaluasi_kinerja_pegawai.tahun,evaluasi_kinerja_pegawai.bulan ASC");
+                            while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                                $datakinerja[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                            }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                         <td>
@@ -49,11 +54,8 @@
                                         <td><a href=?act=InputRiwayatKinerja&action=TAMBAH&id=$baris[0]>$baris[3]</a></td>
                                         <td>
                                             <a href=?act=InputRiwayatKinerja&action=TAMBAH&id=$baris[0]>";
-                                $_sqlkinerja  = "Select evaluasi_kinerja_pegawai.tahun,evaluasi_kinerja_pegawai.bulan,evaluasi_kinerja.nama_evaluasi,evaluasi_kinerja_pegawai.keterangan
-                                                 from evaluasi_kinerja_pegawai inner join evaluasi_kinerja on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi
-                                                 where evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun,evaluasi_kinerja_pegawai.bulan ASC ";
-                                $hasilkinerja = bukaquery($_sqlkinerja);
-                                if(mysqli_num_rows($hasilkinerja)!=0) {
+                                $bariskinerjapegawai = isset($datakinerja[$baris[0]])?$datakinerja[$baris[0]]:array();
+                                if(count($bariskinerjapegawai)!=0) {
                                     echo "  <table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                                                 <tr class='head'>
                                                     <td width='5%' align='center'>Tahun</td>
@@ -61,7 +63,7 @@
                                                     <td width='50%' align='center'>Hasil Evaluasi</td>
                                                     <td width='40%' align='center'>Keterangan</td>
                                                 </tr>";
-                                        while($bariskinerja = mysqli_fetch_array($hasilkinerja)) {
+                                        foreach($bariskinerjapegawai as $bariskinerja) {                        
                                             echo "<tr class='isi'>
                                                         <td align='center'>".$bariskinerja["tahun"]."</td>
                                                         <td align='center'>".$bariskinerja["bulan"]."</td>
@@ -75,7 +77,7 @@
                                         </td>
                                      </tr>";
                             }
-                    echo "</table>";
+                    echo "</table>";           
                 } else {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
@@ -93,8 +95,8 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah</div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah</div></td>                        
+                    </tr>     
                  </table>");
 
         ?>

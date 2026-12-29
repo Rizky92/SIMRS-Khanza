@@ -2262,8 +2262,6 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
             ObatTepatDosis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),30).toString());
             ObatTepatCaraPemberian.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),31).toString());
             ObatTepatWaktuPemberian.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),32).toString());
-            Nip.setText(tbObat.getValueAt(tbObat.getSelectedRow(),33).toString());
-            NamaPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString());
         }
     }
     private void isRawat() {
@@ -2405,19 +2403,19 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                             append("<td align='center'>").append(rs.getString("status").replace("r","R")).append("</td>").
                         append("</tr>");
                     htmlContent.append("<tr class='isi'>").
-                            append("<td align='left' valign='top'></td>").
-                            append("<td align='left' valign='top' colspan='8'>").
-                                append("<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>").
-                                    append("<tr class='isi'>").
-                                        append("<td colspan='5'>Obat Yang Diresepkan : </td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td width='10%' bgcolor='#FFFBFC' align='center'>Jumlah</td>").
-                                        append("<td width='10%' bgcolor='#FFFBFC' align='center'>Satuan</td>").
-                                        append("<td width='25%' bgcolor='#FFFBFC' align='center'>Aturan Pakai</td>").
-                                        append("<td width='15%' bgcolor='#FFFBFC' align='center'>Kode/No</td>").
-                                        append("<td width='40%' bgcolor='#FFFBFC' align='center'>Nama Obat/Racikan</td>").
-                                    append("</tr>");
+                                    append("<td align='left' valign='top'></td>").
+                                    append("<td align='left' valign='top' colspan='8'>").
+                                        append("<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                            append("<tr class='isi'>").
+                                                append("<td colspan='5'>Obat Yang Diresepkan : </td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td width='10%' bgcolor='#FFFBFC' align='center'>Jumlah</td>").
+                                                append("<td width='10%' bgcolor='#FFFBFC' align='center'>Satuan</td>").
+                                                append("<td width='25%' bgcolor='#FFFBFC' align='center'>Aturan Pakai</td>").
+                                                append("<td width='15%' bgcolor='#FFFBFC' align='center'>Kode/No</td>").
+                                                append("<td width='40%' bgcolor='#FFFBFC' align='center'>Nama Obat/Racikan</td>").
+                                            append("</tr>");
                     ps2=koneksi.prepareStatement("select databarang.kode_brng,databarang.nama_brng,resep_dokter.jml,"+
                         "databarang.kode_sat,resep_dokter.aturan_pakai from resep_dokter inner join databarang on "+
                         "resep_dokter.kode_brng=databarang.kode_brng where resep_dokter.no_resep=? order by databarang.kode_brng");
@@ -2504,19 +2502,19 @@ public final class InventoryTelaahResep extends javax.swing.JDialog {
                         append("</tr>");
 
                     htmlContent.append("<tr class='isi'>").
-                            append("<td align='left' valign='top'></td>").
-                            append("<td align='left' valign='top' colspan='8'>").
-                                append("<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>").
-                                    append("<tr class='isi'>").
-                                        append("<td colspan='5'>Obat Yang Diberikan : </td>").
-                                    append("</tr>").
-                                    append("<tr class='isi'>").
-                                        append("<td width='10%' bgcolor='#FFFBFC' align='center'>Jumlah</td>").
-                                        append("<td width='10%' bgcolor='#FFFBFC' align='center'>Satuan</td>").
-                                        append("<td width='25%' bgcolor='#FFFBFC' align='center'>Aturan Pakai</td>").
-                                        append("<td width='15%' bgcolor='#FFFBFC' align='center'>Kode/No</td>").
-                                        append("<td width='40%' bgcolor='#FFFBFC' align='center'>Nama Obat/Racikan</td>").
-                                    append("</tr>");
+                                    append("<td align='left' valign='top'></td>").
+                                    append("<td align='left' valign='top' colspan='8'>").
+                                        append("<table width='100%' border='0' align='left' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                            append("<tr class='isi'>").
+                                                append("<td colspan='5'>Obat Yang Diberikan : </td>").
+                                            append("</tr>").
+                                            append("<tr class='isi'>").
+                                                append("<td width='10%' bgcolor='#FFFBFC' align='center'>Jumlah</td>").
+                                                append("<td width='10%' bgcolor='#FFFBFC' align='center'>Satuan</td>").
+                                                append("<td width='25%' bgcolor='#FFFBFC' align='center'>Aturan Pakai</td>").
+                                                append("<td width='15%' bgcolor='#FFFBFC' align='center'>Kode/No</td>").
+                                                append("<td width='40%' bgcolor='#FFFBFC' align='center'>Nama Obat/Racikan</td>").
+                                            append("</tr>");
                     ps2=koneksi.prepareStatement("select databarang.kode_brng,databarang.nama_brng,detail_pemberian_obat.jml,databarang.kode_sat,"+
                         "detail_pemberian_obat.biaya_obat,detail_pemberian_obat.embalase,detail_pemberian_obat.tuslah,detail_pemberian_obat.total from "+
                         "detail_pemberian_obat inner join databarang on detail_pemberian_obat.kode_brng=databarang.kode_brng "+

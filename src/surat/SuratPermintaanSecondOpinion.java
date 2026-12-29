@@ -2402,7 +2402,6 @@ public final class SuratPermintaanSecondOpinion extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getsurat_permintaan_second_opinion());
         BtnHapus.setEnabled(akses.getsurat_permintaan_second_opinion());
         BtnEdit.setEnabled(akses.getsurat_permintaan_second_opinion());
-        BtnEdit.setEnabled(akses.getsurat_permintaan_second_opinion());
         if(akses.getjml2()>=1){
             KdPerawat.setEditable(false);
             BtnPerawat.setEnabled(false);

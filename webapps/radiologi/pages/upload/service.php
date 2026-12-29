@@ -18,7 +18,7 @@
 
     if ($method == 'POST') {
         if ((!empty($header['username'])) && (!empty($header['password']))) {
-            if (strpos($header['username'], "'") || strpos($header['username'], "\\")) {
+            if ((strpos($header['username'],"'")!==false) || (strpos($header['username'],"\\")!==false)) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'Username salah..!!',
@@ -26,7 +26,7 @@
                     )
                 );
                 http_response_code(201);
-            } else if (strpos($header['password'], "'") || strpos($header['password'], "\\")) {
+            } else if ((strpos($header['password'],"'")!==false) || (strpos($header['password'],"\\")!==false)) {
                 $response = array(
                     'metadata' => array(
                         'message' => 'Password salah..!!',
@@ -35,9 +35,17 @@
                 );
                 http_response_code(201);
             } else {
-                if ((USERHYBRIDWEB == validTeks3($header['username'])) && (PASHYBRIDWEB == validTeks3($header['password']))) {
+                if ((USERHYBRIDWEB === validTeks3($header['username'])) && (PASHYBRIDWEB === validTeks3($header['password']))) {
                     $konten = trim(file_get_contents("php://input"));
                     $decode = json_decode($konten, true);
+                    if(!is_array($decode)){
+                        $decode = array();
+                    }
+                    foreach($decode as $kuncijson=>$nilaijson){
+                        if(is_array($nilaijson)){
+                            $decode[$kuncijson]="";
+                        }
+                    }
 
                     if (empty($decode['file'])) {
                         $response = array(
@@ -87,7 +95,7 @@
                             )
                         );
                         http_response_code(201);
-                    } else if(strpos($decode['jam'],"'")||strpos($decode['jam'],"\\")){
+                    } else if((strpos($decode['jam'],"'")!==false)||(strpos($decode['jam'],"\\")!==false)){
                         $response = array(
                             'metadata' => array(
                                 'message' => 'Jam salah',
@@ -99,7 +107,7 @@
                         $namafileAsli       = validTeks3(basename($decode['namafile']));
                         $namafileBersih     = preg_replace('/[^a-zA-Z0-9_\-\.]/', '', $namafileAsli);
                         $namafileTanpaExt   = pathinfo($namafileBersih, PATHINFO_FILENAME);
-                        $namafileFinal      = $namafileTanpaExt.'.jpg';
+                        $namafileFinal      = namaFileAcak("jpg");
 
                         if (empty($namafileTanpaExt)) {
                             $response = array(
@@ -142,6 +150,7 @@
                                         if(Tambah3(" gambar_radiologi "," '$norawat','$tanggal','$jam','pages/upload/$namafileFinal' ")){
                                             $hasil   = file_put_contents($namafileFinal, $fileData);
                                             if ($hasil === false) {
+                                                Hapus2(" gambar_radiologi ","no_rawat='$norawat' and tgl_periksa='$tanggal' and jam='$jam' and lokasi_gambar='pages/upload/$namafileFinal'");
                                                 $response = array(
                                                     'metadata' => array(
                                                         'message' => 'Gagal menyimpan file, periksa permission direktori',
@@ -201,8 +210,6 @@
             );
             http_response_code(201);
         }
-    } else {
-        tampil();
     }
 
     if (!empty($response)) {

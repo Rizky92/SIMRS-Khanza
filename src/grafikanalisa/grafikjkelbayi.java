@@ -78,10 +78,11 @@ public class grafikjkelbayi extends JDialog {
           String series1 = "Jenis Kelamin";
           String series2 = "Jenis Kelamin";
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT jk,count(jk) as jumlah  FROM pasien inner join pasien_bayi "+
-                        "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+symbol+" group by jk");
+                        "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+symbol+" group by jk")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -108,10 +109,11 @@ public class grafikjkelbayi extends JDialog {
              String series1 = "Jenis Kelamin";
              String series2 = "Jenis Kelamin";
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT jk,count(jk) as jumlah  FROM pasien inner join pasien_bayi "+
-                        "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+symbol+" group by jk");
+                        "on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis "+symbol+" group by jk")
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

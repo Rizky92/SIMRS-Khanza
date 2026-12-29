@@ -35,6 +35,7 @@ import org.springframework.web.client.RestTemplate;
  * @author khanzasoft
  */
 public class ApiSOFTMEDIX {
+    private RestTemplate rest;
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps,ps2;
     private ResultSet rs,rs2;
@@ -46,7 +47,7 @@ public class ApiSOFTMEDIX {
     private JsonNode response;
     private ObjectMapper mapper = new ObjectMapper();
     private int i=0;
-
+    
     public ApiSOFTMEDIX(){
         super();
         try {
@@ -59,7 +60,7 @@ public class ApiSOFTMEDIX {
             System.out.println("Notif : "+e);
         }
     }
-
+    
     public void kirimRalan(String nopermintaan) {
         try {
              ps=koneksi.prepareStatement(
@@ -99,7 +100,7 @@ public class ApiSOFTMEDIX {
                             ps2.close();
                         }
                     }
-
+                    
                     requestJson="{" +
                                     "\"order\": {" +
                                         "\"msh\": {" +
@@ -147,9 +148,9 @@ public class ApiSOFTMEDIX {
                                             "]"+
                                         "}" +
                                     "}"+
-                                "}";
+                                "}"; 
                     System.out.println("JSON : "+requestJson);
-                    requestEntity = new HttpEntity(requestJson,headers);
+                    requestEntity = new HttpEntity(requestJson,headers);	
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
                     JOptionPane.showMessageDialog(null,stringbalik);
@@ -174,7 +175,7 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-
+    
     public void kirimRanap(String nopermintaan) {
         try {
              ps=koneksi.prepareStatement(
@@ -186,7 +187,8 @@ public class ApiSOFTMEDIX {
                     "kamar_inap.kd_kamar,kamar.kelas,pasien.email,pasien.no_ktp from permintaan_lab "+
                     "inner join reg_periksa inner join pasien inner join dokter inner join bangsal inner join kamar inner join kamar_inap inner join penjab  "+
                     "on permintaan_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj "+
-                    "and permintaan_lab.dokter_perujuk=dokter.kd_dokter and kamar.kd_bangsal=bangsal.kd_bangsal and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar where "+
+                    "and permintaan_lab.dokter_perujuk=dokter.kd_dokter and kamar.kd_bangsal=bangsal.kd_bangsal and reg_periksa.no_rawat=kamar_inap.no_rawat and kamar_inap.kd_kamar=kamar.kd_kamar "+
+                    "and concat(kamar_inap.tgl_masuk,' ',kamar_inap.jam_masuk)=(select max(concat(terakhir.tgl_masuk,' ',terakhir.jam_masuk)) from kamar_inap as terakhir where terakhir.no_rawat=reg_periksa.no_rawat) where "+
                     "permintaan_lab.noorder=?");
              try {
                 ps.setString(1,nopermintaan);
@@ -216,7 +218,7 @@ public class ApiSOFTMEDIX {
                             ps2.close();
                         }
                     }
-
+                    
                     requestJson="{" +
                                     "\"order\": {" +
                                         "\"msh\": {" +
@@ -264,9 +266,9 @@ public class ApiSOFTMEDIX {
                                             "]"+
                                         "}" +
                                     "}"+
-                                "}";
+                                "}"; 
                     System.out.println("JSON : "+requestJson);
-                    requestEntity = new HttpEntity(requestJson,headers);
+                    requestEntity = new HttpEntity(requestJson,headers);	
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
                     JOptionPane.showMessageDialog(null,stringbalik);
@@ -291,7 +293,7 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-
+    
     public void ambil(String nopermintaan) {
         try{
             headers = new HttpHeaders();
@@ -315,7 +317,7 @@ public class ApiSOFTMEDIX {
                             list.path("nilai_normal").asText()+"','"+
                             list.path("satuan").asText()+"','"+
                             list.path("flag").asText().replaceAll("null","")+"','"+
-                            list.path("test_id").asText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Periksa Lab");
+                            list.path("test_id").asText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Periksa Lab"); 
                     i++;
                 }
             }
@@ -326,22 +328,26 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
-        SSLContext sslContext = SSLContext.getInstance("SSL");
-        javax.net.ssl.TrustManager[] trustManagers= {
-            new X509TrustManager() {
-                public X509Certificate[] getAcceptedIssuers() {return null;}
-                public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-                public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-            }
-        };
-        sslContext.init(null,trustManagers , new SecureRandom());
-        SSLSocketFactory sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
-        Scheme scheme=new Scheme("https",443,sslFactory);
-        HttpComponentsClientHttpRequestFactory factory=new HttpComponentsClientHttpRequestFactory();
-        factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+    
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
+            SSLContext sslContext = SSLContext.getInstance("SSL");
+            javax.net.ssl.TrustManager[] trustManagers= {
+                new X509TrustManager() {
+                    public X509Certificate[] getAcceptedIssuers() {return null;}
+                    public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                    public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                }
+            };
+            sslContext.init(null,trustManagers , new SecureRandom());
+            SSLSocketFactory sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+            Scheme scheme=new Scheme("https",443,sslFactory);
+            HttpComponentsClientHttpRequestFactory factory=new HttpComponentsClientHttpRequestFactory();
+            factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
-
+    
 }

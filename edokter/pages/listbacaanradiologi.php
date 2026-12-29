@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -13,10 +13,10 @@
         $querydetail = bukaquery(
             "SELECT date_format(periksa_radiologi.tgl_periksa,'%d-%m-%Y') as tanggalperiksa, periksa_radiologi.jam, ".
             "periksa_radiologi.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, ".
-            "dokterperujuk.nm_dokter as nm_dokter_perujuk, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
+            "dokter.nm_dokter, jns_perawatan_radiologi.nm_perawatan FROM periksa_radiologi ".
             "inner join reg_periksa on periksa_radiologi.no_rawat=reg_periksa.no_rawat ".
             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis ".
-            "inner join dokter as dokterperujuk on periksa_radiologi.dokter_perujuk=dokterperujuk.kd_dokter ".
+            "inner join dokter on periksa_radiologi.dokter_perujuk=dokter.kd_dokter ".
             "inner join jns_perawatan_radiologi on periksa_radiologi.kd_jenis_prw=jns_perawatan_radiologi.kd_jenis_prw ".
             "WHERE periksa_radiologi.no_rawat='$norawat' AND periksa_radiologi.tgl_periksa='$tglperiksa' AND periksa_radiologi.jam='$jam'"
         );
@@ -52,7 +52,7 @@
                                         </tr>
                                         <tr>
                                             <td width='30%'>Dokter Perujuk</td>
-                                            <td width='75%'>: ".$rsdetail["nm_dokter_perujuk"]."</td>
+                                            <td width='75%'>: ".$rsdetail["nm_dokter"]."</td>
                                         </tr>
                                         <tr>
                                             <td width='30%'>Jenis Pemeriksaan</td>
@@ -61,41 +61,91 @@
                                     </table>
                                     <h7>Gambar Radiologi :</h7>
                                     <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>";
-            $lokasigambar=getOne("SELECT lokasi_gambar FROM gambar_radiologi WHERE no_rawat='$norawat' AND tgl_periksa='$tglperiksa' AND jam='$jam'");
-            if(!empty($lokasigambar)){
-                $src = 'data: image/jpeg;base64,'.base64_encode(file_get_contents("http://".host()."/webapps/radiologi/".$lokasigambar));
-                echo "<tr>
-                        <td valign='top' align='center' width='100%'><img alt='Gambar Radiologi' src='$src' style='max-width:100%; height:auto;'/></td>
-                      </tr>";
-            }
+                                    $querygambar = bukaquery("SELECT gambar_radiologi.lokasi_gambar FROM gambar_radiologi WHERE gambar_radiologi.no_rawat='$norawat' AND gambar_radiologi.tgl_periksa='$tglperiksa' AND gambar_radiologi.jam='$jam' ORDER BY gambar_radiologi.lokasi_gambar");
+                                    while($rsgambar = mysqli_fetch_array($querygambar)){
+                                        $src = 'data: image/jpeg;base64,'.base64_encode((string)@file_get_contents("http://".host()."/webapps/radiologi/".$rsgambar["lokasi_gambar"]));
+                                        echo "<tr>
+                                                <td valign='top' align='center' width='100%'><img alt='Gambar Radiologi' src='$src' style='max-width:100%; height:auto;'/></td>
+                                              </tr>";
+                                    }
             echo "                  </table>
                                     <h7>Hasil Bacaan :</h7>
+                                    <button type='button' class='btn bg-pink waves-effect pull-right' data-toggle='modal' data-target='#ModalTemplate'>Pilih Template</button>
+                                    <div style='clear:both;'></div>
+                                    <div id='InfoTemplate' style='display:none; background-color:#FCE4EC; color:#880E4F; padding:10px; margin-top:10px;'></div>
                                     <table width='100%' align='center' class='table table-hover js-basic-example dataTable'>
                                         <tr>
                                             <td width='100%'>
                                                 <div class=\"form-group\">
                                                     <div class=\"form-line\">
-                                                        <textarea name=\"hasil\" oninput=\"this.value=this.value.replace(/[^a-zA-Z0-9 \\-\\n]/g,''); setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" class=\"form-control\" rows=\"7\" maxlength=\"2000\" placeholder=\"a-z A-Z 0-9 (Maksimal 2000 karakter)\" required></textarea>
+                                                        <textarea name=\"hasil\" oninput=\"setDefault(this, document.getElementById('MsgIsi1'));\" id=\"TxtIsi1\" class=\"form-control\" rows=\"12\" maxlength=\"5000\" placeholder=\"Ketik hasil bacaan atau pilih template (Maksimal 5000 karakter)\" required>".(isset($_POST["hasil"])?htmlspecialchars($_POST["hasil"],ENT_QUOTES):"")."</textarea>
                                                         <span id=\"MsgIsi1\" style=\"color:#CC0000; font-size:10px;\"></span>
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
                                     </table>
-                                    <center><button class='btn btn-success waves-effect' type='submit' name='BtnSimpan'>Simpan</button>&nbsp;&nbsp;<button class='btn btn-warning waves-effect' type='reset' name='BtnReset'>Reset</button>&nbsp;&nbsp;<a href='index.php?act=HasilRadiologi' class='btn btn-danger waves-effect'>Kembali</a></center>
+                                    <center><button class='btn btn-success waves-effect' type='submit' name='BtnSimpan'>Simpan</button>&nbsp;&nbsp;<button class='btn btn-warning waves-effect' type='reset' name='BtnReset' onclick=\"document.getElementById('InfoTemplate').style.display='none';\">Reset</button>&nbsp;&nbsp;<a href='index.php?act=HasilRadiologi' class='btn btn-danger waves-effect'>Kembali</a></center>
                                 </form>
                             </div>
                         </div>
                     </div>
-                  </div>";
+                  </div>
+                  <div class='modal fade' id='ModalTemplate' tabindex='-1' role='dialog'>
+                    <div class='modal-dialog modal-lg' role='document'>
+                        <div class='modal-content'>
+                            <div class='modal-header'>
+                                <h4 class='modal-title'>Template Hasil Radiologi</h4>
+                            </div>
+                            <div class='modal-body'>
+                                <div class='table-responsive'>
+                                    <table width='100%' id='TabelTemplate' class='table table-bordered table-striped table-hover dataTable'>
+                                        <thead>
+                                            <tr>
+                                                <th width='14%'><center>No.Template</center></th>
+                                                <th width='24%'><center>Nama Pemeriksaan</center></th>
+                                                <th width='50%'><center>Template Hasil Radiologi</center></th>
+                                                <th width='12%'><center>Pilih</center></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>";
+                                        $querytemplate = bukaquery(
+                                            "SELECT template_hasil_radiologi.no_template,template_hasil_radiologi.nama_pemeriksaan,template_hasil_radiologi.template_hasil_radiologi FROM template_hasil_radiologi ORDER BY template_hasil_radiologi.no_template"
+                                        );
+                                        while($rstemplate = mysqli_fetch_array($querytemplate)){
+                                            echo "<tr>
+                                                    <td align='center'>".htmlspecialchars($rstemplate["no_template"],ENT_QUOTES)."</td>
+                                                    <td>".htmlspecialchars($rstemplate["nama_pemeriksaan"],ENT_QUOTES)."</td>
+                                                    <td style='white-space:pre-line;'>".htmlspecialchars($rstemplate["template_hasil_radiologi"],ENT_QUOTES)."</td>
+                                                    <td align='center'><button type='button' class='btn btn-warning waves-effect' data-dismiss='modal' onclick=\"pilihTemplate(this.parentNode.parentNode);\">Pilih</button></td>
+                                                  </tr>";
+                                        }
+            echo "                      </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class='modal-footer'>
+                                <button type='button' class='btn btn-danger waves-effect' data-dismiss='modal'>Tutup</button>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+                  <script type='text/javascript'>
+                    document.addEventListener('DOMContentLoaded', function(){ $('#TabelTemplate').DataTable({autoWidth: false, lengthChange: false}); });
+                    function pilihTemplate(baris){
+                        document.getElementById('TxtIsi1').value = baris.cells[2].textContent;
+                        document.getElementById('InfoTemplate').textContent = 'Template '+baris.cells[0].textContent+' - '+baris.cells[1].textContent+' dimuat. Silakan sesuaikan sebelum disimpan.';
+                        document.getElementById('InfoTemplate').style.display = 'block';
+                    }
+                  </script>";
             $BtnSimpan = isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if(isset($BtnSimpan)){
-                $norawat    = validTeks4($_POST["norawat"],17);
-                $tglperiksa = validTeks4($_POST["tglperiksa"],10);
-                $jam        = validTeks4($_POST["jam"],8);
-                $hasil      = validTeks4($_POST["hasil"],2000);
-                if((!empty($norawat))&&(!empty($tglperiksa))&&(!empty($jam))&&(!empty($hasil))){
+                $hasil      = trim(str_replace("\r\n","\n",(isset($_POST["hasil"])?$_POST["hasil"]:"")));
+                if((!empty($norawat))&&(!empty($tglperiksa))&&(!empty($jam))&&(!empty($hasil))&&(mb_strlen($hasil,"UTF-8")<=5000)){
                     try {
+                        $konektor = bukakoneksi();
+                        $hasil    = mysqli_real_escape_string($konektor,$hasil);
+                        mysqli_close($konektor);
                         Tambah3("hasil_radiologi","'$norawat','$tglperiksa','$jam','$hasil'");
                         JSRedirect("index.php?act=HasilRadiologi");
                     } catch(mysqli_sql_exception $e){
@@ -126,7 +176,7 @@
                             <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
                                 <div class='card'>
                                     <div class='body bg-success'>
-                                        <center><h4>Semua field wajib diisi...!</h4></center>
+                                        <center><h4>Hasil bacaan wajib diisi, maksimal 5000 karakter...!</h4></center>
                                     </div>
                                 </div>
                             </div>

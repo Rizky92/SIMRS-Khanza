@@ -427,7 +427,7 @@ public class DlgCekStok extends javax.swing.JDialog {
                                  stokbarang=rsstok.getDouble(1);
                             }
                         }catch (Exception e) {
-                            tbDokter.setValueAt(0,i,6);
+                            System.out.println("Notifikasi : "+e);
                         } finally{
                             if(rsstok!=null){
                                 rsstok.close();

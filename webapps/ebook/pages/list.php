@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -8,7 +8,7 @@
 <div id="post">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
         <?php
-            $action             = isset($_GET['action'])?$_GET['action']:NULL;
+            $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $keyword            = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
             $kode_ebook         = validTeks4((str_replace("_"," ",isset($_GET['kode_ebook']))?str_replace("_"," ",$_GET['kode_ebook']):NULL),10);
             $kode_ebook2        = "";
@@ -165,25 +165,28 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $kode_ebook         = validTeks4(trim($_POST['kode_ebook']),10);
-                $kode_ebook2        = validTeks4(trim($_POST['kode_ebook2']),10);
-                $judul_ebook        = validTeks4(trim($_POST['judul_ebook']),200);
-                $jml_halaman        = validTeks4(trim($_POST['jml_halaman']),5);
-                $kode_penerbit      = validTeks4(trim($_POST['kode_penerbit']),10);
-                $kode_pengarang     = validTeks4(trim($_POST['kode_pengarang']),7);
-                $id_jenis           = validTeks4(trim($_POST['id_jenis']),5);
-                $id_kategori        = validTeks4(trim($_POST['id_kategori']),5);
-                $thn_terbit         = validTeks4(trim($_POST['thn_terbit']),4);
-                $berkas             = validTeks(str_replace(" ","_","pages/upload/".$_FILES['berkas']['name']));
+                $kode_ebook         = validTeks4(trim(isset($_POST['kode_ebook'])?$_POST['kode_ebook']:""),10);
+                $kode_ebook2        = validTeks4(trim(isset($_POST['kode_ebook2'])?$_POST['kode_ebook2']:""),10);
+                $judul_ebook        = validTeks4(trim(isset($_POST['judul_ebook'])?$_POST['judul_ebook']:""),200);
+                $jml_halaman        = validTeks4(trim(isset($_POST['jml_halaman'])?$_POST['jml_halaman']:""),5);
+                $kode_penerbit      = validTeks4(trim(isset($_POST['kode_penerbit'])?$_POST['kode_penerbit']:""),10);
+                $kode_pengarang     = validTeks4(trim(isset($_POST['kode_pengarang'])?$_POST['kode_pengarang']:""),7);
+                $id_jenis           = validTeks4(trim(isset($_POST['id_jenis'])?$_POST['id_jenis']:""),5);
+                $id_kategori        = validTeks4(trim(isset($_POST['id_kategori'])?$_POST['id_kategori']:""),5);
+                $thn_terbit         = validTeks4(trim(isset($_POST['thn_terbit'])?$_POST['thn_terbit']:""),4);
+                $berkas             = "pages/upload/".(isset($_FILES['berkas']['name'])?namaUploadAcak($_FILES['berkas']['name']):"");
                 if ((!empty($kode_ebook))&&(!empty($judul_ebook))&&(!empty($jml_halaman))&&(!empty($kode_penerbit))&&(!empty($kode_pengarang))&&(!empty($id_jenis))&&(!empty($id_kategori))&&(!empty($berkas))) {
                     switch($action) {
                         case "TAMBAH":
                             if(strtolower(substr($berkas,-4))==".pdf"){
                                 if($_FILES['berkas']['type'] == 'application/pdf'){
-                                    if(mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf'){
+                                    if((mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name'])){
                                         try {
                                             if(Tambah(" perpustakaan_ebook "," '$kode_ebook', '$judul_ebook', '$jml_halaman', '$kode_penerbit', '$kode_pengarang', '$thn_terbit', '$id_kategori', '$id_jenis', '$berkas' "," Koleksi Ebook ")){
-                                                move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas);
+                                                if(!@move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas)){
+                                                    Hapus2(" perpustakaan_ebook ","berkas='$berkas'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=TAMBAH'>";
                                         } catch(mysqli_sql_exception $e) {
@@ -204,6 +207,7 @@
                             }
                             break;
                         case "UBAH":
+                            $berkaslama = "";
                             if($berkas=="pages/upload/"){
                                 $ph="";
                                 try {
@@ -215,12 +219,15 @@
                                 }
                             }else if($berkas<>"pages/upload/"){
                                 $ph=",berkas='$berkas'";
-                                if(strtolower(substr($berkas,-4))==".pdf"){
-                                    if($_FILES['berkas']['type'] == 'application/pdf'){
-                                        if(mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf'){
+                                $berkaslama = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where perpustakaan_ebook.kode_ebook='$kode_ebook2'");
+                                if(($ph=="")||(strtolower(substr($berkas,-4))==".pdf")){
+                                    if(($ph=="")||($_FILES['berkas']['type'] == 'application/pdf')){
+                                        if(($ph=="")||((mime_content_type($_FILES['berkas']['tmp_name'])== 'application/pdf')&&validIsiUpload($_FILES['berkas']['tmp_name']))){
                                             try {
                                                 if(Ubah(" perpustakaan_ebook ","kode_ebook='$kode_ebook',judul_ebook='$judul_ebook',jml_halaman='$jml_halaman',kode_penerbit='$kode_penerbit',kode_pengarang='$kode_pengarang',thn_terbit='$thn_terbit',id_kategori='$id_kategori',id_jenis='$id_jenis' $ph where kode_ebook='$kode_ebook2'"," Koleksi Ebook ")){
-                                                    move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas);
+                                                    if(($ph!="")&&move_uploaded_file($_FILES['berkas']['tmp_name'],$berkas)){
+                                                    hapusBerkasLama("pages/upload/",$berkaslama,"perpustakaan_ebook","berkas");
+                                                }
                                                     echo"<meta http-equiv='refresh' content='1;URL=?act=List&action=TAMBAH'>";
                                                 }
                                             } catch(mysqli_sql_exception $e) {
@@ -281,7 +288,7 @@
                         <td valign='top'>
                             <center>
                             <a href='?act=List&action=UBAH&kode_ebook=".str_replace(" ","_",$baris[0])."'>[edit]</a>
-                            <a href='?act=List&action=HAPUS&berkas=".$baris["berkas"]."&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
+                            <a href='?act=List&action=HAPUS&kode_ebook=".str_replace(" ","_",$baris[0])."'>[hapus]</a>
                             <a target=_blank href=../ebook/pages/upload/".$baris["berkas"].">[File]</a>
                             </center>
                         </td>
@@ -316,8 +323,12 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
-                Hapus(" perpustakaan_ebook ","  kode_ebook='".validTeks4($_GET['kode_ebook'],10)."'","?act=List&action=TAMBAH");
+                $kondisihapus = "kode_ebook='".validTeks4((isset($_GET['kode_ebook'])?$_GET['kode_ebook']:""),10)."'";
+                $filehapus    = getOne("select perpustakaan_ebook.berkas from perpustakaan_ebook where $kondisihapus");
+                Hapus(" perpustakaan_ebook ",$kondisihapus,"?act=List&action=TAMBAH");
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

@@ -518,6 +518,13 @@ public class DlgPenyakitPd3i extends javax.swing.JDialog {
     @Override
     public void dispose() {
         executor.shutdownNow();
+        try {
+            if(ps!=null){
+                ps.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
         super.dispose();
     }
 }

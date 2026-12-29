@@ -56,7 +56,6 @@ public class DlgKlasifikasiPasienPerBangsal extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
     }
     private Dimension screen=Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -520,7 +519,7 @@ public class DlgKlasifikasiPasienPerBangsal extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.gethais_perbangsal());
+        BtnPrint.setEnabled(akses.getklasifikasi_pasien_perbangsal());
     }
 
     private void runBackground(Runnable task) {

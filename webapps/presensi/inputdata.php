@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"inputdata.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 
         <div id="post">
             <h1 class="title">::[ Input Presensi Pegawai (foto diambil saat memilih shift) ]::</h1>
@@ -57,8 +62,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $jam_masuk      = validTeks3(trim($_POST['jam_masuk']));
-                    $barcode        = validTeks(trim($_POST['barcode']));
+                    $jam_masuk      = validTeks3(trim(isset($_POST['jam_masuk'])?$_POST['jam_masuk']:""));
+                    $barcode        = validTeks(trim(isset($_POST['barcode'])?$_POST['barcode']:""));
 
                     $_sqlbar        = "select id from barcode where barcode='$barcode'";
                     $hasilbar       = bukaquery($_sqlbar);
@@ -80,17 +85,6 @@
                     @$terlambat1     = $barisketerlambatan[1];
                     @$terlambat2     = $barisketerlambatan[2];
 
-                    if(file_exists(host()."/webapps/presensi/".$hariini.$shift.$idpeg.".jpeg")){
-                        @unlink(host()."/webapps/presensi/".$hariini.$shift.$idpeg.".jpeg");
-                    }
-
-                    @$img            = $_POST["image"];
-                    @$image_parts    = explode(";base64,", $img);
-                    @$image_type_aux = explode("image/", $image_parts[0]);
-                    @$image_type     = $image_type_aux[1];
-                    @$image_base64   = base64_decode($image_parts[1]);
-                    @$file           = $hariini.$shift.$idpeg.".jpeg";
-                    @file_put_contents($file, $image_base64);
 
                     //echo "Jam Masuk : ".$jam_masuk." ID : ".$idpeg."departemen : $departemen  Shift : $shift";
 
@@ -99,7 +93,7 @@
                         $jam="CONCAT(CURRENT_DATE(),' $jam_masuk')";
                     }
 
-                    $_sqlvalid        = "select id from rekap_presensi where id='$idpeg' and shift='$shift' and jam_datang like '%$hariini%'";
+                    $_sqlvalid        = "select id from rekap_presensi where id='$idpeg' and shift='$shift' and jam_datang between '$hariini 00:00:00' and '$hariini 23:59:59'";
                     $hasilvalid       = bukaquery($_sqlvalid);
                     @$barisvalid      = mysqli_fetch_array($hasilvalid);
                     @$idvalid         = $barisvalid["id"];
@@ -107,24 +101,42 @@
                     if(!empty($idvalid)){
                         echo"<font size='9'>Anda sudah presensi untuk tanggal ".date('Y-m-d')."</font> <html><head><title></title><meta http-equiv='refresh' content='5;URL=?page=Input'></head><body></body></html>";
                     }elseif((!empty($idpeg))&&(!empty($shift))&&(empty($idvalid))) {
+                        $img            = isset($_POST["image"])?$_POST["image"]:"";
+                        $image_parts    = explode(";base64,", $img);
+                        $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                        if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                            $image_base64="";
+                        }
+                        $file           = namaFileAcak("jpeg");
+                        $gagalfoto      = ($image_base64!=="")&&(@file_put_contents($file, $image_base64)===false);
                         $_sqlcek        = "select id, shift, jam_datang, jam_pulang, status, keterlambatan, durasi, photo from temporary_presensi where id='$idpeg'";
                         $hasilcek       = bukaquery($_sqlcek);
                         @$bariscek       = mysqli_fetch_array($hasilcek);
                         @$idcek          = $bariscek["id"];
 
-                        if(empty($idcek)){
-                            if(empty($img)){
+
+                        if($gagalfoto){
+                            echo "<font size='9'>Foto presensi gagal disimpan, silahkan ulangi</font>";
+                            echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
+                        }elseif(empty($idcek)){
+                            if($image_base64===""){
                                 echo "<font size='9'>Pilih shift dulu !!!!!!!</font>";
                             }else{
+                                try{
                                 Tambah2("temporary_presensi","'$idpeg','$shift',NOW(),NULL,
                                 if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($toleransi*60),if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($terlambat1*60),if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($terlambat2*60),'Terlambat II','Terlambat I'),'Terlambat Toleransi'),'Tepat Waktu'),
                                 if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($toleransi*60),SEC_TO_TIME(TIME_TO_SEC(now())-TIME_TO_SEC($jam)),''),'','$file'",
                                 " Presensi Masuk jam $jam_masuk ".getOne("select if(TIME_TO_SEC(now())-TIME_TO_SEC($jam)>($toleransi*60),concat('Keterlambatan ',SEC_TO_TIME(TIME_TO_SEC(now())-TIME_TO_SEC($jam))),'')"));
+                                }catch(mysqli_sql_exception $e){
+                                    @unlink($file);
+                                    echo "<font size='9'>Presensi masuk gagal disimpan, silahkan ulangi</font>";
+                                }
                                 echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                             }
                         }elseif(!empty($idcek)){
-                            $jamdatang=getOne("select jam_jaga.jam_masuk from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'");
-                            $jampulang=getOne("select jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'");
+                            $barisjamjaga=mysqli_fetch_array(bukaquery("select jam_jaga.jam_masuk,jam_jaga.jam_pulang from jam_jaga inner join pegawai on pegawai.departemen=jam_jaga.dep_id where jam_jaga.shift='$shift' and pegawai.id='$idcek'"));
+                            $jamdatang=isset($barisjamjaga["jam_masuk"])?$barisjamjaga["jam_masuk"]:"";
+                            $jampulang=isset($barisjamjaga["jam_pulang"])?$barisjamjaga["jam_pulang"]:"";
 
                             $jam="now()";
                             if(!empty($jamdatang)){
@@ -134,7 +146,7 @@
                             if(!empty($jampulang)){
                                  $jam2="CONCAT(CURRENT_DATE(),' $jampulang')";
                             }
-                            $masuk=getOne("select jam_datang from temporary_presensi where id='$idcek'");
+                            $masuk=$bariscek["jam_datang"];
                             $pulang="now()";
 
                             Ubah2(" temporary_presensi "," jam_pulang=NOW(),status=if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($toleransi*60),if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($terlambat1*60),if(TIME_TO_SEC('$masuk')-TIME_TO_SEC($jam)>($terlambat2*60),
@@ -151,8 +163,26 @@
                             $status         = $bariscek["status"];
                             $keterlambatan  = $bariscek["keterlambatan"];
                             $durasi         = $bariscek["durasi"];
-                            Tambah2("rekap_presensi","'$idcek','$shift','$jam_datang','$jam_pulang','$status','$keterlambatan','$durasi','','$file'", " Presensi Pulang jam $jam_pulang" );
-                            hapusinput(" delete from temporary_presensi where id ='$idcek' ");
+                            $fotomasuk      = $bariscek["photo"];
+                            if($image_base64===""){
+                                $file       = $fotomasuk;
+                            }
+                            $simpanpulang = true;
+                            try{
+                                Tambah2("rekap_presensi","'$idcek','$shift','$jam_datang','$jam_pulang','$status','$keterlambatan','$durasi','','$file'", " Presensi Pulang jam $jam_pulang" );
+                            }catch(mysqli_sql_exception $e){
+                                $simpanpulang = ($e->getCode()==1062);
+                                if($file!=$fotomasuk){
+                                    @unlink($file);
+                                }
+                                if(!$simpanpulang){
+                                    echo "<font size='9'>Presensi pulang gagal disimpan, silahkan ulangi</font>";
+                                }
+                            }
+                            if($simpanpulang){
+                                hapusinput(" delete from temporary_presensi where id ='$idcek' ");
+                                hapusBerkasLama("",$fotomasuk,"rekap_presensi","photo");
+                            }
                             echo"<html><head><title></title><meta http-equiv='refresh' content='3;URL=?page=Input'></head><body></body></html>";
                         }
                     }elseif (empty($idpeg)||empty($shift)){

@@ -43,6 +43,7 @@ public class ApiBPJS {
     private SecretKeySpec secretKey;
     private Scheme scheme;
     private HttpComponentsClientHttpRequestFactory factory;
+    private RestTemplate rest;
     private ApiBPJSAesKeySpec mykey;
 
     public ApiBPJS(){
@@ -100,7 +101,9 @@ public class ApiBPJS {
         return data;
     }
 
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
         sslContext = SSLContext.getInstance("SSL");
         TrustManager[] trustManagers= {
             new X509TrustManager() {
@@ -114,7 +117,9 @@ public class ApiBPJS {
         scheme=new Scheme("https",443,sslFactory);
         factory=new HttpComponentsClientHttpRequestFactory();
         factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
 
     public String tampilPropinsi(String poli) {

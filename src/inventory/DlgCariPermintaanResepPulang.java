@@ -316,14 +316,14 @@ public class DlgCariPermintaanResepPulang extends javax.swing.JDialog {
             if(ChkTanggal.isSelected()==true){
                 ps=koneksi.prepareStatement("select permintaan_resep_pulang.no_permintaan,permintaan_resep_pulang.tgl_permintaan,permintaan_resep_pulang.jam,"+
                     " permintaan_resep_pulang.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,permintaan_resep_pulang.kd_dokter,dokter.nm_dokter, "+
-                    " if(permintaan_resep_pulang.jam=permintaan_resep_pulang.jam,'Belum Terlayani','Sudah Terlayani') as status,permintaan_resep_pulang.status as status_asal "+
+                    " if(permintaan_resep_pulang.status='Belum','Belum Terlayani','Sudah Terlayani') as status,permintaan_resep_pulang.status as status_asal "+
                     " from permintaan_resep_pulang inner join reg_periksa inner join pasien inner join dokter on permintaan_resep_pulang.no_rawat=reg_periksa.no_rawat  "+
                     " and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and permintaan_resep_pulang.kd_dokter=dokter.kd_dokter where "+
                     " permintaan_resep_pulang.tgl_permintaan between ? and ? and pasien.no_rkm_medis=? and permintaan_resep_pulang.kd_dokter=? order by permintaan_resep_pulang.tgl_permintaan,permintaan_resep_pulang.jam desc");
             }else{
                 ps=koneksi.prepareStatement("select permintaan_resep_pulang.no_permintaan,permintaan_resep_pulang.tgl_permintaan,permintaan_resep_pulang.jam,"+
                     " permintaan_resep_pulang.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,permintaan_resep_pulang.kd_dokter,dokter.nm_dokter, "+
-                    " if(permintaan_resep_pulang.jam=permintaan_resep_pulang.jam,'Belum Terlayani','Sudah Terlayani') as status,permintaan_resep_pulang.status as status_asal "+
+                    " if(permintaan_resep_pulang.status='Belum','Belum Terlayani','Sudah Terlayani') as status,permintaan_resep_pulang.status as status_asal "+
                     " from permintaan_resep_pulang inner join reg_periksa inner join pasien inner join dokter on permintaan_resep_pulang.no_rawat=reg_periksa.no_rawat  "+
                     " and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and permintaan_resep_pulang.kd_dokter=dokter.kd_dokter where "+
                     " pasien.no_rkm_medis=? and permintaan_resep_pulang.kd_dokter=? order by permintaan_resep_pulang.tgl_permintaan,permintaan_resep_pulang.jam desc");

@@ -108,7 +108,7 @@ public class DapurPengajuan extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class,warna);
 
         NoPengajuan.setDocument(new batasInput((byte)15).getKata(NoPengajuan));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         Keterangan.setDocument(new batasInput((int)150).getKata(Keterangan));
     }
@@ -596,7 +596,7 @@ public class DapurPengajuan extends javax.swing.JDialog {
     private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppBersihkanActionPerformed
         for(i=0;i<tbDokter.getRowCount();i++){
             tbDokter.setValueAt("",i,0);
-            tbDokter.setValueAt("",i,7);
+                tbDokter.setValueAt(0,i,6);
         }
     }//GEN-LAST:event_ppBersihkanActionPerformed
 

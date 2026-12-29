@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -8,7 +8,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype="multipart/form-data">
             <?php
                 echo "";
-                $action  = isset($_GET['action']) ? $_GET['action'] : null;
+                $action  = isset($_GET['action']) ? validTeks($_GET['action']) : null;
                 $kode    = isset($_GET['iyem']) ? trim($_GET['iyem']) : null;
                 $kode    = json_decode(encrypt_decrypt($kode, "d"), true);
                 $nama    = '';
@@ -20,8 +20,6 @@
                 }else{
                     $kode = "";
                 }
-
-                $kode = validTeks4($kode,10);
 
                 $urlDetail = "?act=MasterBerkas&action=TAMBAH";
 
@@ -73,15 +71,15 @@
             <?php
                 $BtnSimpan = isset($_POST['BtnSimpan']) ? $_POST['BtnSimpan'] : null;
                 if (isset($BtnSimpan)) {
-                    $kode   = trim($_POST['kode']);
-                    $nama   = trim($_POST['nama']);
+                    $kode   = trim(isset($_POST['kode'])?$_POST['kode']:"");
+                    $nama   = trim(isset($_POST['nama'])?$_POST['nama']:"");
                     $kode   = validTeks4($kode,10);
                     $nama   = validTeks4($nama,100);
                     if ((!empty($kode))&&(!empty($nama))) {
                         switch($action) {
                             case "TAMBAH":
                                 try {
-                                    Tambah3(" master_berkas_digital "," '$kode','$nama' "," Master Berkas Digital ");
+                                    Tambah3(" master_berkas_digital "," '$kode','$nama' ");
                                     echo "<meta http-equiv='refresh' content='1;URL=$urlDetail'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062)
@@ -109,8 +107,6 @@
                     $_sql = "select * from master_berkas_digital order by kode asc";
                     $hasil = bukaquery($_sql);
                     $jumlah = mysqli_num_rows($hasil);
-                    $ttllembur = 0;
-                    $ttlhr = 0;
                 ?>
 
                 <?php if ($jumlah != 0): ?>

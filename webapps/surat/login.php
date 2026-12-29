@@ -1,23 +1,36 @@
 <?php
     include_once "conf/command.php";
     require_once('../conf/conf.php');
-
+    
     $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
     $url        = "index.php?act=HomeAdmin";
-    if ($_GET['act']=="login"){
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+    if (isset($_GET['act'])&&($_GET['act']=="login")){
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+            ini_set("session.cookie_httponly","1");
+            ini_set("session.cookie_samesite","Lax");
+            ini_set("session.use_strict_mode","1");
+            if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                ini_set("session.cookie_secure","1");
+            }
             session_start();
+            session_regenerate_id(true);
             $_SESSION['ses_admin_suratsurat']="admin";
-            $url = "index.php?act=List&tgl1=".validTeks($_GET['tgl1'])."&tgl2=".validTeks($_GET['tgl2'])."&ruang=".validTeks($_GET['ruang'])."&sttssurat=".validTeks($_GET['sttssurat'])."&sttsbalas=".validTeks($_GET['sttsbalas'])."&keyword=".validTeks($_GET['keyword']);
+            $url = "index.php?act=List&tgl1=".validTeks(isset($_GET['tgl1'])?$_GET['tgl1']:"")."&tgl2=".validTeks(isset($_GET['tgl2'])?$_GET['tgl2']:"")."&ruang=".urlencode(validTeks(isset($_GET['ruang'])?$_GET['ruang']:""))."&sttssurat=".validTeks(isset($_GET['sttssurat'])?$_GET['sttssurat']:"")."&sttsbalas=".validTeks(isset($_GET['sttsbalas'])?$_GET['sttsbalas']:"")."&keyword=".validTeks(isset($_GET['keyword'])?$_GET['keyword']:"");			
         }else{
+                ini_set("session.cookie_httponly","1");
+                ini_set("session.cookie_samesite","Lax");
+                ini_set("session.use_strict_mode","1");
+                if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+                    ini_set("session.cookie_secure","1");
+                }
                 session_start();
                 session_destroy();
                 if (cekSessiAdmin()){
-                    session_unregister("ses_admin_suratsurat");
+                    unset($_SESSION["ses_admin_suratsurat"]);
                 }
                 $url = "index.php?act=HomeAdmin";
-        }
+        }          
     }
-    header("Location:".$url);
+    header("Location:".$url);  
 ?>

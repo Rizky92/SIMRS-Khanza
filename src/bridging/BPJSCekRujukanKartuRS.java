@@ -3240,7 +3240,6 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
             ChkCari.setSelected(true);
             chkPolri.setSelected(false);
             chkTNI.setSelected(false);
-            chkTNI.setSelected(false);
             chkPolri.setSelected(false);
             BtnGolonganPolri.setEnabled(false);
             BtnSatuanPolri.setEnabled(false);
@@ -6827,7 +6826,6 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                         kdperusahaan.setText(rs.getString("kode_perusahaan"));
                         nmperusahaan.setText(rs.getString("nama_perusahaan"));
                         CmbKeluarga.setSelectedItem(rs.getString("keluarga"));
-                        Saudara.setText(rs.getString("namakeluarga"));
                         if(tampilkantni.equals("Yes")){
                             pstni=koneksi.prepareStatement(
                                 "select pasien_tni.no_rkm_medis,pasien_tni.golongan_tni,golongan_tni.nama_golongan,"+
@@ -6916,6 +6914,8 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                         "select maping_dokter_dpjpvclaim.kd_dokter,maping_dokter_dpjpvclaim.kd_dokter_bpjs,maping_dokter_dpjpvclaim.nm_dokter_bpjs from maping_dokter_dpjpvclaim inner join jadwal "+
                         "on maping_dokter_dpjpvclaim.kd_dokter=jadwal.kd_dokter where jadwal.kd_poli=? and jadwal.hari_kerja=?");
                 try {
+                    cal=Calendar.getInstance();
+                    day=cal.get(Calendar.DAY_OF_WEEK);
                     if(day==1){
                         hari="AKHAD";
                     }else if(day==2){
@@ -7137,9 +7137,7 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
         TBiaya.setText("0");
         TanggalKKL.setEnabled(false);
         Keterangan.setEditable(false);
-        Keterangan.setText("");
         Suplesi.setEnabled(false);
-        NoSEPSuplesi.setText("");
         NoSEPSuplesi.setEditable(false);
         btnPropinsi.setEnabled(false);
         btnKabupaten.setEnabled(false);
@@ -7370,7 +7368,7 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                     });
                 }
                 if(chkPolri.isSelected()==true){
-                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                     });
@@ -7399,7 +7397,7 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                         });
                     }
                     if(chkPolri.isSelected()==true){
-                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                             TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                             kdsatuanpolri.getText(),kdjabatanpolri.getText()
                         });
@@ -7515,13 +7513,13 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                     CmbKeluarga.getSelectedItem().toString(),TBiaya.getText(),"Belum",statuspasien,"Ralan",Kdpnj.getText(),umurdaftar,sttsumur,"Belum Bayar",status
                 })==true){
                     UpdateUmur();
+                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?,'1','Y','0','0'","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     if(nosisrute.equals("")){
                         Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+NoRujukan.getText()+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
                     }else{
                         Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+nosisrute+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
                     }
                     if(DIAGNOSARUJUKANMASUKAPIBPJS.equals("yes")){
-                        Sequel.menyimpan3("penyakit","?,?,?,?,?,?","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                         if(Sequel.cariInteger(
                                 "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien "+
                                 "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
@@ -7558,13 +7556,13 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
                     CmbKeluarga.getSelectedItem().toString(),Sequel.cariIsi("select poliklinik.registrasilama from poliklinik where poliklinik.kd_poli='IGDK'"),"Belum",statuspasien,"Ralan",Kdpnj.getText(),umurdaftar,sttsumur,"Belum Bayar",status
                 })==true){
                     UpdateUmur();
+                    Sequel.menyimpan3("penyakit","?,?,?,?,?,?,'1','Y','0','0'","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                     if(nosisrute.equals("")){
                         Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+NoRujukan.getText()+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
                     }else{
                         Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+NmPpkRujukan.getText()+"','"+Kabupaten.getText()+"','"+nosisrute+"','0','"+NmPPK.getText()+"','"+KdPenyakit.getText()+"','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
                     }
                     if(DIAGNOSARUJUKANMASUKAPIBPJS.equals("yes")){
-                        Sequel.menyimpan3("penyakit","?,?,?,?,?,?","Penyakit",6,new String[]{KdPenyakit.getText(),NmPenyakit.getText(),NmPenyakit.getText(),"-","-","Tidak Menular"});
                         if(Sequel.cariInteger(
                                 "select count(diagnosa_pasien.kd_penyakit) from diagnosa_pasien "+
                                 "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat "+
@@ -7865,6 +7863,7 @@ public final class BPJSCekRujukanKartuRS extends javax.swing.JDialog {
             }
 
             try {
+                cal=Calendar.getInstance();
                 day=cal.get(Calendar.DAY_OF_WEEK);
                 switch (day) {
                     case 1:

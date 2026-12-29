@@ -1572,8 +1572,8 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2133,6 +2133,8 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
         PolaMakan.setSelectedIndex(0);
         SikatGigi.setSelectedIndex(0);
         GigiPalsu.setSelectedIndex(0);
+        GigiBerfungsi.setSelectedIndex(0);
+        MukosaMulut.setSelectedIndex(0);
         HasilSkrining.setText("");
         Keterangan.setText("");
         Tanggal.setDate(new Date());
@@ -2148,7 +2150,7 @@ public final class RMSkriningKesehatanGigiMulutLansia extends javax.swing.JDialo
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             RutinKontrol.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             PolaMakan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());

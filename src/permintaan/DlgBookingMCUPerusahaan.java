@@ -1061,7 +1061,7 @@ public class DlgBookingMCUPerusahaan extends javax.swing.JDialog {
                 pasienbaru.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(pasienbaru.status=="Selesai"){
+                    if(pasienbaru.status.equals("Selesai")){
                         runBackground(() ->tampil());
                     }
                         pasienbaru=null;

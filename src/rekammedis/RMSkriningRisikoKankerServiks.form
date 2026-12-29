@@ -1749,6 +1749,7 @@
                             <StringItem index="2" value="-"/>
                           </StringArray>
                         </Property>
+                        <Property name="selectedIndex" type="int" value="2"/>
                         <Property name="name" type="java.lang.String" value="RiwayatPenyakitKeluarga" noResource="true"/>
                       </Properties>
                       <Events>
@@ -1792,6 +1793,7 @@
                             <StringItem index="2" value="-"/>
                           </StringArray>
                         </Property>
+                        <Property name="selectedIndex" type="int" value="2"/>
                         <Property name="name" type="java.lang.String" value="RiwayatPenyakitSendiri" noResource="true"/>
                       </Properties>
                       <Events>
@@ -1846,6 +1848,7 @@
                             <StringItem index="2" value="Curiga Kanker"/>
                           </StringArray>
                         </Property>
+                        <Property name="selectedIndex" type="int" value="1"/>
                         <Property name="name" type="java.lang.String" value="HasilPemeriksaanIVA" noResource="true"/>
                       </Properties>
                       <Events>

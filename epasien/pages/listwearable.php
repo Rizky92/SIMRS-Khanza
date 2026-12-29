@@ -1,24 +1,20 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $normpasien = encrypt_decrypt($_SESSION["ses_pasien"],"d");
+    $normcari   = cleankar($normpasien);
 
     if(isset($_GET['iyem'])){
         $json = json_decode(encrypt_decrypt($_GET['iyem'],"d"),true);
         if(isset($json["tanggalhapus"]) && isset($json["itemhapus"])){
-            $normhapus = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
-            Hapus2("pasien_wearable","no_rkm_medis='$normhapus' and tanggal='".validTeks4($json["tanggalhapus"],20)."' and item='".validTeks4($json["itemhapus"],40)."'");
+            Hapus2("pasien_wearable","no_rkm_medis='$normcari' and tanggal='".validTeks4($json["tanggalhapus"],20)."' and item='".validTeks4($json["itemhapus"],40)."'");
         }
     }
 
-    $PNG_TEMP_DIR           = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
-    $PNG_WEB_DIR            = 'temp/';
-    include "plugins/phpqrcode/qrlib.php";
-    if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);
-    $filename               = $PNG_TEMP_DIR.encrypt_decrypt($_SESSION["ses_pasien"],"d").'.png';
-    $errorCorrectionLevel   = 'L';
-    $matrixPointSize        = 4;
-    QRcode::png(encrypt_decrypt($_SESSION["ses_pasien"],"d"), $filename, $errorCorrectionLevel, $matrixPointSize, 2);
+
+    $alamatepasien = (((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https")))?"https://":"http://").htmlspecialchars((isset($_SERVER['HTTP_HOST'])?$_SERVER['HTTP_HOST']:""),ENT_QUOTES)."/epasien/";
+    $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"tanda\":\"".hash_hmac('sha256',$normpasien,(string)getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$normcari'"))."\"}","e",true);
 ?>
 <div class="block-header">
     <h2><center>KONEKSI WEARABLE</center></h2>
@@ -41,10 +37,10 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e");?></td>
+                                    <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
-                                    <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
+                                    <td><b>URL</b></td><td>: <?=$alamatepasien."service.php";?></td>
                                 </tr>
                                 <tr>
                                     <td colspan="2"><small>Salin <b>kedua</b> baris di atas. Saat memasang Shortcut, Anda perlu memasukkan <b>Token</b> dan <b>URL</b> ini.</small></td>
@@ -57,7 +53,7 @@
                             </div>
                             <div class="body">
                                 <p>
-                                    <a href="<?="http://".$_SERVER['HTTP_HOST']."/epasien/downloadwearable.php";?>" class="btn btn-primary waves-effect">
+                                    <a href="<?=$alamatepasien."downloadwearable.php";?>" class="btn btn-primary waves-effect">
                                          <i class="material-icons">watch</i> UNDUH SHORTCUT
                                     </a>
                                 </p>
@@ -92,7 +88,7 @@
                             </div>
                             <div class="body">
                                 <ol>
-                                    <li>Method <b>POST</b>, URL arahkan ke: <code><?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></code></li>
+                                    <li>Method <b>POST</b>, URL arahkan ke: <code><?=$alamatepasien."service.php";?></code></li>
                                     <li>Tambah <b>Header</b> dengan key <code>token</code> berisi Token di atas.</li>
                                     <li>Request Body pilih <b>JSON</b>, isi dengan field <code>tanggal</code> dan variabel kesehatan.</li>
                                     <li>Field <code>tanggal</code> <b>wajib</b> dengan format <code>yyyy-mm-dd H:i:s</code>. Variabel lain opsional, kirim hanya yang tersedia.</li>
@@ -193,10 +189,10 @@
                         <div class="table-responsive">
                             <table class="table dataTable">
                                 <tr>
-                                    <td><b>Token</b></td><td>: <?=encrypt_decrypt("{\"norm\":\"".encrypt_decrypt($_SESSION["ses_pasien"],"d")."\",\"password\":\"".getOne2("select AES_DECRYPT(personal_pasien.password,'windi') from personal_pasien where personal_pasien.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."'")."\"}","e");?></td>
+                                    <td><b>Token</b></td><td>: <?=$tokenwearable;?></td>
                                 </tr>
                                 <tr>
-                                    <td><b>URL</b></td><td>: <?="http://".$_SERVER['HTTP_HOST']."/epasien/service.php";?></td>
+                                    <td><b>URL</b></td><td>: <?=$alamatepasien."service.php";?></td>
                                 </tr>
                                 <tr>
                                     <td colspan="2"><small>Salin <b>kedua</b> baris di atas. Di aplikasi Android, masukkan <b>URL</b> dan <b>Token</b> ini lalu tekan Simpan.</small></td>
@@ -209,7 +205,7 @@
                             </div>
                             <div class="body">
                                 <p>
-                                    <a href="<?="http://".$_SERVER['HTTP_HOST']."/epasien/downloadwearable.php?jenis=apk";?>" class="btn btn-success waves-effect">
+                                    <a href="<?=$alamatepasien."downloadwearable.php?jenis=apk";?>" class="btn btn-success waves-effect">
                                          <i class="material-icons">android</i> UNDUH APLIKASI ANDROID
                                     </a>
                                 </p>
@@ -284,8 +280,8 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php
-                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='".cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"))."' order by pasien_wearable.tanggal desc limit 1000");
+                                <?php 
+                                    $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' order by pasien_wearable.tanggal desc limit 1000");
                                     while($rsqueryriwayat = mysqli_fetch_array($queryriwayat)) {
                                         $keterangan = $rsqueryriwayat["status"];
                                         if($keterangan===null){
@@ -310,9 +306,8 @@
                             </table>
                         </div>
                         <?php
-                            $normgrafik = cleankar(encrypt_decrypt($_SESSION["ses_pasien"],"d"));
                             $daftaritem = array();
-                            $queryitem  = bukaquery("select distinct pasien_wearable.item,pasien_wearable.satuan from pasien_wearable where pasien_wearable.no_rkm_medis='$normgrafik' order by pasien_wearable.item");
+                            $queryitem  = bukaquery("select distinct pasien_wearable.item,pasien_wearable.satuan from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' order by pasien_wearable.item");
                             while($rsqueryitem = mysqli_fetch_array($queryitem)) {
                                 $daftaritem[$rsqueryitem["item"]] = $rsqueryitem["satuan"];
                             }
@@ -325,7 +320,7 @@
                             foreach($daftaritem as $item => $satuan){
                                 $titik = array();
                                 $ticks = array();
-                                $querigrafik = bukaquery("select pasien_wearable.tanggal,pasien_wearable.nilai from pasien_wearable where pasien_wearable.no_rkm_medis='$normgrafik' and pasien_wearable.item='".$item."' order by pasien_wearable.tanggal desc limit 10");
+                                $querigrafik = bukaquery("select pasien_wearable.tanggal,pasien_wearable.nilai from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' and pasien_wearable.item='".$item."' order by pasien_wearable.tanggal desc limit 10");
                                 $tmp = array();
                                 while($rsquerigrafik = mysqli_fetch_array($querigrafik)) {
                                     if(is_numeric($rsquerigrafik["nilai"])){

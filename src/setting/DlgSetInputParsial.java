@@ -526,8 +526,8 @@ public class DlgSetInputParsial extends javax.swing.JDialog {
                 Sequel.mengedit("set_input_parsial","kd_pj=?","kd_pj=?",2,new String[]{
                     kdpj.getText(),tabMode.getValueAt(tbSpesialis.getSelectedRow(),0).toString()
                 });
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }
         }
     }//GEN-LAST:event_BtnEditActionPerformed
@@ -542,8 +542,8 @@ public class DlgSetInputParsial extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         Valid.hapusTable(tabMode,kdpj,"set_input_parsial","kd_pj");
-        runBackground(() ->tampil());
         emptTeks();
+        runBackground(() ->tampil());
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnBatalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnBatalKeyPressed
@@ -571,8 +571,8 @@ public class DlgSetInputParsial extends javax.swing.JDialog {
             Sequel.menyimpan("set_input_parsial","?","Cara Bayar",1,new String[]{
                 kdpj.getText()
             });
-            runBackground(() ->tampil());
             emptTeks();
+            runBackground(() ->tampil());
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
 

@@ -1073,7 +1073,7 @@ public class LaporanTahunanIGD extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.getlaporan_tahunan_irj());
+        BtnPrint.setEnabled(akses.getlaporan_tahunan_igd());
     }
 
     private void prosesCari3() {

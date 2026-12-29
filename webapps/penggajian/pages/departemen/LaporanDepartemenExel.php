@@ -3,7 +3,6 @@
     header("Content-Disposition: attachment; filename=LaporanDepartemen.xls");
     header("Pragma: no-cache");
     header("Expires: 0");
-    print isset($header)?$header:NULL;
     include '../../../conf/conf.php';
 ?>
 <html>
@@ -16,8 +15,8 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]==USERHYBRIDWEB)&&($cari["passwordte"]==PASHYBRIDWEB)){
-                $keyword = validTeks($cari["keyword"]);
+            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+                $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql    = "SELECT departemen.dep_id,departemen.nama FROM departemen where departemen.dep_id like '%".$keyword."%' or departemen.nama like '%".$keyword."%' ORDER BY departemen.dep_id ASC";
                 $hasil   = bukaquery($_sql);
                 $jumlah  = mysqli_num_rows($hasil);

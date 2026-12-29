@@ -71,6 +71,9 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
         Kd.setDocument(new batasInput((byte)5).getKata(Kd));
         DiagnosisPreOp.setDocument(new batasInput((byte)50).getKata(DiagnosisPreOp));
         Template.setDocument(new batasInput((int)5000).getKata(Template));
+        DiagnosisPostOp.setDocument(new batasInput((byte)100).getKata(DiagnosisPostOp));
+        JaringanDieksisi.setDocument(new batasInput((byte)100).getKata(JaringanDieksisi));
+        NamaOperasi.setDocument(new batasInput((byte)100).getKata(NamaOperasi));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 
@@ -708,7 +711,7 @@ public class MasterTemplateLaporanOperasi extends javax.swing.JDialog {
     }//GEN-LAST:event_TabRawatStateChanged
 
     private void DiagnosisPostOpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosisPostOpKeyPressed
-        Valid.pindah(evt,DiagnosisPostOp,JaringanDieksisi);
+        Valid.pindah(evt,DiagnosisPreOp,JaringanDieksisi);
     }//GEN-LAST:event_DiagnosisPostOpKeyPressed
 
     private void DikirimPAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DikirimPAKeyPressed

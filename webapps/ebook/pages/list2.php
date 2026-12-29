@@ -1,11 +1,11 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 <div id="post">
     <?php
-        $action             = isset($_GET['action'])?$_GET['action']:NULL;
+        $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
         $keyword            = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
     ?>
     <div style="width: 100%; height: 96%; overflow: auto;">

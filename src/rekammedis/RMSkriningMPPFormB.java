@@ -1205,8 +1205,8 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1475,8 +1475,6 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
             TMasalah.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
             TTinjut.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             TEvaluasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            KdPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            NmPetugas.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             isRawat();
         }
     }

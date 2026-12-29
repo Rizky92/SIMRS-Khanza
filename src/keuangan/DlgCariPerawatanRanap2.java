@@ -2574,6 +2574,18 @@ public final class DlgCariPerawatanRanap2 extends javax.swing.JDialog {
                 if(pscari4 != null){
                     pscari4.close();
                 }
+                if(pscari5 != null){
+                    pscari5.close();
+                }
+                if(pscari6 != null){
+                    pscari6.close();
+                }
+                if(pscari7 != null){
+                    pscari7.close();
+                }
+                if(pscari8 != null){
+                    pscari8.close();
+                }
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
@@ -3043,6 +3055,18 @@ public final class DlgCariPerawatanRanap2 extends javax.swing.JDialog {
                 }
                 if(pscari4 != null){
                     pscari4.close();
+                }
+                if(pscari5 != null){
+                    pscari5.close();
+                }
+                if(pscari6 != null){
+                    pscari6.close();
+                }
+                if(pscari7 != null){
+                    pscari7.close();
+                }
+                if(pscari8 != null){
+                    pscari8.close();
                 }
             }
         }catch(Exception e){

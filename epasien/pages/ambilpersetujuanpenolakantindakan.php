@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <script src="js/jquery.min.js"></script>
     <script src="js/webcam.min.js"></script>
 </head>
 <body>
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -169,9 +168,8 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan          = validTeks4($_POST["nopersetujuan"],20);
-                    $pilihansetuju          = validTeks4($_POST["pilihansetuju"],20);
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan) from bukti_persetujuan_penolakan_tindakan_penerimainformasi where bukti_persetujuan_penolakan_tindakan_penerimainformasi.no_pernyataan='".$nopersetujuan."'")==0)) {
+                    $pilihansetuju          = validTeks4((isset($_POST["pilihansetuju"])?$_POST["pilihansetuju"]:""),20);
                     $tindakan_konfirmasi    = "false";
                     $diagnosa_konfirmasi    = "false";
                     $indikasi_tindakan_konfirmasi ="false";
@@ -217,20 +215,18 @@
                     if(isset($_POST["biaya_konfirmasi"])) {
                         $biaya_konfirmasi = "true";
                     }
-                    if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg")){
-                        @unlink("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg");
-                    }
-                    $img               = $_POST["image"];
+                    $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/persetujuantindakan/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
-                    $image_type_aux    = explode("image/", $image_parts[0]);
-                    $image_type        = $image_type_aux[1];
-                    $image_base64      = base64_decode($image_parts[1]);
-                    $fileName          = $nopersetujuan."PP.jpeg";
+                    $image_base64      = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                        $image_base64      = "";
+                    }
+                    $fileName          = namaFileAcak("jpeg");
                     $file              = $folderPath . $fileName;
 
-                    if(file_put_contents($file, $image_base64)){
-                        if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."PP.jpeg")){
+                    if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
+                        if(file_exists($file)){
                             try{
                                 if(Tambah3("bukti_persetujuan_penolakan_tindakan_penerimainformasi","'".$nopersetujuan."','pages/upload/$fileName'")){
                                     Ubah2(
@@ -242,6 +238,7 @@
                                     JSRedirect("index.php?act=AmbilPersetujuanPenolakanTindakan&iyem=".encrypt_decrypt("{\"nopersetujuan\":\"".$nopersetujuan."\",\"photo\":\"pages/upload/$fileName\",\"photo2\":\"\"}","e")."");
                                 }
                             } catch(mysqli_sql_exception $e) {
+                                @unlink($file);
                                 if($e->getCode()==1062){
                                     echo "<div class='row clearfix'>
                                             <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -286,6 +283,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>
@@ -338,27 +345,25 @@
                       </div>";
 
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {
-                    $nopersetujuan     = validTeks4($_POST["nopersetujuan"],20);
-                    if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg")){
-                        @unlink("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg");
-                    }
-                    $img               = $_POST["image"];
+                if (isset($BtnSimpan)&&(getOne("select count(bukti_persetujuan_penolakan_tindakan_saksikeluarga.no_pernyataan) from bukti_persetujuan_penolakan_tindakan_saksikeluarga where bukti_persetujuan_penolakan_tindakan_saksikeluarga.no_pernyataan='".$nopersetujuan."'")==0)) {
+                    $img               = isset($_POST["image"])?$_POST["image"]:"";
                     $folderPath        = "../webapps/persetujuantindakan/pages/upload/";
                     $image_parts       = explode(";base64,", $img);
-                    $image_type_aux    = explode("image/", $image_parts[0]);
-                    $image_type        = $image_type_aux[1];
-                    $image_base64      = base64_decode($image_parts[1]);
-                    $fileName          = $nopersetujuan."SK.jpeg";
+                    $image_base64      = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+                    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+                        $image_base64      = "";
+                    }
+                    $fileName          = namaFileAcak("jpeg");
                     $file              = $folderPath . $fileName;
 
-                    if(file_put_contents($file, $image_base64)){
-                        if(file_exists("../webapps/persetujuantindakan/pages/upload/".$nopersetujuan."SK.jpeg")){
+                    if(($image_base64!=="")&&file_put_contents($file, $image_base64)){
+                        if(file_exists($file)){
                             try{
                                 if(Tambah3("bukti_persetujuan_penolakan_tindakan_saksikeluarga","'".$nopersetujuan."','pages/upload/$fileName'")){
                                     JSRedirect("index.php?act=PersetujuanPenolakanTindakan&hal=Persetujuan");
                                 }
                             } catch(mysqli_sql_exception $e) {
+                                @unlink($file);
                                 if($e->getCode()==1062){
                                     echo "<div class='row clearfix'>
                                             <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -403,6 +408,16 @@
                                  </div>
                               </div>";
                     }
+                }else if(isset($BtnSimpan)){
+                    echo "<div class='row clearfix'>
+                                            <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
+                                               <div class='card'>
+                                                   <div class='body'>
+                                                       <center>Data bukti pelayanan sudah ada</center>
+                                                   </div>
+                                               </div>
+                                            </div>
+                                          </div>";
                 }
             }else{
                 echo "<div class='block-header'>

@@ -1612,9 +1612,6 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         /*
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -2108,8 +2105,8 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2620,7 +2617,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                 ps=koneksi.prepareStatement(
                     "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                     "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                    "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                    "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                     "from resume_pasien where resume_pasien.no_rawat=?");
                 try {
                     ps.setString(1,TNoRw.getText());
@@ -2638,6 +2635,8 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                         param.put("prosedur1",rs.getString("prosedur_utama"));
                         param.put("icd91",rs.getString("kd_prosedur_utama"));
                         param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                        param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                        param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                         param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                     }
                 } catch (Exception e) {
@@ -2714,7 +2713,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                     ps=koneksi.prepareStatement(
                         "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                         "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                        "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                        "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                         "from resume_pasien where resume_pasien.no_rawat=?");
                     try {
                         ps.setString(1,TNoRw.getText());
@@ -2732,6 +2731,8 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                             param.put("prosedur1",rs.getString("prosedur_utama"));
                             param.put("icd91",rs.getString("kd_prosedur_utama"));
                             param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                            param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                            param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                             param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                         }
                     } catch (Exception e) {
@@ -3237,7 +3238,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                             ps=koneksi.prepareStatement(
                                 "select resume_pasien.keluhan_utama,resume_pasien.diagnosa_utama,resume_pasien.kd_diagnosa_utama,resume_pasien.diagnosa_sekunder,resume_pasien.kd_diagnosa_sekunder,"+
                                 "resume_pasien.diagnosa_sekunder2,resume_pasien.kd_diagnosa_sekunder2,resume_pasien.diagnosa_sekunder3,resume_pasien.kd_diagnosa_sekunder3,resume_pasien.diagnosa_sekunder4,"+
-                                "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder "+
+                                "resume_pasien.kd_diagnosa_sekunder4,resume_pasien.prosedur_utama,resume_pasien.kd_prosedur_utama,resume_pasien.prosedur_sekunder,resume_pasien.kd_prosedur_sekunder,resume_pasien.prosedur_sekunder2,resume_pasien.prosedur_sekunder3 "+
                                 "from resume_pasien where resume_pasien.no_rawat=?");
                             try {
                                 ps.setString(1,TNoRw.getText());
@@ -3255,6 +3256,8 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
                                     param.put("prosedur1",rs.getString("prosedur_utama"));
                                     param.put("icd91",rs.getString("kd_prosedur_utama"));
                                     param.put("prosedur2",rs.getString("prosedur_sekunder"));
+                                    param.put("prosedur3",rs.getString("prosedur_sekunder2"));
+                                    param.put("prosedur4",rs.getString("prosedur_sekunder3"));
                                     param.put("icd92",rs.getString("kd_prosedur_sekunder"));
                                 }
                             } catch (Exception e) {
@@ -3706,6 +3709,7 @@ public final class RMDataResumePasien extends javax.swing.JDialog {
         KodeProsedurSekunder1.setText("");
         KodeProsedurSekunder2.setText("");
         KodeProsedurSekunder3.setText("");
+        Kondisi.setSelectedIndex(0);
         Kondisi.requestFocus();
     }
 

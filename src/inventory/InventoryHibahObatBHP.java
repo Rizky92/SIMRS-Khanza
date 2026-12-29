@@ -136,7 +136,7 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
 
         NoFaktur.setDocument(new batasInput((byte)20).getKata(NoFaktur));
         kdsup.setDocument(new batasInput((byte)5).getKata(kdsup));
-        kdptg.setDocument(new batasInput((byte)25).getKata(kdptg));
+        kdptg.setDocument(new batasInput((byte)20).getKata(kdptg));
     }
 
     /** This method is called from within the constructor to
@@ -1019,7 +1019,8 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                 case KeyEvent.VK_DELETE:
                     try {
                         if(tbDokter.getSelectedColumn()==0){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }else if(tbDokter.getSelectedColumn()==6){
                             tbDokter.setValueAt("", tbDokter.getSelectedRow(),6);
                         }else if(tbDokter.getSelectedColumn()==8){
@@ -1078,21 +1079,21 @@ public class InventoryHibahObatBHP extends javax.swing.JDialog {
                                     if(datakonversi.getTable().getSelectedRow()!= -1){
                                         tbDokter.setValueAt(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),1).toString(),tbDokter.getSelectedRow(),1);
                                         try{
-                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),25);
+                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),22);
                                         }catch(Exception er){
                                             JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
-                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),25);
+                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),22);
                                         }
 
                                         try{
-                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),26);
+                                            tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),23);
                                         }catch(Exception er){
                                             JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
-                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),26);
+                                            tbDokter.setValueAt(1,tbDokter.getSelectedRow(),23);
                                         }
                                     }
                                     tbDokter.requestFocus();
-                                        datakonversi=null;
+                                    datakonversi=null;
                                 }
                             });
 

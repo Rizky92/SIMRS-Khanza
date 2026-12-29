@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 
@@ -67,11 +67,18 @@
                                                    </div>";
                                         }else{
                                             if(!empty($_POST["nomorrm"])){
-                                                $datarm = validTeks($_POST["nomorrm"]);
+                                                $datarm = validTeks((array)$_POST["nomorrm"]);
                                                 foreach($datarm as $nomorrm){
+                                                    if(getOne("select count(pasien.no_rkm_medis) from pasien where pasien.no_rkm_medis='$nomorrm' and pasien.perusahaan_pasien='$perusahaan'")==0){
+                                                        continue;
+                                                    }
                                                     $max       = getOne2("select ifnull(MAX(CONVERT(RIGHT(booking_mcu_perusahaan.no_mcu,4),signed)),0)+1 from booking_mcu_perusahaan where booking_mcu_perusahaan.tanggal_mcu='$thnmcu-$blnmcu-$tglmcu'");
                                                     $nobooking = "MCU"."$thnmcu$blnmcu$tglmcu".sprintf("%04s", $max);
-                                                    $insert    = Tambah4("booking_mcu_perusahaan","'$sekarang',current_time(),'$nomorrm','$thnmcu-$blnmcu-$tglmcu','$nobooking','Terdaftar','$perusahaan'");
+                                                    try{
+                                                        $insert    = Tambah4("booking_mcu_perusahaan","'$sekarang',current_time(),'$nomorrm','$thnmcu-$blnmcu-$tglmcu','$nobooking','Terdaftar','$perusahaan'");
+                                                    }catch(mysqli_sql_exception $e){
+                                                        $insert = false;
+                                                    }
                                                     if(!$insert){
                                                         echo "<div class='row clearfix'>
                                                                   <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -155,7 +162,11 @@
                                 }
 
                                 if (isset($json["nomcuhapus"])) {
-                                    $hapus=Hapus2("booking_mcu_perusahaan","no_mcu='".validTeks($json["nomcuhapus"])."'");
+                                    try{
+                                        $hapus=Hapus2("booking_mcu_perusahaan","no_mcu='".validTeks($json["nomcuhapus"])."' and kode_perusahaan='$perusahaan' and status<>'Selesai'");
+                                    }catch(mysqli_sql_exception $e){
+                                        $hapus = false;
+                                    }
                                     if(!$hapus){
                                         echo "<div class='row clearfix'>
                                                   <div class='col-lg-12 col-md-12 col-sm-12 col-xs-12'>
@@ -247,5 +258,4 @@
     </div>
 </div>
 
-<script src="plugins/jquery/jquery.min.js" type="text/javascript"></script>
 <script src="plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript"></script>

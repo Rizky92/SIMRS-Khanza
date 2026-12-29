@@ -1765,8 +1765,8 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2432,17 +2432,17 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             TransfusiDarah.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            SaudaraTalasemia.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            RutinTransfusi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            SaudaraTalasemia.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            RutinTransfusi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
             TumbangTerlambat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             Anemia.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
             Icterus.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            FaciesCooley.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            PerutBuncit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
-            GiziKurang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
+            FaciesCooley.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
+            PerutBuncit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
+            GiziKurang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             Pendek.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
             Hiperpigmentasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
             Hb.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());

@@ -24,6 +24,7 @@ import java.awt.event.WindowEvent;
 import java.sql.Blob;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -616,7 +617,7 @@ public class DlgAntrian extends javax.swing.JFrame implements ActionListener {
     }
 
     private void isTampil() {
-        try (ResultSet rs = koneksi.createStatement().executeQuery("select aktifkan, gambar, teks from runtext")) {
+        try (Statement st = koneksi.createStatement(); ResultSet rs = st.executeQuery("select aktifkan, gambar, teks from runtext")) {
             if (rs.next()) {
                 if (rs.getString(1).equals("Yes")) {
                     Blob gambar = rs.getBlob(2);

@@ -40,11 +40,11 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     private Jurnal jur=new Jurnal();
     private Connection koneksi=koneksiDB.condb();
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
-    private double ttl=0,y=0,stokbarang=0,bayar=0,total2=0,ppn=0,besarppn=0,tagihanppn=0;;
+    private double ttl=0,y=0,bayar=0,total2=0,ppn=0,besarppn=0,tagihanppn=0;
     private int jml=0,i=0,index=0,row=0;
     private String verifikasi_penyerahan_darah_di_kasir="",status="Belum Dibayar",akunbayar="",Penyerahan_Darah=Sequel.cariIsi("select Penyerahan_Darah from set_akun");
-    private PreparedStatement ps,ps2,psstok,psdarah;
-    private ResultSet rs,rs2,rsstok,rsdarah;
+    private PreparedStatement ps,ps2,psdarah;
+    private ResultSet rs,rs2,rsdarah;
     private boolean[] pilihan;
     private String[] kodebarang,namabarang,satuan,jumlah,stokasal,hbeli,total,
             nokantung,komponen,gd,resus,aftap,kadaluarsa,asaldarah,satatus,js,bhp,kso,menejemen;
@@ -236,7 +236,6 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         Kd2 = new widget.TextBox();
         Popup = new widget.PopupMenu();
         ppBersihkan = new widget.MenuItem();
-        ppStok = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         jPanel1 = new javax.swing.JPanel();
         panelisi1 = new widget.panelisi();
@@ -331,22 +330,6 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
             }
         });
         Popup.add(ppBersihkan);
-
-        ppStok.setBackground(new java.awt.Color(255, 255, 254));
-        ppStok.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        ppStok.setForeground(new java.awt.Color(50, 50, 50));
-        ppStok.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        ppStok.setText("Tampilkan Semua Stok");
-        ppStok.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        ppStok.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        ppStok.setName("ppStok"); // NOI18N
-        ppStok.setPreferredSize(new java.awt.Dimension(200, 25));
-        ppStok.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ppStokActionPerformed(evt);
-            }
-        });
-        Popup.add(ppStok);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -1527,34 +1510,6 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
         barang.setVisible(true);
     }//GEN-LAST:event_BtnTambahActionPerformed
 
-    private void ppStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppStokActionPerformed
-        for(i=0;i<tbDarah.getRowCount();i++){
-            try {
-                stokbarang=0;
-                psstok=koneksi.prepareStatement("select ifnull(gudangbarang.stok,'0') from gudangbarang where gudangbarang.kd_bangsal=? and gudangbarang.kode_brng=?");
-                try {
-                    psstok.setString(2,tbDarah.getValueAt(i,1).toString());
-                    rsstok=psstok.executeQuery();
-                    if(rsstok.next()){
-                        stokbarang=rsstok.getDouble(1);
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
-                } finally{
-                    if(rsstok!=null){
-                        rsstok.close();
-                    }
-                    if(psstok!=null){
-                        psstok.close();
-                    }
-                }
-                tbDarah.setValueAt(stokbarang,i,11);
-            } catch (Exception e) {
-                tbDarah.setValueAt(0,i,10);
-            }
-        }
-    }//GEN-LAST:event_ppStokActionPerformed
-
     private void AkunBayarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AkunBayarKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             KdPetugasCross.requestFocus();
@@ -1804,7 +1759,6 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     private widget.panelisi panelisi7;
     private widget.panelisi panelisi8;
     private widget.MenuItem ppBersihkan;
-    private widget.MenuItem ppStok;
     private widget.ScrollPane scrollPane1;
     private widget.ScrollPane scrollPane2;
     private widget.Tanggal tanggal;

@@ -2824,9 +2824,9 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        cmbStatus.setSelectedItem(0);
         kdpenjab.setText("");
         nmpenjab.setText("");
+        cmbStatus.setSelectedIndex(0);
         TabRawatStateChanged(null);
     }//GEN-LAST:event_BtnAllActionPerformed
 

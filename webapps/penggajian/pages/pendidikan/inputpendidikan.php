@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=InputPendidikan&action=TAMBAH>| Input Data |</a>
@@ -7,16 +12,18 @@
     <div class="entry">
         <form name="frm_pendidikan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tingkat     = validTeks(str_replace("_"," ",isset($_GET['tingkat']))?str_replace("_"," ",$_GET['tingkat']):NULL);
                 $tingkatx    = "";
                 if($action == "TAMBAH"){
-                    $tingkat      = validTeks(str_replace("_"," ",isset($_GET['tingkat']))?str_replace("_"," ",$_GET['tingkat']):NULL);
                     $indek        = "";
                 }else if($action == "UBAH"){
                     $_sql         = "SELECT pendidikan.tingkat,pendidikan.indek,pendidikan.gapok1,pendidikan.kenaikan,pendidikan.maksimal FROM pendidikan WHERE pendidikan.tingkat='$tingkat'";
                     $hasil        = bukaquery($_sql);
                     $baris        = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,5,"");
+                    }
                     $tingkat      = $baris[0];
                     $tingkatx     = $baris[0];
                     $indek        = $baris[1];
@@ -62,12 +69,12 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $tingkat        = validTeks(trim($_POST['tingkat']));
-                    $tingkatx       = validTeks(trim($_POST['tingkatx']));
-                    $indek          = validangka(trim($_POST['indek']));
-                    $gapok1         = validangka(trim($_POST['gapok1']));
-                    $kenaikan       = validangka(trim($_POST['kenaikan']));
-                    $maksimal       = validangka(trim($_POST['maksimal']));
+                    $tingkat        = validTeks(trim(isset($_POST['tingkat'])?$_POST['tingkat']:""));
+                    $tingkatx       = validTeks(trim(isset($_POST['tingkatx'])?$_POST['tingkatx']:""));
+                    $indek          = validangka(trim(isset($_POST['indek'])?$_POST['indek']:""));
+                    $gapok1         = validangka(trim(isset($_POST['gapok1'])?$_POST['gapok1']:""));
+                    $kenaikan       = validangka(trim(isset($_POST['kenaikan'])?$_POST['kenaikan']:""));
+                    $maksimal       = validangka(trim(isset($_POST['maksimal'])?$_POST['maksimal']:""));
                     if (isset($tingkat)&&isset($indek)&&isset($gapok1)&&isset($kenaikan)&&isset($maksimal)) {
                         switch($action) {
                             case "TAMBAH":

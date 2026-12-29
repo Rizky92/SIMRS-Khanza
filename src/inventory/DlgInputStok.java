@@ -2470,7 +2470,7 @@ public class DlgInputStok extends javax.swing.JDialog {
                                    rstampil.getString("nama_brng"),
                                    rstampil.getString("nama"),
                                    rstampil.getString("kode_sat"),
-                                   rstampil.getDouble("dasar"),0,0,0,0,0,"",""});
+                                   rstampil.getDouble("dasar"),0,0,0,0,0,"","",""});
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -2507,7 +2507,7 @@ public class DlgInputStok extends javax.swing.JDialog {
                                    rstampil.getString("nama_brng"),
                                    rstampil.getString("nama"),
                                    rstampil.getString("kode_sat"),
-                                   rstampil.getDouble("dasar"),0,0,0,0,0,"",""});
+                                   rstampil.getDouble("dasar"),0,0,0,0,0,"","",""});
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

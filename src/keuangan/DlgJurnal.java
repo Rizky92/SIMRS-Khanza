@@ -658,18 +658,18 @@ public class DlgJurnal extends javax.swing.JDialog {
             rekening=new DlgRekeningTahun(null,false);
             rekening.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
             rekening.addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(akses.getform().equals("DlgJurnal")){
-                    if(rekening.getTabel().getSelectedRow()!= -1){
-                        kdrek.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),1).toString());
-                        nmrek.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),2).toString());
-                        tipe.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),3).toString());
-                        balance.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),4).toString());
-                        saldoawal.setText(Valid.SetAngka(((Number) rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),5)).doubleValue()));
-                        kdrek.requestFocus();
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(akses.getform().equals("DlgJurnal")){
+                        if(rekening.getTabel().getSelectedRow()!= -1){
+                            kdrek.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),1).toString());
+                            nmrek.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),2).toString());
+                            tipe.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),3).toString());
+                            balance.setText(rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),4).toString());
+                            saldoawal.setText(Valid.SetAngka(Double.parseDouble(Valid.SetAngka(((Number) rekening.getTabel().getValueAt(rekening.getTabel().getSelectedRow(),5)).doubleValue()))));
+                            kdrek.requestFocus();
+                        }
                     }
-                }
                     rekening=null;
             }
         });
@@ -715,7 +715,7 @@ public class DlgJurnal extends javax.swing.JDialog {
         }else if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
             kdrek.requestFocus();
-        }else if(ttldebet!=ttlkredit){
+        }else if(Math.round(ttldebet*100)!=Math.round(ttlkredit*100)){
             JOptionPane.showMessageDialog(null,"Maaf, Antara total debet dan total kredit harus balance...!!!!");
             kdrek.requestFocus();
         }else{

@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
     function title(){
@@ -41,7 +41,7 @@
     }
 
     function formProtek() {
-            $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+            $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
             if (!cekUser()) {
                 $form = array ('HomeAdmin','KlaimBaruOtomatis','KlaimBaruManual','KlaimBaruManual2','DetailKirim', 'DetailKirimSmc');
                     foreach ($form as $page) {

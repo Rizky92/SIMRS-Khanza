@@ -132,8 +132,8 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
-        NoSurat.setDocument(new batasInput((byte)25).getKata(NoSurat));
-        TNoRw.setDocument(new batasInput((byte)25).getKata(TNoRw));
+        NoSurat.setDocument(new batasInput((byte)17).getKata(NoSurat));
+        TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
 
         ChkInput.setSelected(false);
@@ -1252,8 +1252,8 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1763,7 +1763,6 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
                     TanggalJamPeriksa.setText(rs.getString("tgl_registrasi")+" "+rs.getString("jam_reg"));
                     KodeDokter.setText(rs.getString("kd_dokter"));
                     NamaDokter.setText(rs.getString("nm_dokter"));
-                    Poli.setText(rs.getString("nm_poli"));
                 }
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
@@ -1791,7 +1790,6 @@ public final class SuratKeteranganBerobat extends javax.swing.JDialog {
         KodeDokter.setText(kddokter);
         NamaDokter.setText(nmdokter);
         TanggalJamPeriksa.setText(tanggal);
-        Poli.setText(poli);
         ChkInput.setSelected(true);
         isForm();
         runBackground(() ->tampil());

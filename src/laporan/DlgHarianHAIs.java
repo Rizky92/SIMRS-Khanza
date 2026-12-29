@@ -61,7 +61,6 @@ public class DlgHarianHAIs extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
     }
 
     /** This method is called from within the constructor to

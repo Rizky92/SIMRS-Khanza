@@ -849,12 +849,12 @@ public class IPSRSRingkasanPemesananBarangNonMedis extends javax.swing.JDialog {
 
     private void kdptgKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdptgKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nama from pegawai where nip=?",nmptg,kdptg.getText());
+            Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",nmptg,kdptg.getText());
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nama from pegawai where nip=?",nmptg,kdptg.getText());
+            Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",nmptg,kdptg.getText());
             kdsup.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nama from pegawai where nip=?",nmptg,kdptg.getText());
+            Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",nmptg,kdptg.getText());
             kdbar.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPetugasActionPerformed(null);
@@ -996,7 +996,7 @@ public class IPSRSRingkasanPemesananBarangNonMedis extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                 append("</tr>");
                         }
@@ -1044,7 +1044,7 @@ public class IPSRSRingkasanPemesananBarangNonMedis extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                 append("</tr>");
                         }
@@ -1092,7 +1092,7 @@ public class IPSRSRingkasanPemesananBarangNonMedis extends javax.swing.JDialog {
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
                                     append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
                                 append("</tr>");
                         }
@@ -1120,7 +1120,7 @@ public class IPSRSRingkasanPemesananBarangNonMedis extends javax.swing.JDialog {
                             "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Jumlah\";\"Total\";\"Kode Sat\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\"\n");
                         }
                         f = new File("LaporanRingkasanPemesananBarangNonMedis.csv");
                         bw = new BufferedWriter(new FileWriter(f));

@@ -23,7 +23,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.security.crypto.codec.Base64;
 import org.springframework.web.client.RestTemplate;
 
-public class ApiMobileJKN {
+public class ApiMobileJKN {        
     private String Key,Consid;
     private String salt;
     private String generateHmacSHA256Signature;
@@ -35,8 +35,9 @@ public class ApiMobileJKN {
     private SecretKeySpec secretKey;
     private Scheme scheme;
     private HttpComponentsClientHttpRequestFactory factory;
+    private RestTemplate rest;
     private ApiBPJSAesKeySpec mykey;
-
+    
     public ApiMobileJKN(){
         try {
             Key = koneksiDB.SECRETKEYAPIMOBILEJKN();
@@ -46,7 +47,7 @@ public class ApiMobileJKN {
         }
     }
 
-    public String getHmac(String utc) {
+    public String getHmac(String utc) {               
         salt = Consid +"&"+utc;
 	generateHmacSHA256Signature = null;
 	try {
@@ -58,7 +59,7 @@ public class ApiMobileJKN {
 	}
 	return generateHmacSHA256Signature;
     }
-
+    
     public String generateHmacSHA256Signature(String data, String key)throws GeneralSecurityException {
         hmacData = null;
 	try {
@@ -72,12 +73,12 @@ public class ApiMobileJKN {
 	    throw new GeneralSecurityException(e);
 	}
     }
-
-    public long GetUTCdatetimeAsString(){
-        millis = System.currentTimeMillis();
+        
+    public long GetUTCdatetimeAsString(){    
+        millis = System.currentTimeMillis();   
         return millis/1000;
     }
-
+    
     public String Decrypt(String data,String utc)throws NoSuchPaddingException, NoSuchAlgorithmException, InvalidAlgorithmParameterException, InvalidKeyException, BadPaddingException, IllegalBlockSizeException {
         System.out.println(data);
         mykey = ApiBPJSEnc.generateKey(Consid+Key+utc);
@@ -85,22 +86,26 @@ public class ApiMobileJKN {
         data=ApiBPJSLZString.decompressFromEncodedURIComponent(data);
         return data;
     }
-
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
-        sslContext = SSLContext.getInstance("SSL");
-        TrustManager[] trustManagers= {
-            new X509TrustManager() {
-                public X509Certificate[] getAcceptedIssuers() {return null;}
-                public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-                public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-            }
-        };
-        sslContext.init(null,trustManagers , new SecureRandom());
-        sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
-        scheme=new Scheme("https",443,sslFactory);
-        factory=new HttpComponentsClientHttpRequestFactory();
-        factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+    
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
+            sslContext = SSLContext.getInstance("SSL");
+            TrustManager[] trustManagers= {
+                new X509TrustManager() {
+                    public X509Certificate[] getAcceptedIssuers() {return null;}
+                    public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                    public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                }
+            };
+            sslContext.init(null,trustManagers , new SecureRandom());
+            sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+            scheme=new Scheme("https",443,sslFactory);
+            factory=new HttpComponentsClientHttpRequestFactory();
+            factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
 
 }

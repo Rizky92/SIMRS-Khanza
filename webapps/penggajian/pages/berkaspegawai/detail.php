@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/berkaspegawai/berkas/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/berkaspegawai/berkas/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -9,7 +9,7 @@
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
             echo "";
-            $action       = isset($_GET['action'])?$_GET['action']:NULL;
+            $action       = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $nik          = validTeks(str_replace("_"," ",isset($_GET['nik']))?str_replace("_"," ",$_GET['nik']):NULL);
             $keyword      = validTeks(str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL);
             $kategori     = validTeks(str_replace("_"," ",isset($_GET['kategori']))?str_replace("_"," ",$_GET['kategori']):NULL);
@@ -55,20 +55,23 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $nik           = validTeks(trim($_POST['nik']));
-                $kategori      = validTeks(($_POST['kategori']));
-                $kode          = validTeks(trim($_POST['kode']));
-                $tgl_uploud    = validTeks(trim($_POST['ThnUploud'])."-".trim($_POST['BlnUploud'])."-".trim($_POST['TglUploud']));
-                $dokumen       = validTeks(str_replace(" ","_","pages/berkaspegawai/berkas/".$_FILES['dokumen']['name']));
+                $nik           = validTeks(trim(isset($_POST['nik'])?$_POST['nik']:""));
+                $kategori      = validTeks(isset($_POST['kategori'])?$_POST['kategori']:"");
+                $kode          = validTeks(trim(isset($_POST['kode'])?$_POST['kode']:""));
+                $tgl_uploud    = validTeks(trim(isset($_POST['ThnUploud'])?$_POST['ThnUploud']:"")."-".trim(isset($_POST['BlnUploud'])?$_POST['BlnUploud']:"")."-".trim(isset($_POST['TglUploud'])?$_POST['TglUploud']:""));
+                $dokumen       = "pages/berkaspegawai/berkas/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                 if ((!empty($nik))&&(!empty($kode))&&(!empty($dokumen))) {
                     switch($action) {
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if((mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg')){
+                                    if(((mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" berkas_pegawai "," '$nik','$tgl_uploud','$kode','$dokumen' "," Berkas Pegawai ")){
-                                                move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                    Hapus2(" berkas_pegawai ","berkas='$dokumen'");
+                                                    echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                }
                                             }
                                             echo"<meta http-equiv='refresh' content='1;URL=?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori)."'>";
                                         } catch(mysqli_sql_exception $e) {
@@ -129,7 +132,7 @@
                     echo "<tr class='isi'>
                             <td valign='top'>
                                 <center>
-                                <a href='?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&kategori=".str_replace(" ","_",$kategori)."&berkas=".$baris["berkas"]."'>[hapus]</a>
+                                <a href='?act=DetailBerkasPegawai&action=HAPUS&nik=".str_replace(" ","_",$baris["nik"])."&kode=".str_replace(" ","_",$baris["kode_berkas"])."&kategori=".str_replace(" ","_",$kategori)."'>[hapus]</a>
                                </center>
                             </td>
                             <td valign='top'>".$i."</td>
@@ -157,8 +160,12 @@
         }
         if ($action=="HAPUS") {
             try {
-                unlink($_GET['berkas']);
-                Hapus(" berkas_pegawai "," nik ='".validTeks($_GET['nik'])."' and kode_berkas ='".validTeks($_GET['kode'])."' ","?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
+                $kondisihapus = "nik ='$nik' and kode_berkas ='".validTeks(str_replace("_"," ",(isset($_GET['kode'])?$_GET['kode']:"")))."'";
+                $filehapus    = getOne("select berkas_pegawai.berkas from berkas_pegawai where $kondisihapus");
+                Hapus(" berkas_pegawai ",$kondisihapus,"?act=DetailBerkasPegawai&action=TAMBAH&nik=".str_replace(" ","_",$nik)."&kategori=".str_replace(" ","_",$kategori));
+                if((!empty($filehapus))&&is_file($filehapus)){
+                    unlink($filehapus);
+                }
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

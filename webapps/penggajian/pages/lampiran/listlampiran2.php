@@ -1,3 +1,15 @@
+<?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
+?>
 <link href="../../css/default.css" rel="stylesheet" type="text/css" />
 <?php
    include '../../../conf/conf.php';
@@ -16,7 +28,6 @@
    }
 
    $bulanindex = empty($baristahun[1])?date("m"):$baristahun[1];
-   $action      =isset($_GET['action'])?$_GET['action']:NULL;
 
    $_sqllibur = "select `tanggal`, `ktg` from set_hari_libur  where tanggal like '%".$tahun."-".$bulan."%' ORDER BY tanggal";
    $hasillibur=bukaquery($_sqllibur);
@@ -29,7 +40,6 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=CARI>";
@@ -51,7 +61,37 @@
                 DATE_FORMAT(mulai_kerja, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kerja, '%Y%m')),12), ' Bulan ') as lama,
                 pendidikan.indek as index_pendidikan,(To_days('$tahun-$bulan-$hari')-to_days(mulai_kerja))/365 as masker,stts_kerja.indek as index_status,
                 pegawai.indek as index_struktural,pegawai.pengurang,pegawai.mulai_kontrak,CONCAT(FLOOR(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'),DATE_FORMAT(mulai_kontrak, '%Y%m'))/12), ' Tahun ',MOD(PERIOD_DIFF(DATE_FORMAT('$tahun-$bulan-$hari', '%Y%m'), DATE_FORMAT(mulai_kontrak, '%Y%m')),12), ' Bulan ') as lamakontrak,
-                (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes
+                (To_days('$tahun-$bulan-$hari')-to_days(mulai_kontrak))/365 as maskon, pegawai.cuti_diambil,pegawai.dankes,
+                (select (pembagian_akte.persen/100)*set_akte.bagian_kry from pembagian_akte,set_akte where pembagian_akte.id=pegawai.id and set_akte.tahun='".$tahun."' and set_akte.bulan='".$bulanindex."') as rk_akte,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='A') as rk_alpa,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='C') as rk_cuti,
+                (select sum(pengajuan_cuti.jumlah) from pengajuan_cuti where pengajuan_cuti.tanggal_awal like '%".$tahun."-".$bulan."%' and pengajuan_cuti.status='Disetujui' and pengajuan_cuti.nik=pegawai.nik) as rk_cutiaju,
+                (select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where evaluasi_kinerja_pegawai.id=pegawai.id order by evaluasi_kinerja_pegawai.tahun desc,evaluasi_kinerja_pegawai.bulan desc limit 1) as rk_evaluasi,
+                (select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id=pegawai.id and rekap_presensi.jam_datang like '%".$tahun."-".$bulan."%') as rk_hadir,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='I') as rk_izin,
+                (select sum(jasa_lain.bsr_jasa) from jasa_lain where jasa_lain.id=pegawai.id and jasa_lain.thn='".$tahun."' and jasa_lain.bln='".$bulanindex."') as rk_jasalain,
+                (select sum(jgmlm.jml) from jgmlm where jgmlm.id=pegawai.id and jgmlm.tgl like '%".$tahun."-".$bulan."%') as rk_jgmlm,
+                (select sum(tindakan.jm) from tindakan where tindakan.id=pegawai.id and tindakan.tgl like '%".$tahun."-".$bulan."%') as rk_jm,
+                (select kasift.id from kasift where kasift.id=pegawai.id) as rk_ksid,
+                (select kasift.jmlks from kasift where kasift.id=pegawai.id) as rk_ksjml,
+                (select kasift.bsr from kasift where kasift.id=pegawai.id) as rk_ksbsr,
+                (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HB') as rk_lemburhb,
+                (select sum(presensi.lembur) from presensi where presensi.id=pegawai.id and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HR') as rk_lemburhr,
+                (select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where pencapaian_kinerja_pegawai.id=pegawai.id order by pencapaian_kinerja_pegawai.tahun desc,pencapaian_kinerja_pegawai.bulan desc limit 1) as rk_pencapaian,
+                (select potongan.jamsostek from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptjamsostek,
+                (select potongan.dansos from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptdansos,
+                (select potongan.simwajib from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptsimwajib,
+                (select potongan.angkop from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangkop,
+                (select potongan.angla from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptangla,
+                (select potongan.telpri from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_pttelpri,
+                (select potongan.pajak from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpajak,
+                (select potongan.pribadi from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptpribadi,
+                (select potongan.lain from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptlain,
+                (select potongan.bpjs from potongan where potongan.id=pegawai.id and potongan.tahun='".$tahun."' and potongan.bulan='".$bulanindex."') as rk_ptbpjs,
+                (select (pembagian_resume.persen/100)*set_resume.pendapatan_resume from pembagian_resume,set_resume where pembagian_resume.id=pegawai.id and set_resume.tahun='".$tahun."' and set_resume.bulan='".$bulanindex."') as rk_resume,
+                (select sum(ketidakhadiran.jml) from ketidakhadiran where ketidakhadiran.id=pegawai.id and ketidakhadiran.tgl like '%".$tahun."-".$bulan."%' and ketidakhadiran.jns='S') as rk_sakit,
+                (select sum(tambahjaga.jml) from tambahjaga where tambahjaga.id=pegawai.id and tambahjaga.tgl like '%".$tahun."-".$bulan."%') as rk_tambahjaga,
+                (select (pembagian_tuslah.persen/100)*set_tuslah.pendapatan_tuslah from pembagian_tuslah,set_tuslah where pembagian_tuslah.id=pegawai.id and set_tuslah.tahun='".$tahun."' and set_tuslah.bulan='".$bulanindex."') as rk_tuslah
                 from pegawai inner join pendidikan inner join stts_kerja inner join kelompok_jabatan inner join resiko_kerja inner join emergency_index
                 inner join jnj_jabatan inner join departemen on pegawai.departemen=departemen.dep_id and pegawai.pendidikan=pendidikan.tingkat and pegawai.stts_kerja=stts_kerja.stts and pegawai.jnj_jabatan=jnj_jabatan.kode
                 and pegawai.kode_kelompok=kelompok_jabatan.kode_kelompok and pegawai.kode_resiko=resiko_kerja.kode_resiko and pegawai.kode_emergency=emergency_index.kode_emergency
@@ -60,12 +100,12 @@
                 or pegawai.stts_aktif='AKTIF' and jnj_jabatan.nama like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and departemen.nama like '%".$keyword."%' order by pegawai.id ASC ";
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
-	$hasilcari=bukaquery($_sql);
+	$hasilcari=$hasil;
 
 		//untuk mencari nilai referensinya
                 if ($action!="CARI") {
                     hapusinput("delete from  indekref");
-                }
+                    $nilaiindekref = array();
 		while($baris = mysqli_fetch_array($hasilcari)) {
 			$masa_kerja=0;
                         if(validangka($baris["masker"])<1){
@@ -86,123 +126,53 @@
                             $masa_kerja=14;
                         }
 
-                          $indexevaluasi= getOne("select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai
-                                        on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where
-                                        evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun,
-                                        evaluasi_kinerja_pegawai.bulan desc limit 1");
-                          if(empty($indexevaluasi)){
-                            $indexevaluasi=0;
-                          }
+                              $indexevaluasi= $baris["rk_evaluasi"];
+                              if(empty($indexevaluasi)){
+                                $indexevaluasi=0;
+                              }
 
-                          $indexpencapaian= getOne("select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai
-                                                on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where
-                                                pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun,
-                                                pencapaian_kinerja_pegawai.bulan desc limit 1");
-                          if(empty($indexpencapaian)){
-                            $indexpencapaian=0;
-                          }
+                              $indexpencapaian= $baris["rk_pencapaian"];
+                              if(empty($indexpencapaian)){
+                                $indexpencapaian=0;
+                              }
 
-                          $total=0;
-                          if($baris["pengurang"]==0){
-                            $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
-                                    $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
-                                    $indexevaluasi+$indexpencapaian);
-                          }else if($baris["pengurang"]>0){
-                            $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
-                                    $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
-                                    $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
-                          }
+                              $total=0;
+                              if($baris["pengurang"]==0){
+                                $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
+                                        $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
+                                        $indexevaluasi+$indexpencapaian);
+                              }else if($baris["pengurang"]>0){
+                                $total=($baris["index_pendidikan"]+$masa_kerja+$baris["index_status"]+$baris["index_struktural"]+
+                                        $baris["indekjabatan"]+$baris["indekkelompok"]+$baris["indekresiko"]+$baris["indekemergency"]+
+                                        $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
+                              }
 
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-			 $hasil2        = bukaquery($_sql2);
-			 $baris2        = mysqli_fetch_row($hasil2);
-			 $jmlmsk        = isset($baris2[0])?$baris2[0]:0;
-			 if(isset($baris["wajibmasuk"])==-1){
-                $jmlmsk=0;
-            }else if(isset($baris["wajibmasuk"])==-2){
-                $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-4;
-            }else if($baris["wajibmasuk"]==-3){
-                $jmlmsk=(isset($baris2[1])?$baris2[1]:0)-2-$jumlahlibur;
-            }else if($baris["wajibmasuk"]==-4){
-                $jmlmsk=(isset($baris2[2])?$baris2[2]:0);
-            }else if($baris["wajibmasuk"]==-5){
-                $jmlmsk=getOne("select (if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+"
-                               ."if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+"
-                               ."if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+"
-                               ."if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+"
-                               ."if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+"
-                               ."if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+"
-                               ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
-            }else if($baris["wajibmasuk"]!=0){
-                $jmlmsk=$baris["wajibmasuk"];
-            }else if(!($baris["wajibmasuk"]==0)){
-                $jmlmsk=isset($baris2[0])?$baris2[0]:0;
-            }
-
-                            $_sql3    = "SELECT sum(jml)
-                            from jgmlm  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' group by id";
-                            $hasil3   = bukaquery($_sql3);
-                            $baris3   = mysqli_fetch_row($hasil3);
-                            $jgmlm=isset($baris3[0])?$baris3[0]:0;
-                            $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
-
-                            $_sql4    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='A' group by id";
-                            $hasil4   = bukaquery($_sql4);
-                            $baris4   = mysqli_fetch_row($hasil4);
-                            $ttla     = isset($baris4[0])?$baris4[0]:0;
-
-                            $_sql5    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='S' group by id";
-                            $hasil5   = bukaquery($_sql5);
-                            $baris5   = mysqli_fetch_row($hasil5);
-                            $ttls     = isset($baris5[0])?$baris5[0]:0;
-
-                            $_sql6    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='C' group by id";
-                            $hasil6   = bukaquery($_sql6);
-                            $baris6   = mysqli_fetch_row($hasil6);
-                            $ttlc     = (isset($baris6[0])?$baris6[0]:0)+getOne("select sum(jumlah) from pengajuan_cuti where tanggal_awal like '%".$tahun."-".$bulan."%' and status='Disetujui' and nik='".$baris["nik"]."'");
-
-                            $_sql7    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='I' group by id";
-                            $hasil7   = bukaquery($_sql7);
-                            $baris7   = mysqli_fetch_row($hasil7);
-                            $ttli     = isset($baris7[0])?$baris7[0]:0;
-
-                            $_sql8    = "SELECT sum(jml)
-                            from tambahjaga  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' group by id";
-                            $hasil8   = bukaquery($_sql8);
-                            $baris8   = mysqli_fetch_row($hasil8);
+                                $baris8 = array($baris["rk_tambahjaga"]);
                             $ttltmb   = isset($baris8[0])?$baris8[0]:0;
 
-                            $ttln=getOne("select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id='$baris[0]' and rekap_presensi.jam_datang like '%$tahun-$bulan%'")+$ttltmb;
-                            if ($action!="CARI") {
-                                bukainput("insert into indekref values('".$baris["indexins"]."','$ttln','$total')");
+                                $ttln=$baris["rk_hadir"]+$ttltmb;
+                                $nilaiindekref[] = "('".$baris["indexins"]."','$ttln','$total')";
                             }
+                    if(count($nilaiindekref)>0){
+                        bukainput("insert into indekref values ".implode(",",$nilaiindekref));
 		}
 
 		//insert data ke total index
 		$hasilindex=bukaquery("select kdindex,n,ttl from indekref");
 		//untuk mencari nilai referensinya
-                if ($action!="CARI") {
                     hapusinput("delete from  indextotal");
-                }
+                    $nilaiindextotal = array();
 		while($barisindex = mysqli_fetch_array($hasilindex)) {
 		    $_sql22  ="SELECT ($barisindex[1]/sum(n))*100 from indekref where kdindex='$barisindex[0]'";
-		    $hasil22 =bukaquery($_sql22);
-		    $baris22 = mysqli_fetch_array($hasil22);
-		    $indexjaga=round($baris22[0],2);
+    		    $baris22 = getBarisCache($_sql22);
+    		    $indexjaga=round((float)$baris22[0],2);
+
 
 		    $ttlindex=$barisindex[2]+$indexjaga;
-                    if ($action!="CARI") {
-                        bukainput("insert into indextotal  values('$barisindex[0]','$ttlindex')");
+                        $nilaiindextotal[] = "('$barisindex[0]','$ttlindex')";
+    		    }
+                    if(count($nilaiindextotal)>0){
+                        bukainput("insert into indextotal values ".implode(",",$nilaiindextotal));
                     }
 		    }
 
@@ -252,11 +222,68 @@
                          <td width='920px'><div align='center'>Potongan Gaji</div></td>
                          <td width='100px'><div align='center'><font size='2' face='Tahoma' color='green'><strong>Total Gaji Diterima</div></td>
                     </tr>";
+                    mysqli_data_seek($hasil,0);
+                    $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
+                    $hasil2        = bukaquery($_sql2);
+                    $baris2        = mysqli_fetch_row($hasil2);
+                    $_sql17  ="SELECT tnj from set_jgmlm ";
+                    $hasil17 =bukaquery($_sql17);
+                    $baris17 = mysqli_fetch_array($hasil17);
+                    $_sql19  ="SELECT tnj from set_hadir ";
+                    $hasil19 =bukaquery($_sql19);
+                    $baris19 = mysqli_fetch_array($hasil19);
+                    $_sql20  ="SELECT tnj from set_lemburhb";
+                    $hasil20 =bukaquery($_sql20);
+                    $baris20 = mysqli_fetch_array($hasil20);
+                    $_sql21  ="SELECT tnj from set_lemburhr";
+                    $hasil21 =bukaquery($_sql21);
+                    $baris21 = mysqli_fetch_array($hasil21);
+                    $_sqlpassum ="select sum(jumpasien.jml) from jumpasien where thn='".$tahun."' and bln='".$bulanindex."'";
+                    $hasilpassum =bukaquery($_sqlpassum);
+                    $barispassum = mysqli_fetch_array($hasilpassum);
+                    $indexpassum=$barispassum[0];
+                    $datajumpasien  = array();
+                    if(!empty($indexpassum)){
+                        $hasilprefetch = bukaquery("select jumpasien.id,(jumpasien.jml/$indexpassum)*100 from jumpasien where jumpasien.thn='".$tahun."' and jumpasien.bln='".$bulanindex."'");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datajumpasien[$barisprefetch[0]] = $barisprefetch[1];
+                        }
+                    }
+                    $datawarung     = array();
+                    $bagianwarung   = getOne("select set_warung.bagian_kry from set_warung where set_warung.tahun='".$tahun."' and set_warung.bulan='".$bulanindex."'");
+                    if($bagianwarung!==null){
+                        $hasilprefetch = bukaquery("select pembagian_warung.id from pembagian_warung");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $datawarung[$barisprefetch[0]] = true;
+                        }
+                    }
+                    $dataindexins   = array();
+                    $totalinsentif  = getOne("select set_insentif.total_insentif from set_insentif where set_insentif.tahun='".$tahun."' and set_insentif.bulan='".$bulanindex."'");
+                    if($totalinsentif!==null){
+                        $hasilprefetch = bukaquery("select indexins.dep_id,indexins.persen from indexins");
+                        while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                            $dataindexins[$barisprefetch[0]] = $barisprefetch[1];
+                        }
+                    }
+                    $datajadwal     = array();
+                    $hasilprefetch  = bukaquery("select jadwal_pegawai.id,(if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+if(h26='',0,1)+if(h27='',0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+if(h31='',0,1)) from jadwal_pegawai where jadwal_pegawai.tahun='$tahun' and jadwal_pegawai.bulan='$bulan'");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datajadwal[$barisprefetch[0]] = $barisprefetch[1];
+                    }
+                    $datatnjharian  = array();
+                    $hasilprefetch  = bukaquery("select master_tunjangan_harian.nama,master_tunjangan_harian.tnj,master_tunjangan_harian.id,(select master_tunjangan_bulanan.tnj from master_tunjangan_bulanan inner join harian_kurangi_bulanan inner join pnm_tnj_bulanan on master_tunjangan_bulanan.id=harian_kurangi_bulanan.bulanan and pnm_tnj_bulanan.id_tnj=harian_kurangi_bulanan.bulanan where harian_kurangi_bulanan.harian=master_tunjangan_harian.id and pnm_tnj_bulanan.id=pnm_tnj_harian.id limit 1) as pengurang,pnm_tnj_harian.id as idpegawai from pnm_tnj_harian inner join master_tunjangan_harian on pnm_tnj_harian.id_tnj=master_tunjangan_harian.id order by pnm_tnj_harian.id,pnm_tnj_harian.id_tnj");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatnjharian[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
+                    $datatnjbulanan = array();
+                    $hasilprefetch  = bukaquery("select master_tunjangan_bulanan.nama,master_tunjangan_bulanan.tnj,pnm_tnj_bulanan.id as idpegawai from pnm_tnj_bulanan inner join master_tunjangan_bulanan on pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id order by pnm_tnj_bulanan.id,pnm_tnj_bulanan.id_tnj");
+                    while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
+                        $datatnjbulanan[$barisprefetch["idpegawai"]][] = $barisprefetch;
+                    }
                     while($baris = mysqli_fetch_array($hasil)) {
                          $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                           from pendidikan  where tingkat='".$baris["pendidikan"]."' ";
-                          $hasilgp    = bukaquery($_sqlgp);
-                          $barisgp    = mysqli_fetch_array($hasilgp);
+                          $barisgp = getBarisCache($_sqlgp);
                           $gapokgp    = 0;
                           @$gapok1    = $barisgp["gapok1"];
                           @$kenaikan  = $barisgp["kenaikan"];
@@ -287,18 +314,12 @@
                                 $masa_kerja=14;
                             }
 
-                          $indexevaluasi= getOne("select evaluasi_kinerja.indek from evaluasi_kinerja inner join evaluasi_kinerja_pegawai
-                                        on evaluasi_kinerja_pegawai.kode_evaluasi=evaluasi_kinerja.kode_evaluasi where
-                                        evaluasi_kinerja_pegawai.id='$baris[0]' order by evaluasi_kinerja_pegawai.tahun,
-                                        evaluasi_kinerja_pegawai.bulan desc limit 1");
+                          $indexevaluasi= $baris["rk_evaluasi"];
                           if(empty($indexevaluasi)){
                             $indexevaluasi=0;
                           }
 
-                          $indexpencapaian= getOne("select pencapaian_kinerja.indek from pencapaian_kinerja inner join pencapaian_kinerja_pegawai
-                                                on pencapaian_kinerja_pegawai.kode_pencapaian=pencapaian_kinerja.kode_pencapaian where
-                                                pencapaian_kinerja_pegawai.id='$baris[0]' order by pencapaian_kinerja_pegawai.tahun,
-                                                pencapaian_kinerja_pegawai.bulan desc limit 1");
+                          $indexpencapaian= $baris["rk_pencapaian"];
                           if(empty($indexpencapaian)){
                             $indexpencapaian=0;
                           }
@@ -315,9 +336,7 @@
                           }
                           $ttltotal=$ttltotal+$total;
 
-                         $_sql2         = "SELECT normal-$jumlahlibur,jmlhr,normal FROM set_tahun";
-                        $hasil2        = bukaquery($_sql2);
-                        $baris2        = mysqli_fetch_row($hasil2);
+                        $jmlmsk        = isset($baris2[0])?$baris2[0]:0;
                         if($baris["wajibmasuk"]==-1){
                             $jmlmsk=0;
                         }else if($baris["wajibmasuk"]==-2){
@@ -327,93 +346,48 @@
                         }else if($baris["wajibmasuk"]==-4){
                             $jmlmsk=isset($baris2[2])?$baris2[2]:0;
                         }else if($baris["wajibmasuk"]==-5){
-                            $jmlmsk=getOne("select (if(h1='',0,1)+if(h2='',0,1)+if(h3='',0,1)+if(h4='',0,1)+if(h5='',0,1)+"
-                                        ."if(h6='',0,1)+if(h7='',0,1)+if(h8='',0,1)+if(h9='',0,1)+if(h10='',0,1)+"
-                                        ."if(h11='',0,1)+if(h12='',0,1)+if(h13='',0,1)+if(h14='',0,1)+if(h15='',0,1)+"
-                                        ."if(h16='',0,1)+if(h17='',0,1)+if(h18='',0,1)+if(h19='',0,1)+if(h20='',0,1)+"
-                                        ."if(h21='',0,1)+if(h22='',0,1)+if(h23='',0,1)+if(h24='',0,1)+if(h25='',0,1)+"
-                                        ."if(h26='',0,1)+if(h27=''    ,0,1)+if(h28='',0,1)+if(h29='',0,1)+if(h30='',0,1)+"
-                                        ."if(h31='',0,1)) from jadwal_pegawai where id='$baris[0]' and tahun='$tahun' and bulan='$bulan'");
+                            $jmlmsk=isset($datajadwal[$baris[0]])?$datajadwal[$baris[0]]:null;
                         }else if($baris["wajibmasuk"]!=0){
                             $jmlmsk=$baris["wajibmasuk"];
-                        }else if(!($baris["wajibmasuk"]==0)){
-                            $jmlmsk=isset($baris2[0])?$baris2[0]:0;
                         }
 
-                            $_sql3    = "SELECT sum(jml)
-                            from jgmlm  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' group by id";
-                            $hasil3   = bukaquery($_sql3);
-                            $baris3   = mysqli_fetch_row($hasil3);
+
+                            $baris3 = array($baris["rk_jgmlm"]);
                             $jgmlm    = isset($baris3[0])?$baris3[0]:0;
                             $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
 
-                            $_sql4    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='A' group by id";
-                            $hasil4   = bukaquery($_sql4);
-                            $baris4   = mysqli_fetch_row($hasil4);
+                            $baris4 = array($baris["rk_alpa"]);
                             $ttla     = isset($baris4[0])?$baris4[0]:0;
 
-                            $_sql5    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='S' group by id";
-                            $hasil5   = bukaquery($_sql5);
-                            $baris5   = mysqli_fetch_row($hasil5);
+                            $baris5 = array($baris["rk_sakit"]);
                             $ttls     = isset($baris5[0])?$baris5[0]:0;
 
-                            $_sql6    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='C' group by id";
-                            $hasil6   = bukaquery($_sql6);
-                            $baris6   = mysqli_fetch_row($hasil6);
-                            $ttlc     = (isset($baris6[0])?$baris6[0]:0)+getOne("select sum(jumlah) from pengajuan_cuti where tanggal_awal like '%".$tahun."-".$bulan."%' and status='Disetujui' and nik='".$baris["nik"]."'");
+                            $baris6 = array($baris["rk_cuti"]);
+                            $ttlc     = (isset($baris6[0])?$baris6[0]:0)+$baris["rk_cutiaju"];
 
-                            $_sql7    = "SELECT sum(jml)
-                            from ketidakhadiran  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' and jns='I' group by id";
-                            $hasil7   = bukaquery($_sql7);
-                            $baris7   = mysqli_fetch_row($hasil7);
+                            $baris7 = array($baris["rk_izin"]);
                             $ttli     = isset($baris7[0])?$baris7[0]:0;
 
-                            $_sql8    = "SELECT sum(jml)
-                            from tambahjaga  where id='$baris[0]'
-                            and tgl like '%".$tahun."-".$bulan."%' group by id";
-                            $hasil8   = bukaquery($_sql8);
-                            $baris8   = mysqli_fetch_row($hasil8);
+                            $baris8 = array($baris["rk_tambahjaga"]);
                             $ttltmb   = isset($baris8[0])?$baris8[0]:0;
 
-                            $ttln=  getOne("select count(rekap_presensi.id) from rekap_presensi where rekap_presensi.id='$baris[0]' and rekap_presensi.jam_datang like '%$tahun-$bulan%'")+$ttltmb;
+                            $ttln=  $baris["rk_hadir"]+$ttltmb;
                             $tmbh=$ttltmb;
 
-			    $_sql9    = "SELECT id,jmlks,bsr from kasift  where id='$baris[0]'";
-                            $hasil9   = bukaquery($_sql9);
-                            $baris9   = mysqli_fetch_row($hasil9);
+			    $baris9 = isset($baris["rk_ksid"])?array($baris["rk_ksid"],$baris["rk_ksjml"],$baris["rk_ksbsr"]):null;
                             $ks   = isset($baris9[1])?$baris9[1]:0;
                                 $bsrkasift=isset($baris9[2])?$baris9[2]:0;
-                                if(isset($baris9[1])!=0){
+                                if(isset($baris9[1])){
                                     $ks=$baris9[1];
-                                }else if(isset($baris9[1])==0){
+                                }else{
                                     $ks=$ttln;
                                 }
                                 $ttlkasift=$ks*$bsrkasift;
 
-			    $_sql10="select sum(presensi.lembur)
-                                from presensi
-                                where presensi.id='$baris[0]' and presensi.tgl like '%".$tahun."-".$bulan."%'
-                                and presensi.jns='HB'
-                                group by presensi.id";
-			    $hasil10=bukaquery($_sql10);
-			    $baris10 = mysqli_fetch_array($hasil10);
+			    $baris10 = array($baris["rk_lemburhb"]);
                 $hb   = isset($baris10[0])?$baris10[0]:0;
 
-			    $_sql11="select sum(presensi.lembur)
-                                from presensi
-                                where presensi.id='$baris[0]' and presensi.tgl like '%".$tahun."-".$bulan."%'
-                                and presensi.jns='HR'
-                                group by presensi.id";
-			    $hasil11=bukaquery($_sql11);
-			    $baris11 = mysqli_fetch_array($hasil11);
+			    $baris11 = array($baris["rk_lemburhr"]);
                 $hr   = isset($baris11[0])?$baris11[0]:0;
 
 			    $gapok=0;
@@ -432,15 +406,11 @@
 			    }
                             $ttltnjjbtn=$ttltnjjbtn+$tnjjbtn;
 
-                            $_sql17  ="SELECT tnj from set_jgmlm ";
-			    $hasil17 =bukaquery($_sql17);
-			    $baris17 = mysqli_fetch_array($hasil17);
 			    $tmbhjgmlm = $sisamlm*$baris17[0];
                             $ttltmbhjgmlm=$ttltmbhjgmlm+$tmbhjgmlm;
 
 			    $_sql18  ="SELECT tnj from set_jgtambah where pendidikan='".$baris["pendidikan"]."' ";
-			    $hasil18 =bukaquery($_sql18);
-			    $baris18 = mysqli_fetch_array($hasil18);
+			    $baris18 = getBarisCache($_sql18);
 			    $tmbahanjg =0;
                 $alpha=(isset($baris18[0])?$baris18[0]:0)*$ttla;
                                 if(($tmbh>0)){
@@ -449,9 +419,6 @@
 
                             $ttltmbahanjg=$ttltmbahanjg+$tmbahanjg;
 
-			    $_sql19  ="SELECT tnj from set_hadir ";
-			    $hasil19 =bukaquery($_sql19);
-			    $baris19 = mysqli_fetch_array($hasil19);
 			    $tnjhadir =0;
 			    if(($ttln>=$jmlmsk)&&($jmlmsk!=0)){
                     $tnjhadir=(isset($baris19[0])?$baris19[0]:0);
@@ -464,22 +431,16 @@
                                 $ptg_krghadir=25000;
                             }
 
-                            $_sql20  ="SELECT tnj from set_lemburhb";
-			    $hasil20 =bukaquery($_sql20);
-			    $baris20 = mysqli_fetch_array($hasil20);
 			    $lemburhb=$hb*(isset($baris20[0])?$baris20[0]:0);
                                 $ttllemburhb=$ttllemburhb+$lemburhb;
 
-                            $_sql21  ="SELECT tnj from set_lemburhr";
-			    $hasil21 =bukaquery($_sql21);
-			    $baris21 = mysqli_fetch_array($hasil21);
 			    $lemburhr=$hr*(isset($baris21[0])?$baris21[0]:0);
                                 $ttllemburhr=$ttllemburhr+$lemburhr;
 
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
 
-			    $hasil22 =bukaquery($_sql22);
-			    $baris22 = mysqli_fetch_array($hasil22);
+
+			    $baris22 = getBarisCache($_sql22);
 			    $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
 
                             /*if($baris[0]=="1"){
@@ -488,71 +449,40 @@
 
                             $ttlindexjaga=$ttlindexjaga+$indexjaga;
 
-                            $_sqlpassum  ="select sum(jumpasien.jml) from jumpasien
-                                 where thn='".$tahun."' and bln='".$bulanindex."'";
-                            $hasilpassum =bukaquery($_sqlpassum);
-                            $barispassum = mysqli_fetch_array($hasilpassum);
-                            $indexpassum=$barispassum[0];
                             $indexpas=0;
 
-                            if(!empty ($indexpassum)){
-                                $_sqlpas  ="select (jumpasien.jml/$indexpassum)*100
-                                from jumpasien  where id='$baris[0]'
-			        and thn='".$tahun."' and bln='".$bulanindex."'";
-                                $hasilpas =bukaquery($_sqlpas);
-                                $barispas = mysqli_fetch_array($hasilpas);
-                                $indexpas=$barispas[0];
+                            if(isset($datajumpasien[$baris[0]])){
+                                $indexpas = $datajumpasien[$baris[0]];
                             }
 
 			    $ttlindex=$total+$indexjaga+$indexpas;
 
-                            $_sql24="select sum(tindakan.jm)
-                                from tindakan
-                                where tindakan.id='$baris[0]' and tindakan.tgl like '%".$tahun."-".$bulan."%'
-                                group by tindakan.id";
-			    $hasil24=bukaquery($_sql24);
-			    $baris24 = mysqli_fetch_array($hasil24);
+                            $baris24 = array($baris["rk_jm"]);
 			    $jm   = (isset($baris24[0])?$baris24[0]:0);
 
                             $ttljm=$ttljm+$jm;
 
-                            $_sql26="select sum(jasa_lain.bsr_jasa)
-                                from jasa_lain  where id='$baris[0]'
-			        and thn='".$tahun."' and bln='".$bulanindex."'
-                                group by jasa_lain.id";
-			    $hasil26=bukaquery($_sql26);
-			    $baris26 = mysqli_fetch_array($hasil26);
+                            $baris26 = array($baris["rk_jasalain"]);
 
-                            $_sql27="select (pembagian_akte.persen/100)*set_akte.bagian_kry
-                                from pembagian_akte,set_akte  where pembagian_akte.id='$baris[0]'
-			        and set_akte.tahun='".$tahun."' and set_akte.bulan='".$bulanindex."'";
-			    $hasil27=bukaquery($_sql27);
-			    $baris27 = mysqli_fetch_array($hasil27);
+                            $baris27 = array($baris["rk_akte"]);
 
-                            $_sql28="select (pembagian_resume.persen/100)*set_resume.pendapatan_resume
-                                from pembagian_resume,set_resume  where pembagian_resume.id='$baris[0]'
-			        and set_resume.tahun='".$tahun."' and set_resume.bulan='".$bulanindex."'";
-			    $hasil28=bukaquery($_sql28);
-			    $baris28 = mysqli_fetch_array($hasil28);
+                            $baris28 = array($baris["rk_resume"]);
 
-                            $_sql29="select (pembagian_tuslah.persen/100)*set_tuslah.pendapatan_tuslah
-                                from pembagian_tuslah,set_tuslah  where pembagian_tuslah.id='$baris[0]'
-			        and set_tuslah.tahun='".$tahun."' and set_tuslah.bulan='".$bulanindex."'";
-			    $hasil29=bukaquery($_sql29);
-			    $baris29 = mysqli_fetch_array($hasil29);
+                            $baris29 = array($baris["rk_tuslah"]);
 
-                            $_sql31="SELECT ($ttlindex/sum(indextotal.ttl))*set_warung.bagian_kry
-                                from indextotal,set_warung,pembagian_warung where pembagian_warung.id='$baris[0]'
-                                and set_warung.tahun='$tahun' and set_warung.bulan='$bulanindex'
-                                and indextotal.kdindex='".$baris["indexins"]."'";
-			    $hasil31=bukaquery($_sql31);
-			    $baris31 = mysqli_fetch_array($hasil31);
+                            $jlwarung = 0;
+                            if(isset($datawarung[$baris[0]])){
+                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                if(!empty($barissumindex[0])){
+                                    $jlwarung = ((float)(string)$ttlindex/$barissumindex[0])*$bagianwarung;
+                                }
+                            }
 
 			    $jl   = (isset($baris26[0])?$baris26[0]:0)+
                                         (isset($baris27[0])?$baris27[0]:0)+
                                         (isset($baris28[0])?$baris28[0]:0)+
                                         (isset($baris29[0])?$baris29[0]:0)+
-                                        (isset($baris31[0])?$baris31[0]:0);
+                                        $jlwarung;
 
                             $ttljasalain=$ttljasalain+$jl;
 
@@ -569,7 +499,7 @@
                                        <TR class='isi' valign='top'>
                                          <TD width='20px'>WJB</TD>
                                          <TD width='20px'>N</TD>
-                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&id=$baris[0]>+<a>/<a href=?act=InputTidakHadir&action=TAMBAH&id=$baris[0]>-</a></TD>
+                                         <TD width='20px'><a href=?act=InputTambahJaga&action=TAMBAH&id=$baris[0]>+</a>/<a href=?act=InputTidakHadir&action=TAMBAH&id=$baris[0]>-</a></TD>
                                          <TD width='20px'><a href=?act=InputJagaMalam&action=TAMBAH&id=$baris[0]>MLM</a></TD>
                                          <TD width='20px'>+/-</TD>
                                          <TD width='20px'>KS</TD>
@@ -622,22 +552,10 @@
                                             <table cellpadding='0' cellspacing='0' valign='top' width='100%'>";
                                             echo "<tr class='isi3' valign='top'><td width='150px'>Tunjangan KaSift</td><td>: ".formatDuit($ttlkasift)."</td></tr>";
 
-                                            $_sql16="select master_tunjangan_harian.nama,
-						    master_tunjangan_harian.tnj,master_tunjangan_harian.id
-						    from pnm_tnj_harian,master_tunjangan_harian
-						    where pnm_tnj_harian.id_tnj=master_tunjangan_harian.id
-						    and pnm_tnj_harian.id='$baris[0]'";
-                                            $hasil16=bukaquery($_sql16);
                                             $tnjtnj=0;
-                                            while($baris16 = mysqli_fetch_array($hasil16)) {
+                                            foreach((isset($datatnjharian[$baris[0]])?$datatnjharian[$baris[0]]:array()) as $baris16) {
                                                 $tunjanganpengurang=0;
-						$_sqltnjpengurang="select master_tunjangan_bulanan.tnj
-                                                    from master_tunjangan_bulanan inner join harian_kurangi_bulanan
-                                                    inner join pnm_tnj_bulanan on master_tunjangan_bulanan.id=harian_kurangi_bulanan.bulanan
-						    and pnm_tnj_bulanan.id_tnj=harian_kurangi_bulanan.bulanan where
-						    harian_kurangi_bulanan.harian='".$baris16["id"]."' and pnm_tnj_bulanan.id='".$baris[0]."' ";
-						$hasilpengurang=bukaquery($_sqltnjpengurang);
-						$barispengurang=mysqli_fetch_array($hasilpengurang);
+						$barispengurang=array("tnj"=>$baris16["pengurang"]);
 						$tunjanganpengurang=isset($barispengurang["tnj"])?$barispengurang["tnj"]:0;
                                                     $nilaitunjangan=0;
                                                     $nilaitunjangan=($ttln*(isset($baris16[1])?$baris16[1]:0))-$tunjanganpengurang;
@@ -649,14 +567,8 @@
                                                 echo "<tr class='isi3'><td width='150px'>$baris16[0]</td><td>: ".formatDuit($nilaitunjangan)."</td></tr>";
                                             }
 
-                                            $_sql50="select master_tunjangan_bulanan.nama,
-				             master_tunjangan_bulanan.tnj
-					     from pnm_tnj_bulanan,master_tunjangan_bulanan
-					     where pnm_tnj_bulanan.id_tnj=master_tunjangan_bulanan.id
-					     and pnm_tnj_bulanan.id='$baris[0]'";
-                                            $hasil50=bukaquery($_sql50);
                                             $tnjtnjbln=0;
-                                            while($baris50 = mysqli_fetch_array($hasil50)) {
+                                            foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {
                                                 $tnjtnjbln=$tnjtnjbln+$baris50[1];
                                                 echo "<tr class='isi3' valign='top'><td width='150px'>$baris50[0]</td><td>: ".formatDuit($baris50[1])."</td></tr>";
                                             }
@@ -702,15 +614,13 @@
 					 <TD>$indexjaga</TD>
 					 <TD>$ttlindex</TD>
                                          <TD width='100px'>";
-                                            $_sql23="SELECT ($ttlindex/sum(indextotal.ttl))*((indexins.persen/100)*total_insentif)
-                                                    from indextotal,indexins,set_insentif where
-                                                    set_insentif.tahun='$tahun' and set_insentif.bulan='$bulanindex' and
-                                                    indextotal.kdindex=indexins.dep_id and
-                                                    indextotal.kdindex='".$baris["indexins"]."'";
-
-                                            $hasil23=bukaquery($_sql23);
-                                            $baris23 = mysqli_fetch_array($hasil23);
-                                            $ttlinsentif=$baris23[0];
+                                            $ttlinsentif = null;
+                                            if(isset($dataindexins[$baris["indexins"]])){
+                                                $barissumindex = getBarisCache("select sum(indextotal.ttl) from indextotal where indextotal.kdindex='".$baris["indexins"]."'");
+                                                if(!empty($barissumindex[0])){
+                                                    $ttlinsentif = ((float)(string)$ttlindex/$barissumindex[0])*(($dataindexins[$baris["indexins"]]/100)*$totalinsentif);
+                                                }
+                                            }
                                             $ttlttlinsentif=$ttlttlinsentif+$ttlinsentif;
                                             $jmltmb=$ttlinsentif+$jm+$jl;
                                             $ttljmltmb=$ttljmltmb+$jmltmb;
@@ -727,20 +637,7 @@
 				  </td>
                                   <td><font size='2' color='green'><i>".formatDuit($ttlgaji)."</i></font></td>
                                   <td>";
-                                        $_sql25="select potongan.jamsostek,
-                                                potongan.dansos,
-                                                potongan.simwajib,
-                                                potongan.angkop,
-                                                potongan.angla,
-                                                potongan.telpri,
-                                                potongan.pajak,
-                                                potongan.pribadi,
-                                                potongan.lain,
-                                                potongan.bpjs from potongan
-                                                where potongan.id='$baris[0]' and
-                                                potongan.tahun='$tahun' and potongan.bulan='$bulanindex' ";
-                                        $hasil25=bukaquery($_sql25);
-                                        $baris25 = mysqli_fetch_array($hasil25);
+                                        $baris25 = array($baris["rk_ptjamsostek"],$baris["rk_ptdansos"],$baris["rk_ptsimwajib"],$baris["rk_ptangkop"],$baris["rk_ptangla"],$baris["rk_pttelpri"],$baris["rk_ptpajak"],$baris["rk_ptpribadi"],$baris["rk_ptlain"],$baris["rk_ptbpjs"]);
                                         $jamsostek   = isset($baris25[0])?$baris25[0]:0;
                                             $dansos      = isset($baris25[1])?$baris25[1]:0;
                                             $simwajib    = isset($baris25[2])?$baris25[2]:0;
@@ -859,18 +756,19 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan1 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan2 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan3 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan4 </a>
-                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan5 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Transfer1 </a>
-                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Transfer2 </a>
-                      <a target=_blank href=../lampiran/LaporanCash.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Casdiv </a>
-                      <a target=_blank href=../lampiran/LaporanCash2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Cash2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR </a>
-                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR2 </a>
-                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">| Laporan THR3 </a>");
+                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran4.php?iyem=".$iyemlaporan.">| Laporan4 </a>
+                      <a target=_blank href=../lampiran/LaporanLampiran5.php?iyem=".$iyemlaporan.">| Laporan5 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer.php?iyem=".$iyemlaporan.">| Transfer1 </a>
+                      <a target=_blank href=../lampiran/LaporanTransfer2.php?iyem=".$iyemlaporan.">| Transfer2 </a>
+                      <a target=_blank href=../lampiran/LaporanCash.php?iyem=".$iyemlaporan.">| Casdiv </a>
+                      <a target=_blank href=../lampiran/LaporanCash2.php?iyem=".$iyemlaporan.">| Cash2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR.php?iyem=".$iyemlaporan.">| Laporan THR </a>
+                      <a target=_blank href=../lampiran/LaporanTHR2.php?iyem=".$iyemlaporan.">| Laporan THR2 </a>
+                      <a target=_blank href=../lampiran/LaporanTHR3.php?iyem=".$iyemlaporan.">| Laporan THR3 </a>");
              }
        ?>
     </div>

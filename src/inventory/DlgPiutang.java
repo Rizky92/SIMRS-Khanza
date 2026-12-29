@@ -1075,7 +1075,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         }else if(Jmljual.getText().trim().equals("")||Jmljual.getText().trim().equals("0")){
             Valid.textKosong(Jmljual,"jumlah barang");
         }else if(Disc.getText().trim().equals("")||Bsrdisc.getText().trim().equals("")){
-            Valid.textKosong(kdbar,"barang");
+            Valid.textKosong(Disc,"Diskon");
         }else{
              try {
                 stok=0;
@@ -2082,7 +2082,7 @@ public class DlgPiutang extends javax.swing.JDialog {
                             HrgJual.setText(rs.getString("kelas2"));
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
                             HrgJual.setText(rs.getString("kelas3"));
-                        }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
+                        }else if(Jenisjual.getSelectedItem().equals("Utama")){
                             HrgJual.setText(rs.getString("utama"));
                         }else if(Jenisjual.getSelectedItem().equals("VIP")){
                             HrgJual.setText(rs.getString("vip"));
@@ -2133,7 +2133,7 @@ public class DlgPiutang extends javax.swing.JDialog {
                             HrgJual.setText(rs.getString("kelas2"));
                         }else if(Jenisjual.getSelectedItem().equals("Kelas 3")){
                             HrgJual.setText(rs.getString("kelas3"));
-                        }else if(Jenisjual.getSelectedItem().equals("Utama/BPJS")){
+                        }else if(Jenisjual.getSelectedItem().equals("Utama")){
                             HrgJual.setText(rs.getString("utama"));
                         }else if(Jenisjual.getSelectedItem().equals("VIP")){
                             HrgJual.setText(rs.getString("vip"));

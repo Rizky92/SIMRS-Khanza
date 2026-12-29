@@ -482,52 +482,52 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
         try{
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi2'>").
-                    append("<td valign='top' colspan='17' align='center'>").
-                        append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                        append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                        append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                        append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION LAB MB<br><br></font>").
-                    append("</td>").
-                append("</tr>").
-                append("<tr class='isi'>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Hasil</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pemeriksaan</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Code</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi System</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Display</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Radiologi</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Dokter</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
-                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Observation</b></td>").
-                append("</tr>");
+                            append("<td valign='top' colspan='17' align='center'>").
+                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT OBSERVATION LAB MB<br><br></font>").
+                            append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Permintaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl & Jam Hasil</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pemeriksaan</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Code</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi System</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Radiologi Display</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Hasil Radiologi</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Specimen</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Dokter</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Observation</b></td>").
+                        append("</tr>");
             for (i = 0; i < tabMode.getRowCount(); i++) {
                 htmlContent.append("<tr class='isi'>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
-                        append("<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
-                    append("</tr>");
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                append("<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
+                            append("</tr>");
             }
             LoadHTML.setText(
                 "<html>"+
@@ -740,7 +740,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -754,7 +754,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                         "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,17).toString()+"\"," +
-                                            "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString()+", No.RM "+tbObat.getValueAt(i,2).toString()+", Pada Tanggal "+tbObat.getValueAt(i,6).toString()+"\"" +
+                                            "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+" No.Rawat "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+", No.RM "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+", Pada Tanggal "+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"specimen\": {" +
                                             "\"reference\": \"Specimen/"+tbObat.getValueAt(i,13).toString()+"\"" +
@@ -762,7 +762,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                         //"\"effectiveDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"effectiveDateTime\": \""+tbObat.getValueAt(i,20).toString().replace(" ","T")+"+07:00\"," +
                                         "\"issued\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbObat.getValueAt(i,11).toString().replaceAll("(\r|\r||\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                        "\"valueString\": \""+tbObat.getValueAt(i,11).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                    "}";
                             */
                             ObjectNode payload = mapper.createObjectNode();
@@ -881,7 +881,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,8).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,10).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -895,7 +895,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                         "]," +
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,17).toString()+"\"," +
-                                            "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString()+", No.RM "+tbObat.getValueAt(i,2).toString()+", Pada Tanggal "+tbObat.getValueAt(i,6).toString()+"\"" +
+                                            "\"display\": \"Hasil Pemeriksaan Lab "+tbObat.getValueAt(i,7).toString().replace("\\", "/").replace("\"", "'")+" No.Rawat "+tbObat.getValueAt(i,1).toString().replace("\\", "/").replace("\"", "'")+", Atas Nama Pasien "+tbObat.getValueAt(i,3).toString().replace("\\", "/").replace("\"", "'")+", No.RM "+tbObat.getValueAt(i,2).toString().replace("\\", "/").replace("\"", "'")+", Pada Tanggal "+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"specimen\": {" +
                                             "\"reference\": \"Specimen/"+tbObat.getValueAt(i,13).toString()+"\"" +
@@ -903,7 +903,7 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                                         //"\"effectiveDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00\"," +
                                         "\"effectiveDateTime\": \""+tbObat.getValueAt(i,20).toString().replace(" ","T")+"+07:00\"," +
                                         "\"issued\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+07:00\"," +
-                                        "\"valueString\": \""+tbObat.getValueAt(i,11).toString().replaceAll("(\r|\r||\r)","<br>").replaceAll("\t", " ")+"\"" +
+                                        "\"valueString\": \""+tbObat.getValueAt(i,11).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ").replace("\\", "/").replace("\"", "'")+"\"" +
                                    "}";
                             */
                             ObjectNode payload = mapper.createObjectNode();
@@ -1061,67 +1061,8 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
                    "inner join periksa_lab on periksa_lab.no_rawat=permintaan_labmb.no_rawat and periksa_lab.tgl_periksa=permintaan_labmb.tgl_hasil "+
                    "and periksa_lab.jam=permintaan_labmb.jam_hasil and periksa_lab.dokter_perujuk=permintaan_labmb.dokter_perujuk "+
                    "inner join detail_periksa_lab on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa "+
-                   "and periksa_lab.jam=detail_periksa_lab.jam "+
-                   "left join satu_sehat_observation_lab_mb on satu_sehat_specimen_lab_mb.noorder=satu_sehat_observation_lab_mb.noorder "+
-                   "and satu_sehat_specimen_lab_mb.id_template=satu_sehat_observation_lab_mb.id_template "+
-                   "and satu_sehat_specimen_lab_mb.kd_jenis_prw=satu_sehat_observation_lab_mb.kd_jenis_prw "+
-                   "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
-                   "inner join pegawai on periksa_lab.kd_dokter=pegawai.nik "+
-                   "where reg_periksa.tgl_registrasi between ? and ? "+
-                   (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
-                   "pasien.nm_pasien like ? or pasien.no_ktp like ? or template_laboratorium.Pemeriksaan like ? or "+
-                   "satu_sehat_mapping_lab.sampel_code like ? or permintaan_labmb.noorder like ?)"));
-            try {
-                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
-                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                if(!TCari.getText().equals("")){
-                    ps.setString(3,"%"+TCari.getText()+"%");
-                    ps.setString(4,"%"+TCari.getText()+"%");
-                    ps.setString(5,"%"+TCari.getText()+"%");
-                    ps.setString(6,"%"+TCari.getText()+"%");
-                    ps.setString(7,"%"+TCari.getText()+"%");
-                    ps.setString(8,"%"+TCari.getText()+"%");
-                    ps.setString(9,"%"+TCari.getText()+"%");
-                }
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        false,rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("no_ktp"),rs.getString("noorder"),rs.getString("tgl_hasil")+" "+rs.getString("jam_hasil"),rs.getString("Pemeriksaan"),
-                        rs.getString("code"),rs.getString("system"),rs.getString("display"),"Hasil Lab : "+rs.getString("nilai")+" "+rs.getString("satuan")+", Nilai Rujukan : "+rs.getString("nilai_rujukan")+(rs.getString("keterangan").equals("")?"":", Keterangan : "+rs.getString("keterangan")),
-                        //rs.getString("id_template"),rs.getString("id_specimen"),rs.getString("kd_dokter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("id_encounter"),rs.getString("id_observation"),rs.getString("kd_jenis_prw")
-                        rs.getString("id_template"),rs.getString("id_specimen"),rs.getString("kd_dokter"),rs.getString("nama"),rs.getString("ktppraktisi"),rs.getString("id_encounter"),rs.getString("id_observation"),rs.getString("kd_jenis_prw"),rs.getString("waktu_efektif")
-                    });
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
-            }
-
-            ps=koneksi.prepareStatement(
-                   "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_labmb.noorder,"+
-                   "permintaan_labmb.tgl_hasil,permintaan_labmb.jam_hasil,template_laboratorium.Pemeriksaan,satu_sehat_mapping_lab.code,"+
-                   "if(permintaan_labmb.tgl_sampel<>'0000-00-00' and concat(permintaan_labmb.tgl_sampel,' ',permintaan_labmb.jam_sampel)<=concat(permintaan_labmb.tgl_hasil,' ',permintaan_labmb.jam_hasil),concat(permintaan_labmb.tgl_sampel,' ',permintaan_labmb.jam_sampel),concat(permintaan_labmb.tgl_hasil,' ',permintaan_labmb.jam_hasil)) as waktu_efektif,"+
-                   "satu_sehat_mapping_lab.system,satu_sehat_mapping_lab.display,detail_periksa_lab.nilai,detail_periksa_lab.nilai_rujukan,"+
-                   "detail_periksa_lab.keterangan,permintaan_detail_permintaan_labmb.id_template,satu_sehat_specimen_lab_mb.id_specimen,"+
-                   "periksa_lab.kd_dokter,pegawai.nama,pegawai.no_ktp as ktppraktisi,satu_sehat_encounter.id_encounter,"+
-                   "ifnull(satu_sehat_observation_lab_mb.id_observation,'') as id_observation,detail_periksa_lab.kd_jenis_prw,template_laboratorium.satuan "+
-                   "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join permintaan_labmb on permintaan_labmb.no_rawat=reg_periksa.no_rawat "+
-                   "inner join permintaan_detail_permintaan_labmb on permintaan_detail_permintaan_labmb.noorder=permintaan_labmb.noorder "+
-                   "inner join template_laboratorium on template_laboratorium.id_template=permintaan_detail_permintaan_labmb.id_template "+
-                   "inner join satu_sehat_mapping_lab on satu_sehat_mapping_lab.id_template=template_laboratorium.id_template "+
-                   "inner join satu_sehat_specimen_lab_mb on satu_sehat_specimen_lab_mb.noorder=permintaan_detail_permintaan_labmb.noorder "+
-                   "and satu_sehat_specimen_lab_mb.id_template=permintaan_detail_permintaan_labmb.id_template "+
-                   "and satu_sehat_specimen_lab_mb.kd_jenis_prw=permintaan_detail_permintaan_labmb.kd_jenis_prw "+
-                   "inner join periksa_lab on periksa_lab.no_rawat=permintaan_labmb.no_rawat and periksa_lab.tgl_periksa=permintaan_labmb.tgl_hasil "+
-                   "and periksa_lab.jam=permintaan_labmb.jam_hasil and periksa_lab.dokter_perujuk=permintaan_labmb.dokter_perujuk "+
-                   "inner join detail_periksa_lab on periksa_lab.no_rawat=detail_periksa_lab.no_rawat and periksa_lab.tgl_periksa=detail_periksa_lab.tgl_periksa "+
-                   "and periksa_lab.jam=detail_periksa_lab.jam "+
+                   "and periksa_lab.jam=detail_periksa_lab.jam and periksa_lab.kd_jenis_prw=detail_periksa_lab.kd_jenis_prw "+
+                   "and detail_periksa_lab.kd_jenis_prw=permintaan_detail_permintaan_labmb.kd_jenis_prw and detail_periksa_lab.id_template=permintaan_detail_permintaan_labmb.id_template "+
                    "left join satu_sehat_observation_lab_mb on satu_sehat_specimen_lab_mb.noorder=satu_sehat_observation_lab_mb.noorder "+
                    "and satu_sehat_specimen_lab_mb.id_template=satu_sehat_observation_lab_mb.id_template "+
                    "and satu_sehat_specimen_lab_mb.kd_jenis_prw=satu_sehat_observation_lab_mb.kd_jenis_prw "+

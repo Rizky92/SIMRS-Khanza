@@ -42,7 +42,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0,z=0;
     private boolean[] pilihan;
-    private String[] kodebarang,namabarang,satuan,jenis,jumlah,kodesat;
+    private String[] kodebarang,namabarang,satuan,jenis,jumlah,kodesat,isi;
     private double harga=0,jml=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
@@ -899,6 +899,8 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
             jenis=new String[z];
             kodesat=null;
             kodesat=new String[z];
+            isi=null;
+            isi=new String[z];
 
             z=0;
             for(i=0;i<tbDokter.getRowCount();i++){
@@ -910,6 +912,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
                     jenis[z]=tbDokter.getValueAt(i,4).toString();
                     jumlah[z]=tbDokter.getValueAt(i,5).toString();
                     kodesat[z]=tbDokter.getValueAt(i,6).toString();
+                    isi[z]=tbDokter.getValueAt(i,7).toString();
                     z++;
                 }
             }
@@ -917,7 +920,7 @@ public class DlgRekapPermintaan extends javax.swing.JDialog {
             Valid.tabelKosong(tabMode);
             for(i=0;i<z;i++){
                 tabMode.addRow(new Object[] {
-                    pilihan[i],kodebarang[i],namabarang[i],satuan[i],jenis[i],jumlah[i],kodesat[i]
+                    pilihan[i],kodebarang[i],namabarang[i],satuan[i],jenis[i],jumlah[i],kodesat[i],isi[i]
                 });
             }
 

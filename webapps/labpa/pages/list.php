@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -10,7 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_rawat           = validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL),20);
                 $tanggal            = validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:NULL),14);
                 $jam                = validTeks5((isset($_GET['jam'])?$_GET['jam']:NULL),14);
@@ -45,7 +45,7 @@
                     <tr class="head">
                         <td width="31%" >File/Gambar</td><td width="">:</td>
                         <td width="67%">
-                            <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" value="<?php echo $gambar;?>" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
+                            <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
                             <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
                         </td>
                     </tr>
@@ -55,18 +55,21 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat     = validTeks4(trim($_POST['no_rawat']),20);
-                    $tanggal      = validTeks4(trim($_POST['tanggal']),14);
-                    $jam          = validTeks4(trim($_POST['jam']),14);
-                    $kd_jenis_prw = validTeks4(trim($_POST['kd_jenis_prw']),20);
-                    $gambar       = validTeks(str_replace(" ","_","pages/upload/".$_FILES['gambar']['name']));
+                    $no_rawat     = validTeks4(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""),20);
+                    $tanggal      = validTeks4(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""),14);
+                    $jam          = validTeks4(trim(isset($_POST['jam'])?$_POST['jam']:""),14);
+                    $kd_jenis_prw = validTeks4(trim(isset($_POST['kd_jenis_prw'])?$_POST['kd_jenis_prw']:""),20);
+                    $gambar       = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($kd_jenis_prw))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" detail_periksa_labpa_gambar "," '$no_rawat','$kd_jenis_prw','$tanggal','$jam','$gambar' "," Gambar Lab PA ")){
-                                            move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar);
+                                            if(!@move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar)){
+                                                Hapus2(" detail_periksa_labpa_gambar ","photo='$gambar'");
+                                                echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                            }
                                         }
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw'>";
                                     } catch(mysqli_sql_exception $e) {
@@ -122,8 +125,12 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    unlink($_GET['gambar']);
-                    Hapus(" detail_periksa_labpa_gambar "," no_rawat ='".validTeks4($_GET['no_rawat'],20)."' and tgl_periksa ='".validTeks4($_GET['tanggal'],14)."' and jam ='".validTeks4($_GET['jam'],14)."' and photo ='".validTeks($_GET['gambar'])."' and kd_jenis_prw ='".validTeks4($_GET['kd_jenis_prw'],20)."'","?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw");
+                    $kondisihapus = "no_rawat ='".validTeks4((isset($_GET['no_rawat'])?$_GET['no_rawat']:""),20)."' and tgl_periksa ='".validTeks4((isset($_GET['tanggal'])?$_GET['tanggal']:""),14)."' and jam ='".validTeks4((isset($_GET['jam'])?$_GET['jam']:""),14)."' and photo ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."' and kd_jenis_prw ='".validTeks4((isset($_GET['kd_jenis_prw'])?$_GET['kd_jenis_prw']:""),20)."'";
+                    $filehapus    = getOne("select detail_periksa_labpa_gambar.photo from detail_periksa_labpa_gambar where $kondisihapus");
+                    Hapus(" detail_periksa_labpa_gambar ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam&kd_jenis_prw=$kd_jenis_prw");
+                    if((!empty($filehapus))&&is_file($filehapus)){
+                        unlink($filehapus);
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

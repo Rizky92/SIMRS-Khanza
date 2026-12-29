@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <!DOCTYPE html>
 <html>
 
@@ -12,11 +17,9 @@
     <link href="plugins/bootstrap/css/bootstrap.css" rel="stylesheet">
     <link href="plugins/node-waves/waves.css" rel="stylesheet" />
     <link href="plugins/animate-css/animate.css" rel="stylesheet" />
-    <link href="plugins/morrisjs/morris.css" rel="stylesheet" />
     <link href="plugins/jquery-datatable/skin/bootstrap/css/dataTables.bootstrap.css" rel="stylesheet">
     <link href="css/style2.css" rel="stylesheet">
     <link href="css/themes/all-themes.css" rel="stylesheet" />
-    <link rel="stylesheet" type="text/css" href="capca.css">
     <link href="css/login.css" rel="stylesheet" type="text/css" />
     <script>
         function PopupCenter(pageURL, title,w,h) {
@@ -88,11 +91,13 @@
                     <?php
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
-                            if(@$_SESSION["Capcay"]==getOne2("select aes_encrypt(".validTeks4($_POST["inputcaptcha"],10).",'windi')")){
-                                unset($_SESSION['Capcay']);
-                                $username  = validTeks4($_POST['username'],20);
-                                $password  = validTeks4($_POST['password'],40);
+                            $capcay = isset($_SESSION["Capcay_emcu"])?$_SESSION["Capcay_emcu"]:NULL;
+                            unset($_SESSION["Capcay_emcu"]);
+                            if((!empty($capcay))&&($capcay===preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
+                                $username  = validTeks4((isset($_POST['username'])?$_POST['username']:""),20);
+                                $password  = validTeks4((isset($_POST['password'])?$_POST['password']:""),40);
                                 if(getOne2("select count(*) from password_perusahaan_pasien where password_perusahaan_pasien.kode_perusahaan='$username' and password_perusahaan_pasien.password=AES_ENCRYPT('$password','windi')")>0){
+                                    session_regenerate_id(true);
                                     $_SESSION["ses_emcu"]= encrypt_decrypt($username,"e");
                                     exit(header("Location:index.php"));
                                 }else{
@@ -113,9 +118,6 @@
     <script src="plugins/jquery-slimscroll/jquery.slimscroll.js"></script>
     <script src="plugins/node-waves/waves.js"></script>
     <script src="plugins/jquery-countto/jquery.countTo.js"></script>
-    <script src="plugins/raphael/raphael.min.js"></script>
-    <script src="plugins/morrisjs/morris.js"></script>
-    <script src="plugins/chartjs/Chart.bundle.js"></script>
     <script src="plugins/flot-charts/jquery.flot.js"></script>
     <script src="plugins/flot-charts/jquery.flot.resize.js"></script>
     <script src="plugins/flot-charts/jquery.flot.pie.js"></script>
@@ -123,14 +125,6 @@
     <script src="plugins/flot-charts/jquery.flot.time.js"></script>
     <script src="plugins/jquery-datatable/jquery.dataTables.js"></script>
     <script src="plugins/jquery-datatable/skin/bootstrap/js/dataTables.bootstrap.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/dataTables.buttons.min.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/buttons.flash.min.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/jszip.min.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/pdfmake.min.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/vfs_fonts.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/buttons.html5.min.js"></script>
-    <script src="plugins/jquery-datatable/extensions/export/buttons.print.min.js"></script>
-    <script src="plugins/jquery-sparkline/jquery.sparkline.js"></script>
     <script src="js/admin.js"></script>
     <script src="js/pages/tables/jquery-datatable.js"></script>
     <script src="js/pages/index.js"></script>

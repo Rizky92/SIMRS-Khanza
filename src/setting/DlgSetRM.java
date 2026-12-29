@@ -2446,8 +2446,8 @@ public class DlgSetRM extends javax.swing.JDialog {
                 if(rs!=null){
                     rs.close();
                 }
-                if(ps!=null){
-                    ps.close();
+                if(ps4!=null){
+                    ps4.close();
                 }
             }
         }catch(Exception e){

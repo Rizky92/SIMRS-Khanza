@@ -501,73 +501,74 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             try{
                 htmlContent = new StringBuilder();
                 htmlContent.append("<tr class='isi2'>").
-                        append("<td valign='top' colspan='27' align='center'>").
-                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                            append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>").
-                        append("</td>").
-                    append("</tr>").
-                    append("<tr class='isi'>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Lanjut</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin Code</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin System</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Vaksin</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin Display</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route Code</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route System</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route Display</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose Code</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose System</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose Unit</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Batch</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal & Jam Beri</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml/Kps</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dosis/No</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit/Poli</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Praktisi</b></td>").
-                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Imunisasi Satu Sehat</b></td>").
-                    append("</tr>");
+                                append("<td valign='top' colspan='28' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Registrasi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Rawat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Stts Lanjut</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Encounter</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Vaksin</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Vaksin Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Route Display</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose System</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dose Unit</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Batch</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal & Jam Beri</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml/Kps</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dosis/No</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit/Poli</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Penanggung Jawab</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.KTP Praktisi</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Imunisasi Satu Sehat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Faktur</b></td>").
+                            append("</tr>");
                 for (i = 0; i < tabMode.getRowCount(); i++) {
                     htmlContent.append("<tr class='isi'>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
-                            append("<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
-                        append("</tr>");
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,10).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,11).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,12).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,13).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,14).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,15).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,16).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,17).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,18).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,19).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,20).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,21).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,22).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,23).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,24).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,25).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,26).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,27).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbObat.getValueAt(i,28).toString()).append("</td>").
+                                append("</tr>");
                 }
                 LoadHTML.setText(
                     "<html>"+
@@ -622,7 +623,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -642,7 +643,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                 akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                 akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISAS<br><br></font>"+
+                                                "<font size='2' face='Tahoma'>DATA PENGIRIMAN SATU SEHAT IMUNISASI<br><br></font>"+
                                             "</td>"+
                                        "</tr>"+
                                     "</table>")
@@ -762,7 +763,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -778,7 +779,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                         "\"primarySource\": true," +
                                         "\"location\": {" +
                                             "\"reference\": \"Location/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,24).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"lotNumber\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                         "\"route\": {" +
@@ -786,7 +787,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -825,7 +826,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                         "]," +
                                         "\"protocolApplied\" : ["+
                                             "{"+
-                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
                                             "}"+
                                         "]"+
                                     "}";
@@ -903,7 +904,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,10).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,9).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,12).toString().replace("\\", "/").replace("\"", "'").replace("\n", " ").replace("\r", "").replace("\t", " ")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -919,7 +920,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                         "\"primarySource\": true," +
                                         "\"location\": {" +
                                             "\"reference\": \"Location/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                            "\"display\": \""+tbObat.getValueAt(i,24).toString()+"\"" +
+                                            "\"display\": \""+tbObat.getValueAt(i,24).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"lotNumber\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
                                         "\"route\": {" +
@@ -927,7 +928,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                                 "{" +
                                                     "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
                                                     "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                    "\"display\": \""+tbObat.getValueAt(i,15).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -966,7 +967,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                                         "]," +
                                         "\"protocolApplied\" : ["+
                                             "{"+
-                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("[^0-9.]", "")+
+                                                "\"doseNumberPositiveInt\" : "+tbObat.getValueAt(i,22).toString().replaceAll("^[^0-9]*([0-9]+).*$","$1")+
                                             "}"+
                                         "]"+
                                     "}";
@@ -1083,64 +1084,6 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            ps=koneksi.prepareStatement(
-                   "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
-                   "reg_periksa.stts,reg_periksa.status_lanjut,satu_sehat_encounter.id_encounter,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+
-                   "satu_sehat_mapping_vaksin.kode_brng,satu_sehat_mapping_vaksin.vaksin_display,satu_sehat_mapping_vaksin.route_code,satu_sehat_mapping_vaksin.route_system,"+
-                   "satu_sehat_mapping_vaksin.route_display,satu_sehat_mapping_vaksin.dose_quantity_code,satu_sehat_mapping_vaksin.dose_quantity_system,"+
-                   "satu_sehat_mapping_vaksin.dose_quantity_unit,detail_pemberian_obat.no_batch,detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam,"+
-                   "detail_pemberian_obat.jml,aturan_pakai.aturan,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,poliklinik.nm_poli,pegawai.nama,pegawai.no_ktp as ktppraktisi,"+
-                   "ifnull(satu_sehat_immunization.id_immunization,'') as id_immunization,detail_pemberian_obat.no_faktur from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                   "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
-                   "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat "+
-                   "inner join satu_sehat_mapping_vaksin on satu_sehat_mapping_vaksin.kode_brng=detail_pemberian_obat.kode_brng "+
-                   "inner join aturan_pakai on aturan_pakai.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and aturan_pakai.jam=detail_pemberian_obat.jam and "+
-                   "aturan_pakai.no_rawat=detail_pemberian_obat.no_rawat and aturan_pakai.kode_brng=detail_pemberian_obat.kode_brng "+
-                   "inner join satu_sehat_mapping_lokasi_ralan on satu_sehat_mapping_lokasi_ralan.kd_poli=reg_periksa.kd_poli "+
-                   "inner join poliklinik on poliklinik.kd_poli=satu_sehat_mapping_lokasi_ralan.kd_poli "+
-                   "inner join pegawai on reg_periksa.kd_dokter=pegawai.nik "+
-                   "left join satu_sehat_immunization on satu_sehat_immunization.no_rawat=detail_pemberian_obat.no_rawat and satu_sehat_immunization.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and "+
-                   "satu_sehat_immunization.jam=detail_pemberian_obat.jam and satu_sehat_immunization.kode_brng=detail_pemberian_obat.kode_brng and "+
-                   "satu_sehat_immunization.no_batch=detail_pemberian_obat.no_batch and satu_sehat_immunization.no_faktur=detail_pemberian_obat.no_faktur "+
-                   "where detail_pemberian_obat.no_batch<>'' and reg_periksa.tgl_registrasi between ? and ? "+
-                   (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
-                   "pasien.nm_pasien like ? or pasien.no_ktp like ? or satu_sehat_mapping_vaksin.kode_brng like ? or satu_sehat_mapping_vaksin.vaksin_display like ? or "+
-                   "reg_periksa.stts like ? or reg_periksa.status_lanjut like ?)"));
-            try {
-                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
-                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
-                if(!TCari.getText().equals("")){
-                    ps.setString(3,"%"+TCari.getText()+"%");
-                    ps.setString(4,"%"+TCari.getText()+"%");
-                    ps.setString(5,"%"+TCari.getText()+"%");
-                    ps.setString(6,"%"+TCari.getText()+"%");
-                    ps.setString(7,"%"+TCari.getText()+"%");
-                    ps.setString(8,"%"+TCari.getText()+"%");
-                    ps.setString(9,"%"+TCari.getText()+"%");
-                    ps.setString(10,"%"+TCari.getText()+"%");
-                }
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    tabMode.addRow(new Object[]{
-                        false,rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00",rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
-                        rs.getString("no_ktp"),rs.getString("stts"),rs.getString("status_lanjut"),rs.getString("id_encounter"),rs.getString("vaksin_code"),rs.getString("vaksin_system"),
-                        rs.getString("kode_brng"),rs.getString("vaksin_display"),rs.getString("route_code"),rs.getString("route_system"),rs.getString("route_display"),rs.getString("dose_quantity_code"),
-                        rs.getString("dose_quantity_system"),rs.getString("dose_quantity_unit"),rs.getString("no_batch"),rs.getString("tgl_perawatan")+"T"+rs.getString("jam")+"+07:00",
-                        rs.getString("jml"),rs.getString("aturan"),rs.getString("id_lokasi_satusehat"),rs.getString("nm_poli"),rs.getString("nama"),rs.getString("ktppraktisi"),
-                        rs.getString("id_immunization"),rs.getString("no_faktur")
-                    });
-                }
-            } catch (Exception e) {
-                System.out.println("Notif : "+e);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
-            }
-
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "reg_periksa.stts,reg_periksa.status_lanjut,satu_sehat_encounter.id_encounter,satu_sehat_mapping_vaksin.vaksin_code,satu_sehat_mapping_vaksin.vaksin_system,"+

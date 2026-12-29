@@ -84,14 +84,22 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         WindowPhrase.setSize(320,100);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Umur","Pekerjaan","Suku","No Laporan","Tanggal Laporan","Profesi Pelapor","Kode Pelapor","Nama Pelapor","Kode Ruangan","Nama Ruangan","BB(Kg)",
-            "Kehamilan Passien","Kesudahan","Penyakit Lain","Penyakit Utama","Tanggal Mulai Terjadi","Bentuk Manifestasi E.S.O yang terjadi ","Masalah Pada Mutu/ Kualitas Produk Obat","Riwayat E.S.O yang pernah dialami ","Tanggal Kesudahan ESO","Kesudahan ESO","Obat 1","Sedian 1","Jkn 1","Batch 1","Cara 1","Dosis 1","Tanggal Mulai 1","Tanggal Akhir 1 ","Indikasi 1",
-            "Obat 2","Sedian 2","Jkn 2","Batch 2","Cara 2","Dosis 2","Tanggal Mulai 2","Tanggal Akhir 2 ","Indikasi 2","Obat 3","Sedian 3","Jkn 3","Batch 3","Cara 3","Dosis 3","Tanggal Mulai 3","Tanggal Akhir 3 ","Indikasi 3","Obat 4","Sedian 4","Jkn 4","Batch 4","Cara 4","Dosis 4","Tanggal Mulai 4","Tanggal Akhir 4 ","Indikasi 4",
-            "Obat 5","Sedian 5","Jkn 5","Batch 5","Cara 5","Dosis 5","Tanggal Mulai 5","Tanggal Akhir 5 ","Indikasi 5","Obat 6","Sedian 6","Jkn 6","Batch 6","Cara 6","Dosis 6","Tanggal Mulai 6","Tanggal Akhir 6 ","Indikasi 6","Obat 7","Sedian 7","Jkn 7","Batch 7","Cara 7","Dosis 7","Tanggal Mulai 7","Tanggal Akhir 7 ","Indikasi 7",
-            "Obat 8","Sedian 8","Jkn 8","Batch 8","Cara 8","Dosis 8","Tanggal Mulai 8","Tanggal Akhir 8 ","Indikasi 8","Obat 9","Sedian 9","Jkn 9","Batch 9","Cara 9","Dosis 9","Tanggal Mulai 9","Tanggal Akhir 9 ","Indikasi 9","Obat 10","Sedian 10","Jkn 10","Batch 10","Cara 10","Dosis 10","Tanggal Mulai 10","Tanggal Akhir 10 ","Indikasi 10",
-            "Apakah reaksi E.S.O hilang setelah obat diberikan ?","Apakah reaksi E.S.O yang sama timbul sewaktu obat yang dicurigai digunakan kembali ?","Apakah ada laporan efek samping obat yang serupa ?","Skor1","Apakah efek samping obat terjadi setelah pembersihan obat yang dicurigai ?","Skor 2","Apakah efek samping obat membaik setelah obat diberhentikan atau obat antagonis khusus diberikan ?","Skor 3",
-            "Apakah efek samping obat terjadi berulang kali setelah obat diberikan kembali ?","Skor 4","Apakah ada alternative lain penyebab yang dapat menjelaskan kemungkinan efek samping obat ?","Skor 5","Apakah efek samping obat muncul kembali ketika placebo diberikan ?","Skor 6","Apakah Obat yang dicurigai terdeteksi didalam darah atau cairan tubuh lainnya dengan konsentrasi yang toksik ?","Skor 7",
-            "Apakah efek samping obat bertambah parah ketika dosis obat ditingkatkan atau bertambah ringan ketika obat diturunkan dosisnya ?","Skor 8","Apakah pasien pernah mengalami efek samping obat yang sama atau dengan obat yang mirip sebelumnya ?","Skor 9","Apakah efek samping obat dapat dikonfirmasi dengan bukti yang obyektif ?","Skor 10","Total Score","Hasil Kategori"
+            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Umur","Pekerjaan","Suku","No Laporan","Tanggal Laporan","Profesi Pelapor","Kode Pelapor","Nama Pelapor",
+            "Kode Ruangan","Nama Ruangan","BB(Kg)","Kehamilan Passien","Kesudahan","Penyakit Lain","Penyakit Utama","Tanggal Mulai Terjadi","Bentuk Manifestasi E.S.O yang terjadi ",
+            "Masalah Pada Mutu/ Kualitas Produk Obat","Riwayat E.S.O yang pernah dialami ","Tanggal Kesudahan ESO","Kesudahan ESO","Obat 1","Sedian 1","Jkn 1","Batch 1","Cara 1",
+            "Dosis 1","Tanggal Mulai 1","Tanggal Akhir 1 ","Indikasi 1","Obat 2","Sedian 2","Jkn 2","Batch 2","Cara 2","Dosis 2","Tanggal Mulai 2","Tanggal Akhir 2 ","Indikasi 2",
+            "Obat 3","Sedian 3","Jkn 3","Batch 3","Cara 3","Dosis 3","Tanggal Mulai 3","Tanggal Akhir 3 ","Indikasi 3","Obat 4","Sedian 4","Jkn 4","Batch 4","Cara 4","Dosis 4",
+            "Tanggal Mulai 4","Tanggal Akhir 4 ","Indikasi 4","Obat 5","Sedian 5","Jkn 5","Batch 5","Cara 5","Dosis 5","Tanggal Mulai 5","Tanggal Akhir 5 ","Indikasi 5","Obat 6",
+            "Sedian 6","Jkn 6","Batch 6","Cara 6","Dosis 6","Tanggal Mulai 6","Tanggal Akhir 6 ","Indikasi 6","Obat 7","Sedian 7","Jkn 7","Batch 7","Cara 7","Dosis 7","Tanggal Mulai 7",
+            "Tanggal Akhir 7 ","Indikasi 7","Obat 8","Sedian 8","Jkn 8","Batch 8","Cara 8","Dosis 8","Tanggal Mulai 8","Tanggal Akhir 8 ","Indikasi 8","Obat 9","Sedian 9","Jkn 9",
+            "Batch 9","Cara 9","Dosis 9","Tanggal Mulai 9","Tanggal Akhir 9 ","Indikasi 9","Obat 10","Sedian 10","Jkn 10","Batch 10","Cara 10","Dosis 10","Tanggal Mulai 10",
+            "Tanggal Akhir 10 ","Indikasi 10","Apakah reaksi E.S.O hilang setelah obat diberikan ?","Apakah reaksi E.S.O yang sama timbul sewaktu obat yang dicurigai digunakan kembali ?",
+            "Apakah ada laporan efek samping obat yang serupa ?","Skor1","Apakah efek samping obat terjadi setelah pembersihan obat yang dicurigai ?","Skor 2",
+            "Apakah efek samping obat membaik setelah obat diberhentikan atau obat antagonis khusus diberikan ?","Skor 3","Apakah efek samping obat terjadi berulang kali setelah obat diberikan kembali ?",
+            "Skor 4","Apakah ada alternative lain penyebab yang dapat menjelaskan kemungkinan efek samping obat ?","Skor 5","Apakah efek samping obat muncul kembali ketika placebo diberikan ?",
+            "Skor 6","Apakah Obat yang dicurigai terdeteksi didalam darah atau cairan tubuh lainnya dengan konsentrasi yang toksik ?","Skor 7",
+            "Apakah efek samping obat bertambah parah ketika dosis obat ditingkatkan atau bertambah ringan ketika obat diturunkan dosisnya ?","Skor 8",
+            "Apakah pasien pernah mengalami efek samping obat yang sama atau dengan obat yang mirip sebelumnya ?","Skor 9","Apakah efek samping obat dapat dikonfirmasi dengan bukti yang obyektif ?","Skor 10","Total Score","Hasil Kategori"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -100,7 +108,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 138; i++) {
+        for (i = 0; i < 140; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -378,6 +386,10 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
                 column.setPreferredWidth(80);
             }else if(i==137){
                 column.setPreferredWidth(80);
+            }else if(i==138){
+                column.setPreferredWidth(80);
+            }else if(i==139){
+                column.setPreferredWidth(120);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -389,8 +401,38 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
         Bentuk_Manifestasi.setDocument(new batasInput((int)2000).getKata(Bentuk_Manifestasi));
         Masalah_Kualitas.setDocument(new batasInput((int)1000).getKata(Masalah_Kualitas));
         Riwayat_eso.setDocument(new batasInput((int)1000).getKata(Riwayat_eso));
-        Penyakit_Utama.setDocument(new batasInput((int)5000).getKata(Penyakit_Utama));
+        Penyakit_Utama.setDocument(new batasInput((int)2000).getKata(Penyakit_Utama));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        Batch1.setDocument(new batasInput((byte)100).getKata(Batch1));
+        Batch10.setDocument(new batasInput((byte)100).getKata(Batch10));
+        Batch2.setDocument(new batasInput((byte)100).getKata(Batch2));
+        Batch3.setDocument(new batasInput((byte)100).getKata(Batch3));
+        Batch4.setDocument(new batasInput((byte)100).getKata(Batch4));
+        Batch5.setDocument(new batasInput((byte)100).getKata(Batch5));
+        Batch6.setDocument(new batasInput((byte)100).getKata(Batch6));
+        Batch7.setDocument(new batasInput((byte)100).getKata(Batch7));
+        Batch8.setDocument(new batasInput((byte)100).getKata(Batch8));
+        Batch9.setDocument(new batasInput((byte)100).getKata(Batch9));
+        Cara1.setDocument(new batasInput((byte)100).getKata(Cara1));
+        Cara10.setDocument(new batasInput((byte)100).getKata(Cara10));
+        Cara2.setDocument(new batasInput((byte)100).getKata(Cara2));
+        Cara3.setDocument(new batasInput((byte)100).getKata(Cara3));
+        Cara4.setDocument(new batasInput((byte)100).getKata(Cara4));
+        Cara5.setDocument(new batasInput((byte)100).getKata(Cara5));
+        Cara6.setDocument(new batasInput((byte)100).getKata(Cara6));
+        Cara7.setDocument(new batasInput((byte)100).getKata(Cara7));
+        Cara8.setDocument(new batasInput((byte)100).getKata(Cara8));
+        Cara9.setDocument(new batasInput((byte)100).getKata(Cara9));
+        Indikasi1.setDocument(new batasInput((byte)100).getKata(Indikasi1));
+        Indikasi10.setDocument(new batasInput((byte)100).getKata(Indikasi10));
+        Indikasi2.setDocument(new batasInput((byte)100).getKata(Indikasi2));
+        Indikasi3.setDocument(new batasInput((byte)100).getKata(Indikasi3));
+        Indikasi4.setDocument(new batasInput((byte)100).getKata(Indikasi4));
+        Indikasi5.setDocument(new batasInput((byte)100).getKata(Indikasi5));
+        Indikasi6.setDocument(new batasInput((byte)100).getKata(Indikasi6));
+        Indikasi7.setDocument(new batasInput((byte)100).getKata(Indikasi7));
+        Indikasi8.setDocument(new batasInput((byte)100).getKata(Indikasi8));
+        Indikasi9.setDocument(new batasInput((byte)100).getKata(Indikasi9));
 
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -6557,18 +6599,6 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     public void setTampil(){
        TabRawat.setSelectedIndex(1);
-    }
-
-    private void hapus() {
-        if(Sequel.queryu2tf("delete from penilaian_medis_ralan_anak where no_rawat=?",1,new String[]{
-            tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
-        })==true){
-            tabMode.removeRow(tbObat.getSelectedRow());
-            LCount.setText(""+tabMode.getRowCount());
-            TabRawat.setSelectedIndex(1);
-        }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
-        }
     }
 
     private void calculateTotalNaranjo() {

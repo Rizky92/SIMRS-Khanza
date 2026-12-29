@@ -60,7 +60,6 @@ public class KeuanganSaldoAkunPerBulan extends javax.swing.JDialog {
         );
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
-        LoadHTML.setDocument(doc);
 
         Valid.LoadTahun(ThnCari);
     }

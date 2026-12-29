@@ -2196,7 +2196,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
         Reseksi.setSelectedIndex(0);
         KolorektalKeluaga.setSelectedIndex(0);
         DarahSamar.setSelectedIndex(0);
-        KolorektalKeluaga.setSelectedIndex(0);
+        ColokDubur.setSelectedIndex(0);
         Rujuk.setSelectedIndex(0);
         Kesimpulan.setSelectedIndex(0);
         KeteranganKesimpulan.setText("Tidak dicurigai kanker kolorektal");
@@ -2221,7 +2221,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
             Kesimpulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
             KeteranganKesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
         }
@@ -2377,7 +2377,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
             tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),1);
             tbObat.setValueAt(TPasien.getText(),tbObat.getSelectedRow(),2);
             tbObat.setValueAt(TglLahir.getText(),tbObat.getSelectedRow(),3);
-            tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),4);
+            tbObat.setValueAt(JK.getText(),tbObat.getSelectedRow(),4);
             tbObat.setValueAt(KdPetugas.getText(),tbObat.getSelectedRow(),5);
             tbObat.setValueAt(NmPetugas.getText(),tbObat.getSelectedRow(),6);
             tbObat.setValueAt(Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),tbObat.getSelectedRow(),7);

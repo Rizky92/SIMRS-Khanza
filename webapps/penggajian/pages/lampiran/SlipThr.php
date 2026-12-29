@@ -1,5 +1,15 @@
 <?php
  include '../../../conf/conf.php';
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baristahun   = mysqli_fetch_row($hasil);
@@ -24,7 +34,7 @@
     <body>
 
    <?php
-        $id=validTeks($_GET['id']);
+        $id=validTeks((isset($_GET['id'])?$_GET['id']:""));
 
         $_sqlthnini  = "SELECT DAY(LAST_DAY('$tahun-$bulan-01')) ";
         $hasilthnini = bukaquery($_sqlthnini);
@@ -41,6 +51,9 @@
                        and pegawai.departemen=departemen.dep_id where id='$id' ";
         $hasil       = bukaquery($_sql);
         $data        = mysqli_fetch_array($hasil);
+        if(!$data){
+            $data = array_fill(0,8,"");
+        }
         @$nik         = $data[0];
         @$nama        = $data[1];
         @$status      = $data[2];
@@ -99,8 +112,7 @@
         if(($status=="FT")||($status=="T")||($status=="CPT")||($status=="CK")||($status=="CT")){
                     $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                 from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                    $hasilgp   = bukaquery($_sqlgp);
-                    $barisgp   = mysqli_fetch_array($hasilgp);
+                    $barisgp = getBarisCache($_sqlgp);
                     $gapokgp    = 0;
                     @$gapok1    = $barisgp["gapok1"];
                     @$kenaikan  = $barisgp["kenaikan"];
@@ -118,8 +130,7 @@
                 }else if($status=="PT"){
                     $_sqlgp    = "SELECT `gapok1`, `kenaikan`, `maksimal`
                                 from pendidikan  where tingkat like '%".$pendidikan."%' order by gapok1 desc limit 1 ";
-                    $hasilgp   = bukaquery($_sqlgp);
-                    $barisgp   = mysqli_fetch_array($hasilgp);
+                    $barisgp = getBarisCache($_sqlgp);
                     $gapokgp    = 0;
                     @$gapok1    = $barisgp["gapok1"];
                     @$kenaikan  = $barisgp["kenaikan"];

@@ -1,18 +1,18 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 <div id="post">
-	<div class="entry">
+	<div class="entry"> 
     <div align="center" class="link">
         <a href=?act=InputKelompokJabatan&action=TAMBAH>| Input Data |</a>
         <a href=?act=ListKelompokJabatan>| List Data |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
+    </div>   
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -34,7 +34,7 @@
         $jumlah = mysqli_num_rows($hasil);
         if(mysqli_num_rows($hasil)!=0) {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
-                    <tr class='head'>
+                    <tr class='head'>					   
                         <td width='12%'><div align='center'>Proses</div></td>
                         <td width='20%'><div align='center'>Kode</div></td>
                         <td width='48%'><div align='center'>Kelompok Jabatan</div></td>
@@ -51,13 +51,13 @@
                                </td>
                                 <td>$baris[0]</td>
                                 <td>$baris[1]</td>
-                                <td>$baris[2]</td>
+                                <td>$baris[2]</td>                                
                              </tr>";
                     }
             echo "</table>";
         } else {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
-                    <tr class='head'>
+                    <tr class='head'>					   
                         <td width='12%'><div align='center'>Proses</div></td>
                         <td width='20%'><div align='center'>Kode</div></td>
                         <td width='48%'><div align='center'>Kelompok Jabatan</div></td>
@@ -65,11 +65,11 @@
                     </tr>
                   </table>";
         }
-
+        
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" kelompok_jabatan "," kode_kelompok ='".validTeks($_GET['kode_kelompok'])."' ","?act=ListKelompokJabatan");
+                Hapus(" kelompok_jabatan "," kode_kelompok ='".validTeks(isset($_GET['kode_kelompok'])?$_GET['kode_kelompok']:"")."' ","?act=ListKelompokJabatan");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -78,10 +78,11 @@
     </div>
     <?php
         if($jumlah!=0) {
+            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatan.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Laporan</a> | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatanExel.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Excel</a> |</div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatan.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/kelompokjabatan/LaporanKelompokJabatanExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>                        
+                    </tr>     
                  </table>");
         }
     ?>

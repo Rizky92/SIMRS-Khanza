@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
 
@@ -14,6 +14,47 @@
     $time           = date('H:i:s');
     $date_time      = date('Y-m-d H:i:s');
     $stokdarah      = "aktif";
+    
+    foreach($_GET as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_GET[$kunciinput]="";
+        }
+    }
+    foreach($_POST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_POST[$kunciinput]="";
+        }
+    }
+    foreach($_REQUEST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_REQUEST[$kunciinput]="";
+        }
+    }
+    foreach($_COOKIE as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_COOKIE[$kunciinput]="";
+        }
+    }
+    unset($kunciinput,$nilaiinput);
+
+    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+    }else if(!empty($_SERVER["HTTP_REFERER"])){
+        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+    }else{
+        $lintassitus=false;
+    }
+    if($lintassitus){
+        if($_SERVER["REQUEST_METHOD"]!=="GET"){
+            http_response_code(403);
+            exit("Permintaan dari situs lain ditolak");
+        }
+        if(count(array_diff(array_keys($_GET),array("act")))>0){
+            header("Content-Type: text/html; charset=UTF-8");
+            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        }
+    }
+    unset($lintassitus);
 
     function host(){
         global $db_hostname;
@@ -22,68 +63,33 @@
 
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name, $db_port;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error());
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
 
     function cleankar($dirty){
-         $konektor=bukakoneksi();
-	 $clean = mysqli_real_escape_string($konektor,validTeks($dirty));
-	 mysqli_close($konektor);
+	 $clean = strtr(validTeks($dirty),array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	 return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
 
     function cleankar2($dirty){
-         $konektor=bukakoneksi();
-	 $clean = mysqli_real_escape_string($konektor,validTeks($dirty));
-         mysqli_close($konektor);
-	return $clean;
-    }
-
-    function antisqlinjection(){
-        if (strlen($_SERVER['REQUEST_URI']) > 255 || strpos($_SERVER['REQUEST_URI'], "concat") ||
-                strpos($_SERVER['REQUEST_URI'], "union") || strpos($_SERVER['REQUEST_URI'], "base64") ||
-                strpos($_SERVER['REQUEST_URI'], "'")||strpos($_SERVER['REQUEST_URI'], "/")||
-                strpos($_SERVER['REQUEST_URI'], "*")||strpos($_SERVER['REQUEST_URI'], ";")||
-                strpos($_SERVER['REQUEST_URI'], "/*")||strpos($_SERVER['REQUEST_URI'], "\\")||
-                strpos($_SERVER['REQUEST_URI'], "}")||strpos($_SERVER['REQUEST_URI'], "$")||
-                strpos($_SERVER['REQUEST_URI'], "{")||strpos($_SERVER['REQUEST_URI'], "@")||
-                strpos($_SERVER['REQUEST_URI'], "[")||strpos($_SERVER['REQUEST_URI'], "]")||
-                strpos($_SERVER['REQUEST_URI'], "(")||strpos($_SERVER['REQUEST_URI'], ")")||
-                strpos($_SERVER['REQUEST_URI'], "|")||strpos($_SERVER['REQUEST_URI'], ",")||
-                strpos($_SERVER['REQUEST_URI'], "<")||strpos($_SERVER['REQUEST_URI'], ">")||
-                strpos($_SERVER['REQUEST_URI'], "`")||strpos($_SERVER['REQUEST_URI'], ":")||
-                strpos($_SERVER['REQUEST_URI'], "+")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "^")||strpos($_SERVER['REQUEST_URI'], "#")||
-                strpos($_SERVER['REQUEST_URI'], "!")||strpos($_SERVER['REQUEST_URI'], "-")||
-                strpos($_SERVER['REQUEST_URI'], "='")||strpos($_SERVER['REQUEST_URI'], "=/")) {
-            echo "<b>Harus disetujui : <br/>
-            Dilarang keras melakukan hacking/membajak Software/Web ini dengan cara apapun.<br/>
-            Bagi yang sengaja melakukan hacking/membajak softaware ini,<br/>
-            kami sumpahi sial 1000 turunan,miskin sampai 500 turunan.<br/>
-            Selalu mendapat kecelakaan sampai 400 turunan. Anak pertama<br/>
-            nya cacat tidak punya kaki sampai 300 turunan. Susah cari jodoh<br/>
-            sampai umur 50 tahun sampai 200 turunan. Ya Alloh maafkan kami <br/>
-            karena telah berdoa buruk, semua ini kami lakukan karena kami ti<br/>
-            dak pernah rela karya kami dihack/dibajak..</b> ";
-            Zet($hal);
-            @header("HTTP/1.1 414 Request-URI Too Long");
-            @header("Status: 414 Request-URI Too Long");
-            @header("Connection: Close");
-            @exit;
-        }
-
-    }
-
-    function mysql_safe_query($format) {
-        $args = array_slice(func_get_args(),1);
-        $args = array_map('mysql_safe_string',$args);
-        $query = vsprintf($format,$args);
-        $konektor=bukakoneksi();
-        return mysqli_query($konektor,$query);
+        return strtr(validTeks($dirty),array("\0"=>"\\0","\n"=>"\\n","\r"=>"\\r","\x1a"=>"\\Z","\""=>"\\\""));
     }
 
     function validUrl($url){
@@ -91,9 +97,13 @@
         $url=strtolower($url);
         if(preg_match($format,$url)) return true; else return false;
     }
+    
+    function namaFileAcak($ext){
+        return bin2hex(random_bytes(16)).($ext==""?"":".".$ext);
+    }
 
     function validTeks($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -148,10 +158,12 @@
 
     function validTeks3($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -206,10 +218,12 @@
 
     function validTeks4($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -277,7 +291,7 @@
     function bukaquery($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
-        or die (mysqli_error($konektor)."<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
+        or die (/*mysqli_error($konektor)*/"<br/><font color=red><b>Terjadi Kesalahan</b></font>".JSRedirect2("index.php?act=Home",4));
         mysqli_close($konektor);
         return $result;
     }
@@ -298,10 +312,7 @@
     }
 
     function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
-        return $result;
+        return bukaquery2($sql);
     }
 
     function hapusinput($sql){
@@ -351,7 +362,7 @@
         return $command;
     }
 
-    function InsertData2($tabelname,$attrib) {
+    function InsertData2($tabelname,$attrib){
         $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
@@ -367,9 +378,8 @@
         return $command;
     }
 
-    function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+    function Ubah2($tabelname,$attrib){
+        return EditData($tabelname,$attrib);
     }
 
     function Ubah3($tabelname,$attrib) {
@@ -421,12 +431,6 @@
         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql      = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
-    }
-
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);
         $tmp                    = $tgl."-".$bln."-".$thn;
@@ -473,19 +477,19 @@
     }
 
     function formatDuit($duit){
-         return "Rp. ".number_format($duit,0,",",".").",-";
+         return "Rp. ".number_format((float)$duit,0,",",".").",-";
     }
 
     function formatDuit2($duit){
-        return @number_format($duit,0,",",".")."";
+        return ($duit==="")?"":number_format((float)$duit,0,",",".")."";
     }
 
     function formatDec($duit){
-        return round($duit);
+        return round((float)$duit);
     }
 
     function formatRound($duit){
-        return str_replace(".",",",round($duit,5));
+        return str_replace(".",",",round((float)$duit,5));
     }
 
     function JumlahBaris($result) {
@@ -688,11 +692,12 @@
     }
 
     function Terbilang($x){
+        $x    = abs((int)$x);
         $abil = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
         if ($x < 12)
           return " " . $abil[$x];
         elseif ($x < 20)
-          return Terbilang($x - 10) . "belas";
+          return Terbilang($x - 10) . " belas";
         elseif ($x < 100)
           return Terbilang($x / 10) . " puluh" . Terbilang($x % 10);
         elseif ($x < 200)
@@ -705,21 +710,46 @@
           return Terbilang($x / 1000) . " ribu" . Terbilang($x % 1000);
         elseif ($x < 1000000000)
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
+        else
+          return Terbilang($x / 1000000000) . " milyar" . Terbilang($x % 1000000000);
     }
 
-    function encrypt_decrypt($string,$action){
+    function encrypt_decrypt($string,$action,$statis=false){
         $secret_key     = 'Bar12345Bar12345';
         $secret_iv      = 'sayangsamakhanza';
         $output         = FALSE;
         $encrypt_method = "AES-256-CBC";
+        if(!$statis){
+            if(session_status()!==PHP_SESSION_ACTIVE){
+                return FALSE;
+            }
+            if(empty($_SESSION["kunci_iyem"])){
+                $_SESSION["kunci_iyem"]=bin2hex(random_bytes(16));
+            }
+            $secret_key = $secret_key.$_SESSION["kunci_iyem"];
+        }
         $key            = hash('sha256', $secret_key);
         $iv             = substr(hash('sha256', $secret_iv), 0, 16);
 
         switch ($action){
              case "e":
                 $output = base64_encode(openssl_encrypt($string, $encrypt_method, $key, 0, $iv));
+                if(!$statis){
+                    $output = $output.substr(hash_hmac('sha256',$output,$key),0,32);
+                }
                 break;
              case "d":
+                if(!$statis){
+                    $string = (string)$string;
+                    if(strlen($string)<=32){
+                        return FALSE;
+                    }
+                    $tanda  = substr($string,-32);
+                    $string = substr($string,0,-32);
+                    if(!hash_equals(substr(hash_hmac('sha256',$string,$key),0,32),$tanda)){
+                        return FALSE;
+                    }
+                }
                 $output = openssl_decrypt(base64_decode($string), $encrypt_method, $key, 0, $iv);
                 break;
         }

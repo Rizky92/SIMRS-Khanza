@@ -1430,8 +1430,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
                                rstampil.getDouble("kapasitas"),rstampil.getDouble("stok"),
                                Valid.roundUp(rstampil.getDouble("harga"),100),
                                rstampil.getDouble("dasar"),(Valid.roundUp(rstampil.getDouble("harga"),100)*rstampil.getDouble("stok")),
-                               rstampil.getString("dosis"),rstampil.getBoolean("pg"),rstampil.getBoolean("sg"),
-                               rstampil.getBoolean("sr"),rstampil.getBoolean("ml")
+                               rstampil.getString("dosis")
                             });
                         }else{
                             tabMode.addRow(new Object[]{
@@ -1442,8 +1441,7 @@ public class DlgPermintaanResepPulang extends javax.swing.JDialog {
                                rstampil.getDouble("kapasitas"),rstampil.getDouble("stok"),
                                Valid.roundUp(rstampil.getDouble("harga"),100),
                                rstampil.getDouble("dasar"),(Valid.roundUp(rstampil.getDouble("harga"),100)*rstampil.getDouble("jml")),
-                               rstampil.getString("dosis"),rstampil.getBoolean("pg"),rstampil.getBoolean("sg"),
-                               rstampil.getBoolean("sr"),rstampil.getBoolean("ml")
+                               rstampil.getString("dosis")
                             });
                         }
                     }

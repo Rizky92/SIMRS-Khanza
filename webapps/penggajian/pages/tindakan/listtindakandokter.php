@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
     $baris        = mysqli_fetch_row($hasil);
@@ -14,17 +18,17 @@
 ?>
 
 <div id="post">
-    <div class="entry">
+    <div class="entry">  
         <div align="center" class="link">
             <a href=?act=DetailTindakan&action=TAMBAH>| Master Tindakan |</a>
             <a href=?act=ListTindakan>| Tindakan Paramedis |</a>
             <a href=?act=ListTindakanDokter>| Tindakan Dokter |</a>
             <a href=?act=ListTindakanSpesialis>| Tindakan Spesialis |</a>
             <a href=?act=HomeAdmin>| Menu Utama |</a>
-        </div>
+        </div>   
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action   = isset($_GET['action'])?$_GET['action']:NULL;
+                $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword  = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword  = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -53,6 +57,18 @@
                                 <td width='15%'><div align='center'>Jumlah Tindakan</div></td>
                                 <td width='25%'><div align='center'>Ttl.JM Tindakan</div></td>
                             </tr>";
+                            $tindakanpegawai = array();
+                            $idpegawai       = array();
+                            while($baris = mysqli_fetch_array($hasil)) {
+                                $idpegawai[] = (int)$baris[0];
+                            }
+                            mysqli_data_seek($hasil,0);
+                            if(count($idpegawai)>0){
+                                $hasil2          = bukaquery("select tindakan.id,master_tindakan.nama,sum(tindakan.jmlh) from master_tindakan inner join tindakan on tindakan.tnd=master_tindakan.id where tindakan.id in (".implode(",",$idpegawai).") and tindakan.tgl like '%".$tahun."-".$bulan."%' group by tindakan.id,tindakan.tnd order by tindakan.id,tindakan.tnd");
+                                while($baris2 = mysqli_fetch_array($hasil2)) {
+                                    $tindakanpegawai[$baris2[0]][] = array($baris2[1],$baris2[2]);
+                                }
+                            }
                             while($baris = mysqli_fetch_array($hasil)) {
                                 $ttljm=$ttljm+$baris[5];
                                 echo "<tr class='isi' title='$baris[1] $baris[2]'>
@@ -64,9 +80,7 @@
                                         <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>$baris[1]</a></td>
                                         <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>$baris[2]</a></td>
                                         <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>";
-                                $_sql2  = "select master_tindakan.nama,sum(tindakan.jmlh) from master_tindakan inner join tindakan on tindakan.tnd=master_tindakan.id where tindakan.id='$baris[0]' and tindakan.tgl like '%".$tahun."-".$bulan."%' group by tindakan.tnd ";
-                                $hasil2 = bukaquery($_sql2);
-                                 while($baris2 = mysqli_fetch_array($hasil2)) {
+                                foreach((isset($tindakanpegawai[$baris[0]])?$tindakanpegawai[$baris[0]]:array()) as $baris2) {
                                       echo "<table width='300px'><tr class='isi3'><td width='200px'>$baris2[0]</td><td>: $baris2[1]</td></tr></table>";
                                  }
                                 echo"&nbsp;</a>
@@ -74,7 +88,7 @@
                                         <td><a href=?act=InputTindakanDokter&action=TAMBAH&id=$baris[0]>".formatDuit($baris[5])."</a></td>
                                      </tr>";
                             }
-                    echo "</table>";
+                    echo "</table>";           
                 } else {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
@@ -92,8 +106,8 @@
         <?php
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=../penggajian/pages/tindakan/laporantindakandokter.php?&keyword=$keyword>| Laporan |</a></div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah, Ttl.JM : ".formatDuit($ttljm)."  <a target=_blank href=../penggajian/pages/tindakan/laporantindakandokter.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
+                    </tr>     
                  </table>");
         ?>
     </div>

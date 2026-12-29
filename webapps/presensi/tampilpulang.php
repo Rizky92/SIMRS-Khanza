@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"tampilpulang.php")){
+        exit(header("Location:index.php"));
+    }
+?>
 
 
 <div id="post">
@@ -71,12 +76,12 @@
                 rekap_presensi.keterlambatan, rekap_presensi.durasi,rekap_presensi.keterangan,
                 rekap_presensi.photo  from pegawai
                 inner join rekap_presensi on pegawai.id=rekap_presensi.id
-                where  rekap_presensi.jam_datang like '$tgl' and pegawai.nik like '%".$keyword."%' or
-                rekap_presensi.jam_datang like '%$tgl%' and pegawai.nama like '%".$keyword."%' or
-                rekap_presensi.jam_datang like '%$tgl%' and rekap_presensi.shift like '%".$keyword."%' or
-                rekap_presensi.jam_datang like '%$tgl%' and rekap_presensi.jam_datang like '%".$keyword."%' or
-                rekap_presensi.jam_datang like '%$tgl%' and rekap_presensi.status like '%".$keyword."%' or
-                rekap_presensi.jam_datang like '%$tgl%' and rekap_presensi.keterlambatan like '%".$keyword."%'
+                where rekap_presensi.jam_datang between '$tgl 00:00:00' and '$tgl 23:59:59' and (pegawai.nik like '%".$keyword."%' or
+                pegawai.nama like '%".$keyword."%' or
+                rekap_presensi.shift like '%".$keyword."%' or
+                rekap_presensi.jam_datang like '%".$keyword."%' or
+                rekap_presensi.status like '%".$keyword."%' or
+                rekap_presensi.keterlambatan like '%".$keyword."%') 
                 order by $urut ";
 
         $hasil=bukaquery($_sql);
@@ -117,9 +122,9 @@
                                 <td valign='Top'>$baris[7]</td>
                                 <td valign='Top'>$baris[8]</td>
                                 <td valign='Top'>$baris[9]<br/>
-                                    <a href=?page=GantiKeterangan&pageion=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
+                                    <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
                                 </td>
-                                <td valign='Top' align='center'>$gb</a></td>
+                                <td valign='Top' align='center'>$gb</td>                          
                              </tr>";$i++;
                     }
             echo "</table>";

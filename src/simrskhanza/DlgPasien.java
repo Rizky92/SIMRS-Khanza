@@ -21,6 +21,7 @@ import bridging.DUKCAPILJakartaCekNik;
 import bridging.PCareNIK;
 import bridging.PCarePeserta;
 import bridging.SatuSehatCekNIK;
+import bridging.SatuSehatCoverage;
 import bridging.YaskiReferensiKabupaten;
 import bridging.YaskiReferensiKecamatan;
 import bridging.YaskiReferensiKelurahan;
@@ -491,6 +492,7 @@ public class DlgPasien extends javax.swing.JDialog {
         NIP.setDocument(new batasInput((byte)30).getKata(NIP));
         TNoPeserta.setDocument(new batasInput((byte)25).getKata(TNoPeserta));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        Carialamat.setDocument(new batasInput((byte)100).getKata(Carialamat));
 
         if(tampilkantni.equals("Yes")){
             chkPolri.setVisible(true);
@@ -666,6 +668,7 @@ public class DlgPasien extends javax.swing.JDialog {
         ppCatatanPasien = new widget.MenuItem();
         ppGabungRM = new widget.MenuItem();
         ppPasienCorona = new widget.MenuItem();
+        ppCoverageSatuSehat = new widget.MenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         Kd2 = new widget.TextBox();
         DlgDemografi = new javax.swing.JDialog();
@@ -1729,6 +1732,21 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(ppPasienCorona);
+
+        ppCoverageSatuSehat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppCoverageSatuSehat.setForeground(new java.awt.Color(50, 50, 50));
+        ppCoverageSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppCoverageSatuSehat.setText("Coverage/Kepesertaan Satu Sehat");
+        ppCoverageSatuSehat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppCoverageSatuSehat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppCoverageSatuSehat.setName("ppCoverageSatuSehat"); // NOI18N
+        ppCoverageSatuSehat.setPreferredSize(new java.awt.Dimension(220, 26));
+        ppCoverageSatuSehat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppCoverageSatuSehatBtnPrintActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppCoverageSatuSehat);
 
         Kd2.setName("Kd2"); // NOI18N
         Kd2.setPreferredSize(new java.awt.Dimension(207, 23));
@@ -3844,7 +3862,7 @@ public class DlgPasien extends javax.swing.JDialog {
                     });
                 }
                 if(chkPolri.isSelected()==true){
-                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                     });
@@ -3875,7 +3893,7 @@ public class DlgPasien extends javax.swing.JDialog {
                         });
                     }
                     if(chkPolri.isSelected()==true){
-                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                        Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                             TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                             kdsatuanpolri.getText(),kdjabatanpolri.getText()
                         });
@@ -3906,7 +3924,7 @@ public class DlgPasien extends javax.swing.JDialog {
                             });
                         }
                         if(chkPolri.isSelected()==true){
-                            Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                            Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                 TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                 kdsatuanpolri.getText(),kdjabatanpolri.getText()
                             });
@@ -3937,7 +3955,7 @@ public class DlgPasien extends javax.swing.JDialog {
                                 });
                             }
                             if(chkPolri.isSelected()==true){
-                                Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                                Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                     TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                     kdsatuanpolri.getText(),kdjabatanpolri.getText()
                                 });
@@ -3968,7 +3986,7 @@ public class DlgPasien extends javax.swing.JDialog {
                                     });
                                 }
                                 if(chkPolri.isSelected()==true){
-                                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?,?","Data",5,new String[]{
+                                    Sequel.menyimpan2("pasien_polri","?,?,?,?,?","Data",5,new String[]{
                                         TNo.getText(),kdgolonganpolri.getText(),kdpangkatpolri.getText(),
                                         kdsatuanpolri.getText(),kdjabatanpolri.getText()
                                     });
@@ -6805,9 +6823,9 @@ public class DlgPasien extends javax.swing.JDialog {
             Valid.MyReportqry("rptLembarGrafik.jasper","report","::[ Lembar Grafik ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
                 "pasien.tmp_lahir, pasien.tgl_lahir, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
                 "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,"+
-                "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten "+
+                   "pasien.pnd, pasien.keluarga, pasien.namakeluarga from pasien inner join kelurahan inner join kecamatan inner join kabupaten inner join propinsi "+
                 "on pasien.kd_kel=kelurahan.kd_kel "+
-                "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab where pasien.no_rkm_medis='"+TNo.getText()+"' ",param);
+                   "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and pasien.kd_prop=propinsi.kd_prop where pasien.no_rkm_medis='"+TNo.getText()+"' ",param);
         }
     }//GEN-LAST:event_MnLembarGrafikActionPerformed
 
@@ -8696,6 +8714,22 @@ public class DlgPasien extends javax.swing.JDialog {
         }else if(NoRmTujuan.getText().trim().equals(TNo.getText().trim())){
             JOptionPane.showMessageDialog(rootPane,"No.R.M dan No.R.M. tujuan tidak boleh sama...!!");
         }else{
+            String alergilama=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",TNo.getText());
+            String alergibaru=Sequel.cariIsi("select alergi_pasien.alergi from alergi_pasien where alergi_pasien.no_rkm_medis=?",NoRmTujuan.getText());
+            if(alergilama.trim().equals("-")){
+                alergilama="";
+            }
+            if(alergibaru.trim().equals("")||(alergibaru.trim().equals("-")&&(!alergilama.trim().equals("")))){
+                alergibaru=alergilama;
+            }else if((!alergilama.trim().equals(""))&&(!alergibaru.toLowerCase().contains(alergilama.trim().toLowerCase()))){
+                alergibaru=alergibaru+", "+alergilama;
+            }
+            if(alergibaru.length()>80){
+                JOptionPane.showMessageDialog(rootPane,"Tidak bisa digabung, gabungan data alergi kedua No.R.M. lebih dari 80 karakter :\n"+alergibaru+"\nSilahkan ringkas dulu data alerginya, kemudian gabungkan kembali...!");
+            }else{
+                if(!alergibaru.trim().equals("")){
+                    Sequel.menyimpan2("alergi_pasien","?,?",2,new String[]{NoRmTujuan.getText(),alergibaru},"no_rkm_medis=?","alergi=?",2,new String[]{alergibaru,NoRmTujuan.getText()});
+                }
             Sequel.mengedit("bayar_piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
@@ -8786,9 +8820,57 @@ public class DlgPasien extends javax.swing.JDialog {
             Sequel.mengedit("tagihan_bpd_jateng","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
+                Sequel.mengedit("tagihan_bpd_jabar","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_bpd_papua","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_briva","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
             Sequel.mengedit("tagihan_mandiri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
+                Sequel.mengedit("booking_mcu_perusahaan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("referensi_mobilejkn_bpjs","norm=?","norm=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("penilaian_bayi_baru_lahir","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("penilaian_medis_ranap_neonatus","no_rkm_medis_ibu=?","no_rkm_medis_ibu=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit3("pasien_wearable","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit3("satu_sehat_coverage","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_kunjungan_umum","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_pendaftaran","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_internal","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_khusus","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("pcare_rujuk_subspesialis","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("sisrute_rujukan_keluar","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
+                Sequel.mengedit("tagihan_sadewa","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+                    NoRmTujuan.getText(),TNo.getText()
+                });
             if(Sequel.meghapustf("pasien","no_rkm_medis",TNo.getText())==true){
                 if(tbPasien.getSelectedRow()!= -1){
                     tabMode.removeRow(tbPasien.getSelectedRow());
@@ -8797,6 +8879,7 @@ public class DlgPasien extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
             }
             WindowGabungRM.dispose();
+        }
         }
     }//GEN-LAST:event_BtnSimpan6ActionPerformed
 
@@ -10017,7 +10100,7 @@ public class DlgPasien extends javax.swing.JDialog {
                 "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj) as alamatpj from pasien "+
                 "inner join kelurahan inner join kecamatan inner join kabupaten inner join suku_bangsa "+
                 "inner join penjab inner join propinsi on pasien.kd_prop=propinsi.kd_prop and pasien.kd_pj=penjab.kd_pj and pasien.kd_kel=kelurahan.kd_kel "+
-                "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab  where pasien.no_rkm_medis='"+TNo.getText()+"' ",param);
+                   "and pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and pasien.suku_bangsa=suku_bangsa.id where pasien.no_rkm_medis='"+TNo.getText()+"' ",param);
         }
     }//GEN-LAST:event_MnCover1ActionPerformed
 
@@ -10037,6 +10120,8 @@ public class DlgPasien extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo2",Sequel.cariGambar("select setting.logo from setting"));
             Valid.MyReportqry("rptKartuBerobat8.jasper","report","::[ Kartu Periksa Pasien ]::","select pasien.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, pasien.jk, "+
                 "pasien.tmp_lahir, pasien.tgl_lahir, concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, pasien.gol_darah, pasien.pekerjaan,"+
                 "pasien.stts_nikah,pasien.agama,pasien.tgl_daftar,pasien.no_tlp,pasien.umur,pasien.nm_ibu,"+
@@ -10065,6 +10150,25 @@ public class DlgPasien extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_ppPasienCoronaBtnPrintActionPerformed
+
+    private void ppCoverageSatuSehatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCoverageSatuSehatBtnPrintActionPerformed
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data pasien sudah habis...!!!!");
+            TNo.requestFocus();
+        }else if(TNm.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data pasien dengan menklik data pada table...!!!");
+            tbPasien.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            SatuSehatCoverage form=new SatuSehatCoverage(null,false);
+            form.isCek();
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            form.setPasien(TNo.getText(),Kdpnj.getText());
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }//GEN-LAST:event_ppCoverageSatuSehatBtnPrintActionPerformed
 
     private void ChkAccorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAccorActionPerformed
         switch (TabRawat.getSelectedIndex()) {
@@ -10143,7 +10247,8 @@ public class DlgPasien extends javax.swing.JDialog {
                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-               "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+               "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik,pasien.kd_pj,pasien.alamat as alamatpasien,"+
+               "kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,pasien.alamatpj,pasien.kelurahanpj,pasien.kecamatanpj,pasien.kabupatenpj,pasien.propinsipj from pasien "+
                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
@@ -10162,7 +10267,10 @@ public class DlgPasien extends javax.swing.JDialog {
                         rs.getString(20),"Klik Kanan, Tampilkan Banyak Daftar",rs.getString(21),rs.getString(22),
                         rs.getString("suku_bangsa"),rs.getString("nama_suku_bangsa"),rs.getString("bahasa_pasien"),
                         rs.getString("nama_bahasa"),rs.getString("kode_perusahaan"),rs.getString("nama_perusahaan"),
-                        rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat")
+                        rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat"),
+                        rs.getString("kd_pj"),rs.getString("alamatpasien"),rs.getString("nm_kel"),rs.getString("nm_kec"),rs.getString("nm_kab"),
+                        rs.getString("nm_prop"),rs.getString("alamatpj"),rs.getString("kelurahanpj"),rs.getString("kecamatanpj"),
+                        rs.getString("kabupatenpj"),rs.getString("propinsipj")
                     });
                 }
             }catch(Exception e){
@@ -10192,7 +10300,8 @@ public class DlgPasien extends javax.swing.JDialog {
                "pasien.pnd, pasien.keluarga, pasien.namakeluarga,penjab.png_jawab,pasien.no_peserta,pasien.pekerjaanpj,"+
                "concat(pasien.alamatpj,', ',pasien.kelurahanpj,', ',pasien.kecamatanpj,', ',pasien.kabupatenpj,', ',pasien.propinsipj),"+
                "perusahaan_pasien.kode_perusahaan,perusahaan_pasien.nama_perusahaan,pasien.bahasa_pasien,"+
-               "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik from pasien "+
+               "bahasa_pasien.nama_bahasa,pasien.suku_bangsa,suku_bangsa.nama_suku_bangsa,pasien.nip,pasien.email,cacat_fisik.nama_cacat,pasien.cacat_fisik,pasien.kd_pj,pasien.alamat as alamatpasien,"+
+               "kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab,propinsi.nm_prop,pasien.alamatpj,pasien.kelurahanpj,pasien.kecamatanpj,pasien.kabupatenpj,pasien.propinsipj from pasien "+
                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab inner join perusahaan_pasien on perusahaan_pasien.kode_perusahaan=pasien.perusahaan_pasien "+
                "inner join cacat_fisik on pasien.cacat_fisik=cacat_fisik.id inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
@@ -10211,7 +10320,10 @@ public class DlgPasien extends javax.swing.JDialog {
                         rs.getString(20),"Klik Kanan, Tampilkan Banyak Daftar",rs.getString(21),rs.getString(22),
                         rs.getString("suku_bangsa"),rs.getString("nama_suku_bangsa"),rs.getString("bahasa_pasien"),
                         rs.getString("nama_bahasa"),rs.getString("kode_perusahaan"),rs.getString("nama_perusahaan"),
-                        rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat")
+                        rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat"),
+                        rs.getString("kd_pj"),rs.getString("alamatpasien"),rs.getString("nm_kel"),rs.getString("nm_kec"),rs.getString("nm_kab"),
+                        rs.getString("nm_prop"),rs.getString("alamatpj"),rs.getString("kelurahanpj"),rs.getString("kecamatanpj"),
+                        rs.getString("kabupatenpj"),rs.getString("propinsipj")
                     });
                 }
             }catch(Exception e){
@@ -10717,6 +10829,7 @@ public class DlgPasien extends javax.swing.JDialog {
     private widget.MenuItem ppGrafikPerPekerjaan;
     private widget.MenuItem ppGrafikjkbayi;
     private widget.MenuItem ppKelahiranBayi;
+    private widget.MenuItem ppCoverageSatuSehat;
     private widget.MenuItem ppPasienCorona;
     private widget.MenuItem ppRegistrasi;
     private widget.MenuItem ppRegistrasi1;
@@ -11721,6 +11834,7 @@ public class DlgPasien extends javax.swing.JDialog {
         ppRiwayat.setEnabled(akses.getresume_pasien());
         ppCatatanPasien.setEnabled(akses.getcatatan_pasien());
         ppPasienCorona.setEnabled(akses.getpasien_corona());
+        ppCoverageSatuSehat.setEnabled(akses.getsatu_sehat_coverage());
         asalform=akses.getform();
     }
 

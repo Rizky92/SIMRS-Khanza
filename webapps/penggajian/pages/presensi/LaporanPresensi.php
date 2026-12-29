@@ -1,4 +1,14 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])){
+     exit(header("Location:../../index.php"));
+ }
  include '../../../conf/conf.php';
 ?>
 <html>
@@ -18,9 +28,9 @@
         }else{
             $bulan    = $bulan;
         }
-        $keyword      = $_GET['keyword'];
+        $keyword      = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword      = validTeks($keyword);
-        $_sql         = "SELECT pegawai.id,pegawai.nik,pegawai.nama FROM pegawai where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.nik ASC";
+        $_sql         = "SELECT pegawai.id,pegawai.nik,pegawai.nama,rekap.jmlhb,rekap.lemburhb,rekap.jmlhr,rekap.lemburhr FROM pegawai left join (select presensi.id,nullif(sum(presensi.jns='HB'),0) as jmlhb,sum(if(presensi.jns='HB',presensi.lembur,null)) as lemburhb,nullif(sum(presensi.jns='HR'),0) as jmlhr,sum(if(presensi.jns='HR',presensi.lembur,null)) as lemburhr from presensi where presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns in ('HB','HR') group by presensi.id) rekap on rekap.id=pegawai.id where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.nik ASC";
         $hasil        = bukaquery($_sql);
         $jumlah       = mysqli_num_rows($hasil);
         if(mysqli_num_rows($hasil)!=0) {
@@ -35,19 +45,13 @@
                         <td width='100px'><div align='center'>Index Lembur HR</div></td>
                     </tr>";
             while($baris = mysqli_fetch_array($hasil)) {
-                $_sql2   = "select count(presensi.id),sum(presensi.lembur) from presensi where presensi.id='$baris[0]' and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HB' group by presensi.id";
-                $hasil2  = bukaquery($_sql2);
-                $baris2  = mysqli_fetch_array($hasil2);
-                $_sql3   = "select count(presensi.id),sum(presensi.lembur) from presensi where presensi.id='$baris[0]' and presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns='HR' group by presensi.id";
-                $hasil3  = bukaquery($_sql3);
-                $baris3  = mysqli_fetch_array($hasil3);
                 echo "<tr class='isi'>
                         <td>".@$baris[1]."&nbsp;</td>
                         <td>".@$baris[2]."&nbsp;</td>
-                        <td>".@$baris2[0]."&nbsp;</td>
-                        <td>".@$baris2[1]."&nbsp;</td>
-                        <td>".@$baris3[0]."&nbsp;</td>
-                        <td>".@$baris3[1]."&nbsp;</td>
+                        <td>".$baris["jmlhb"]."&nbsp;</td>
+                        <td>".$baris["lemburhb"]."&nbsp;</td>
+                        <td>".$baris["jmlhr"]."&nbsp;</td>
+                        <td>".$baris["lemburhr"]."&nbsp;</td>
                      </tr>";
             }
             echo "</table>";

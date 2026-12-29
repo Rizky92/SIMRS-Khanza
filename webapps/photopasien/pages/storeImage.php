@@ -1,21 +1,33 @@
 <?php
     require_once('../../conf/conf.php');
-    session_start();
-
-    if(file_exists(host()."/webapps/photopasien/pages/upload/".$_SESSION["pasien"].".jpeg")){
-        @unlink(host()."/webapps/photopasien/pages/upload/".$_SESSION["pasien"].".jpeg");
+    ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
     }
-
-    $img            = $_POST["image"];
+    session_start();
+    if(!isset($_SESSION['ses_admin_photopasien'])){
+        exit(header("Location:../index.php"));
+    }
+    
+    $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);
-    $image_type_aux = explode("image/", $image_parts[0]);
-    $image_type     = $image_type_aux[1];
-    $image_base64   = base64_decode($image_parts[1]);
-    $fileName       = $_SESSION['pasien'].".jpeg";
+    $image_base64   = isset($image_parts[1])?base64_decode($image_parts[1],true):false;
+    if(($image_base64===false)||(substr($image_base64,0,3)!=="\xFF\xD8\xFF")){
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gambar belum diambil atau tidak valid, silahkan ulangi ..!!</font></center>");
+    }
+    $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
-    file_put_contents($file, $image_base64);
-    Ubah2("personal_pasien","gambar='pages/upload/$fileName' where no_rkm_medis='".$_SESSION['pasien']."'");
+    $norm           = validTeks((isset($_POST['pasien'])?$_POST['pasien']:(isset($_SESSION['pasien'])?$_SESSION['pasien']:"")));
+    $lama           = getOne("select personal_pasien.gambar from personal_pasien where personal_pasien.no_rkm_medis='$norm'");
+    if(@file_put_contents($file, $image_base64)!==false){
+        Ubah2("personal_pasien","gambar='pages/upload/$fileName' where no_rkm_medis='$norm'");
+        hapusBerkasLama($folderPath,$lama,"personal_pasien","gambar");
+    } else {
+        exit("<center><br><br><font face='tahoma' size='4' color='#545454'>Gagal menyimpan gambar, silahkan ulangi ..!!</font></center>");
+    }
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <body>

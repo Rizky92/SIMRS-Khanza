@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
@@ -38,7 +38,6 @@
         </div>
     </div>
 </div>
-<script src="js/jquery.js"></script>
 <script type="text/javascript">
     $(document).ready(my_function());
 

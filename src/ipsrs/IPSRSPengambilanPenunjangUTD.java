@@ -100,6 +100,7 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
         tbDokter.setDefaultRenderer(Object.class, new WarnaTable());
 
         Nip.setDocument(new batasInput((byte)10).getKata(Nip));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
     }
 
@@ -538,8 +539,10 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
     }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
-        runBackground(() ->tampil());
+        runBackground(() ->{
+            tampil();
         isTotal();
+        });
     }//GEN-LAST:event_BtnCari1ActionPerformed
 
     private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCari1KeyPressed
@@ -586,12 +589,12 @@ public class IPSRSPengambilanPenunjangUTD extends javax.swing.JDialog {
 
     private void NipKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NipKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
             TCari.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select nm_bangsal from petugas where kd_bangsal='"+Nip.getText()+"'",Nama);
+            Sequel.cariIsi("select petugas.nama from petugas where petugas.nip='"+Nip.getText()+"'",Nama);
             //kdke.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnPetugasActionPerformed(null);

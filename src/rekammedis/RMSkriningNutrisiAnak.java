@@ -182,6 +182,7 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         SpO2.setDocument(new batasInput((byte)5).getKata(SpO2));
         Alergi.setDocument(new batasInput((int)100).getKata(Alergi));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
+        KetLapor.setDocument(new batasInput((byte)10).getKata(KetLapor));
 
         ChkInput.setSelected(false);
         isForm();
@@ -1894,8 +1895,8 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2566,6 +2567,8 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         Nilai4.setText("0");
         TotalHasil.setText("0");
         LabelSkrining.setText("Risiko Rendah");
+        Lapor.setSelectedIndex(0);
+        KetLapor.setText("");
         BB.requestFocus();
     }
 
@@ -2576,7 +2579,7 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(11,13));
-            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,15));
+            Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(14,16));
             Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(17,19));
             BB.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             TBPB.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());

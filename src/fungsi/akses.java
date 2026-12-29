@@ -223,7 +223,8 @@ public final class akses {
             pembayaran_bank_mandiri=false,penilaian_ulang_nyeri=false,penilaian_terapi_wicara=false,bpjs_obat_23hari_apotek=false,pengkajian_restrain=false,
             bpjs_kunjungan_sep_apotek=false,bpjs_monitoring_klaim_apotek=false,bpjs_daftar_pelayanan_obat_apotek=false,penilaian_awal_medis_ralan_paru=false,
             catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,
-            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_mapping_diet=false,
+            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,
+            satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_mapping_penjab=false,satu_sehat_coverage=false,satu_sehat_mapping_diet=false,
             satu_sehat_mapping_obat=false,dapur_ringkasan_pembelian=false,satu_sehat_kirim_medication=false,satu_sehat_kirim_medicationrequest=false,
             penatalaksanaan_terapi_okupasi=false,satu_sehat_kirim_medicationdispense=false,hasil_usg_neonatus=false,hasil_endoskopi_faring_laring=false,
             satu_sehat_mapping_radiologi=false,satu_sehat_kirim_servicerequest_radiologi=false,hasil_endoskopi_hidung=false,satu_sehat_kirim_specimen_radiologi=false,
@@ -280,7 +281,10 @@ public final class akses {
             pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,
             pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,
             pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,
-            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false;
+            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false,
+            penilaian_awal_keperawatan_intensif_dewasa=false,master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,
+            master_masalah_keperawatan_intensif_anak=false,master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,
+            master_rencana_keperawatan_intensif_neonatus=false;
 
     private static boolean edit_hapus_spo_medis = false,
         edit_hapus_spo_nonmedis = false,
@@ -1350,6 +1354,8 @@ public final class akses {
                         akses.hapus_edit_sep_bpjs=akses.getBoolean(rs2, "hapus_edit_sep_bpjs");
                         akses.satu_sehat_kirim_diet=akses.getBoolean(rs2, "satu_sehat_kirim_diet");
                         akses.satu_sehat_kirim_nutritionorder=rs2.getBoolean("satu_sehat_kirim_nutritionorder");
+                        akses.satu_sehat_mapping_penjab=rs2.getBoolean("satu_sehat_mapping_penjab");
+                        akses.satu_sehat_coverage=rs2.getBoolean("satu_sehat_coverage");
                         akses.satu_sehat_mapping_diet=rs2.getBoolean("satu_sehat_mapping_diet");
                         akses.satu_sehat_mapping_obat=akses.getBoolean(rs2, "satu_sehat_mapping_obat");
                         akses.dapur_ringkasan_pembelian=akses.getBoolean(rs2, "dapur_ringkasan_pembelian");
@@ -1634,8 +1640,17 @@ public final class akses {
                         akses.rekap_kepatuhan_bundle_hais=akses.getBoolean(rs2, "rekap_kepatuhan_bundle_hais");
                         akses.rekap_kepatuhan_audit_ppi=akses.getBoolean(rs2, "rekap_kepatuhan_audit_ppi");
                         akses.rekap_pasien_isolasi=akses.getBoolean(rs2, "rekap_pasien_isolasi");
-                        akses.penilaian_awal_keperawatan_invasif_non_bedah=rs2.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");
-                        akses.penilaian_awal_fungsi_kognitif_moca_ina=rs2.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");
+                        akses.penilaian_awal_keperawatan_invasif_non_bedah=akses.getBoolean(rs2, "penilaian_awal_keperawatan_invasif_non_bedah");
+                        akses.penilaian_awal_fungsi_kognitif_moca_ina=akses.getBoolean(rs2, "penilaian_awal_fungsi_kognitif_moca_ina");
+                        akses.penilaian_awal_keperawatan_intensif_dewasa=akses.getBoolean(rs2, "penilaian_awal_keperawatan_intensif_dewasa");
+                        akses.master_masalah_keperawatan_intensif=akses.getBoolean(rs2, "master_masalah_keperawatan_intensif");
+                        akses.master_rencana_keperawatan_intensif=akses.getBoolean(rs2, "master_rencana_keperawatan_intensif");
+                        akses.penilaian_awal_keperawatan_intensif_anak=akses.getBoolean(rs2, "penilaian_awal_keperawatan_intensif_anak");
+                        akses.master_masalah_keperawatan_intensif_anak=akses.getBoolean(rs2, "master_masalah_keperawatan_intensif_anak");
+                        akses.master_rencana_keperawatan_intensif_anak=akses.getBoolean(rs2, "master_rencana_keperawatan_intensif_anak");
+                        akses.penilaian_awal_keperawatan_intensif_neonatus=akses.getBoolean(rs2, "penilaian_awal_keperawatan_intensif_neonatus");
+                        akses.master_masalah_keperawatan_intensif_neonatus=akses.getBoolean(rs2, "master_masalah_keperawatan_intensif_neonatus");
+                        akses.master_rencana_keperawatan_intensif_neonatus=akses.getBoolean(rs2, "master_rencana_keperawatan_intensif_neonatus");
                         try (PreparedStatement psx = koneksi.prepareStatement("select * from set_akses_edit_sementara where id_user = ? and now() < tgl_selesai")) {
                             psx.setString(1, user);
                             try (ResultSet rsx = psx.executeQuery()) {
@@ -2683,6 +2698,8 @@ public final class akses {
         akses.hapus_edit_sep_bpjs=isadmin;
         akses.satu_sehat_kirim_diet=isadmin;
         akses.satu_sehat_kirim_nutritionorder=false;
+        akses.satu_sehat_mapping_penjab=false;
+        akses.satu_sehat_coverage=false;
         akses.satu_sehat_mapping_diet=false;
         akses.satu_sehat_mapping_obat=isadmin;
         akses.dapur_ringkasan_pembelian=isadmin;
@@ -2970,6 +2987,15 @@ public final class akses {
         akses.rekap_pasien_isolasi=isadmin;
         akses.penilaian_awal_keperawatan_invasif_non_bedah=isadmin;
         akses.penilaian_awal_fungsi_kognitif_moca_ina=isadmin;
+        akses.penilaian_awal_keperawatan_intensif_dewasa=isadmin;
+        akses.master_masalah_keperawatan_intensif=isadmin;
+        akses.master_rencana_keperawatan_intensif=isadmin;
+        akses.penilaian_awal_keperawatan_intensif_anak=isadmin;
+        akses.master_masalah_keperawatan_intensif_anak=isadmin;
+        akses.master_rencana_keperawatan_intensif_anak=isadmin;
+        akses.penilaian_awal_keperawatan_intensif_neonatus=isadmin;
+        akses.master_masalah_keperawatan_intensif_neonatus=isadmin;
+        akses.master_rencana_keperawatan_intensif_neonatus=isadmin;
         akses.edit=isadmin;
         akses.tglSelesai=-1;
     }
@@ -4020,6 +4046,8 @@ public final class akses {
     public static boolean gethapus_edit_sep_bpjs(){return akses.hapus_edit_sep_bpjs;}
     public static boolean getsatu_sehat_kirim_diet(){return akses.satu_sehat_kirim_diet;}
     public static boolean getsatu_sehat_kirim_nutritionorder(){return akses.satu_sehat_kirim_nutritionorder;}
+    public static boolean getsatu_sehat_mapping_penjab(){return akses.satu_sehat_mapping_penjab;}
+    public static boolean getsatu_sehat_coverage(){return akses.satu_sehat_coverage;}
     public static boolean getsatu_sehat_mapping_diet(){return akses.satu_sehat_mapping_diet;}
     public static boolean getsatu_sehat_mapping_obat(){return akses.satu_sehat_mapping_obat;}
     public static boolean getdapur_ringkasan_pembelian(){return akses.dapur_ringkasan_pembelian;}
@@ -4307,6 +4335,15 @@ public final class akses {
     public static boolean getrekap_pasien_isolasi(){return akses.rekap_pasien_isolasi;}
     public static boolean getpenilaian_awal_keperawatan_invasif_non_bedah(){return akses.penilaian_awal_keperawatan_invasif_non_bedah;}
     public static boolean getpenilaian_awal_fungsi_kognitif_moca_ina(){return akses.penilaian_awal_fungsi_kognitif_moca_ina;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_dewasa(){return akses.penilaian_awal_keperawatan_intensif_dewasa;}
+    public static boolean getmaster_masalah_keperawatan_intensif(){return akses.master_masalah_keperawatan_intensif;}
+    public static boolean getmaster_rencana_keperawatan_intensif(){return akses.master_rencana_keperawatan_intensif;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_anak(){return akses.penilaian_awal_keperawatan_intensif_anak;}
+    public static boolean getmaster_masalah_keperawatan_intensif_anak(){return akses.master_masalah_keperawatan_intensif_anak;}
+    public static boolean getmaster_rencana_keperawatan_intensif_anak(){return akses.master_rencana_keperawatan_intensif_anak;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_neonatus(){return akses.penilaian_awal_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_masalah_keperawatan_intensif_neonatus(){return akses.master_masalah_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_rencana_keperawatan_intensif_neonatus(){return akses.master_rencana_keperawatan_intensif_neonatus;}
     public static boolean getakses_edit_sementara() {akses.setEdit();return akses.edit;}
     public static void resetEdit() {
         akses.edit = false;

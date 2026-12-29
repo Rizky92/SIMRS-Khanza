@@ -1,6 +1,14 @@
 <?php
     header("X-Robots-Tag: noindex", true);
-    ob_start();
+    header("X-Frame-Options: SAMEORIGIN");
+    header("X-Content-Type-Options: nosniff");
+    ob_start("ob_gzhandler",1048576);
+    ini_set("session.cookie_httponly","1");
+    ini_set("session.cookie_samesite","Lax");
+    ini_set("session.use_strict_mode","1");
+    if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+        ini_set("session.cookie_secure","1");
+    }
     session_start();
     date_default_timezone_set('Asia/Jakarta');
     require_once('conf/command.php');
@@ -12,7 +20,7 @@
     header("Pragma: no-cache");
 
     if(!isset($_SESSION["nama_instansi"])){
-        $querypengaturan                    = bukaquery("select * from setting");
+        $querypengaturan                    = bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.kode_ppk,setting.kode_ppkinhealth,setting.kode_ppkkemenkes from setting");
         while($pengaturan = mysqli_fetch_array($querypengaturan)) {
             $_SESSION["nama_instansi"]      = $pengaturan["nama_instansi"];
             $_SESSION["alamat_instansi"]    = $pengaturan["alamat_instansi"];

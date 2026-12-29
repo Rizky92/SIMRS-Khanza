@@ -509,8 +509,10 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
     private void NoRawatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoRawatKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
             setNoRm(NoRawat.getText());
-            runBackground(() ->tampiltindakan());
-            runBackground(() ->tampilobat());
+            runBackground(() ->{
+                tampiltindakan();
+                tampilobat();
+            });
         }
     }//GEN-LAST:event_NoRawatKeyPressed
 
@@ -931,8 +933,6 @@ public final class DlgBarcodeRanap extends javax.swing.JDialog {
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCariObat.getText().length()>2){
-                        runBackground(() ->tampilobat());
-                    }if(TCariObat.getText().length()>2){
                         runBackground(() ->tampilobat());
                     }
                 }

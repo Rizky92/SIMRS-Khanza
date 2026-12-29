@@ -1,8 +1,12 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
-
+   
    $tahun     = empty($baris[0])?date("Y"):$baris[0];
    $blnini    = empty($baris[1])?date("m"):$baris[1];
    $hari      = empty($baris[2])?date("d"):$baris[2];
@@ -19,7 +23,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             =isset($_GET['action'])?$_GET['action']:NULL;
+                $action             =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 =validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $TglPres            =validTeks(isset($_GET['TglPres'])?$_GET['TglPres']:date('d'));
                 $tgl                =$tahun."-".$bulan."-".$TglPres;
@@ -32,12 +36,12 @@
                 $_sqlnext         = "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                 $hasilnext        = bukaquery($_sqlnext);
                 $barisnext        = mysqli_fetch_row($hasilnext);
-                @$next            = $barisnext[0];
+                $next            = isset($barisnext[0])?$barisnext[0]:0;
 
                 $_sqlprev         = "SELECT id FROM pegawai WHERE id<'$id' order by id desc limit 1";
                 $hasilprev        = bukaquery($_sqlprev);
                 $barisprev        = mysqli_fetch_row($hasilprev);
-                @$prev            = $barisprev[0];
+                $prev            = isset($barisprev[0])?$barisprev[0]:0;
 
                 if(empty($prev)){
                     $prev=$next;
@@ -74,9 +78,9 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 =validTeks(trim($_POST['id']));
+                    $id                 =validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $tgl                =$tahun."-".$bulan."-01";
-                    $jml                =validangka(trim($_POST['jml']));
+                    $jml                =validangka(trim(isset($_POST['jml'])?$_POST['jml']:""));
                     if ((isset($id))&&(isset($jml))) {
                         switch($action) {
                             case "TAMBAH":
@@ -102,15 +106,13 @@
                 $_sql = "SELECT tgl,id,jml from tambahjaga  where id='$id' and tgl like '%".$tahun."-".$bulan."%' ORDER BY tgl ASC ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                         <tr class='head'>
                             <td width='10%'><div align='center'>Proses</div></td>
                             <td width='90%'><div align='center'>Jml.Tambahan Jaga</div></td>
                         </tr>";
-                while($baris = mysqli_fetch_array($hasil)) {
+                while($baris = mysqli_fetch_array($hasil)) {                        
                   echo "<tr class='isi'>
                             <td width='70'>
                                 <center>"; ?>
@@ -129,15 +131,15 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" tambahjaga "," id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."'","?act=InputTambahJaga&action=TAMBAH&id=$id");
+                    Hapus(" tambahjaga "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."'","?act=InputTambahJaga&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah <a target=_blank href=http://".host()."/webapps/penggajian/pages/lampiran/LaporanTambahJaga.php?id=$id&tahun=$tahun&bulan=$bulan>| Laporan |</a></div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah <a target=_blank href=pages/lampiran/LaporanTambahJaga.php?id=$id&tahun=$tahun&bulan=$bulan>| Laporan |</a></div></td>                        
+                    </tr>     
                  </table>");
         ?>
     </div>

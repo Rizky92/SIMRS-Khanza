@@ -238,9 +238,11 @@ public final class DlgCariKonversi extends javax.swing.JDialog {
     private void isHitung(){
         if((!n1.getText().equals(""))&&(!n2.getText().equals(""))){
             if(!nmsat1.getText().equals(nmsat2.getText())){
-                try {
-                    ResultSet rs=koneksi.createStatement().executeQuery(
-                            "select nilai,nilai_konversi from konver_sat where kode_sat='"+kdsat1.getSelectedItem()+"' and sat_konversi='"+kdsat2.getSelectedItem()+"'");
+                try (
+                    java.sql.Statement stat=koneksi.createStatement();
+                    ResultSet rs=stat.executeQuery(
+                            "select nilai,nilai_konversi from konver_sat where kode_sat='"+kdsat1.getSelectedItem()+"' and sat_konversi='"+kdsat2.getSelectedItem()+"'")
+                ) {
                     if(rs.next()){
                         n2.setText(Double.toString(Double.parseDouble(n1.getText())*(rs.getDouble(2)/rs.getDouble(1))));
                     }else if(!rs.next()){

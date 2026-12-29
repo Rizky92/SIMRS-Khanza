@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
 
@@ -34,7 +34,7 @@
      }
 
     function formProtek() {
-        $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+        $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
         if (!cekSessiPasien()) {
             $form = array ('HomeUser','FasilitasKamarUser','InformasiKamarUser','FasilitasRadiologiUser','FasilitasLaboratUser',
                 'FasilitasOperasiUser','FasilitasOnlineUser','JadwalDokterUser','CekPoliUser','CekAsuransiUser','RiwayatPeriksa',
@@ -47,7 +47,7 @@
                 'PersetujuanRencanaPemulangan','PersetujuanPenyerahanResepRalan','PersetujuanPernyataanPasienUmum','PersetujuanPernyataanPulangAPS',
                 'PersetujuanTransferAntarRuang','PersetujuanRawatInap','PersetujuanPenundaanPelayanan','PersetujuanPenolakanAnjuranMedis',
                 'PersetujuanRestrain','PersetujuanPenolakanTindakan','BuktiPelaksanaanEdukasi','BuktiPelayananRehabilitasi','KartuPasien',
-                'TampilPermintaanLab','TampilHasilLab','UpdatePassword','RiwayatMCU','HasilMCU','HasilLabPK','HasilLabMB','HasilLabPA',
+                'TampilPermintaanLab','UpdatePassword','RiwayatMCU','HasilMCU','HasilLabPK','HasilLabMB','HasilLabPA',
                 'HasilRad','HasilUSGKandungan','HasilUSGUrologi','HasilUSGGynecologi','HasilUSGNeonatus','HasilEKG','HasilEcho','HasilSlitLamp',
                 'HasilEndoskopiFaring','HasilEndoskopiHidung','HasilEndoskopiTelinga','AmbilPersetujuanUmum','AmbilPersetujuanRencanaPemulangan',
                 'AmbilPenyerahanResepRalan','AmbilPersetujuanPernyataanPasienUmum','AmbilPersetujuanRawatInap','AmbilPersetujuanTransferAntarRuang',
@@ -174,7 +174,6 @@
                 case "KartuPasien"                             : include_once("pages/listkartu.php"); break;
                 case "KoneksiWearable"                         : include_once("pages/listwearable.php"); break;
                 case "TampilPermintaanLab"                     : include_once("pages/listtampilpermintaanlab.php"); break;
-                case "TampilHasilLab"                          : include_once("pages/listtampilhasillab.php"); break;
                 case "UpdatePassword"                          : include_once("pages/updatepassword.php"); break;
                 case "RiwayatMCU"                              : include_once("pages/listriwayatmcu.php"); break;
                 case "HasilMCU"                                : include_once("pages/listhasilmcu.php"); break;

@@ -696,8 +696,8 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
                     nopermintaan.getText(),no_inventaris.getText(),nip.getText(),Valid.SetTgl(tgl_permintaan.getSelectedItem()+"")+" "+tgl_permintaan.getSelectedItem().toString().substring(11,19),deskripsi.getText()
                 })==true){
                 Sequel.mengedit("inventaris","no_inventaris='"+no_inventaris.getText()+"'","status_barang='Perbaikan'");
-                runBackground(() ->tampil());
                 emptTeks();
+                runBackground(() ->tampil());
             }
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -760,8 +760,8 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
                         if(Sequel.mengedittf("permintaan_perbaikan_inventaris","no_permintaan=?","no_permintaan=?,no_inventaris=?,nik=?,tanggal=?,deskripsi_kerusakan=?",6,new String[]{
                                 nopermintaan.getText(),no_inventaris.getText(),nip.getText(),Valid.SetTgl(tgl_permintaan.getSelectedItem()+"")+" "+tgl_permintaan.getSelectedItem().toString().substring(11,19),deskripsi.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
                             })==true){
-                                runBackground(() ->tampil());
                                 emptTeks();
+                                runBackground(() ->tampil());
                         }
                     }else{
                         JOptionPane.showMessageDialog(null,"Harus diubah oleh yang meminta perbaikan...!!");
@@ -770,8 +770,8 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
                     if(Sequel.mengedittf("permintaan_perbaikan_inventaris","no_permintaan=?","no_permintaan=?,no_inventaris=?,nik=?,tanggal=?,deskripsi_kerusakan=?",6,new String[]{
                             nopermintaan.getText(),no_inventaris.getText(),nip.getText(),Valid.SetTgl(tgl_permintaan.getSelectedItem()+"")+" "+tgl_permintaan.getSelectedItem().toString().substring(11,19),deskripsi.getText(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString()
                         })==true){
-                            runBackground(() ->tampil());
                             emptTeks();
+                            runBackground(() ->tampil());
                     }
                 }
             }

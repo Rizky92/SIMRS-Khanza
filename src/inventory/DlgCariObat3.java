@@ -53,6 +53,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
     private int i=0,jml=0;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
     private ResultSet rstampilbarang,rsstokmasuk,rspemberian,rskeluar,rsretur,rscariharga,rspasien;
     private PreparedStatement pstampilbarang,psstokmasuk,pspemberian,pskeluar,psretur,psimpanretur,pscariharga,
                               pshapusobat,pshapusretur,psobatsimpan,psupdategudang,psupdategudang2,pspasien;
@@ -447,8 +448,9 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
-                try {
+                try {  
                     Sequel.AutoComitFalse();
+                    sukses=true;
                     jml=tbObat.getRowCount();
                     for(i=0;i<jml;i++){
                         harga=0;
@@ -490,7 +492,8 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                                 }
                             }
                         } catch (Exception e) {
-                            System.out.println("Notofikasi : "+e);
+                            sukses=false;
+                            System.out.println("Notifikasi : "+e);
                         } finally{
                             if(rscariharga != null){
                                 rscariharga.close();
@@ -531,9 +534,12 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                             retur=0;
                         }
 
-                        Sequel.menghapustfSmc("detail_pemberian_obat", "status = 'Ranap' and no_rawat = ? and tgl_perawatan = ? and kode_brng = ? and no_batch = ? and no_faktur = ?",
+                        sukses = Sequel.menghapustfSmc("detail_pemberian_obat", "status = 'Ranap' and no_rawat = ? and tgl_perawatan = ? and kode_brng = ? and no_batch = ? and no_faktur = ?",
                             TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem()+""), tbObat.getValueAt(i,1).toString(), tbObat.getValueAt(i,13).toString(), tbObat.getValueAt(i,14).toString());
 
+                        if (sukses) {
+                            
+                        }
                         if(retur>0){
                             psretur=koneksi.prepareStatement(
                                 "select sum(returpasien.jml) as jml from returpasien where returpasien.no_rawat=? and "+
@@ -559,6 +565,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                                     }
                                 }
                             } catch (Exception e) {
+                                sukses=false;
                                 System.out.println("Notifikasi : "+e);
                             } finally{
                                 if(rsretur != null){
@@ -654,37 +661,46 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                 pspasien=koneksi.prepareStatement(
                         "select pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.umur from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "where reg_periksa.no_rawat=?");
-                pspasien.setString(1,TNoRw.getText());
-                rspasien=pspasien.executeQuery();
-                while(rspasien.next()){
-                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                    for(i=0;i<tbObat.getRowCount();i++){
-                        Sequel.menyimpan("temporary","'"+i+"','"+
-                                tbObat.getValueAt(i,2).toString()+"','"+
-                                tbObat.getValueAt(i,3).toString()+"','"+
-                                tbObat.getValueAt(i,4).toString()+"','"+
-                                tbObat.getValueAt(i,5).toString()+"','"+
-                                tbObat.getValueAt(i,6).toString()+"','"+
-                                tbObat.getValueAt(i,7).toString()+"','"+
-                                tbObat.getValueAt(i,8).toString()+"','"+
-                                tbObat.getValueAt(i,9).toString()+"','"+
-                                tbObat.getValueAt(i,10).toString()+"','"+
-                                tbObat.getValueAt(i,11).toString()+"','"+
-                                tbObat.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Data User");
+                try {
+                    pspasien.setString(1,TNoRw.getText());
+                    rspasien=pspasien.executeQuery();
+                    while(rspasien.next()){
+                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        for(i=0;i<tbObat.getRowCount();i++){
+                            Sequel.menyimpan("temporary","'"+i+"','"+
+                                    tbObat.getValueAt(i,2).toString()+"','"+
+                                    tbObat.getValueAt(i,3).toString()+"','"+
+                                    tbObat.getValueAt(i,4).toString()+"','"+
+                                    tbObat.getValueAt(i,5).toString()+"','"+
+                                    tbObat.getValueAt(i,6).toString()+"','"+
+                                    tbObat.getValueAt(i,7).toString()+"','"+
+                                    tbObat.getValueAt(i,8).toString()+"','"+
+                                    tbObat.getValueAt(i,9).toString()+"','"+
+                                    tbObat.getValueAt(i,10).toString()+"','"+
+                                    tbObat.getValueAt(i,11).toString()+"','"+
+                                    tbObat.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Data User");
+                        }
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("norm",rspasien.getString("no_rkm_medis"));
+                        param.put("namapasien",rspasien.getString("nm_pasien"));
+                        param.put("jkel",rspasien.getString("jk"));
+                        param.put("umur",rspasien.getString("umur"));
+                        param.put("tanggal",Valid.SetTgl(Tanggal.getSelectedItem()+""));param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        Valid.MyReportqry("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                     }
-                    Map<String, Object> param = new HashMap<>();
-                    param.put("norm",rspasien.getString("no_rkm_medis"));
-                    param.put("namapasien",rspasien.getString("nm_pasien"));
-                    param.put("jkel",rspasien.getString("jk"));
-                    param.put("umur",rspasien.getString("umur"));
-                    param.put("tanggal",Valid.SetTgl(Tanggal.getSelectedItem()+""));param.put("namars",akses.getnamars());
-                    param.put("alamatrs",akses.getalamatrs());
-                    param.put("kotars",akses.getkabupatenrs());
-                    param.put("propinsirs",akses.getpropinsirs());
-                    param.put("kontakrs",akses.getkontakrs());
-                    param.put("emailrs",akses.getemailrs());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    Valid.MyReportqry("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                } finally{
+                    if(rspasien!=null){
+                        rspasien.close();
+                    }
+                    if(pspasien!=null){
+                        pspasien.close();
+                    }
                 }
             } catch (Exception ex) {
                 System.out.println(ex);
@@ -1063,7 +1079,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
         }else if(kelas.getText().equals("Kelas 3")){
             Jeniskelas.setSelectedItem("Kelas 3");
         }else if(kelas.getText().equals("Kelas Utama")){
-            Jeniskelas.setSelectedItem("Utama");
+            Jeniskelas.setSelectedItem("Utama/BPJS");
         }else if(kelas.getText().equals("Kelas VIP")){
             Jeniskelas.setSelectedItem("VIP");
         }else if(kelas.getText().equals("Kelas VVIP")){

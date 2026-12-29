@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
 
@@ -28,7 +28,7 @@
     }
 
     function formProtek() {
-            $aksi=isset($_GET['act'])?$_GET['act']:NULL;
+            $aksi=isset($_REQUEST['act'])?$_REQUEST['act']:NULL;
             if (!cekUser()) {
                     $form = array ('HomeAdmin','Pengguna','olahpengguna','InputBidang','InputLokasi',
                                   'ListLokasi','ListBidang','InputBidang','ListPendidikan','InputPendidikan',
@@ -52,7 +52,8 @@
                                   'InputKelompokJabatan','InputResikoKerja','ListResikoKerja','InputEmergencyIndex','ListEmergencyIndex',
                                   'InputPencapaianKinerja','ListPencapaianKinerja','InputEvaluasiKinerja','ListEvaluasiKinerja',
                                   'DetailEvaluasiKinerja','DetailPencapaianKinerja','ListCariRiwayatKinerja','InputRiwayatSuratPeringatan',
-                                  'ListRiwayatSuratPeringatan','ListKodeShiftSmc','ListMappingPinSmc'
+                                  'ListRiwayatSuratPeringatan','ListPeg','InputRj','DetailTindakanRj','InputRiwayatGaji','ListPerpustakaanPenelitian',
+                                  'InputRiwayatKinerja','ListCariRiwayatPencapaian','InputRiwayatPencapaian','ListKodeShiftSmc','ListMappingPinSmc'
                              );
 
                             foreach ($form as $page) {
@@ -62,6 +63,23 @@
                                         break;
                                 }
                             }
+                    }else if($_SESSION['ses_admin_kepegawaian']=="paijo"){
+                        $formuser = array ('BayarPinjam','DetailBpjs','DetailHarianBulanan','DetailJamsostek','DetailKoperasi',
+                                      'DetailPenerimaTunjanganBulanan','DetailPenerimaTunjanganHarian','DetailPinjam','DetailPresensi',
+                                      'DetailTindakan','DetailTindakanRj','DetailTunjanganBulanan','DetailTunjanganHarian','Home','HomeAdmin',
+                                      'InputAkte','InputDansos','InputIndex','InputInsentif','InputJagaMalam','InputJasLa','InputJasaLain',
+                                      'InputKeanggotaan','InputPasien','InputPenerimaAkte','InputPenerimaResume','InputPenerimaTuslah',
+                                      'InputPenerimaWarung','InputPotongan','InputResume','InputRj','InputSetJagaMalam','InputSetLemburHB',
+                                      'InputSetLemburHR','InputSetTambahJaga','InputSetTunjanganHadir','InputTahun','InputTambahJaga',
+                                      'InputTidakHadir','InputTindakan','InputTindakanDokter','InputTindakanSpesialis','InputTuslah','InputWarung',
+                                      'Kontak','ListAkte','ListInsentif','ListJasLa','ListKS','ListKeanggotaan','ListLampiran','ListPinjam',
+                                      'ListPotongan','ListPresensi','ListResume','ListRj','ListTindakan','ListTindakanDokter',
+                                      'ListTindakanSpesialis','ListTunjangan','ListTuslah','ListWarung'
+                                 );
+                        if (($aksi!==NULL)&&(!in_array($aksi,$formuser,true))) {
+                                echo "<META HTTP-EQUIV = 'Refresh' Content = '0; URL = ?act=HomeAdmin'>";
+                                exit;
+                    }
                     }
 
     }
@@ -71,8 +89,6 @@
             formProtek();
             switch ($aksi) {
                 case 'Kontak'                           : include_once('pages/kontak.php'); break;
-                case 'InputLokasi'                      : include_once('pages/lokasi/inputlokasi.php'); break;
-                case 'ListLokasi'                       : include_once('pages/lokasi/listlokasi.php'); break;
                 case 'ListBidang'                       : include_once('pages/bidang/listbidang.php'); break;
                 case 'InputBidang'                      : include_once('pages/bidang/inputbidang.php'); break;
                 case 'ListPendidikan'                   : include_once('pages/pendidikan/listpendidikan.php'); break;
@@ -100,7 +116,6 @@
                 case 'ListTuslah'                       : include_once('pages/tuslah/listtuslah.php'); break;
                 case 'InputTuslah'                      : include_once('pages/tuslah/inputtuslah.php'); break;
                 case 'InputPenerimaTuslah'              : include_once('pages/tuslah/inputpenerimatuslah.php'); break;
-                case 'ListPegawai'                      : include_once('pages/pegawai/listpegawai.php'); break;
                 case 'ListPeg'                          : include_once('pages/pegawai/listpeg.php'); break;
                 case 'SisaDankes'                       : include_once('pages/pegawai/detaildankes.php'); break;
                 case 'InputPegawai'                     : include_once('pages/pegawai/inputpegawai.php'); break;
@@ -109,13 +124,11 @@
                 case 'DetailEvaluasiKinerja'            : include_once('pages/pegawai/detailevaluasikinerja.php'); break;
                 case 'DetailPencapaianKinerja'          : include_once('pages/pegawai/detailpencapaiankinerja.php'); break;
                 case 'EditIndexPegawai'                 : include_once('pages/pegawai/editindex.php'); break;
-                case 'PrintPegawai'                     : include_once('pages/pegawai/laporanpegawai.php'); break;
                 case 'ListKeanggotaan'                  : include_once('pages/keanggotaan/listkeanggotaan.php'); break;
                 case 'DetailKoperasi'                   : include_once('pages/keanggotaan/detailkoperasi.php'); break;
                 case 'DetailJamsostek'                  : include_once('pages/keanggotaan/detailjamsostek.php'); break;
                 case 'DetailBpjs'                       : include_once('pages/keanggotaan/detailbpjs.php'); break;
                 case 'InputKeanggotaan'                 : include_once('pages/keanggotaan/inputkeanggotaan.php'); break;
-                case 'InputPangkat'                     : include_once('pages/pangkat/inputpangkat.php'); break;
                 case 'ListJam'                          : include_once('pages/jam/detailjam.php'); break;
                 case 'ListPotongan'                     : include_once('pages/potongan/listpotongan.php'); break;
                 case 'InputDansos'                      : include_once('pages/potongan/inputdansos.php'); break;
@@ -127,7 +140,6 @@
                 case 'InputTindakan'                    : include_once('pages/tindakan/inputtindakan.php'); break;
                 case 'InputTindakanDokter'              : include_once('pages/tindakan/inputtindakandokter.php'); break;
                 case 'InputTindakanSpesialis'           : include_once('pages/tindakan/inputtindakanspesialis.php'); break;
-                case 'InputDiklat'                      : include_once('pages/diklat/inputdiklat.php'); break;
                 case 'ListTunjangan'                    : include_once('pages/tunjangan/listtunjangan.php'); break;
                 case 'DetailHarianBulanan'              : include_once('pages/tunjangan/detailharianbulanan.php'); break;
                 case 'DetailTunjanganHarian'            : include_once('pages/tunjangan/detailtunjanganharian.php'); break;
@@ -156,7 +168,6 @@
                 case 'ListRj'                           : include_once('pages/rawat/listrj.php'); break;
                 case 'DetailTindakanRj'                 : include_once('pages/rawat/detailtindakanrj.php'); break;
                 case 'HomeAdmin'                        : include_once('pages/home.php'); break;
-                case 'InputDataAdmin'                   : include_once('pages/aturadmin.php'); break;
                 case 'InputTahun'                       : include_once('pages/aturtahun.php'); break;
                 case 'ListPresensi'                     : include_once('pages/presensi/listpresensi.php'); break;
                 case 'DetailPresensi'                   : include_once('pages/presensi/detailpresensi.php'); break;

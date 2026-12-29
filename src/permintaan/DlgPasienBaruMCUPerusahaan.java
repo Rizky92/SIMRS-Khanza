@@ -537,6 +537,7 @@ public class DlgPasienBaruMCUPerusahaan extends javax.swing.JDialog {
                 }
             }
         }
+        LCount.setText(""+tabMode.getRowCount());
 
         if(tabMode.getRowCount()==0){
             status="Selesai";

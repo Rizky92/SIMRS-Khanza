@@ -1,10 +1,9 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 <head>
-   <link rel="stylesheet" type="text/css" href="capca.css">
 </head>
 <body>
      <section id="appointment" data-stellar-background-ratio="3">
@@ -24,7 +23,9 @@
                             <?php
                                 $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                                 if (isset($BtnLogin)) {
-                                    if(@$_SESSION["Capcay"]!= getOne2("select aes_encrypt(".cleankar($_POST["inputcaptcha"]).",'windi')")){
+                                    $capcay = isset($_SESSION["Capcay_epasien"])?$_SESSION["Capcay_epasien"]:NULL;
+                                    unset($_SESSION["Capcay_epasien"]);
+                                    if(empty($capcay)||($capcay!==preg_replace('/[^0-9]/','',(string)(isset($_POST["inputcaptcha"])?$_POST["inputcaptcha"]:"")))){
                                         echo "<form id=\"appointment-form\" role=\"form\" onsubmit=\"return validasiIsi();\" method=\"post\" action=\"\" enctype=multipart/form-data>
                                                     <div class=\"col-md-12 col-sm-12\">
                                                         <label for=\"norme\">Nomer Rekam Medis</label>
@@ -58,13 +59,13 @@
                                                     </div>
                                                </form>";
                                     }else{
-                                        unset($_SESSION['Capcay']);
-                                        $usere      = cleankar($_POST['norme']);
-                                        $passworde  = validTeks($_POST['passworde']);
+                                        $usere      = cleankar(isset($_POST['norme'])?$_POST['norme']:"");
+                                        $passworde  = validTeks(isset($_POST['passworde'])?$_POST['passworde']:"");
                                         if(strlen($usere)>30){
                                             header('Location: https://www.google.com');
                                         }else{
                                             if(getOne2("select count(*) from personal_pasien where md5(no_rkm_medis)=md5('$usere') and password=aes_encrypt('$passworde','windi')")>0){
+                                                session_regenerate_id(true);
                                                 $_SESSION["ses_pasien"]= encrypt_decrypt($usere,"e");
                                                 exit(header("Location:index.php"));
                                             }else{

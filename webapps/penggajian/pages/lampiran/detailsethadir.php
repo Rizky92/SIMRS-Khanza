@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
@@ -7,7 +12,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action   =isset($_GET['action'])?$_GET['action']:NULL;
+                $action   =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tnj      = validTeks(isset($_GET['tnj'])?$_GET['tnj']:NULL);
                 echo "<input type=hidden name=tnj  value=$tnj><input type=hidden name=action value=$action>";
             ?>
@@ -23,7 +28,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $tnj                = validangka(trim($_POST['tnj']));
+                    $tnj                = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
                     if (isset($tnj)) {
                         switch($action) {
                             case "TAMBAH":

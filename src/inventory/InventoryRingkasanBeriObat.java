@@ -971,7 +971,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
                                             append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                                 }
 
@@ -1017,7 +1017,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
                                             append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                                 }
 
@@ -1063,7 +1063,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
                                             append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
                                             append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
-                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                                    append("<td valign='top' align='right'>").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,5).toString()))).append("</td>").
                                         append("</tr>");
                                 }
 
@@ -1099,7 +1099,7 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                     "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Jumlah\";\"Total\"\n"
                                 );
                                 for(i=0;i<tabMode.getRowCount();i++){
-                                    htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\";\"").append(tabMode.getValueAt(i,4)).append("\";\"").append(tabMode.getValueAt(i,5)).append("\"\n");
+                                    htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\";\"").append(tabMode.getValueAt(i,4)).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tabMode.getValueAt(i,5).toString()))).append("\"\n"); 
                                 }
 
                                 f = new File("RingkasanBeriObat.csv");

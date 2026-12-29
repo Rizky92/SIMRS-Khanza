@@ -14,13 +14,13 @@
         reportsqlinjection();
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
-            $petugas       = validTeks4(str_replace("_"," ",$_GET['petugas']),20);
-            $tanggal       = validTeks4(str_replace("_"," ",$_GET['tanggal']),20);
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+            $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20);
+            $tanggal        = validTeks4(str_replace("_"," ",(isset($_GET['tanggal'])?$_GET['tanggal']:"")),20);
             $tanggal       = explode(' ', $tanggal);
             $tanggal[1]    = implode(':', str_split($tanggal[1], 2));
             $tanggal       = implode(' ', $tanggal);
-            $nonota        = str_replace(": ","",getOne("select temporary_bayar_ralan.temp2 from temporary_bayar_ralan where temporary_bayar_ralan.temp9='$petugas' and temporary_bayar_ralan.temp1='No.Nota'"));
+            $nonota         = str_replace(": ","",(string)getOne("select temporary_bayar_ralan.temp2 from temporary_bayar_ralan where temporary_bayar_ralan.temp9='$petugas' and temporary_bayar_ralan.temp1='No.Nota'"));
             $norawat       = getOne("select nota_jalan.no_rawat from nota_jalan where nota_jalan.no_nota='$nonota'");
             $kodecarabayar = getOne("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat='$norawat'");
             $carabayar     = getOne("select penjab.png_jawab from penjab where penjab.kd_pj='$kodecarabayar'");
@@ -215,7 +215,7 @@
                                     <table width='100%' bgcolor='#ffffff' align='left' border='0' padding='0' cellspacing='0' cellpadding='0'>
                                         <tr class='isi12' padding='0'>
                                          <td padding='0' width='50%' align=center><font color='000000' size='1'  face='Tahoma'>&nbsp;</td>
-                                         <td padding='0' width='50%' align='center'><font color='000000' size='1'  face='Tahoma'>".getOne("select setting.kabupaten from setting").", ".$tanggal."</font></td>
+                                         <td padding='0' width='50%' align='center'><font color='000000' size='1'  face='Tahoma'>".$setting["kabupaten"].", ".$tanggal."</font></td>
                                         </tr>
                                         <tr class='isi12' padding='0'>
                                          <td padding='0' width='50%' align=center><font color='000000' size='1'  face='Tahoma'>Petugas</td>
@@ -223,14 +223,15 @@
                                         </tr>
                                         <tr class='isi12' padding='0'>
                                          <td padding='0' width='50%' align=center><font color='000000' size='1'  face='Tahoma'>";
-                                            if(getOne("select count(petugas.nama) from petugas where petugas.nip='$petugas'")>=1){
-                                                $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                            $namapetugas = getOne("select petugas.nama from petugas where petugas.nip='$petugas'");
+                                            if($namapetugas!==null){
+                                                $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                                 $errorCorrectionLevel   = 'L';
                                                 $matrixPointSize        = 4;
-                                                QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".getOne("select petugas.nama from petugas where petugas.nip='$petugas'")."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".$tanggal, $filename, $errorCorrectionLevel, $matrixPointSize, 2);
-                                                echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".getOne("select petugas.nama from petugas where petugas.nip='$petugas'")." )";
+                                                QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".$namapetugas."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".$tanggal, $filename, $errorCorrectionLevel, $matrixPointSize, 2);
+                                                echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".$namapetugas." )";
                                             }else{
-                                                $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                                $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                                 $errorCorrectionLevel   = 'L';
                                                 $matrixPointSize        = 4;
                                                 QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh Admin Utama\nID ADMIN\n".$tanggal, $filename, $errorCorrectionLevel, $matrixPointSize, 2);

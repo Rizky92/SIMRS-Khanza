@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baristh      = mysqli_fetch_row($hasil);
@@ -13,15 +17,17 @@
     <div class="entry">
         <form name="frm_pelatihan" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action      = isset($_GET['action'])?$_GET['action']:NULL;
+                $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                 if($action == "TAMBAH"){
-                    $id          = validTeks(str_replace("_"," ",isset($_GET['id']))?str_replace("_"," ",$_GET['id']):NULL);
                     $persen      = "";
                 }else if($action == "UBAH"){
                     $_sql        = "SELECT pembagian_warung.id,pembagian_warung.persen FROM pembagian_warung WHERE pembagian_warung.id='$id' ";
                     $hasil       = bukaquery($_sql);
                     $baris       = mysqli_fetch_row($hasil);
+                    if(!$baris){
+                        $baris = array_fill(0,2,"");
+                    }
                     $id          = $baris[0];
                     $persen      = $baris[1];
                 }
@@ -57,7 +63,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id          = validTeks(trim($_POST['id']));
+                    $id          = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                     $persen      = "100";
                     if ((isset($id))&&(isset($persen))) {
                         switch($action) {

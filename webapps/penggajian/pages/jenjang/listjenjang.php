@@ -1,18 +1,18 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
 ?>
 <div id="post">
-    <div class="entry">
+    <div class="entry">   
     <div align="center" class="link">
         <a href=?act=InputJenjang&action=TAMBAH>| Input Data |</a>
         <a href=?act=ListJenjang>| List Data |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>
+    </div>   
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-                $action  = isset($_GET['action'])?$_GET['action']:NULL;
+                $action  = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $keyword = trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
                 $keyword = validTeks($keyword);
                 echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";
@@ -57,7 +57,7 @@
                              </tr>";
                     }
             echo "</table>";
-
+            
         } else {
             echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
@@ -67,13 +67,13 @@
                         <td width='20%'><div align='center'>Tunjangan Jabatan</div></td>
                         <td width='10%'><div align='center'>Index</div></td>
                     </tr>
-                  </table>";
+                  </table>";    
         }
-
+        
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" jnj_jabatan "," kode ='".validTeks($_GET['kode'])."' ","?act=ListJenjang");
+                Hapus(" jnj_jabatan "," kode ='".validTeks(isset($_GET['kode'])?$_GET['kode']:"")."' ","?act=ListJenjang");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -82,10 +82,11 @@
     </div>
     <?php
         if(mysqli_num_rows($hasil)!=0) {
+            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjang.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Laporan</a> | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjangExel.php?iyem=".encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e").">Excel</a> |</div></td>
-                    </tr>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjang.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjangExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>
+                    </tr>     
                  </table>");
         }
     ?>

@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
     $_sql      = "SELECT * FROM set_tahun";
     $hasil     = bukaquery($_sql);
     $baris     = mysqli_fetch_row($hasil);
@@ -15,7 +19,7 @@
 <div id="post">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
-            $action             = isset($_GET['action'])?$_GET['action']:NULL;
+            $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
             $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
             $TglPres            = validTeks(isset($_GET['tgl'])?substr($_GET['tgl'],8,10):date('d'));
             $JamDatang          = validTeks(isset($_GET['JamDatang'])?$_GET['JamDatang']:"00");
@@ -35,11 +39,11 @@
             $_sqlnext         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' and pegawai.jbtn like '%dokter spesialis%' order by pegawai.id asc limit 1";
             $hasilnext        	= bukaquery($_sqlnext);
             $barisnext        	= mysqli_fetch_row($hasilnext);
-            @$next              = $barisnext[0];
+            $next              = isset($barisnext[0])?$barisnext[0]:0;
             $_sqlprev         	= "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' and pegawai.jbtn like '%dokter spesialis%' order by pegawai.id desc limit 1";
             $hasilprev        	= bukaquery($_sqlprev);
             $barisprev        	= mysqli_fetch_row($hasilprev);
-            @$prev              = $barisprev[0];
+            $prev              = isset($barisprev[0])?$barisprev[0]:0;
             if(empty($next)){
                 $next=$prev;
             }
@@ -121,17 +125,17 @@
                     $MenitDatang        = validTeks(isset($_POST['MenitDatang'])?$_POST['MenitDatang']:"00");
                     $DetikDatang        = validTeks(isset($_POST['DetikDatang'])?$_POST['DetikDatang']:"00");
                     $tgl                = validTeks($tahun."-".$bulan."-01 ".$JamDatang.":".$MenitDatang.":".$DetikDatang);
-                    $tnd                = trim($_POST['tnd']);
+                    $tnd                = trim(isset($_POST['tnd'])?$_POST['tnd']:"");
                     $tnd                = validTeks($tnd);
                     $_sql               = "SELECT master_tindakan.jm FROM master_tindakan where master_tindakan.id='$tnd'";
                     $hasil              = bukaquery($_sql);
                     $baris              = mysqli_fetch_array($hasil);
-                    $jm                 = $baris[0];
+                    $jm                 = isset($baris[0])?$baris[0]:0;
                     $nm_pasien          = trim(isset($_POST['nm_pasien']))?trim($_POST['nm_pasien']):NULL;
                     $nm_pasien          = validTeks($nm_pasien);
                     $kamar              = trim(isset($_POST['kamar']))?trim($_POST['kamar']):NULL;
                     $kamar              = validTeks($kamar);
-                    $diagnosa           = trim(isset($_POST['diagnosa'])?trim($_POST['diagnosa']):NULL);
+                    $diagnosa           = trim(isset($_POST['diagnosa'])?$_POST['diagnosa']:"");
                     $diagnosa           = validTeks($diagnosa);
                     $jmlh               = trim(isset($_POST['jmlh']))?trim($_POST['jmlh']):NULL;
                     $jmlh               = validangka($jmlh);
@@ -152,7 +156,7 @@
                             break;
                         case "UBAH":
                             try {
-                                Ubah(" tindakan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."' and tnd ='".validTeks($_GET['tnd'])."' and nm_pasien ='".validTeks($_GET['nm_pasien'])."' "," detail tindakan ");
+                                Ubah(" tindakan ","jmlh='$jmlh',jm='$ttljm' WHERE id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."' "," detail tindakan ");
                                 echo"<meta http-equiv='refresh' content='1;URL=?act=InputTindakanSpesialis&action=TAMBAH&id=$id'>";
                             } catch(mysqli_sql_exception $e) {
                                 echo "<b style='color:red'>Gagal mengubah</b>";
@@ -185,8 +189,8 @@
                     echo "<tr class='isi' title='$baris[3], $baris[4], $baris[5]'>
                             <td width='70'>
                                 <center>
-                                <a href=?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".str_replace(" ","_",$baris[5])."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>";?>
-                                <a href="?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=<?php print str_replace(" ","_",$baris[5])?>&tgl=<?php print $baris[0] ?>&tnd=<?php print $baris[2] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href=?act=InputTindakanSpesialis&action=UBAH&nm_pasien=".urlencode(str_replace(" ","_",$baris[5]))."&tgl=".substr($baris[0],0,10)."&id=".$baris[1]."&tnd=".$baris[2]."&jmlh=".$baris[8].">[edit]</a>";?>
+                                <a href="?act=InputTindakanSpesialis&action=HAPUS&nm_pasien=<?php print urlencode(str_replace(" ","_",$baris[5]))?>&tgl=<?php print $baris[0] ?>&tnd=<?php print $baris[2] ?>&id=<?php print $baris[1] ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>
@@ -214,7 +218,7 @@
     <?php
         if ($action=="HAPUS") {
             try {
-                Hapus(" tindakan "," id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."' and tnd ='".validTeks($_GET['tnd'])."' and nm_pasien ='".validTeks(str_replace("_"," ",$_GET['nm_pasien']))."'","?act=InputTindakanSpesialis&action=TAMBAH&id=$id");
+                Hapus(" tindakan "," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".preg_replace('/[^0-9: \-]/','',(isset($_GET['tgl'])?$_GET['tgl']:""))."' and tnd ='".validTeks(isset($_GET['tnd'])?$_GET['tnd']:"")."' and nm_pasien ='".validTeks(str_replace("_"," ",(isset($_GET['nm_pasien'])?$_GET['nm_pasien']:"")))."'","?act=InputTindakanSpesialis&action=TAMBAH&id=$id");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }

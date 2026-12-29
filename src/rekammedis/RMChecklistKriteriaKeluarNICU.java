@@ -1806,8 +1806,8 @@ public final class RMChecklistKriteriaKeluarNICU extends javax.swing.JDialog {
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
             TCari.setText("");
+            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -2434,7 +2434,7 @@ public final class RMChecklistKriteriaKeluarNICU extends javax.swing.JDialog {
         Infeksi1.setSelectedItem("Tidak");
         Infeksi2.setSelectedItem("Tidak");
         Infeksi3.setSelectedItem("Tidak");
-        Keputusan.setSelectedItem("Tidak");
+        Keputusan.setSelectedIndex(2);
         Keterangan.setText("");
         Tanggal.setDate(new Date());
         Respirasi1.requestFocus();

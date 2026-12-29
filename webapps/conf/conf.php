@@ -1,5 +1,5 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"conf")){
         exit(header("Location:../index.php"));
     }
 
@@ -11,6 +11,55 @@
     define('USERHYBRIDWEB', 'yanghack');
     define('PASHYBRIDWEB', 'sialselamanya');
 
+    foreach($_GET as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_GET[$kunciinput]="";
+        }
+    }
+    foreach($_POST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_POST[$kunciinput]="";
+        }
+    }
+    foreach($_REQUEST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_REQUEST[$kunciinput]="";
+        }
+    }
+    foreach($_COOKIE as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_COOKIE[$kunciinput]="";
+        }
+    }
+    foreach($_FILES as $kunciinput=>$nilaiinput){
+        if(!is_array($nilaiinput)||is_array(isset($nilaiinput["name"])?$nilaiinput["name"]:"")){
+            unset($_FILES[$kunciinput]);
+        }
+    }
+    unset($kunciinput,$nilaiinput);
+
+    if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
+        $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
+    }else if(!empty($_SERVER["HTTP_REFERER"])){
+        $lintassitus=(strcasecmp((string)parse_url($_SERVER["HTTP_REFERER"],PHP_URL_HOST),(string)parse_url("http://".(isset($_SERVER["HTTP_HOST"])?$_SERVER["HTTP_HOST"]:""),PHP_URL_HOST))!==0);
+    }else{
+        $lintassitus=false;
+    }
+    if($lintassitus){
+        if($_SERVER["REQUEST_METHOD"]!=="GET"){
+            http_response_code(403);
+            exit("Permintaan dari situs lain ditolak");
+        }
+        if(count(array_diff(array_keys($_GET),array("act")))>0){
+            header("Content-Type: text/html; charset=UTF-8");
+            exit("<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='robots' content='noindex'><title>Konfirmasi</title></head><body style='font-family:sans-serif;text-align:center;margin-top:60px'>Tautan ini dibuka dari situs lain.<br/><br/><a href='".htmlspecialchars($_SERVER["REQUEST_URI"],ENT_QUOTES)."'>Lanjutkan</a></body></html>");
+        }
+    }
+    unset($lintassitus);
+    if(!headers_sent()&&!ini_get("zlib.output_compression")&&!ob_get_length()){
+        ob_start("ob_gzhandler",1048576);
+    }
+    
     function host(){
         global $db_hostname;
         return $db_hostname;
@@ -18,27 +67,31 @@
 
     function  bukakoneksi(){
      	global $db_hostname, $db_username, $db_password, $db_name, $db_port;
-         $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port)
-         or die ("<font color=red><h3>Not Connected ..!!</h3></font>");
-         $db_select=mysqli_select_db($konektor, $db_name)
-         or die("<font color=red><h3>Cannot chose database..!!</h3></font>". mysqli_error($konektor));
+         try{
+             $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port);
+         }catch(mysqli_sql_exception $e){
+             $konektor=false;
+         }
+         if(!$konektor){
+             die("<font color=red><h3>Not Connected ..!!</h3></font>");
+         }
+         try{
+             $db_select=mysqli_select_db($konektor, $db_name);
+         }catch(mysqli_sql_exception $e){
+             $db_select=false;
+         }
+         if(!$db_select){
+             mysqli_close($konektor);
+             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+         }
 	return $konektor;
     }
 
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
 
     function cleankar($dirty){
-	$konektor=bukakoneksi();
-	$clean = mysqli_real_escape_string($konektor,$dirty);
-	mysqli_close($konektor);
+	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
-    }
-
-    function mysql_safe_query($format) {
-        $args = array_slice(func_get_args(),1);
-        $args = array_map('mysql_safe_string',$args);
-        $query = vsprintf($format,$args);
-        return mysqli_query($query);
     }
 
     function validUrl($url){
@@ -51,7 +104,7 @@
         if ($data === null) {
             return '';
         }
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -104,7 +157,7 @@
     }
 
     function validTeks2($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -156,7 +209,7 @@
     }
 
     function validTeks3($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -211,10 +264,12 @@
             return '';
         }
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -269,10 +324,12 @@
 
     function validTeks5($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -326,10 +383,12 @@
 
     function validTeks6($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -380,10 +439,12 @@
 
     function validTeks7($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -434,12 +495,70 @@
         return $save;
     }
 
+    function validNamaFile($nama){
+        $nama  = basename(str_replace("\\","/",(string)$nama));
+        if($nama==""){
+            return "";
+        }
+        $titik = strrpos($nama,".");
+        $ext   = ($titik===false)?"":preg_replace('/[^a-z0-9]/','',strtolower(substr($nama,$titik+1)));
+        $dasar = trim(preg_replace('/[^A-Za-z0-9_\-]+/','_',($titik===false)?$nama:substr($nama,0,$titik)),"_");
+        if($dasar==""){
+            $dasar = date("YmdHis");
+        }
+        return $dasar.($ext==""?"":".".$ext);
+    }
+
+    function validIsiUpload($file){
+        $fp = @fopen((string)$file,"rb");
+        if($fp===false){
+            return false;
+        }
+        $aman = true;
+        $sisa = "";
+        while(!feof($fp)){
+            $blok = $sisa.fread($fp,1048576);
+            if(preg_match('/<\?php|__halt_compiler/i',$blok)){
+                $aman = false;
+                break;
+            }
+            $sisa = substr($blok,-15);
+        }
+        fclose($fp);
+        return $aman;
+    }
+
+    function namaFileAcak($ext){
+        return bin2hex(random_bytes(16)).($ext==""?"":".".$ext);
+    }
+
+    function namaUploadAcak($nama){
+        $nama  = validNamaFile($nama);
+        if($nama==""){
+            return "";
+        }
+        $titik = strrpos($nama,".");
+        return namaFileAcak(($titik===false)?"":substr($nama,$titik+1));
+    }
+
+    function hapusBerkasLama($folder,$lama,$tabel,$kolom){
+        $lama   = (string)$lama;
+        $berkas = $folder.basename($lama);
+        if(($lama!="")&&preg_match('/\.(jpe?g|pdf)$/i',$berkas)&&is_file($berkas)){
+            if(getOne("select count(*) from ".$tabel." where ".$kolom."='".str_replace(array("\\","'"),array("\\\\","\\'"),$lama)."'")==0){
+                @unlink($berkas);
+            }
+        }
+    }
+
     function validTeks8($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -489,10 +608,12 @@
 
     function validTeks9($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -653,7 +774,7 @@
     function bukaquery($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
-        or die (mysqli_error($konektor)."Silahkan hubungi administrator..!");
+        or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
         mysqli_close($konektor);
         return $result;
     }
@@ -681,7 +802,7 @@
     function bukainput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
-        or die(mysqli_error()."<br/><font color=red><b>Gagal..!!</b>");
+        or die("<br/><font color=red><b>Gagal..!!</b>");
         mysqli_close($konektor);
         return $result;
     }
@@ -717,8 +838,7 @@
     }
 
     function InsertData2($tabelname,$attrib) {
-        $command = bukaquery("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
-        return $command;
+        return InsertData($tabelname,$attrib);
     }
 
     function EditData($tabelname,$attrib) {
@@ -733,8 +853,7 @@
     }
 
     function Ubah2($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
-        return $command;
+        return EditData($tabelname,$attrib);
     }
 
     function Hapus($tabelname,$param,$hal) {
@@ -776,11 +895,6 @@
          echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
-    }
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)=explode('-',$tanggal);
@@ -814,19 +928,19 @@
     }
 
     function formatDuit($duit){
-        return "Rp. ".number_format($duit,0,",",".").",-";
+        return "Rp. ".number_format((float)$duit,0,",",".").",-";
     }
 
     function formatDuit2($duit){
-        return @number_format((float)$duit,0,",",".")."";
+        return ($duit==="")?"":number_format((float)$duit,0,",",".")."";
     }
 
     function formatDec($duit){
-        return round($duit);
+        return round((float)$duit);
     }
 
     function formatRound($duit){
-        return str_replace(".",",",round($duit,5));
+        return str_replace(".",",",round((float)$duit,5));
     }
 
     function JumlahBaris($result) {
@@ -837,6 +951,14 @@
         $hasil=bukaquery($sql);
         list($result) =mysqli_fetch_array($hasil);
         return $result;
+    }
+
+    function getBarisCache($sql) {
+        static $cache = array();
+        if(!array_key_exists($sql,$cache)){
+            $cache[$sql] = mysqli_fetch_array(bukaquery($sql));
+        }
+        return $cache[$sql];
     }
 
     function getOne3($sql,$string) {
@@ -983,16 +1105,7 @@
     }
 
     function loadThn4(){
-        $thnini=date('Y');
-        //echo "<option>-&nbsp</option>";
-        for($thn=$thnini; $thn>=1960; $thn--){
-            $thn_leng=strlen($thn);
-            if ($thn_leng==1)
-            $i="0".$thn;
-            else
-            $i=$thn;
-            echo "<option value=$i>$i</option>";
-        }
+        loadThnnow();
     }
 
     function loadThn5(){
@@ -1062,7 +1175,7 @@
                 $output = base64_encode(openssl_encrypt($string, $encrypt_method, $key, 0, $iv));
                 break;
              case "d":
-                $output = openssl_decrypt(base64_decode($string), $encrypt_method, $key, 0, $iv);
+                $output = openssl_decrypt(base64_decode((string)$string), $encrypt_method, $key, 0, $iv);
                 break;
         }
 
@@ -1082,13 +1195,14 @@
     }
 
     function Terbilang($x){
+        $x    = abs((int)$x);
         $abil = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
         $x = intval($x);
 
         if ($x < 12)
           return " " . $abil[$x];
         elseif ($x < 20)
-          return Terbilang($x - 10) . "belas";
+          return Terbilang($x - 10) . " belas";
         elseif ($x < 100)
           return Terbilang($x / 10) . " puluh" . Terbilang($x % 10);
         elseif ($x < 200)
@@ -1101,6 +1215,8 @@
           return Terbilang($x / 1000) . " ribu" . Terbilang($x % 1000);
         elseif ($x < 1000000000)
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
+        else
+          return Terbilang($x / 1000000000) . " milyar" . Terbilang($x % 1000000000);
     }
 
     function formatDuitSmc($duit)

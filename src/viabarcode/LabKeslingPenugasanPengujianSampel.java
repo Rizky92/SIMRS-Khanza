@@ -1033,7 +1033,11 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                         }
                     }
                     Sequel.AutoComitTrue();
+                    if(berhasil==true){
                     JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    }else{
+                        JOptionPane.showMessageDialog(null,"Proses simpan gagal...!");
+                    }
                 } catch (Exception e) {
                     System.out.println(e);
                 }
@@ -1476,10 +1480,12 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
     }//GEN-LAST:event_TanggalPenugasanItemStateChanged
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
+        runBackground(() ->{
+            tampil();
         for(i=0;i<tbPermintaan.getRowCount();i++){
             tbPermintaan.setValueAt(true,i,0);
         }
+        });
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCariPeriksa.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override

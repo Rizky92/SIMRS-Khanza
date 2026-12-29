@@ -1003,6 +1003,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
 
     public void emptTeks() {
         Tanggal.setDate(new Date());
+        RekonsiliasiSaat.setSelectedIndex(0);
         AlergiObat.setText("");
         ManifestasiAlergi.setText("");
         DampakAlergi.setSelectedIndex(0);

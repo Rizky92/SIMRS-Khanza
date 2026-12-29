@@ -770,7 +770,7 @@ public class DlgRBObatBangsal extends javax.swing.JDialog {
     private void prosesCari() {
         try{
             Valid.tabelKosong(tabMode);
-            psbangsal=koneksi.prepareStatement("select bangsal.kd_bangsal,bangsal.nm_bangsal from bangsal where bangsal.kd_bangsal in (select bangsal.kd_bangsal from kamar group by bangsal.kd_bangsal) "+(nmbangsal.getText().trim().equals("")?"":"and bangsal.kd_bangsal like ? "));
+            psbangsal=koneksi.prepareStatement("select bangsal.kd_bangsal,bangsal.nm_bangsal from bangsal where bangsal.kd_bangsal in (select kamar.kd_bangsal from kamar group by kamar.kd_bangsal) "+(nmbangsal.getText().trim().equals("")?"":"and bangsal.kd_bangsal like ? "));
             try {
                 if(!nmbangsal.getText().trim().equals("")){
                     psbangsal.setString(1,"%"+kdbangsal.getText()+"%");

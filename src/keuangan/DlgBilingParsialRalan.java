@@ -58,7 +58,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
     private String[] Nama_Akun_Bayar,Kode_Rek_Bayar,Bayar,PPN_Persen,PPN_Besar;
     private boolean[] pilih;
     private boolean statushapus=false;
-    private String[] kode,nama,kategori,tanggal,jam,noorder;
+    private String[] kode,nama,kategori,tanggal,jam,noorder,kodejenis;
     private double[] totaltnd,bagianrs,bhp,jmdokter,jmperawat,kso,menejemen,tarif_perujuk;
     private PreparedStatement psakunbayar,pstindakan,psset_tarif,psreg,
             pscaripoli,pscarialamat,psdokterralan,psrekening,psbiling;
@@ -5050,11 +5050,11 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                     "template_laboratorium.bagian_rs,template_laboratorium.bhp,template_laboratorium.bagian_perujuk,"+
                     "template_laboratorium.bagian_dokter,template_laboratorium.bagian_laborat,"+
                     "template_laboratorium.kso,template_laboratorium.menejemen,permintaan_labmb.tgl_permintaan,"+
-                    "permintaan_labmb.jam_permintaan,permintaan_labmb.noorder,permintaan_detail_permintaan_labmbmb.kd_jenis_prw "+
-                    "from template_laboratorium inner join permintaan_labmb inner join permintaan_detail_permintaan_labmbmb "+
-                    "on template_laboratorium.id_template=permintaan_detail_permintaan_labmbmb.id_template and "+
-                    "permintaan_labmb.noorder=permintaan_detail_permintaan_labmbmb.noorder where "+
-                    "permintaan_labmb.no_rawat=? and permintaan_detail_permintaan_labmbmb.stts_bayar='Belum' order by template_laboratorium.urut");
+                    "permintaan_labmb.jam_permintaan,permintaan_labmb.noorder,permintaan_detail_permintaan_labmb.kd_jenis_prw "+
+                    "from template_laboratorium inner join permintaan_labmb inner join permintaan_detail_permintaan_labmb "+
+                    "on template_laboratorium.id_template=permintaan_detail_permintaan_labmb.id_template and "+
+                    "permintaan_labmb.noorder=permintaan_detail_permintaan_labmb.noorder where "+
+                    "permintaan_labmb.no_rawat=? and permintaan_detail_permintaan_labmb.stts_bayar='Belum' order by template_laboratorium.urut");
                 try {
                     pstindakan.setString(1,TNoRw.getText());
                     rstindakan=pstindakan.executeQuery();
@@ -5113,6 +5113,8 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                 jam=new String[jml];
                 noorder=null;
                 noorder=new String[jml];
+                kodejenis=null;
+                kodejenis=new String[jml];
 
                 index=0;
                 for(i=0;i<tbDetailLaborat.getRowCount();i++){
@@ -5131,13 +5133,14 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                         tanggal[index]=tbDetailLaborat.getValueAt(i,11).toString();
                         jam[index]=tbDetailLaborat.getValueAt(i,12).toString();
                         noorder[index]=tbDetailLaborat.getValueAt(i,13).toString();
+                        kodejenis[index]=tbDetailLaborat.getValueAt(i,14).toString();
                         index++;
                     }
                 }
 
                 Valid.tabelKosong(TabModeDetailLaborat);
                 for(i=0;i<jml;i++){
-                    TabModeDetailLaborat.addRow(new Object[] {pilih[i],kode[i],nama[i],totaltnd[i],bagianrs[i],bhp[i],tarif_perujuk[i],jmdokter[i],jmperawat[i],kso[i],menejemen[i],tanggal[i],jam[i],noorder[i]});
+                    TabModeDetailLaborat.addRow(new Object[] {pilih[i],kode[i],nama[i],totaltnd[i],bagianrs[i],bhp[i],tarif_perujuk[i],jmdokter[i],jmperawat[i],kso[i],menejemen[i],tanggal[i],jam[i],noorder[i],kodejenis[i]});
                 }
 
                 for(i=0;i<tbLaborat.getRowCount();i++){
@@ -6094,6 +6097,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                             psbiling.setString(11,tbBilling.getValueAt(i,6).toString());
                             psbiling.executeUpdate();
                         } catch (Exception e) {
+                            sukses=false;
                             System.out.println("Notifikasi : "+e);
                         } finally{
                             if(psbiling != null){
@@ -7148,7 +7152,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
                             }
-                            if((Sequel.cariInteger("select count(*) from permintaan_detail_permintaan_lab where noorder=?",tbDetailLaboratBayar.getValueAt(i,13).toString())==0)&&
+                            if((Sequel.cariInteger("select count(*) from permintaan_pemeriksaan_lab where noorder=?",tbDetailLaboratBayar.getValueAt(i,13).toString())==0)&&
                                     (Sequel.cariInteger("select count(*) from permintaan_detail_permintaan_lab where noorder=?",tbDetailLaboratBayar.getValueAt(i,13).toString())==0)){
                                 Sequel.meghapus3("permintaan_lab","noorder",tbDetailLaboratBayar.getValueAt(i,13).toString());
                             }

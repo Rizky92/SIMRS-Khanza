@@ -92,8 +92,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
         tabMode=new DefaultTableModel(null,new Object[]{
             "Tanggal Audit","ID Ruang","Ruang/Unit","1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius",
             "2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius",
-            "3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan",
-            "4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak",
+            "3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan","4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak",
             "5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius",
             "6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius","Ttl.Nilai(%)"
         }){
@@ -131,7 +130,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
 
-        KdRuang.setDocument(new batasInput((byte)20).getKata(KdRuang));
+        KdRuang.setDocument(new batasInput((byte)5).getKata(KdRuang));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
 
         ChkInput.setSelected(false);
@@ -816,38 +815,38 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='10' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='10' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -870,38 +869,38 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='10' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='10' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -924,38 +923,38 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='10' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='10' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>DATA AUDIT PEMBUANGAN LIMBAH CAIR INFEKSIUS<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal Audit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Ruang</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ruang/Unit</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1.Petugas melakukan kebersihan tangan sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2.Menggunakan APD minimal sarung tangan dan masker sebelum membuang limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3.Limbah cair medis infeksius dibuang dalam spoelhock atau WC diruang perawatan</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4.Limbah cair infeksius disiram menggunakan air mengalir dan banyak</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5.APD yang sudah dipakai dilepaskan sesuia prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6.Melakukan kebersihan tangan sesuai prosedur setelah pembuangan limbah cair infeksius</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Ttl.Nilai(%)</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,2).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,3).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,4).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,5).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,6).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,7).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,8).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbObat.getValueAt(i,9).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -1494,6 +1493,9 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                 Audit4.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
                 Audit5.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
                 Audit6.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+                Jam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(11,13));
+                Menit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(14,16));
+                Detik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString().substring(17,19));
                 Valid.SetTgl(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             }
         }

@@ -14,10 +14,10 @@
     <?php
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
-            $petugas = validTeks4(str_replace("_"," ",$_GET['petugas']),20);
-            $nonota  = validTeks4(str_replace("_"," ",$_GET['nonota']),20);
-            $nonota2 = str_replace(": ","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.Nota'"));
+        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
+            $petugas = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20);
+            $nonota  = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20);
+            $nonota2 = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.Nota'"));
             $norawat = getOne("select no_rawat from nota_jalan where no_nota='$nonota2'");
             $_sql = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_bayar_ralan where temp9='$petugas' order by no asc";
             $hasil=bukaquery($_sql);
@@ -28,6 +28,7 @@
             if(mysqli_num_rows($hasil)!=0) {
                             $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
                 //cari biling
+                $nominal = getOne("select temp7 from temporary_bayar_ralan where temp9='$petugas' and temp1='TOTAL BAYAR'");
                 echo "
                 <table width='".getOne("select kwitansiralan from set_nota")."' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>
                     <tr class='isi12' padding='0' width='100%' height='350px' >
@@ -73,13 +74,13 @@
                                         <tr valign='top'>
                                            <td><font color='333333' size='3'  face='Tahoma'>Uang Sebanyak</font></td>
                                            <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                           <td><font color='333333' size='3'  face='Tahoma'>".Terbilang(str_replace("</b>","",str_replace("<b>","",str_replace(".","",str_replace(",","",getOne("select temp7 from temporary_bayar_ralan where temp9='$petugas' and temp1='TOTAL BAYAR'"))))))." rupiah</font></td>
+                                           <td><font color='333333' size='3'  face='Tahoma'>".Terbilang(str_replace("</b>","",str_replace("<b>","",str_replace(".","",str_replace(",","",$nominal)))))." rupiah</font></td>
                                         </tr>
                                         <tr valign='top'>
                                            <td><font color='333333' size='3'  face='Tahoma'>Untuk Pembayaran</font></td>
                                            <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                           <td><font color='333333' size='3'  face='Tahoma'>Pelayanan Kesehatan Rawat Jalan di ".$setting["nama_instansi"]." a/n ".str_replace(":","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='Nama Pasien'")).",
-                                               RM ".str_replace(":","",getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.RM'"))." {$norawat}
+                                           <td><font color='333333' size='3'  face='Tahoma'>Pelayanan Kesehatan Rawat Jalan di ".$setting["nama_instansi"]." a/n ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='Nama Pasien'")).",
+                                               RM ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ralan where temp9='$petugas' and temp1='No.RM'"))." {$norawat}
                                                </font></td>
                                         </tr>
                                         <tr>
@@ -90,25 +91,26 @@
                                         <tr>
                                            <td align='right'><font color='333333' size='3'  face='Tahoma'>Terbilang</font></td>
                                            <td><font color='333333' size='3'  face='Tahoma'></font></td>
-                                           <td><font color='333333' size='3'  face='Tahoma'>Rp. ".getOne("select temp7 from temporary_bayar_ralan where temp9='$petugas' and temp1='TOTAL BAYAR'")."</font></td>
+                                           <td><font color='333333' size='3'  face='Tahoma'>Rp. ".$nominal."</font></td>
                                         </tr>
                                         <tr>
                                            <td></td>
                                            <td></td>
-                                           <td align='center'><font color='333333' size='3'  face='Tahoma'>".getOne("select setting.kabupaten from setting").", ".date('d-m-Y')."</font></td>
+                                           <td align='center'><font color='333333' size='3'  face='Tahoma'>".$setting["kabupaten"].", ".date('d-m-Y')."</font></td>
                                         </tr>
                                         <tr>
                                            <td align='center'><font color='333333' size='3'  face='Tahoma'>(____________________)</font></td>
                                            <td>&nbsp;</td>
                                            <td align='center'><font color='333333' size='3'  face='Tahoma'>";
-                                    if(getOne("select count(petugas.nama) from petugas where petugas.nip='$petugas'")>=1){
-                                        $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                    $namapetugas = getOne("select petugas.nama from petugas where petugas.nip='$petugas'");
+                                    if($namapetugas!==null){
+                                        $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                         $errorCorrectionLevel   = 'L';
                                         $matrixPointSize        = 4;
-                                        QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".getOne("select petugas.nama from petugas where petugas.nip='$petugas'")."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);
-                                        echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".getOne("select petugas.nama from petugas where petugas.nip='$petugas'")." )";
+                                        QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".$namapetugas."\nID  ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$petugas."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$petugas."'",$petugas)."\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);
+                                        echo "<img width='50' height='50' src='".$PNG_WEB_DIR.basename($filename)."'/><br>( ".$namapetugas." )";
                                     }else{
-                                        $filename               = $PNG_TEMP_DIR.$petugas.'.png';
+                                        $filename               = $PNG_TEMP_DIR.basename($petugas).'.png';
                                         $errorCorrectionLevel   = 'L';
                                         $matrixPointSize        = 4;
                                         QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh Admin Utama\nID ADMIN\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);

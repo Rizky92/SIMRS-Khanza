@@ -39,10 +39,11 @@ public class ApiOrthanc {
     private SSLSocketFactory sslFactory;
     private Scheme scheme;
     private HttpComponentsClientHttpRequestFactory factory;
+    private RestTemplate rest;
     private String auth,authEncrypt,requestJson;
     private byte[] encodedBytes;
     private int i=1;
-
+    
     public ApiOrthanc(){
         try {
             auth=koneksiDB.USERORTHANC()+":"+koneksiDB.PASSORTHANC();
@@ -52,11 +53,11 @@ public class ApiOrthanc {
             System.out.println("Notifikasi : "+ex);
         }
     }
-
+    
     public String Auth(){
         return authEncrypt;
     }
-
+    
     public JsonNode AmbilSeries(String Norm,String Tanggal1,String Tanggal2){
         System.out.println("Percobaan Mengambil Photo Pasien : "+Norm);
         try{
@@ -82,7 +83,7 @@ public class ApiOrthanc {
         }
         return root;
     }
-
+    
     public JsonNode AmbilPng(String NoRawat,String Series){
         System.out.println("Percobaan Mengambil Gambar PNG : "+NoRawat+", Series : "+Series);
         try{
@@ -114,7 +115,7 @@ public class ApiOrthanc {
         }
         return root;
     }
-
+    
     public JsonNode AmbilJpg(String NoRawat,String Series){
         System.out.println("Percobaan Mengambil Gambar JPG : "+NoRawat+", Series : "+Series);
         try{
@@ -146,7 +147,7 @@ public class ApiOrthanc {
         }
         return root;
     }
-
+    
     public JsonNode AmbilBmp(String NoRawat,String Series){
         System.out.println("Percobaan Mengambil Gambar BMP : "+NoRawat+", Series : "+Series);
         try{
@@ -178,7 +179,7 @@ public class ApiOrthanc {
         }
         return root;
     }
-
+    
     public JsonNode AmbilDcm(String NoRawat,String Series){
         System.out.println("Percobaan Mengambil Gambar DCM : "+NoRawat+", Series : "+Series);
         try{
@@ -209,7 +210,7 @@ public class ApiOrthanc {
         }
         return root;
     }
-
+    
     public boolean UbahAccession(String studyId, String accessionBaru){
         System.out.println("Modify AccessionNumber Study : " + studyId);
         try{
@@ -234,7 +235,7 @@ public class ApiOrthanc {
             return false;
         }
     }
-
+    
     public boolean kirimKeModality(String studyId){
         System.out.println("Kirim Study ke Modality : " + studyId);
         try{
@@ -253,21 +254,25 @@ public class ApiOrthanc {
             return false;
         }
     }
-
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
-        sslContext = SSLContext.getInstance("SSL");
-        TrustManager[] trustManagers= {
-            new X509TrustManager() {
-                public X509Certificate[] getAcceptedIssuers() {return null;}
-                public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-                public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
-            }
-        };
-        sslContext.init(null,trustManagers , new SecureRandom());
-        sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
-        scheme=new Scheme("https",443,sslFactory);
-        factory=new HttpComponentsClientHttpRequestFactory();
-        factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+    
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
+            sslContext = SSLContext.getInstance("SSL");
+            TrustManager[] trustManagers= {
+                new X509TrustManager() {
+                    public X509Certificate[] getAcceptedIssuers() {return null;}
+                    public void checkServerTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                    public void checkClientTrusted(X509Certificate[] arg0, String arg1)throws CertificateException {}
+                }
+            };
+            sslContext.init(null,trustManagers , new SecureRandom());
+            sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+            scheme=new Scheme("https",443,sslFactory);
+            factory=new HttpComponentsClientHttpRequestFactory();
+            factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
 }

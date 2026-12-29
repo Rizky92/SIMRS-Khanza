@@ -4,7 +4,7 @@
 
     $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
     $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-    if((USERHYBRIDWEB==$usere)&&(PASHYBRIDWEB==$passwordte)){
+    if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
         $prosedur           = "";
         $penyakit           = validTeks4((isset($_GET["penyakit"])?$_GET["penyakit"]:NULL),20);
         $discharge_status   = "5";
@@ -22,6 +22,9 @@
                                 and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli where reg_periksa.no_rawat='$norawat' ";
         $hasil              = bukaquery($_sql);
         $baris              = mysqli_fetch_array($hasil);
+        if(!$baris){
+            $baris = array_fill_keys(array("almt_pj","jam_reg","jk","nm_pasien","nm_poli","no_peserta","no_rkm_medis","sttsumur","tgl_lahir","tgl_registrasi","umurdaftar"),"");
+        }
         $no_rkm_medis       = $baris["no_rkm_medis"];
         $nm_pasien          = $baris["nm_pasien"];
         $umurdaftar         = $baris["umurdaftar"];

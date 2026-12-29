@@ -3172,11 +3172,15 @@ public class DlgBilingRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpan3ActionPerformed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        Sequel.queryu("delete from tambahan_biaya where no_rawat='"+norawat.getText()+
-                "' and nama_biaya='"+tbTambahan.getValueAt(tbTambahan.getSelectedRow(),0).toString() +"'");
-        tabModeTambahan.removeRow(tbTambahan.getSelectedRow());
-        isRawat();
-        isKembali();
+        if(tbTambahan.getSelectedRow()!= -1){
+            Sequel.queryu("delete from tambahan_biaya where no_rawat='"+norawat.getText()+
+                    "' and nama_biaya='"+tbTambahan.getValueAt(tbTambahan.getSelectedRow(),0).toString() +"'");
+            tabModeTambahan.removeRow(tbTambahan.getSelectedRow());
+            isRawat();
+            isKembali();
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnKeluar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluar1ActionPerformed
@@ -3271,7 +3275,7 @@ public class DlgBilingRalan extends javax.swing.JDialog {
 
     private void BtnSimpanPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanPotonganActionPerformed
         if(norawatpotongan.getText().trim().equals("")||(tbPotongan.getRowCount()<=0)){
-            Valid.textKosong(norawat,"Data");
+            Valid.textKosong(norawatpotongan,"Data");
         }else{
             for(r=0;r<tbPotongan.getRowCount();r++){
                 if(Valid.SetAngka(tbPotongan.getValueAt(r,1).toString())>0){
@@ -3285,10 +3289,15 @@ public class DlgBilingRalan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanPotonganActionPerformed
 
     private void BtnHapusPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusPotonganActionPerformed
-        Sequel.queryu("delete from pengurangan_biaya where no_rawat='"+norawatpotongan.getText()+"' and nama_pengurangan='"+tbPotongan.getValueAt(tbPotongan.getSelectedRow(),0).toString() +"'");
-        tabModePotongan.removeRow(tbPotongan.getSelectedRow());
-        isRawat();
-        isKembali();
+        if(tbPotongan.getSelectedRow()!= -1){
+            Sequel.queryu("delete from pengurangan_biaya where no_rawat='"+norawatpotongan.getText()+
+                    "' and nama_pengurangan='"+tbPotongan.getValueAt(tbPotongan.getSelectedRow(),0).toString() +"'");
+            tabModePotongan.removeRow(tbPotongan.getSelectedRow());
+            isRawat();
+            isKembali();
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }
     }//GEN-LAST:event_BtnHapusPotonganActionPerformed
 
     private void BtnKeluarPotonganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarPotonganActionPerformed

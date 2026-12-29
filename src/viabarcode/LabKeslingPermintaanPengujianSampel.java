@@ -93,6 +93,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
     private DlgCariPetugas petugas;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
     private LabKeslingPelanggan pelanggan;
     private LabKeslingCariMasterSampelBakuMutu sampel;
 
@@ -1150,6 +1151,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
                 ChkJln.setSelected(false);
                 try {
                     Sequel.AutoComitFalse();
+                    sukses=true;
                     if(Sequel.menyimpantf2("labkesling_permintaan_pengujian_sampel","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'Permintaan Baru'","No.Permintaan",14,new String[]{
                             TNoPermintaan.getText(),KodePelanggan.getText(),KdPetugas.getText(),Valid.SetTgl(WaktuSampling.getSelectedItem()+"")+" "+WaktuSampling.getSelectedItem().toString().substring(11,19),
                             Valid.SetTgl(WaktuDiterima.getSelectedItem()+"")+" "+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),LokasiSampling.getText(),DeskripsiSampling.getText(),
@@ -1212,12 +1214,18 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
                                     }
                                     isReset();
                                     emptTeks();
+                                }else{
+                                    sukses=false;
                                 }
                             }
                         }
                     }
                     Sequel.AutoComitTrue();
+                    if(sukses==true){
                     JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    }else{
+                        JOptionPane.showMessageDialog(null,"Proses simpan gagal...!");
+                    }
                 } catch (Exception e) {
                     System.out.println(e);
                 }
@@ -1815,7 +1823,7 @@ public final class LabKeslingPermintaanPengujianSampel extends javax.swing.JDial
     }//GEN-LAST:event_WadahSampelKeyPressed
 
     private void KondisiWadahKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KondisiWadahKeyPressed
-        Valid.pindah(evt,WadahSampel,KondisiWadah);
+        Valid.pindah(evt,WadahSampel,BtnSampel);
     }//GEN-LAST:event_KondisiWadahKeyPressed
 
     private void DisamplingOlehKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DisamplingOlehKeyPressed

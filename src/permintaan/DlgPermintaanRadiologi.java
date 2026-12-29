@@ -97,6 +97,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean sukses=true;
     private String noRawatPenunjangSmc = "";
 
     /** Creates new form DlgPerawatan
@@ -1878,6 +1879,7 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
             String noorderTerbit="";
             try {
                 Sequel.AutoComitFalse();
+                sukses=true;
                 autoNomor();
                 /*
                 if(Sequel.menyimpantf2("permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?","No.Permintaan",12,new String[]{
@@ -1912,6 +1914,8 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
                         noorderTerbit=TNoPermintaan.getText();
                         isReset();
                         emptTeks();
+                    }else{
+                        sukses=false;
                     }
                 }
                 */

@@ -422,7 +422,7 @@ public final class DlgCariMasterMenolakAnjuranMedis extends javax.swing.JDialog 
     }
 
     public void isCek(){
-       BtnTambah.setEnabled(akses.getkamar());
+       BtnTambah.setEnabled(akses.getmaster_menolak_anjuran_medis());
     }
 
     private void tampil2() {

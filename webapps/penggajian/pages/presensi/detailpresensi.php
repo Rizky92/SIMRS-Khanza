@@ -1,4 +1,8 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);
@@ -16,7 +20,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id                 = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
                 $tglpres            = validTeks(isset($_GET['TglPres'])?$_GET['TglPres']:NULL);
                 $tgl                = $tahun."-".$bulan."-".$tglpres;
@@ -26,14 +30,17 @@
 		$_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
                 $hasil              = bukaquery($_sql);
                 $baris              = mysqli_fetch_row($hasil);
+                if(!$baris){
+                    $baris = array_fill(0,4,"");
+                }
                 $_sqlnext           = "SELECT pegawai.id FROM pegawai WHERE pegawai.id>'$id' order by pegawai.id asc limit 1";
                 $hasilnext          = bukaquery($_sqlnext);
                 $barisnext          = mysqli_fetch_row($hasilnext);
-                @$next              = $barisnext[0];
+                $next              = isset($barisnext[0])?$barisnext[0]:0;
                 $_sqlprev           = "SELECT pegawai.id FROM pegawai WHERE pegawai.id<'$id' order by pegawai.id desc limit 1";
                 $hasilprev          = bukaquery($_sqlprev);
                 $barisprev          = mysqli_fetch_row($hasilprev);
-                @$prev              = $barisprev[0];
+                $prev              = isset($barisprev[0])?$barisprev[0]:0;
                 if(empty($next)){
                     $next=$prev;
                 }
@@ -91,10 +98,10 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id                 = validTeks(trim($_POST['id']));
-                    $tgl                = $tahun."-".$bulan."-".trim($_POST['TglPres']);
-                    $lembur             = validangka(trim($_POST['lembur']));
-                    $jns                = validTeks(trim($_POST['jns']));
+                    $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
+                    $tgl                = $tahun."-".$bulan."-".validTeks(trim(isset($_POST['TglPres'])?$_POST['TglPres']:""));
+                    $lembur             = validangka(trim(isset($_POST['lembur'])?$_POST['lembur']:""));
+                    $jns                = validTeks(trim(isset($_POST['jns'])?$_POST['jns']:""));
                     if ((isset($id))&&(isset($tgl))&&(isset($jns))) {
                         switch($action) {
                             case "TAMBAH":
@@ -166,7 +173,7 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    Hapus(" presensi"," id ='".validTeks($_GET['id'])."' and tgl ='".validTeks($_GET['tgl'])."'","?act=DetailPresensi&action=TAMBAH&id=$id");
+                    Hapus(" presensi"," id ='".validTeks(isset($_GET['id'])?$_GET['id']:"")."' and tgl ='".validTeks(isset($_GET['tgl'])?$_GET['tgl']:"")."'","?act=DetailPresensi&action=TAMBAH&id=$id");
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

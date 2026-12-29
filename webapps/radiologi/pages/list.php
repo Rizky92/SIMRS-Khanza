@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -10,7 +10,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action             = isset($_GET['action'])?$_GET['action']:NULL;
+                $action             = isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $no_rawat           = validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:NULL);
                 $tanggal            = validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:NULL);
                 $jam                = validTeks3(isset($_GET['jam'])?$_GET['jam']:NULL);
@@ -38,7 +38,7 @@
                 <tr class="head">
                     <td width="31%" >File Gambar Radiologi</td><td width="">:</td>
                     <td width="67%">
-                        <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" value="<?php echo $gambar;?>" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
+                        <input name="gambar" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi1'));" type=file id="TxtIsi1" size="50" maxlength="500" accept="image/jpeg,image/jpg"/>
                         <span id="MsgIsi1" style="color:#CC0000; font-size:10px;"></span>
                     </td>
                 </tr>
@@ -48,17 +48,20 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat    = validTeks(trim($_POST['no_rawat']));
-                    $tanggal     = validTeks(trim($_POST['tanggal']));
-                    $jam         = validTeks(trim($_POST['jam']));
-                    $gambar     = validTeks(str_replace(" ","_","pages/upload/".$_FILES['gambar']['name']));
+                    $no_rawat    = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
+                    $tanggal     = validTeks(trim(isset($_POST['tanggal'])?$_POST['tanggal']:""));
+                    $jam         = validTeks(trim(isset($_POST['jam'])?$_POST['jam']:""));
+                    $gambar     = "pages/upload/".(isset($_FILES['gambar']['name'])?namaUploadAcak($_FILES['gambar']['name']):"");
                     if((strtolower(substr($gambar,-4))==".jpg")||(strtolower(substr($gambar,-5))==".jpeg")){
                         if(($_FILES['gambar']['type'] == 'image/jpeg')||($_FILES['gambar']['type'] == 'image/jpg')){
-                            if((mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg')){
+                            if(((mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['gambar']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['gambar']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($gambar))) {
                                     try {
                                         if(Tambah(" gambar_radiologi "," '$no_rawat','$tanggal','$jam','$gambar' "," Gambar Radiologi ")){
-                                            move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar);
+                                            if(!@move_uploaded_file($_FILES['gambar']['tmp_name'],$gambar)){
+                                                Hapus2(" gambar_radiologi ","lokasi_gambar='$gambar'");
+                                                echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                            }
                                         }
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=List&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam'>";
                                     } catch(mysqli_sql_exception $e) {
@@ -87,8 +90,6 @@
                 $_sql = "SELECT * from gambar_radiologi where gambar_radiologi.no_rawat='$no_rawat' and gambar_radiologi.tgl_periksa='$tanggal' and gambar_radiologi.jam='$jam' ";
                 $hasil=bukaquery($_sql);
                 $jumlah=mysqli_num_rows($hasil);
-                $ttllembur=0;
-                $ttlhr=0;
 
                 if(mysqli_num_rows($hasil)!=0) {
                     echo "<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
@@ -124,8 +125,12 @@
         <?php
             if ($action=="HAPUS") {
                 try {
-                    unlink($_GET['gambar']);
-                    Hapus(" gambar_radiologi "," no_rawat ='".validTeks($_GET['no_rawat'])."' and tgl_periksa ='".validTeks($_GET['tanggal'])."' and jam ='".validTeks($_GET['jam'])."' and lokasi_gambar ='".validTeks($_GET['gambar'])."'","?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
+                    $kondisihapus = "no_rawat ='".validTeks(isset($_GET['no_rawat'])?$_GET['no_rawat']:"")."' and tgl_periksa ='".validTeks(isset($_GET['tanggal'])?$_GET['tanggal']:"")."' and jam ='".validTeks(isset($_GET['jam'])?$_GET['jam']:"")."' and lokasi_gambar ='".validTeks(isset($_GET['gambar'])?$_GET['gambar']:"")."'";
+                    $filehapus    = getOne("select gambar_radiologi.lokasi_gambar from gambar_radiologi where $kondisihapus");
+                    Hapus(" gambar_radiologi ",$kondisihapus,"?act=List&action=TAMBAH&no_rawat=$no_rawat&tanggal=$tanggal&jam=$jam");
+                    if((!empty($filehapus))&&is_file($filehapus)){
+                        unlink($filehapus);
+                    }
                 } catch(mysqli_sql_exception $e) {
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }

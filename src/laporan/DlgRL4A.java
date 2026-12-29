@@ -743,7 +743,7 @@ public class DlgRL4A extends javax.swing.JDialog {
     }
 
     public void isCek(){
-        BtnPrint.setEnabled(akses.getrl4asebab());
+        BtnPrint.setEnabled(akses.getrl4a());
     }
 
     private void runBackground(Runnable task) {

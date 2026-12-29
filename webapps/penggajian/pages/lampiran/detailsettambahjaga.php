@@ -1,3 +1,8 @@
+<?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
 <div id="post">
     <div align="center" class="link">
         <a href=?act=ListLampiran&action=LIHAT>| List Lampiran |</a>
@@ -7,7 +12,7 @@
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
                 echo "";
-                $action     =isset($_GET['action'])?$_GET['action']:NULL;
+                $action     =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $tnj        =validTeks(isset($_GET['tnj'])?$_GET['tnj']:NULL);
                 $pendidikan =validTeks(isset($_GET['pendidikan'])?$_GET['pendidikan']:NULL);
                 echo "<input type=hidden name=pendidikan  value=$pendidikan><input type=hidden name=action value=$action>";
@@ -40,8 +45,8 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $tnj                = validangka(trim($_POST['tnj']));
-                    $pendidikan         = validTeks(trim($_POST['pendidikan']));
+                    $tnj                = validangka(trim(isset($_POST['tnj'])?$_POST['tnj']:""));
+                    $pendidikan         = validTeks(trim(isset($_POST['pendidikan'])?$_POST['pendidikan']:""));
                     if (isset($pendidikan)) {
                         switch($action) {
                             case "TAMBAH":
@@ -77,7 +82,7 @@
                   echo "<tr class='isi'>
                             <td>
                                <center>";?>
-                                <a href="?act=InputSetTambahJaga&action=HAPUS&pendidikan=<?php print $baris[1] ?>" >[hapus]</a>
+                                <a href="?act=InputSetTambahJaga&action=HAPUS&pendidikan=<?php print urlencode($baris[1]) ?>" >[hapus]</a>
                         <?php
                         echo "</center>
                             </td>

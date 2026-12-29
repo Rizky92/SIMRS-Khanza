@@ -1074,6 +1074,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TAdnexaKanan.setDocument(new batasInput((byte)50).getKata(TAdnexaKanan));
         TAdnexaKiri.setDocument(new batasInput((byte)50).getKata(TAdnexaKiri));
         TCavumDouglas.setDocument(new batasInput((byte)50).getKata(TCavumDouglas));
+        TCariPasien.setDocument(new batasInput((byte)100).getKata(TCariPasien));
         Catatan.setDocument(new batasInput((int)700).getKata(Catatan));
 
         panelDiagnosa1.TabRawat.addMouseListener(new MouseListener() {
@@ -5408,6 +5409,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPemeriksaan.setText("");
         TPenilaian.setText("");
         TAlergi.setText("");
+        LingkarPerut.setText("");
         TBerat.setText("");
         TTinggi.setText("");
         TNadi.setText("");
@@ -6014,9 +6016,6 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         /*
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(! TCari.getText().trim().equals("")){
-            BtnCariActionPerformed(evt);
-        }
         switch (TabRawat.getSelectedIndex()) {
             case 0:
                 if(tabModeDr.getRowCount()==0){
@@ -6104,7 +6103,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,12).toString()).append("</td>").
@@ -6168,7 +6167,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,12).toString()).append("</td>").
@@ -6232,7 +6231,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDr.getValueAt(i,12).toString()).append("</td>").
@@ -6265,7 +6264,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                     "\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Perawatan/Tindakan\";\"Kode Dokter\";\"Dokter Yg Menangani\";\"Tgl.Rawat\";\"Jam Rawat\";\"Biaya\";\"Kode\";\"Tarif Dokter\";\"KSO\";\"Jasa Sarana\";\"BHP\";\"Menejemen\"\n"
                                 );
                                 for(i=0;i<tabModeDr.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbRawatDr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,8).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,9).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,10).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,11).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,15).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbRawatDr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,8).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatDr.getValueAt(i,9).toString()))).append("\";\"").append(tbRawatDr.getValueAt(i,10).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,11).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatDr.getValueAt(i,15).toString()).append("\"\n");
                                 }
                                 f = new File("DataRawatJalanYangDitanganiDokter.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -6391,7 +6390,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatPr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatPr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,12).toString()).append("</td>").
@@ -6455,7 +6454,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatPr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatPr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,12).toString()).append("</td>").
@@ -6519,7 +6518,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,6).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,7).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,8).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatPr.getValueAt(i,9).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatPr.getValueAt(i,9).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,10).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,11).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatPr.getValueAt(i,12).toString()).append("</td>").
@@ -6552,7 +6551,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                     "\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Perawatan/Tindakan\";\"NIP\";\"Petugas Yg Menangani\";\"Tgl.Rawat\";\"Jam Rawat\";\"Biaya\";\"Kode\";\"Tarif Perawat\";\"KSO\";\"Jasa Sarana\";\"BHP\";\"Menejemen\"\n"
                                 );
                                 for(i=0;i<tabModePr.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbRawatPr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,8).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,9).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,10).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,11).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,15).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbRawatPr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,8).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatPr.getValueAt(i,9).toString()))).append("\";\"").append(tbRawatPr.getValueAt(i,10).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,11).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatPr.getValueAt(i,15).toString()).append("\"\n");
                                 }
                                 f = new File("DataRawatJalanYangDitanganiPerawat.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -6688,7 +6687,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,8).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,9).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,10).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,11).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDrPr.getValueAt(i,11).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,12).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,13).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,14).toString()).append("</td>").
@@ -6758,7 +6757,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,8).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,9).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,10).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,11).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDrPr.getValueAt(i,11).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,12).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,13).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,14).toString()).append("</td>").
@@ -6828,7 +6827,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,8).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,9).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,10).toString()).append("</td>").
-                                                    append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,11).toString()).append("</td>").
+                                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbRawatDrPr.getValueAt(i,11).toString()))).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,12).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,13).toString()).append("</td>").
                                                     append("<td valign='top'>").append(tbRawatDrPr.getValueAt(i,14).toString()).append("</td>").
@@ -6862,7 +6861,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                     "\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Perawatan/Tindakan\";\"Kode Dokter\";\"Dokter Yg Menangani\";\"NIP\";\"Petugas Yg Menangani\";\"Tgl.Rawat\";\"Jam Rawat\";\"Biaya\";\"Kode\";\"Tarif Dokter\";\"Tarif Petugas\";\"KSO\";\"Jasa Sarana\";\"BHP\";\"Menejemen\"\n"
                                 );
                                 for(i=0;i<tabModeDrPr.getRowCount();i++){
-                                    htmlContent.append("\"").append(tbRawatDrPr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,8).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,9).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,10).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,11).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,15).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,16).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,17).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,18).toString()).append("\"\n");
+                                    htmlContent.append("\"").append(tbRawatDrPr.getValueAt(i,1).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,2).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,3).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,4).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,5).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,6).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,7).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,8).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,9).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,10).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbRawatDrPr.getValueAt(i,11).toString()))).append("\";\"").append(tbRawatDrPr.getValueAt(i,12).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,13).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,14).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,15).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,16).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,17).toString()).append("\";\"").append(tbRawatDrPr.getValueAt(i,18).toString()).append("\"\n");
                                 }
                                 f = new File("DataRawatJalanYangDitanganiDokterDanPerawat.csv");
                                 bw = new BufferedWriter(new FileWriter(f));
@@ -9048,7 +9047,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                         cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                                         cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                                         cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                                        cmbFeto.getSelectedItem().toString();
+                                        cmbFeto.setSelectedIndex(0);
                                 }
                             }else{
                                 if(Sequel.cekTanggal48jam(tbPemeriksaanObstetri.getValueAt(tbPemeriksaanObstetri.getSelectedRow(),4)+" "+tbPemeriksaanObstetri.getValueAt(tbPemeriksaanObstetri.getSelectedRow(),5),Sequel.ambiltanggalsekarang())==true){
@@ -9112,7 +9111,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                 cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                                                 cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                                                 cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                                                cmbFeto.getSelectedItem().toString();
+                                                cmbFeto.setSelectedIndex(0);
                                         }
                                     }
                                 }
@@ -9184,7 +9183,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                         TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                                         TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                                         TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                                        TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                                        TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                                 }
                             }else{
                                 if(Sequel.cekTanggal48jam(tbPemeriksaanGinekologi.getValueAt(tbPemeriksaanGinekologi.getSelectedRow(),4)+" "+tbPemeriksaanGinekologi.getValueAt(tbPemeriksaanGinekologi.getSelectedRow(),5),Sequel.ambiltanggalsekarang())==true){
@@ -9244,7 +9243,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                 TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                                                 TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                                                 TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                                                TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                                                TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                                         }
                                     }
                                 }
@@ -16138,8 +16137,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 if(rs!=null) {
                     rs.close();
                 }
-                if(ps5!=null) {
-                    ps5.close();
+                if(ps6!=null) {
+                    ps6.close();
                 }
             }
         } catch (Exception e) {
@@ -18650,14 +18649,14 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                             cmbKontraksi.setSelectedIndex(0);TKualitas_mnt.setText("");TKualitas_dtk.setText("");cmbFluksus.setSelectedIndex(0);
                             cmbAlbus.setSelectedIndex(0);TVulva.setText("");TPortio.setText("");cmbDalam.setSelectedIndex(0);TTebal.setText("");
                             cmbArah.setSelectedIndex(0);TPembukaan.setText("");TPenurunan.setText("");TDenominator.setText("");cmbKetuban.setSelectedIndex(0);
-                            cmbFeto.getSelectedItem().toString();
+                            cmbFeto.setSelectedIndex(0);
                             LCount.setText(""+tabModeObstetri.getRowCount());
                     }
                 }
                 break;
             case 5:
                 if ((!TInspeksi.getText().trim().equals(""))||(!TInspeksiVulva.getText().trim().equals(""))||
-                        (!TInspekuloGine.getText().trim().equals(""))||(!TUkuran.getText().trim().equals(""))||
+                        (!TInspekuloGine.getText().trim().equals(""))||(!TVulvaInspekulo.getText().trim().equals(""))||
                         (!TPortioInspekulo.getText().trim().equals(""))||(!TSondage.getText().trim().equals(""))||
                         (!TPortioDalam.getText().trim().equals(""))||(!TBentuk.getText().trim().equals(""))||
                         (!TCavumUteri.getText().trim().equals(""))||(!TUkuran.getText().trim().equals(""))||
@@ -18691,7 +18690,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                             TPortioInspekulo.setText(""); TSondage.setText(""); TPortioDalam.setText("");
                             TBentuk.setText(""); TCavumUteri.setText(""); cmbMobilitas.setSelectedIndex(0);
                             TUkuran.setText(""); cmbNyeriTekan.setSelectedIndex(0);
-                            TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.getText();
+                            TAdnexaKanan.setText(""); TAdnexaKiri.setText(""); TCavumDouglas.setText("");
                             LCount.setText(""+tabModeGinekologi.getRowCount());
                     }
                 }

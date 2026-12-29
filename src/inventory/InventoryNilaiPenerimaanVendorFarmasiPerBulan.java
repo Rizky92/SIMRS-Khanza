@@ -664,48 +664,48 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,2).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -728,48 +728,48 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,2).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -792,48 +792,48 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
                         htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
-                            append("</tr>");
+                                        append("<td valign='top' colspan='15' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>NILAI PENERIMAAN VENDOR FARMASI PER BULAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Suplier</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Januari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Februari</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Maret</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>April</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mei</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juni</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Juli</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Agustus</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>September</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Oktober</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>November</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Desember</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                                    append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbDokter.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(tbDokter.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,2).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,9).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,11).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,12).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,13).toString()))).append("</td>").
+                                            append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,14).toString()))).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -859,7 +859,7 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                             "\"Kode Suplier\";\"Nama Suplier\";\"Januari\";\"Februari\";\"Maret\";\"April\";\"Mei\";\"Juni\";\"Juli\";\"Agustus\";\"September\";\"Oktober\";\"November\";\"Desember\";\"Total\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(tbDokter.getValueAt(i,2).toString()).append("\";\"").append(tbDokter.getValueAt(i,3).toString()).append("\";\"").append(tbDokter.getValueAt(i,4).toString()).append("\";\"").append(tbDokter.getValueAt(i,5).toString()).append("\";\"").append(tbDokter.getValueAt(i,6).toString()).append("\";\"").append(tbDokter.getValueAt(i,7).toString()).append("\";\"").append(tbDokter.getValueAt(i,8).toString()).append("\";\"").append(tbDokter.getValueAt(i,9).toString()).append("\";\"").append(tbDokter.getValueAt(i,10).toString()).append("\";\"").append(tbDokter.getValueAt(i,11).toString()).append("\";\"").append(tbDokter.getValueAt(i,12).toString()).append("\";\"").append(tbDokter.getValueAt(i,13).toString()).append("\";\"").append(tbDokter.getValueAt(i,14).toString()).append("\"\n");
+                            htmlContent.append("\"").append(tbDokter.getValueAt(i,0).toString()).append("\";\"").append(tbDokter.getValueAt(i,1).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,2).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,9).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,12).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,13).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbDokter.getValueAt(i,14).toString()))).append("\"\n");
                         }
                         f = new File("NilaiPenerimaanVendorFarmasiPerBulan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1035,12 +1035,12 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
 
     private void KdIFKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdIFKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.nip=?",NmIF,KdIF.getText());
+            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.kode_industri=?",NmIF,KdIF.getText());
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.nip=?",NmIF,KdIF.getText());
+            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.kode_industri=?",NmIF,KdIF.getText());
             kdptg.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.nip=?",NmIF,KdIF.getText());
+            Sequel.cariIsi("select industrifarmasi.nama_industri from industrifarmasi where industrifarmasi.kode_industri=?",NmIF,KdIF.getText());
             kdbar.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnIFActionPerformed(null);
@@ -1172,40 +1172,9 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            nip="";kodeindustri="";kodejenis="";kodebarang="";
-            if(!kdptg.getText().equals("")){
-                nip=" and pemesanan.nip='"+kdptg.getText()+"' ";
-            }
-            if(!KdIF.getText().equals("")){
-                kodeindustri=" and databarang.kode_industri='"+KdIF.getText()+"' ";
-            }
-            if(!kdjenis.getText().equals("")){
-                kodejenis=" and databarang.kdjns='"+kdjenis.getText()+"' ";
-            }
-            if(!kdbar.getText().equals("")){
-                kodebarang=" and databarang.kode_brng='"+kdbar.getText()+"' ";
-            }
-            String thn=ThnCari.getSelectedItem().toString();
             ps=koneksi.prepareStatement(
-                    "select datasuplier.kode_suplier,datasuplier.nama_suplier,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-01' then detailpesan.total else 0 end),0) as bln01,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-02' then detailpesan.total else 0 end),0) as bln02,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-03' then detailpesan.total else 0 end),0) as bln03,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-04' then detailpesan.total else 0 end),0) as bln04,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-05' then detailpesan.total else 0 end),0) as bln05,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-06' then detailpesan.total else 0 end),0) as bln06,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-07' then detailpesan.total else 0 end),0) as bln07,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-08' then detailpesan.total else 0 end),0) as bln08,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-09' then detailpesan.total else 0 end),0) as bln09,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-10' then detailpesan.total else 0 end),0) as bln10,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-11' then detailpesan.total else 0 end),0) as bln11,"+
-                    "IFNULL(sum(case when left(pemesanan.tgl_pesan,7)='"+thn+"-12' then detailpesan.total else 0 end),0) as bln12 "+
-                    "from datasuplier "+
-                    "left join pemesanan on pemesanan.kode_suplier=datasuplier.kode_suplier and left(pemesanan.tgl_pesan,4)='"+thn+"' "+nip+
-                    "left join detailpesan on detailpesan.no_faktur=pemesanan.no_faktur "+
-                    "left join databarang on databarang.kode_brng=detailpesan.kode_brng "+kodeindustri+kodejenis+kodebarang+
-                    (TCari.getText().trim().equals("")?"":"where (datasuplier.kode_suplier like ? or datasuplier.nama_suplier like ?) ")+
-                    "group by datasuplier.kode_suplier,datasuplier.nama_suplier "+
+                    "select datasuplier.kode_suplier,datasuplier.nama_suplier from datasuplier "+
+                    (TCari.getText().trim().equals("")?"":"where datasuplier.kode_suplier like ? or datasuplier.nama_suplier like ? ")+
                     "order by datasuplier.nama_suplier");
             try {
                 if(!TCari.getText().trim().equals("")){
@@ -1213,44 +1182,117 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
                     ps.setString(2,"%"+TCari.getText().trim()+"%");
                 }
                 rs=ps.executeQuery();
+                nip="";kodeindustri="";kodejenis="";kodebarang="";
+                if(!kdptg.getText().equals("")){
+                    nip=" and pemesanan.nip='"+kdptg.getText()+"' ";
+                }
+                if(!KdIF.getText().equals("")){
+                    kodeindustri=" and databarang.kode_industri='"+KdIF.getText()+"' ";
+                }
+                if(!kdjenis.getText().equals("")){
+                    kodejenis=" and databarang.kdjns='"+kdjenis.getText()+"' ";
+                }
+                if(!kdbar.getText().equals("")){
+                    kodebarang=" and databarang.kode_brng='"+kdbar.getText()+"' ";
+                }
 
                 totaltagihan=0;totaljanuari=0;totalfebruari=0;totalmaret=0;totalapril=0;totalmei=0;totaljuni=0;totaljuli=0;
                 totalagustus=0;totalseptember=0;totaloktober=0;totalnovember=0;totaldesember=0;
                 while(rs.next()){
-                    januari=rs.getDouble("bln01");
+                    januari=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-01' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totaljanuari=totaljanuari+januari;
 
-                    februari=rs.getDouble("bln02");
+                    februari=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-02' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalfebruari=totalfebruari+februari;
 
-                    maret=rs.getDouble("bln03");
+                    maret=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-03' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalmaret=totalmaret+maret;
 
-                    april=rs.getDouble("bln04");
+                    april=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-04' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalapril=totalapril+april;
 
-                    mei=rs.getDouble("bln05");
+                    mei=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-05' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalmei=totalmei+mei;
 
-                    juni=rs.getDouble("bln06");
+                    juni=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-06' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totaljuni=totaljuni+juni;
 
-                    juli=rs.getDouble("bln07");
+                    juli=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-07' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totaljuli=totaljuli+juli;
 
-                    agustus=rs.getDouble("bln08");
+                    agustus=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-08' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalagustus=totalagustus+agustus;
 
-                    september=rs.getDouble("bln09");
+                    september=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-09' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalseptember=totalseptember+september;
 
-                    oktober=rs.getDouble("bln10");
+                    oktober=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-10' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totaloktober=totaloktober+oktober;
 
-                    november=rs.getDouble("bln11");
+                    november=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-11' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totalnovember=totalnovember+november;
 
-                    desember=rs.getDouble("bln12");
+                    desember=Sequel.cariIsiAngka("select sum(detailpesan.total) as total from pemesanan "+
+                            "inner join detailpesan on pemesanan.no_faktur=detailpesan.no_faktur "+
+                            "inner join databarang on detailpesan.kode_brng=databarang.kode_brng "+
+                            "where pemesanan.kode_suplier='"+rs.getString("kode_suplier")+"' and "+
+                            "left(pemesanan.tgl_pesan,7)='"+ThnCari.getSelectedItem().toString()+"-12' "+
+                            nip+kodeindustri+kodejenis+kodebarang);
                     totaldesember=totaldesember+desember;
 
                     tagihan=januari+februari+maret+april+mei+juni+juli+agustus+september+oktober+november+desember;
@@ -1268,7 +1310,12 @@ public class InventoryNilaiPenerimaanVendorFarmasiPerBulan extends javax.swing.J
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             } finally{
-
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);

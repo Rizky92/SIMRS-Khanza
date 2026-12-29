@@ -1,5 +1,11 @@
 <?php
  //fitur update kamar aplicare ini adalah penyempurnaan dari kontribusi Mas Tirta dari RSUK Ciracas Jakarta Timur
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
  session_start();
  require_once('conf/conf.php');
  header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
@@ -8,9 +14,7 @@
  header("Cache-Control: post-check=0, pre-check=0", false);
  header("Pragma: no-cache"); // HTTP/1.0
  date_default_timezone_set("Asia/Makassar");
- $tanggal= mktime(date("m"),date("d"),date("Y"));
- $jam=date("H:i");
- $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
+ $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi from setting"));
 ?>
 <!DOCTYPE html>
 <html>
@@ -124,7 +128,7 @@
                    </tr>
                 </thead>
                 <?php
-                  $_sql="Select kelas from kamar where statusdata='1' group by kelas" ;
+                  $_sql="Select kamar.kelas,count(kamar.kelas) as jumlah,sum(kamar.status='ISI') as isi,sum(kamar.status='KOSONG') as kosong from kamar where kamar.statusdata='1' group by kamar.kelas" ;
                   $hasil=bukaquery($_sql);
 
                   while ($data = mysqli_fetch_array ($hasil)){
@@ -133,24 +137,21 @@
                         <td align='center'>
                              <font color='gren'>
                               <b>";
-                               $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."'"));
-                               echo $data2[0];
+                               echo $data['jumlah'];
                         echo "</b>
                               </font>
                         </td>
                         <td align='center'>
                              <font color='red'>
                               <b>";
-                             $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='ISI'"));
-                             echo $data2[0];
+                             echo $data['isi'];
                         echo "</b>
                               </font>
                         </td>
                         <td align='center'>
                               <font color='#FF8C00'>
                               <b>";
-                             $data2=mysqli_fetch_array(bukaquery("select count(kelas) from kamar where statusdata='1' and kelas='".$data['kelas']."' and status='KOSONG'"));
-                             echo $data2[0];
+                             echo $data['kosong'];
                         echo "</b>
                              </font>
                         </td>
@@ -186,13 +187,11 @@
 
 <script type="text/javascript" src="conf/validator.js"></script>
 <meta http-equiv="refresh" content="32"/>
-<script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
-<script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
 <!-- Footer -->
 
 <!-- Bootstrap core JavaScript -->
-<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/jquery/jquery.min.js"></script>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
  </body>
 

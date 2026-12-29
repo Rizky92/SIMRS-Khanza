@@ -1,4 +1,14 @@
 <?php
+ ini_set("session.cookie_httponly","1");
+ ini_set("session.cookie_samesite","Lax");
+ ini_set("session.use_strict_mode","1");
+ if((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https"))){
+     ini_set("session.cookie_secure","1");
+ }
+ session_start();
+ if(!isset($_SESSION['ses_admin_kepegawaian'])||($_SESSION['ses_admin_kepegawaian']!="admin")){
+     exit(header("Location:../../index.php"));
+ }
  include '../../../conf/conf.php';
 ?>
 <html>
@@ -7,7 +17,7 @@
     </head>
     <body>
    <?php
-        $keyword = $_GET['keyword'];
+        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_wp.stts,stts_wp.ktg FROM stts_wp where stts_wp.stts like '%".$keyword."%' or stts_wp.ktg like '%".$keyword."%' ORDER BY stts_wp.stts ASC ";
         $hasil   = bukaquery($_sql);

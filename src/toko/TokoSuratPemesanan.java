@@ -1005,7 +1005,8 @@ public class TokoSuratPemesanan extends javax.swing.JDialog {
             }else if(evt.getKeyCode()==KeyEvent.VK_DELETE){
                 try {
                     if(tbDokter.getSelectedColumn()==0){
-                        tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                        tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                        getData();
                     }else if(tbDokter.getSelectedColumn()==4){
                         tbDokter.setValueAt(0, tbDokter.getSelectedRow(),4);
                     }else if(tbDokter.getSelectedColumn()==6){
@@ -1019,18 +1020,19 @@ public class TokoSuratPemesanan extends javax.swing.JDialog {
                 try {
                     if(tbDokter.getSelectedColumn()==0){
                         if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().equals("0,0")){
-                            tbDokter.setValueAt(null, tbDokter.getSelectedRow(),0);
+                            tbDokter.setValueAt("", tbDokter.getSelectedRow(),0);
+                            getData();
                         }
                     }else if(tbDokter.getSelectedColumn()==4){
-                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0,0")){
+                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString().equals("0,0")){
                             tbDokter.setValueAt(0, tbDokter.getSelectedRow(),4);
                         }
                     }else if(tbDokter.getSelectedColumn()==6){
-                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),9).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),9).toString().equals("0,0")){
+                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString().equals("0,0")){
                             tbDokter.setValueAt(0, tbDokter.getSelectedRow(),6);
                         }
                     }else if(tbDokter.getSelectedColumn()==7){
-                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),10).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),10).toString().equals("0,0")){
+                        if(tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0.0")||tbDokter.getValueAt(tbDokter.getSelectedRow(),7).toString().equals("0,0")){
                             tbDokter.setValueAt(0, tbDokter.getSelectedRow(),7);
                         }
                     }

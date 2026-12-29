@@ -1,8 +1,8 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
-    $action      = isset($_GET['action'])?$_GET['action']:NULL;
+    $action      = isset($_GET['action'])?validTeks($_GET['action']):NULL;
     $keyword     = str_replace("_"," ",isset($_GET['keyword']))?str_replace("_"," ",$_GET['keyword']):NULL;
     $keyword     = validTeks($keyword);
     echo "<input type=hidden name=keyword value=$keyword><input type=hidden name=action value=$action>";

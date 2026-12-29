@@ -1,6 +1,9 @@
 <?php
     require_once('conf/conf.php');
-
+    if(isset($_GET["json"])){
+        exit();
+    }
+    
     $curl = curl_init();
     curl_setopt_array($curl, array(
         CURLOPT_URL => "https://demo2.terassekawanbersama.co.id/ws/",
@@ -19,11 +22,11 @@
         )
     ));
 
-    $token        = json_decode(curl_exec($curl),true);
+    $token        = json_decode((string)curl_exec($curl),true);
     curl_close($curl);
-    $nopermintaan = validTeks(isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL);
-    $nopermintaan = str_replace("PL","",$nopermintaan);
-
+    $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
+    $nopermintaan = preg_replace("/^P[LK]/","",preg_replace("/[^A-Za-z0-9]/","",(string)$nopermintaan));
+    
     echo "no_lab=$nopermintaan";
     $curl2 = curl_init();
     curl_setopt_array($curl2, array(
@@ -36,16 +39,16 @@
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST => "POST",
         CURLOPT_HTTPHEADER => array(
-          "x-token:$token[token]",
+          "x-token:".(isset($token["token"])?$token["token"]:""),
           "x-mod: get_hasil",
           "x-noo:$nopermintaan"
         )
     ));
 
-    $response = curl_exec($curl2);
-
-    curl_close($curl);
-    if(strpos(strtolower($response),'"status": 1')===true){
-        echo"<meta http-equiv='refresh' content='1;URL=?json=".str_replace(" ","_",$response)."'>";
+    $response = (string)curl_exec($curl2);
+    curl_close($curl2);
+    $hasil    = json_decode($response,true);
+    if(isset($hasil["status"])&&($hasil["status"]==1)){
+        echo"<meta http-equiv='refresh' content='1;URL=?json=".urlencode($response)."'>";
     }
  ?>

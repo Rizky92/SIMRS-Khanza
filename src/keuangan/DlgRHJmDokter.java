@@ -3071,7 +3071,7 @@ public class DlgRHJmDokter extends javax.swing.JDialog {
                              rsdetaillab.last();
                              if(rsdetaillab.getRow()>0){
                                  z++;
-                                 tabMode.addRow(new Object[]{"","",z+". Detail Perujuk Lab ","","",""});
+                                 tabMode.addRow(new Object[]{"","",z+". Detail Perujuk Lab ","","","","",""});
                              }
                              rsdetaillab.beforeFirst();
                              while(rsdetaillab.next()){

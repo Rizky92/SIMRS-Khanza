@@ -17,6 +17,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
 public class SirsApi {
+    private RestTemplate rest;
     private static final Properties prop = new Properties();
     private String Key,pass;
     public SirsApi(){
@@ -43,7 +44,11 @@ public class SirsApi {
 	return Key;
     }
 
-    public RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+
+
+    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
+    public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
+        if(rest==null){
         SSLContext sslContext = SSLContext.getInstance("SSL");
         javax.net.ssl.TrustManager[] trustManagers= {
             new X509TrustManager() {
@@ -57,7 +62,9 @@ public class SirsApi {
         Scheme scheme=new Scheme("https",443,sslFactory);
         HttpComponentsClientHttpRequestFactory factory=new HttpComponentsClientHttpRequestFactory();
         factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
-        return new RestTemplate(factory);
+            rest=new RestTemplate(factory);
+        }
+        return rest;
     }
 
 }

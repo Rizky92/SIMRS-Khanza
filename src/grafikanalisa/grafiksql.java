@@ -73,10 +73,11 @@ public class grafiksql extends JDialog {
           String series1 = label;
           String series2 = label;
 
-            try {
+            try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT "+kolom+",count("+kolom+") as jumlah  FROM "+tabel+
-                " group by "+kolom);
+                " group by "+kolom)
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);
@@ -102,10 +103,11 @@ public class grafiksql extends JDialog {
              String series1 = label;
              String series2 = label;
 
-             try {
+             try (
                 Statement stat = koneksiDB.condb().createStatement();
                 ResultSet rs = stat.executeQuery("SELECT "+kolom+",count("+kolom+") as jumlah  FROM "+tabel+
-                " group by "+kolom);
+                " group by "+kolom)
+                ) {
                 while (rs.next()) {
                     String tksbr=rs.getString(1)+"("+rs.getString(2)+")";
                     double field1=rs.getDouble(2);

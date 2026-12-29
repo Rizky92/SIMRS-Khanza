@@ -147,6 +147,7 @@ public class UTDMedisRusak extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         TCari2.setDocument(new batasInput((byte)100).getKata(TCari2));
+        Keterangan.setDocument(new batasInput((byte)60).getKata(Keterangan));
     }
 
     /** This method is called from within the constructor to
@@ -970,7 +971,7 @@ public class UTDMedisRusak extends javax.swing.JDialog {
                 "and tanggal='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),7).toString()+"' "+
                 "and jml='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"'");
             Sequel.menyimpan("utd_stok_medis","'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),0)+"',"+
-                "'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"'",
+                "'"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2)+"','"+tbKamar.getValueAt(tbKamar.getSelectedRow(),3)+"'",
                 "stok=stok+"+tbKamar.getValueAt(tbKamar.getSelectedRow(),2),
                 "kode_brng='"+tbKamar.getValueAt(tbKamar.getSelectedRow(),0)+"'");
 

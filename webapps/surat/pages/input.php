@@ -1,6 +1,6 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"pages")){
-        if(!strpos($_SERVER['REQUEST_URI'],"pages/upload/")){
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        if(!strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages/upload/")){
             exit(header("Location:../index.php"));
         }
     }
@@ -9,9 +9,9 @@
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action =isset($_GET['action'])?$_GET['action']:NULL;
-                $max    = getOne("select ifnull(MAX(CONVERT(RIGHT(surat_masuk.no_urut,3),signed)),0)+1 from surat_masuk where surat_masuk.tgl_terima=current_date()");
-                $no_urut= "SM".str_replace("-","",getOne("select current_date()")).sprintf("%03s", $max);
+                $action =isset($_GET['action'])?validTeks($_GET['action']):NULL;
+                $max    = mysqli_fetch_array(bukaquery("select ifnull(MAX(CONVERT(RIGHT(surat_masuk.no_urut,3),signed)),0)+1,date_format(current_date(),'%Y%m%d') from surat_masuk where surat_masuk.tgl_terima=current_date()"));
+                $no_urut= "SM".$max[1].sprintf("%03s", $max[0]);
                 echo "<input type=hidden name=action value=$action>";
             ?>
             <div style="width: 100%; height: 90%; overflow: auto;">
@@ -239,7 +239,7 @@
                         </td>
                         <td width="15%" >File Berkas(PDF/JPG)</td>
                         <td width="35%">
-                            :&nbsp;<input name="dokumen" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi20'));" type=file id="TxtIsi20" value="<?php echo $dokumen;?>" size="30" maxlength="255" accept="application/pdf,image/jpeg,image/jpg"/>
+                            :&nbsp;<input name="dokumen" class="text" onkeydown="setDefault(this, document.getElementById('MsgIsi20'));" type=file id="TxtIsi20" size="30" maxlength="255" accept="application/pdf,image/jpeg,image/jpg"/>
                             <span id="MsgIsi20" style="color:#CC0000; font-size:10px;"></span>
                         </td>
                     </tr>
@@ -250,36 +250,39 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_surat   = validTeks(trim($_POST['no_surat']));
-                    $asal       = validTeks(trim($_POST['asal']));
-                    $tujuan     = validTeks(trim($_POST['tujuan']));
-                    $tgl_surat  = validTeks(trim($_POST['ThnSurat'])."-".trim($_POST['BlnSurat'])."-".trim($_POST['TglSurat']));
-                    $perihal    = validTeks(trim($_POST['perihal']));
-                    $tgl_terima = validTeks(trim($_POST['ThnTerima'])."-".trim($_POST['BlnTerima'])."-".trim($_POST['TglTerima']));
-                    $kd_lemari  = validTeks(trim($_POST['kd_lemari']));
-                    $kd_rak     = validTeks(trim($_POST['kd_rak']));
-                    $kd_map     = validTeks(trim($_POST['kd_map']));
-                    $kd_ruang   = validTeks(trim($_POST['kd_ruang']));
-                    $kd_sifat   = validTeks(trim($_POST['kd_sifat']));
-                    $lampiran   = validTeks(trim($_POST['lampiran']));
-                    $tembusan   = validTeks(trim($_POST['tembusan']));
-                    $tgl_deadline_balas= validTeks(trim($_POST['ThnDeadlineBalas'])."-".trim($_POST['BlnDeadlineBalas'])."-".trim($_POST['TglDeadlineBalas']));
-                    $kd_balas   = validTeks(trim($_POST['kd_balas']));
-                    $keterangan = validTeks(trim($_POST['keterangan']));
-                    $kd_status  = validTeks(trim($_POST['kd_status']));
-                    $kd_klasifikasi= validTeks(trim($_POST['kd_klasifikasi']));
+                    $no_surat   = validTeks(trim(isset($_POST['no_surat'])?$_POST['no_surat']:""));
+                    $asal       = validTeks(trim(isset($_POST['asal'])?$_POST['asal']:""));
+                    $tujuan     = validTeks(trim(isset($_POST['tujuan'])?$_POST['tujuan']:""));
+                    $tgl_surat  = validTeks(trim(isset($_POST['ThnSurat'])?$_POST['ThnSurat']:"")."-".trim(isset($_POST['BlnSurat'])?$_POST['BlnSurat']:"")."-".trim(isset($_POST['TglSurat'])?$_POST['TglSurat']:""));
+                    $perihal    = validTeks(trim(isset($_POST['perihal'])?$_POST['perihal']:""));
+                    $tgl_terima = validTeks(trim(isset($_POST['ThnTerima'])?$_POST['ThnTerima']:"")."-".trim(isset($_POST['BlnTerima'])?$_POST['BlnTerima']:"")."-".trim(isset($_POST['TglTerima'])?$_POST['TglTerima']:""));
+                    $kd_lemari  = validTeks(trim(isset($_POST['kd_lemari'])?$_POST['kd_lemari']:""));
+                    $kd_rak     = validTeks(trim(isset($_POST['kd_rak'])?$_POST['kd_rak']:""));
+                    $kd_map     = validTeks(trim(isset($_POST['kd_map'])?$_POST['kd_map']:""));
+                    $kd_ruang   = validTeks(trim(isset($_POST['kd_ruang'])?$_POST['kd_ruang']:""));
+                    $kd_sifat   = validTeks(trim(isset($_POST['kd_sifat'])?$_POST['kd_sifat']:""));
+                    $lampiran   = validTeks(trim(isset($_POST['lampiran'])?$_POST['lampiran']:""));
+                    $tembusan   = validTeks(trim(isset($_POST['tembusan'])?$_POST['tembusan']:""));
+                    $tgl_deadline_balas= validTeks(trim(isset($_POST['ThnDeadlineBalas'])?$_POST['ThnDeadlineBalas']:"")."-".trim(isset($_POST['BlnDeadlineBalas'])?$_POST['BlnDeadlineBalas']:"")."-".trim(isset($_POST['TglDeadlineBalas'])?$_POST['TglDeadlineBalas']:""));
+                    $kd_balas   = validTeks(trim(isset($_POST['kd_balas'])?$_POST['kd_balas']:""));
+                    $keterangan = validTeks(trim(isset($_POST['keterangan'])?$_POST['keterangan']:""));
+                    $kd_status  = validTeks(trim(isset($_POST['kd_status'])?$_POST['kd_status']:""));
+                    $kd_klasifikasi= validTeks(trim(isset($_POST['kd_klasifikasi'])?$_POST['kd_klasifikasi']:""));
                     $max        = getOne("select ifnull(MAX(CONVERT(RIGHT(no_urut,3),signed)),0)+1 from surat_masuk where tgl_terima='$tgl_terima'");
                     $no_urut    = "SM".str_replace("-","",$tgl_terima).sprintf("%03s", $max);
-                    $dokumen    = validTeks(str_replace(" ","_","pages/upload/".$_FILES['dokumen']['name']));
+                    $dokumen    = "pages/upload/".(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
                     if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
                         if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                            if((mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg')){
+                            if(((mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                 if ((!empty($no_urut))&&(!empty($no_surat))&&(!empty($asal))&&(!empty($tujuan))&&(!empty($tgl_surat))&&(!empty($perihal))&&(!empty($tgl_terima))&&(!empty($kd_lemari))&&(!empty($kd_rak))&&(!empty($kd_map))&&(!empty($kd_ruang))&&(!empty($kd_sifat))&&(!empty($lampiran))&&(!empty($tembusan))&&(!empty($tgl_deadline_balas))&&(!empty($kd_balas))&&(!empty($keterangan))&&(!empty($kd_status))&&(!empty($kd_klasifikasi))&&(!empty($dokumen))) {
                                     switch($action) {
                                         case "TAMBAH":
                                             try {
                                                 if(Tambah(" surat_masuk "," '$no_urut','$no_surat','$asal','$tujuan','$tgl_surat','$perihal','$tgl_terima','$kd_lemari','$kd_rak','$kd_map','$kd_ruang','$kd_sifat','$lampiran','$tembusan','$tgl_deadline_balas','$kd_balas','$keterangan','$kd_status','$kd_klasifikasi','$dokumen' "," Surat Masuk ")){
-                                                    move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen);
+                                                    if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){
+                                                        Hapus2(" surat_masuk ","file_url='$dokumen'");
+                                                        echo "<b style='color:red'>Gagal menyimpan berkas, silahkan ulangi</b>";
+                                                    }
                                                 }
                                                 echo"<meta http-equiv='refresh' content='1;URL=?act=Input&action=TAMBAH'>";
                                             } catch(mysqli_sql_exception $e) {
