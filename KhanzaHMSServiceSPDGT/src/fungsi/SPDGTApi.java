@@ -20,7 +20,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
-public class SPDGTApi {        
+public class SPDGTApi {
     private RestTemplate rest;
     private static final Properties prop = new Properties();
     private String user,pass,url,token;
@@ -28,10 +28,10 @@ public class SPDGTApi {
     private JsonNode root;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
-    
+
     public SPDGTApi(){
-        try {            
-            prop.loadFromXML(new FileInputStream("setting/database.xml"));   
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
             url  = koneksiDB.URLAPISPDGT();
             pass = koneksiDB.PASSSPDGT();
             user = koneksiDB.USERSPDGT();
@@ -39,9 +39,9 @@ public class SPDGTApi {
             System.out.println("Notifikasi : "+ex);
         }
     }
-    
+
     public String TokenSPDGT(){
-        try {    
+        try {
             header = new HttpHeaders();
             header.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
             requestEntity = new HttpEntity("username="+user+"&password="+pass,header);
@@ -52,7 +52,7 @@ public class SPDGTApi {
         }
         return token;
     }
-    
+
     //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){

@@ -4,7 +4,6 @@
     }
 ?>
 
-
 <div id="post">
     <h1 class="title">:: Presensi Pulang ::</h1>
     <div class="entry">
@@ -81,7 +80,7 @@
                 rekap_presensi.shift like '%".$keyword."%' or
                 rekap_presensi.jam_datang like '%".$keyword."%' or
                 rekap_presensi.status like '%".$keyword."%' or
-                rekap_presensi.keterlambatan like '%".$keyword."%') 
+                rekap_presensi.keterlambatan like '%".$keyword."%')
                 order by $urut ";
 
         $hasil=bukaquery($_sql);
@@ -124,7 +123,7 @@
                                 <td valign='Top'>$baris[9]".(cekSessiPresensi()?"<br/>
                                     <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>":"")."
                                 </td>
-                                <td valign='Top' align='center'>$gb</td>                          
+                                <td valign='Top' align='center'>$gb</td>
                              </tr>";$i++;
                     }
             echo "</table>";

@@ -23,7 +23,7 @@
                 echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
 	        $_sql  = "SELECT nik,nama FROM pegawai where id='$id'";
                 $hasil = bukaquery($_sql);
-                $baris = mysqli_fetch_row($hasil);   
+                $baris = mysqli_fetch_row($hasil);
                 if(!$baris){
                     $baris = array_fill(0,5,"");
                 }
@@ -117,7 +117,7 @@
                                 <td width='30%'><div align='center'>Besar Jasa</div></td>
                                 <td width='60%'><div align='center'>Keterangan</div></td>
                             </tr>";
-                    while($baris = mysqli_fetch_array($hasil)) {                        
+                    while($baris = mysqli_fetch_array($hasil)) {
                         echo "<tr class='isi'>
                                 <td width='70'>
                                     <center>"; ?>
@@ -140,7 +140,7 @@
                             </tr>
                         </table>";
             }
-            
+
             if ($action=="HAPUS") {
                 try {
                     Hapus(" jasa_lain "," id ='". validTeks(isset($_GET['id'])?$_GET['id']:"")."' and thn ='".validTeks(isset($_GET['thn'])?$_GET['thn']:"")."' and bln ='".validTeks(isset($_GET['bln'])?$_GET['bln']:"")."' and bsr_jasa ='".validTeks(isset($_GET['bsr_jasa'])?$_GET['bsr_jasa']:"")."' and ktg ='".validTeks(isset($_GET['ktg'])?$_GET['ktg']:"")."'","?act=InputJasLa&action=TAMBAH&id=$id");
@@ -151,8 +151,8 @@
 
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah</div></td>                        
-                </tr>     
+                    <td><div align='left'>Data : $jumlah</div></td>
+                </tr>
              </table>");
         ?>
         </div>

@@ -163,7 +163,7 @@
             while($barisindex = mysqli_fetch_array($hasilindex)) {
                 $_sql22  ="SELECT ($barisindex[1]/sum(n))*100 from indekref where kdindex='$barisindex[0]'";
                     $baris22 = getBarisCache($_sql22);
-                    $indexjaga=round((float)$baris22[0],2);                   
+                    $indexjaga=round((float)$baris22[0],2);
 
                 $ttlindex=$barisindex[2]+$indexjaga;
                     $nilaiindextotal[] = "('$barisindex[0]','$ttlindex')";
@@ -747,7 +747,7 @@
     </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                       <td valign='top'><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
@@ -762,7 +762,7 @@
                       <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR.php?iyem=".$iyemlaporan.">| Laporan THR </a>
                       <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR2.php?iyem=".$iyemlaporan.">| Laporan THR2 </a>
                       <a target=_blank href=../penggajian/pages/lampiran/LaporanTHR3.php?iyem=".$iyemlaporan.">| Laporan THR3 </a>
-                      <a target=_blank href=../penggajian/pages/lampiran/listlampiran2.php?iyem=".$iyemlaporan.">| Browser Penggajian </a></div></td>                        
+                      <a target=_blank href=../penggajian/pages/lampiran/listlampiran2.php?iyem=".$iyemlaporan.">| Browser Penggajian </a></div></td>
                     </tr>
                  </table>");
             }

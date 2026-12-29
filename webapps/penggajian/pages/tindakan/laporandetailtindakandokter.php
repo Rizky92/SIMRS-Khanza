@@ -32,7 +32,7 @@
 	$id        = validTeks((isset($_GET['id'])?$_GET['id']:""));
         $_sql 	   = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil	   = bukaquery($_sql);
-        $baris 	   = mysqli_fetch_row($hasil); 
+        $baris 	   = mysqli_fetch_row($hasil);
         if(!$baris){
             $baris = array_fill(0,9,"");
         }
@@ -61,10 +61,10 @@
             echo "</table>
                   <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Jumlah Total JM : ".formatDuit($ttljm)."</div></td>                        
-                    </tr>     
+                        <td><div align='left'>Jumlah Total JM : ".formatDuit($ttljm)."</div></td>
+                    </tr>
                   </table>";
-        } 
+        }
     ?>
     </body>
 </html>

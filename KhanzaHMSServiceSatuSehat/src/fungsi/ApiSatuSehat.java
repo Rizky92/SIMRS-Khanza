@@ -34,7 +34,7 @@ import org.springframework.web.client.ResponseExtractor;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
-public class ApiSatuSehat {        
+public class ApiSatuSehat {
     private String key,clientid,urlauth,token;
     private long millis,tokenKadaluarsa=0;
     //bila 3 kali berturut-turut tidak ada jawaban, pengiriman ditunda 5 menit supaya service tidak tertahan 60 detik di setiap data
@@ -50,7 +50,7 @@ public class ApiSatuSehat {
     private JsonNode root;
     private HttpEntity requestEntity;
     private ObjectMapper mapper = new ObjectMapper();
-    
+
     public ApiSatuSehat(){
         try {
             key = koneksiDB.SECRETKEYSATUSEHAT();
@@ -65,7 +65,7 @@ public class ApiSatuSehat {
         if((token!=null)&&(!token.equals(""))&&(System.currentTimeMillis()<tokenKadaluarsa)){
             return token;
         }
-        try {    
+        try {
             header = new HttpHeaders();
             header.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
             requestEntity = new HttpEntity("client_id="+clientid+"&client_secret="+key,header);
@@ -77,12 +77,12 @@ public class ApiSatuSehat {
         }
         return token;
     }
-        
-    public long GetUTCdatetimeAsString(){    
-        millis = System.currentTimeMillis();   
+
+    public long GetUTCdatetimeAsString(){
+        millis = System.currentTimeMillis();
         return millis/1000;
     }
-    
+
     public String Decrypt(String data,String utc)throws NoSuchPaddingException, NoSuchAlgorithmException, InvalidAlgorithmParameterException, InvalidKeyException, BadPaddingException, IllegalBlockSizeException {
         System.out.println(data);
         mykey = ApiBPJSEnc.generateKey(clientid+key+utc);
@@ -91,7 +91,7 @@ public class ApiSatuSehat {
         System.out.println(data);
         return data;
     }
-    
+
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){
             sslContext = SSLContext.getInstance("TLSv1.2");

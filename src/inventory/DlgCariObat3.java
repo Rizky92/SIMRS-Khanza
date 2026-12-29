@@ -448,7 +448,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
-                try {  
+                try {
                     Sequel.AutoComitFalse();
                     sukses=true;
                     jml=tbObat.getRowCount();
@@ -538,7 +538,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                             TNoRw.getText(), Valid.SetTgl(Tanggal.getSelectedItem()+""), tbObat.getValueAt(i,1).toString(), tbObat.getValueAt(i,13).toString(), tbObat.getValueAt(i,14).toString());
 
                         if (sukses) {
-                            
+
                         }
                         if(retur>0){
                             psretur=koneksi.prepareStatement(

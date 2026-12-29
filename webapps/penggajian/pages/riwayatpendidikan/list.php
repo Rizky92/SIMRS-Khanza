@@ -46,8 +46,8 @@
                                  </tr>";
                     }
                     $no=1;
-                    foreach($barisriwayat as $baris2) { 
-                        echo "   <tr> 
+                    foreach($barisriwayat as $baris2) {
+                        echo "   <tr>
                                     <td>$no</td>
                                     <td>$baris2[0]</td>
                                     <td>$baris2[1]</td>
@@ -59,7 +59,7 @@
                             </td>
                           </tr>";
                 }
-        echo "</table>";           
+        echo "</table>";
     } else {
         echo "<table width='99.8%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                    <tr class='head2'>

@@ -175,7 +175,8 @@ public final class SuratKeluar extends javax.swing.JDialog {
         });
     }
 
-    public void loadURL(String url) {
+    public void loadURL(String urlasli) {
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         try {
             createScene();
         } catch (Exception e) {
@@ -290,7 +291,8 @@ public final class SuratKeluar extends javax.swing.JDialog {
         });
     }
 
-    public void loadURLInput(String url) {
+    public void loadURLInput(String urlasli) {
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         try {
             createSceneInput();
         } catch (Exception e) {

@@ -8,9 +8,9 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
-    
+
     $iyem = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
-    $iyem = json_decode(encrypt_decrypt($iyem,"d"),true); 
+    $iyem = json_decode(encrypt_decrypt($iyem,"d"),true);
     if (isset($iyem["noresep"])) {
         $noresep    = validTeks3($iyem["noresep"],20);
         $norawat    = validTeks3($iyem["norawat"],20);
@@ -105,7 +105,7 @@
                                     </tr>";
             $i++;
         }
-        
+
         if($i==1){
             $queryresepnonracikan = bukaquery(
                 "select databarang.nama_brng,detailpiutang.aturan_pakai,detailpiutang.jumlah as jml,kodesatuan.satuan
@@ -126,7 +126,7 @@
         echo "                  </table>
                                 <form method='POST' onsubmit='return validasiIsi();' enctype=multipart/form-data>
                                     <input type='hidden' name='noresep' value='$noresep'>
-                                    <h7><center>Pasien/Yang Mewakili<br/></h7>    
+                                    <h7><center>Pasien/Yang Mewakili<br/></h7>
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
                                             <center><div id='my_camera'></div><center>
@@ -160,7 +160,7 @@
                         if(Tambah3("bukti_penyerahan_resep_obat","'".$noresep."','pages/upload/$fileName'")){
                             Ubah2("resep_obat","tgl_penyerahan=current_date(),jam_penyerahan=current_time() where no_resep='$noresep'");
                             JSRedirect("index.php?act=PersetujuanPenyerahanResepRalan&hal=Persetujuan");
-                        }    
+                        }
                     } catch(mysqli_sql_exception $e) {
                         @unlink($file);
                         if($e->getCode()==1062){

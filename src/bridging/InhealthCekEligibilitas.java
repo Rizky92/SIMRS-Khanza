@@ -4819,7 +4819,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                     ps.setString(1,root.path("NOKAPST").asText());
                     rs=ps.executeQuery();
                     if(rs.next()){
-                        statuspasien="Lama";                        
+                        statuspasien="Lama";
                         TNo.setText(rs.getString("no_rkm_medis"));
                         TNm.setText(rs.getString("nm_pasien"));
                         CMbGd.setSelectedItem(rs.getString("gol_darah"));

@@ -30,7 +30,7 @@
                         <td width='100px'><div align='center'>NIP</div></td>
                         <td width='200px'><div align='center'>Nama</div></td>
                         <td width='200px'><div align='center'>Keterangan Pinjam</div></td>
-                    </tr>";                        
+                    </tr>";
                     $datapinjam = array();
                     $hasilprefetch = bukaquery("select peminjaman_koperasi.id as idpegawai from peminjaman_koperasi where peminjaman_koperasi.status='Belum Lunas' group by peminjaman_koperasi.id");
                     while($barisprefetch = mysqli_fetch_array($hasilprefetch)) {
@@ -47,10 +47,10 @@
             echo "</table>
                   <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah</div></td>                        
-                    </tr>     
+                        <td><div align='left'>Data : $jumlah</div></td>
+                    </tr>
                  </table>";
-        } 
+        }
     ?>
     </body>
 </html>

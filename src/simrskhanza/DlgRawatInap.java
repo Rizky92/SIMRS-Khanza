@@ -10558,7 +10558,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }
-    
+
     private void BtnAwalKeperawatanIntensifAnakActionPerformed(java.awt.event.ActionEvent evt) {
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
@@ -10575,7 +10575,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }
-    
+
     private void BtnAwalKeperawatanIntensifNeonatusActionPerformed(java.awt.event.ActionEvent evt) {
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
@@ -10592,7 +10592,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }
     }
-    
+
     private void BtnPenilaianPasienImunitasRendahActionPerformed(java.awt.event.ActionEvent evt) {
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
@@ -12310,15 +12310,15 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         if(akses.getpenilaian_awal_keperawatan_ranap_neonatus()==true){
             tinggi=tinggi+24;
         }
-        BtnAwalKeperawatanIntensifDewasa.setVisible(akses.getpenilaian_awal_keperawatan_intensif_dewasa());   
+        BtnAwalKeperawatanIntensifDewasa.setVisible(akses.getpenilaian_awal_keperawatan_intensif_dewasa());
         if(akses.getpenilaian_awal_keperawatan_intensif_dewasa()==true){
             tinggi=tinggi+24;
         }
-        BtnAwalKeperawatanIntensifAnak.setVisible(akses.getpenilaian_awal_keperawatan_intensif_anak());   
+        BtnAwalKeperawatanIntensifAnak.setVisible(akses.getpenilaian_awal_keperawatan_intensif_anak());
         if(akses.getpenilaian_awal_keperawatan_intensif_anak()==true){
             tinggi=tinggi+24;
         }
-        BtnAwalKeperawatanIntensifNeonatus.setVisible(akses.getpenilaian_awal_keperawatan_intensif_neonatus());   
+        BtnAwalKeperawatanIntensifNeonatus.setVisible(akses.getpenilaian_awal_keperawatan_intensif_neonatus());
         if(akses.getpenilaian_awal_keperawatan_intensif_neonatus()==true){
             tinggi=tinggi+24;
         }
@@ -13489,7 +13489,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         BtnAwalKeperawatanNeonatus.addActionListener(this::BtnAwalKeperawatanNeonatusActionPerformed);
 
         BtnAwalKeperawatanIntensifDewasa = new widget.Button();
-        BtnAwalKeperawatanIntensifDewasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
+        BtnAwalKeperawatanIntensifDewasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png")));
         BtnAwalKeperawatanIntensifDewasa.setText("Awal Keperawatan Intensif Dewasa");
         BtnAwalKeperawatanIntensifDewasa.setFocusPainted(false);
         BtnAwalKeperawatanIntensifDewasa.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -13502,7 +13502,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         BtnAwalKeperawatanIntensifDewasa.addActionListener(this::BtnAwalKeperawatanIntensifDewasaActionPerformed);
 
         BtnAwalKeperawatanIntensifAnak = new widget.Button();
-        BtnAwalKeperawatanIntensifAnak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
+        BtnAwalKeperawatanIntensifAnak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png")));
         BtnAwalKeperawatanIntensifAnak.setText("Awal Keperawatan Intensif Anak");
         BtnAwalKeperawatanIntensifAnak.setFocusPainted(false);
         BtnAwalKeperawatanIntensifAnak.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -13515,7 +13515,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         BtnAwalKeperawatanIntensifAnak.addActionListener(this::BtnAwalKeperawatanIntensifAnakActionPerformed);
 
         BtnAwalKeperawatanIntensifNeonatus = new widget.Button();
-        BtnAwalKeperawatanIntensifNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); 
+        BtnAwalKeperawatanIntensifNeonatus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png")));
         BtnAwalKeperawatanIntensifNeonatus.setText("Awal Keperawatan Intensif Neonatus");
         BtnAwalKeperawatanIntensifNeonatus.setFocusPainted(false);
         BtnAwalKeperawatanIntensifNeonatus.setFont(new java.awt.Font("Tahoma", 0, 11));
@@ -13526,7 +13526,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         BtnAwalKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(190, 23));
         BtnAwalKeperawatanIntensifNeonatus.setRoundRect(false);
         BtnAwalKeperawatanIntensifNeonatus.addActionListener(this::BtnAwalKeperawatanIntensifNeonatusActionPerformed);
-        
+
         BtnAwalKeperawatanBayiAnak = new widget.Button();
         BtnAwalKeperawatanBayiAnak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png")));
         BtnAwalKeperawatanBayiAnak.setText("Awal Keperawatan Bayi/Anak");

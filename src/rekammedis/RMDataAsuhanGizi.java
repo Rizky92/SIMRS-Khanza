@@ -79,7 +79,7 @@ public final class RMDataAsuhanGizi extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0,umur=0,umurbulan=0;
-private double beratbadan=0,tinggibadan=0,nilai=0,bakul=0,bakum=0,bakus=0,sd3=0;
+    private double beratbadan=0,tinggibadan=0,nilai=0,bakul=0,bakum=0,bakus=0,sd3=0;
     private String finger="",json="";
     private ObjectMapper mapper= new ObjectMapper();
     private JsonNode root,standar,baku;

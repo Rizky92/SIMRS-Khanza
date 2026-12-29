@@ -22,7 +22,7 @@
         $kemiringan         = random_int(20, 30);
         imagettftext($gbr, $ukuran_font, $kemiringan, 8+15*$i, $posisi, $color, $font, $angka);
     }
-    
-    imagepng($gbr); 
+
+    imagepng($gbr);
     imagedestroy($gbr);
 ?>

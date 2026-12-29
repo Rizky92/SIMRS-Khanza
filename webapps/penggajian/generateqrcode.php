@@ -1,11 +1,11 @@
 <?php
     include '../conf/conf.php';
-    include '../phpqrcode/qrlib.php'; 
-    
+    include '../phpqrcode/qrlib.php';
+
     $kodedokter = validTeks(str_replace("_"," ",(isset($_GET['kodedokter'])?$_GET['kodedokter']:"")));
     $usere      = isset($_GET['usere'])?$_GET['usere']:NULL;
     $passwordte = isset($_GET['passwordte'])?$_GET['passwordte']:NULL;
-    $nmdokter   = ((USERHYBRIDWEB!==$usere)||(PASHYBRIDWEB!==$passwordte)||empty($kodedokter))?"":getOne("select dokter.nm_dokter from dokter where dokter.kd_dokter='$kodedokter'");
+    $nmdokter   = ((USERHYBRIDWEB!==$usere)||(!cekPassHybrid($passwordte))||empty($kodedokter))?"":getOne("select dokter.nm_dokter from dokter where dokter.kd_dokter='$kodedokter'");
     if(!empty($nmdokter)){
         $PNG_TEMP_DIR   = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
         $PNG_WEB_DIR    = 'temp/';
@@ -15,5 +15,5 @@
         $matrixPointSize       = 4;
         $setting               = mysqli_fetch_array(bukaquery("select nama_instansi,kabupaten from setting"));
         QRcode::png("Dikeluarkan di ".$setting["nama_instansi"].", Kabupaten/Kota ".$setting["kabupaten"]."\nDitandatangani secara elektronik oleh ".$nmdokter."\nID ".getOne3("select ifnull(sha1(sidikjari.sidikjari),'".$kodedokter."') from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik='".$kodedokter."'",$kodedokter)."\n".date('d-m-Y'), $filename, $errorCorrectionLevel, $matrixPointSize, 2);
-    }   
+    }
 ?>

@@ -10,11 +10,11 @@
         <a href=?act=ListTindakanDokter>| Tindakan Dokter |</a>
         <a href=?act=ListTindakanSpesialis>| Tindakan Spesialis |</a>
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div>   
+    </div>
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
-                $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;				
+                $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
 		$id       = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
 		$nama     = validTeks(str_replace("_"," ",isset($_GET['nama']))?str_replace("_"," ",$_GET['nama']):NULL);
 		$jm       = validangka(isset($_GET['jm'])?$_GET['jm']:NULL);
@@ -66,7 +66,7 @@
                             case "TAMBAH":
                                 try {
                                     Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakan&action=TAMBAH&nama='$nama'>";
+                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakan&action=TAMBAH&nama=".str_replace(" ","_",$nama)."'>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){
                                         echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
@@ -137,11 +137,11 @@
                     echo "<b style='color:red'>Gagal menghapus</b>";
                 }
             }
-            
+
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah</div></td>                        
-                    </tr>     
+                        <td><div align='left'>Data : $jumlah</div></td>
+                    </tr>
                  </table>");
         ?>
     </div>

@@ -5,7 +5,7 @@
     $passwordte = isset($_GET['passwordte']) ? trim($_GET['passwordte']) : null;
     $url        = "index.php?act=Home";
     if ($_GET['act'] == "login") {
-        if ($usere == USERHYBRIDWEB && $passwordte == PASHYBRIDWEB) {
+        if ($usere == USERHYBRIDWEB && cekPassHybrid($passwordte)) {
             session_start();
             $_SESSION['ses_admin_fotokelahiranbayismc'] = "admin";
             $url = "index.php?act=Kamera";

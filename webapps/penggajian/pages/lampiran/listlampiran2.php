@@ -167,7 +167,6 @@
     		    $baris22 = getBarisCache($_sql22);
     		    $indexjaga=round((float)$baris22[0],2);
 
-
 		    $ttlindex=$barisindex[2]+$indexjaga;
                         $nilaiindextotal[] = "('$barisindex[0]','$ttlindex')";
     		    }
@@ -351,7 +350,6 @@
                             $jmlmsk=$baris["wajibmasuk"];
                         }
 
-
                             $baris3 = array($baris["rk_jgmlm"]);
                             $jgmlm    = isset($baris3[0])?$baris3[0]:0;
                             $sisamlm=(isset($baris3[0])?$baris3[0]:0)-0;
@@ -438,7 +436,6 @@
                                 $ttllemburhr=$ttllemburhr+$lemburhr;
 
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
-
 
 			    $baris22 = getBarisCache($_sql22);
 			    $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
@@ -756,7 +753,7 @@
             </form>
        <?php
             if(mysqli_num_rows($hasil)!=0) {
-                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".PASHYBRIDWEB."\"}","e");
+                $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
                 echo("Data : $jumlah <a target=_blank href=../lampiran/LaporanLampiran.php?iyem=".$iyemlaporan.">| Laporan1 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran2.php?iyem=".$iyemlaporan.">| Laporan2 </a>
                       <a target=_blank href=../lampiran/LaporanLampiran3.php?iyem=".$iyemlaporan.">| Laporan3 </a>

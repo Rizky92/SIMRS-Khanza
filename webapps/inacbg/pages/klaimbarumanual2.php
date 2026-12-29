@@ -35,7 +35,7 @@
                     $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
-                    $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30); 
+                    $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30);
                     $carabayar      = validTeks4((str_replace("_"," ",isset($_POST['carabayar']))?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
                     $statuskirim    = validTeks4((str_replace("_"," ",isset($_POST['statuskirim']))?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
             }
@@ -62,7 +62,7 @@
                     reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.status_bayar,penjab.png_jawab,
                     (select count(inacbg_klaim_baru2.no_rawat) from inacbg_klaim_baru2 where inacbg_klaim_baru2.no_rawat=reg_periksa.no_rawat) as jmlterkirim,
                     (select group_concat(diagnosa_pasien.kd_penyakit order by diagnosa_pasien.prioritas asc,diagnosa_pasien.kd_penyakit asc,diagnosa_pasien.status asc separator ', ') from diagnosa_pasien where diagnosa_pasien.no_rawat=reg_periksa.no_rawat) as rk_penyakit,
-                    (select group_concat(concat(prosedur_pasien.kode,if(prosedur_pasien.jumlah=1,'',concat('+',prosedur_pasien.jumlah))) order by prosedur_pasien.prioritas asc,prosedur_pasien.kode asc,prosedur_pasien.status asc separator ', ') from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat) as rk_prosedur 
+                    (select group_concat(concat(prosedur_pasien.kode,if(prosedur_pasien.jumlah=1,'',concat('+',prosedur_pasien.jumlah))) order by prosedur_pasien.prioritas asc,prosedur_pasien.kode asc,prosedur_pasien.status asc separator ', ') from prosedur_pasien where prosedur_pasien.no_rawat=reg_periksa.no_rawat) as rk_prosedur
                     from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis
                     inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where
                     reg_periksa.stts<>'Batal' ".(!empty($carabayar)?"and penjab.png_jawab like '%".$carabayar."%'":"")." and tgl_registrasi between '".$tahunawal."-".$bulanawal."-".$tanggalawal."' and '".$tahunakhir."-".$bulanakhir."-".$tanggalakhir."' ".

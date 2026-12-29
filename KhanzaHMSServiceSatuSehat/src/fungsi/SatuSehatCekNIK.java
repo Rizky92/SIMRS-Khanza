@@ -34,16 +34,16 @@ public class SatuSehatCekNIK {
     private FileReader dataPropinsi,dataKabupaten,dataKecamatan,dataKelurahan;
     private final Map<String,String> cacheIDPasien=new ConcurrentHashMap<>();
     private final Map<String,String> cacheIDPraktisi=new ConcurrentHashMap<>();
-        
+
     public SatuSehatCekNIK(){
         super();
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
-        }  
+        }
     }
-    
+
     public void tampil(String cari) {
         try{
             birthDate="";province="";provincename="";city="";cityname="";district="";districtname="";village="";villagename="";
@@ -138,7 +138,7 @@ public class SatuSehatCekNIK {
                     }
                 }
             }
-            
+
             if(name.equals("")){
                 try{
                     headers = new HttpHeaders();
@@ -234,12 +234,12 @@ public class SatuSehatCekNIK {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         if(name.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Belum Ada data di Server Satu Sehat");
         }
     }
-    
+
     public String tampilIDPasien(String cari) {
         idpasien=cacheIDPasien.get(cari);
         if(idpasien!=null){
@@ -265,7 +265,7 @@ public class SatuSehatCekNIK {
         }
         return idpasien;
     }
-    
+
     public String tampilIDParktisi(String cari) {
         idpasien=cacheIDPraktisi.get(cari);
         if(idpasien!=null){

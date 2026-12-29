@@ -55,8 +55,8 @@ public class frmUtama extends javax.swing.JFrame {
     private ResultSet rs;
     private String[] arrSplit;
     private SimpleDateFormat tanggalFormat = new SimpleDateFormat("yyyy-MM-dd");
-    private Date date = new Date();  
-    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();  
+    private Date date = new Date();
+    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
 
     /**
      * Creates new form frmUtama
@@ -68,13 +68,13 @@ public class frmUtama extends javax.swing.JFrame {
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
-        
+
         this.setSize(490,340);
-        
-        date = new Date();  
-        Tanggal1.setText(tanggalFormat.format(date)); 
-        Tanggal2.setText(tanggalFormat.format(date)); 
-        
+
+        date = new Date();
+        Tanggal1.setText(tanggalFormat.format(date));
+        Tanggal2.setText(tanggalFormat.format(date));
+
         jam();
     }
 
@@ -162,7 +162,7 @@ public class frmUtama extends javax.swing.JFrame {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -485,7 +485,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "]" +
                                             "}";
                                 }
-                                    
+
                                 json=kirimData("Encounter","");
                                 root = mapper.readTree(json);
                                 response = root.path("id");
@@ -638,7 +638,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "]" +
                                             "}";
                                 }
-                                    
+
                                 json=kirimData("Encounter",rs.getString("id_encounter"));
                             }catch(Exception ea){
                                 catat("Notifikasi Bridging : "+ea);
@@ -662,7 +662,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+ez);
         }
     }
-    
+
     private void observationTTV(){
         try{
             ps=koneksi.prepareStatement(
@@ -2348,7 +2348,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.no_ktp as ktppraktisi,pemeriksaan_ranap.tgl_perawatan,"+
                    "pemeriksaan_ranap.jam_rawat,pemeriksaan_ranap.berat,ifnull(satu_sehat_observationttvbb.id_observation,'') as satu_sehat_observationttvbb "+
@@ -2443,7 +2443,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.no_ktp as ktppraktisi,pemeriksaan_ralan.tgl_perawatan,"+
@@ -2540,7 +2540,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     public void clinicalimpression(){
         try{
             ps=koneksi.prepareStatement(
@@ -2647,7 +2647,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,pasien.no_ktp,satu_sehat_encounter.id_encounter,pegawai.no_ktp as ktppraktisi,"+
                    "pemeriksaan_ranap.tgl_perawatan,pemeriksaan_ranap.jam_rawat,pemeriksaan_ranap.penilaian,"+
@@ -2754,7 +2754,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void vaksin(){
         try{
             ps=koneksi.prepareStatement(
@@ -2896,7 +2896,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     public void prosedur(){
         try{
             ps=koneksi.prepareStatement(
@@ -2984,7 +2984,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void condition(){
         try{
             ps=koneksi.prepareStatement(
@@ -3077,7 +3077,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void dietgizi(){
         try{
             ps=koneksi.prepareStatement(
@@ -3200,7 +3200,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void medication(){
         try{
             ps=koneksi.prepareStatement(
@@ -3293,7 +3293,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void medicationrequest(){
         try{
             ps=koneksi.prepareStatement(
@@ -3439,7 +3439,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "pegawai.nama,pegawai.no_ktp as ktppraktisi,satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -3583,7 +3583,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "pegawai.nama,pegawai.no_ktp as ktppraktisi,satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -3729,7 +3729,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "pegawai.nama,pegawai.no_ktp as ktppraktisi,satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -3879,7 +3879,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void medicationdispense(){
         try{
             ps=koneksi.prepareStatement(
@@ -4043,7 +4043,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "pegawai.nama,pegawai.no_ktp as ktppraktisi,satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -4209,7 +4209,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void servicerequestradiologi() {
         try{
             ps=koneksi.prepareStatement(
@@ -4321,7 +4321,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void specimenradiologi() {
         try{
             ps=koneksi.prepareStatement(
@@ -4407,7 +4407,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select pasien.nm_pasien,pasien.no_ktp,permintaan_radiologi.noorder,permintaan_radiologi.tgl_sampel,permintaan_radiologi.jam_sampel,"+
@@ -4493,7 +4493,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void observationradiologi() {
         try{
             ps=koneksi.prepareStatement(
@@ -4607,7 +4607,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_radiologi.noorder,"+
@@ -4721,7 +4721,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void diagnosticreportradiologi() {
         try{
             ps=koneksi.prepareStatement(
@@ -4849,7 +4849,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,periksa_radiologi.kd_dokter,pegawai.nama,pegawai.no_ktp as ktpdokter,"+
@@ -4977,7 +4977,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void servicerequestlabpk() {
         try{
             ps=koneksi.prepareStatement(
@@ -5089,7 +5089,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,reg_periksa.kd_dokter,pegawai.nama,pegawai.no_ktp as ktpdokter,"+
@@ -5201,7 +5201,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void servicerequestlabmb() {
         try{
             ps=koneksi.prepareStatement(
@@ -5313,7 +5313,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,reg_periksa.kd_dokter,pegawai.nama,pegawai.no_ktp as ktpdokter,"+
@@ -5425,7 +5425,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void specimenlabpk() {
         try{
             ps=koneksi.prepareStatement(
@@ -5514,7 +5514,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_lab.noorder,"+
@@ -5603,7 +5603,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void specimenlabmb() {
         try{
             ps=koneksi.prepareStatement(
@@ -5692,7 +5692,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_labmb.noorder,"+
@@ -5781,7 +5781,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void observationlabpk() {
         try{
             ps=koneksi.prepareStatement(
@@ -5899,7 +5899,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_lab.noorder,"+
@@ -6017,7 +6017,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void observationlabmb() {
         try{
             ps=koneksi.prepareStatement(
@@ -6135,7 +6135,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,permintaan_labmb.noorder,"+
@@ -6253,7 +6253,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void diagnosticreportlabpk() {
         try{
             ps=koneksi.prepareStatement(
@@ -6385,7 +6385,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,periksa_lab.kd_dokter,pegawai.nama,pegawai.no_ktp as ktpdokter,"+
@@ -6517,7 +6517,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void diagnosticreportlabmb() {
         try{
             ps=koneksi.prepareStatement(
@@ -6649,7 +6649,7 @@ public class frmUtama extends javax.swing.JFrame {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        
+
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,periksa_lab.kd_dokter,pegawai.nama,pegawai.no_ktp as ktpdokter,"+
@@ -6781,7 +6781,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void careplan(){
         try{
             ps=koneksi.prepareStatement(
@@ -6872,7 +6872,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,"+
                    "pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pemeriksaan_ranap.rtl,"+
@@ -6965,7 +6965,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void medicationstatement(){
         try{
             ps=koneksi.prepareStatement(
@@ -7090,7 +7090,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -7213,7 +7213,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -7338,7 +7338,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
                    "satu_sehat_encounter.id_encounter,satu_sehat_mapping_obat.obat_code,satu_sehat_mapping_obat.obat_system,"+
@@ -7467,7 +7467,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+e);
         }
     }
-    
+
     private void encounter2() {
         try{
             ps=koneksi.prepareStatement(
@@ -7586,7 +7586,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+ez);
         }
     }
-    
+
     private void qrtelaahresep() {
         //questionairesespon telaah resep
         try{
@@ -7810,7 +7810,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+ez);
         }
     }
-    
+
     private void alergi() {
         try{
             ps=koneksi.prepareStatement(
@@ -7834,19 +7834,19 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
                         FileReader myObj=null;
                         try {
-                            String dicari=rs.getString("alergi"),category="",coding_system="",coding_code="",coding_display="",text="";
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                             myObj = new FileReader("./cache/alergisatusehat.iyem");
                             root = mapper.readTree(myObj);
                             response = root.path("alergi");
-                            if(response.isArray()){
+                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                                 for(JsonNode list:response){
-                                    if(dicari.contains(list.path("keyword").asText())){
+                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                        kunci=list.path("keyword").asText();
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
                                         coding_display=list.path("coding_display").asText();
                                         text=list.path("text").asText();
-                                        break;
                                     }
                                 }
                             }
@@ -7942,7 +7942,7 @@ public class frmUtama extends javax.swing.JFrame {
                     ps.close();
                 }
             }
-            
+
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,"+
                    "pasien.nm_pasien,pasien.no_ktp,satu_sehat_encounter.id_encounter,pemeriksaan_ranap.alergi,"+
@@ -7964,19 +7964,19 @@ public class frmUtama extends javax.swing.JFrame {
                     if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktppraktisi").equals(""))&&(modeupdate||rs.getString("satu_sehat_allergy_intolerance").equals(""))){
                         FileReader myObj=null;
                         try {
-                            String dicari=rs.getString("alergi"),category="",coding_system="",coding_code="",coding_display="",text="";
+                            String dicari=" "+rs.getString("alergi").toLowerCase().replaceAll("[^a-z0-9]+"," ")+" ",kunci="",category="",coding_system="",coding_code="",coding_display="",text="";
                             myObj = new FileReader("./cache/alergisatusehat.iyem");
                             root = mapper.readTree(myObj);
                             response = root.path("alergi");
-                            if(response.isArray()){
+                            if(response.isArray()&&(!dicari.trim().matches("(tidak|tdk|tak|belum|blm|bukan)( .*)?"))){
                                 for(JsonNode list:response){
-                                    if(dicari.contains(list.path("keyword").asText())){
+                                    if((list.path("keyword").asText().length()>kunci.length())&&dicari.contains(" "+list.path("keyword").asText().toLowerCase()+" ")){
+                                        kunci=list.path("keyword").asText();
                                         category=list.path("category").asText();
                                         coding_system=list.path("coding_system").asText();
                                         coding_code=list.path("coding_code").asText();
                                         coding_display=list.path("coding_display").asText();
                                         text=list.path("text").asText();
-                                        break;
                                     }
                                 }
                             }
@@ -8076,7 +8076,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notifikasi : "+ez);
         }
     }
-    
+
     private void kirimdicomrouter() {
         ApiOrthanc orthanc=new ApiOrthanc();
         try{
@@ -8090,7 +8090,7 @@ public class frmUtama extends javax.swing.JFrame {
                 while(rs.next()){
                     root=orthanc.AmbilSeries(rs.getString(1),Tanggal1.getText().replaceAll("-",""),Tanggal2.getText().replaceAll("-",""));
                     for(JsonNode list:root){
-                         orthanc.kirimKeModality(list.path("ID").asText());       
+                         orthanc.kirimKeModality(list.path("ID").asText());
                     }
                 }
             } catch (Exception ex) {

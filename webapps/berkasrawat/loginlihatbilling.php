@@ -7,7 +7,7 @@
     extract($iyem);
 
     if ($_GET['act'] === 'login') {
-        if (USERHYBRIDWEB === $usere && PASHYBRIDWEB === $passwordte) {
+        if (USERHYBRIDWEB === $usere && cekPassHybrid($passwordte)) {
             session_start();
             $_SESSION['ses_admin_berkas_rawat'] = 'billing';
             $url = 'pages/billingklaim.php?iyem=' . encrypt_decrypt($norawat, 'e');

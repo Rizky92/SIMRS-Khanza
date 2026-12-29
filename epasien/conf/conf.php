@@ -20,7 +20,7 @@
     $time           = date('H:i:s');
     $date_time      = date('Y-m-d H:i:s');
     $stokdarah      = "aktif";
-    
+
     foreach($_GET as $kunciinput=>$nilaiinput){
         if(is_array($nilaiinput)){
             $_GET[$kunciinput]="";
@@ -103,7 +103,7 @@
         $url=strtolower($url);
         if(preg_match($format,$url)) return true; else return false;
     }
-    
+
     function namaFileAcak($ext){
         return bin2hex(random_bytes(16)).($ext==""?"":".".$ext);
     }
@@ -168,6 +168,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -228,6 +229,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);

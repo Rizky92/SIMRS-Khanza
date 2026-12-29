@@ -6203,7 +6203,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         if("[M]Master Rencana Keperawatan NICU".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[M]Master Rencana Keperawatan NICU",master_rencana_keperawatan_intensif_neonatus});
         }
-                
+
         if("[S]Suplier Toko".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[S]Suplier Toko",toko_suplier});
         }
@@ -11314,7 +11314,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             if("[M]Master Rencana Keperawatan NICU".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,2).toString()+"'");
             }
-                    
+
             if("[S]Suplier Toko".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","toko_suplier='"+tbUser.getValueAt(i,2).toString()+"'");
             }

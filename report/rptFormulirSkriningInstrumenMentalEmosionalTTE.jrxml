@@ -21,7 +21,7 @@
                     skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,
                     skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,
                     skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,
-                    skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat 
+                    skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join reg_periksa on skrining_instrumen_mental_emosional.no_rawat=reg_periksa.no_rawat
                     inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip]]>
 	</queryString>
 	<field name="no_rawat" class="java.lang.String">

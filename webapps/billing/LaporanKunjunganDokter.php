@@ -8,17 +8,17 @@
 <html>
     <body>
     <?php
-        reportsqlinjection();  
+        reportsqlinjection();
         $usere      = trim(isset($_GET['usere']))?trim($_GET['usere']):NULL;
         $passwordte = trim(isset($_GET['passwordte']))?trim($_GET['passwordte']):NULL;
-        if((USERHYBRIDWEB===$usere)&&(PASHYBRIDWEB===$passwordte)){
-            $tanggal1      = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20); 
-            $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20); 
+        if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
+            $tanggal1      = validTeks4((isset($_GET['tanggal1'])?$_GET['tanggal1']:""),20);
+            $tanggal2      = validTeks4((isset($_GET['tanggal2'])?$_GET['tanggal2']:""),20);
 
-            $_sql = "select dokter.kd_dokter,dokter.nm_dokter from dokter ";            
+            $_sql = "select dokter.kd_dokter,dokter.nm_dokter from dokter ";
             $hasil=bukaquery($_sql);
 
-            if(mysqli_num_rows($hasil)!=0) { 
+            if(mysqli_num_rows($hasil)!=0) {
               echo "<table width='100%'  border='1' align='left' cellpadding='0' cellspacing='0' class='tbl_form'>
                      <caption><br/><center><font color='000000' size='4' face='Arial'>Laporan Kunjuangan Rawat Jalan Per Dokter<br> Periode $tanggal1 s.d. $tanggal2 </font></center><br/></caption>
                      <tr class=isi15>
@@ -37,7 +37,7 @@
                      while($barisjumlah = mysqli_fetch_array($hasiljumlah)) {
                          $jumlah[strtoupper(rtrim($barisjumlah[0]))]=$barisjumlah;
                      }
-                     while($baris = mysqli_fetch_array($hasil)) { 
+                     while($baris = mysqli_fetch_array($hasil)) {
                                        $kunci = strtoupper(rtrim($baris[0]));
                                        $jlama = isset($jumlah[$kunci])?$jumlah[$kunci][1]:0;
                                        $lama=$lama+$jlama;
@@ -52,7 +52,7 @@
                                <td>".$jbaru." &nbsp;</td>
                                <td>".$jtotal." &nbsp;</td>
                              </tr>";$i++;
-                                          }    
+                                          }
                        echo "
                        <tr class=isi15>
                          <td>&nbsp;</td>
@@ -60,14 +60,14 @@
                          <td>$lama &nbsp;</td>
                          <td>$baru &nbsp;</td>
                          <td>$total &nbsp;</td>
-                       </tr>    
+                       </tr>
                      </table>";
 
             } else {echo "<b>Data masih kosong !</b>";}
         }else {
             exit(header("Location:../index.php"));
-        }    
-            
+        }
+
     ?>
 
     </body>

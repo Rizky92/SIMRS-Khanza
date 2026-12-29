@@ -20,7 +20,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                        <?php 
+                        <?php
                            $querylaborat = bukaquery("select jns_perawatan_lab.kd_jenis_prw,jns_perawatan_lab.nm_perawatan,jns_perawatan_lab.total_byr,jns_perawatan_lab.kelas from jns_perawatan_lab inner join penjab on penjab.kd_pj=jns_perawatan_lab.kd_pj where jns_perawatan_lab.status='1' and penjab.png_jawab like '%umum%' order by jns_perawatan_lab.kelas");
                            $datatemplatelab = array();
                            $querytemplatelab = bukaquery("select template_laboratorium.kd_jenis_prw,template_laboratorium.Pemeriksaan,template_laboratorium.biaya_item from template_laboratorium where template_laboratorium.biaya_item>0 order by template_laboratorium.kd_jenis_prw,template_laboratorium.urut,template_laboratorium.id_template");
@@ -35,7 +35,7 @@
                                             <td align='center'>".formatDuit($rsquerylaborat["total_byr"])."</td>
                                           </tr>";
                                }
-                                    
+
                                foreach((isset($datatemplatelab[$rsquerylaborat[0]])?$datatemplatelab[$rsquerylaborat[0]]:array()) as $rsquerydetaillaborat){
                                     echo "<tr>
                                             <td align='left'>".$rsquerylaborat["nm_perawatan"]." - ".$rsquerydetaillaborat["Pemeriksaan"]."</td>

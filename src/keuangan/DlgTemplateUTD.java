@@ -91,7 +91,7 @@ public final class DlgTemplateUTD extends javax.swing.JDialog {
         }
         tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
         KdPeriksa.setDocument(new batasInput((byte)15).getKata(KdPeriksa));
-        
+
     }
 
     /** This method is called from within the constructor to

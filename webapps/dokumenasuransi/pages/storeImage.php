@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_dokumenasuransi'])){
         exit(header("Location:../index.php"));
     }
-    
+
     $TglBerakhir    = validTeks4((isset($_POST["TglBerakhir"])?$_POST["TglBerakhir"]:""),2);
     $BlnBerakhir    = validTeks4((isset($_POST["BlnBerakhir"])?$_POST["BlnBerakhir"]:""),2);
     $ThnBerakhir    = validTeks4((isset($_POST["ThnBerakhir"])?$_POST["ThnBerakhir"]:""),4);

@@ -20905,7 +20905,6 @@ public class DlgKamarInap extends javax.swing.JDialog {
         }
     }
 
-
     private void MnPenilaianAwalKeperawatanIntensifDewasaActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");

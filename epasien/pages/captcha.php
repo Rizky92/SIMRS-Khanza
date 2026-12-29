@@ -23,7 +23,6 @@
         imagettftext($gbr, $ukuran_font, $kemiringan, 8+15*$i, $posisi, $color, $font, $angka);
     }
 
-
     imagepng($gbr);
     imagedestroy($gbr);
 ?>

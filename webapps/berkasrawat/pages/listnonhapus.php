@@ -48,7 +48,7 @@
                 $tanggalawal    = validTeks4(trim(isset($_POST['tanggalawal'])?$_POST['tanggalawal']:""),2);
                 $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
                 $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
-                $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);    
+                $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
                 $carabayar      = validTeks4(trim(isset($_POST['carabayar'])?$_POST['carabayar']:""),30);
                 $keyword        = validTeks4(trim(isset($_POST['keyword'])?$_POST['keyword']:""),20);
                 $status         = validTeks4(trim(isset($_POST['status'])?$_POST['status']:""),20);
@@ -161,7 +161,7 @@
                                   <table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>";
                                         $barisdetail = isset($databerkas[$baris["no_rawat"]])?$databerkas[$baris["no_rawat"]]:array();
                                         $no=1;
-                                        foreach($barisdetail as $baris2) { 
+                                        foreach($barisdetail as $baris2) {
                                             echo "<tr class='isi8'>
                                                     <td width='5%'>$no.</td>
                                                     <td width='95%'><a target=_blank href=../berkasrawat/pages/upload/".$baris2["lokasi_file"].">".$baris2["nama"]."</a></td>

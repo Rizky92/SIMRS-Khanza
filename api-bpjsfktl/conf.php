@@ -498,7 +498,8 @@
     function validTeks3($data,$panjang){
         $save="";
         if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+            http_response_code(201);
+            exit(json_encode(array('metadata'=>array('message'=>'Panjang data melebihi batas..!','code'=>201))));
         }else{
             $save=str_replace("'","",$data);
             $save=str_replace("\\","",$save);
@@ -559,7 +560,8 @@
         }
         $save="";
         if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+            http_response_code(201);
+            exit(json_encode(array('metadata'=>array('message'=>'Panjang data melebihi batas..!','code'=>201))));
         }else{
             $save=str_replace("'","",$data);
             $save=str_replace("\\","",$save);

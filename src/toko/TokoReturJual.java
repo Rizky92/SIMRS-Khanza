@@ -521,7 +521,7 @@ public class TokoReturJual extends javax.swing.JDialog {
 
     private void kdmemKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdmemKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
-            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());           
+            Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
             Sequel.cariIsi("select tokomember.nama from tokomember where tokomember.no_member=?", nmmem,kdmem.getText());
             NoRetur.requestFocus();

@@ -22,7 +22,7 @@
     $alternatif_konfirmasi        = "false";
     $lain_lain_konfirmasi         = "false";
     $biaya_konfirmasi             = "false";
-    
+
     if(isset($_POST["tindakan_konfirmasi"])) {
         $tindakan_konfirmasi = "true";
     }
@@ -56,7 +56,7 @@
     if(isset($_POST["biaya_konfirmasi"])) {
         $biaya_konfirmasi = "true";
     }
-    
+
     $pilihansetuju  = validTeks4((isset($_POST["pilihansetuju"])?$_POST["pilihansetuju"]:""),20);
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
@@ -68,7 +68,7 @@
     $fileName       = namaFileAcak("jpeg");
     $file           = $folderPath . $fileName;
 
-    $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.PASHYBRIDWEB.'","nopernyataan":"'.$nopernyataan.'"}','e');
+    $urlLanjutkan = '../login2.php?iyem='.encrypt_decrypt('{"usere":"'.USERHYBRIDWEB.'","passwordte":"'.buatPassHybrid().'","nopernyataan":"'.$nopernyataan.'"}','e');
     $htmlHead = "<head><title>SIMKES Khanza</title><link rel='stylesheet' href='../css/bootstrap.min.css'/><style>#results { padding:0px; background:#EEFFEE; width:490; height:390 }</style></head>";
 
     try {

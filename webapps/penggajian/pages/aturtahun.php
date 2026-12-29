@@ -6,7 +6,7 @@
 <div id="post">
     <div align="center" class="link">
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div> 
+    </div>
     <div class="entry">
         <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
             <?php
@@ -38,12 +38,12 @@
                         </select>
                         <span id="MsgIsi2" style="color:#CC0000; font-size:10px;"></span>
                     </td>
-                </tr>       
+                </tr>
             </table>
             <div align="center"><input name=BtnSimpan type=submit class="button" value="SIMPAN">&nbsp<input name=BtnKosong type=reset class="button" value="KOSONG"></div><br>
             <?php
                 $BtnSimpan = isset($_POST['BtnSimpan'])? $_POST['BtnSimpan']:NULL;
-                if (isset($BtnSimpan)) {                    
+                if (isset($BtnSimpan)) {
                     $bulan     = intval(isset($_POST['bulan'])?$_POST['bulan']:1);
                     $tahun     = intval(isset($_POST['tahun'])?$_POST['tahun']:date("Y"));
                     if(($bulan<1)||($bulan>12)||($tahun<1900)||($tahun>9999)){
@@ -63,6 +63,10 @@
                         switch($action) {
                             case "TAMBAH":
                                     try {
+                                        if(getOne("select count(set_tahun.tahun) from set_tahun")>0){
+                                            echo "<b style='color:red'>Pengaturan tahun/bulan gaji sebelumnya masih ada, hapus dulu..!!!</b>";
+                                            break;
+                                        }
                                         Tambah(" set_tahun "," '$tahun','$bulan','$jumHari','$sum','$selisihhari' "," Seting Tahun & Bulan gaji ");
                                         echo"<meta http-equiv='refresh' content='1;URL=?act=InputTahun&action=TAMBAH&bulan=$bulan&tahun=$tahun'>";
                                     } catch(mysqli_sql_exception $e) {
@@ -72,7 +76,7 @@
                                             echo "<b style='color:red'>Gagal menyimpan</b>";
                                         }
                                     }
-                                    break;                                
+                                    break;
                         }
                     }else {
                         echo 'Semua field harus isi..!!!';
@@ -136,7 +140,7 @@
                 </tr>
             </table>
             <div align="center"><input name=BtnSimpan2 type=submit class="button" value="SIMPAN">&nbsp<input name=BtnKosong type=reset class="button" value="KOSONG"></div><br>
-            <div style="width: 100%; height: 200px; overflow: auto;">                
+            <div style="width: 100%; height: 200px; overflow: auto;">
             <?php
                 $BtnSimpan2 = isset($_POST['BtnSimpan2'])?$_POST['BtnSimpan2']:NULL;
                 $_sql2      = "SELECT * FROM set_tahun";
@@ -151,7 +155,7 @@
                     $bulan2=$baris2[1];
                 }
 
-                if (isset($BtnSimpan2)) {                   
+                if (isset($BtnSimpan2)) {
                     $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));
                     $tgl         = $tahun2."-".$bulan2."-".$tanggal2;
                     $ktg         = validTeks(trim(isset($_POST['ktg'])?$_POST['ktg']:""));
@@ -176,7 +180,7 @@
                 }
 
                 $_sql3   = "select `tanggal`, `ktg`
-                           from set_hari_libur 
+                           from set_hari_libur
                            where tanggal like '%".$tahun2."-".$bulan2."%' ORDER BY tanggal";
                 $hasil3  = bukaquery($_sql3);
                 $jumlah3 = mysqli_num_rows($hasil3);
@@ -223,7 +227,7 @@
                                 <td width='15%'><div align='center'>Proses</div></td>
                             </tr>
                         </table>";
-                    
+
             }
         ?>
         </div>

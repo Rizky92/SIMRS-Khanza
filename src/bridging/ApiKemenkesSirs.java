@@ -42,7 +42,6 @@ public class ApiKemenkesSirs {
 	return Key;
     }
 
-
     //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){

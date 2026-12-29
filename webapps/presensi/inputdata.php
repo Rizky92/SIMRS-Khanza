@@ -85,7 +85,6 @@
                     @$terlambat1     = $barisketerlambatan[1];
                     @$terlambat2     = $barisketerlambatan[2];
 
-
                     //echo "Jam Masuk : ".$jam_masuk." ID : ".$idpeg."departemen : $departemen  Shift : $shift";
 
                     $jam="now()";
@@ -113,7 +112,6 @@
                         $hasilcek       = bukaquery($_sqlcek);
                         @$bariscek       = mysqli_fetch_array($hasilcek);
                         @$idcek          = $bariscek["id"];
-
 
                         if($gagalfoto){
                             echo "<font size='9'>Foto presensi gagal disimpan, silahkan ulangi</font>";

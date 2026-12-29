@@ -1054,8 +1054,8 @@ public final class KeuanganBayarPesanToko extends javax.swing.JDialog {
                             }
                             if(sukses==true){
                                 sukses=jur.simpanJurnal(tbKamar.getValueAt(tbKamar.getSelectedRow(),7).toString(),"U","BATAL BAYAR PELUNASAN BARANG NON MEDIS NO.FAKTUR "+tbKamar.getValueAt(tbKamar.getSelectedRow(),4).toString()+", OLEH "+akses.getkode());
-                            }  
-                        } 
+                            }
+                        }
                     }else{
                         sukses=false;
                     }

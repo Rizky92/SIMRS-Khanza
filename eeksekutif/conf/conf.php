@@ -82,7 +82,7 @@
          }
 	return $konektor;
     }
- 
+
     function validUrl($url){
         $format="/^(http|https):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(([0-9]{1,5})?\/.*)?$/";
         $url=strtolower($url);
@@ -149,6 +149,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -209,6 +210,7 @@
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
+            exit();
         }else{
             $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
@@ -416,8 +418,6 @@
     function Zet($url){
         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
-
-
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);

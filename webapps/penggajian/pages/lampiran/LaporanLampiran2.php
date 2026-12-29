@@ -93,7 +93,7 @@
      while($barisbid = mysqli_fetch_array($hasilcaribid)) {
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                 $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                         kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -338,7 +338,6 @@
 
                                     $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
 
-
                                     $baris22 = getBarisCache($_sql22);
                         $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
 
@@ -402,7 +401,6 @@
 
                                                         $tnjtnj=$tnjtnj+$nilaitunjangan;
                                                     }
-
 
                                                     $tnjtnjbln=0;
                                                     foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {

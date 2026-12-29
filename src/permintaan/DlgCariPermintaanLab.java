@@ -7566,7 +7566,8 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
         timerJam.start();
     }
 
-    public void loadURL(String url) {
+    public void loadURL(String urlasli) {
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         try {
             createScene();
         } catch (Exception e) {

@@ -101,7 +101,6 @@
 			     </table>";
 		}
 
-
                 $ttlgapok=0;
                 $ttltnjjbtn=0;
                 $ttltnjtnj=0;
@@ -352,7 +351,6 @@
                             $ttllemburhr=$ttllemburhr+$lemburhr;
 
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
-
 
 			    $baris22 = getBarisCache($_sql22);
                 $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
@@ -615,7 +613,6 @@
                                          <TD width='130px'>".$barisjs[0]."</TD><td width='3px'>:</td><td width='140px'>".formatDuit($barisjs[1])."</td>
 				      </TR>";
 				}
-
 
                                  if(isset($baris27[0])){
                                      echo"

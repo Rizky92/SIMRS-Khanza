@@ -2,22 +2,22 @@
     require_once('conf/conf.php');
     $nopermintaan = validTeks4((isset($_GET["nopermintaan"])?$_GET["nopermintaan"]:NULL),25);
     $json         = "";
-    
+
     $qrypermintaan  = bukaquery("select permintaan_lab.noorder,permintaan_lab.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,permintaan_lab.tgl_permintaan,
         if(permintaan_lab.jam_permintaan='00:00:00','',permintaan_lab.jam_permintaan) as jam_permintaan,pasien.tgl_lahir,pasien.jk,pasien.alamat,pasien.no_ktp,
         if(permintaan_lab.tgl_sampel='0000-00-00','',permintaan_lab.tgl_sampel) as tgl_sampel,if(permintaan_lab.jam_sampel='00:00:00','',permintaan_lab.jam_sampel) as jam_sampel,
         if(permintaan_lab.tgl_hasil='0000-00-00','',permintaan_lab.tgl_hasil) as tgl_hasil,if(permintaan_lab.jam_hasil='00:00:00','',permintaan_lab.jam_hasil) as jam_hasil,
         permintaan_lab.dokter_perujuk,dokter.nm_dokter,poliklinik.nm_poli,pasien.no_tlp,penjab.png_jawab,pasien.no_peserta,
-        YEAR(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as tahun,MONTH(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as bulan,DAY(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as hari, 
-        permintaan_lab.status,reg_periksa.kd_poli,permintaan_lab.diagnosa_klinis,permintaan_lab.informasi_tambahan 
+        YEAR(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as tahun,MONTH(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as bulan,DAY(FROM_DAYS(DATEDIFF(NOW(),pasien.tgl_lahir))) as hari,
+        permintaan_lab.status,reg_periksa.kd_poli,permintaan_lab.diagnosa_klinis,permintaan_lab.informasi_tambahan
         from permintaan_lab inner join reg_periksa inner join pasien inner join dokter inner join poliklinik inner join penjab
-        on permintaan_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj 
+        on permintaan_lab.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_pj=penjab.kd_pj
         and permintaan_lab.dokter_perujuk=dokter.kd_dokter and reg_periksa.kd_poli=poliklinik.kd_poli where permintaan_lab.noorder='$nopermintaan'");
     if($rsqrypermintaan = mysqli_fetch_array($qrypermintaan)){
         $pemeriksaan         = array();
         $qrydetailpermintaan = bukaquery("select permintaan_detail_permintaan_lab.id_template,template_laboratorium.Pemeriksaan,
-            template_laboratorium.urut from permintaan_detail_permintaan_lab 
-            inner join template_laboratorium on permintaan_detail_permintaan_lab.id_template=template_laboratorium.id_template 
+            template_laboratorium.urut from permintaan_detail_permintaan_lab
+            inner join template_laboratorium on permintaan_detail_permintaan_lab.id_template=template_laboratorium.id_template
             where permintaan_detail_permintaan_lab.noorder='$nopermintaan' order by template_laboratorium.kd_jenis_prw,template_laboratorium.urut desc");
         while ($rsqrydetailpermintaan = mysqli_fetch_array ($qrydetailpermintaan)){
             array_unshift($pemeriksaan,array(
@@ -55,7 +55,7 @@
                     "no_lab"      => preg_replace("/^P[LK]/","",$rsqrypermintaan['noorder'])
                 ),JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
     }
-    
+
     if(!empty($json)){
         $curl = curl_init();
         curl_setopt_array($curl, array(
@@ -78,7 +78,7 @@
 
         $token = json_decode((string)curl_exec($curl),true);
         curl_close($curl);
-        
+
         $curl2 = curl_init();
         curl_setopt_array($curl2, array(
             CURLOPT_URL => "https://demo2.terassekawanbersama.co.id/ws/",
@@ -96,7 +96,7 @@
               "x-mod: order"
             )
         ));
-        
+
         $hasil    = curl_exec($curl2);
         curl_close($curl2);
         echo htmlspecialchars((string)$hasil);

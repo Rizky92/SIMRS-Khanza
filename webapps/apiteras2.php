@@ -8,7 +8,7 @@
     if($nopermintaan==""){
         exit();
     }
-    
+
     $curl = curl_init();
     curl_setopt_array($curl, array(
         CURLOPT_URL => "https://demo2.terassekawanbersama.co.id/ws/",
@@ -30,7 +30,7 @@
 
     $token        = json_decode((string)curl_exec($curl),true);
     curl_close($curl);
-    
+
     echo "no_lab=$nopermintaan";
     $curl2 = curl_init();
     curl_setopt_array($curl2, array(

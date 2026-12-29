@@ -25,7 +25,7 @@
         function PopupCenter(pageURL, title,w,h) {
             var left = (screen.width/2)-(w/2);
             var top = (screen.height/2)-(h/2);
-            var targetWin = window.open (pageURL, title, 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width='+w+', height='+h+', top='+top+', left='+left);        
+            var targetWin = window.open (pageURL, title, 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width='+w+', height='+h+', top='+top+', left='+left);
         }
     </script>
 </head>
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                     </form>
-                    <?php 
+                    <?php
                         $BtnLogin=isset($_POST['BtnLogin'])?$_POST['BtnLogin']:NULL;
                         if (isset($BtnLogin)) {
                             $capcay = isset($_SESSION["Capcay_eeksekutif"])?$_SESSION["Capcay_eeksekutif"]:NULL;
@@ -99,7 +99,7 @@
                                 $username  = validTeks4($_POST['username'],20);
                                 $password  = validTeks4($_POST['password'],40);
                                 if(getOne2("select count(*) from e_eksekutif where e_eksekutif.usere=AES_ENCRYPT('$username','nur') and e_eksekutif.passworde=AES_ENCRYPT('$password','windi')")>0){
-                                    session_regenerate_id(true);
+                                    if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
                                     $_SESSION["ses_eksekutif"]= encrypt_decrypt($username,"e");
                                     exit(header("Location:index.php"));
                                 }else{
@@ -112,7 +112,7 @@
             </div>
         </div>
     </div>
-    
+
     <script src="plugins/jquery/jquery.min.js"></script>
     <script src="plugins/bootstrap/js/bootstrap.js"></script>
     <script src="plugins/bootstrap-select/js/bootstrap-select.js"></script>

@@ -107,7 +107,6 @@ print isset($header)?$header:NULL;*/
 			     </table>";
 		}
 
-
                 $ttlgapok=0;
                 $ttltnjjbtn=0;
                 $ttltnjtnj=0;
@@ -360,7 +359,6 @@ print isset($header)?$header:NULL;*/
                             $ttllemburhr=$ttllemburhr+$lemburhr;
 
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
-
 
 			    $baris22 = getBarisCache($_sql22);
                 $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);

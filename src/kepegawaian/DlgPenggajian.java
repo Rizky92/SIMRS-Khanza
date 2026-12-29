@@ -167,7 +167,8 @@ public class DlgPenggajian extends javax.swing.JDialog {
         runBackground(() ->loadURL(url));
     }
 
-    private void loadURL(String url) {
+    private void loadURL(String urlasli) {
+        String url=koneksiDB.ENKRIPSIURLHYBRIDWEB(urlasli);
         Platform.runLater(() -> {
             final WebEngine eng = engine;
             if (eng != null) {

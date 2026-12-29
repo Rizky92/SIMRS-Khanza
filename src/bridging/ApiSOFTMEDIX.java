@@ -47,7 +47,7 @@ public class ApiSOFTMEDIX {
     private JsonNode response;
     private ObjectMapper mapper = new ObjectMapper();
     private int i=0;
-    
+
     public ApiSOFTMEDIX(){
         super();
         try {
@@ -60,7 +60,7 @@ public class ApiSOFTMEDIX {
             System.out.println("Notif : "+e);
         }
     }
-    
+
     public void kirimRalan(String nopermintaan) {
         try {
              ps=koneksi.prepareStatement(
@@ -100,7 +100,7 @@ public class ApiSOFTMEDIX {
                             ps2.close();
                         }
                     }
-                    
+
                     requestJson="{" +
                                     "\"order\": {" +
                                         "\"msh\": {" +
@@ -148,9 +148,9 @@ public class ApiSOFTMEDIX {
                                             "]"+
                                         "}" +
                                     "}"+
-                                "}"; 
+                                "}";
                     System.out.println("JSON : "+requestJson);
-                    requestEntity = new HttpEntity(requestJson,headers);	
+                    requestEntity = new HttpEntity(requestJson,headers);
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
                     JOptionPane.showMessageDialog(null,stringbalik);
@@ -175,7 +175,7 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-    
+
     public void kirimRanap(String nopermintaan) {
         try {
              ps=koneksi.prepareStatement(
@@ -218,7 +218,7 @@ public class ApiSOFTMEDIX {
                             ps2.close();
                         }
                     }
-                    
+
                     requestJson="{" +
                                     "\"order\": {" +
                                         "\"msh\": {" +
@@ -266,9 +266,9 @@ public class ApiSOFTMEDIX {
                                             "]"+
                                         "}" +
                                     "}"+
-                                "}"; 
+                                "}";
                     System.out.println("JSON : "+requestJson);
-                    requestEntity = new HttpEntity(requestJson,headers);	
+                    requestEntity = new HttpEntity(requestJson,headers);
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
                     JOptionPane.showMessageDialog(null,stringbalik);
@@ -293,7 +293,7 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-    
+
     public void ambil(String nopermintaan) {
         try{
             headers = new HttpHeaders();
@@ -317,7 +317,7 @@ public class ApiSOFTMEDIX {
                             list.path("nilai_normal").asText()+"','"+
                             list.path("satuan").asText()+"','"+
                             list.path("flag").asText().replaceAll("null","")+"','"+
-                            list.path("test_id").asText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Periksa Lab"); 
+                            list.path("test_id").asText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Periksa Lab");
                     i++;
                 }
             }
@@ -328,7 +328,7 @@ public class ApiSOFTMEDIX {
             }
         }
     }
-    
+
     //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){
@@ -350,5 +350,5 @@ public class ApiSOFTMEDIX {
         }
         return rest;
     }
-    
+
 }

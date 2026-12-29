@@ -29,10 +29,10 @@
         }
         return $konektor;
     }
-    
+
     function cleankar($dirty){
         $konektor=bukakoneksi();
-	$clean = mysqli_real_escape_string($konektor,$dirty);	
+	$clean = mysqli_real_escape_string($konektor,$dirty);
 	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
@@ -76,7 +76,7 @@
         }
         mysqli_close($konektor);
     }
-    
+
     function getOne2($sql) {
         $hasil = bukaquery2($sql);
         list($result) = mysqli_fetch_array($hasil);
@@ -103,11 +103,11 @@
         mysqli_close($konektor);
         return $result;
     }
-    
+
     function JumlahBaris($result) {
         return mysqli_num_rows($result);
     }
-    
+
     function bukainput($sql) {
         $konektor = bukakoneksi();
         try{
@@ -121,7 +121,7 @@
         mysqli_close($konektor);
         return $result;
     }
-    
+
     function getOne($sql){
         $hasil = bukaquery($sql);
         list($result) = fetch_array($hasil);
@@ -186,26 +186,26 @@
             'HS256' => array('openssl', 'SHA256'),
             'RS384' => array('openssl', 'SHA384'),
             'RS512' => array('openssl', 'SHA512'),
-        );  
+        );
         return $supported_algs[$alg];
     }
-    
+
     function urlsafeB64Encode($input){
         return str_replace(['+', '/', '='], ['-', '_', ''], base64_encode($input));
     }
-    
+
     function urlsafeB64Decode($input){
         return base64_decode(str_replace(['-', '_'], ['+', '/'], $input));
     }
-    
+
     function signnature($msg, $key, $alg = 'RS256'){
         list($function, $algorithm)=algoritm($alg);
         switch ($function) {
             case 'hash_hmac':
                 return hash_hmac($algorithm, $msg, $key, true);
-        } 
+        }
     }
-    
+
     function verify($msg, $signature, $key, $alg){
         if (empty(algoritm($alg))) {
             throw new DomainException('Algorithm not supported');
@@ -247,51 +247,51 @@
         if (empty($key)) {
             throw new InvalidArgumentException('Key may not be empty');
         }
-        
+
         $tks = explode('.', $token);
         if (count($tks) != 3) {
              throw new UnexpectedValueException('Wrong number of segments');
         }
-        
+
         list($headb64, $bodyb64, $cryptob64) = $tks;
         if (null === ($header = json_decode(urlsafeB64Decode($headb64)))) {
             throw new UnexpectedValueException('Invalid header encoding');
         }
-        
+
         if (null === $payload = json_decode(urlsafeB64Decode($bodyb64))) {
             throw new UnexpectedValueException('Invalid claims encoding');
         }
-        
+
         if (false === ($sig = urlsafeB64Decode($cryptob64))) {
             throw new UnexpectedValueException('Invalid signature encoding');
         }
-        
+
         if (empty($header->alg)) {
             throw new UnexpectedValueException('Empty algorithm');
         }
-        
+
         if (empty(algoritm($header->alg))) {
             throw new UnexpectedValueException('Algorithm not supported');
         }
-        
+
         if (!in_array($header->alg, $allowed_algs)) {
             throw new UnexpectedValueException('Algorithm not allowed');
         }
-        
+
         // Check the signature
         if (!verify("$headb64.$bodyb64", $sig, $key, $header->alg)) {
             throw new UnexpectedValueException('Signature verification failed');
         }
-        
+
         // Check if this token has expired.
         if (isset($payload->exp) && (time()-$payload->iat) >= $payload->exp) {
             throw new UnexpectedValueException('Expired token');
         }
-        
+
         return $payload;
     }
-    
-    function cekuser($username,$password){   
+
+    function cekuser($username,$password){
         $cek=false;
         if((!empty($username)) && (!empty($password)) &&(USERNAME==$username) && (PASSWORD==$password)){
             $cek=true;
@@ -301,17 +301,17 @@
         return $cek;
     }
 
-    function createtoken(){   
+    function createtoken(){
         $gtoken=encode_jwt(payloadtoken(),privateKey());
         return $gtoken;
     }
-    
+
     function cektoken($token){
         try{
             if (decode_jwt($token,privateKey(),['typ' => 'JWT', 'alg' => 'RS256'])) {
                 $response =TRUE;
                 return $response;
-            } 
+            }
         }catch(Exception $e){
             $response = array(
                 'metadata' => array(
@@ -323,7 +323,7 @@
             return $response;
         }
     }
-    
+
     /* ---------------------- Configurasi TOKEN Information ----------------*/
     function privateKey(){
         return PASSWORD;
@@ -347,7 +347,7 @@
                 "role_admin"
             ),
             "iat" => time(), //time create Token
-            "exp" => 899, //5 menit {second time} 
+            "exp" => 899, //5 menit {second time}
             "authorities" => array(
                 "role_admin"
             ),
@@ -411,7 +411,7 @@
         $save=str_replace("value","",$save);
         return $save;
     }
-    
+
     function validTeks2($data){
         $save=str_replace("'","",$data);
         $save=str_replace("\\","",$save);
@@ -463,7 +463,7 @@
         $save=str_replace("value","",$save);
         return $save;
     }
-    
+
     function generate_uuid() {
 	return sprintf( '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
 		mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ),
@@ -473,7 +473,7 @@
 		mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff ), mt_rand( 0, 0xffff )
 	);
     }
-    
+
     function validTeks3($data,$panjang){
         $save="";
         if(strlen($data)>$panjang){
@@ -531,7 +531,7 @@
         }
         return $save;
     }
-    
+
     function validTeks4($data,$panjang){
         $save="";
         if(strlen($data)>$panjang){
@@ -588,7 +588,7 @@
         }
         return $save;
     }
-    
+
     date_default_timezone_set('Asia/Jakarta');
     $month      = date('Y-m');
     $date       = date('Y-m-d');

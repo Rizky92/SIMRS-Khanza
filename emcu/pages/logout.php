@@ -1,4 +1,4 @@
-<?php	
+<?php
      ini_set("session.cookie_httponly","1");
      ini_set("session.cookie_samesite","Lax");
      ini_set("session.use_strict_mode","1");
@@ -7,7 +7,7 @@
      }
      session_start();
      $_SESSION["ses_emcu"]=null;
-     unset($_SESSION["ses_emcu"]); 
+     unset($_SESSION["ses_emcu"]);
      session_destroy();
      exit(header("Location:../index.php"));
 ?>

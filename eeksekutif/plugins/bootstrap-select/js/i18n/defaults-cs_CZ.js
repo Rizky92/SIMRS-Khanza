@@ -22,18 +22,17 @@
   }
 }(this, function (jQuery) {
 
-(function ($) {
-  $.fn.selectpicker.defaults = {
-    noneSelectedText: 'Vyberte ze seznamu',
-    noneResultsText: 'Pro hledání {0} nebyly nalezeny žádné výsledky',
-    countSelectedText: 'Vybrané {0} z {1}',
-    maxOptionsText: ['Limit překročen ({n} {var} max)', 'Limit skupiny překročen ({n} {var} max)', ['položek', 'položka']],
-    multipleSeparator: ', ',
-    selectAllText: 'Vybrat vše',
-    deselectAllText: 'Zrušit výběr'
-  };
-})(jQuery);
-
+  (function ($) {
+    $.fn.selectpicker.defaults = {
+      noneSelectedText: 'Vyberte ze seznamu',
+      noneResultsText: 'Pro hledání {0} nebyly nalezeny žádné výsledky',
+      countSelectedText: 'Vybrané {0} z {1}',
+      maxOptionsText: ['Limit překročen ({n} {var} max)', 'Limit skupiny překročen ({n} {var} max)', ['položek', 'položka']],
+      multipleSeparator: ', ',
+      selectAllText: 'Vybrat vše',
+      deselectAllText: 'Zrušit výběr'
+    };
+  })(jQuery);
 
 }));
 //# sourceMappingURL=defaults-cs_CZ.js.map

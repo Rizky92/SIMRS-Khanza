@@ -106,7 +106,7 @@
         if (isset($BtnCari)) {
               $keyword= validTeks(trim(isset($_POST['keyword'])?$_POST['keyword']:""));
               $Thnawal= validTeks(trim(isset($_POST['Thnawal'])?$_POST['Thnawal']:""));
-              $Blnawal= validTeks(trim(isset($_POST['Blnawal'])?$_POST['Blnawal']:""));           
+              $Blnawal= validTeks(trim(isset($_POST['Blnawal'])?$_POST['Blnawal']:""));
 
               echo "<meta http-equiv='refresh' content='1;URL=?page=Cari&Thnawal=$Thnawal&Blnawal=$Blnawal&keyword=".urlencode($keyword)."'>";
         }
@@ -123,7 +123,7 @@
                         rekap_presensi.shift like '%".$keyword."%' or
                         rekap_presensi.jam_datang like '%".$keyword."%' or
                         rekap_presensi.status like '%".$keyword."%' or
-                        rekap_presensi.keterlambatan like '%".$keyword."%') order by $urut,rekap_presensi.jam_datang   ";                 
+                        rekap_presensi.keterlambatan like '%".$keyword."%') order by $urut,rekap_presensi.jam_datang   ";
 
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
@@ -165,7 +165,7 @@
                                 <td valign='Top'>$baris[9]<br/>
                                     <a href=?page=GantiKeterangan&action=UBAH&id=".str_replace(" ","_",$baris[0])."&jam_datang=".str_replace(" ","_",$baris[4]).">[Ubah]</a>
                                 </td>
-                                <td valign='Top' align='center'>$gb</td>                          
+                                <td valign='Top' align='center'>$gb</td>
                              </tr>";$i++;
                     }
             echo "</table>";

@@ -95,7 +95,6 @@
 			     </table>";
 		}
 
-
                 $ttlgapok=0;
                 $ttltnjjbtn=0;
                 $ttltnjtnj=0;
@@ -348,7 +347,6 @@
 
                             $_sql22  ="SELECT ($ttln/sum(n))*100 from indekref where kdindex='".$baris["indexins"]."'";
 
-
 			    $baris22 = getBarisCache($_sql22);
                 $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
 
@@ -499,7 +497,6 @@
                                                     set_insentif.tahun='$tahun' and set_insentif.bulan='$bulanindex' and
                                                     indextotal.kdindex=indexins.dep_id and
                                                     indextotal.kdindex='".$baris["indexins"]."'";
-
 
                                             $baris23 = getBarisCache($_sql23);
                                             $ttlinsentif=$baris23[0];

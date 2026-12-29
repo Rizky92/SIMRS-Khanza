@@ -691,7 +691,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             System.out.println("Notif : Tidak dapat menemukan ID Pasien!");
                             continue;
                         }
-                        
+
                         episodeofcare(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,10).toString(),tbObat.getValueAt(i,4).toString(),tbObat.getValueAt(i,1).toString());
                         if(tbObat.getValueAt(i,9).toString().equals("IGDK")){
                         try{

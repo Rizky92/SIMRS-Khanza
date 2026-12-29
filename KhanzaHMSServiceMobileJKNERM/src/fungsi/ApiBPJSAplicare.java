@@ -24,7 +24,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.security.crypto.codec.Base64;
 import org.springframework.web.client.RestTemplate;
 
-public class ApiBPJSAplicare {        
+public class ApiBPJSAplicare {
     private String Key,Consid;
     private String salt;
     private String generateHmacSHA256Signature;
@@ -38,17 +38,17 @@ public class ApiBPJSAplicare {
     private HttpComponentsClientHttpRequestFactory factory;
     private RestTemplate rest;
     private ApiBPJSAesKeySpec mykey;
-    
+
     public ApiBPJSAplicare(){
-        try {           
+        try {
             Key = koneksiDB.SECRETKEYAPIAPLICARE();
             Consid = koneksiDB.CONSIDAPIAPLICARE();
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
         }
     }
-    
-    public String getHmac(String utc) {               
+
+    public String getHmac(String utc) {
         salt = Consid +"&"+utc;
 	generateHmacSHA256Signature = null;
 	try {
@@ -74,7 +74,7 @@ public class ApiBPJSAplicare {
 	    throw new GeneralSecurityException(e);
 	}
     }
-    
+
     public String Decrypt(String data,String utc)throws NoSuchPaddingException, NoSuchAlgorithmException, InvalidAlgorithmParameterException, InvalidKeyException, BadPaddingException, IllegalBlockSizeException {
         System.out.println(data);
         mykey = ApiBPJSEnc.generateKey(Consid+Key+utc);
@@ -82,12 +82,12 @@ public class ApiBPJSAplicare {
         data=ApiBPJSLZString.decompressFromEncodedURIComponent(data);
         return data;
     }
-        
-    public long GetUTCdatetimeAsString(){    
-        millis = System.currentTimeMillis();   
+
+    public long GetUTCdatetimeAsString(){
+        millis = System.currentTimeMillis();
         return millis/1000;
     }
-    
+
     //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){

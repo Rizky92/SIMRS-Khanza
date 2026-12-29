@@ -18,7 +18,7 @@
 <div id="post">
     <div align="center" class="link">
         <a href=?act=HomeAdmin>| Menu Utama |</a>
-    </div> 
+    </div>
     <div class="entry">
     <form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
@@ -33,7 +33,7 @@
                 </td>
             </tr>
         </table> <br>
-        <div style="width: 100%; height: 78%; overflow: auto;">	
+        <div style="width: 100%; height: 78%; overflow: auto;">
         <?php
             $_sql   = "SELECT pegawai.id,pegawai.nik,pegawai.nama,rekap.jmlhb,rekap.lemburhb,rekap.jmlhr,rekap.lemburhr FROM pegawai left join (select presensi.id,nullif(sum(presensi.jns='HB'),0) as jmlhb,sum(if(presensi.jns='HB',presensi.lembur,null)) as lemburhb,nullif(sum(presensi.jns='HR'),0) as jmlhr,sum(if(presensi.jns='HR',presensi.lembur,null)) as lemburhr from presensi where presensi.tgl like '%".$tahun."-".$bulan."%' and presensi.jns in ('HB','HR') group by presensi.id) rekap on rekap.id=pegawai.id where pegawai.stts_aktif='AKTIF' and pegawai.nik like '%".$keyword."%' or pegawai.stts_aktif='AKTIF' and pegawai.nama like '%".$keyword."%' ORDER BY pegawai.id ASC";
             $hasil  = bukaquery($_sql);
@@ -84,8 +84,8 @@
     <?php
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/presensi/LaporanPresensi.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>                        
-                </tr>     
+                    <td><div align='left'>Data : $jumlah <a target=_blank href=../penggajian/pages/presensi/LaporanPresensi.php?&keyword=".urlencode($keyword).">| Laporan |</a></div></td>
+                </tr>
               </table>");
     ?>
     </div>

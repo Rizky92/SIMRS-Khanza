@@ -13,26 +13,26 @@ import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.web.client.RestTemplate;
 
-public class ApiKemenkesCorona {        
+public class ApiKemenkesCorona {
     private RestTemplate rest;
     private String Key,pass;
     public ApiKemenkesCorona(){
-        try {             
+        try {
             pass = koneksiDB.PASSCORONA();
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
         }
     }
-    public String getHmac() {        
+    public String getHmac() {
          Key=pass;
 	return Key;
     }
 
-    public long GetUTCdatetimeAsString(){    
-        long millis = System.currentTimeMillis();   
+    public long GetUTCdatetimeAsString(){
+        long millis = System.currentTimeMillis();
         return millis/1000;
     }
-    
+
     //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){

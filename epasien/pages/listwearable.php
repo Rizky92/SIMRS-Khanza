@@ -12,7 +12,6 @@
         }
     }
 
-
     $alamatepasien = (((!empty($_SERVER["HTTPS"])&&($_SERVER["HTTPS"]!=="off"))||(isset($_SERVER["HTTP_X_FORWARDED_PROTO"])&&($_SERVER["HTTP_X_FORWARDED_PROTO"]==="https")))?"https://":"http://").htmlspecialchars((isset($_SERVER['HTTP_HOST'])?$_SERVER['HTTP_HOST']:""),ENT_QUOTES)."/epasien/";
     $tokenwearable = encrypt_decrypt("{\"norm\":\"".$normpasien."\",\"tanda\":\"".hash_hmac('sha256',$normpasien,(string)getOne2("select hex(personal_pasien.password) from personal_pasien where personal_pasien.no_rkm_medis='$normcari'"))."\"}","e",true);
 ?>
@@ -280,7 +279,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php 
+                                <?php
                                     $queryriwayat = bukaquery("select pasien_wearable.tanggal,pasien_wearable.item,pasien_wearable.nilai,pasien_wearable.satuan,pasien_wearable.status from pasien_wearable where pasien_wearable.no_rkm_medis='$normcari' order by pasien_wearable.tanggal desc limit 1000");
                                     while($rsqueryriwayat = mysqli_fetch_array($queryriwayat)) {
                                         $keterangan = $rsqueryriwayat["status"];

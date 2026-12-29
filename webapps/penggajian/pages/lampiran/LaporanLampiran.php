@@ -30,7 +30,7 @@
         $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
         $keyword = "";
         if (isset($cari["usere"])) {
-            if(($cari["usere"]===USERHYBRIDWEB)&&($cari["passwordte"]===PASHYBRIDWEB)){
+            if(($cari["usere"]===USERHYBRIDWEB)&&cekPassHybrid($cari["passwordte"])){
                 $keyword = validTeks(isset($cari["keyword"])?$cari["keyword"]:"");
                 $_sql = "select pegawai.id,pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.pendidikan,pegawai.mulai_kerja,pegawai.wajibmasuk,departemen.nama as departemen,
                         kelompok_jabatan.indek as indekkelompok,resiko_kerja.indek as indekresiko,emergency_index.indek as indekemergency,jnj_jabatan.nama as jnj_jabatan,
@@ -277,7 +277,6 @@
                                     $baris8 = array($baris["rk_tambahjaga"]);
                                     $ttltmb   = isset($baris8[0])?$baris8[0]:0;
 
-
                                     $ttln=$baris["rk_hadir"]+$ttltmb;
                                     $tmbh=$ttltmb;
 
@@ -344,7 +343,6 @@
                                     $ttllemburhr=$ttllemburhr+$lemburhr;
 
                                     $_sql22  ="SELECT ($ttln/sum(indekref.n))*100 from indekref where indekref.kdindex='".$baris["indexins"]."'";
-
 
                                     $baris22 = getBarisCache($_sql22);
                         $indexjaga=round((isset($baris22[0])?$baris22[0]:0),2);
@@ -468,7 +466,6 @@
                                                         $tnjtnj=$tnjtnj+$nilaitunjangan;
                                                         echo "<tr class='isi3'><td width='150px'>$baris16[0]</td><td>: ".formatDuit($nilaitunjangan)."</td></tr>";
                                                     }
-
 
                                                     $tnjtnjbln=0;
                                                     foreach((isset($datatnjbulanan[$baris[0]])?$datatnjbulanan[$baris[0]]:array()) as $baris50) {

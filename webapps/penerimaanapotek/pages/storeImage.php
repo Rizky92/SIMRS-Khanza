@@ -10,7 +10,7 @@
     if(!isset($_SESSION['ses_admin_penerimaanapotek'])){
         exit(header("Location:../index.php"));
     }
-    
+
     $img            = isset($_POST["image"])?$_POST["image"]:"";
     $folderPath     = "upload/";
     $image_parts    = explode(";base64,", $img);

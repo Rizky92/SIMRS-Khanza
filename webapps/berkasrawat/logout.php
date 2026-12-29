@@ -1,4 +1,4 @@
-<?php	
+<?php
      ini_set("session.cookie_httponly","1");
      ini_set("session.cookie_samesite","Lax");
      ini_set("session.use_strict_mode","1");
@@ -7,9 +7,9 @@
      }
      session_start();
      $_SESSION["ses_admin_berkas_rawat"]=null;
-     unset($_SESSION["ses_admin_berkas_rawat"]); 
+     unset($_SESSION["ses_admin_berkas_rawat"]);
      $_SESSION["ses_vedika"]=null;
-     unset($_SESSION["ses_vedika"]); 
+     unset($_SESSION["ses_vedika"]);
      session_destroy();
      exit(header("Location:index.php"));
 ?>

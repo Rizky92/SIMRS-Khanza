@@ -121,8 +121,8 @@ public class Jurnal {
                                         if(Sequel.queryutf2("delete from tampjurnal")==false){
                                             sukses=false;
                                         }
-                                    }   
-                                 }            
+                                    }
+                                 }
                             } catch (Exception ex) {
                                 sukses=false;
                                 System.out.println("Notifikasi : "+ex);

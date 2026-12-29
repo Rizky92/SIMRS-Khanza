@@ -1,4 +1,4 @@
-<?php	
+<?php
         ini_set("session.cookie_httponly","1");
         ini_set("session.cookie_samesite","Lax");
         ini_set("session.use_strict_mode","1");
@@ -12,5 +12,5 @@
 	    unset($_SESSION["ses_admin_kepegawaian"]);
 	}
 	header("Location:index.php");
-	
+
 ?>
