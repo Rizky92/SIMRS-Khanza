@@ -40,7 +40,7 @@ import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
-import smc.utils.ExcelSMC;
+import smc.utils.ExcelReader;
 
 /**
  *
@@ -708,7 +708,7 @@ public class DlgJamMasukSMC extends javax.swing.JDialog {
         int dilewati = 0;
         Map<String, String[]> impor = new LinkedHashMap<>();
         List<String> bermasalah = new ArrayList<>();
-        try (Workbook workbook = ExcelSMC.openExcel(chooser.getSelectedFile())) {
+        try (Workbook workbook = ExcelReader.openExcel(chooser.getSelectedFile())) {
             Sheet sheet = workbook.getSheetAt(0);
             Set<String> terdaftar = getKodeShift();
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {

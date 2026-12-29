@@ -70,7 +70,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import smc.utils.ExcelSMC;
+import smc.utils.ExcelReader;
 import widget.LookAndFeelSMC;
 
 public class DlgJadwalPegawaiSMC extends javax.swing.JDialog {
@@ -640,7 +640,7 @@ public class DlgJadwalPegawaiSMC extends javax.swing.JDialog {
         Map<String, String[]> jadwal = new LinkedHashMap<>();
         Set<String> pinAsing = new LinkedHashSet<>();
         Set<String> kodeAsing = new LinkedHashSet<>();
-        try (Workbook workbook = ExcelSMC.openExcel(chooser.getSelectedFile())) {
+        try (Workbook workbook = ExcelReader.openExcel(chooser.getSelectedFile())) {
             Sheet sheet = workbook.getSheetAt(0);
             periode = YearMonth.of(Integer.parseInt(bacaTeks(sheet.getRow(IMPOR_BARIS_TAHUN), 1)),
                 Integer.parseInt(bacaTeks(sheet.getRow(IMPOR_BARIS_BULAN), 1)));

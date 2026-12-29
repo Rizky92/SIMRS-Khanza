@@ -42,7 +42,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
-import smc.satusehat.ResourceSender;
+import smc.bridging.satusehat.ResourceSender;
 
 /**
  *

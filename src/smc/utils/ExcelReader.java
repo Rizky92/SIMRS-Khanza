@@ -24,8 +24,8 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 
-public final class ExcelSMC {
-    private ExcelSMC() {
+public final class ExcelReader {
+    private ExcelReader() {
     }
 
     public static Workbook openExcel(File file) throws IOException {

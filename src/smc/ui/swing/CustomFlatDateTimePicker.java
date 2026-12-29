@@ -1,4 +1,4 @@
-package widget;
+package smc.ui.swing;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.FlatLaf;
@@ -45,6 +45,7 @@ import javax.swing.plaf.ComboBoxUI;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
+import widget.LookAndFeelSMC;
 
 /**
  * Editable combo box that picks a date from a calendar popup.
@@ -61,7 +62,7 @@ import javax.swing.plaf.basic.ComboPopup;
  * @author smc
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
-public class DateTimePickerSMC extends JComboBox {
+public class CustomFlatDateTimePicker extends JComboBox {
 
     private static final long serialVersionUID = 1L;
 
@@ -72,7 +73,7 @@ public class DateTimePickerSMC extends JComboBox {
     private String displayFormat;
     private Calendar calendar;
 
-    public DateTimePickerSMC() {
+    public CustomFlatDateTimePicker() {
         super();
         format = new SimpleDateFormat();
         setEditable(true);
@@ -209,7 +210,7 @@ public class DateTimePickerSMC extends JComboBox {
 
         private static final long serialVersionUID = 1L;
 
-        private final DateTimePickerSMC picker;
+        private final CustomFlatDateTimePicker picker;
         private final JSpinner month;
         private final JSpinner year;
         private final JLabel[] weekdays;
@@ -219,7 +220,7 @@ public class DateTimePickerSMC extends JComboBox {
 
         CalendarPopup(JComboBox comboBox) {
             super(comboBox);
-            picker = (DateTimePickerSMC) comboBox;
+            picker = (CustomFlatDateTimePicker) comboBox;
 
             WheelRedirect.install();
             addPopupMenuListener(new PopupMenuListener() {

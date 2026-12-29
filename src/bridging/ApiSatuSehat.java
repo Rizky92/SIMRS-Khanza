@@ -29,7 +29,7 @@ import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RestTemplate;
-import smc.satusehat.ResourceStatusWatcher;
+import smc.bridging.satusehat.ResourceStatusWatcher;
 
 public class ApiSatuSehat {
     public static final int TOO_MANY_REQUESTS_SMC = 429;

@@ -1,4 +1,4 @@
-package widget;
+package smc.ui.swing;
 
 import java.awt.Component;
 import java.awt.Font;
@@ -20,7 +20,7 @@ import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 import javax.swing.table.TableCellEditor;
 
-public final class TanggalCellEditorSMC extends AbstractCellEditor implements TableCellEditor {
+public final class CustomDateCellEditor extends AbstractCellEditor implements TableCellEditor {
 
     private static final long serialVersionUID = 1L;
 
@@ -30,18 +30,25 @@ public final class TanggalCellEditorSMC extends AbstractCellEditor implements Ta
     private final DateChooser chooser;
     private final DateEditor editor;
     private final SimpleDateFormat format;
+    private final String emptyValue;
 
     private boolean isSetting = false;
     private boolean isEditing = false;
 
-    public TanggalCellEditorSMC() {
-        format = new SimpleDateFormat(FORMAT);
+    public CustomDateCellEditor() {
+        this(FORMAT, KOSONG);
+    }
+
+    public CustomDateCellEditor(String pattern, String emptyValue) {
+        this.emptyValue = emptyValue;
+
+        format = new SimpleDateFormat(pattern);
         format.setLenient(false);
 
         editor = new DateEditor();
 
         chooser = new DateChooser();
-        chooser.setDisplayFormat(FORMAT);
+        chooser.setDisplayFormat(pattern);
         chooser.setEditable(true);
         chooser.setEditor(editor);
         chooser.putClientProperty("JComboBox.isTableCellEditor", Boolean.TRUE);
@@ -85,7 +92,8 @@ public final class TanggalCellEditorSMC extends AbstractCellEditor implements Ta
 
     @Override
     public Object getCellEditorValue() {
-        return normalize(editor.getItem());
+        String value = normalize(editor.getItem());
+        return value.isEmpty() ? emptyValue : value;
     }
 
     @Override
@@ -153,7 +161,7 @@ public final class TanggalCellEditorSMC extends AbstractCellEditor implements Ta
      * menggantikan actionPerformed dengan versi JComboBox ditambah pembaruan kalender
      * yang ketat, sehingga tidak ada lagi keluaran liar.
      */
-    private final class DateChooser extends DateTimePickerSMC {
+    private final class DateChooser extends CustomFlatDateTimePicker {
 
         /*
          * Serial version UID

@@ -1,4 +1,4 @@
-package smc.satusehat;
+package smc.bridging.satusehat;
 
 import bridging.ApiSatuSehat;
 import java.awt.Component;
