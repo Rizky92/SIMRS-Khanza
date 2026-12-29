@@ -1,4 +1,9 @@
 <?php
+    if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
+        exit(header("Location:../index.php"));
+    }
+?>
+<?php
     $namaBulan = ["01"=>"Januari","02"=>"Februari","03"=>"Maret","04"=>"April","05"=>"Mei","06"=>"Juni","07"=>"Juli","08"=>"Agustus","09"=>"September","10"=>"Oktober","11"=>"November","12"=>"Desember"];
 
     function bacaSaldoBulan($kdRekParent, $isRoot, $indent, $tahuncari, $namaBulan, &$daftarRoot, &$daftarAnak, &$petaSaldoAwal, &$petaDebetKredit) {
@@ -30,6 +35,9 @@
     $tahuncari     = $tahunsekarang;
     if(isset($_POST["BtnCari"])){
         $tahuncari = validTeks(trim(isset($_POST['tahun_cari']))?$_POST['tahun_cari']:$tahunsekarang);
+        if(!preg_match('/^[0-9]{4}$/',$tahuncari)){
+            $tahuncari = $tahunsekarang;
+        }
     }
 
     $petaSaldoAwal  = [];
@@ -41,7 +49,7 @@
     $petaDebetKredit  = [];
     $queryDebetKredit = bukaquery(
         "select detailjurnal.kd_rek,left(jurnal.tgl_jurnal,7) as bulantahun,sum(detailjurnal.debet) as totaldebet,sum(detailjurnal.kredit) as totalkredit ".
-        "from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where left(jurnal.tgl_jurnal,4)='".$tahuncari."' ".
+        "from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal where jurnal.tgl_jurnal between '".$tahuncari."-01-01' and '".$tahuncari."-12-31' ".
         "group by detailjurnal.kd_rek,left(jurnal.tgl_jurnal,7)"
     );
     while($rowDK = mysqli_fetch_array($queryDebetKredit)) {

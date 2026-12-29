@@ -10798,7 +10798,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){
@@ -10847,7 +10847,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){
@@ -10898,7 +10898,7 @@ public final class PCareDataPendaftaran extends javax.swing.JDialog {
                     TNoRw.getText(),Valid.SetTgl(TanggalDaftar.getSelectedItem()+""),TNoRM.getText(),TPasien.getText(),ProviderPeserta.getText(),
                     NoKartu.getText(),KdPoliTujuan.getText(),NmPoliTujuan.getText(),Keluhan.getText(),JenisKunjungan.getSelectedItem().toString(),
                     Sistole.getText(),Diastole.getText(),BeratBadan.getText(),TinggiBadan.getText(),Respiratory.getText(),LingkarPerut.getText(),
-                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),response.asText()
+                    Heartrate.getText(),"0",Perawatan.getSelectedItem().toString(),""
                 })==true){
                     if(Perawatan.getSelectedIndex()==0){
                         if(!kdptg.equals("")){

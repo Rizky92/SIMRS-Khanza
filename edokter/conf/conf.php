@@ -1,4 +1,10 @@
 <?php
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
     $db_hostname            = "localhost";
     $db_username            = "root";
     $db_password            = "";
@@ -442,7 +448,7 @@
         switch($hari) {
             case "Sunday"       : $namahari="Akhad"; break;
             case "Monday"       : $namahari="Senin"; break;
-            case "Tuesday"      : $namahari="Salasa"; break;
+            case "Tuesday"      : $namahari="Selasa"; break;
             case "Wednesday"    : $namahari="Rabu"; break;
             case "Thursday"     : $namahari="Kamis"; break;
             case "Friday"       : $namahari="Jumat"; break;

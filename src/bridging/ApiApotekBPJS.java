@@ -121,6 +121,7 @@ public class ApiApotekBPJS {
             }
         };
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
+            factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
             rest=new RestTemplate(factory);
         }
         return rest;

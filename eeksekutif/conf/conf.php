@@ -4,6 +4,38 @@
     $db_password = "";
     $db_name     = "sik";
     $db_port     = 3307;
+    header_remove("X-Powered-By");
+    if(!headers_sent()){
+        header("Cache-Control: no-store, no-cache, must-revalidate");
+        header("X-Content-Type-Options: nosniff");
+        header("X-Frame-Options: SAMEORIGIN");
+    }
+    foreach($_GET as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_GET[$kunciinput]="";
+        }
+    }
+    foreach($_POST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_POST[$kunciinput]="";
+        }
+    }
+    foreach($_REQUEST as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_REQUEST[$kunciinput]="";
+        }
+    }
+    foreach($_COOKIE as $kunciinput=>$nilaiinput){
+        if(is_array($nilaiinput)){
+            $_COOKIE[$kunciinput]="";
+        }
+    }
+    foreach($_FILES as $kunciinput=>$nilaiinput){
+        if(!is_array($nilaiinput)||is_array(isset($nilaiinput["name"])?$nilaiinput["name"]:"")){
+            unset($_FILES[$kunciinput]);
+        }
+    }
+    unset($kunciinput,$nilaiinput);
 
     if(isset($_SERVER["HTTP_SEC_FETCH_SITE"])){
         $lintassitus=(($_SERVER["HTTP_SEC_FETCH_SITE"]==="cross-site")&&((isset($_SERVER["HTTP_SEC_FETCH_MODE"])?$_SERVER["HTTP_SEC_FETCH_MODE"]:"")==="navigate"));
@@ -58,7 +90,7 @@
     }
 
     function validTeks($data){
-        $save=str_replace("'","",$data);
+        $save=str_replace("'","",$data??"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -113,10 +145,12 @@
 
     function validTeks3($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -171,10 +205,12 @@
 
     function validTeks4($data,$panjang){
         $save="";
-        if(strlen($data)>$panjang){
-            header('Location: https://www.google.com');
+        if(strlen($data??"")>$panjang){
+            if(!headers_sent()){
+                header('Location: https://www.google.com');
+            }
         }else{
-            $save=str_replace("'","",$data);
+            $save=str_replace("'","",$data??"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -381,11 +417,7 @@
         echo"<html><head><title></title><meta http-equiv='refresh' content='0;URL=$url'></head><body></body></html>";
     }
 
-    function JurusKibasNaga(){
-        $id	= $_SERVER['REMOTE_ADDR'];
-        $sql      = bukaquery("DELETE FROM tmp WHERE ID='$id'");
-        return $sql;
-    }
+
 
     function konversiTgl($tanggal){
         list($thn,$bln,$tgl)    = explode('-',$tanggal);
@@ -416,7 +448,7 @@
         switch($hari) {
             case "Sunday"       : $namahari="Akhad"; break;
             case "Monday"       : $namahari="Senin"; break;
-            case "Tuesday"      : $namahari="Salasa"; break;
+            case "Tuesday"      : $namahari="Selasa"; break;
             case "Wednesday"    : $namahari="Rabu"; break;
             case "Thursday"     : $namahari="Kamis"; break;
             case "Friday"       : $namahari="Jumat"; break;
@@ -433,19 +465,19 @@
     }
 
     function formatDuit($duit){
-         return "Rp. ".number_format($duit,0,",",".").",-";
+         return "Rp. ".number_format((float)$duit,0,",",".").",-";
     }
 
     function formatDuit2($duit){
-        return @number_format($duit,0,",",".")."";
+        return ($duit==="")?"":number_format((float)$duit,0,",",".")."";
     }
 
     function formatDec($duit){
-        return round($duit);
+        return round((float)$duit);
     }
 
     function formatRound($duit){
-        return str_replace(".",",",round($duit,5));
+        return str_replace(".",",",round((float)$duit,5));
     }
 
     function JumlahBaris($result) {
@@ -641,11 +673,12 @@
     }
 
     function Terbilang($x){
+        $x    = abs((int)$x);
         $abil = array("", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas");
         if ($x < 12)
           return " " . $abil[$x];
         elseif ($x < 20)
-          return Terbilang($x - 10) . "belas";
+          return Terbilang($x - 10) . " belas";
         elseif ($x < 100)
           return Terbilang($x / 10) . " puluh" . Terbilang($x % 10);
         elseif ($x < 200)
@@ -658,6 +691,8 @@
           return Terbilang($x / 1000) . " ribu" . Terbilang($x % 1000);
         elseif ($x < 1000000000)
           return Terbilang($x / 1000000) . " juta" . Terbilang($x % 1000000);
+        else
+          return Terbilang($x / 1000000000) . " milyar" . Terbilang($x % 1000000000);
     }
 
     function encrypt_decrypt($string,$action){

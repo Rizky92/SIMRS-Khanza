@@ -2326,6 +2326,7 @@ public final class validasi {
     }
 
     public String terbilang(double angka){
+        angka=Math.floor(angka);
         if(angka<12)
         {
           return nomina[(int)angka];
@@ -2370,6 +2371,9 @@ public final class validasi {
             return terbilang((long) angka / 1_000_000_000) + " milyar " + terbilang(angka % 1_000_000_000);
         }
 
+        if (angka >= 1_000_000_000_000L) {
+            return terbilang((long) (angka / 1_000_000_000_000L)) + " triliun " + terbilang(angka % 1_000_000_000_000L);
+        }
         return "";
     }
 

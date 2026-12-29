@@ -13,6 +13,7 @@ import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -61,7 +62,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         initComponents();
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "Kode Penjab","Nama Penjab","ID Organization","Nama Organization","Tipe Code","Tipe System","Tipe Display"}){
+            "Kode","Nama Jenis/Cara Bayar","ID Organisasi","Nama Organisasi","Tipe Code","Tipe System","Tipe Display"}){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbPj.setModel(tabMode);
@@ -72,7 +73,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         for (i = 0; i < 7; i++) {
             TableColumn column = tbPj.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(65);
+                column.setPreferredWidth(60);
             }else if(i==1){
                 column.setPreferredWidth(200);
             }else if(i==2){
@@ -129,7 +130,6 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
-        NmPj = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbPj = new widget.Table();
@@ -151,25 +151,23 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         PanelInput = new javax.swing.JPanel();
         ChkInput = new widget.CekBox();
         FormInput = new widget.PanelBiasa();
+        jLabel8 = new widget.Label();
         KdPj = new widget.TextBox();
+        NmPj = new widget.TextBox();
         btnPj = new widget.Button();
         jLabel9 = new widget.Label();
         IdOrg = new widget.TextBox();
         jLabel5 = new widget.Label();
         TipeCode = new widget.TextBox();
+        jLabel11 = new widget.Label();
+        TipeSystem = new widget.TextBox();
+        jLabel12 = new widget.Label();
+        TipeDisplay = new widget.TextBox();
         jLabel10 = new widget.Label();
         NmOrg = new widget.TextBox();
-        TipeSystem = new widget.TextBox();
-        TipeDisplay = new widget.TextBox();
-        jLabel11 = new widget.Label();
-        jLabel12 = new widget.Label();
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
-
-        NmPj.setEditable(false);
-        NmPj.setHighlighter(null);
-        NmPj.setName("NmPj"); // NOI18N
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -346,7 +344,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
         jLabel6.setText("Key Word :");
         jLabel6.setName("jLabel6"); // NOI18N
-        jLabel6.setPreferredSize(new java.awt.Dimension(70, 23));
+        jLabel6.setPreferredSize(new java.awt.Dimension(60, 23));
         panelGlass9.add(jLabel6);
 
         TCari.setName("TCari"); // NOI18N
@@ -392,7 +390,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
         PanelInput.setName("PanelInput"); // NOI18N
         PanelInput.setOpaque(false);
-        PanelInput.setPreferredSize(new java.awt.Dimension(660, 95));
+        PanelInput.setPreferredSize(new java.awt.Dimension(660, 125));
         PanelInput.setLayout(new java.awt.BorderLayout(1, 1));
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -420,11 +418,22 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         FormInput.setPreferredSize(new java.awt.Dimension(100, 104));
         FormInput.setLayout(null);
 
+        jLabel8.setText("Jenis Bayar :");
+        jLabel8.setName("jLabel8"); // NOI18N
+        FormInput.add(jLabel8);
+        jLabel8.setBounds(0, 10, 105, 23);
+
         KdPj.setEditable(false);
         KdPj.setHighlighter(null);
         KdPj.setName("KdPj"); // NOI18N
         FormInput.add(KdPj);
-        KdPj.setBounds(256, 10, 110, 23);
+        KdPj.setBounds(109, 10, 60, 23);
+
+        NmPj.setEditable(false);
+        NmPj.setHighlighter(null);
+        NmPj.setName("NmPj"); // NOI18N
+        FormInput.add(NmPj);
+        NmPj.setBounds(171, 10, 170, 23);
 
         btnPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPj.setMnemonic('1');
@@ -441,12 +450,12 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnPj);
-        btnPj.setBounds(368, 10, 28, 23);
+        btnPj.setBounds(343, 10, 28, 23);
 
-        jLabel9.setText("ID Organization :");
+        jLabel9.setText("ID Organisasi :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(0, 10, 80, 23);
+        jLabel9.setBounds(376, 10, 94, 23);
 
         IdOrg.setHighlighter(null);
         IdOrg.setName("IdOrg"); // NOI18N
@@ -456,27 +465,12 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             }
         });
         FormInput.add(IdOrg);
-        IdOrg.setBounds(84, 10, 170, 23);
-
-        jLabel10.setText("Nama Organization :");
-        jLabel10.setName("jLabel10"); // NOI18N
-        FormInput.add(jLabel10);
-        jLabel10.setBounds(405, 10, 100, 23);
-
-        NmOrg.setHighlighter(null);
-        NmOrg.setName("NmOrg"); // NOI18N
-        NmOrg.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                NmOrgKeyPressed(evt);
-            }
-        });
-        FormInput.add(NmOrg);
-        NmOrg.setBounds(509, 10, 215, 23);
+        IdOrg.setBounds(474, 10, 250, 23);
 
         jLabel5.setText("Tipe Code :");
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
-        jLabel5.setBounds(0, 40, 80, 23);
+        jLabel5.setBounds(376, 40, 94, 23);
 
         TipeCode.setHighlighter(null);
         TipeCode.setName("TipeCode"); // NOI18N
@@ -486,12 +480,12 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             }
         });
         FormInput.add(TipeCode);
-        TipeCode.setBounds(84, 40, 170, 23);
+        TipeCode.setBounds(474, 40, 250, 23);
 
         jLabel11.setText("Tipe System :");
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
-        jLabel11.setBounds(256, 40, 90, 23);
+        jLabel11.setBounds(0, 70, 105, 23);
 
         TipeSystem.setHighlighter(null);
         TipeSystem.setName("TipeSystem"); // NOI18N
@@ -501,12 +495,12 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             }
         });
         FormInput.add(TipeSystem);
-        TipeSystem.setBounds(350, 40, 374, 23);
+        TipeSystem.setBounds(109, 70, 262, 23);
 
         jLabel12.setText("Tipe Display :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(0, 70, 80, 23);
+        jLabel12.setBounds(376, 70, 94, 23);
 
         TipeDisplay.setHighlighter(null);
         TipeDisplay.setName("TipeDisplay"); // NOI18N
@@ -516,7 +510,22 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
             }
         });
         FormInput.add(TipeDisplay);
-        TipeDisplay.setBounds(84, 70, 640, 23);
+        TipeDisplay.setBounds(474, 70, 250, 23);
+
+        jLabel10.setText("Nama Organisasi :");
+        jLabel10.setName("jLabel10"); // NOI18N
+        FormInput.add(jLabel10);
+        jLabel10.setBounds(0, 40, 105, 23);
+
+        NmOrg.setHighlighter(null);
+        NmOrg.setName("NmOrg"); // NOI18N
+        NmOrg.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                NmOrgKeyPressed(evt);
+            }
+        });
+        FormInput.add(NmOrg);
+        NmOrg.setBounds(109, 40, 262, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -543,6 +552,14 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                 }
             });
 
+            penjab.getTable().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        penjab.dispose();
+                    }
+                }
+            });
             penjab.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             penjab.setLocationRelativeTo(internalFrame1);
         }
@@ -589,11 +606,11 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else if(IdOrg.getText().trim().equals("")){
-            Valid.textKosong(IdOrg,"ID Organization");
+            Valid.textKosong(IdOrg,"ID Organisasi");
         }else if(NmOrg.getText().trim().equals("")){
-            Valid.textKosong(NmOrg,"Nama Organization");
+            Valid.textKosong(NmOrg,"Nama Organisasi");
         }else if(TipeCode.getText().trim().equals("")){
             Valid.textKosong(TipeCode,"Tipe Code");
         }else if(TipeSystem.getText().trim().equals("")){
@@ -601,7 +618,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
         }else if(TipeDisplay.getText().trim().equals("")){
             Valid.textKosong(TipeDisplay,"Tipe Display");
         }else{
-            if(Sequel.menyimpantf("satu_sehat_mapping_penjab","?,?,?,?,?,?","Kode Penjab",6,new String[]{
+            if(Sequel.menyimpantf("satu_sehat_mapping_penjab","?,?,?,?,?,?","Jenis Bayar",6,new String[]{
                     KdPj.getText(),IdOrg.getText().trim(),TipeCode.getText().trim(),TipeSystem.getText().trim(),TipeDisplay.getText().trim(),NmOrg.getText().trim()
                 })==true){
                 tabMode.addRow(new Object[]{
@@ -631,7 +648,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else{
             if(tbPj.getSelectedRow()>-1){
                 if(Sequel.meghapustf("satu_sehat_mapping_penjab","kd_pj",tbPj.getValueAt(tbPj.getSelectedRow(),0).toString())==true){
@@ -653,11 +670,11 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KdPj.getText().trim().equals("")||NmPj.getText().trim().equals("")){
-            Valid.textKosong(btnPj,"Penjab");
+            Valid.textKosong(btnPj,"Jenis Bayar");
         }else if(IdOrg.getText().trim().equals("")){
-            Valid.textKosong(IdOrg,"ID Organization");
+            Valid.textKosong(IdOrg,"ID Organisasi");
         }else if(NmOrg.getText().trim().equals("")){
-            Valid.textKosong(NmOrg,"Nama Organization");
+            Valid.textKosong(NmOrg,"Nama Organisasi");
         }else if(TipeCode.getText().trim().equals("")){
             Valid.textKosong(TipeCode,"Tipe Code");
         }else if(TipeSystem.getText().trim().equals("")){
@@ -742,10 +759,10 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
@@ -790,10 +807,10 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
@@ -838,10 +855,10 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                                         append("</td>").
                                     append("</tr>").
                                     append("<tr class='isi'>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penjab</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organization</b></td>").
-                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organization</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Jenis/Cara Bayar</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi</b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Organisasi</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Code</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe System</b></td>").
                                         append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tipe Display</b></td>").
@@ -878,7 +895,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"Kode Penjab\";\"Nama Penjab\";\"ID Organization\";\"Nama Organization\";\"Tipe Code\";\"Tipe System\";\"Tipe Display\"\n"
+                            "\"Kode\";\"Nama Jenis/Cara Bayar\";\"ID Organisasi\";\"Nama Organisasi\";\"Tipe Code\";\"Tipe System\";\"Tipe Display\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append("\"").append(tbPj.getValueAt(i,0).toString()).append("\";\"").append(tbPj.getValueAt(i,1).toString()).append("\";\"").append(tbPj.getValueAt(i,2).toString()).append("\";\"").append(tbPj.getValueAt(i,3).toString()).append("\";\"").append(tbPj.getValueAt(i,4).toString()).append("\";\"").append(tbPj.getValueAt(i,5).toString()).append("\";\"").append(tbPj.getValueAt(i,6).toString()).append("\"\n");
@@ -952,6 +969,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
 }//GEN-LAST:event_tbPjMouseClicked
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        runBackground(() ->tampil());
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -1013,19 +1031,19 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
     private widget.CekBox ChkInput;
-    private widget.TextBox NmOrg;
     private widget.PanelBiasa FormInput;
     private widget.TextBox IdOrg;
     private widget.TextBox KdPj;
-    private widget.TextBox TipeCode;
-    private widget.TextBox TipeDisplay;
-    private widget.TextBox TipeSystem;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
+    private widget.TextBox NmOrg;
     private widget.TextBox NmPj;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
+    private widget.TextBox TipeCode;
+    private widget.TextBox TipeDisplay;
+    private widget.TextBox TipeSystem;
     private widget.Button btnPj;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel10;
@@ -1034,6 +1052,7 @@ public final class SatuSehatMapingPenjab extends javax.swing.JDialog {
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
+    private widget.Label jLabel8;
     private widget.Label jLabel9;
     private javax.swing.JPanel jPanel3;
     private widget.panelisi panelGlass8;

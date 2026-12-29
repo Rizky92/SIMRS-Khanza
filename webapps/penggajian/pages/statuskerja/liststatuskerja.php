@@ -147,7 +147,7 @@
                     <span>&nbsp;|&nbsp;</span>
                     <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerja.php?keyword=<?= urlencode($keyword) ?>">Laporan</a>
                     <span>&nbsp;|&nbsp;</span>
-                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerjaExcel.php?keyword=<?= urlencode($keyword)$keyword ?>">Excel</a>
+                    <a target="_blank" href="../penggajian/pages/statuskerja/LaporanStatusKerjaExcel.php?keyword=<?= urlencode($keyword) ?>">Excel</a>
                 </td>
             </tr>
         </table>
