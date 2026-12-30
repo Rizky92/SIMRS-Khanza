@@ -1439,10 +1439,14 @@
 
         // SimpanGetDataKlaimSmc($nomor_sep, $msg['response']['data']);
 
-        if ($msg['response']['data']['klaim_status_cd'] == 'final') {
-            ['success' => $success, 'data' => $response, 'error' => $_error] = ReeditKlaimSmc($nomor_sep, $norawat);
-            if ($success === true) {
-                ['success' => $success, 'data' => $response, 'error' => $_error] = ReeditIdrgSmc($nomor_sep);
+        if (
+            $msg['response']['data']['klaim_status_cd'] == 'final' ||
+            ($msg['response']['data']['grouper']['response_inacbg']['status_cd'] ?? '') == 'final' ||
+            ($msg['response']['data']['grouper']['response_idrg']['status_cd'] ?? '') == 'final'
+        ) {
+            $reedit = ReeditIdrgSmc($nomor_sep);
+            if ($reedit['success'] === false) {
+                return $reedit;
             }
         }
 
@@ -1526,45 +1530,211 @@
         ];
     }
 
-    function ReeditKlaimSmc($nomor_sep, $norawat)
+    function StatusKlaimSmc($nomor_sep)
     {
         $request = [
             'metadata' => [
-                'method' => 'reedit_claim',
+                'method' => 'get_claim_data',
             ],
             'data' => [
                 'nomor_sep' => $nomor_sep,
             ],
         ];
 
-        $msg = Request(json_encode($request));
+        $msg = Get(json_encode($request));
+
+        if (!isset($msg['metadata']['code'])) {
+            return [
+                'status' => 'gagal',
+                'error' => 'E-Klaim tidak merespons, silakan coba lagi!',
+            ];
+        }
 
         if ($msg['metadata']['code'] != '200') {
-            $error = sprintf(
-                '[%s] method "reedit_claim": %s - %s',
-                $msg['metadata']['code'],
-                $msg['metadata']['error_no'],
-                $msg['metadata']['message']
-            );
-
-            echo '<span style="font-weight: bold; font-size: 16; color: rgb(255, 0, 0)">'.$error.'</span><br /><br />';
-
-            @bukaquery2("delete from inacbg_klaim_baru2 where no_rawat = '$norawat'");
-            @bukaquery2("delete from inacbg_data_terkirim2 where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from idrg_grouping_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from idrg_klaim_final_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_diagnosa_pasien_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_prosedur_pasien_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_grouping_stage12 where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_grouping_stage2_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_klaim_final_smc where no_sep = '$nomor_sep'");
-            @bukaquery2("delete from inacbg_cetak_klaim where no_sep = '$nomor_sep'");
+            $error_no = $msg['metadata']['error_no'] ?? '';
+            $message = $msg['metadata']['message'] ?? '';
 
             return [
-                'success' => false,
-                'data' => 'grouper',
-                'error' => $error,
+                'status' => $error_no === 'E2004' || stripos($message, 'SEP tidak ditemukan') !== false ? 'hilang' : 'gagal',
+                'error' => sprintf('[%s] method "get_claim_data": %s - %s', $msg['metadata']['code'], $error_no, $message),
             ];
+        }
+
+        $data = $msg['response']['data'] ?? [];
+
+        $grouper = $data['grouper'] ?? [];
+        $klaim = $data['klaim_status_cd'] ?? '';
+        $idrg = $grouper['response_idrg']['status_cd'] ?? '';
+        $inacbg = $grouper['response_inacbg']['status_cd'] ?? '';
+
+        if (array_key_exists('response_inacbg', $grouper) && $grouper['response_inacbg'] === null) {
+            $inacbg = 'normal';
+        }
+
+        if (array_diff([$klaim, $idrg, $inacbg], ['normal', 'final']) !== []) {
+            return [
+                'status' => 'gagal',
+                'error' => 'Status klaim dari E-Klaim tidak dikenali, silakan periksa langsung di E-Klaim!',
+            ];
+        }
+
+        return [
+            'status' => 'ada',
+            'error' => null,
+            'data' => $data,
+            'klaim' => $klaim === 'final',
+            'inacbg' => $inacbg === 'final',
+            'idrg' => $idrg === 'final',
+        ];
+    }
+
+    function BukaFinalSmc($method, $nomor_sep)
+    {
+        $msg = Request(json_encode([
+            'metadata' => [
+                'method' => $method,
+            ],
+            'data' => [
+                'nomor_sep' => $nomor_sep,
+            ],
+        ]));
+
+        if (!isset($msg['metadata']['code'])) {
+            return 'E-Klaim tidak merespons pada method "'.$method.'", silakan coba lagi!';
+        }
+
+        if ($msg['metadata']['code'] != '200') {
+            return sprintf('[%s] method "%s": %s - %s', $msg['metadata']['code'], $method, $msg['metadata']['error_no'] ?? '', $msg['metadata']['message'] ?? '');
+        }
+
+        return null;
+    }
+
+    function BukaSesuaiStatusSmc($nomor_sep, $bagian)
+    {
+        $status = StatusKlaimSmc($nomor_sep);
+
+        if ($status['status'] !== 'ada') {
+            return $status;
+        }
+
+        foreach ($bagian as $nama => $method) {
+            if (!$status[$nama]) {
+                continue;
+            }
+
+            $error = BukaFinalSmc($method, $nomor_sep);
+            if ($error !== null) {
+                return [
+                    'status' => 'gagal',
+                    'error' => $error,
+                ];
+            }
+        }
+
+        return $status;
+    }
+
+    function HapusHasilGroupingSmc($nomor_sep)
+    {
+        @bukaquery2("delete from idrg_grouping_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from idrg_klaim_final_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_diagnosa_pasien_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_prosedur_pasien_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_grouping_stage12 where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_grouping_stage2_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_klaim_final_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_cetak_klaim where no_sep = '$nomor_sep'");
+    }
+
+    function GagalReeditSmc($error, $data = null)
+    {
+        echo '<span style="font-weight: bold; font-size: 16; color: rgb(255, 0, 0)">'.$error.'</span><br /><br />';
+
+        return [
+            'success' => false,
+            'data' => $data,
+            'error' => $error,
+        ];
+    }
+
+    function SinkronDataKlaimSmc($nomor_sep, $data)
+    {
+        if (getOne("select exists(select * from inacbg_data_klaim_smc where no_sep = '$nomor_sep')") == '0') {
+            return false;
+        }
+
+        $konversiTanggal = fn ($d) => implode('-', array_reverse(explode('/', $d)));
+
+        $kolom = [
+            'nomor_kartu' => ($data['nomor_kartu'] ?? '') ?: null,
+            'tgl_masuk' => isset($data['tgl_masuk']) ? $konversiTanggal($data['tgl_masuk']).' 00:00:01' : null,
+            'tgl_pulang' => isset($data['tgl_pulang']) ? $konversiTanggal($data['tgl_pulang']).' 23:59:59' : null,
+            'cara_masuk' => ($data['cara_masuk'] ?? '') ?: null,
+            'jenis_rawat' => $data['jenis_rawat'] ?? null,
+            'kelas_rawat' => $data['kelas_rawat'] ?? null,
+            'adl_sub_acute' => isset($data['adl_sub_acute']) ? ($data['adl_sub_acute'] ?: '') : null,
+            'adl_chronic' => isset($data['adl_chronic']) ? ($data['adl_chronic'] ?: '') : null,
+            'icu_indicator' => $data['icu_indikator'] ?? null,
+            'icu_los' => $data['icu_los'] ?? null,
+            'ventilator_hour' => $data['ventilator_hour'] ?? null,
+            'upgrade_class_ind' => $data['upgrade_class_ind'] ?? null,
+            'upgrade_class_class' => $data['upgrade_class_class'] ?? null,
+            'upgrade_class_los' => $data['upgrade_class_los'] ?? null,
+            'upgrade_class_payor' => $data['upgrade_class_payor'] ?? null,
+            'add_payment_pct' => isset($data['add_payment_pct']) ? (int) $data['add_payment_pct'] : null,
+            'birth_weight' => $data['berat_lahir'] ?? null,
+            'sistole' => $data['sistole'] ?? null,
+            'diastole' => $data['diastole'] ?? null,
+            'discharge_status' => $data['discharge_status'] ?? null,
+            'dializer_single_use' => $data['dializer_single_use'] ?? null,
+            'kantong_darah' => $data['kantong_darah'] ?? null,
+            'alteplase_ind' => $data['alteplase_ind'] ?? null,
+            'tarif_poli_eks' => $data['tarif_poli_eks'] ?? null,
+            'nama_dokter' => ($data['nama_dokter'] ?? '') ?: null,
+            'kode_tarif' => ($data['kode_tarif'] ?? '') ?: null,
+            'payor_id' => ($data['payor_id'] ?? '') ?: null,
+            'payor_cd' => ($data['payor_nm'] ?? '') ?: null,
+        ];
+
+        $set = [];
+        foreach ($kolom as $nama => $nilai) {
+            if ($nilai !== null) {
+                $set[] = $nama." = '".addslashes((string) $nilai)."'";
+            }
+        }
+
+        bukaquery2('update inacbg_data_klaim_smc set '.implode(', ', $set)." where no_sep = '$nomor_sep'");
+
+        foreach (($data['tarif_rs'] ?? []) as $tarif => $nilai) {
+            bukaquery2(sprintf("insert into inacbg_data_klaim_tarif_smc values ('%s', '%s', '%s') on duplicate key update nilai = values(nilai)", $nomor_sep, addslashes($tarif), (float) $nilai));
+        }
+
+        return true;
+    }
+
+    function ReeditKlaimSmc($nomor_sep, $norawat)
+    {
+        if (BukaFinalSmc('reedit_claim', $nomor_sep) !== null) {
+            $status = BukaSesuaiStatusSmc($nomor_sep, ['klaim' => 'reedit_claim']);
+
+            if ($status['status'] === 'gagal') {
+                return GagalReeditSmc($status['error']);
+            }
+
+            if ($status['status'] === 'hilang') {
+                HapusHasilGroupingSmc($nomor_sep);
+                @bukaquery2("delete from inacbg_data_terkirim2 where no_sep = '$nomor_sep'");
+                @bukaquery2("delete from inacbg_klaim_baru2 where no_rawat = '$norawat'");
+
+                return GagalReeditSmc($status['error'], 'grouper');
+            }
+
+            if (!$status['idrg'] || !$status['inacbg']) {
+                HapusHasilGroupingSmc($nomor_sep);
+
+                return GagalReeditSmc('Status klaim di E-Klaim berbeda dengan SIMRS, silakan ulangi grouping!', 'grouper');
+            }
         }
 
         bukaquery2("delete from inacbg_cetak_klaim where no_sep = '$nomor_sep'");
@@ -1578,35 +1748,43 @@
 
     function ReeditIdrgSmc($nomor_sep)
     {
-        $request = [
-            'metadata' => [
-                'method' => 'idrg_grouper_reedit',
-            ],
-            'data' => [
-                'nomor_sep' => $nomor_sep,
-            ],
-        ];
+        $error = null;
 
-        $msg = Request(json_encode($request));
-
-        if ($msg['metadata']['code'] != '200') {
-            $error = sprintf(
-                '[%s] method "idrg_grouper_reedit": %s - %s',
-                $msg['metadata']['code'],
-                $msg['metadata']['error_no'],
-                $msg['metadata']['message']
-            );
-
-            echo '<span style="font-weight: bold; font-size: 16; color: rgb(255, 0, 0)">'.$error.'</span><br /><br />';
+        if (getOne("select exists(select * from inacbg_klaim_final_smc where no_sep = '$nomor_sep')") == '1') {
+            $error = BukaFinalSmc('inacbg_grouper_reedit', $nomor_sep);
         }
 
-        @bukaquery2("delete from idrg_grouping_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from idrg_klaim_final_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_diagnosa_pasien_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_prosedur_pasien_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_grouping_stage12 where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_grouping_stage2_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_klaim_final_smc where no_sep = '$nomor_sep'");
+        if ($error === null) {
+            $error = BukaFinalSmc('idrg_grouper_reedit', $nomor_sep);
+        }
+
+        if ($error !== null) {
+            $status = BukaSesuaiStatusSmc($nomor_sep, [
+                'klaim' => 'reedit_claim',
+                'inacbg' => 'inacbg_grouper_reedit',
+                'idrg' => 'idrg_grouper_reedit',
+            ]);
+
+            if ($status['status'] === 'gagal') {
+                return GagalReeditSmc($status['error']);
+            }
+        }
+
+        $status = StatusKlaimSmc($nomor_sep);
+
+        if ($status['status'] === 'gagal') {
+            return GagalReeditSmc($status['error']);
+        }
+
+        if ($status['status'] === 'ada' && $status['idrg']) {
+            return GagalReeditSmc('IDRG masih final di E-Klaim, silakan coba lagi!');
+        }
+
+        HapusHasilGroupingSmc($nomor_sep);
+
+        if ($status['status'] === 'ada') {
+            SinkronDataKlaimSmc($nomor_sep, $status['data']);
+        }
 
         return [
             'success' => true,
@@ -1617,37 +1795,33 @@
 
     function ReeditInacbgSmc($nomor_sep)
     {
-        $request = [
-            'metadata' => [
-                'method' => 'inacbg_grouper_reedit',
-            ],
-            'data' => [
-                'nomor_sep' => $nomor_sep,
-            ],
-        ];
+        if (BukaFinalSmc('inacbg_grouper_reedit', $nomor_sep) !== null) {
+            $status = BukaSesuaiStatusSmc($nomor_sep, [
+                'klaim' => 'reedit_claim',
+                'inacbg' => 'inacbg_grouper_reedit',
+            ]);
 
-        $msg = Request(json_encode($request));
+            if ($status['status'] === 'gagal') {
+                return GagalReeditSmc($status['error']);
+            }
 
-        if ($msg['metadata']['code'] != '200') {
-            $error = sprintf(
-                '[%s] method "inacbg_grouper_reedit": %s - %s',
-                $msg['metadata']['code'],
-                $msg['metadata']['error_no'],
-                $msg['metadata']['message']
-            );
+            if ($status['status'] === 'hilang') {
+                HapusHasilGroupingSmc($nomor_sep);
 
-            echo '<span style="font-weight: bold; font-size: 16; color: rgb(255, 0, 0)">'.$error.'</span><br /><br />';
+                return GagalReeditSmc($status['error'], 'grouper');
+            }
 
-            return [
-                'success' => false,
-                'data' => null,
-                'error' => $error,
-            ];
+            if (!$status['idrg']) {
+                HapusHasilGroupingSmc($nomor_sep);
+
+                return GagalReeditSmc('Status IDRG di E-Klaim belum final, silakan ulangi grouping!', 'grouper');
+            }
         }
 
         @bukaquery2("delete from inacbg_grouping_stage2_smc where no_sep = '$nomor_sep'");
         @bukaquery2("delete from inacbg_grouping_stage12 where no_sep = '$nomor_sep'");
         @bukaquery2("delete from inacbg_klaim_final_smc where no_sep = '$nomor_sep'");
+        @bukaquery2("delete from inacbg_cetak_klaim where no_sep = '$nomor_sep'");
 
         return [
             'success' => true,
@@ -2129,6 +2303,9 @@
             if ($dx['metadata']['code'] != '200') {
                 $keterangan = $dx['metadata']['error_no'].' - '.$dx['metadata']['message'];
                 $locked = '0';
+            } else if (($dx['validcode'] ?? '1') == '0') {
+                $keterangan = 'Kode tidak berlaku pada INACBG';
+                $locked = '0';
             }
             try {
                 bukaquery2(sprintf("insert into inacbg_diagnosa_pasien_smc values ('%s', '%s', '%s', %s, '%s', %s)", $nomor_sep, $dx['code'], cleankar($dx['display']), $dx['no'], $keterangan, $locked));
@@ -2143,6 +2320,9 @@
             $locked = '1';
             if ($p['metadata']['code'] != '200') {
                 $keterangan = $p['metadata']['error_no'].' - '.$p['metadata']['message'];
+                $locked = '0';
+            } else if (($p['validcode'] ?? '1') == '0') {
+                $keterangan = 'Kode tidak berlaku pada INACBG';
                 $locked = '0';
             }
             try {
@@ -2436,7 +2616,7 @@
 
         $msg = Request(json_encode($request));
 
-        if ($msg['metadata']['code'] != '200') {
+        if ($msg['metadata']['code'] != '200' && (StatusKlaimSmc($nomor_sep)['klaim'] ?? false) === false) {
             $error = sprintf(
                 '[%s] method "claim_final": %s - %s',
                 $msg['metadata']['code'],

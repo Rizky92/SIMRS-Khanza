@@ -176,6 +176,11 @@
                                             echo <<<HTML
                                                 <meta http-equiv="refresh" content="1;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=true&action=grouper&grouper=idrg">
                                                 HTML;
+                                        } else {
+                                            $kembali = getOne("select if(exists(select * from inacbg_klaim_final_smc where no_sep = '$nosep'), 'final', 'inacbg_stage1')");
+                                            echo <<<HTML
+                                                <meta http-equiv="refresh" content="5;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=false&action=grouper&grouper={$kembali}">
+                                                HTML;
                                         }
                                     }
 
@@ -1772,6 +1777,11 @@
                                         echo <<<HTML
                                             <meta http-equiv="refresh" content="1;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=true&action=grouper&grouper=inacbg_stage1">
                                             HTML;
+                                    } else {
+                                        $kembali = $response === 'grouper' ? 'idrg' : 'final';
+                                        echo <<<HTML
+                                            <meta http-equiv="refresh" content="5;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=false&action=grouper&grouper={$kembali}">
+                                            HTML;
                                     }
                                 } else if ($action === 'import') {
                                     ['success' => $success, 'data' => $response, 'error' => $_error] = ImportIdrgToInacbgSmc($nosep);
@@ -2526,6 +2536,10 @@
                                         if ($response === 'grouper') {
                                             echo <<<HTML
                                                 <meta http-equiv="refresh" content="1;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=true&action=grouper&grouper=idrg">
+                                                HTML;
+                                        } else {
+                                            echo <<<HTML
+                                                <meta http-equiv="refresh" content="5;URL=?act=DetailKirimSmc&codernik={$codernik}&nosep={$nosep}&carabayar={$carabayar}&corona={$corona}&sukses=false&action=selesai">
                                                 HTML;
                                         }
                                     }
