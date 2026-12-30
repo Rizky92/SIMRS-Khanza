@@ -128,6 +128,8 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        popupMenuSmc = new widget.PopupMenu();
+        MnCetakCatatanImplementasiSmc = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -179,6 +181,22 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         TEvaluasi = new widget.TextArea();
         ChkInput = new widget.CekBox();
 
+        popupMenuSmc.setName("popupMenuSmc"); // NOI18N
+
+        MnCetakCatatanImplementasiSmc.setBackground(new java.awt.Color(255, 255, 254));
+        MnCetakCatatanImplementasiSmc.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCetakCatatanImplementasiSmc.setForeground(new java.awt.Color(50, 50, 50));
+        MnCetakCatatanImplementasiSmc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCetakCatatanImplementasiSmc.setText("Cetak Catatan Implementasi MPP");
+        MnCetakCatatanImplementasiSmc.setName("MnCetakCatatanImplementasiSmc"); // NOI18N
+        MnCetakCatatanImplementasiSmc.setPreferredSize(new java.awt.Dimension(250, 26));
+        MnCetakCatatanImplementasiSmc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCetakCatatanImplementasiSmcActionPerformed(evt);
+            }
+        });
+        popupMenuSmc.add(MnCetakCatatanImplementasiSmc);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
@@ -199,6 +217,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
 
         tbObat.setAutoCreateRowSorter(false);
         tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
+        tbObat.setComponentPopupMenu(popupMenuSmc);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -873,6 +892,45 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
+    private void MnCetakCatatanImplementasiSmcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakCatatanImplementasiSmcActionPerformed
+        if(tbObat.getSelectedRow()>-1){
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select logo from setting"));
+            Valid.reportSmc("rptCetakCatatanImplementasiMPPSMC.jasper","report","::[ Catatan Implementasi Manajer Pelayanan Pasien ]::",param,
+                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir, "+
+                "concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat, "+
+                "ifnull((select concat(kamar_inap.kd_kamar,' ',bangsal.nm_bangsal) from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar "+
+                "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat=reg_periksa.no_rawat "+
+                "order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1), "+
+                "if(exists(select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat2=reg_periksa.no_rawat),'Ranap Gabung','-')) as kamar, "+
+                "ifnull((select date_format(min(timestamp(kamar_inap.tgl_masuk,kamar_inap.jam_masuk)),'%d/%m/%Y %H:%i') from kamar_inap "+
+                "where kamar_inap.no_rawat=reg_periksa.no_rawat),'-') as tgl_masuk, "+
+                "mpp_evaluasi_catatan.tgl_implementasi,mpp_evaluasi_catatan.masalah,mpp_evaluasi_catatan.tinjut,mpp_evaluasi_catatan.evaluasi, "+
+                "mpp_evaluasi_catatan.nip,pegawai.nama,ifnull(sha1(sidikjari.sidikjari),'') as sidikjari "+
+                "from mpp_evaluasi_catatan "+
+                "inner join reg_periksa on mpp_evaluasi_catatan.no_rawat=reg_periksa.no_rawat "+
+                "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                "inner join pegawai on mpp_evaluasi_catatan.nip=pegawai.nik "+
+                "left join sidikjari on pegawai.id=sidikjari.id "+
+                "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+                "inner join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+                "inner join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+                "inner join propinsi on pasien.kd_prop=propinsi.kd_prop "+
+                "where mpp_evaluasi_catatan.no_rawat=? order by mpp_evaluasi_catatan.tgl_implementasi",
+                tabMode.getValueAt(tbObat.convertRowIndexToModel(tbObat.getSelectedRow()),0).toString());
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+        }
+    }//GEN-LAST:event_MnCetakCatatanImplementasiSmcActionPerformed
+
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
@@ -1060,6 +1118,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
     private widget.TextBox Jk;
     private widget.TextBox KdPetugas;
     private widget.Label LCount;
+    private widget.MenuItem MnCetakCatatanImplementasiSmc;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
@@ -1089,6 +1148,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
     private widget.Label label14;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
+    private widget.PopupMenu popupMenuSmc;
     private widget.ScrollPane scrollPane5;
     private widget.ScrollPane scrollPane6;
     private widget.ScrollPane scrollPane7;
@@ -1250,6 +1310,7 @@ public final class RMSkriningMPPFormB extends javax.swing.JDialog {
         BtnHapus.setEnabled(akses.getmpp_skrining());
         BtnEdit.setEnabled(akses.getmpp_skrining());
         BtnPrint.setEnabled(akses.getmpp_skrining());
+        MnCetakCatatanImplementasiSmc.setEnabled(akses.getmpp_skrining());
         if(akses.getjml2()>=1){
             KdPetugas.setEditable(false);
             BtnPetugas.setEnabled(false);
