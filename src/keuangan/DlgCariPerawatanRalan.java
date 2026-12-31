@@ -1439,8 +1439,9 @@ public final class DlgCariPerawatanRalan extends javax.swing.JDialog {
         Nip2.setText(kdpetugas2);
         NmPetugas2.setText(nmpetugas2);
         this.pilihtable=pilihtable;
-        this.kd_pj=Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norwt);
-        this.kd_poli=Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",norwt);
+        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_pj,reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",2,norwt);
+        this.kd_pj=dataregperiksa[0];
+        this.kd_poli=dataregperiksa[1];
         switch (pilihtable) {
             case "rawat_jl_dr":
                 FormInput.setPreferredSize(new Dimension(710, 44));

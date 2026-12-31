@@ -863,7 +863,7 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
             cf.setVisible(true);
 
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
         }
 
     }//GEN-LAST:event_ppGrafikTerbanyakBatangActionPerformed
@@ -1058,7 +1058,7 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
             cf.setVisible(true);
 
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
         }
     }//GEN-LAST:event_ppGrafikTerbanyakPieActionPerformed
 
@@ -1262,7 +1262,7 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
             cf.setVisible(true);
 
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
         }
     }//GEN-LAST:event_ppGrafikTerkecilBatangActionPerformed
 
@@ -1456,7 +1456,7 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
             cf.setVisible(true);
 
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
         }
     }//GEN-LAST:event_ppGrafikTerkecilPieActionPerformed
 

@@ -162,8 +162,8 @@
                                     <h7><center>Pasien/Keluarga<br/>".$rsquerypersetujuan["nama_pasien_keluarga"]."</center></h7>
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
-                                            <center><div id='my_camera'></div><center>
-                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi1'>
+                                            <center><div id='my_camera'></div></center>
+                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi1'><span id='MsgIsi1' style='color:#CC0000; font-size:10px;'></span>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya sebagai Pasien/Keluarga Pasien' onClick='take_snapshot()'>
                                             <a href='index.php?act=PersetujuanRencanaPemulangan&hal=Persetujuan' class='btn btn-danger waves-effect'>Kembali</a>
@@ -284,7 +284,6 @@
     function take_snapshot() {
         Webcam.snap( function(data_uri) {
             $(".image-tag").val(data_uri);
-            document.getElementById('results').innerHTML = '<img src="'+data_uri+'"/>';
         } );
     }
 </script>

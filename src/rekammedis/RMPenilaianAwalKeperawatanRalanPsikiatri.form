@@ -2393,7 +2393,7 @@
                         </Component>
                         <Component class="widget.Label" name="jLabel118">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="Efek Samping Obat Psikatri :"/>
+                            <Property name="text" type="java.lang.String" value="Efek Samping Obat Psikiatri :"/>
                             <Property name="name" type="java.lang.String" value="jLabel118" noResource="true"/>
                           </Properties>
                           <Constraints>
@@ -3900,7 +3900,7 @@
                                 <StringItem index="4" value="Fisik"/>
                                 <StringItem index="5" value="Budaya"/>
                                 <StringItem index="6" value="Emosi"/>
-                                <StringItem index="7" value="Bahasa "/>
+                                <StringItem index="7" value="Bahasa"/>
                                 <StringItem index="8" value="Lainnya"/>
                               </StringArray>
                             </Property>

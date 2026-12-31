@@ -8,13 +8,14 @@
          ini_set("session.cookie_secure","1");
      }
      session_start();
-     header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); 
-     header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT"); 
+     header("Expires: Mon, 26 Jul 1997 05:00:00 GMT");
+     header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT");
      header("Cache-Control: post-check=0, pre-check=0", false);
      header("Pragma: no-cache"); // HTTP/1.0
 ?>
 <html>
     <head>
+        <link rel="icon" href="../../favicon.ico" type="image/x-icon"/>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <link href="../css/default.css" rel="stylesheet" type="text/css" />
     </head>

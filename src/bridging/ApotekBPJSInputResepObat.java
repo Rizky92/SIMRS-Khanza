@@ -1687,13 +1687,14 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
         TglResep.setText(tanggal+" "+jam);
         NoResep.setText(resep);
         NoKartu.setText(no_kartu);
-        TglSEP.setText(tglsep+" "+Sequel.cariIsi("select reg_periksa.jam_reg from reg_periksa where no_rawat=?",norwt));
+        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.jam_reg,reg_periksa.kd_pj,reg_periksa.kd_poli from reg_periksa where no_rawat=?",3,norwt);
+        TglSEP.setText(tglsep+" "+dataregperiksa[0]);
         NoSEP.setText(no_sep);
         KdDPJP.setText(kddpjp);
         NmDPJP.setText(nmdpdjp);
         KdPoli.setText(kdpolitujuan);
         NmPoli.setText(nmpolitujuan);
-        KdPj.setText(Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",norwt));
+        KdPj.setText(dataregperiksa[1]);
         kenaikan=Sequel.cariIsiAngka("select (set_harga_obat_ralan.hargajual/100) from set_harga_obat_ralan where set_harga_obat_ralan.kd_pj=?",KdPj.getText());
 
         if(JADIKANPIUTANGAPOTEKBPJS.equals("yes")){
@@ -1701,7 +1702,7 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
                 kdgudang.setText(DEPOAKTIFOBAT);
                 nmgudang.setText(Sequel.CariBangsal(DEPOAKTIFOBAT));
             }else{
-                bangsal=Sequel.cariIsi("select set_depo_ralan.kd_bangsal from set_depo_ralan where set_depo_ralan.kd_poli=?",Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",norwt));
+                bangsal=Sequel.cariIsi("select set_depo_ralan.kd_bangsal from set_depo_ralan where set_depo_ralan.kd_poli=?",dataregperiksa[2]);
                 if(bangsal.equals("")){
                     if(lokasidepoutama.getDepoDefault().equals("")){
                         lokasidepoutama.SetLokasiDepoUtama();

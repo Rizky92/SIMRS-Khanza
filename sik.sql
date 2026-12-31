@@ -385,7 +385,7 @@ CREATE TABLE `antriapotek2` (
 
 LOCK TABLES `antriapotek2` WRITE;
 /*!40000 ALTER TABLE `antriapotek2` DISABLE KEYS */;
-INSERT INTO `antriapotek2` VALUES ('202612170004','1','2026/12/17/000001');
+INSERT INTO `antriapotek2` VALUES ('202612170004','0','2026/12/17/000001');
 /*!40000 ALTER TABLE `antriapotek2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -564,7 +564,7 @@ CREATE TABLE `antrilabpk` (
 
 LOCK TABLES `antrilabpk` WRITE;
 /*!40000 ALTER TABLE `antrilabpk` DISABLE KEYS */;
-INSERT INTO `antrilabpk` VALUES ('1');
+INSERT INTO `antrilabpk` VALUES ('0');
 /*!40000 ALTER TABLE `antrilabpk` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -586,7 +586,7 @@ CREATE TABLE `antrilabpk2` (
 
 LOCK TABLES `antrilabpk2` WRITE;
 /*!40000 ALTER TABLE `antrilabpk2` DISABLE KEYS */;
-INSERT INTO `antrilabpk2` VALUES ('1');
+INSERT INTO `antrilabpk2` VALUES ('0');
 /*!40000 ALTER TABLE `antrilabpk2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1163,7 +1163,7 @@ CREATE TABLE `antriradiologi` (
 
 LOCK TABLES `antriradiologi` WRITE;
 /*!40000 ALTER TABLE `antriradiologi` DISABLE KEYS */;
-INSERT INTO `antriradiologi` VALUES ('1');
+INSERT INTO `antriradiologi` VALUES ('0');
 /*!40000 ALTER TABLE `antriradiologi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1185,7 +1185,7 @@ CREATE TABLE `antriradiologi2` (
 
 LOCK TABLES `antriradiologi2` WRITE;
 /*!40000 ALTER TABLE `antriradiologi2` DISABLE KEYS */;
-INSERT INTO `antriradiologi2` VALUES ('1');
+INSERT INTO `antriradiologi2` VALUES ('0');
 /*!40000 ALTER TABLE `antriradiologi2` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -31521,15 +31521,15 @@ CREATE TABLE `penilaian_psikologi` (
   `nip` varchar(20) NOT NULL,
   `anamnesis` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
   `dikirim_dari` enum('Ruang Rawat','Poliklinik','Rehabilitasi','After Care','Dokter') NOT NULL,
-  `tujuan_pemeriksaan` enum('Klinik','Bimbingan','Forensik') NOT NULL,
+  `tujuan_pemeriksaan` enum('Klinik','Bimbingan','Forensik','') NOT NULL,
   `ket_anamnesis` text NOT NULL,
   `rupa` enum('Tampan','Buruk','Menarik','Memuakkan','Biasa') NOT NULL,
-  `bentuk_tubuh` enum('Sangat Tinggi','Sangat Pendek','Sangat Kurus','Sangat Gemuk','Tinggi','Sedang','Atletik','Pendek','Langsing','Gemuk') NOT NULL,
+  `bentuk_tubuh` enum('Sangat Tinggi','Sangat Pendek','Sangat Kurus','Sangat Gemuk','Tinggi','Sedang','Atletik','Pendek','Langsing','Gemuk','') NOT NULL,
   `tindakan` enum('Sopan','Tidak Sopan','Kurang Tahu Aturan','Canggung','Bebas','Tegas','Garang','Percaya Diri','Tertekan','Ragu-Ragu','Pasti','Kaku','Ceroboh','Dingin','Malu-Malu') NOT NULL,
   `pakaian` enum('Rapi','Serampangan','Terpelihara','Tidak Terpelihara','Teratur','Tidak Rapi','Sederhana','Biasa','Bersih','Kotor') NOT NULL,
   `ekspresi` enum('Sangat Mudah','Hati-Hati Dan Membatasi Diri','Sukar Mencari Kata-Kata','Mudah','Terbuka') NOT NULL,
   `berbicara` enum('Tenang','Acuh Tak Acuh','Gugup','Lancar','Ribut Dengan Banyak Gerak dan Isyarat') NOT NULL,
-  `penggunaan_kata` enum('Ramah','Dibuat-Buat','Dengan Tekanan Suara','Terpengaruh Bahasa Daerah','Disertai Dengan Istilah Bahasa Asing') NOT NULL,
+  `penggunaan_kata` enum('Ramah','Dibuat-Buat','Dengan Tekanan Suara','Terpengaruh Bahasa Daerah','Disertai Dengan Istilah Bahasa Asing','') NOT NULL,
   `ciri_menyolok` varchar(500) NOT NULL,
   `hasil_psikotes` text NOT NULL,
   `kepribadian` text NOT NULL,
@@ -31572,7 +31572,7 @@ CREATE TABLE `penilaian_psikologi_klinis` (
   `nip` varchar(20) NOT NULL,
   `anamnesis` enum('Autoanamnesis','Alloanamnesis') NOT NULL,
   `dikirim_dari` enum('Ruang Rawat','Poliklinik','Rehabilitasi','After Care','Dokter') NOT NULL,
-  `tujuan_pemeriksaan` enum('Klinik','Bimbingan','Forensik') NOT NULL,
+  `tujuan_pemeriksaan` enum('Klinik','Bimbingan','Forensik','') NOT NULL,
   `ket_anamnesis` varchar(200) DEFAULT NULL,
   `keluhan_utama` varchar(2000) DEFAULT NULL,
   `riwayat_penyakit` varchar(1000) DEFAULT NULL,
@@ -51846,4 +51846,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-31 15:51:31
+-- Dump completed on 2026-12-31 17:58:48

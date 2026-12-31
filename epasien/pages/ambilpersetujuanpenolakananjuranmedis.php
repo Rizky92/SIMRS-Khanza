@@ -83,9 +83,9 @@
                                     </table>
                                     <br/>
                                     <h7>
-                                        Menyatakan bahwa benar saya/pasien menolak <b>".$rsquerypersetujuan["nama_penolakan"]."</b>, dengan alasan <b>".$rsquerypersetujuan["alasan_penolakan"]."</b> serta sudah mendapatkan informasi mengenai resiko dari penolakan yang dilakukan yaitu <b>".$rsquerypersetujuan["informasi_risiko_penolakan"]."</b> dan tidak akan menuntut/menggugat pernyataaan ini dikemudian hari untuk alasan apapun.
+                                        Menyatakan bahwa benar saya/pasien menolak <b>".$rsquerypersetujuan["nama_penolakan"]."</b>, dengan alasan <b>".$rsquerypersetujuan["alasan_penolakan"]."</b> serta sudah mendapatkan informasi mengenai resiko dari penolakan yang dilakukan yaitu <b>".$rsquerypersetujuan["informasi_risiko_penolakan"]."</b> dan tidak akan menuntut/menggugat pernyataan ini dikemudian hari untuk alasan apapun.
                                         <br/><br/>
-                                        Demikian peryataan ini saya buat dengan sebenar-benarnya. Atas perhatiannya saya ucapkan terima kasih.
+                                        Demikian pernyataan ini saya buat dengan sebenar-benarnya. Atas perhatiannya saya ucapkan terima kasih.
                                     </h7>
                                     <br/>
                                     <br/>
@@ -93,7 +93,7 @@
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
                                             <center><div id='my_camera'></div></center>
-                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi2'>
+                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi1'><span id='MsgIsi1' style='color:#CC0000; font-size:10px;'></span>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya sebagai pembuat persetujuan' onClick='take_snapshot()'/>
                                             <a href='index.php?act=PersetujuanPenolakanAnjuranMedis&hal=Persetujuan' class='btn btn-danger waves-effect'>Kembali</a>
@@ -224,7 +224,6 @@
     function take_snapshot() {
         Webcam.snap( function(data_uri) {
             $(".image-tag").val(data_uri);
-            document.getElementById('results').innerHTML = '<img src="'+data_uri+'"/>';
         } );
     }
 </script>

@@ -1799,7 +1799,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
             if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Nota");
             }else{
-                kodedokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_dokter,reg_periksa.kd_pj,reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                kodedokter=dataregperiksa[0];
                 if(kodedokter.equals("")){
                     JOptionPane.showMessageDialog(null,"Dokter Peresep tidak ditemukan, pastikan pasien berasal dari poli/unit..!!!");
                 }else{
@@ -1811,10 +1812,10 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
+                    param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",dataregperiksa[1]));
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
-                    nomorrm=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                    nomorrm=dataregperiksa[2];
                     param.put("norm",nomorrm);
                     param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                     param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",nomorrm));
@@ -1839,7 +1840,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
             if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Nota");
             }else{
-                kodedokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                String[] dataregperiksa2=Sequel.cariIsiArray("select reg_periksa.kd_dokter,reg_periksa.kd_pj,reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                kodedokter=dataregperiksa2[0];
                 if(kodedokter.equals("")){
                     JOptionPane.showMessageDialog(null,"Dokter Peresep tidak ditemukan, pastikan pasien berasal dari poli/unit..!!!");
                 }else{
@@ -1886,10 +1888,10 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("kontakrs",akses.getkontakrs());
-                    param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
+                    param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",dataregperiksa2[1]));
                     param.put("propinsirs",akses.getpropinsirs());
                     param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
-                    mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                    mem=dataregperiksa2[2];
                     param.put("norm",mem);
                     param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                     param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));
@@ -1944,7 +1946,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
             if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
                 Valid.textKosong(TCari,"No.Nota");
             }else{
-                kodedokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                String[] dataregperiksa3=Sequel.cariIsiArray("select reg_periksa.kd_dokter,reg_periksa.kd_pj,reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                kodedokter=dataregperiksa3[0];
                 if(kodedokter.equals("")){
                     JOptionPane.showMessageDialog(null,"Dokter Peresep tidak ditemukan, pastikan pasien berasal dari poli/unit..!!!");
                 }else{
@@ -1992,9 +1995,9 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("kontakrs",akses.getkontakrs());
-                        param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
+                        param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",dataregperiksa3[1]));
                         param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
-                        mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                        mem=dataregperiksa3[2];
                         param.put("norm",mem);
                         param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                         param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));
@@ -2114,7 +2117,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                 if(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim().equals("")){
                     Valid.textKosong(TCari,"No.Nota");
                 }else{
-                    kodedokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                    String[] dataregperiksa4=Sequel.cariIsiArray("select reg_periksa.kd_dokter,reg_periksa.kd_pj,reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",3,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                    kodedokter=dataregperiksa4[0];
                     if(kodedokter.equals("")){
                         JOptionPane.showMessageDialog(null,"Dokter Peresep tidak ditemukan, pastikan pasien berasal dari poli/unit..!!!");
                     }else{
@@ -2162,9 +2166,9 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim())));
+                            param.put("penanggung",Sequel.cariIsi("select penjab.png_jawab from penjab where penjab.kd_pj=?",dataregperiksa4[1]));
                             param.put("norawat",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
-                            mem=Sequel.cariIsi("select reg_periksa.no_rkm_medis from reg_periksa where reg_periksa.no_rawat=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
+                            mem=dataregperiksa4[2];
                             param.put("norm",mem);
                             param.put("tanggal",tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString().trim());
                             param.put("pasien",Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",mem));

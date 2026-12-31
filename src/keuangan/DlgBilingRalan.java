@@ -3436,7 +3436,9 @@ public class DlgBilingRalan extends javax.swing.JDialog {
             }else{
                 DlgCariObat dlgobt=new DlgCariObat(null,false);
                 dlgobt.emptTeksobat();
-                dlgobt.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Sequel.cariIsi("select reg_periksa.tgl_registrasi from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()),Sequel.cariIsi("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
+                String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.tgl_registrasi,reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat=?",2,TNoRw.getText());
+                dlgobt.setNoRm(TNoRw.getText(),TNoRM.getText(),TPasien.getText(),dataregperiksa[0],
+                        dataregperiksa[1]);
                 dlgobt.isCek();
                 dlgobt.tampilobat();
                 dlgobt.setSize(internalFrame1.getWidth(),internalFrame1.getHeight());
@@ -5514,8 +5516,9 @@ public class DlgBilingRalan extends javax.swing.JDialog {
             file=new File("./cache/akunbankjabar.iyem");
             file.createNewFile();
             fileWriter = new FileWriter(file);
-            Host_to_Host_Bank_Jabar=Sequel.cariIsi("select set_akun_bankjabar.kd_rek from set_akun_bankjabar");
-            KodeBankJabar=Sequel.cariIsi("select set_akun_bankjabar.kode_bank from set_akun_bankjabar");
+            String[] datasetakunbankjabar=Sequel.cariIsiArray("select set_akun_bankjabar.kd_rek,set_akun_bankjabar.kode_bank from set_akun_bankjabar",2);
+            Host_to_Host_Bank_Jabar=datasetakunbankjabar[0];
+            KodeBankJabar=datasetakunbankjabar[1];
             fileWriter.write("{\"akunbankjabar\":\""+Host_to_Host_Bank_Jabar+"\",\"kodebankjabar\":\""+KodeBankJabar+"\"}");
             fileWriter.flush();
             fileWriter.close();

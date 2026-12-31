@@ -276,6 +276,12 @@ import surat.SuratKontrol;
  */
 public final class DlgRawatJalan extends javax.swing.JDialog {
     private Timer timerJam;
+    private final String[] tabelsatusehat={
+        "satu_sehat_observationttvsuhu","satu_sehat_observationttvtensi","satu_sehat_observationttvnadi","satu_sehat_observationttvrespirasi",
+        "satu_sehat_observationttvspo2","satu_sehat_observationttvgcs","satu_sehat_observationttvkesadaran","satu_sehat_observationttvtb",
+        "satu_sehat_observationttvbb","satu_sehat_observationttvlp","satu_sehat_clinicalimpression","satu_sehat_careplan",
+        "satu_sehat_allergy_intolerance"
+    };
     private final DefaultTableModel tabModeDr,tabModePr,tabModeDrPr,
             tabModePemeriksaan,tabModeObstetri,tabModeGinekologi,
             TabModeTindakan,TabModeTindakan2,TabModeTindakan3,TabModeCatatan;
@@ -3086,7 +3092,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass13.add(jLabel51);
         jLabel51.setBounds(771, 40, 90, 23);
 
-        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Depan", "Axial", "Belakang" }));
+        cmbArah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "depan", "axial", "belakang" }));
         cmbArah.setName("cmbArah"); // NOI18N
         cmbArah.setPreferredSize(new java.awt.Dimension(55, 28));
         cmbArah.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -5265,8 +5271,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     private void TNoRwKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoRwKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             isRawat();
-            kd_pj=Sequel.cariIsi("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText());
-            kode_poli=Sequel.cariIsi("select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText());
+            String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.kd_pj,reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rawat=?",2,TNoRw.getText());
+            kd_pj=dataregperiksa[0];
+            kode_poli=dataregperiksa[1];
         }else{
             if(TabRawat.getSelectedIndex()==0){
                 Valid.pindah(evt,DTPTgl,KdDok);
@@ -8872,6 +8879,16 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                     TindakLanjut.getText(), TPenilaian.getText(), TInstruksi.getText(), TEvaluasi.getText(), KdPeg.getText(),
                                     String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)), String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)),
                                     String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)))) {
+                                    if(!(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)).equals(
+                                            TNoRw.getText()+" "+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+" "+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem())){
+                                        for(String tabel : tabelsatusehat){
+                                            Sequel.mengedittf2(tabel,"no_rawat=? and tgl_perawatan=? and jam_rawat=? and status='Ralan'","no_rawat=?,tgl_perawatan=?,jam_rawat=?",6,new String[]{
+                                                TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),
+                                                tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1).toString(),tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4).toString(),
+                                                tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString()
+                                            });
+                                        }
+                                    }
                                         tbPemeriksaan.setValueAt(TNoRw.getText(),tbPemeriksaan.getSelectedRow(), 1);
                                         tbPemeriksaan.setValueAt(TNoRM.getText(),tbPemeriksaan.getSelectedRow(), 2);
                                         tbPemeriksaan.setValueAt(TPasien.getText(),tbPemeriksaan.getSelectedRow(), 3);
@@ -8939,6 +8956,16 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                                                 TindakLanjut.getText(), TPenilaian.getText(), TInstruksi.getText(), TEvaluasi.getText(),
                                                 String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)), String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)),
                                                 String.valueOf(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)))) {
+                                                if(!(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4)+" "+tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5)).equals(
+                                                        TNoRw.getText()+" "+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+" "+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem())){
+                                                    for(String tabel : tabelsatusehat){
+                                                        Sequel.mengedittf2(tabel,"no_rawat=? and tgl_perawatan=? and jam_rawat=? and status='Ralan'","no_rawat=?,tgl_perawatan=?,jam_rawat=?",6,new String[]{
+                                                            TNoRw.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),
+                                                            tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1).toString(),tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),4).toString(),
+                                                            tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),5).toString()
+                                                        });
+                                                    }
+                                                }
                                                     tbPemeriksaan.setValueAt(TNoRw.getText(),tbPemeriksaan.getSelectedRow(), 1);
                                                     tbPemeriksaan.setValueAt(TNoRM.getText(),tbPemeriksaan.getSelectedRow(), 2);
                                                     tbPemeriksaan.setValueAt(TPasien.getText(),tbPemeriksaan.getSelectedRow(), 3);

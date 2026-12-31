@@ -981,7 +981,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }else if(TabRawat.getSelectedIndex()==1){
             if((tbDokter2.getRowCount()>9)&&(Integer.parseInt(tbDokter2.getValueAt(0,7).toString())>=Integer.parseInt(tbDokter2.getValueAt(1,7).toString()))
@@ -1183,7 +1183,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }
     }//GEN-LAST:event_ppGrafikTerbanyakBatangActionPerformed
@@ -1379,7 +1379,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }else if(TabRawat.getSelectedIndex()==1){
             if((tbDokter2.getRowCount()>9)&&(Integer.parseInt(tbDokter2.getValueAt(0,7).toString())>=Integer.parseInt(tbDokter2.getValueAt(1,7).toString()))
@@ -1571,7 +1571,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }
 
@@ -1778,7 +1778,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }else if(TabRawat.getSelectedIndex()==1){
             if((tbDokter2.getRowCount()>9)&&(Integer.parseInt(tbDokter2.getValueAt(0,7).toString())<=Integer.parseInt(tbDokter2.getValueAt(1,7).toString()))
@@ -1980,7 +1980,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }
     }//GEN-LAST:event_ppGrafikTerkecilBatangActionPerformed
@@ -2176,7 +2176,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }else if(TabRawat.getSelectedIndex()==1){
             if((tbDokter2.getRowCount()>9)&&(Integer.parseInt(tbDokter2.getValueAt(0,7).toString())<=Integer.parseInt(tbDokter2.getValueAt(1,7).toString()))
@@ -2368,7 +2368,7 @@ public class DlgFrekuensiPenyakitRanap extends javax.swing.JDialog {
                 cf.setVisible(true);
 
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descanding/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
+                JOptionPane.showMessageDialog(null,"Maaf, Silahkan urutkan secara Descending/Besar Ke Kecil dengan menklik pada kolom jumlah..!!!!");
             }
         }
     }//GEN-LAST:event_ppGrafikTerkecilPieActionPerformed

@@ -2010,7 +2010,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN SRQ<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN SRQ<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -2144,7 +2144,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN SRQ<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN SRQ<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -2278,7 +2278,7 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING INSTRUMEN SRQ<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING INSTRUMEN SRQ<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").

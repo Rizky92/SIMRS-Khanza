@@ -4,6 +4,7 @@
 ?>
 <html>
     <head>
+        <link rel="icon" href="../favicon.ico" type="image/x-icon"/>
         <link href="style.css" rel="stylesheet" type="text/css" media="screen" />
     </head>
     <body>
@@ -96,7 +97,7 @@
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$z</font></td>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;$item[2]</font></td>
                                            <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item[3])."</font></td>
-                                       </tr>";  
+                                       </tr>";
                                  $_sql2 = "select * from temporary_lab where temp4='Detail Pemeriksaan' and temp1='$item[1]' order by no asc";
                                  $hasil2=bukaquery($_sql2);
                                  while($item2=mysqli_fetch_array($hasil2)){
@@ -107,8 +108,8 @@
                                                <td><font color='000000' size='1'  face='Tahoma'>&nbsp;".formatDuit($item2[3])."</font></td>
                                            </tr>";
                                  }
-                                 $z++;                                   
-                            } 
+                                 $z++;
+                            }
                             echo "<tr>
                                       <td><font color='000000' size='1'  face='Tahoma'>&nbsp;</font></td>
                                       <td><font color='000000' size='1'  face='Tahoma'>&nbsp;<b>Total Biaya Pemeriksaan Lab</b></font></td>

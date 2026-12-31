@@ -985,7 +985,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
         Polip.setBounds(382, 90, 80, 23);
 
         jLabel224.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel224.setText("Riwayat Reseksi Kuratif Kanker Kolerektal");
+        jLabel224.setText("Riwayat Reseksi Kuratif Kanker Kolorektal");
         jLabel224.setName("jLabel224"); // NOI18N
         FormInput.add(jLabel224);
         jLabel224.setBounds(44, 120, 230, 23);
@@ -1312,7 +1312,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING KANKER KOLOREKTAL<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING KANKER KOLOREKTAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -1382,7 +1382,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING KANKER KOLOREKTAL<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING KANKER KOLOREKTAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").
@@ -1452,7 +1452,7 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
                                     append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
                                     append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
                                     append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA SEKRINING KANKER KOLOREKTAL<br><br></font>").
+                                    append("<font size='2' face='Tahoma'>DATA SKRINING KANKER KOLOREKTAL<br><br></font>").
                                 append("</td>").
                             append("</tr>").
                             append("<tr class='isi'>").

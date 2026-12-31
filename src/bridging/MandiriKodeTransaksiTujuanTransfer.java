@@ -416,7 +416,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
         FormInput.add(btnMetode);
         btnMetode.setBounds(590, 10, 28, 23);
 
-        jLabel19.setText("Bank Tujuan Tansfer :");
+        jLabel19.setText("Bank Tujuan Transfer :");
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
         jLabel19.setBounds(0, 40, 125, 23);
@@ -517,7 +517,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(KodeMetode.getText().trim().equals("")||MetodePembayaran.getText().trim().equals("")){
-            Valid.textKosong(KodeMetode,"Metode Pembyaran");
+            Valid.textKosong(KodeMetode,"Metode Pembayaran");
         }else if(KodeBank.getText().trim().equals("")||BankTujuan.getText().trim().equals("")){
             Valid.textKosong(KodeBank,"Bank Tujuan Transaksi");
         }else{
@@ -575,7 +575,7 @@ public final class MandiriKodeTransaksiTujuanTransfer extends javax.swing.JDialo
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(KodeMetode.getText().trim().equals("")||MetodePembayaran.getText().trim().equals("")){
-            Valid.textKosong(KodeMetode,"Metode Pembyaran");
+            Valid.textKosong(KodeMetode,"Metode Pembayaran");
         }else if(KodeBank.getText().trim().equals("")||BankTujuan.getText().trim().equals("")){
             Valid.textKosong(KodeBank,"Bank Tujuan Transaksi");
         }else{

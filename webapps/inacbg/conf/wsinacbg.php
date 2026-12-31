@@ -981,7 +981,7 @@
                         }
                    }';
         $msg= Request($request);
-        echo "\n<br>Respon Hapus Diangnosa : ".$msg['metadata']['message'];
+        echo "\n<br>Respon Hapus Diagnosa : ".$msg['metadata']['message'];
     }
 
     function GroupingDRG($nomor_sep){

@@ -1169,7 +1169,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){
-            Valid.textKosong(TAnastesi,"Dokter Anetesi");
+            Valid.textKosong(TAnastesi,"Dokter Anestesi");
         }else if(TAsisAnastesi.getText().trim().equals("")){
             Valid.textKosong(TAsisAnastesi,"Asisten Anestesi 1");
         }else if(TAsisAnastesi1.getText().trim().equals("")){
@@ -1283,7 +1283,7 @@ public final class DlgJnsPerawatanOperasi extends javax.swing.JDialog {
         }else if(TAlat.getText().trim().equals("")){
             Valid.textKosong(TAlat,"Alat OK");
         }else if(TAnastesi.getText().trim().equals("")){
-            Valid.textKosong(TAnastesi,"Dokter Anetesi");
+            Valid.textKosong(TAnastesi,"Dokter Anestesi");
         }else if(TAsisAnastesi.getText().trim().equals("")){
             Valid.textKosong(TAsisAnastesi,"Asisten Anestesi 1");
         }else if(TAsisAnastesi1.getText().trim().equals("")){

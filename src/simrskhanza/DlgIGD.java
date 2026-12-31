@@ -8315,9 +8315,10 @@ public final class DlgIGD extends javax.swing.JDialog {
                 variabel="Dirujuk";
             }
             param.put("carapulang",variabel);
-            variabel=Sequel.cariIsi("select bridging_sep.tujuankunjungan from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+            String[] databridgingsep=Sequel.cariIsiArray("select bridging_sep.tujuankunjungan,bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",2,TNoRw.getText());
+            variabel=databridgingsep[0];
             param.put("tujuankunjungan","- "+(variabel.equals("0")?"Konsultasi dokter(pertama)":"Kunjungan Kontrol(ulangan)"));
-            variabel=Sequel.cariIsi("select bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+            variabel=databridgingsep[1];
             param.put("flagprosedur",variabel.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan"));
             variabel=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdDokter.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+TDokter.getText()+"\nID "+(variabel.equals("")?KdDokter.getText():variabel)+"\n"+DTPReg.getSelectedItem());
@@ -8411,9 +8412,10 @@ public final class DlgIGD extends javax.swing.JDialog {
                     variabel="Dirujuk";
                 }
                 param.put("carapulang",variabel);
-                variabel=Sequel.cariIsi("select bridging_sep.tujuankunjungan from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                String[] databridgingsep2=Sequel.cariIsiArray("select bridging_sep.tujuankunjungan,bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",2,TNoRw.getText());
+                variabel=databridgingsep2[0];
                 param.put("tujuankunjungan","- "+(variabel.equals("0")?"Konsultasi dokter(pertama)":"Kunjungan Kontrol(ulangan)"));
-                variabel=Sequel.cariIsi("select bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                variabel=databridgingsep2[1];
                 param.put("flagprosedur",variabel.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan"));
                 param.put("finger","#1A");
                 param.put("fingerpasien",Sequel.cariIsi("select sha1(sidikjaripasien.sidikjari) from sidikjaripasien where sidikjaripasien.no_rkm_medis=?",TNoRM.getText()));
@@ -8584,9 +8586,10 @@ public final class DlgIGD extends javax.swing.JDialog {
                         variabel="Dirujuk";
                     }
                     param.put("carapulang",variabel);
-                    variabel=Sequel.cariIsi("select bridging_sep.tujuankunjungan from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                    String[] databridgingsep3=Sequel.cariIsiArray("select bridging_sep.tujuankunjungan,bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",2,TNoRw.getText());
+                    variabel=databridgingsep3[0];
                     param.put("tujuankunjungan","- "+(variabel.equals("0")?"Konsultasi dokter(pertama)":"Kunjungan Kontrol(ulangan)"));
-                    variabel=Sequel.cariIsi("select bridging_sep.flagprosedur from bridging_sep where bridging_sep.no_rawat=?",TNoRw.getText());
+                    variabel=databridgingsep3[1];
                     param.put("flagprosedur",variabel.replaceAll("0","- Prosedur Tidak Berkelanjutan").replaceAll("1","- Prosedur dan Terapi Berkelanjutan"));
                     param.put("finger","#");
                     param.put("fingerpasien",Sequel.cariIsi("select sha1(sidikjaripasien.sidikjari) from sidikjaripasien where sidikjaripasien.no_rkm_medis=?",TNoRM.getText()));
@@ -16155,7 +16158,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         MnSkriningInstrumen.setBackground(new java.awt.Color(255, 255, 254));
         MnSkriningInstrumen.setForeground(new java.awt.Color(50, 50, 50));
         MnSkriningInstrumen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
-        MnSkriningInstrumen.setText("Skrining Istrumen");
+        MnSkriningInstrumen.setText("Skrining Instrumen");
         MnSkriningInstrumen.setFont(new java.awt.Font("Tahoma", 0, 11));
         MnSkriningInstrumen.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         MnSkriningInstrumen.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

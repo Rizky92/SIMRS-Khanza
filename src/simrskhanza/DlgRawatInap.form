@@ -2562,9 +2562,9 @@
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                               <StringArray count="3">
-                                <StringItem index="0" value="Depan"/>
-                                <StringItem index="1" value="Axial"/>
-                                <StringItem index="2" value="Belakang"/>
+                                <StringItem index="0" value="depan"/>
+                                <StringItem index="1" value="axial"/>
+                                <StringItem index="2" value="belakang"/>
                               </StringArray>
                             </Property>
                             <Property name="name" type="java.lang.String" value="cmbArah" noResource="true"/>

@@ -10001,12 +10001,13 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                     }else{
                         TKdPny.setText("-");
                         DlgCariObat dlgobt=new DlgCariObat(null,false);
+                        String[] dataregperiksa=Sequel.cariIsiArray("select reg_periksa.tgl_registrasi,reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat='"+tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString()+"'",2);
                         dlgobt.setNoRm(
                             tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString(),
                             tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),2).toString(),
                             tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),3).toString(),
-                            Sequel.cariIsi("select reg_periksa.tgl_registrasi from reg_periksa where reg_periksa.no_rawat='"+tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString()+"'"),
-                            Sequel.cariIsi("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat='"+tbKasirRalan2.getValueAt(tbKasirRalan2.getSelectedRow(),10).toString()+"'")
+                            dataregperiksa[0],
+                            dataregperiksa[1]
                         );
                         dlgobt.isCek();
                         dlgobt.setDokter(
@@ -11269,9 +11270,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
                 param.put("norawat",TNoRw.getText());
-                param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                String[] datapemeriksaanralan=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                param.put("bb",datapemeriksaanralan[0]);
+                param.put("td",datapemeriksaanralan[1]);
+                param.put("tb",datapemeriksaanralan[2]);
                 param.put("logo",cachelogo.getLogo());
                 finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString());
                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),1).toString()+"\nID "+(finger.equals("")?tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),0).toString():finger)+"\n"+Valid.SetTgl3(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),12).toString()));
@@ -11313,9 +11315,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                     param.put("kontakrs",akses.getkontakrs());
                     param.put("emailrs",akses.getemailrs());
                     param.put("norawat",TNoRw.getText());
-                    param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                    param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                    param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                    String[] datapemeriksaanralan2=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                    param.put("bb",datapemeriksaanralan2[0]);
+                    param.put("td",datapemeriksaanralan2[1]);
+                    param.put("tb",datapemeriksaanralan2[2]);
                     param.put("logo",cachelogo.getLogo());
                     param.put("finger","#1A");
                     if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){
@@ -11513,9 +11516,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("norawat",TNoRw.getText());
-                            param.put("bb",Sequel.cariIsi("select berat from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                            param.put("td",Sequel.cariIsi("select tensi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
-                            param.put("tb",Sequel.cariIsi("select tinggi from pemeriksaan_ralan where no_rawat=?",TNoRw.getText()));
+                            String[] datapemeriksaanralan3=Sequel.cariIsiArray("select berat,tensi,tinggi from pemeriksaan_ralan where no_rawat=?",3,TNoRw.getText());
+                            param.put("bb",datapemeriksaanralan3[0]);
+                            param.put("td",datapemeriksaanralan3[1]);
+                            param.put("tb",datapemeriksaanralan3[2]);
                             param.put("logo",cachelogo.getLogo());
                             param.put("finger","#");
                             if(Valid.MyReportPDF2("rptSuratSehat2TTE.jasper","report","::[ Surat Keterangan Sehat ]::",param)){
@@ -20761,7 +20765,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnSkriningInstrumen.setBackground(new java.awt.Color(255, 255, 254));
         MnSkriningInstrumen.setForeground(new java.awt.Color(50, 50, 50));
         MnSkriningInstrumen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
-        MnSkriningInstrumen.setText("Skrining Istrumen");
+        MnSkriningInstrumen.setText("Skrining Instrumen");
         MnSkriningInstrumen.setFont(new java.awt.Font("Tahoma", 0, 11));
         MnSkriningInstrumen.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         MnSkriningInstrumen.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

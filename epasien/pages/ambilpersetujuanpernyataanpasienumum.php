@@ -88,7 +88,7 @@
                                     <h7>
                                         Menyatakan bahwa benar pasien tidak memiliki jaminan <b>ASURANSI/BPJS/TC/PT</b>, oleh karena itu saya bersedia bertanggung jawab dengan kewajiban administrasi rumah sakit sebagai <b>PASIEN UMUM (CASH)</b> dari awal sampai selesai perawatan.
                                         <br/><br/>
-                                        Saya sudah diedukasi oleh pihak ADMINISTRASI dan sudah mengerti, memahami, serta menyetujui bahwa pasien dirawat dengan pembayaran <b>UMUM/CASH</b> atas permintaan sendiri dan tanpa paksaan dari pihak manapun dan tidak akan menuntut/menggugat pernyataaan ini dikemudian hari untuk alasan apapun.
+                                        Saya sudah diedukasi oleh pihak ADMINISTRASI dan sudah mengerti, memahami, serta menyetujui bahwa pasien dirawat dengan pembayaran <b>UMUM/CASH</b> atas permintaan sendiri dan tanpa paksaan dari pihak manapun dan tidak akan menuntut/menggugat pernyataan ini dikemudian hari untuk alasan apapun.
                                         <br/><br/>
                                         Demikian surat ini saya buat dengan sebenar-benarnya agar dapat dipergunakan untuk tujuan diatas. Atas perhatiannya saya ucapkan terima kasih.
                                     </h7>
@@ -98,7 +98,7 @@
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
                                             <center><div id='my_camera'></div></center>
-                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi2'>
+                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi1'><span id='MsgIsi1' style='color:#CC0000; font-size:10px;'></span>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya sebagai pembuat pernyataan' onClick='take_snapshot()'/>
                                             <a href='index.php?act=PersetujuanPernyataanPasienUmum&hal=Persetujuan' class='btn btn-danger waves-effect'>Kembali</a>
@@ -229,7 +229,6 @@
     function take_snapshot() {
         Webcam.snap( function(data_uri) {
             $(".image-tag").val(data_uri);
-            document.getElementById('results').innerHTML = '<img src="'+data_uri+'"/>';
         } );
     }
 </script>

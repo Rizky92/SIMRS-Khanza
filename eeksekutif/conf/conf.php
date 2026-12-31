@@ -197,12 +197,6 @@
         return $result;
     }
 
-    function bukainput2($sql){
-        $konektor=bukakoneksi();
-        $result=mysqli_query($konektor,$sql);
-        return $result;
-    }
-
     function hapusinput($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
@@ -240,7 +234,7 @@
     }
 
     function Tambah4($tabelname,$attrib) {
-        $command = bukainput2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
+        $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
         return $command;
     }
 
@@ -251,11 +245,6 @@
 
     function InsertData2($tabelname,$attrib) {
         $command = bukaquery2("INSERT INTO ".$tabelname." VALUES (".$attrib.")");
-        return $command;
-    }
-
-    function EditData($tabelname,$attrib) {
-        $command = bukaquery("UPDATE ".$tabelname." SET ".$attrib." ");
         return $command;
     }
 

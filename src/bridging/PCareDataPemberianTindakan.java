@@ -905,7 +905,7 @@ public class PCareDataPemberianTindakan extends javax.swing.JDialog {
                         }
                     }
                     if(sukses==true){
-                        sukses=jur.simpanJurnal(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(),"U","PEMBATALAN PEMBERIAN TINDAKAN RAWAT INAP PASIEN, OLEH "+akses.getkode());
+                        sukses=jur.simpanJurnal(tbDokter.getValueAt(tbDokter.getSelectedRow(),3).toString(),"U","PEMBATALAN PEMBERIAN TINDAKAN RAWAT JALAN PASIEN, OLEH "+akses.getkode());
                     }
 
                     if(sukses==true){
