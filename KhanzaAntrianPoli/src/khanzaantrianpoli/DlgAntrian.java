@@ -552,9 +552,6 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModalExclusionType(java.awt.Dialog.ModalExclusionType.APPLICATION_EXCLUDE);
         addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowActivated(java.awt.event.WindowEvent evt) {
-                formWindowActivated(evt);
-            }
             public void windowClosed(java.awt.event.WindowEvent evt) {
                 formWindowClosed(evt);
             }
@@ -1061,7 +1058,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
                 labelpas3.setText(tabMode3.getValueAt(0,2).toString());
                 norawat3.setText(tabMode3.getValueAt(0,3).toString());
                 labeldokter3.setText(tabMode3.getValueAt(0,4).toString());
-                Sequel.queryu("update reg_periksa set stts='Sudah' where no_rawat='"+tabMode3.getValueAt(1,3).toString()+"'");
+                Sequel.queryu("update reg_periksa set stts='Sudah' where no_rawat='"+tabMode3.getValueAt(0,3).toString()+"'");
                 tampil3();
         }
     }//GEN-LAST:event_ppAntri3ActionPerformed
@@ -1184,7 +1181,13 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
     ppUndo3ActionPerformed(evt);
     }//GEN-LAST:event_BtnBatal3ActionPerformed
 
-    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+    private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
+        poli.removeWindowListener(null);        
+        dokter.removeWindowListener(null);
+        System.exit(0);
+    }//GEN-LAST:event_formWindowClosed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         poli.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -1250,16 +1253,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-
-    }//GEN-LAST:event_formWindowActivated
-
-    private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
-        poli.removeWindowListener(null);
-        dokter.removeWindowListener(null);
-        System.exit(0);
-    }//GEN-LAST:event_formWindowClosed
-
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        
         tampil1();
         tampil2();
         tampil3();
