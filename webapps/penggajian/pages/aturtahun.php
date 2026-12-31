@@ -89,7 +89,7 @@
                 $hasil  = bukaquery($_sql);
                 $jumlah = mysqli_num_rows($hasil);
                 $masuk  = 0;
-                if(mysqli_num_rows($hasil)!=0) {
+                if($jumlah!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='15%'><div align='center'>Proses</div></td>
@@ -146,14 +146,8 @@
                 $_sql2      = "SELECT * FROM set_tahun";
                 $hasil2     = bukaquery($_sql2);
                 $baris2     = mysqli_fetch_row($hasil2);
-                $tahun2     = $baris2[0];
-                $bln_leng   = strlen($baris2[1]);
-                $bulan2     = "0";
-                if ($bln_leng==1){
-                    $bulan2="0".$baris2[1];
-                }else{
-                    $bulan2=$baris2[1];
-                }
+                $tahun2     = isset($baris2[0])?$baris2[0]:NULL;
+                $bulan2     = isset($baris2[1])?sprintf("%02d",$baris2[1]):NULL;
 
                 if (isset($BtnSimpan2)) {
                     $tanggal2    = validTeks(trim(isset($_POST['tanggal2'])?$_POST['tanggal2']:""));
@@ -185,7 +179,7 @@
                 $hasil3  = bukaquery($_sql3);
                 $jumlah3 = mysqli_num_rows($hasil3);
 
-                if(mysqli_num_rows($hasil3)!=0) {
+                if($jumlah3!=0) {
                     echo "<table width='100%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                             <tr class='head'>
                                 <td width='70px'><div align='center'>Proses</div></td>

@@ -794,20 +794,29 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
 
                         int row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penagihan Piutang Pasien");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\"").
+                                        append("},");
                         }
-                        Sequel.menyimpan("temporary","'"+i+"','','','TOTAL PEMBAYARAN :','','','','"+Valid.SetAngka(totaltagihan)+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Penagihan Piutang Pasien");
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"\",").
+                                        append("\"temp2\":\"\",").
+                                        append("\"temp3\":\"TOTAL PEMBAYARAN :\",").
+                                        append("\"temp4\":\"\",").
+                                        append("\"temp5\":\"\",").
+                                        append("\"temp6\":\"\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(totaltagihan))).append("\"").
+                                    append("},");
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -816,7 +825,8 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptBayarJmDokter.jasper","report","::[ Data Rekap Pembayaran Jasa Medis Dokter ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptBayarJmDokter.jasper","report","::[ Data Rekap Pembayaran Jasa Medis Dokter ]::",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }
@@ -1056,7 +1066,7 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
               Valid.textKosong(BtnAll,"Nomor J.M.");
             }else{
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                StringBuilder iyemcetak = new StringBuilder();
                 i=1;
                 try {
                     //rawat jalan dr
@@ -1071,16 +1081,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakandr"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakandr")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1105,16 +1115,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakandr"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakandr")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1139,16 +1149,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakandr"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakandr")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1173,16 +1183,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakandr"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_perawatan")+" "+rs2.getString("jam_rawat"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakandr")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1207,16 +1217,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biayaoperator1"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biayaoperator1")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1241,16 +1251,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biayaoperator2"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biayaoperator2")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1275,16 +1285,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biayaoperator3"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biayaoperator3")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1309,16 +1319,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biayadokter_anak"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biayadokter_anak")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1343,16 +1353,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biaya_dokter_umum"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biaya_dokter_umum")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1377,16 +1387,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biaya_dokter_pjanak"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biaya_dokter_pjanak")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1411,16 +1421,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_operasi").substring(0,19)+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kode_paket")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("biayadokter_anestesi"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_operasi").substring(0,19))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kode_paket"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("biayadokter_anestesi")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1445,16 +1455,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakan_dokter"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakan_dokter")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1480,16 +1490,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("Pemeriksaan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("bagian_dokter"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("Pemeriksaan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("bagian_dokter")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1514,16 +1524,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_perujuk"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_perujuk")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1549,16 +1559,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("Pemeriksaan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("bagian_perujuk"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("Pemeriksaan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("bagian_perujuk")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1583,16 +1593,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_tindakan_dokter"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_tindakan_dokter")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1617,16 +1627,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                rs2.getString("tgl_periksa")+" "+rs2.getString("jam")+"','"+
-                                rs2.getString("no_rawat")+"','"+
-                                rs2.getString("no_rkm_medis")+"','"+
-                                rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")"+"','"+
-                                rs2.getString("kd_jenis_prw")+"','"+
-                                rs2.getString("nm_perawatan")+"','"+
-                                Valid.SetAngka(rs2.getDouble("tarif_perujuk"))+
-                                "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                            );
+                            iyemcetak.append("{").
+                                            append("\"no\":\"").append(i).append("\",").
+                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("tgl_periksa")+" "+rs2.getString("jam"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("no_rawat"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(rs2.getString("no_rkm_medis"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(rs2.getString("nm_pasien")+" ("+rs2.getString("kd_pj")+")")).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("tarif_perujuk")))).append("\"").
+                                        append("},");
                             i++;
                         }
                     } catch (Exception e) {
@@ -1639,9 +1649,16 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    Sequel.menyimpan("temporary","'"+i+"','>> Jumlah :','','','','','','"+tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString()+
-                        "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","JM Dokter"
-                    );
+                    iyemcetak.append("{").
+                                    append("\"no\":\"").append(i).append("\",").
+                                    append("\"temp1\":\">> Jumlah :\",").
+                                    append("\"temp2\":\"\",").
+                                    append("\"temp3\":\"\",").
+                                    append("\"temp4\":\"\",").
+                                    append("\"temp5\":\"\",").
+                                    append("\"temp6\":\"\",").
+                                    append("\"temp7\":\"").append(Valid.teksJson(tbDokter.getValueAt(tbDokter.getSelectedRow(),6).toString())).append("\"").
+                                append("},");
 
                     Map<String, Object> param = new HashMap<>();
                     param.put("namars",akses.getnamars());
@@ -1653,10 +1670,11 @@ public class KeuanganCariBayarJMDokter extends javax.swing.JDialog {
                     param.put("dokter",tbDokter.getValueAt(tbDokter.getSelectedRow(),4).toString());
                     param.put("bulan",Valid.SetTgl3(tbDokter.getValueAt(tbDokter.getSelectedRow(),1).toString()).substring(3,10));
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                    Valid.MyReportqry("rptSlipBayarJMDokter.jasper","report","::[ Slip J.M. Dokter  ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                    Valid.MyReportjson("rptSlipBayarJMDokter.jasper","report","::[ Slip J.M. Dokter  ]::",iyemcetak,param);
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }
+                iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }else{

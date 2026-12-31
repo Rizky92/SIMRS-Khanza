@@ -4,8 +4,6 @@
 
 package bridging;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -26,6 +24,8 @@ import java.sql.ResultSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
@@ -55,7 +55,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private String link="",json="",idpasien="",iddokter="",signa1="1",signa2="1";
+    private String link="",idsatusehat="",json="",idpasien="",iddokter="",signa1="1",signa2="1";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -179,6 +179,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
 
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
@@ -778,12 +779,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
                                                 "}" +
@@ -857,7 +858,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -890,12 +891,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"resourceType\": \"MedicationRequest\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
                                                 "}" +
@@ -969,7 +970,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -1062,12 +1063,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
                                                 "}" +
@@ -1141,7 +1142,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";
@@ -1166,12 +1167,12 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                             "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,27).toString()+"\"" +
                                                 "}," +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+idsatusehat+"\"," +
                                                     "\"use\": \"official\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
                                                 "}" +
@@ -1245,7 +1246,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
                                                 "}," +
                                                 "\"performer\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                    "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                                 "}" +
                                             "}" +
                                         "}";

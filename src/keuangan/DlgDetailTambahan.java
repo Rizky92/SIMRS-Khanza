@@ -441,7 +441,7 @@ public class DlgDetailTambahan extends javax.swing.JDialog {
                     case "Laporan 5 (Jasper)":
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int r=0;r<row;r++){
                             jml="";
@@ -450,12 +450,13 @@ public class DlgDetailTambahan extends javax.swing.JDialog {
                             } catch (Exception e) {
                                 jml="";
                             }
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            Objects.toString(tabMode.getValueAt(r,0),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(r,1),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(r,2),"")+"','"+
-                                            Objects.toString(tabMode.getValueAt(r,3),"")+"','"+
-                                            jml+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian Pengadaan Ipsrs");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(r,0),""))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(r,1),""))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(r,2),""))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(r,3),""))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(jml)).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -466,7 +467,8 @@ public class DlgDetailTambahan extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptRTambahan.jasper","report","[ Rekap Tambahan Biaya ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptRTambahan.jasper","report","[ Rekap Tambahan Biaya ]",iyemcetak,param);
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                         break;
                 }

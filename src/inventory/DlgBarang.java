@@ -2364,10 +2364,14 @@ public class DlgBarang extends javax.swing.JDialog {
 
             if (jml > 0) {
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                StringBuilder iyemcetak = new StringBuilder();
                 jml = (int) Math.ceil(jml / 3.0);
                 for (int i = 0; i < jml; i++) {
-                    Sequel.menyimpan("temporary", "'"+i+"','" + Kd.getText() + "','" + Kd.getText() + "','" + Kd.getText() + "','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'", "Barcode");
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(Kd.getText())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(Kd.getText())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(Kd.getText())).append("\"").
+                                append("},");
                 }
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars", akses.getnamars());
@@ -2377,7 +2381,8 @@ public class DlgBarang extends javax.swing.JDialog {
                 param.put("kontakrs", akses.getkontakrs());
                 param.put("emailrs", akses.getemailrs());
                 param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
-                Valid.MyReportqry("rptBarcodeItem.jasper", "report", "::[ Barcode Perbarang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                Valid.MyReportjson("rptBarcodeItem.jasper","report","::[ Barcode Perbarang ]::",iyemcetak,param);
+                iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }

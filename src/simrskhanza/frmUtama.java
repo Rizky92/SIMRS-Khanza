@@ -152,6 +152,7 @@ import bridging.PCarePesertaKegiatanKelompok;
 import bridging.ReklasifikasiRalan;
 import bridging.ReklasifikasiRanap;
 import bridging.SatuSehatBridgingTTE;
+import bridging.SatuSehatCoverage;
 import bridging.SatuSehatKirimAllergyIntolerance;
 import bridging.SatuSehatKirimCarePlan;
 import bridging.SatuSehatKirimClinicalImpression;
@@ -162,14 +163,11 @@ import bridging.SatuSehatKirimDiagnosticReportLabPK;
 import bridging.SatuSehatKirimDiagnosticReportRadiologi;
 import bridging.SatuSehatKirimDiet;
 import bridging.SatuSehatKirimEncounter;
-import bridging.SatuSehatKirimNutritionOrder;
-import bridging.SatuSehatMapingDiet;
-import bridging.SatuSehatCoverage;
-import bridging.SatuSehatMapingPenjab;
 import bridging.SatuSehatKirimMedication;
 import bridging.SatuSehatKirimMedicationDispense;
 import bridging.SatuSehatKirimMedicationRequest;
 import bridging.SatuSehatKirimMedicationStatement;
+import bridging.SatuSehatKirimNutritionOrder;
 import bridging.SatuSehatKirimNutritionOrderSMC;
 import bridging.SatuSehatKirimObservationLabMB;
 import bridging.SatuSehatKirimObservationLabPK;
@@ -184,11 +182,13 @@ import bridging.SatuSehatKirimSpecimenLabMB;
 import bridging.SatuSehatKirimSpecimenLabPK;
 import bridging.SatuSehatKirimSpecimenRadiologi;
 import bridging.SatuSehatKirimVaksin;
+import bridging.SatuSehatMapingDiet;
 import bridging.SatuSehatMapingDietSMC;
 import bridging.SatuSehatMapingLaboratSMC;
 import bridging.SatuSehatMapingLokasi;
 import bridging.SatuSehatMapingObatAlkesSMC;
 import bridging.SatuSehatMapingOrganisasi;
+import bridging.SatuSehatMapingPenjab;
 import bridging.SatuSehatMapingRadiologiSMC;
 import bridging.SatuSehatMapingTarifKamarKPTL;
 import bridging.SatuSehatMapingTindakanLaboratKPTL;
@@ -477,6 +477,7 @@ import inventory.InventoryNilaiPenerimaanVendorFarmasiPerBulan;
 import inventory.InventoryObatBHPTidakBergerak;
 import inventory.InventoryPengajuanBarangMedis;
 import inventory.InventoryPenggunaanBHPOK;
+import inventory.InventoryRencanaKebutuhanObat;
 import inventory.InventoryRingkasanBeriObat;
 import inventory.InventoryRingkasanBiayaObatPasienPerTanggal;
 import inventory.InventoryRingkasanHibahBarangMedis;
@@ -858,6 +859,7 @@ import laporan.DlgRanapPerRuang;
 import laporan.DlgRekapKunjungan;
 import laporan.DlgRekapLabPerTahun;
 import laporan.DlgRekapMutasiBerkas;
+import laporan.DlgRekapPasienIsolasi;
 import laporan.DlgRekapPermintaanDiet;
 import laporan.DlgRekapRadiologiPerTahun;
 import laporan.DlgRetensi;
@@ -879,7 +881,6 @@ import laporan.LaporanRekapSkriningPernapasanRalanPerTahun;
 import laporan.LaporanSisaDietPasien;
 import laporan.LaporanTahunanIGD;
 import laporan.LaporanTahunanIRJ;
-import laporan.DlgRekapPasienIsolasi;
 import laporan.LaporanTahunanPAM;
 import laporan.frmPengaduan;
 import parkir.DlgParkirBarcode;
@@ -957,11 +958,8 @@ import rekammedis.MasterMasalahKeperawatanGeriatri;
 import rekammedis.MasterMasalahKeperawatanGigi;
 import rekammedis.MasterMasalahKeperawatanIGD;
 import rekammedis.MasterMasalahKeperawatanIntensif;
-import rekammedis.MasterRencanaKeperawatanIntensif;
 import rekammedis.MasterMasalahKeperawatanIntensifAnak;
-import rekammedis.MasterRencanaKeperawatanIntensifAnak;
 import rekammedis.MasterMasalahKeperawatanIntensifNeonatus;
-import rekammedis.MasterRencanaKeperawatanIntensifNeonatus;
 import rekammedis.MasterMasalahKeperawatanMata;
 import rekammedis.MasterMasalahKeperawatanNeonatus;
 import rekammedis.MasterMasalahKeperawatanPsikiatri;
@@ -970,6 +968,9 @@ import rekammedis.MasterRencanaKeperawatanAnak;
 import rekammedis.MasterRencanaKeperawatanGeriatri;
 import rekammedis.MasterRencanaKeperawatanGigi;
 import rekammedis.MasterRencanaKeperawatanIGD;
+import rekammedis.MasterRencanaKeperawatanIntensif;
+import rekammedis.MasterRencanaKeperawatanIntensifAnak;
+import rekammedis.MasterRencanaKeperawatanIntensifNeonatus;
 import rekammedis.MasterRencanaKeperawatanMata;
 import rekammedis.MasterRencanaKeperawatanNeonatus;
 import rekammedis.MasterRencanaKeperawatanPsikiatri;
@@ -1072,9 +1073,14 @@ import rekammedis.RMPemantauanMEOWS;
 import rekammedis.RMPemantauanPEWS;
 import rekammedis.RMPenatalaksanaanTerapiOkupasi;
 import rekammedis.RMPengkajianRestrain;
+import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
 import rekammedis.RMPenilaianAwalKeperawatanBayiAnak;
 import rekammedis.RMPenilaianAwalKeperawatanGigi;
 import rekammedis.RMPenilaianAwalKeperawatanIGD;
+import rekammedis.RMPenilaianAwalKeperawatanIntensifAnak;
+import rekammedis.RMPenilaianAwalKeperawatanIntensifDewasa;
+import rekammedis.RMPenilaianAwalKeperawatanIntensifNeonatus;
+import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
 import rekammedis.RMPenilaianAwalKeperawatanKebidanan;
 import rekammedis.RMPenilaianAwalKeperawatanKebidananRanap;
 import rekammedis.RMPenilaianAwalKeperawatanRalan;
@@ -1083,11 +1089,6 @@ import rekammedis.RMPenilaianAwalKeperawatanRalanPsikiatri;
 import rekammedis.RMPenilaianAwalKeperawatanRanap;
 import rekammedis.RMPenilaianAwalKeperawatanRanapBayiAnak;
 import rekammedis.RMPenilaianAwalKeperawatanRanapNeonatus;
-import rekammedis.RMPenilaianAwalKeperawatanIntensifDewasa;
-import rekammedis.RMPenilaianAwalKeperawatanIntensifAnak;
-import rekammedis.RMPenilaianAwalKeperawatanIntensifNeonatus;
-import rekammedis.RMPenilaianAwalKeperawatanInvasifNonBedah;
-import rekammedis.RMPenilaianAwalFungsiKognitifMoCAINA;
 import rekammedis.RMPenilaianAwalMedisHemodialisa;
 import rekammedis.RMPenilaianAwalMedisIGD;
 import rekammedis.RMPenilaianAwalMedisIGDPsikiatri;
@@ -18665,6 +18666,18 @@ public class frmUtama extends javax.swing.JFrame {
         this.setCursor(Cursor.getDefaultCursor());
     }
 
+    private void btnRencanaKebutuhanObatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        InventoryRencanaKebutuhanObat form=new InventoryRencanaKebutuhanObat(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+
     private void btnPenilaianAwalKeperawatanIGDActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -25107,7 +25120,7 @@ public class frmUtama extends javax.swing.JFrame {
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
             btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,
             btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,btnCoverageSatuSehat,
-            btnPenilaianAwalFungsiKognitifMoCAINA;
+            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat;
 
     public void isWall(){
         try{
@@ -25885,6 +25898,11 @@ public class frmUtama extends javax.swing.JFrame {
 
             if(akses.getpengajuan_barang_medis()==true){
                 Panelmenu.add(btnPengajuanBarangMedis);
+                jmlmenu++;
+            }
+
+            if(akses.getrencana_kebutuhan_obat()==true){
+                Panelmenu.add(btnRencanaKebutuhanObat);
                 jmlmenu++;
             }
 
@@ -32260,6 +32278,11 @@ public class frmUtama extends javax.swing.JFrame {
 
         if(akses.getpengajuan_barang_medis()==true){
             Panelmenu.add(btnPengajuanBarangMedis);
+            jmlmenu++;
+        }
+
+        if(akses.getrencana_kebutuhan_obat()==true){
+            Panelmenu.add(btnRencanaKebutuhanObat);
             jmlmenu++;
         }
 
@@ -38843,6 +38866,13 @@ public class frmUtama extends javax.swing.JFrame {
         if(akses.getpengajuan_barang_medis()==true){
             if(btnPengajuanBarangMedis.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnPengajuanBarangMedis);
+                jmlmenu++;
+            }
+        }
+
+        if(akses.getrencana_kebutuhan_obat()==true){
+            if(btnRencanaKebutuhanObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnRencanaKebutuhanObat);
                 jmlmenu++;
             }
         }
@@ -52572,6 +52602,14 @@ public class frmUtama extends javax.swing.JFrame {
         btnMasterRencanaKeperawatanIntensifNeonatus.setName("btnMasterRencanaKeperawatanIntensifNeonatus");
         btnMasterRencanaKeperawatanIntensifNeonatus.setPreferredSize(new java.awt.Dimension(200, 90));
         btnMasterRencanaKeperawatanIntensifNeonatus.addActionListener(this::btnMasterRencanaKeperawatanIntensifNeonatusActionPerformed);
+
+        btnRencanaKebutuhanObat = new widget.ButtonBig();
+        btnRencanaKebutuhanObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/rencana_kebutuhan_obat.png")));
+        btnRencanaKebutuhanObat.setText("Rencana Kebutuhan Obat");
+        btnRencanaKebutuhanObat.setIconTextGap(0);
+        btnRencanaKebutuhanObat.setName("btnRencanaKebutuhanObat");
+        btnRencanaKebutuhanObat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnRencanaKebutuhanObat.addActionListener(this::btnRencanaKebutuhanObatActionPerformed);
     }
 
     private widget.ButtonBig btnBPJSKompilasiBerkasKlaimSmc, btnUserSmc, btnSetAksesEditSementaraSmc, btnBPJSAntreanPerKodebookingMobileJKNSmc, btnSetTampilJenisObatResepSmc, btnSetPintuPoliSmc,

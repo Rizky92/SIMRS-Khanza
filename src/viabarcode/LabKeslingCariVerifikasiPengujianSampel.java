@@ -1863,11 +1863,15 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
             }else{
                 if(tbDetailVerifikasi.getRowCount()!=0){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    Sequel.queryu("delete from temporary");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbDetailVerifikasi.getRowCount();i++){
-                        Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                            "0",tbDetailVerifikasi.getValueAt(i,0).toString(),tbDetailVerifikasi.getValueAt(i,1).toString(),tbDetailVerifikasi.getValueAt(i,2).toString(),tbDetailVerifikasi.getValueAt(i,6).toString(),tbDetailVerifikasi.getValueAt(i,3).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                        });
+                        iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,6).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,3).toString())).append("\"").
+                                    append("},");
                     }
 
                     Map<String, Object> param = new HashMap<>();
@@ -1889,7 +1893,8 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString());
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),3).toString()+"\nID "+(finger.equals("")?tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString():finger)+"\n"+Valid.SetTgl5(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),0).toString()));
-                    Valid.MyReport("rptVerifikasiPengujianSampelLaboratKesling.jasper","report","::[ Laporan Hasil Uji Sementara ]::",param);
+                    Valid.MyReportjson("rptVerifikasiPengujianSampelLaboratKesling.jasper","report","::[ Laporan Hasil Uji Sementara ]::",iyemcetak,param);
+                    iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
                     JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail verifikasi terlebih dahulu...!!!");
@@ -1930,11 +1935,15 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                 if(tbDetailVerifikasi.getRowCount()!=0){
                     if(akses.getkode().equals(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString())){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                        Sequel.queryu("delete from temporary");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tbDetailVerifikasi.getRowCount();i++){
-                            Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                "0",tbDetailVerifikasi.getValueAt(i,0).toString(),tbDetailVerifikasi.getValueAt(i,1).toString(),tbDetailVerifikasi.getValueAt(i,2).toString(),tbDetailVerifikasi.getValueAt(i,6).toString(),tbDetailVerifikasi.getValueAt(i,3).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,6).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,3).toString())).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -1955,7 +1964,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                         param.put("finger","#1A");
-                        if(Valid.MyReportPDF2("rptVerifikasiPengujianSampelLaboratKeslingTTE.jasper","report","::[ Laporan Hasil Uji Sementara ]::",param)){
+                        if(Valid.MyReportjsonPDF2("rptVerifikasiPengujianSampelLaboratKeslingTTE.jasper","report","::[ Laporan Hasil Uji Sementara ]::",iyemcetak,param)){
                             File f = new File("./report/rptVerifikasiPengujianSampelLaboratKeslingTTE.pdf");
                             try {
                                 HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -1996,6 +2005,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                                 JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                             }
                         }
+                        iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
                     }else{
                         JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
@@ -2066,11 +2076,15 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                     if(tbDetailVerifikasi.getRowCount()!=0){
                         if(akses.getkode().equals(tbVerifikasi.getValueAt(tbVerifikasi.getSelectedRow(),2).toString())){
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                            Sequel.queryu("delete from temporary");
+                            StringBuilder iyemcetak = new StringBuilder();
                             for(i=0;i<tbDetailVerifikasi.getRowCount();i++){
-                                Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                    "0",tbDetailVerifikasi.getValueAt(i,0).toString(),tbDetailVerifikasi.getValueAt(i,1).toString(),tbDetailVerifikasi.getValueAt(i,2).toString(),tbDetailVerifikasi.getValueAt(i,6).toString(),tbDetailVerifikasi.getValueAt(i,3).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                });
+                                iyemcetak.append("{").
+                                                append("\"temp1\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,0).toString())).append("\",").
+                                                append("\"temp2\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,1).toString())).append("\",").
+                                                append("\"temp3\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,2).toString())).append("\",").
+                                                append("\"temp4\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,6).toString())).append("\",").
+                                                append("\"temp5\":\"").append(Valid.teksJson(tbDetailVerifikasi.getValueAt(i,3).toString())).append("\"").
+                                            append("},");
                             }
 
                             Map<String, Object> param = new HashMap<>();
@@ -2091,7 +2105,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("finger","#");
-                            if(Valid.MyReportPDF2("rptVerifikasiPengujianSampelLaboratKeslingTTE.jasper","report","::[ Laporan Hasil Uji Sementara ]::",param)){
+                            if(Valid.MyReportjsonPDF2("rptVerifikasiPengujianSampelLaboratKeslingTTE.jasper","report","::[ Laporan Hasil Uji Sementara ]::",iyemcetak,param)){
                                 File f = new File("./report/rptVerifikasiPengujianSampelLaboratKeslingTTE.pdf");
                                 try {
                                     HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -2147,6 +2161,7 @@ public class LabKeslingCariVerifikasiPengujianSampel extends javax.swing.JDialog
                                     JOptionPane.showMessageDialog(null,""+e);
                                 }
                             }
+                            iyemcetak=null;
                             this.setCursor(Cursor.getDefaultCursor());
                         }
                     }else{

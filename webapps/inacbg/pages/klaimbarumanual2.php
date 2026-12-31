@@ -17,10 +17,10 @@
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
                 $norawat        = validTeks4((isset($_GET['norawat'])?$_GET['norawat']:NULL),20);
                 $codernik       = validTeks4((isset($_GET['codernik'])?$_GET['codernik']:NULL),30);
-                $carabayar      = validTeks4((str_replace("_"," ",isset($_GET['carabayar']))?str_replace("_"," ",$_GET['carabayar']):NULL),40);
+                $carabayar      = validTeks4((isset($_GET['carabayar'])?str_replace("_"," ",$_GET['carabayar']):NULL),40);
                 $statusBayar    = validTeks4((str_replace("_"," ",isset($_GET['statusbayar']))?str_replace("_"," ",$_GET['statusbayar']):'Sudah Bayar'),40);
                 $keyword        = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),20);
-                $statuskirim    = validTeks(str_replace("_"," ",isset($_GET['statuskirim']))?str_replace("_"," ",$_GET['statuskirim']):NULL);
+                $statuskirim    = validTeks(isset($_GET['statuskirim'])?str_replace("_"," ",$_GET['statuskirim']):NULL);
                 echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
@@ -36,8 +36,8 @@
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
                     $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30);
-                    $carabayar      = validTeks4((str_replace("_"," ",isset($_POST['carabayar']))?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
-                    $statuskirim    = validTeks4((str_replace("_"," ",isset($_POST['statuskirim']))?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
+                    $carabayar      = validTeks4((isset($_POST['carabayar'])?str_replace("_"," ",trim(isset($_POST['carabayar'])?$_POST['carabayar']:"")):NULL),40);
+                    $statuskirim    = validTeks4((isset($_POST['statuskirim'])?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
             }
             if(empty($tahunawal)){
                 $tahunawal=date('Y');

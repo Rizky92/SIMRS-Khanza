@@ -1051,17 +1051,18 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(i=0;i<row;i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','"+
-                                            tabMode.getValueAt(i,6).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Piutang");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -1072,7 +1073,8 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptPiutangJasaPerusahaan.jasper","report","::[ Transaksi Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptPiutangJasaPerusahaan.jasper","report","::[ Transaksi Piutang Jasa Perusahaan ]::",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){
@@ -1185,7 +1187,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                         rs=ps.executeQuery();
                         if(rs.next()){
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                            StringBuilder iyemcetak = new StringBuilder();
                             ps2=koneksi.prepareStatement(
                                  "select detail_piutang_jasa_perusahaan.kode_kategori,kategori_piutang_jasa_perusahaan.nama_kategori,detail_piutang_jasa_perusahaan.jml,"+
                                  "detail_piutang_jasa_perusahaan.harga,detail_piutang_jasa_perusahaan.subtotal,detail_piutang_jasa_perusahaan.besar_diskon,"+
@@ -1196,13 +1198,16 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                             try{
                                 ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                                 rs2=ps2.executeQuery();
-                                i=0;
                                 while(rs2.next()){
-                                    Sequel.menyimpan(
-                                        "temporary","'"+i+"','"+rs2.getString("nama_kategori")+"','"+rs2.getString("jml")+"','"+Valid.SetAngka(rs2.getDouble("harga"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+Valid.SetAngka(rs2.getDouble("diskon"))+"',"+
-                                        "'"+Valid.SetAngka(rs2.getDouble("besar_diskon"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
-                                    );
-                                    i++;
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nama_kategori"))).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("jml"))).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("harga")))).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("subtotal")))).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("diskon")))).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("besar_diskon")))).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("total")))).append("\"").
+                                                append("},");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notifikasi : "+e);
@@ -1241,7 +1246,8 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("nip"));
                             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama")+"\nID "+(finger.equals("")?rs.getString("nip"):finger)+"\n"+Valid.SetTgl3(rs.getString("tgl_piutang")));
-                            Valid.MyReportqry("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                            Valid.MyReportjson("rptSuratPiutangJasaPerusahaan.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param);
+                            iyemcetak=null;
                             this.setCursor(Cursor.getDefaultCursor());
                         }
                     } catch (Exception e) {
@@ -1340,7 +1346,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                             if(rs.next()){
                                 if(akses.getkode().equals(rs.getString("nip"))){
                                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                    Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                    StringBuilder iyemcetak = new StringBuilder();
                                     ps2=koneksi.prepareStatement(
                                          "select detail_piutang_jasa_perusahaan.kode_kategori,kategori_piutang_jasa_perusahaan.nama_kategori,detail_piutang_jasa_perusahaan.jml,"+
                                          "detail_piutang_jasa_perusahaan.harga,detail_piutang_jasa_perusahaan.subtotal,detail_piutang_jasa_perusahaan.besar_diskon,"+
@@ -1351,13 +1357,16 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                     try{
                                         ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                                         rs2=ps2.executeQuery();
-                                        i=0;
                                         while(rs2.next()){
-                                            Sequel.menyimpan(
-                                                "temporary","'"+i+"','"+rs2.getString("nama_kategori")+"','"+rs2.getString("jml")+"','"+Valid.SetAngka(rs2.getDouble("harga"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+Valid.SetAngka(rs2.getDouble("diskon"))+"',"+
-                                                "'"+Valid.SetAngka(rs2.getDouble("besar_diskon"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
-                                            );
-                                            i++;
+                                            iyemcetak.append("{").
+                                                            append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nama_kategori"))).append("\",").
+                                                            append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("jml"))).append("\",").
+                                                            append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("harga")))).append("\",").
+                                                            append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("subtotal")))).append("\",").
+                                                            append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("diskon")))).append("\",").
+                                                            append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("besar_diskon")))).append("\",").
+                                                            append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("total")))).append("\"").
+                                                        append("},");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notifikasi : "+e);
@@ -1395,7 +1404,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                     param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
                                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                     param.put("finger","#1A");
-                                    if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                                    if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                                         File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
                                         emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
                                         if(emailpenandatangan.equals("")){
@@ -1440,6 +1449,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                                         }
                                     }
+                                    iyemcetak=null;
                                     this.setCursor(Cursor.getDefaultCursor());
                                 }else{
                                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter atau petugas yang bersangkutan..!!");
@@ -1537,7 +1547,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                 if(rs.next()){
                                     if(akses.getkode().equals(rs.getString("nip"))){
                                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                                        StringBuilder iyemcetak = new StringBuilder();
                                         ps2=koneksi.prepareStatement(
                                              "select detail_piutang_jasa_perusahaan.kode_kategori,kategori_piutang_jasa_perusahaan.nama_kategori,detail_piutang_jasa_perusahaan.jml,"+
                                              "detail_piutang_jasa_perusahaan.harga,detail_piutang_jasa_perusahaan.subtotal,detail_piutang_jasa_perusahaan.besar_diskon,"+
@@ -1548,13 +1558,16 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                         try{
                                             ps2.setString(1,tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString());
                                             rs2=ps2.executeQuery();
-                                            i=0;
                                             while(rs2.next()){
-                                                Sequel.menyimpan(
-                                                    "temporary","'"+i+"','"+rs2.getString("nama_kategori")+"','"+rs2.getString("jml")+"','"+Valid.SetAngka(rs2.getDouble("harga"))+"','"+Valid.SetAngka(rs2.getDouble("subtotal"))+"','"+Valid.SetAngka(rs2.getDouble("diskon"))+"',"+
-                                                    "'"+Valid.SetAngka(rs2.getDouble("besar_diskon"))+"','"+Valid.SetAngka(rs2.getDouble("total"))+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Pemesanan"
-                                                );
-                                                i++;
+                                                iyemcetak.append("{").
+                                                                append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("nama_kategori"))).append("\",").
+                                                                append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("jml"))).append("\",").
+                                                                append("\"temp3\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("harga")))).append("\",").
+                                                                append("\"temp4\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("subtotal")))).append("\",").
+                                                                append("\"temp5\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("diskon")))).append("\",").
+                                                                append("\"temp6\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("besar_diskon")))).append("\",").
+                                                                append("\"temp7\":\"").append(Valid.teksJson(Valid.SetAngka(rs2.getDouble("total")))).append("\"").
+                                                            append("},");
                                             }
                                         } catch (Exception e) {
                                             System.out.println("Notifikasi : "+e);
@@ -1592,7 +1605,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                         param.put("terbilang",Valid.terbilang(rs.getDouble("totalpiutang")));
                                         param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                                         param.put("finger","#");
-                                        if(Valid.MyReportqryPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param)){
+                                        if(Valid.MyReportjsonPDF2("rptSuratPiutangJasaPerusahaanTTE.jasper","report","::[ Tagihan Piutang Jasa Perusahaan ]::",iyemcetak,param)){
                                             File f = new File("./report/rptSuratPiutangJasaPerusahaanTTE.pdf");
                                             try {
                                                 HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -1648,6 +1661,7 @@ public class KeuanganCariPiutangJasaPerusahaan extends javax.swing.JDialog {
                                                 JOptionPane.showMessageDialog(null,""+e);
                                             }
                                         }
+                                        iyemcetak=null;
                                         this.setCursor(Cursor.getDefaultCursor());
                                     }
                                 }

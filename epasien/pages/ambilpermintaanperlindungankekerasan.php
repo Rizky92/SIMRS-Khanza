@@ -9,7 +9,7 @@
         exit(header("Location:../index.php"));
     }
 
-    $iyem = trim(isset($_GET['iyem']))?trim($_GET['iyem']):NULL;
+    $iyem = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $iyem = json_decode(encrypt_decrypt($iyem,"d"),true);
     if (isset($iyem["nopersetujuan"])) {
         $nopersetujuan    = validTeks3($iyem["nopersetujuan"],20);
@@ -114,7 +114,7 @@
                                     <div class='row'>
                                         <div class='col-md-12 text-center'>
                                             <center><div id='my_camera'></div></center>
-                                            <input type='hidden' name='image' class='image-tag' onkeydown='setDefault(this, document.getElementById('MsgIsi2'));' id='TxtIsi2'>
+                                            <input type='hidden' name='image' class='image-tag' id='TxtIsi2'>
                                             <br/>
                                             <input type='submit' name='BtnSimpan' class='btn btn-warning' value='Ya, Saya sebagai pembuat permohonan' onClick='take_snapshot()'/>
                                             <a href='index.php?act=PermintaanPerlindunganKekerasan&hal=Persetujuan' class='btn btn-danger waves-effect'>Kembali</a>

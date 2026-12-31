@@ -55,7 +55,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private String link="",json="",iddokter="",idpasien="",idepisode="";
+    private String link="",idsatusehat="",json="",iddokter="",idpasien="",idepisode="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -148,6 +148,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
 
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
@@ -751,11 +752,11 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "}" +
                                         "]," +
                                         "\"serviceProvider\": {" +
-                                            "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                            "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                         "}," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]" +
@@ -843,12 +844,12 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}" +
                                             "]," +
                                             "\"serviceProvider\": {" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}," +
                                         (idepisode.equals("")?"":"\"episodeOfCare\": [{\"reference\": \"EpisodeOfCare/"+idepisode+"\"}],") +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                                 "}" +
                                             (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
@@ -929,7 +930,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         "\"id\": \""+tbObat.getValueAt(i,15).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                 "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                             "}" +
                                         "]," +
@@ -983,7 +984,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                             "}" +
                                         "]," +
                                         "\"serviceProvider\": {" +
-                                            "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                            "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                         "}" +
                                     "}";
                             */
@@ -1013,7 +1014,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                         (idepisode.equals("")?"":"\"episodeOfCare\": [{\"reference\": \"EpisodeOfCare/"+idepisode+"\"}],") +
                                             "\"identifier\": [" +
                                                 "{" +
-                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                    "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+idsatusehat+"\"," +
                                                     "\"value\": \""+tbObat.getValueAt(i,2).toString()+"\"" +
                                                 "}" +
                                             (idepisode.equals("")?"":",{\"system\": \"http://terminology.kemkes.go.id/CodeSystem/episodeofcare/ANC\",\"value\": \"K1A\"}") +
@@ -1068,7 +1069,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}" +
                                             "]," +
                                             "\"serviceProvider\": {" +
-                                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                                "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}" +
                                         "}";
                                 */
@@ -1365,7 +1366,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             "\"resourceType\": \"EpisodeOfCare\"," +
                             "\"identifier\": [" +
                                 "{" +
-                                    "\"system\": \"http://sys-ids.kemkes.go.id/episode-of-care/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                    "\"system\": \"http://sys-ids.kemkes.go.id/episode-of-care/"+idsatusehat+"\"," +
                                     "\"value\": \""+norawat+"\"" +
                                 "}" +
                             "]," +
@@ -1397,7 +1398,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 "\"start\": \""+mulai+"\"" +
                             "}," +
                             "\"managingOrganization\": {" +
-                                "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
+                                "\"reference\": \"Organization/"+idsatusehat+"\"" +
                             "}" +
                         "}";
                     System.out.println("URL : "+link+"/EpisodeOfCare");

@@ -564,7 +564,7 @@ public class DlgRBObatDokterRanap extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){
                             jumlah="";
                             try {
@@ -590,12 +590,16 @@ public class DlgRBObatDokterRanap extends javax.swing.JDialog {
                             } catch (Exception e) {
                                 tsl="";
                             }
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,3),"").replaceAll("'","`")+"','"+
-                                            jumlah+"','"+total+"','"+emb+"','"+tsl+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Obat Perdokter Poli");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,3),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(jumlah)).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(total)).append("\",").
+                                            append("\"temp7\":\"").append(Valid.teksJson(emb)).append("\",").
+                                            append("\"temp8\":\"").append(Valid.teksJson(tsl)).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -606,7 +610,8 @@ public class DlgRBObatDokterRanap extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptRBObatPerdokterRanap.jasper","report","[ Rekap Obat Dokter Perpasien Ralan ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptRBObatPerdokterRanap.jasper","report","[ Rekap Obat Dokter Perpasien Ralan ]",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

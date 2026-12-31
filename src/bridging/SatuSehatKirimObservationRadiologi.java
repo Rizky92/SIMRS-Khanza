@@ -58,7 +58,7 @@ public final class SatuSehatKirimObservationRadiologi extends javax.swing.JDialo
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private String link="",json="",idpasien="",iddokter="";
+    private String link="",idsatusehat="",json="",idpasien="",iddokter="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -165,6 +165,7 @@ public final class SatuSehatKirimObservationRadiologi extends javax.swing.JDialo
 
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
@@ -728,7 +729,7 @@ public final class SatuSehatKirimObservationRadiologi extends javax.swing.JDialo
                                         "\"resourceType\": \"Observation\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                 "\"value\": \""+acsn+"\"" +
                                             "}" +
                                         "]," +
@@ -899,7 +900,7 @@ public final class SatuSehatKirimObservationRadiologi extends javax.swing.JDialo
                                         "\"id\": \""+tbObat.getValueAt(i,18).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/observation/"+idsatusehat+"\"," +
                                                 "\"value\": \""+acsn+"\"" +
                                             "}" +
                                         "]," +

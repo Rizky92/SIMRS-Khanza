@@ -25,7 +25,7 @@
 
     <?php
 
-        $order=cleankar(isset($_GET['order']))?cleankar($_GET['order']):NULL;
+        $order=isset($_GET['order'])?cleankar($_GET['order']):NULL;
         if (empty($order)) $order=1;
 
         $urut="pegawai.nik asc";
@@ -68,7 +68,7 @@
         $barisbar       = mysqli_fetch_array($hasilbar);
         $tgl          = $barisbar[0];
 
-        $keyword=trim(isset($_POST['keyword']))?trim($_POST['keyword']):NULL;
+        $keyword=isset($_POST['keyword'])?trim($_POST['keyword']):NULL;
         $keyword= validTeks($keyword);
         $_sql = "SELECT pegawai.id, pegawai.nik, pegawai.nama, rekap_presensi.shift,
                 rekap_presensi.jam_datang, rekap_presensi.jam_pulang, rekap_presensi.status,
@@ -86,7 +86,7 @@
         $hasil=bukaquery($_sql);
         $jumlah=mysqli_num_rows($hasil);
 
-        if(mysqli_num_rows($hasil)!=0) {
+        if($jumlah!=0) {
             $i=1;
 
             echo "<table width='1600px' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>

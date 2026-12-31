@@ -1757,7 +1757,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 break;
                             case "Laporan 5 (Jasper)":
 
-                                Sequel.queryu("delete from temporary_permintaan_radiologi");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -1772,19 +1772,20 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","'0','"+
-                                        tabMode.getValueAt(i,0).toString()+"','"+
-                                        tabMode.getValueAt(i,1).toString()+"','"+
-                                        tabMode.getValueAt(i,2).toString()+"','"+
-                                        tabMode.getValueAt(i,3).toString()+"','"+
-                                        tabMode.getValueAt(i,4).toString()+"','"+
-                                        tglsampel+"','"+
-                                        tabMode.getValueAt(i,6).toString()+"','"+
-                                        tglhasil+"','"+
-                                        tabMode.getValueAt(i,8).toString()+"','"+
-                                        tabMode.getValueAt(i,9).toString()+"','"+
-                                        tabMode.getValueAt(i,10).toString()+"','"+
-                                        tabMode.getValueAt(i,11).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                                    append("\"temp8\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\",").
+                                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,9).toString())).append("\",").
+                                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(i,10).toString())).append("\",").
+                                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(i,11).toString())).append("\"").
+                                                append("},");
                                 }
 
                                 Map<String, Object> param = new HashMap<>();
@@ -1795,7 +1796,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                Valid.MyReport("rptLapPermintaanRadiologi.jasper","report","::[ Data Permintaan Radiologi ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanRadiologi.jasper","report","::[ Data Permintaan Radiologi ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){
@@ -2053,7 +2055,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 break;
                             case "Laporan 5 (Jasper)":
 
-                                Sequel.queryu("delete from temporary_permintaan_radiologi");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode2.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -2068,20 +2070,21 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","'0','"+
-                                                    tabMode2.getValueAt(i,0).toString()+"','"+
-                                                    tabMode2.getValueAt(i,1).toString()+"','"+
-                                                    tabMode2.getValueAt(i,2).toString()+"','"+
-                                                    tabMode2.getValueAt(i,3).toString()+"','"+
-                                                    tabMode2.getValueAt(i,4).toString()+"','"+
-                                                    tabMode2.getValueAt(i,5).toString()+"','"+
-                                                    tglsampel+"','"+
-                                                    tabMode2.getValueAt(i,7).toString()+"','"+
-                                                    tglhasil+"','"+
-                                                    tabMode2.getValueAt(i,9).toString()+"','"+
-                                                    tabMode2.getValueAt(i,10).toString()+"','"+
-                                                    tabMode2.getValueAt(i,11).toString()+"','"+
-                                                    tabMode2.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,0).toString())).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,1).toString())).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,2).toString())).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,3).toString())).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,4).toString())).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,5).toString())).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,7).toString())).append("\",").
+                                                    append("\"temp9\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,9).toString())).append("\",").
+                                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,10).toString())).append("\",").
+                                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,11).toString())).append("\",").
+                                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,12).toString())).append("\"").
+                                                append("},");
                                 }
 
                                 Map<String, Object> param = new HashMap<>();
@@ -2092,7 +2095,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                Valid.MyReport("rptLapPermintaanRadiologi2.jasper","report","::[ Data Detail Permintaan Radiologi ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanRadiologi2.jasper","report","::[ Data Detail Permintaan Radiologi ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){
@@ -2346,7 +2350,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 break;
                             case "Laporan 5 (Jasper)":
 
-                                Sequel.queryu("delete from temporary_permintaan_radiologi");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode3.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -2361,19 +2365,20 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","'0','"+
-                                        tabMode3.getValueAt(i,0).toString()+"','"+
-                                        tabMode3.getValueAt(i,1).toString()+"','"+
-                                        tabMode3.getValueAt(i,2).toString()+"','"+
-                                        tabMode3.getValueAt(i,3).toString()+"','"+
-                                        tabMode3.getValueAt(i,4).toString()+"','"+
-                                        tglsampel+"','"+
-                                        tabMode3.getValueAt(i,6).toString()+"','"+
-                                        tglhasil+"','"+
-                                        tabMode3.getValueAt(i,8).toString()+"','"+
-                                        tabMode3.getValueAt(i,9).toString()+"','"+
-                                        tabMode3.getValueAt(i,10).toString()+"','"+
-                                        tabMode3.getValueAt(i,11).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,0).toString())).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,1).toString())).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,2).toString())).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,3).toString())).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,4).toString())).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,6).toString())).append("\",").
+                                                    append("\"temp8\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                                    append("\"temp9\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,8).toString())).append("\",").
+                                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,9).toString())).append("\",").
+                                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,10).toString())).append("\",").
+                                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,11).toString())).append("\"").
+                                                append("},");
                                 }
 
                                 Map<String, Object> param = new HashMap<>();
@@ -2384,7 +2389,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                Valid.MyReport("rptLapPermintaanRadiologi3.jasper","report","::[ Data Permintaan Radiologi ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanRadiologi3.jasper","report","::[ Data Permintaan Radiologi ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){
@@ -2642,7 +2648,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 break;
                             case "Laporan 5 (Jasper)":
 
-                                Sequel.queryu("delete from temporary_permintaan_radiologi");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode4.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -2657,20 +2663,21 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","'0','"+
-                                                    tabMode4.getValueAt(i,0).toString()+"','"+
-                                                    tabMode4.getValueAt(i,1).toString()+"','"+
-                                                    tabMode4.getValueAt(i,2).toString()+"','"+
-                                                    tabMode4.getValueAt(i,3).toString()+"','"+
-                                                    tabMode4.getValueAt(i,4).toString()+"','"+
-                                                    tabMode4.getValueAt(i,5).toString()+"','"+
-                                                    tglsampel+"','"+
-                                                    tabMode4.getValueAt(i,7).toString()+"','"+
-                                                    tglhasil+"','"+
-                                                    tabMode4.getValueAt(i,9).toString()+"','"+
-                                                    tabMode4.getValueAt(i,10).toString()+"','"+
-                                                    tabMode4.getValueAt(i,11).toString()+"','"+
-                                                    tabMode4.getValueAt(i,12).toString()+"','','','','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,0).toString())).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,1).toString())).append("\",").
+                                                    append("\"temp3\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,2).toString())).append("\",").
+                                                    append("\"temp4\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,3).toString())).append("\",").
+                                                    append("\"temp5\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,4).toString())).append("\",").
+                                                    append("\"temp6\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,5).toString())).append("\",").
+                                                    append("\"temp7\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                                    append("\"temp8\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,7).toString())).append("\",").
+                                                    append("\"temp9\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                                    append("\"temp10\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,9).toString())).append("\",").
+                                                    append("\"temp11\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,10).toString())).append("\",").
+                                                    append("\"temp12\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,11).toString())).append("\",").
+                                                    append("\"temp13\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,12).toString())).append("\"").
+                                                append("},");
                                 }
 
                                 Map<String, Object> param = new HashMap<>();
@@ -2681,7 +2688,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                Valid.MyReport("rptLapPermintaanRadiologi4.jasper","report","::[ Data Detail Permintaan Radiologi ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanRadiologi4.jasper","report","::[ Data Detail Permintaan Radiologi ]::",iyemcetak,param);
+                                iyemcetak=null;
                                 break;
                         }
                     }catch(Exception e){
@@ -3487,7 +3495,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                         Valid.textKosong(TCari,"No.Permintaan");
                     }else{
 
-                        Sequel.queryu("delete from temporary_permintaan_radiologi");
+                        StringBuilder iyemcetak = new StringBuilder();
                         try {
                             ps2=koneksi.prepareStatement(
                                     "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -3498,9 +3506,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 ps2.setString(1,NoPermintaan);
                                 rs2=ps2.executeQuery();
                                 while(rs2.next()){
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                        "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                    });
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                append("},");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif 2 : "+e);
@@ -3549,7 +3558,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+DokterPerujuk+"\nID "+(finger.equals("")?KodeDokter:finger)+"\n"+Valid.SetTgl3(Permintaan));
 
-                        Valid.MyReport("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",param);
+                        Valid.MyReportjson("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param);
+                        iyemcetak=null;
                     }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
@@ -3563,7 +3573,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                         Valid.textKosong(TCari,"No.Permintaan");
                     }else{
 
-                        Sequel.queryu("delete from temporary_permintaan_radiologi");
+                        StringBuilder iyemcetak = new StringBuilder();
                         try {
                             ps2=koneksi.prepareStatement(
                                     "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -3574,9 +3584,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                 ps2.setString(1,NoPermintaan);
                                 rs2=ps2.executeQuery();
                                 while(rs2.next()){
-                                    Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                        "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                    });
+                                    iyemcetak.append("{").
+                                                    append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                    append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                append("},");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif 2 : "+e);
@@ -3624,7 +3635,8 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+DokterPerujuk+"\nID "+(finger.equals("")?KodeDokter:finger)+"\n"+Valid.SetTgl3(Permintaan));
 
-                        Valid.MyReport("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",param);
+                        Valid.MyReportjson("rptPermintaanRadiologi.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param);
+                        iyemcetak=null;
                     }
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
@@ -3681,7 +3693,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                     }else{
                         if(akses.getkode().equals(KodeDokter)){
 
-                            Sequel.queryu("delete from temporary_permintaan_radiologi");
+                            StringBuilder iyemcetak = new StringBuilder();
                             try {
                                 ps2=koneksi.prepareStatement(
                                         "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -3692,9 +3704,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     ps2.setString(1,NoPermintaan);
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
-                                        Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                            "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                        });
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif 2 : "+e);
@@ -3739,7 +3752,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("finger","#1A");
 
-                            if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                            if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                                 File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                                 try {
                                     HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -3780,6 +3793,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                                 }
                             }
+                            iyemcetak=null;
                         }else{
                             JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
                         }
@@ -3797,7 +3811,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                     }else{
                         if(akses.getkode().equals(KodeDokter)){
 
-                            Sequel.queryu("delete from temporary_permintaan_radiologi");
+                            StringBuilder iyemcetak = new StringBuilder();
                             try {
                                 ps2=koneksi.prepareStatement(
                                         "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -3808,9 +3822,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     ps2.setString(1,NoPermintaan);
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
-                                        Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                            "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                        });
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif 2 : "+e);
@@ -3854,7 +3869,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("finger","#1A");
 
-                            if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                            if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                                 File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                                 try {
                                     HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -3895,6 +3910,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                                 }
                             }
+                            iyemcetak=null;
                         }else{
                             JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh dokter yang bersangkutan..!!");
                         }
@@ -3966,7 +3982,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                     }else{
                         if(akses.getkode().equals(KodeDokter)){
 
-                            Sequel.queryu("delete from temporary_permintaan_radiologi");
+                            StringBuilder iyemcetak = new StringBuilder();
                             try {
                                 ps2=koneksi.prepareStatement(
                                         "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -3977,9 +3993,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     ps2.setString(1,NoPermintaan);
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
-                                        Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                            "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                        });
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif 2 : "+e);
@@ -4024,7 +4041,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("finger","#");
 
-                            if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                            if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                                 File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                                 try {
                                     HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -4080,6 +4097,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     JOptionPane.showMessageDialog(null,""+e);
                                 }
                             }
+                            iyemcetak=null;
                         }
                     }
                     this.setCursor(Cursor.getDefaultCursor());
@@ -4095,7 +4113,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                     }else{
                         if(akses.getkode().equals(KodeDokter)){
 
-                            Sequel.queryu("delete from temporary_permintaan_radiologi");
+                            StringBuilder iyemcetak = new StringBuilder();
                             try {
                                 ps2=koneksi.prepareStatement(
                                         "select permintaan_pemeriksaan_radiologi.kd_jenis_prw,jns_perawatan_radiologi.nm_perawatan "+
@@ -4106,9 +4124,10 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     ps2.setString(1,NoPermintaan);
                                     rs2=ps2.executeQuery();
                                     while(rs2.next()){
-                                        Sequel.menyimpan("temporary_permintaan_radiologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                            "0",rs2.getString("kd_jenis_prw"),rs2.getString("nm_perawatan"),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                                        });
+                                        iyemcetak.append("{").
+                                                        append("\"temp1\":\"").append(Valid.teksJson(rs2.getString("kd_jenis_prw"))).append("\",").
+                                                        append("\"temp2\":\"").append(Valid.teksJson(rs2.getString("nm_perawatan"))).append("\"").
+                                                    append("},");
                                     }
                                 } catch (Exception e) {
                                     System.out.println("Notif 2 : "+e);
@@ -4152,7 +4171,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("finger","#");
 
-                            if(Valid.MyReportPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",param)){
+                            if(Valid.MyReportjsonPDF2("rptPermintaanRadiologiTTE.jasper","report","::[ Permintaan Radiologi ]::",iyemcetak,param)){
                                 File f = new File("./report/rptPermintaanRadiologiTTE.pdf");
                                 try {
                                     HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -4208,6 +4227,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
                                     JOptionPane.showMessageDialog(null,""+e);
                                 }
                             }
+                            iyemcetak=null;
                         }
                     }
                     this.setCursor(Cursor.getDefaultCursor());

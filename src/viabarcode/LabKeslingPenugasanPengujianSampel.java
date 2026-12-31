@@ -1133,12 +1133,15 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
         }else if(jml==0){
             Valid.textKosong(TCariPeriksa,"Data Permintaan");
         }else{
-            Sequel.queryu("delete from temporary");
+            StringBuilder iyemcetak = new StringBuilder();
             for(i=0;i<tbPermintaan.getRowCount();i++){
                 if(tbPermintaan.getValueAt(i,0).toString().equals("true")){
-                    Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                        "0",tbPermintaan.getValueAt(i,1).toString(),tbPermintaan.getValueAt(i,2).toString(),tbPermintaan.getValueAt(i,3).toString(),tbPermintaan.getValueAt(i,5).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                    });
+                    iyemcetak.append("{").
+                                    append("\"temp1\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,1).toString())).append("\",").
+                                    append("\"temp2\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,2).toString())).append("\",").
+                                    append("\"temp3\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,3).toString())).append("\",").
+                                    append("\"temp4\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,5).toString())).append("\"").
+                                append("},");
                 }
             }
 
@@ -1160,7 +1163,8 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KdPJ.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NmPJ.getText()+"\nID "+(finger.equals("")?KdPJ.getText():finger)+"\n"+TanggalPenugasan.getSelectedItem());
-            Valid.MyReport("rptPenugasanPengujianSampelLaboratKesling.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",param);
+            Valid.MyReportjson("rptPenugasanPengujianSampelLaboratKesling.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param);
+            iyemcetak=null;
         }
         this.setCursor(Cursor.getDefaultCursor());
         }else if(pilihan.equals("Laporan PDF E-Sign")){
@@ -1223,12 +1227,15 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                 Valid.textKosong(TCariPeriksa,"Data Permintaan");
             }else{
                 if(akses.getkode().equals(KdPJ.getText())){
-                    Sequel.queryu("delete from temporary");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPermintaan.getRowCount();i++){
                         if(tbPermintaan.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                "0",tbPermintaan.getValueAt(i,1).toString(),tbPermintaan.getValueAt(i,2).toString(),tbPermintaan.getValueAt(i,3).toString(),tbPermintaan.getValueAt(i,5).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,5).toString())).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1249,7 +1256,7 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#1A");
-                    if(Valid.MyReportPDF2("rptPenugasanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptPenugasanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param)){
                         File f = new File("./report/rptPenugasanPengujianSampelLaboratKeslingTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAPISERTISIGN());
@@ -1290,6 +1297,7 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                             JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                         }
                     }
+                    iyemcetak=null;
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa ditandatangani oleh petugas yang bersangkutan..!!");
                 }
@@ -1373,12 +1381,15 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                 Valid.textKosong(TCariPeriksa,"Data Permintaan");
             }else{
                 if(akses.getkode().equals(KdPJ.getText())){
-                    Sequel.queryu("delete from temporary");
+                    StringBuilder iyemcetak = new StringBuilder();
                     for(i=0;i<tbPermintaan.getRowCount();i++){
                         if(tbPermintaan.getValueAt(i,0).toString().equals("true")){
-                            Sequel.menyimpan("temporary","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",38,new String[]{
-                                "0",tbPermintaan.getValueAt(i,1).toString(),tbPermintaan.getValueAt(i,2).toString(),tbPermintaan.getValueAt(i,3).toString(),tbPermintaan.getValueAt(i,5).toString(),"","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""
-                            });
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,1).toString())).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,2).toString())).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,3).toString())).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(tbPermintaan.getValueAt(i,5).toString())).append("\"").
+                                        append("},");
                         }
                     }
 
@@ -1399,7 +1410,7 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                     param.put("emailrs",akses.getemailrs());
                     param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                     param.put("finger","#");
-                    if(Valid.MyReportPDF2("rptPenugasanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",param)){
+                    if(Valid.MyReportjsonPDF2("rptPenugasanPengujianSampelLaboratKeslingTTE.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",iyemcetak,param)){
                         File f = new File("./report/rptPenugasanPengujianSampelLaboratKeslingTTE.pdf");
                         try {
                             HttpPost post = new HttpPost(koneksiDB.URLAKSESFILEESIGN());
@@ -1455,6 +1466,7 @@ public final class LabKeslingPenugasanPengujianSampel extends javax.swing.JDialo
                             JOptionPane.showMessageDialog(null,""+e);
                         }
                     }
+                    iyemcetak=null;
                 }
             }
             this.setCursor(Cursor.getDefaultCursor());

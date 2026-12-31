@@ -20,7 +20,7 @@
                 $codernik       = validTeks4((isset($_GET['codernik'])?$_GET['codernik']:NULL),30);
                 $statusBayar    = validTeks4((isset($_GET['statusbayar'])?$_GET['statusbayar']:'Sudah Bayar'),40);
                 $keyword        = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),20);
-                $statuskirim    = validTeks(str_replace("_"," ",isset($_GET['statuskirim']))?str_replace("_"," ",$_GET['statuskirim']):NULL);
+                $statuskirim    = validTeks(isset($_GET['statuskirim'])?str_replace("_"," ",$_GET['statuskirim']):NULL);
                 echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
@@ -36,7 +36,7 @@
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
                     $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30);
-                    $statuskirim    = validTeks4((str_replace("_"," ",isset($_POST['statuskirim']))?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
+                    $statuskirim    = validTeks4((isset($_POST['statuskirim'])?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
             }
             if(empty($tahunawal)){
                 $tahunawal=date('Y');
@@ -173,6 +173,9 @@
                 $_sql   = "select bridging_sep.no_kartu,bridging_sep.no_sep,bridging_sep.nomr,bridging_sep.nama_pasien,bridging_sep.tanggal_lahir,bridging_sep.jkel,bridging_sep.tglsep,bridging_sep.tglpulang,bridging_sep.jnspelayanan,bridging_sep.klsrawat,bridging_sep.no_rawat,bridging_sep.asal_rujukan,bridging_sep.klsnaik from bridging_sep where bridging_sep.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
                 $baris  = mysqli_fetch_array($hasil);
+                if(!$baris){
+                    exit("<b style='color:red'>Data SEP tidak ditemukan..!!</b>");
+                }
                 $gender = "";
                 if($baris["jkel"]=="L"){
                     $gender="1";
@@ -330,6 +333,9 @@
                 $_sql   = "select bridging_sep_internal.no_kartu,bridging_sep_internal.no_sep,bridging_sep_internal.nomr,bridging_sep_internal.nama_pasien,bridging_sep_internal.tanggal_lahir,bridging_sep_internal.jkel,bridging_sep_internal.tglsep,bridging_sep_internal.tglpulang,bridging_sep_internal.jnspelayanan,bridging_sep_internal.klsrawat,bridging_sep_internal.no_rawat,bridging_sep_internal.asal_rujukan,bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
                 $baris  = mysqli_fetch_array($hasil);
+                if(!$baris){
+                    exit("<b style='color:red'>Data SEP tidak ditemukan..!!</b>");
+                }
                 $gender = "";
                 if($baris["jkel"]=="L"){
                     $gender="1";

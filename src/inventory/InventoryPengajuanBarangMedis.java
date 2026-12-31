@@ -57,6 +57,7 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
     private volatile boolean ceksukses = false;
     private DlgCariPegawai pegawai;
     private DlgCariDataKonversi datakonversi;
+    public boolean tampilkan=true;
     /** Creates new form DlgProgramStudi
      * @param parent
      * @param modal */
@@ -784,6 +785,7 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
     }//GEN-LAST:event_btnPetugasActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        if(tampilkan==true){
         try {
             if(Valid.daysOld("./cache/pengajuanobat.iyem")<8){
                 runBackground(() ->tampil2());
@@ -792,6 +794,7 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
             }
         } catch (Exception e) {
         }
+    }
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -1114,6 +1117,14 @@ public class InventoryPengajuanBarangMedis extends javax.swing.JDialog {
     private void LoadData(){
         tampil();
         tampil2();
+    }
+
+    public DefaultTableModel tabMode(){
+        return tabMode;
+    }
+
+    public void panggilgetData(){
+        getData();
     }
 
     private void runBackground(Runnable task) {

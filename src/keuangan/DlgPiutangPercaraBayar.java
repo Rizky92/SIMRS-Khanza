@@ -529,7 +529,7 @@ public class DlgPiutangPercaraBayar extends javax.swing.JDialog {
                         break;
                     case "Laporan 5 (Jasper)":
 
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){
                             stringpiutang="";
                             try {
@@ -543,12 +543,14 @@ public class DlgPiutangPercaraBayar extends javax.swing.JDialog {
                             } catch (Exception e) {
                                 stringsisapiutang="";
                             }
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`")+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`")+"','"+
-                                            stringpiutang+"','"+stringsisapiutang+"','"+
-                                            Objects.toString(tabMode.getValueAt(i,5),"").replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Piutang Per Cara Bayar");
+                            iyemcetak.append("{").
+                                            append("\"temp1\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,0),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp2\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,1),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp3\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,2),"").replaceAll("'","`"))).append("\",").
+                                            append("\"temp4\":\"").append(Valid.teksJson(stringpiutang)).append("\",").
+                                            append("\"temp5\":\"").append(Valid.teksJson(stringsisapiutang)).append("\",").
+                                            append("\"temp6\":\"").append(Valid.teksJson(Objects.toString(tabMode.getValueAt(i,5),"").replaceAll("'","`"))).append("\"").
+                                        append("},");
                         }
 
                         Map<String, Object> param = new HashMap<>();
@@ -559,7 +561,8 @@ public class DlgPiutangPercaraBayar extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptPiutangPerCaraBayar.jasper","report","[ Piutang Per Cara Bayar ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptPiutangPerCaraBayar.jasper","report","[ Piutang Per Cara Bayar ]",iyemcetak,param);
+                        iyemcetak=null;
                         break;
                 }
             }catch(Exception e){

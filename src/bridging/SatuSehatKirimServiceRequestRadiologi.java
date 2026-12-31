@@ -57,7 +57,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private String link="",json="",iddokter="",idpasien="";
+    private String link="",idsatusehat="",json="",iddokter="",idpasien="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -159,6 +159,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
 
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            idsatusehat=koneksiDB.IDSATUSEHAT();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         }
@@ -719,7 +720,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                         "\"resourceType\": \"ServiceRequest\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+idsatusehat+"\"," +
                                                 "\"value\": \""+acsn+"\"" +
                                             "}" +
                                         "]," +
@@ -759,7 +760,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                             "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"performer\": [{" +
-                                            "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                             "\"display\": \"Ruang Radiologi/Petugas Radiologi\"" +
                                         "}]," +
                                         "\"reasonCode\": [" +
@@ -845,7 +846,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                         "\"id\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
                                         "\"identifier\": [" +
                                             "{" +
-                                                "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                                "\"system\": \"http://sys-ids.kemkes.go.id/acsn/"+idsatusehat+"\"," +
                                                 "\"value\": \""+acsn+"\"" +
                                             "}" +
                                         "]," +
@@ -885,7 +886,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                             "\"display\": \""+tbObat.getValueAt(i,6).toString().replace("\\", "/").replace("\"", "'")+"\"" +
                                         "}," +
                                         "\"performer\": [{" +
-                                            "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"," +
+                                            "\"reference\": \"Organization/"+idsatusehat+"\"," +
                                             "\"display\": \"Ruang Radiologi/Petugas Radiologi\"" +
                                         "}]," +
                                         "\"reasonCode\": [" +
