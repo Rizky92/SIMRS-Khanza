@@ -10,6 +10,9 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -17,8 +20,8 @@
     </head>
     <body>
     <?php
-        $keyword = validTeks(isset($_GET['keyword'])?$_GET['keyword']:NULL);
-        $id      = validTeks(isset($_GET['id'])?$_GET['id']:NULL);
+        $keyword = validTeks(isset($iyem['keyword'])?$iyem['keyword']:NULL);
+        $id      = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
         $_sql2   = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil2  = bukaquery($_sql2);
         $baris2  = mysqli_fetch_row($hasil2);

@@ -7,6 +7,7 @@
     }
     session_start();
     include_once "../conf/conf.php";
+    amankanHalaman();
     include_once "conf/command.php";
     $act=isset($_GET['act'])?$_GET['act']:NULL;
     if ($act=="login"){

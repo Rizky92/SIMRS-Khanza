@@ -1,6 +1,7 @@
 <?php
     include_once "conf/command.php";
     require_once('../conf/conf.php');
+    amankanHalaman();
 
     $iyem = $_GET;
     unset($iyem['act']);

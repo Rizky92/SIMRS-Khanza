@@ -1,6 +1,7 @@
 <?php
     include_once "conf/command.php";
     require_once('../conf/conf.php');
+    amankanHalaman();
 
     $cari    = isset($_GET['iyem'])?trim($_GET['iyem']):NULL;
     $cari    = json_decode(encrypt_decrypt($cari,"d"),true);
@@ -17,7 +18,7 @@
             $nopernyataan=validTeks(isset($cari['nopernyataan'])?$cari['nopernyataan']:"");
             if(isset($_COOKIE[session_name()])&&($_COOKIE[session_name()]===session_id())){ session_regenerate_id(true); }
             $_SESSION['ses_admin_penolakanresusitasi']="admin";
-            $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt("{\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\",\"nopernyataan\":\"".$nopernyataan."\"}","e");
+            $url = "index.php?act=Kamera2&iyem=".encrypt_decrypt(json_encode(array("usere"=>USERHYBRIDWEB,"passwordte"=>buatPassHybrid(),"nopernyataan"=>$nopernyataan)),"e");
         }
     }
     header("Location:".$url);

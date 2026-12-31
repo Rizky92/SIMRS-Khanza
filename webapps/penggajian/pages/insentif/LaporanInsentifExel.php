@@ -4,6 +4,7 @@
     header("Pragma: no-cache");
     header("Expires: 0");
     include '../../../conf/conf.php';
+    amankanHalaman();
     $_sql     = "SELECT * FROM set_tahun";
     $hasil    = bukaquery($_sql);
     $baris    = mysqli_fetch_row($hasil);

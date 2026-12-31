@@ -10,6 +10,9 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -17,7 +20,7 @@
     </head>
     <body>
    <?php
-        $keyword = isset($_GET['keyword'])?$_GET['keyword']:"";
+        $keyword = isset($iyem['keyword'])?$iyem['keyword']:"";
         $keyword = validTeks($keyword);
         $_sql    = "SELECT stts_wp.stts,stts_wp.ktg FROM stts_wp where stts_wp.stts like '%".$keyword."%' or stts_wp.ktg like '%".$keyword."%' ORDER BY stts_wp.stts ASC ";
         $hasil   = bukaquery($_sql);

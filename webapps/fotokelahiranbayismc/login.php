@@ -1,6 +1,7 @@
 <?php
     include_once "conf/command.php";
     require_once('../conf/conf.php');
+    amankanHalaman();
     $usere      = isset($_GET['usere']) ? trim($_GET['usere']) : null;
     $passwordte = isset($_GET['passwordte']) ? trim($_GET['passwordte']) : null;
     $url        = "index.php?act=Home";

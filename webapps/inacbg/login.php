@@ -1,6 +1,7 @@
 <?php
     include_once "conf/command.php";
     require_once('../conf/conf.php');
+    amankanHalaman();
 
     $usere      = isset($_GET['usere'])?trim($_GET['usere']):NULL;
     $passwordte = isset($_GET['passwordte'])?trim($_GET['passwordte']):NULL;
@@ -19,11 +20,11 @@
             $codernik= validTeks4((isset($_GET['codernik'])?$_GET['codernik']:""),30);
             $page    = isset($_GET['page'])?$_GET['page']:"";
             if(($page=="KlaimBaruOtomatis")){
-                $url = "index.php?act=KlaimBaruOtomatis&codernik=".$codernik;
+                $url = "index.php?act=KlaimBaruOtomatis&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");
             }else if(($page=="KlaimBaruManual")){
-                $url = "index.php?act=KlaimBaruManual&action=no&codernik=".$codernik;
+                $url = "index.php?act=KlaimBaruManual&action=no&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");
             }else if(($page=="KlaimBaruManual2")){
-                $url = "index.php?act=KlaimBaruManual2&action=no&codernik=".$codernik;
+                $url = "index.php?act=KlaimBaruManual2&action=no&iyem=".encrypt_decrypt(json_encode(array("codernik"=>$codernik)),"e");
             } else if ($page === 'DetailKirimSmc') {
                 $url = "index.php?act=DetailKirimSmc&" . http_build_query(array_intersect_key($_GET, array_flip(['nosep', 'codernik', 'corona', 'sukses', 'action', 'grouper'])));
             } else if ($page === 'DetailKirimSmc2') {

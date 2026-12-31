@@ -3,6 +3,7 @@
         exit(header("Location:../index.php"));
     }
     require_once('../conf/conf.php');
+    amankanHalaman();
 
     if (!defined('__DEBUG_ENABLED')) {
         define('__DEBUG_ENABLED', false);

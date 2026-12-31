@@ -34,6 +34,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -2980,7 +2981,7 @@ public class DlgBarang extends javax.swing.JDialog {
                             rs.getDouble("stokminimal"),
                             rs.getString("kdjns"),
                             rs.getString("nama"),
-                            rs.getString("expire"),
+                            Objects.toString(rs.getString("expire"),""),
                             rs.getString("kode_industri"),
                             rs.getString("nama_industri"),
                             rs.getString("kode_kategori"),
@@ -3189,7 +3190,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         rs.getDouble("stokminimal"),
                         rs.getString("kdjns"),
                         rs.getString("nama"),
-                        rs.getString("expire"),
+                        Objects.toString(rs.getString("expire"),""),
                         rs.getString("kode_industri"),
                         rs.getString("nama_industri"),
                         rs.getString("kode_kategori"),
@@ -3344,7 +3345,7 @@ public class DlgBarang extends javax.swing.JDialog {
                         rs.getDouble("stokminimal"),
                         rs.getString("kdjns"),
                         rs.getString("nama"),
-                        rs.getString("expire"),
+                        Objects.toString(rs.getString("expire"),""),
                         rs.getString("kode_industri"),
                         rs.getString("nama_industri"),
                         rs.getString("kode_kategori"),
@@ -3446,7 +3447,7 @@ public class DlgBarang extends javax.swing.JDialog {
                                 rs.getDouble("stokminimal"),
                                 rs.getString("kdjns"),
                                 rs.getString("nama"),
-                                rs.getString("expire"),
+                                Objects.toString(rs.getString("expire"),""),
                                 rs.getString("kode_industri"),
                                 rs.getString("nama_industri"),
                                 rs.getString("kode_kategori"),
@@ -3522,7 +3523,7 @@ public class DlgBarang extends javax.swing.JDialog {
                                 rs.getDouble("stokminimal"),
                                 rs.getString("kdjns"),
                                 rs.getString("nama"),
-                                rs.getString("expire"),
+                                Objects.toString(rs.getString("expire"),""),
                                 rs.getString("kode_industri"),
                                 rs.getString("nama_industri"),
                                 rs.getString("kode_kategori"),

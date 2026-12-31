@@ -473,6 +473,7 @@ import inventory.DlgSisaStok;
 import inventory.DlgStokPasien;
 import inventory.InventoryCariResepLuar;
 import inventory.InventoryHibahObatBHP;
+import inventory.InventoryIndikatorPengelolaanObat;
 import inventory.InventoryNilaiPenerimaanVendorFarmasiPerBulan;
 import inventory.InventoryObatBHPTidakBergerak;
 import inventory.InventoryPengajuanBarangMedis;
@@ -18677,6 +18678,18 @@ public class frmUtama extends javax.swing.JFrame {
         DlgHome.dispose();
         this.setCursor(Cursor.getDefaultCursor());
     }
+    
+    private void btnIndikatorPengelolaanObatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        InventoryIndikatorPengelolaanObat form=new InventoryIndikatorPengelolaanObat(this,false);
+        form.isCek();
+        form.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
+        form.setLocationRelativeTo(PanelUtama);
+        form.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
 
     private void btnPenilaianAwalKeperawatanIGDActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
@@ -25120,7 +25133,7 @@ public class frmUtama extends javax.swing.JFrame {
             btnPCRAICRAJadwalMonitoringKonstruksi,btnPCRAICRAJadwalMonitoringInfeksi,btnPCRAICRAPengingatMonitoringKonstruksi,btnPCRAICRAPengingatMonitoringInfeksi,btnPCRAICRAAnalisisTemuanKonstruksi,
             btnPCRAICRAAnalisisTemuanInfeksi,btnPCRAICRARekapKinerjaKontraktor,btnPCRAICRARekapKepatuhanKonstruksi,btnPCRAICRARekapKepatuhanInfeksi,btnKirimNutritionOrderSatuSehat,
             btnPenilaianAwalKeperawatanInvasifNonBedah,btnKirimObservationRadiologiSatuSehat,btnMappingDietSatuSehat,btnMappingPenjabSatuSehat,btnCoverageSatuSehat,
-            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat;
+            btnPenilaianAwalFungsiKognitifMoCAINA,btnRencanaKebutuhanObat,btnIndikatorPengelolaanObat;
 
     public void isWall(){
         try{
@@ -25903,6 +25916,11 @@ public class frmUtama extends javax.swing.JFrame {
 
             if(akses.getrencana_kebutuhan_obat()==true){
                 Panelmenu.add(btnRencanaKebutuhanObat);
+                jmlmenu++;
+            }
+            
+            if(akses.getindikator_pengelolaan_obat()==true){
+                Panelmenu.add(btnIndikatorPengelolaanObat);
                 jmlmenu++;
             }
 
@@ -32283,6 +32301,11 @@ public class frmUtama extends javax.swing.JFrame {
 
         if(akses.getrencana_kebutuhan_obat()==true){
             Panelmenu.add(btnRencanaKebutuhanObat);
+            jmlmenu++;
+        }
+        
+        if(akses.getindikator_pengelolaan_obat()==true){
+            Panelmenu.add(btnIndikatorPengelolaanObat);
             jmlmenu++;
         }
 
@@ -38875,6 +38898,13 @@ public class frmUtama extends javax.swing.JFrame {
                 Panelmenu.add(btnRencanaKebutuhanObat);
                 jmlmenu++;
             }
+        }
+        
+        if(akses.getindikator_pengelolaan_obat()==true){
+            if(btnIndikatorPengelolaanObat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnIndikatorPengelolaanObat);
+                jmlmenu++;
+            }                
         }
 
         if(akses.getringkasan_pengajuan_obat()==true){
@@ -52610,6 +52640,14 @@ public class frmUtama extends javax.swing.JFrame {
         btnRencanaKebutuhanObat.setName("btnRencanaKebutuhanObat");
         btnRencanaKebutuhanObat.setPreferredSize(new java.awt.Dimension(200, 90));
         btnRencanaKebutuhanObat.addActionListener(this::btnRencanaKebutuhanObatActionPerformed);
+
+        btnIndikatorPengelolaanObat = new widget.ButtonBig();
+        btnIndikatorPengelolaanObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/indikator_pengelolaan_obat.png")));
+        btnIndikatorPengelolaanObat.setText("Indikator Pengelolaan Obat");
+        btnIndikatorPengelolaanObat.setIconTextGap(0);
+        btnIndikatorPengelolaanObat.setName("btnIndikatorPengelolaanObat");
+        btnIndikatorPengelolaanObat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnIndikatorPengelolaanObat.addActionListener(this::btnIndikatorPengelolaanObatActionPerformed);
     }
 
     private widget.ButtonBig btnBPJSKompilasiBerkasKlaimSmc, btnUserSmc, btnSetAksesEditSementaraSmc, btnBPJSAntreanPerKodebookingMobileJKNSmc, btnSetTampilJenisObatResepSmc, btnSetPintuPoliSmc,

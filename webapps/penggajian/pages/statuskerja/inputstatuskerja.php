@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div align="center" class="link">
@@ -14,7 +16,7 @@
             <?php
                 /*
                 $action   = isset($_GET['action'])?validTeks($_GET['action']):NULL;
-                $stts     = validTeks(isset($_GET['stts'])?str_replace("_"," ",$_GET['stts']):NULL);
+                $stts     = validTeks(isset($iyem['stts'])?$iyem['stts']:NULL);
                 if($action != "UBAH"){
                     $ktg          = "";
                     $indek        = "";

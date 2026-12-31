@@ -1,5 +1,6 @@
 <?php
     include '../../../conf/conf.php';
+    amankanHalaman();
     $_sql         = "SELECT * FROM set_tahun";
     $hasil        = bukaquery($_sql);
     $baristahun   = mysqli_fetch_row($hasil);
@@ -139,7 +140,6 @@
                         or pegawai.jbtn like '%".$keyword."%' or pegawai.pendidikan like '%".$keyword."%'
                         or jnj_jabatan.nama like '%".$keyword."%' or departemen.nama like '%".$keyword."%') order by pegawai.id ASC ";
                 $hasil=bukaquery($_sql);
-                $jumlah=mysqli_num_rows($hasil);
 
                         $ttlgapok=0;
                         $ttltnjjbtn=0;

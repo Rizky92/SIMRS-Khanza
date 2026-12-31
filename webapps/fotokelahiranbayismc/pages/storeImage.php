@@ -1,5 +1,6 @@
 <?php
 require_once('../../conf/conf.php');
+amankanHalaman();
 
 $no_rkm_medis = validTeks4($_POST["no_rkm_medis"], 15);
 

@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
 <div class="entry">
@@ -42,11 +44,12 @@
                         <td width='20%'><div align='center'>Index</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
+                        $iyemlink2 = encrypt_decrypt(json_encode(array("kode_pencapaian"=>$baris[0])),"e");
                         echo "<tr class='isi'>
 			<td>
                                   <center>
-                                        <a href=?act=InputPencapaianKinerja&action=UBAH&kode_pencapaian=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                        <a href="?act=ListPencapaianKinerja&action=HAPUS&kode_pencapaian=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href=?act=InputPencapaianKinerja&action=UBAH&iyem=".$iyemlink2.">[edit]</a>";?>
+                                        <a href="?act=ListPencapaianKinerja&action=HAPUS&iyem=<?php echo $iyemlink2; ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                 </td>
@@ -70,7 +73,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" pencapaian_kinerja "," kode_pencapaian ='".validTeks(isset($_GET['kode_pencapaian'])?$_GET['kode_pencapaian']:"")."' ","?act=ListPencapaianKinerja");
+                Hapus(" pencapaian_kinerja "," kode_pencapaian ='".validTeks(isset($iyem['kode_pencapaian'])?$iyem['kode_pencapaian']:"")."' ","?act=ListPencapaianKinerja");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -78,9 +81,10 @@
     ?>
     </div>
     <?php
+        $iyemlink = encrypt_decrypt(json_encode(array("keyword"=>$keyword)),"e");
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>
-                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerja.php?&keyword=".urlencode($keyword).">Laporan</a> | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerjaExel.php?&keyword=".urlencode($keyword).">Excel</a> |</div></td>
+                    <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerja.php?iyem=".$iyemlink.">Laporan</a> | <a target=_blank href=../penggajian/pages/pencapaiankinerja/LaporanPencapaianKinerjaExel.php?iyem=".$iyemlink.">Excel</a> |</div></td>
                 </tr>
              </table>");
     ?>

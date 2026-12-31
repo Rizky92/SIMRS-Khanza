@@ -159,38 +159,39 @@
                                     $indexevaluasi+$indexpencapaian)*($baris["pengurang"]/100);
                         }
 
+                        $iyemlink = encrypt_decrypt(json_encode(array("id"=>$baris[0])),"e");
                         echo "<tr class='isi' title='$baris[1] $baris[2]'>
                                   <td width='70'>
                                         <center>
-                                        <a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>[edit]</a>";
+                                        <a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">[edit]</a>";
                            echo "       </center>
                                 </td>
-                                <td><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nik"]."</a></td>
-                                <td><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["nama"]."</a></td>
-                                <td><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["jbtn"]."</a></td>
-                                <td><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["pendidikan"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["mulai_kerja"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["lama"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["index_pendidikan"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>$masa_kerja</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["index_status"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["indekjabatan"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["indekkelompok"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["indekresiko"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["indekemergency"]."</a></td>
-                                <td align='center'><a href=?act=DetailEvaluasiKinerja&action=TAMBAH&id=$baris[0]>".$indexevaluasi."</a></td>
-                                <td align='center'><a href=?act=DetailPencapaianKinerja&action=TAMBAH&id=$baris[0]>".$indexpencapaian."</a></td>
-                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>".$baris["index_struktural"]."</a></td>
-                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>".$baris["pengurang"]." %</a></td>
-                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>$total</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["mulai_kontrak"]."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["lamakontrak"]."</a></td>
-                                <td><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".formatDuit($gapok)."</a></td>
-                                <td align='center'><a href=?act=InputPegawai&action=UBAH&id=$baris[0]>".$baris["hakcuti"]."</a></td>
-                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>$ttlc</a></td>
-                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>".($baris["hakcuti"]-$ttlc)."</a></td>
-                                <td><a href=?act=EditIndexPegawai&action=UBAH&id=$baris[0]>".formatDuit($baris["dankes"])."</a></td>
-                                <td><a href=?act=SisaDankes&id=$baris[0]&action=TAMBAH>".formatDuit($baris["dankes"]-$baris["ambildankes"])."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nik"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["nama"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["jbtn"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["pendidikan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["mulai_kerja"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["lama"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["index_pendidikan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">$masa_kerja</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["index_status"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["indekjabatan"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["indekkelompok"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["indekresiko"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["indekemergency"]."</a></td>
+                                <td align='center'><a href=?act=DetailEvaluasiKinerja&action=TAMBAH&iyem=".$iyemlink.">".$indexevaluasi."</a></td>
+                                <td align='center'><a href=?act=DetailPencapaianKinerja&action=TAMBAH&iyem=".$iyemlink.">".$indexpencapaian."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["index_struktural"]."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["pengurang"]." %</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">$total</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["mulai_kontrak"]."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["lamakontrak"]."</a></td>
+                                <td><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".formatDuit($gapok)."</a></td>
+                                <td align='center'><a href=?act=InputPegawai&action=UBAH&iyem=".$iyemlink.">".$baris["hakcuti"]."</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">$ttlc</a></td>
+                                <td align='center'><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">".($baris["hakcuti"]-$ttlc)."</a></td>
+                                <td><a href=?act=EditIndexPegawai&action=UBAH&iyem=".$iyemlink.">".formatDuit($baris["dankes"])."</a></td>
+                                <td><a href=?act=SisaDankes&action=TAMBAH&iyem=".$iyemlink.">".formatDuit($baris["dankes"]-$baris["ambildankes"])."</a></td>
                               </tr>";
                     }
             echo "</table>";
@@ -233,9 +234,10 @@
     </form>
        <?php
             if($jumlah>0) {
+                $iyemlink = encrypt_decrypt(json_encode(array("status"=>$status,"keyword"=>$keyword)),"e");
                 echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
-                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndex.php?status=".urlencode($status)."&keyword=".urlencode($keyword)."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndexExcel.php?status=".urlencode($status)."&keyword=".urlencode($keyword).">Excel</a> |</div></td>
+                        <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndex.php?iyem=".$iyemlink."> Laporan </a> | <a target=_blank href=../penggajian/pages/pegawai/LaporanIndexExcel.php?iyem=".$iyemlink.">Excel</a> |</div></td>
                     </tr>
                  </table>");
              }

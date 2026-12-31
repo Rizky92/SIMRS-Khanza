@@ -2,25 +2,27 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
 	<form name="frm_aturadmin" onsubmit="return validasiIsi();" method="post" action="" enctype=multipart/form-data>
         <?php
                 echo "";
-                $tahunawal      = validTeks4((isset($_GET['tahunawal'])?$_GET['tahunawal']:NULL),4);
-                $bulanawal      = validTeks4((isset($_GET['bulanawal'])?$_GET['bulanawal']:NULL),2);
-                $tanggalawal    = validTeks4((isset($_GET['tanggalawal'])?$_GET['tanggalawal']:NULL),2);
-                $tahunakhir     = validTeks4((isset($_GET['tahunakhir'])?$_GET['tahunakhir']:NULL),4);
-                $bulanakhir     = validTeks4((isset($_GET['bulanakhir'])?$_GET['bulanakhir']:NULL),2);
-                $tanggalakhir   = validTeks4((isset($_GET['tanggalakhir'])?$_GET['tanggalakhir']:NULL),2);
+                $tahunawal      = validTeks4((isset($iyem['tahunawal'])?$iyem['tahunawal']:NULL),4);
+                $bulanawal      = validTeks4((isset($iyem['bulanawal'])?$iyem['bulanawal']:NULL),2);
+                $tanggalawal    = validTeks4((isset($iyem['tanggalawal'])?$iyem['tanggalawal']:NULL),2);
+                $tahunakhir     = validTeks4((isset($iyem['tahunakhir'])?$iyem['tahunakhir']:NULL),4);
+                $bulanakhir     = validTeks4((isset($iyem['bulanakhir'])?$iyem['bulanakhir']:NULL),2);
+                $tanggalakhir   = validTeks4((isset($iyem['tanggalakhir'])?$iyem['tanggalakhir']:NULL),2);
                 $action         = validTeks(isset($_GET['action'])?$_GET['action']:NULL);
-                $no_sep         = validTeks4((isset($_GET['no_sep'])?$_GET['no_sep']:NULL),30);
-                $norawat        = validTeks4((isset($_GET['norawat'])?$_GET['norawat']:NULL),20);
-                $codernik       = validTeks4((isset($_GET['codernik'])?$_GET['codernik']:NULL),30);
-                $statusBayar    = validTeks4((isset($_GET['statusbayar'])?$_GET['statusbayar']:'Sudah Bayar'),40);
-                $keyword        = validTeks4((isset($_GET['keyword'])?$_GET['keyword']:NULL),20);
-                $statuskirim    = validTeks(isset($_GET['statuskirim'])?str_replace("_"," ",$_GET['statuskirim']):NULL);
+                $no_sep         = validTeks4((isset($iyem['no_sep'])?$iyem['no_sep']:NULL),30);
+                $norawat        = validTeks4((isset($iyem['norawat'])?$iyem['norawat']:NULL),20);
+                $codernik       = validTeks4((isset($iyem['codernik'])?$iyem['codernik']:NULL),30);
+                $statusBayar    = validTeks4((isset($iyem['statusbayar'])?$iyem['statusbayar']:'Sudah Bayar'),40);
+                $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),20);
+                $statuskirim    = validTeks(isset($iyem['statuskirim'])?$iyem['statuskirim']:NULL);
                 echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
@@ -36,7 +38,7 @@
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
                     $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30);
-                    $statuskirim    = validTeks4((isset($_POST['statuskirim'])?str_replace("_"," ",trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:"")):NULL),40);
+                    $statuskirim    = validTeks4(trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:""),40);
             }
             if(empty($tahunawal)){
                 $tahunawal=date('Y');
@@ -102,15 +104,10 @@
                             <td width='22%'><div align='center'>Diagnosa & Prosedur</div></td>
                             <td width='10%'><div align='center'>Status Data</div></td>
                         </tr>";
-                        $statuskirimurl = str_replace(" ","_",(string)$statuskirim);
                         while($baris = mysqli_fetch_array($hasil)) {
-                            $status="<a href='?act=KlaimBaruManual&action=Kirim&no_sep=".$baris["no_sep"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&statuskirim=$statuskirimurl'>[Kirim]</a>";
-                            $statusdata="Belum Terkirim";
-                            if($baris["jmlterkirim"]>0){
-                                $status="<a href='?act=KlaimBaruManual&action=Kirim&no_sep=".$baris["no_sep"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&statuskirim=$statuskirimurl'>[Kirim Ulang]</a>";
-                                $statusdata="Sudah Terkirim";
-                            }
+                            $statusdata=($baris["jmlterkirim"]>0)?"Sudah Terkirim":"Belum Terkirim";
                             if(($statuskirim=="Semua")||($statuskirim==$statusdata)){
+                                $status="<a href='?act=KlaimBaruManual&action=Kirim&iyem=".encrypt_decrypt(json_encode(array("no_sep"=>$baris["no_sep"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"statuskirim"=>$statuskirim)),"e")."'>".(($statusdata=="Sudah Terkirim")?"[Kirim Ulang]":"[Kirim]")."</a>";
                                 echo "<tr class='isi' title='".$baris["no_rawat"].", ".$baris["no_sep"].", ".$baris["tglsep"].", ".$baris["no_kartu"].", ".$baris["nomr"].", ".$baris["nama_pasien"]."'>
                                         <td valign='middle'>Tgl.SEP : ".$baris["tglsep"]."<br>No.SEP : ".$baris["no_sep"]."<br>No.Kartu : ".$baris["no_kartu"]."</td>
                                         <td valign='middle'>No.Rawat : ".$baris["no_rawat"]."<br>No.MR : ".$baris["nomr"]."<br>Nama Pasien : ".$baris["nama_pasien"]."</td>
@@ -119,11 +116,12 @@
                                         echo $baris["rk_penyakit"]."<br>";
 
                                         echo $baris["rk_prosedur"];
+                                 $iyemlink = encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"statuskirim"=>$statuskirim)),"e");
                                  echo  "</td>
                                         <td valign='middle' align='center'>
-                                            <a href='?act=KlaimBaruManual&action=RiwayatPerawatan&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Riwayat Perawatan]</a><br>
-                                            <a href='?act=KlaimBaruManual&action=DataBilling&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Billing]</a><br>
-                                            <a href='?act=KlaimBaruManual&action=InputDiagnosa&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Input Diagnosa]</a><br>".$status."
+                                            <a href='?act=KlaimBaruManual&action=RiwayatPerawatan&iyem=".$iyemlink."'>[Riwayat Perawatan]</a><br>
+                                            <a href='?act=KlaimBaruManual&action=DataBilling&iyem=".$iyemlink."'>[Billing]</a><br>
+                                            <a href='?act=KlaimBaruManual&action=InputDiagnosa&iyem=".$iyemlink."'>[Input Diagnosa]</a><br>".$status."
                                         </td>
                                      </tr>";
                                  $jumlah++;
@@ -131,13 +129,9 @@
                         }
 
                         while($baris = mysqli_fetch_array($hasilinternal)) {
-                            $status="<a href='?act=KlaimBaruManual&action=KirimInternal&no_sep=".$baris["no_sep"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&statuskirim=$statuskirimurl'>[Kirim]</a>";
-                            $statusdata="Belum Terkirim";
-                            if($baris["jmlterkirim"]>0){
-                                $status="<a href='?act=KlaimBaruManual&action=KirimInternal&no_sep=".$baris["no_sep"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&statuskirim=$statuskirimurl'>[Kirim Ulang]</a>";
-                                $statusdata="Sudah Terkirim";
-                            }
+                            $statusdata=($baris["jmlterkirim"]>0)?"Sudah Terkirim":"Belum Terkirim";
                             if(($statuskirim=="Semua")||($statuskirim==$statusdata)){
+                                $status="<a href='?act=KlaimBaruManual&action=KirimInternal&iyem=".encrypt_decrypt(json_encode(array("no_sep"=>$baris["no_sep"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"statuskirim"=>$statuskirim)),"e")."'>".(($statusdata=="Sudah Terkirim")?"[Kirim Ulang]":"[Kirim]")."</a>";
                                 echo "<tr class='isi' title='".$baris["no_rawat"].", ".$baris["no_sep"].", ".$baris["tglsep"].", ".$baris["no_kartu"].", ".$baris["nomr"].", ".$baris["nama_pasien"]."'>
                                         <td valign='middle'>Tgl.SEP : ".$baris["tglsep"]."<br>No.SEP : ".$baris["no_sep"]."<br>No.Kartu : ".$baris["no_kartu"]."</td>
                                         <td valign='middle'>No.Rawat : ".$baris["no_rawat"]."<br>No.MR : ".$baris["nomr"]."<br>Nama Pasien : ".$baris["nama_pasien"]."</td>
@@ -146,11 +140,12 @@
                                         echo $baris["rk_penyakit"]."<br>";
 
                                         echo $baris["rk_prosedur"];
+                                 $iyemlink = encrypt_decrypt(json_encode(array("norawat"=>$baris["no_rawat"],"tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"statuskirim"=>$statuskirim)),"e");
                                  echo  "</td>
                                         <td valign='middle' align='center'>
-                                            <a href='?act=KlaimBaruManual&action=RiwayatPerawatan&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Riwayat Perawatan]</a><br>
-                                            <a href='?act=KlaimBaruManual&action=DataBilling&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Billing]</a><br>
-                                            <a href='?act=KlaimBaruManual&action=InputDiagnosa&norawat=".$baris["no_rawat"]."&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>[Input Diagnosa]</a><br>".$status."
+                                            <a href='?act=KlaimBaruManual&action=RiwayatPerawatan&iyem=".$iyemlink."'>[Riwayat Perawatan]</a><br>
+                                            <a href='?act=KlaimBaruManual&action=DataBilling&iyem=".$iyemlink."'>[Billing]</a><br>
+                                            <a href='?act=KlaimBaruManual&action=InputDiagnosa&iyem=".$iyemlink."'>[Input Diagnosa]</a><br>".$status."
                                         </td>
                                      </tr>";
                                      $jumlah++;
@@ -328,7 +323,7 @@
                 EditUlangKlaim($baris["no_sep"]);
                 UpdateDataKlaim($baris["no_sep"],$baris["no_kartu"],$baris["tglsep"]." ".getOne("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat='".$baris["no_rawat"]."'"),str_replace("00:00:00","23:59:59",$baris["tglpulang"]),$baris["jnspelayanan"],$baris["klsrawat"],"","","","","",$upgrade_class_ind,$naikkelas,"","",getOne("select pasien_bayi.berat_badan from pasien_bayi where pasien_bayi.no_rkm_medis='".$baris["nomr"]."'"),$discharge_status,$penyakit,$prosedur,$diagnosainacbg,$procedureinacbg, getOne("select biaya_reg from reg_periksa where no_rawat='".$baris["no_rawat"]."'"), $nm_dokter,getKelasRS(),"","","#",$codernik,$baris["no_rawat"],$sistole,$diastole,$asalrujukan);
 
-                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"statuskirim"=>$statuskirim)),"e")."'>";
             }else if($action=="KirimInternal") {
                 $_sql   = "select bridging_sep_internal.no_kartu,bridging_sep_internal.no_sep,bridging_sep_internal.nomr,bridging_sep_internal.nama_pasien,bridging_sep_internal.tanggal_lahir,bridging_sep_internal.jkel,bridging_sep_internal.tglsep,bridging_sep_internal.tglpulang,bridging_sep_internal.jnspelayanan,bridging_sep_internal.klsrawat,bridging_sep_internal.no_rawat,bridging_sep_internal.asal_rujukan,bridging_sep_internal.klsnaik from bridging_sep_internal where bridging_sep_internal.no_sep='".$no_sep."'";
                 $hasil  = bukaquery($_sql);
@@ -488,11 +483,11 @@
                 EditUlangKlaim($baris["no_sep"]);
                 UpdateDataKlaimInternal($baris["no_sep"],$baris["no_kartu"],$baris["tglsep"]." ".getOne("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat='".$baris["no_rawat"]."'"),str_replace("00:00:00","23:59:59",$baris["tglpulang"]),$baris["jnspelayanan"],$baris["klsrawat"],"","","","","",$upgrade_class_ind,$naikkelas,"","",getOne("select pasien_bayi.berat_badan from pasien_bayi where pasien_bayi.no_rkm_medis='".$baris["nomr"]."'"),$discharge_status,$penyakit,$prosedur,$diagnosainacbg,$procedureinacbg, getOne("select biaya_reg from reg_periksa where no_rawat='".$baris["no_rawat"]."'"), $nm_dokter,getKelasRS(),"","","#",$codernik,$baris["no_rawat"],$sistole,$diastole,$asalrujukan);
 
-                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"statuskirim"=>$statuskirim)),"e")."'>";
             }else if(($action=="InputDiagnosa")||($action=="InputCorona")||($action=="RiwayatPerawatan")||($action=="DataBilling")) {
                 HapusAll("temppanggilnorawat");
                 InsertData2("temppanggilnorawat","'$norawat'");
-                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&tahunawal=$tahunawal&bulanawal=$bulanawal&tanggalawal=$tanggalawal&tahunakhir=$tahunakhir&bulanakhir=$bulanakhir&tanggalakhir=$tanggalakhir&codernik=$codernik&action=no&keyword=".urlencode($keyword)."&statuskirim=$statuskirim'>";
+                echo "<meta http-equiv='refresh' content='1;URL=?act=KlaimBaruManual&action=no&iyem=".encrypt_decrypt(json_encode(array("tahunawal"=>$tahunawal,"bulanawal"=>$bulanawal,"tanggalawal"=>$tanggalawal,"tahunakhir"=>$tahunakhir,"bulanakhir"=>$bulanakhir,"tanggalakhir"=>$tanggalakhir,"codernik"=>$codernik,"keyword"=>$keyword,"statuskirim"=>$statuskirim)),"e")."'>";
             }
 
             $BtnKeluar=isset($_POST['BtnKeluar'])?$_POST['BtnKeluar']:NULL;

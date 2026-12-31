@@ -10,6 +10,9 @@
      exit(header("Location:../../index.php"));
  }
  include '../../../conf/conf.php';
+ amankanHalaman();
+ $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+ $iyem = is_array($iyem)?$iyem:array();
 ?>
 <html>
     <head>
@@ -29,7 +32,7 @@
         }else{
             $bulan= $blnini;
         }
-	$id        = validTeks((isset($_GET['id'])?$_GET['id']:""));
+	$id        = validTeks(isset($iyem['id'])?$iyem['id']:"");
         $_sql 	   = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
         $hasil	   = bukaquery($_sql);
         $baris 	   = mysqli_fetch_row($hasil);

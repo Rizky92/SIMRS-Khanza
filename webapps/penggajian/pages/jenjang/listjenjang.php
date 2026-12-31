@@ -2,6 +2,8 @@
     if(strpos(strtolower(rawurldecode($_SERVER['REQUEST_URI'])),"pages")){
         exit(header("Location:../index.php"));
     }
+    $iyem = json_decode((string)encrypt_decrypt(isset($_GET['iyem'])?$_GET['iyem']:"","d"),true);
+    $iyem = is_array($iyem)?$iyem:array();
 ?>
 <div id="post">
     <div class="entry">
@@ -42,11 +44,12 @@
                         <td width='10%'><div align='center'>Index</div></td>
                     </tr>";
                     while($baris = mysqli_fetch_array($hasil)) {
+                        $iyemlink = encrypt_decrypt(json_encode(array("kode"=>$baris[0])),"e");
                         echo "<tr class='isi'>
                                 <td>
                                     <center>
-                                        <a href=?act=InputJenjang&action=UBAH&kode=".str_replace(" ","_",$baris[0]).">[edit]</a>";?>
-                                        <a href="?act=ListJenjang&action=HAPUS&kode=<?php print $baris[0] ?>" >[hapus]</a>
+                                        <a href=?act=InputJenjang&action=UBAH&iyem=".$iyemlink.">[edit]</a>";?>
+                                        <a href="?act=ListJenjang&action=HAPUS&iyem=<?php echo $iyemlink; ?>" >[hapus]</a>
                             <?php
                             echo "</center>
                                </td>
@@ -73,7 +76,7 @@
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUS") {
             try {
-                Hapus(" jnj_jabatan "," kode ='".validTeks(isset($_GET['kode'])?$_GET['kode']:"")."' ","?act=ListJenjang");
+                Hapus(" jnj_jabatan "," kode ='".validTeks(isset($iyem['kode'])?$iyem['kode']:"")."' ","?act=ListJenjang");
             } catch(mysqli_sql_exception $e) {
                 echo "<b style='color:red'>Gagal menghapus</b>";
             }
@@ -82,7 +85,7 @@
     </div>
     <?php
         if(mysqli_num_rows($hasil)!=0) {
-            $iyemlaporan = encrypt_decrypt("{\"keyword\":\"".$keyword."\",\"usere\":\"".USERHYBRIDWEB."\",\"passwordte\":\"".buatPassHybrid()."\"}","e");
+            $iyemlaporan = encrypt_decrypt(json_encode(array("keyword"=>$keyword,"usere"=>USERHYBRIDWEB,"passwordte"=>buatPassHybrid())),"e");
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>
                         <td><div align='left'>Data : $jumlah | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjang.php?iyem=".$iyemlaporan.">Laporan</a> | <a target=_blank href=../penggajian/pages/jenjang/LaporanJenjangExel.php?iyem=".$iyemlaporan.">Excel</a> |</div></td>

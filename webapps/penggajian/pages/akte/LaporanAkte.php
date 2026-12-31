@@ -1,5 +1,6 @@
 <?php
    include '../../../conf/conf.php';
+   amankanHalaman();
    $_sql         = "SELECT * FROM set_tahun";
    $hasil        = bukaquery($_sql);
    $baris        = mysqli_fetch_row($hasil);

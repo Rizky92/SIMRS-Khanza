@@ -3,6 +3,7 @@
         exit(header("Location:../index.php"));
     }
     require_once('../../conf/conf.php');
+    amankanHalaman();
 
     function getKey() {
         $keyRS = "";
