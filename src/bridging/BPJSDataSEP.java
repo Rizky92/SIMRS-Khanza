@@ -478,6 +478,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         ppRujukan = new widget.MenuItem();
         ppDaftarRujukan = new widget.MenuItem();
         MnRujukanKhusus = new widget.MenuItem();
+        MnRujukanKompetensi = new widget.MenuItem();
         ppSuratKontrol = new widget.MenuItem();
         ppSuratPRI = new widget.MenuItem();
         ppProgramPRB = new widget.MenuItem();
@@ -896,6 +897,20 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             }
         });
         Popup.add(MnRujukanKhusus);
+
+        MnRujukanKompetensi.setBackground(new java.awt.Color(255, 255, 254));
+        MnRujukanKompetensi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnRujukanKompetensi.setForeground(java.awt.Color.darkGray);
+        MnRujukanKompetensi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnRujukanKompetensi.setText("Buat Rujukan Keluar Berbasis Kompetensi");
+        MnRujukanKompetensi.setName("MnRujukanKompetensi"); // NOI18N
+        MnRujukanKompetensi.setPreferredSize(new java.awt.Dimension(300, 25));
+        MnRujukanKompetensi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnRujukanKompetensiActionPerformed(evt);
+            }
+        });
+        Popup.add(MnRujukanKompetensi);
 
         ppSuratKontrol.setBackground(new java.awt.Color(255, 255, 254));
         ppSuratKontrol.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -6717,6 +6732,27 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnCariInternalKeyPressed
 
+    private void MnRujukanKompetensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukanKompetensiActionPerformed
+        if((TabRawat.getSelectedIndex()==1)&&(tbDataSEP.getSelectedRow()!= -1)){
+            //rujukan rawat inap dan IGD menurut Playbook langsung ke Satu Sehat, hanya rawat jalan yang melalui BPJS
+            if(Sequel.cariInteger("select count(bridging_sep.no_sep) from bridging_sep where (bridging_sep.jnspelayanan='1' or bridging_sep.kdpolitujuan='IGD') and bridging_sep.no_sep=?",tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),0).toString())>0){
+                if(JOptionPane.showConfirmDialog(rootPane,"SEP ini rawat inap/IGD, rujukannya langsung ke Satu Sehat melalui menu di Kamar Inap/IGD.\nTetap lanjutkan rujukan melalui BPJS..??","Konfirmasi",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION){
+                    return;
+                }
+            }
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            BPJSRujukanKompetensi form=new BPJSRujukanKompetensi(null,false);
+            form.isCek();
+            form.setNoSEP(tbDataSEP.getValueAt(tbDataSEP.getSelectedRow(),0).toString());
+            form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }else{
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data SEP yang mau dibuatkan rujukan...!!!!");
+        }
+    }//GEN-LAST:event_MnRujukanKompetensiActionPerformed
+
     private void MnRujukanKhususActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukanKhususActionPerformed
         if(TNoRw.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
@@ -6996,6 +7032,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private widget.Label LabelPoli6;
     private widget.ComboBox LakaLantas;
     private widget.MenuItem MnRujukanKhusus;
+    private widget.MenuItem MnRujukanKompetensi;
     private widget.TextBox NIK;
     private widget.ComboBox NaikKelas;
     private widget.TextBox NmDPJP;
@@ -7538,6 +7575,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         ppRujukan.setEnabled(akses.getbpjs_rujukan_keluar());
         ppDaftarRujukan.setEnabled(akses.getbpjs_rujukan_keluar());
         MnRujukanKhusus.setEnabled(akses.getbpjs_rujukan_khusus());
+        MnRujukanKompetensi.setEnabled(akses.getsisrute_rujukan_keluar());
         ppCekSEPApotekBPJS.setEnabled(akses.getbpjs_kunjungan_sep_apotek());
     }
 
@@ -7564,6 +7602,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
         ppRujukan.setEnabled(false);
         ppDaftarRujukan.setEnabled(false);
         MnRujukanKhusus.setEnabled(false);
+        MnRujukanKompetensi.setEnabled(false);
     }
 
     public void tutupInput(){

@@ -822,7 +822,7 @@ public class TokoPiutang extends javax.swing.JDialog {
             tbObat.requestFocus();
         }else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Sequel.queryu("delete from temporary_toko");
+            Sequel.queryu("delete from temporary_toko where temp37='"+akses.getalamatip()+"'");
             for(i=0;i<tabMode.getRowCount();i++){
                 try {
                     if(Valid.SetAngka(tabMode.getValueAt(i,0).toString())>0){
@@ -837,13 +837,13 @@ public class TokoPiutang extends javax.swing.JDialog {
                                    tabMode.getValueAt(i,8).toString()+"','"+
                                    tabMode.getValueAt(i,9).toString()+"','"+
                                    tabMode.getValueAt(i,10).toString()+"','"+
-                                   tabMode.getValueAt(i,11).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Piutang");
+                                   tabMode.getValueAt(i,11).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi Piutang");
                     }
                 } catch (Exception e) {
                 }
             }
             this.setCursor(Cursor.getDefaultCursor());
-            Valid.panggilUrl("billing/NotaToko3.php?nonota="+NoNota.getText().replaceAll(" ","_")+"&petugas="+nmptg.getText().replaceAll(" ","_")+"&muka="+UangMuka.getText()+"&ongkir="+Ongkir.getText()+"&tanggal="+Tgl.getSelectedItem()+"&member="+nmmem.getText().replaceAll(" ","_")+"&nomember="+kdmem.getText().replaceAll(" ","_")+"&tgltempo="+TglTempo.getSelectedItem()+"&catatan="+catatan.getText().replaceAll(" ","_")+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
+            Valid.panggilUrl("billing/NotaToko3.php?nonota="+NoNota.getText().replaceAll(" ","_")+"&petugas="+nmptg.getText().replaceAll(" ","_")+"&muka="+UangMuka.getText()+"&ongkir="+Ongkir.getText()+"&tanggal="+Tgl.getSelectedItem()+"&member="+nmmem.getText().replaceAll(" ","_")+"&nomember="+kdmem.getText().replaceAll(" ","_")+"&tgltempo="+TglTempo.getSelectedItem()+"&catatan="+catatan.getText().replaceAll(" ","_")+"&alamatip="+akses.getalamatip()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
         }
     }//GEN-LAST:event_BtnNotaActionPerformed
 

@@ -15,6 +15,7 @@ import bridging.BPJSCekDataIndukKecelakaan;
 import bridging.BPJSCekSuplesiJasaRaharja;
 import bridging.BPJSDataSEP;
 import bridging.BPJSProgramPRB;
+import bridging.BPJSRujukanKompetensi;
 import bridging.BPJSSPRI;
 import bridging.BPJSSuratKontrol;
 import bridging.CoronaPasien;
@@ -24,7 +25,7 @@ import bridging.ICareRiwayatPerawatanFKTP;
 import bridging.INACBGPerawatanCorona;
 import bridging.InhealthDataSJP;
 import bridging.PCareDataPendaftaran;
-import bridging.SisruteRujukanKeluar;
+import bridging.SatuSehatRujukBalik;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -713,7 +714,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnBelumTerbitSEP = new widget.MenuItem();
         MnSJP = new widget.MenuItem();
         MnPCare = new widget.MenuItem();
-        MnRujukSisrute = new widget.MenuItem();
+        MnRujukanKompetensi = new widget.MenuItem();
         ppPasienCorona = new widget.MenuItem();
         ppPerawatanCorona = new widget.MenuItem();
         MnTeridentifikasiTB = new widget.MenuItem();
@@ -3885,21 +3886,21 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         });
         MnBridging.add(MnPCare);
 
-        MnRujukSisrute.setBackground(new java.awt.Color(255, 255, 254));
-        MnRujukSisrute.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnRujukSisrute.setForeground(new java.awt.Color(50, 50, 50));
-        MnRujukSisrute.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnRujukSisrute.setText("Rujuk Keluar Via Sisrute");
-        MnRujukSisrute.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        MnRujukSisrute.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        MnRujukSisrute.setName("MnRujukSisrute"); // NOI18N
-        MnRujukSisrute.setPreferredSize(new java.awt.Dimension(320, 26));
-        MnRujukSisrute.addActionListener(new java.awt.event.ActionListener() {
+        MnRujukanKompetensi.setBackground(new java.awt.Color(255, 255, 254));
+        MnRujukanKompetensi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnRujukanKompetensi.setForeground(new java.awt.Color(50, 50, 50));
+        MnRujukanKompetensi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnRujukanKompetensi.setText("Rujukan Keluar Berbasis Kompetensi");
+        MnRujukanKompetensi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRujukanKompetensi.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRujukanKompetensi.setName("MnRujukanKompetensi"); // NOI18N
+        MnRujukanKompetensi.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnRujukanKompetensi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnRujukSisruteActionPerformed(evt);
+                MnRujukanKompetensiActionPerformed(evt);
             }
         });
-        MnBridging.add(MnRujukSisrute);
+        MnBridging.add(MnRujukanKompetensi);
 
         ppPasienCorona.setBackground(new java.awt.Color(255, 255, 254));
         ppPasienCorona.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -12224,7 +12225,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_MnSJPActionPerformed
 
-    private void MnRujukSisruteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukSisruteActionPerformed
+    private void MnRujukanKompetensiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnRujukanKompetensiActionPerformed
         if(tabModekasir.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
@@ -12234,15 +12235,15 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             akses.setform("DlgKasirRalan");
-            SisruteRujukanKeluar dlgki=new SisruteRujukanKeluar(null,false);
+            BPJSRujukanKompetensi dlgki=new BPJSRujukanKompetensi(null,false);
             dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             dlgki.setLocationRelativeTo(internalFrame1);
             dlgki.isCek();
-            dlgki.setPasien(TNoRw.getText());
+            dlgki.setNoRm(TNoRw.getText(),"2");
             dlgki.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }
-    }//GEN-LAST:event_MnRujukSisruteActionPerformed
+    }//GEN-LAST:event_MnRujukanKompetensiActionPerformed
 
     private void MnTeridentifikasiTBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnTeridentifikasiTBActionPerformed
         if(TPasienCari.getText().trim().equals("")){
@@ -17579,6 +17580,26 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         }
     }
 
+    private void MnRujukBalikSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        if(tabModekasir.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            TCari.requestFocus();
+        }else if(TNoRw.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbKasirRalan.requestFocus();
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            akses.setform("DlgKasirRalan");
+            SatuSehatRujukBalik dlgki=new SatuSehatRujukBalik(null,false);
+            dlgki.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dlgki.setLocationRelativeTo(internalFrame1);
+            dlgki.isCek();
+            dlgki.setNoRm(TNoRw.getText(),"Ralan");
+            dlgki.setVisible(true);
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
+
     private void MnLaporanMESOActionPerformed(java.awt.event.ActionEvent evt) {
         if(tabModekasir.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
@@ -17882,7 +17903,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private widget.MenuItem MnRiwayatPerawatanICareNoKartu;
     private widget.MenuItem MnRiwayatPerawatanICareNoKartu1;
     private widget.MenuItem MnRujuk;
-    private widget.MenuItem MnRujukSisrute;
+    private widget.MenuItem MnRujukanKompetensi;
     private widget.Menu MnRujukan;
     private widget.MenuItem MnSEP;
     private widget.MenuItem MnSJP;
@@ -18055,7 +18076,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                                   MnPersetujuanBimbinganRohani,MnPermintaanPerlindunganDariKekerasan,MnSuratPermohonanPrivasi,MnSuratPermintaanSecondOpinion,MnCetakSuratKeteranganBerobat,MnSuratPenolakanResusitasi,MnCatatanObservasiRuangOperasi,
                                   MnHasilPemeriksaanUSGAbdomen,MnIntervensiNyeriFarmakologi,MnIntervensiNyeriNonFarmakologi,MnPengajuanCutiPerawatanPasien,MnCheckListKriteriaMasukIsolasi,MnSkriningTOLAC,MnAdmisiSkoringTOLAC,
                                   MnMonitoringTOLAC,MnHasilPersalinanTOLAC,MnLaporanReaksiTranfusi,MnPenilaianGRACEScore,MnPenilaianBISHOPScore,MnPenilaianAwalKeperawatanInvasifNonBedah,MnPenilaianAwalFungsiKognitifMoCAINA,MnProfilRingkasRawatJalan,MnHasilPemeriksaanUSGTestis,MnHasilPemeriksaanUSGKepala,
-                                  MnHasilPemeriksaanUSGMammae,MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnPenilaianAwalMedisRalanGigi,MnLaporanMESO;
+                                  MnHasilPemeriksaanUSGMammae,MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnPenilaianAwalMedisRalanGigi,MnLaporanMESO,MnRujukBalikSatuSehat;
     private widget.Menu MnHasilUSG,MnHasilEndoskopi,MnRMSkrining,MnEdukasi,MnRehabMedik,MnRMSkriningRisikoKanker,MnRMSkriningKesehatanGigiMulut,MnSuratPersetujuan,MnSkriningInstrumen,MnSkriningParu,MnCatatanObservasi;
     private javax.swing.JDialog WindowURLSertisign, WindowPhrase;
     private widget.InternalFrame internalFrame9, internalFrame10;
@@ -18352,7 +18373,8 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnDataSEP.setEnabled(akses.getbpjs_sep());
         MnSJP.setEnabled(akses.getinhealth_sjp());
         MnCetakSuratCovid.setEnabled(akses.getsurat_keterangan_covid());
-        MnRujukSisrute.setEnabled(akses.getsisrute_rujukan_keluar());
+        MnRujukanKompetensi.setEnabled(akses.getsisrute_rujukan_keluar());
+        MnRujukBalikSatuSehat.setEnabled(akses.getsisrute_rujukan_keluar());
         MnTeridentifikasiTB.setEnabled(akses.getkemenkes_sitt());
         ppCatatanPasien.setEnabled(akses.getcatatan_pasien());
         MnBilling1.setEnabled(akses.getbilling_ralan());
@@ -20662,6 +20684,18 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnLaporanMESO.setPreferredSize(new java.awt.Dimension(170, 26));
         MnLaporanMESO.addActionListener(this::MnLaporanMESOActionPerformed);
 
+        MnRujukBalikSatuSehat = new widget.MenuItem();
+        MnRujukBalikSatuSehat.setBackground(new java.awt.Color(255, 255, 254));
+        MnRujukBalikSatuSehat.setFont(new java.awt.Font("Tahoma", 0, 11));
+        MnRujukBalikSatuSehat.setForeground(new java.awt.Color(50, 50, 50));
+        MnRujukBalikSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        MnRujukBalikSatuSehat.setText("Rujuk Balik Satu Sehat");
+        MnRujukBalikSatuSehat.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnRujukBalikSatuSehat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnRujukBalikSatuSehat.setName("MnRujukBalikSatuSehat");
+        MnRujukBalikSatuSehat.setPreferredSize(new java.awt.Dimension(320, 26));
+        MnRujukBalikSatuSehat.addActionListener(this::MnRujukBalikSatuSehatActionPerformed);
+
         MnHasilUSG = new widget.Menu();
         MnHasilUSG.setBackground(new java.awt.Color(255, 255, 254));
         MnHasilUSG.setForeground(new java.awt.Color(50, 50, 50));
@@ -20864,7 +20898,8 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnBridging.add(MnSudahTerbitSEP);
         MnBridging.add(MnSJP);
         MnBridging.add(MnPCare);
-        MnBridging.add(MnRujukSisrute);
+        MnBridging.add(MnRujukanKompetensi);
+        MnBridging.add(MnRujukBalikSatuSehat);
         MnBridging.add(ppPasienCorona);
         MnBridging.add(ppPerawatanCorona);
         MnBridging.add(MnTeridentifikasiTB);

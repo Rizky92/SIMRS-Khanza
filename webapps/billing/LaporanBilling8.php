@@ -18,17 +18,17 @@
             if((USERHYBRIDWEB===$usere)&&(cekPassHybrid($passwordte))){
                 $petugas        = validTeks4(str_replace("_"," ",(isset($_GET['petugas'])?$_GET['petugas']:"")),20);
                 $nonota         = validTeks4(str_replace("_"," ",(isset($_GET['nonota'])?$_GET['nonota']:"")),20);
-                $nonota2        = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ranap where temp1='No.Nota'"));
+                $nonota2        = str_replace(": ","",(string)getOne("select temp2 from temporary_bayar_ranap where temp9='$petugas' and temp1='No.Nota'"));
                 $norawat        = getOne("select no_rawat from nota_inap where no_nota='$nonota2'");
                 $tglAwal = getOne("select date_format(reg_periksa.tgl_registrasi, '%d %M %Y') from reg_periksa where reg_periksa.no_rawat = '$norawat'");
                 $jamAwal = getOne("select reg_periksa.jam_reg from reg_periksa where reg_periksa.no_rawat = '$norawat'");
                 $tglAkhir = getOne("select date_format(kamar_inap.tgl_keluar, '%d %M %Y') from kamar_inap where kamar_inap.no_rawat = '$norawat' and kamar_inap.stts_pulang != 'Pindah Kamar' order by tgl_keluar desc, jam_keluar desc");
                 $jamAkhir = getOne("select kamar_inap.jam_keluar from kamar_inap where kamar_inap.no_rawat = '$norawat' and kamar_inap.stts_pulang != 'Pindah Kamar' order by tgl_keluar desc, jam_keluar desc");
-                $hari = getOne("select temp2 from temporary_bayar_ranap where temp1 = 'Tgl.Perawatan'");
+                $hari = getOne("select temp2 from temporary_bayar_ranap where temp9='$petugas' and temp1 = 'Tgl.Perawatan'");
                 $hariA = mb_strpos($hari, '( ');
                 $hariB = mb_strpos($hari, ' )');
                 $hari = mb_substr($hari, $hariA, $hariB - $hariA + mb_strlen($hari));
-                $_sql           = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_bayar_ranap order by no asc";
+                $_sql           = "select temp1, temp2, temp3, temp4, temp5, temp6, temp7, temp8, temp9, temp10, temp11, temp12, temp13, temp14 from temporary_bayar_ranap where temp9='$petugas' order by no asc";
                 $hasil          = bukaquery($_sql);
                 $PNG_TEMP_DIR   = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
                 $PNG_WEB_DIR    = 'temp/';
@@ -36,7 +36,7 @@
 
                 if(mysqli_num_rows($hasil)!=0) {
                     $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
-                    $nominal = (string)getOne("select temp7 from temporary_bayar_ranap where temp1='EKSES'");
+                    $nominal = (string)getOne("select temp7 from temporary_bayar_ranap where temp9='$petugas' and temp1='EKSES'");
                     echo "
                     <table width='".getOne("select kwitansiranap from set_nota")."' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>
                         <tr class='isi12' padding='0' width='100%' height='350px' >
@@ -88,7 +88,7 @@
                                                <td><font color='333333' size='3'  face='Tahoma'>Untuk Pembayaran</font></td>
                                                <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
                                                <td><font color='333333' size='3'  face='Tahoma'>
-                                                    Pelayanan Kesehatan Rawat Inap di ".$setting["nama_instansi"]." a/n ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ranap where temp1='Nama Pasien'")).", RM ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ranap where temp1='No.R.M.'")).",
+                                                    Pelayanan Kesehatan Rawat Inap di ".$setting["nama_instansi"]." a/n ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ranap where temp9='$petugas' and temp1='Nama Pasien'")).", RM ".str_replace(":","",(string)getOne("select temp2 from temporary_bayar_ranap where temp9='$petugas' and temp1='No.R.M.'")).",
                                                     {$tglAwal} {$jamAwal} s.d. {$tglAkhir} {$jamAkhir} {$hari}</font></td>
                                             </tr>
                                             <tr>

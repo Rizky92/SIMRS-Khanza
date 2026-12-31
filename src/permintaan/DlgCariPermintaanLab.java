@@ -5801,7 +5801,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                         dlgro.setLocationRelativeTo(internalFrame1);
                         dlgro.emptTeks();
                         dlgro.isCek();
-                        dlgro.setOrderMEDQLAB(NoPermintaan,NoRawat,"Ralan");
+                        dlgro.setOrderMEDQLAB(NoPermintaan,NoRawat,"Ranap");
                         dlgro.setDokterPerujuk(KodeDokter,DokterPerujuk);
                         TeksKosong();
                         dlgro.setVisible(true);

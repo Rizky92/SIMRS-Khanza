@@ -55,7 +55,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private String link="",idsatusehat="",json="",iddokter="",idpasien="",idepisode="";
+    private String link="",idsatusehat="",json="",iddokter="",idpasien="",idepisode="",idrujukan="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -694,6 +694,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                         }
 
                         episodeofcare(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,10).toString(),tbObat.getValueAt(i,4).toString(),tbObat.getValueAt(i,1).toString());
+                        idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",tbObat.getValueAt(i,2).toString());
                         if(tbObat.getValueAt(i,9).toString().equals("IGDK")){
                         try{
                             headers = new HttpHeaders();
@@ -751,6 +752,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}" +
                                             "}" +
                                         "]," +
+                                        (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                         "\"serviceProvider\": {" +
                                             "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                         "}," +
@@ -843,6 +845,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                     "}" +
                                                 "}" +
                                             "]," +
+                                            (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                             "\"serviceProvider\": {" +
                                                 "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}," +
@@ -919,6 +922,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                             continue;
                         }
                         episodeofcare(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,10).toString(),tbObat.getValueAt(i,4).toString(),tbObat.getValueAt(i,1).toString());
+                        idrujukan=Sequel.cariIsi("select satu_sehat_rujukan_masuk.id_servicerequest from satu_sehat_rujukan_masuk where satu_sehat_rujukan_masuk.no_rawat=?",tbObat.getValueAt(i,2).toString());
                         if(tbObat.getValueAt(i,9).toString().equals("IGDK")){
                         try{
                             headers = new HttpHeaders();
@@ -983,6 +987,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                 "}" +
                                             "}" +
                                         "]," +
+                                        (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                         "\"serviceProvider\": {" +
                                             "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                         "}" +
@@ -1068,6 +1073,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                                     "}" +
                                                 "}" +
                                             "]," +
+                                            (idrujukan.equals("")?"":"\"basedOn\": [{\"reference\": \"ServiceRequest/"+idrujukan+"\"}],") +
                                             "\"serviceProvider\": {" +
                                                 "\"reference\": \"Organization/"+idsatusehat+"\"" +
                                             "}" +
@@ -1271,6 +1277,10 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         statusHistory.putObject("period")
             .put("start", tbObat.getValueAt(baris, 1).toString())
             .put("end", tbObat.getValueAt(baris, 14).toString());
+        if (!idrujukan.isBlank()) {
+            encounter.putArray("basedOn").addObject()
+                .put("reference", "ServiceRequest/" + idrujukan);
+        }
         encounter.putObject("serviceProvider")
             .put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
         return encounter;

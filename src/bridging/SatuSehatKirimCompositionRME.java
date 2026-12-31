@@ -60535,7 +60535,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(tbIGDPrimer.getValueAt(i,19).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,19).toString().equals("")&&SatuSehatNilai.tensi(tbIGDPrimer.getValueAt(i,18).toString())){
                         arrSplit = tbIGDPrimer.getValueAt(i,18).toString().split("/");
                         sistole="0";
                         try {
@@ -60651,7 +60651,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(tbIGDPrimer.getValueAt(i,21).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60720,7 +60720,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(tbIGDPrimer.getValueAt(i,23).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60789,7 +60789,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(tbIGDPrimer.getValueAt(i,25).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -60858,7 +60858,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(tbIGDPrimer.getValueAt(i,27).toString().equals("")){
+                    if(tbIGDPrimer.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62024,7 +62024,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Tekanan Darah
-                    if(tbIGDSekunder.getValueAt(i,19).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,19).toString().equals("")&&SatuSehatNilai.tensi(tbIGDSekunder.getValueAt(i,18).toString())){
                         arrSplit = tbIGDSekunder.getValueAt(i,18).toString().split("/");
                         sistole="0";
                         try {
@@ -62140,7 +62140,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(tbIGDSekunder.getValueAt(i,21).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62209,7 +62209,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(tbIGDSekunder.getValueAt(i,23).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62278,7 +62278,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(tbIGDSekunder.getValueAt(i,25).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -62347,7 +62347,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(tbIGDSekunder.getValueAt(i,27).toString().equals("")){
+                    if(tbIGDSekunder.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66112,7 +66112,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(!tbIGDPrimer.getValueAt(i,21).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66173,7 +66173,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(!tbIGDPrimer.getValueAt(i,23).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66234,7 +66234,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(!tbIGDPrimer.getValueAt(i,25).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66295,7 +66295,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbIGDPrimer.getValueAt(i,27).toString().equals("")){
+                    if(!tbIGDPrimer.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDPrimer.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67457,7 +67457,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Nadi
-                    if(!tbIGDSekunder.getValueAt(i,21).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,21).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 20).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67518,7 +67518,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Respirasi
-                    if(!tbIGDSekunder.getValueAt(i,23).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,23).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 22).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67579,7 +67579,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Suhu Tubuh
-                    if(!tbIGDSekunder.getValueAt(i,25).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,25).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 24).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -67640,7 +67640,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                     }
 
                     //Saturasi Oksigen
-                    if(!tbIGDSekunder.getValueAt(i,27).toString().equals("")){
+                    if(!tbIGDSekunder.getValueAt(i,27).toString().equals("")&&!SatuSehatNilai.angka(tbIGDSekunder.getValueAt(i, 26).toString()).equals("")){
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
