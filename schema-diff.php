@@ -314,7 +314,7 @@ foreach ($rollbackDdl as $line) {
         $rollbackStatements[] = $line;
     }
 }
-$reverseMap = buildReverseMap($statements, $rollbackStatements);
+$reverseMap = buildReverseMap($statements, $rollbackStatements, $srcAllFks);
 
 // Warning
 fwrite(STDERR, "\n");
@@ -342,22 +342,26 @@ if (!$skipConfirm) {
 $pdo->exec("USE `{$current}`");
 $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
 $appliedReverse = [];
+$foreignKeyReverse = [];
 $failed = false;
 $appliedCount = 0;
 
 foreach ($statements as $i => $stmt) {
     try {
-        $pdo->exec($stmt);
+        execDdl($pdo, $stmt);
         $appliedCount++;
         // Track the reverse statement(s) for this forward statement.
         // ADD COLUMN reverses are appended (preserving ordinal order) because their
         // AFTER clauses create dependencies: a column referenced in AFTER must be
         // restored before the column that depends on it. array_unshift would invert
         // the drop order and break those references. All other reverses are prepended
-        // for standard last-in-first-out rollback ordering.
+        // for standard last-in-first-out rollback ordering, except restored foreign keys, which
+        // run last because the server rejects changes to a column while a key still uses it.
         if (isset($reverseMap[$i])) {
             foreach ($reverseMap[$i] as $rev) {
-                if (preg_match('/ALTER TABLE .* ADD COLUMN /i', $rev)) {
+                if (preg_match('/^ALTER TABLE `[^`]+` ADD CONSTRAINT /i', $rev)) {
+                    $foreignKeyReverse[] = $rev;
+                } elseif (preg_match('/ALTER TABLE .* ADD COLUMN /i', $rev)) {
                     $appliedReverse[] = $rev;
                 } else {
                     array_unshift($appliedReverse, $rev);
@@ -379,9 +383,9 @@ if ($failed) {
     // Always ensure FK checks are off during revert
     try { $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;"); } catch (PDOException $e) {}
 
-    foreach ($appliedReverse as $stmt) {
+    foreach (array_merge($appliedReverse, $foreignKeyReverse) as $stmt) {
         try {
-            $pdo->exec($stmt);
+            execDdl($pdo, $stmt);
             fwrite(STDERR, "  [REVERTED] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
         } catch (PDOException $e) {
             fwrite(STDERR, "  [REVERT FAIL] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
@@ -606,10 +610,28 @@ function importSqlFile(string $mysqlBin, string $host, string $port, string $use
     fwrite(STDERR, "Imported {$file} in {$elapsed}s.\n");
 }
 
+/**
+ * Instantly dropped columns keep counting towards the row size until the table is rebuilt, so a
+ * definition that fits can still be refused with error 1118. Rebuild once and retry.
+ */
+function execDdl(PDO $pdo, string $stmt): void
+{
+    try {
+        $pdo->exec($stmt);
+    } catch (PDOException $e) {
+        $table = extractTableName($stmt);
+        if (1118 !== ($e->errorInfo[1] ?? null) || null === $table || !preg_match('/^ALTER\s+TABLE/i', $stmt)) {
+            throw $e;
+        }
+        $pdo->exec("ALTER TABLE `{$table}` FORCE");
+        $pdo->exec($stmt);
+    }
+}
+
 function getTables(PDO $pdo, string $db): array
 {
     $stmt = $pdo->prepare("
-        SELECT TABLE_NAME, ENGINE, TABLE_COLLATION
+        SELECT TABLE_NAME, ENGINE, TABLE_COLLATION, ROW_FORMAT
         FROM INFORMATION_SCHEMA.TABLES
         WHERE TABLE_SCHEMA = ? AND TABLE_TYPE = 'BASE TABLE'
         ORDER BY TABLE_NAME
@@ -755,6 +777,18 @@ function compareTableOptions(array $src, array $tgt): ?string
     return $parts ? implode(' ', $parts) : null;
 }
 
+/**
+ * COMPACT and REDUNDANT keep the first 768 bytes of every long column inside the row, so a
+ * definition that fits in DYNAMIC can exceed the 8126-byte limit there (error 1118).
+ */
+function needsDynamicRowFormat(array $src, array $tgt): bool
+{
+    return 'InnoDB' === $src['ENGINE']
+        && 'InnoDB' === $tgt['ENGINE']
+        && in_array($src['ROW_FORMAT'], ['Compact', 'Redundant'], true)
+        && 'Dynamic' === $tgt['ROW_FORMAT'];
+}
+
 function columnDef(array $col): string
 {
     $def = "`{$col['COLUMN_NAME']}` {$col['COLUMN_TYPE']}";
@@ -820,9 +854,11 @@ function normalizeFk(array $fk): array
  * - SET FOREIGN_KEY_CHECKS: maps to opposite toggle
  * - CREATE TABLE `x`: reverse is DROP TABLE IF EXISTS `x`
  * - DROP TABLE IF EXISTS `x`: reverse is CREATE TABLE from rollback
+ * - DROP FOREIGN KEY `x`: reverse re-adds the definition from the current database
+ * - ADD CONSTRAINT `x` FOREIGN KEY: reverse is DROP FOREIGN KEY `x`
  * - ALTER TABLE `x` ...: matched to ALTER TABLE `x` ... in rollback
  */
-function buildReverseMap(array $forward, array $reverse): array
+function buildReverseMap(array $forward, array $reverse, array $currentFks): array
 {
     $map = [];
 
@@ -863,6 +899,18 @@ function buildReverseMap(array $forward, array $reverse): array
                     break;
                 }
             }
+            continue;
+        }
+
+        if (preg_match('/^ALTER\s+TABLE\s+`[^`]+`\s+DROP\s+FOREIGN\s+KEY\s+`([^`]+)`/i', $fstmt, $m)) {
+            if (isset($currentFks[$table][$m[1]])) {
+                $map[$fi] = ["ALTER TABLE `{$table}` ADD " . foreignKeyDef($m[1], $currentFks[$table][$m[1]]) . ";"];
+            }
+            continue;
+        }
+
+        if (preg_match('/^ALTER\s+TABLE\s+`[^`]+`\s+ADD\s+CONSTRAINT\s+`([^`]+)`\s+FOREIGN\s+KEY/i', $fstmt, $m)) {
+            $map[$fi] = ["ALTER TABLE `{$table}` DROP FOREIGN KEY `{$m[1]}`;"];
             continue;
         }
 
@@ -964,28 +1012,6 @@ function matchAlterReverse(string $forward, array $reverseStmts): ?array
         return null;
     }
 
-    // ADD CONSTRAINT `x` FOREIGN KEY → DROP FOREIGN KEY `x`
-    if (preg_match('/ADD\s+CONSTRAINT\s+`([^`]+)`\s+FOREIGN\s+KEY/i', $forward, $m)) {
-        $fk = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/DROP\s+FOREIGN\s+KEY\s+`' . preg_quote($fk, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // DROP FOREIGN KEY `x` → ADD CONSTRAINT `x` FOREIGN KEY
-    if (preg_match('/DROP\s+FOREIGN\s+KEY\s+`([^`]+)`/i', $forward, $m)) {
-        $fk = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/ADD\s+CONSTRAINT\s+`' . preg_quote($fk, '/') . '`\s+FOREIGN\s+KEY/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
     // ENGINE/COLLATE changes → reverse ENGINE/COLLATE
     if (preg_match('/^\s*ALTER\s+TABLE\s+`[^`]+`\s+(ENGINE|COLLATE)/i', $forward)) {
         foreach ($reverseStmts as $r) {
@@ -1042,6 +1068,43 @@ function buildDdl(
         }
     }
 
+    $changedCols = [];
+    foreach ($commonTables as $table) {
+        foreach ($srcAllCols[$table] ?? [] as $col => $def) {
+            $tgtDef = $tgtAllCols[$table][$col] ?? null;
+            if ($tgtDef ? columnChanged($def, $tgtDef) : !$noDropColumn) {
+                $changedCols[strtolower("{$table}.{$col}")] = true;
+            }
+        }
+    }
+
+    // The server rejects changes to a column used by a foreign key, on either side of it and even
+    // with FOREIGN_KEY_CHECKS = 0, so affected keys go before any column change and return at the end
+    $fkDrops = [];
+    foreach ($srcAllFks as $table => $fks) {
+        if (!$noDropTable && in_array($table, $droppedTables, true)) {
+            continue;
+        }
+        $isCommon = isset($srcTables[$table], $tgtTables[$table]);
+        foreach ($fks as $name => $fk) {
+            $tgtFk = $isCommon ? ($tgtAllFks[$table][$name] ?? null) : null;
+            $removed = $isCommon && !$tgtFk && !$noDropColumn;
+            $differs = $tgtFk && normalizeFk($fk) !== normalizeFk($tgtFk);
+            if (!$removed && !$differs && !foreignKeyUsesColumn($table, $fk, $changedCols)) {
+                continue;
+            }
+            $fkDrops[] = "ALTER TABLE `{$table}` DROP FOREIGN KEY `{$name}`;";
+            if (!$removed) {
+                $deferredFks[] = "ALTER TABLE `{$table}` ADD " . foreignKeyDef($name, $tgtFk ?? $fk) . ";";
+            }
+        }
+    }
+    if ($fkDrops) {
+        $ddl[] = "-- Foreign keys dropped before column changes";
+        $ddl = array_merge($ddl, $fkDrops);
+        $ddl[] = "";
+    }
+
     foreach ($commonTables as $table) {
         $tableDdl = [];
 
@@ -1050,24 +1113,7 @@ function buildDdl(
             $tableDdl[] = "ALTER TABLE `{$table}` {$optionsDiff};";
         }
 
-        // Drop FKs first so column drops below don't violate FK constraints
-        $srcFks = $srcAllFks[$table] ?? [];
-        $tgtFks = $tgtAllFks[$table] ?? [];
-        $newFks = array_diff(array_keys($tgtFks), array_keys($srcFks));
-        $dropFks = array_diff(array_keys($srcFks), array_keys($tgtFks));
-        $commonFks = array_intersect(array_keys($srcFks), array_keys($tgtFks));
-
-        foreach ($commonFks as $fk) {
-            if (normalizeFk($srcFks[$fk]) !== normalizeFk($tgtFks[$fk])) {
-                $tableDdl[] = "ALTER TABLE `{$table}` DROP FOREIGN KEY `{$fk}`;";
-                $deferredFks[] = "ALTER TABLE `{$table}` ADD " . foreignKeyDef($fk, $tgtFks[$fk]) . ";";
-            }
-        }
-        if (!$noDropColumn) {
-            foreach ($dropFks as $fk) {
-                $tableDdl[] = "ALTER TABLE `{$table}` DROP FOREIGN KEY `{$fk}`;";
-            }
-        }
+        $newFks = array_diff(array_keys($tgtAllFks[$table] ?? []), array_keys($srcAllFks[$table] ?? []));
 
         $srcCols = $srcAllCols[$table] ?? [];
         $tgtCols = $tgtAllCols[$table] ?? [];
@@ -1081,14 +1127,16 @@ function buildDdl(
                 $tableDdl[] = "ALTER TABLE `{$table}` DROP COLUMN `{$col}`;";
             }
         }
+        $modifiedCols = array_filter($commonCols, fn($col) => columnChanged($srcCols[$col], $tgtCols[$col]));
+        if (($newCols || $modifiedCols) && needsDynamicRowFormat($srcTables[$table], $tgtTables[$table])) {
+            $tableDdl[] = "ALTER TABLE `{$table}` ROW_FORMAT=DYNAMIC;";
+        }
         foreach ($newCols as $col) {
             $after = getAfterClause($col, $tgtColOrder);
             $tableDdl[] = "ALTER TABLE `{$table}` ADD COLUMN " . columnDef($tgtCols[$col]) . " {$after};";
         }
-        foreach ($commonCols as $col) {
-            if (columnChanged($srcCols[$col], $tgtCols[$col])) {
-                $tableDdl[] = "ALTER TABLE `{$table}` MODIFY COLUMN " . columnDef($tgtCols[$col]) . ";";
-            }
+        foreach ($modifiedCols as $col) {
+            $tableDdl[] = "ALTER TABLE `{$table}` MODIFY COLUMN " . columnDef($tgtCols[$col]) . ";";
         }
 
         $srcIdx = $srcAllIdx[$table] ?? [];
@@ -1122,7 +1170,7 @@ function buildDdl(
 
         // Defer new FK additions to the end
         foreach ($newFks as $fk) {
-            $deferredFks[] = "ALTER TABLE `{$table}` ADD " . foreignKeyDef($fk, $tgtFks[$fk]) . ";";
+            $deferredFks[] = "ALTER TABLE `{$table}` ADD " . foreignKeyDef($fk, $tgtAllFks[$table][$fk]) . ";";
         }
 
         if ($tableDdl) {
@@ -1141,6 +1189,17 @@ function buildDdl(
 
     $ddl[] = "SET FOREIGN_KEY_CHECKS = 1;";
     return $ddl;
+}
+
+function foreignKeyUsesColumn(string $table, array $fk, array $changedCols): bool
+{
+    foreach ($fk['columns'] as $i => $col) {
+        if (isset($changedCols[strtolower("{$table}.{$col}")])
+            || isset($changedCols[strtolower("{$fk['ref_table']}.{$fk['ref_columns'][$i]}")])) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function foreignKeyDef(string $name, array $fk): string
