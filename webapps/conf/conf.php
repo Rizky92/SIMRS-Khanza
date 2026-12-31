@@ -88,33 +88,45 @@
         return $db_hostname;
     }
 
-    function  bukakoneksi(){
-     	global $db_hostname, $db_username, $db_password, $db_name, $db_port;
-         try{
-             $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port);
-         }catch(mysqli_sql_exception $e){
-             $konektor=false;
-         }
-         if(!$konektor){
-             die("<font color=red><h3>Not Connected ..!!</h3></font>");
-         }
-         try{
-             $db_select=mysqli_select_db($konektor, $db_name);
-         }catch(mysqli_sql_exception $e){
-             $db_select=false;
-         }
-         if(!$db_select){
-             mysqli_close($konektor);
-             die("<font color=red><h3>Cannot chose database..!!</h3></font>");
-         }
-	return $konektor;
+    function bukakoneksi(){
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
+        global $db_hostname, $db_username, $db_password, $db_name, $db_port;
+
+        try{
+            $konektor=mysqli_connect($db_hostname,$db_username,$db_password, null, $db_port);
+        }catch(mysqli_sql_exception $e){
+            $konektor=false;
+        }
+
+        if(!$konektor){
+            die("<font color=red><h3>Not Connected ..!!</h3></font>");
+        }
+
+        try{
+            $db_select=mysqli_select_db($konektor, $db_name);
+        }catch(mysqli_sql_exception $e){
+            $db_select=false;
+        }
+
+        if(!$db_select){
+            mysqli_close($konektor);
+            die("<font color=red><h3>Cannot chose database..!!</h3></font>");
+        }
+
+        $konektorkhanza=$konektor;
+        return $konektor;
     }
 
     $sqlinjectionchars = array("=","-","'","\"","+"); //tambah sendiri
 
     function cleankar($dirty){
-	$clean = strtr($dirty??"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
-	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
+        $clean = strtr(isset($dirty)?$dirty:"",array("\0"=>"0","\n"=>"n","\r"=>"r","\x1a"=>"Z"));
+        return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
 
     function validUrl($url){
@@ -127,7 +139,7 @@
         if ($data === null) {
             return '';
         }
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -180,7 +192,7 @@
     }
 
     function validTeks2($data){
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -232,7 +244,7 @@
     }
 
     function validTeks3($data){
-        $save=str_replace("'","",$data??"");
+        $save=str_replace("'","",isset($data)?$data:"");
         $save=str_replace("\\","",$save);
         $save=str_replace(";","",$save);
         $save=str_replace("`","",$save);
@@ -287,13 +299,13 @@
             return '';
         }
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -348,13 +360,13 @@
 
     function validTeks5($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -408,13 +420,13 @@
 
     function validTeks6($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -465,13 +477,13 @@
 
     function validTeks7($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -580,13 +592,13 @@
 
     function validTeks8($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -636,13 +648,13 @@
 
     function validTeks9($data,$panjang){
         $save="";
-        if(strlen($data??"")>$panjang){
+        if(strlen(isset($data)?$data:"")>$panjang){
             if(!headers_sent()){
                 header('Location: https://www.google.com');
             }
             exit();
         }else{
-            $save=str_replace("'","",$data??"");
+            $save=str_replace("'","",isset($data)?$data:"");
             $save=str_replace("\\","",$save);
             $save=str_replace(";","",$save);
             $save=str_replace("`","",$save);
@@ -796,15 +808,19 @@
     }
 
     function tutupkoneksi(){
-       global  $konektor;
-       mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor, $sql)
         or die ("<font color=red><b>Terjadi Kesalahan</b></font>, Silahkan hubungi administrator..!");
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -824,7 +840,6 @@
     function bukaquery2($sql){
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql);
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -832,7 +847,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<br/><font color=red><b>Gagal..!!</b>");
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -840,7 +854,6 @@
         $konektor=bukakoneksi();
         $result=mysqli_query($konektor,$sql)
         or die("<font color=red><b>Gagal</b>, Data masih dipakai di tabel lain !");
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -1227,7 +1240,6 @@
                 }
             }catch(mysqli_sql_exception $e){
             }
-            mysqli_close($konektor);
         }
         return $waktu;
     }

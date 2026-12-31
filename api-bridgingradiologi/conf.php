@@ -9,6 +9,12 @@
     @define('PASSWORD', 'akusayangsamakamu');
 
     function bukakoneksi() {
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            return $konektorkhanza;
+        }
+
         $response = array(
             'metadata' => array(
                 'titile' => 'Configurasi Not Found !',
@@ -16,21 +22,24 @@
                 'code' => 404
             )
         );
+
         try{
             $konektor = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
         }catch(mysqli_sql_exception $e){
             $konektor = false;
         }
+
         if(!$konektor){
             die("" . json_encode($response, true) . "");
         }
+
+        $konektorkhanza=$konektor;
         return $konektor;
     }
 
     function cleankar($dirty){
         $konektor=bukakoneksi();
 	$clean = mysqli_real_escape_string($konektor,$dirty);
-	mysqli_close($konektor);
 	return preg_replace('/[^a-zA-Z0-9\s_,@. ]/', '',$clean);
     }
 
@@ -50,8 +59,13 @@
     }
 
     function tutupkoneksi(){
-        global $konektor;
-        mysqli_close($konektor);
+        global $konektorkhanza;
+
+        if($konektorkhanza instanceof mysqli){
+            mysqli_close($konektorkhanza);
+        }
+
+        $konektorkhanza=null;
     }
 
     function bukaquery2($sql){
@@ -61,7 +75,6 @@
         }catch(mysqli_sql_exception $e){
             $result=false;
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -71,7 +84,6 @@
             mysqli_query($konektor,$sql);
         }catch(mysqli_sql_exception $e){
         }
-        mysqli_close($konektor);
     }
 
     function getOne2($sql) {
@@ -97,7 +109,6 @@
         if(!$result){
             die(/*mysqli_error($konektor)."".*/json_encode($response)."");
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -111,7 +122,6 @@
         if(!$result){
             die("Gagal menjalankan query !");
         }
-        mysqli_close($konektor);
         return $result;
     }
 
@@ -124,7 +134,6 @@
     function escape($string){
         $konektor = bukakoneksi();
         $result = mysqli_real_escape_string($konektor, $string);
-        mysqli_close($konektor);
         return $result;
     }
 
