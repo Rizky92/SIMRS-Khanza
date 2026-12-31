@@ -1823,12 +1823,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         this.status=posisi;
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
     }
 
     public void setNoRm(String norwt,String posisi,String kddokter,String nmdokter) {
@@ -1836,12 +1830,6 @@ public final class DlgPermintaanRadiologi extends javax.swing.JDialog {
         this.status=posisi;
         isRawat();
         isPsien();
-        try {
-            if(Valid.daysOld("./cache/permintaanradiologi.iyem")<3){
-                runBackground(() -> tampil2());
-            }
-        } catch (Exception e) {
-        }
         KodePerujuk.setText(kddokter);
         NmPerujuk.setText(nmdokter);
     }

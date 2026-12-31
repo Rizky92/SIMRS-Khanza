@@ -2262,7 +2262,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         TCari.setText(norm);
         ChkInput.setSelected(true);
         isForm();
-        runBackground(() ->tampil());
     }
 
     public void setNoRm(String norm,String nama,String kodepoli,String namapoli,String kodedokter,String namadokter) {
@@ -2275,7 +2274,6 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         TCari.setText(norm);
         ChkInput.setSelected(true);
         isForm();
-        runBackground(() ->tampil());
     }
 
     private void isForm(){

@@ -1038,7 +1038,6 @@ public final class DlgCariObatPenyakit extends javax.swing.JDialog {
             }
             bangsal=lokasidepoutama.getDepoDefault();
         }
-        runBackground(() ->tampil());
     }
 
     private void jam(){
