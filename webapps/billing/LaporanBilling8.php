@@ -36,7 +36,7 @@
 
                 if(mysqli_num_rows($hasil)!=0) {
                     $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
-                    $nominal = getOne("select temp7 from temporary_bayar_ranap where temp1='EKSES'");
+                    $nominal = (string)getOne("select temp7 from temporary_bayar_ranap where temp1='EKSES'");
                     echo "
                     <table width='".getOne("select kwitansiranap from set_nota")."' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>
                         <tr class='isi12' padding='0' width='100%' height='350px' >
@@ -77,7 +77,7 @@
                                             <tr>
                                                <td><font color='333333' size='3'  face='Tahoma'>Telah terima dari</font></td>
                                                <td><font color='333333' size='3'  face='Tahoma'>:</font></td>
-                                               <td><font color='333333' size='3'  face='Tahoma'>".getOne("select p_jawab from reg_periksa where no_rawat='$norawat'")."</font></td>
+                                               <td><font color='333333' size='3'  face='Tahoma'>".getOne("select reg_periksa.p_jawab from nota_inap inner join reg_periksa on nota_inap.no_rawat=reg_periksa.no_rawat where nota_inap.no_nota='$nonota2'")."</font></td>
                                             </tr>
                                             <tr valign='top'>
                                                <td><font color='333333' size='3'  face='Tahoma'>Uang Sebanyak</font></td>

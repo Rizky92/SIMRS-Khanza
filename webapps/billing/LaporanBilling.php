@@ -23,9 +23,7 @@
             $tanggal[1]    = implode(':', str_split($tanggal[1], 2));
             $tanggal       = implode(' ', $tanggal);
             $nonota         = str_replace(": ","",(string)getOne("select temporary_bayar_ralan.temp2 from temporary_bayar_ralan where temporary_bayar_ralan.temp9='$petugas' and temporary_bayar_ralan.temp1='No.Nota'"));
-            $norawat       = getOne("select nota_jalan.no_rawat from nota_jalan where nota_jalan.no_nota='$nonota'");
-            $kodecarabayar = getOne("select reg_periksa.kd_pj from reg_periksa where reg_periksa.no_rawat='$norawat'");
-            $carabayar     = getOne("select penjab.png_jawab from penjab where penjab.kd_pj='$kodecarabayar'");
+            $carabayar     = getOne("select penjab.png_jawab from nota_jalan inner join reg_periksa on nota_jalan.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where nota_jalan.no_nota='$nonota'");
             $PNG_TEMP_DIR  = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
             $PNG_WEB_DIR   = 'temp/';
             if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);

@@ -29,7 +29,7 @@
                 if(mysqli_num_rows($hasil)!=0) {
                     $setting=  mysqli_fetch_array(bukaquery("select setting.nama_instansi,setting.alamat_instansi,setting.kabupaten,setting.propinsi,setting.kontak,setting.email,setting.logo from setting"));
                     //cari biling
-                    $nominal = getOne("select temp7 from temporary_bayar_ralan where temp9='$petugas' and temp1='SISA PIUTANG'");
+                    $nominal = (string)getOne("select temp7 from temporary_bayar_ralan where temp9='$petugas' and temp1='SISA PIUTANG'");
                     echo "
                     <table width='".getOne("select kwitansiralan from set_nota")."' bgcolor='#ffffff' align='left' border='0' padding='0' class='tbl_form' cellspacing='0' cellpadding='0'>
                         <tr class='isi12' padding='0' width='100%' height='350px' >

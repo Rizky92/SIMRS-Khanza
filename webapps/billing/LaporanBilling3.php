@@ -33,8 +33,7 @@
             $hariB         = mb_strpos($hari, ' )');
             $hari          = mb_substr($hari, $hariA, $hariB - $hariA + mb_strlen($hari));
             $exists        = !empty($tglAwal) && !empty($jamAwal) && !empty($tglAkhir) && !empty($jamAkhir);
-            $kodecarabayar = getOne("select kd_pj from reg_periksa where no_rawat='$norawat'");
-            $carabayar     = getOne("select png_jawab from penjab where kd_pj='$kodecarabayar'");
+            $carabayar     = getOne("select penjab.png_jawab from nota_inap inner join reg_periksa on nota_inap.no_rawat=reg_periksa.no_rawat inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where nota_inap.no_nota='$nonota'");
             $PNG_TEMP_DIR  = dirname(__FILE__).DIRECTORY_SEPARATOR.'temp'.DIRECTORY_SEPARATOR;
             $PNG_WEB_DIR   = 'temp/';
             if (!file_exists($PNG_TEMP_DIR)) mkdir($PNG_TEMP_DIR);
