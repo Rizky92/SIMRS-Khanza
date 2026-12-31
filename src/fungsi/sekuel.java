@@ -40,6 +40,7 @@ import java.sql.Timestamp;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
@@ -49,9 +50,6 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.TableModel;
-/*
-import uz.ncipro.calendar.JDateTimePicker;
-*/
 import smc.ui.swing.CustomFlatDateTimePicker;
 
 /**
@@ -597,6 +595,39 @@ public final class sekuel {
         } catch (Exception e) {
             System.out.println("Notif : " + e);
         }
+        return false;
+    }
+
+    public boolean menyimpanUpdatetfSmc(String table, String kolom, String onUpdate, String... values) {
+        if (null == onUpdate || onUpdate.isBlank()) {
+            return menyimpantfSmc(table, kolom, values);
+        }
+
+        int lp = values.length;
+        if (null == kolom || kolom.isBlank()) {
+            kolom = " ";
+        } else {
+            // actual values.length might be used for onUpdate...
+            lp = kolom.split(",").length;
+            kolom = " (" + kolom + ") ";
+        }
+
+        try (PreparedStatement ps = connect.prepareStatement(
+            "insert into " + table + kolom + "values (" + String.join(", ", Collections.nCopies(lp, "?")) + ") " +
+            "on duplicate key update " + onUpdate
+        )) {
+            for (int i = 0; i < values.length; i++) {
+                ps.setString(i + 1, values[i]);
+            }
+            track = ps.toString();
+            SimpanTrack(track.substring(track.indexOf("insert")));
+            if (ps.executeUpdate() > 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+        }
+
         return false;
     }
 

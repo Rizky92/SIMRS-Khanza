@@ -19,6 +19,8 @@ import java.awt.Dimension;
 import java.awt.HeadlessException;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
@@ -48,7 +50,6 @@ import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import static javafx.concurrent.Worker.State.FAILED;
@@ -111,13 +112,21 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     private RMRiwayatPerawatan resume = null;
     private INACBGDataPersalinanIbuSMC lahir = null;
     private WebEngine engineKlaim, engineBerkasDigital;
-    private String finger = "", tanggalExport = "",
+    private String finger = "", tanggalExport = "", catatan = "",
         gunakanTanggalExport = koneksiDB.KOMPILASIBERKASGUNAKANTANGGALEXPORT(),
         aplikasiPDF = koneksiDB.KOMPILASIBERKASAPLIKASIPDF(),
         kategoriUploadBerkas = "", kamar = "", unit = "";
     private boolean isLoading = false, hapusOtomatisDiagnosaProsedur = false;
     private int flagklaim = -1, flagIdrgTopup = -1, flagInacbgTopup = -1, selectedRow = -1;
     private long maxMemory = koneksiDB.KOMPILASIBERKASMAXMEMORY();
+    private final Map<Integer, String> statusmap = Map.ofEntries(
+        Map.entry(1, "Selesai"),
+        Map.entry(2, "INACBG Final"),
+        Map.entry(3, "INACBG Grouping"),
+        Map.entry(4, "IDRG Final"),
+        Map.entry(5, "IDRG Grouping"),
+        Map.entry(6, "Belum")
+    );
 
     public BPJSKompilasiBerkasKlaimSMC(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -126,7 +135,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         tabMode = new DefaultTableModel(null, new Object[] {
             "P", "No. Rawat", "No. SEP", "No. RM", "Nama Pasien", "Status Rawat",
             "Tgl. SEP", "Tgl. Pulang SEP", "Status Pulang", "Unit/Poli", "DPJP",
-            "Status Klaim", "statusklaim"
+            "Status Klaim", "statusklaim", "Catatan"
         }) {
             @Override
             public Class getColumnClass(int columnIndex) {
@@ -164,6 +173,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         tbKompilasi.getColumnModel().getColumn(11).setPreferredWidth(100);
         tbKompilasi.getColumnModel().getColumn(12).setMinWidth(0);
         tbKompilasi.getColumnModel().getColumn(12).setMaxWidth(0);
+        tbKompilasi.getColumnModel().getColumn(13).setMinWidth(0);
+        tbKompilasi.getColumnModel().getColumn(13).setMaxWidth(0);
         tbKompilasi.setDefaultRenderer(Object.class, new WarnaTable() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
@@ -315,6 +326,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         tabPaneKoding = new widget.TabPane();
         panelIdrg = new laporan.PanelIdrgSmc();
         panelInacbg = new laporan.PanelInacbgSmc();
+        jLabel35 = new widget.Label();
+        btnCatatanBerkas = new widget.Button();
         panelBiasa2 = new widget.PanelBiasa();
         BtnKompilasi = new widget.Button();
         jPanel5 = new javax.swing.JPanel();
@@ -420,7 +433,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         internalFrame11.add(jLabel44);
         jLabel44.setBounds(0, 92, 78, 23);
 
-        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026 11:01:57" }));
+        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-12-2026 08:36:25" }));
         TanggalPulang.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPulang.setName("TanggalPulang"); // NOI18N
         TanggalPulang.setOpaque(false);
@@ -460,7 +473,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         internalFrame11.add(jLabel48);
         jLabel48.setBounds(300, 122, 100, 23);
 
-        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
+        TanggalKematian.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-12-2026" }));
         TanggalKematian.setDisplayFormat("dd-MM-yyyy");
         TanggalKematian.setEnabled(false);
         TanggalKematian.setName("TanggalKematian"); // NOI18N
@@ -865,7 +878,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -879,7 +892,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         panelGlass10.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-12-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -971,11 +984,12 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         jPanel2.setPreferredSize(new java.awt.Dimension(800, 820));
         jPanel2.setLayout(new java.awt.BorderLayout());
 
+        scrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane1.setName("scrollPane1"); // NOI18N
-        scrollPane1.setPreferredSize(new java.awt.Dimension(800, 718));
+        scrollPane1.setPreferredSize(new java.awt.Dimension(800, 738));
 
         panelBiasa1.setName("panelBiasa1"); // NOI18N
-        panelBiasa1.setPreferredSize(new java.awt.Dimension(800, 713));
+        panelBiasa1.setPreferredSize(new java.awt.Dimension(800, 733));
         panelBiasa1.setLayout(null);
 
         jLabel14.setText("Data Pasien :");
@@ -1200,7 +1214,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(BtnSimpanKoding);
-        BtnSimpanKoding.setBounds(0, 678, 100, 30);
+        BtnSimpanKoding.setBounds(0, 698, 100, 30);
 
         BtnHapusKoding.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnHapusKoding.setMnemonic('H');
@@ -1219,7 +1233,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             }
         });
         panelBiasa1.add(BtnHapusKoding);
-        BtnHapusKoding.setBounds(530, 678, 100, 30);
+        BtnHapusKoding.setBounds(530, 698, 100, 30);
 
         jLabel32.setText("Riwayat :");
         jLabel32.setName("jLabel32"); // NOI18N
@@ -1308,7 +1322,29 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         tabPaneKoding.addTab("INACBG", panelInacbg);
 
         panelBiasa1.add(tabPaneKoding);
-        tabPaneKoding.setBounds(0, 270, 800, 404);
+        tabPaneKoding.setBounds(0, 290, 800, 404);
+
+        jLabel35.setText("Catatan :");
+        jLabel35.setName("jLabel35"); // NOI18N
+        jLabel35.setPreferredSize(new java.awt.Dimension(105, 14));
+        panelBiasa1.add(jLabel35);
+        jLabel35.setBounds(0, 270, 105, 16);
+
+        btnCatatanBerkas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnCatatanBerkas.setMnemonic('1');
+        btnCatatanBerkas.setText("Lihat");
+        btnCatatanBerkas.setToolTipText("ALt+1");
+        btnCatatanBerkas.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        btnCatatanBerkas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnCatatanBerkas.setName("btnCatatanBerkas"); // NOI18N
+        btnCatatanBerkas.setPreferredSize(new java.awt.Dimension(100, 16));
+        btnCatatanBerkas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCatatanBerkasActionPerformed(evt);
+            }
+        });
+        panelBiasa1.add(btnCatatanBerkas);
+        btnCatatanBerkas.setBounds(105, 270, 100, 16);
 
         scrollPane1.setViewportView(panelBiasa1);
 
@@ -2033,27 +2069,13 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnHapusKodingActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        revalidate();
-        int offset = 12;
-        if (scrollPane1.getVerticalScrollBar().isVisible()) {
-            offset = 32;
-        }
-        Dimension newD = new Dimension(jPanel2.getWidth() - offset, panelBiasa1.getPreferredSize().height);
-        panelIdrg.setPreferredSize(new Dimension(newD.width - 4, panelIdrg.getPreferredSize().height));
-        panelIdrg.setSize(new Dimension(newD.width - 4, panelIdrg.getPreferredSize().height));
-        panelIdrg.revalidate(newD.width - 4);
-        panelInacbg.setPreferredSize(new Dimension(newD.width - 4, panelInacbg.getPreferredSize().height));
-        panelInacbg.setSize(new Dimension(newD.width - 4, panelInacbg.getPreferredSize().height));
-        panelInacbg.revalidate(newD.width - 4);
-        tabPaneKoding.setPreferredSize(new Dimension(newD.width, tabPaneKoding.getPreferredSize().height));
-        tabPaneKoding.setSize(new Dimension(newD.width, tabPaneKoding.getPreferredSize().height));
-        tabPaneKoding.revalidate();
-        panelBiasa1.setPreferredSize(newD);
-        panelBiasa1.setSize(newD);
-        scrollPane1.setPreferredSize(newD);
-        scrollPane1.setSize(newD);
-        BtnHapusKoding.setLocation(panelBiasa1.getWidth() - BtnHapusKoding.getWidth() - 4, BtnHapusKoding.getY());
-        revalidate();
+        int lebar = scrollPane1.getViewport().getExtentSize().width;
+        tabPaneKoding.setSize(lebar, tabPaneKoding.getHeight());
+        panelIdrg.revalidate(lebar - 4);
+        panelInacbg.revalidate(lebar - 4);
+        panelBiasa1.setPreferredSize(new Dimension(lebar, panelBiasa1.getPreferredSize().height));
+        BtnHapusKoding.setLocation(lebar - BtnHapusKoding.getWidth() - 4, BtnHapusKoding.getY());
+        panelBiasa1.revalidate();
 
         Platform.runLater(() -> {
             WebView viewKlaim = new WebView(),
@@ -2111,32 +2133,8 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         if (selectedRow >= 0 && (lahir == null || !lahir.isVisible())) {
                             int selectedTableModelRow = tbKompilasi.convertRowIndexToModel(selectedRow);
                             setFlagKlaim();
-                            switch (flagklaim) {
-                                case 1:
-                                    tabMode.setValueAt("Selesai", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(1, selectedTableModelRow, 12);
-                                    break;
-                                case 2:
-                                    tabMode.setValueAt("INACBG Final", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(2, selectedTableModelRow, 12);
-                                    break;
-                                case 3:
-                                    tabMode.setValueAt("INACBG Grouping", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(3, selectedTableModelRow, 12);
-                                    break;
-                                case 4:
-                                    tabMode.setValueAt("IDRG Final", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(4, selectedTableModelRow, 12);
-                                    break;
-                                case 5:
-                                    tabMode.setValueAt("IDRG Grouping", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(5, selectedTableModelRow, 12);
-                                    break;
-                                default:
-                                    tabMode.setValueAt("Belum", selectedTableModelRow, 11);
-                                    tabMode.setValueAt(6, selectedTableModelRow, 12);
-                                    break;
-                            }
+                            tabMode.setValueAt(statusmap.get(flagklaim), selectedTableModelRow, 11);
+                            tabMode.setValueAt(flagklaim, selectedTableModelRow, 12);
                             tabMode.fireTableRowsUpdated(selectedTableModelRow, selectedTableModelRow);
                         }
                     });
@@ -3023,7 +3021,6 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         }
         if (tabMode.getRowCount() == 0) {
             JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-            //TCari.requestFocus();
         } else if (tabMode.getRowCount() != 0) {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
@@ -3036,23 +3033,24 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                 }, "Laporan 5 (Jasper)");
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
-                        Valid.exportHtmlSmc("DataKompilasiBerkasKlaimSMC.html", "Data Kompilasi Berkas Klaim", tbKompilasi, IntStream.rangeClosed(1, tabMode.getColumnCount() - 2).toArray());
+                        Valid.exportHtmlSmc("DataKompilasiBerkasKlaimSMC.html", "Data Kompilasi Berkas Klaim", tbKompilasi, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13);
                         break;
                     case "Laporan 2 (WPS)":
-                        Valid.exportWPSSmc("DataKompilasiBerkasKlaimSMC.wps", "Data Kompilasi Berkas Klaim", tbKompilasi, IntStream.rangeClosed(1, tabMode.getColumnCount() - 2).toArray());
+                        Valid.exportWPSSmc("DataKompilasiBerkasKlaimSMC.wps", "Data Kompilasi Berkas Klaim", tbKompilasi, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13);
                         break;
                     case "Laporan 3 (CSV)":
-                        Valid.exportCSVSmc("DataKompilasiBerkasKlaimSMC.csv", tbKompilasi, IntStream.rangeClosed(1, tabMode.getColumnCount() - 2).toArray());
+                        Valid.exportCSVSmc("DataKompilasiBerkasKlaimSMC.csv", tbKompilasi, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13);
                         break;
                     case "Laporan 4 (XLSX)":
-                        Valid.exportXlsxSmc("DataKompilasiBerkasKlaimSMC.xlsx", tbKompilasi, IntStream.rangeClosed(1, tabMode.getColumnCount() - 2).toArray());
+                        Valid.exportXlsxSmc("DataKompilasiBerkasKlaimSMC.xlsx", tbKompilasi, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13);
                         break;
                     case "Laporan 5 (Jasper)":
                         Sequel.deleteTemporary();
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
                             Sequel.temporary(String.valueOf(i + 1), (String) tabMode.getValueAt(i, 1), (String) tabMode.getValueAt(i, 2), (String) tabMode.getValueAt(i, 3),
                                 (String) tabMode.getValueAt(i, 4), (String) tabMode.getValueAt(i, 5), (String) tabMode.getValueAt(i, 6), (String) tabMode.getValueAt(i, 7),
-                                (String) tabMode.getValueAt(i, 8), (String) tabMode.getValueAt(i, 9), (String) tabMode.getValueAt(i, 10), (String) tabMode.getValueAt(i, 11)
+                                (String) tabMode.getValueAt(i, 8), (String) tabMode.getValueAt(i, 9), (String) tabMode.getValueAt(i, 10), (String) tabMode.getValueAt(i, 11),
+                                (String) tabMode.getValueAt(i, 13)
                             );
                         }
                         Map<String, Object> param = new HashMap<>();
@@ -3092,6 +3090,52 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             namaPJ.setText("");
         }
     }//GEN-LAST:event_namaPJKeyPressed
+
+    private void btnCatatanBerkasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCatatanBerkasActionPerformed
+        if (selectedRow < 0 || "Tidak Ada".equals(btnSEP.getText())) return;
+
+        widget.TextArea textArea = new widget.TextArea();
+        textArea.setDocument(new batasInput(500).getKata(textArea));
+        textArea.setToolTipText("Klik 2x pada panel untuk memulai edit");
+        textArea.setText(catatan);
+        textArea.setEditable(false);
+        textArea.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (2 == e.getClickCount()) {
+                    textArea.setEditable(!textArea.isEditable());
+                }
+            }
+        });
+        widget.ScrollPane scroll = new widget.ScrollPane();
+        scroll.setPreferredSize(new Dimension(400, 300));
+        scroll.setViewportView(textArea);
+
+        JButton simpan = new JButton("Simpan");
+        JButton batal = new JButton("Batal");
+
+        JOptionPane progressPane = new JOptionPane(scroll, JOptionPane.PLAIN_MESSAGE, JOptionPane.DEFAULT_OPTION, null, new Object[] {simpan, batal});
+
+        JDialog popup = progressPane.createDialog(this, "Edit catatan berkas...");
+        popup.setModal(true);
+
+        simpan.addActionListener(e -> {
+            String catatanBaru = textArea.getText().trim().substring(0, 500);
+            if (!Sequel.menyimpanUpdatetfSmc("smc_catatan_berkas", "no_sep, catatan", "catatan = values(catatan)", btnSEP.getText(), catatanBaru)) {
+                JOptionPane.showMessageDialog(popup, "Terjadi kesalahan pada saat menyimpan catatan berkas..!!", "Gagal", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            catatan = catatanBaru;
+            tbKompilasi.setValueAt(catatan, selectedRow, 13);
+            popup.dispose();
+        });
+
+        batal.addActionListener(e -> {
+            popup.dispose();
+        });
+
+        popup.setVisible(true);
+    }//GEN-LAST:event_btnCatatanBerkasActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
@@ -3137,6 +3181,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     private javax.swing.JDialog WindowPengaturan;
     private javax.swing.JDialog WindowUpdatePulang;
     private widget.Button btnAwalMedisIGD;
+    private widget.Button btnCatatanBerkas;
     private widget.Button btnHasilKlaim;
     private widget.Button btnHasilLab;
     private widget.Button btnHasilRad;
@@ -3172,6 +3217,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
     private widget.Label jLabel32;
     private widget.Label jLabel33;
     private widget.Label jLabel34;
+    private widget.Label jLabel35;
     private widget.Label jLabel41;
     private widget.Label jLabel42;
     private widget.Label jLabel44;
@@ -3291,12 +3337,13 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         "inf.no_sep is null and inc.no_sep is null then 3 when idg.no_sep is not null and idf.no_sep is not null and (ing.no_sep is null or (ing.no_sep is not null " +
                         "and (left(ing.code_cbg, 1) = 'X'))) and inf.no_sep is null and inc.no_sep is null then 4 when idg.no_sep is not null and idg.mdc_number != '36' and " +
                         "idf.no_sep is null and inf.no_sep is null and inc.no_sep is null then 5 when (idg.no_sep is null or (idg.no_sep is not null and idg.mdc_number = '36')) " +
-                        "and idf.no_sep is null and inf.no_sep is null and inc.no_sep is null then 6 end as statusklaim from bridging_sep s use index (bridging_sep_ibfk_5) join " +
+                        "and idf.no_sep is null and inf.no_sep is null and inc.no_sep is null then 6 end as statusklaim, ifnull(cb.catatan, '') as catatan from bridging_sep s use index (bridging_sep_ibfk_5) join " +
                         "reg_periksa r on s.no_rawat = r.no_rawat join pasien px on r.no_rkm_medis = px.no_rkm_medis join poliklinik p on r.kd_poli = p.kd_poli left join " +
                         "kamar_inap ki on r.no_rawat = ki.no_rawat and ki.stts_pulang != 'Pindah Kamar' left join kamar k on ki.kd_kamar = k.kd_kamar left join bangsal b " +
                         "on k.kd_bangsal = b.kd_bangsal left join maping_dokter_dpjpvclaim md on s.kddpjp = md.kd_dokter_bpjs left join dokter d on md.kd_dokter = d.kd_dokter " +
                         "left join idrg_grouping_smc idg on s.no_sep = idg.no_sep left join idrg_klaim_final_smc idf on s.no_sep = idf.no_sep left join inacbg_grouping_stage12 " +
                         "ing on s.no_sep = ing.no_sep left join inacbg_klaim_final_smc inf on s.no_sep = inf.no_sep left join inacbg_cetak_klaim inc on s.no_sep = inc.no_sep " +
+                        "left join smc_catatan_berkas cb on s.no_sep = cb.no_sep " +
                         "where s.no_sep like ? and s.tglsep between ? and ? and length(s.no_sep) = 19 " + statusrawat + "and (if(s.jnspelayanan = '1', 'Ranap', 'Ralan')) = r.status_lanjut " +
                         "and r.status_bayar = 'Sudah Bayar' " + (kodePJ.getText().isBlank() ? "" : "and r.kd_pj = ? ") + statusklaim + (cari.isBlank() ? "" : "and (s.no_sep like ? or " +
                         "s.no_rawat like ? or r.no_rkm_medis like ? or px.nm_pasien like ? or p.nm_poli like ? or concat(ki.kd_kamar, ' ', b.nm_bangsal) like ? or d.nm_dokter like ?) ") +
@@ -3344,7 +3391,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                                 publish(new Object[] {
                                     false, rs.getString("no_rawat"), rs.getString("no_sep"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"),
                                     rs.getString("status_lanjut"), rs.getString("tglsep"), rs.getString("tglpulang"), rs.getString("stts_pulang"),
-                                    rs.getString("ruangan"), rs.getString("nm_dokter"), keterangan, rs.getInt("statusklaim")
+                                    rs.getString("ruangan"), rs.getString("nm_dokter"), keterangan, rs.getInt("statusklaim"), rs.getString("catatan")
                                 });
                             }
                         }
@@ -3383,6 +3430,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         lblNoRM.setText("");
         lblStatusRawat.setText("");
         lblTglSEP.setText("");
+        catatan = "";
         btnSEP.setText("Tidak Ada");
         btnSEP.setEnabled(false);
         btnResumeRanap.setText("Tidak Ada");
@@ -3424,6 +3472,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             lblTglSEP.setText(tbKompilasi.getValueAt(selectedRow, 6).toString());
             btnSEP.setText(tbKompilasi.getValueAt(selectedRow, 2).toString());
             unit = tbKompilasi.getValueAt(selectedRow, 9).toString();
+            catatan = tbKompilasi.getValueAt(selectedRow, 13).toString();
             String noSuratKontrol = Sequel.cariIsiSmc("select noskdp from bridging_sep where no_sep = ?", btnSEP.getText());
             if (noSuratKontrol.isBlank()) {
                 noSuratKontrol = Sequel.cariIsiSmc("select noskdp from bridging_sep where no_rawat = ? and noskdp != ''", lblNoRawat.getText());
@@ -3497,13 +3546,11 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         }
         if (flagklaim <= 4) {
             tabPaneKoding.setEnabledAt(1, true);
-
             if (flagklaim == 1) {
                 flipStatus(btnHasilKlaim, true);
             } else {
                 flipStatus(btnHasilKlaim, false);
             }
-
             if (flagklaim == 2) {
                 BtnSimpanKoding.setEnabled(false);
                 BtnHapusKoding.setEnabled(false);
@@ -5040,7 +5087,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             // hapus temporary berkas yang sudah terbuat sebelum proses lagi
             hapusTemporaryPDF();
 
-            if (tbKompilasi.getValueAt(selectedRow, 5).toString().equals("Ralan")) {
+            if ("Ralan".equals(tbKompilasi.getValueAt(selectedRow, 5))) {
                 if (KOMPILASIBERKASGUNAKANRIWAYATPASIEN.contains("ralan")) {
                     exportHasilKlaim("001", btnHasilKlaim.isEnabled(), selectedRow);
                     exportSEP("002", true, selectedRow);
@@ -5059,7 +5106,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                     // exportSKDP("009");
                     // exportSPRI("010");
                 }
-            } else if (tbKompilasi.getValueAt(selectedRow, 5).toString().equals("Ranap")) {
+            } else if ("Ranap".equals(tbKompilasi.getValueAt(selectedRow, 5))) {
                 if (KOMPILASIBERKASGUNAKANRIWAYATPASIEN.contains("ranap")) {
                     exportHasilKlaim("001", btnHasilKlaim.isEnabled(), selectedRow);
                     exportSEP("002", true, selectedRow);

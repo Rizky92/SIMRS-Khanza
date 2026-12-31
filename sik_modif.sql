@@ -3115,6 +3115,13 @@ ALTER TABLE `skrining_tolac` DROP FOREIGN KEY IF EXISTS `skrining_tolac_ibfk_2`;
 
 ALTER TABLE `skrining_tolac` ADD CONSTRAINT `skrining_tolac_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+CREATE TABLE IF NOT EXISTS `smc_catatan_berkas`  (
+  `no_sep` varchar(40) NOT NULL DEFAULT '',
+  `catatan` varchar(500) NOT NULL DEFAULT '',
+  PRIMARY KEY (`no_sep`) USING BTREE,
+  CONSTRAINT `smc_catatan_berkas_ibfk_1` FOREIGN KEY (`no_sep`) REFERENCES `bridging_sep` (`no_sep`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
 CREATE TABLE IF NOT EXISTS `smc_master_masalah_keperawatan`  (
   `menu` varchar(50) NOT NULL,
   `kode_masalah` varchar(3) NOT NULL,
