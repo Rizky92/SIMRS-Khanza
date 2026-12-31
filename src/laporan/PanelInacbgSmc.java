@@ -446,7 +446,7 @@ public class PanelInacbgSmc extends widget.panelisi {
             if (tbICD9CM.getSelectedColumn() == 0) {
                 if ((Boolean) tabModeICD9CM.getValueAt(tbICD9CM.getSelectedRow(), 0) &&
                     !cekValiditasICD9CM(tbICD9CM.getSelectedRow())) {
-                    tabModeICD9CM.setValueAt(1, tbICD9CM.getSelectedRow(), 1);
+                    tabModeICD9CM.setValueAt(false, tbICD9CM.getSelectedRow(), 0);
                 }
             }
         }
@@ -641,7 +641,7 @@ public class PanelInacbgSmc extends widget.panelisi {
     }
 
     private boolean cekValiditasICD9CM(int selectedRow) {
-        if (tabModeICD9CM.getValueAt(selectedRow, 4).toString().equals("0")) {
+        if (tabModeICD9CM.getValueAt(selectedRow, 3).toString().equals("0")) {
             JOptionPane.showMessageDialog(null, "Kode prosedur tidak bisa digunakan untuk coding..!!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return false;
         }
