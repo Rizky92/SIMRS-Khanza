@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jenis_penelitian   = validTeks(isset($iyem['jenis_penelitian'])?$iyem['jenis_penelitian']:NULL);
             $judul_penelitian   = validTeks(isset($iyem['judul_penelitian'])?$iyem['judul_penelitian']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);
@@ -107,7 +107,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jenis_penelitian   = validTeks(trim(isset($_POST['jenis_penelitian'])?$_POST['jenis_penelitian']:""));
                 $peranan            = validTeks(trim(isset($_POST['peranan'])?$_POST['peranan']:""));
                 $tahun              = validTeks(trim(isset($_POST['tahun'])?$_POST['tahun']:""));
@@ -121,7 +120,7 @@
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(mime_content_type($_FILES['dokumen']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_penelitian "," '$id','$jenis_penelitian','$peranan','$judul_penelitian','$judul_jurnal','$tahun','$biaya_penelitian','$asal_dana','$dokumen' "," Riwayat Penelitian ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){

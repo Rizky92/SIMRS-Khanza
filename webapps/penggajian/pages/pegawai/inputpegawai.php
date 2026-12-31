@@ -13,7 +13,6 @@
             <?php
                 $action      =isset($_GET['action'])?validTeks($_GET['action']):NULL;
                 $id          =validTeks4((isset($iyem['id'])?$iyem['id']:NULL),11);
-                $nik2        =validTeks4((isset($iyem['nik'])?$iyem['nik']:NULL),20);
 
                 if($action == "TAMBAH"){
                     $nik        ='';
@@ -77,7 +76,7 @@
                     $agama          = $baris[33];
                 }
 
-                echo"<input type=hidden name=id value=$id><input type=hidden name=nik2 value=$nik2><input type=hidden name=action value=$action>";
+                echo"<input type=hidden name=action value=$action>";
 
                     $_sqlnext         	= "SELECT id FROM pegawai WHERE id>'$id' order by id asc limit 1";
                     $hasilnext        	= bukaquery($_sqlnext);
@@ -592,9 +591,7 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $id             = validTeks4(str_replace("'","`",trim(isset($_POST['id'])?$_POST['id']:"")),11);
                     $nik            = validTeks4(str_replace("'","`",trim(isset($_POST['nik'])?$_POST['nik']:"")),20);
-                    $nik2           = validTeks4(str_replace("'","`",trim(isset($_POST['nik2'])?$_POST['nik2']:"")),20);
                     $nama           = validTeks6(str_replace("'","`",trim(isset($_POST['nama'])?$_POST['nama']:"")),50);
                     $jk             = validTeks4(str_replace("'","`",trim(isset($_POST['jk'])?$_POST['jk']:"")),10);
                     $jbtn           = validTeks4(str_replace("'","`",trim(isset($_POST['jbtn'])?$_POST['jbtn']:"")),25);
@@ -626,7 +623,7 @@
                     $tanpaphoto     = ($action=="UBAH")&&($photo=="pages/pegawai/photo/");
                     if($tanpaphoto||(strtolower(substr($photo,-4))==".jpg")||(strtolower(substr($photo,-5))==".jpeg")){
                         if($tanpaphoto||($_FILES['photo']['type'] == 'image/jpeg')||($_FILES['photo']['type'] == 'image/jpg')){
-                            if($tanpaphoto||(((mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['photo']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['photo']['tmp_name']))){
+                            if($tanpaphoto||(in_array(mime_content_type($_FILES['photo']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['photo']['tmp_name']))){
                                 if ((!empty($nik))&&(!empty($jnj_jabatan))&&(!empty($departemen))&&(!empty($bidang))&&(!empty($stts_wp))&&(!empty($stts_kerja))&&
                                     (!empty($pendidikan))&&(!empty($tgl_lahir))&&(!empty($mulai_kerja))&&(!empty($indexins))&&(!empty($bpd))&&(!empty($kode_kelompok))&&
                                      (!empty($kode_resiko))&&(!empty($kode_emergency))) {

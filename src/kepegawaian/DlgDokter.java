@@ -67,6 +67,7 @@ public class DlgDokter extends javax.swing.JDialog {
     private ResultSet rs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private boolean resetfilter=false;
     private DlgCariSpesialis spesial;
     private DlgCariPegawai pegawai;
     private String pathGambar = null;
@@ -1443,10 +1444,12 @@ public class DlgDokter extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnKeluarKeyPressed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
+        resetfilter=true;
         CmbCrStts.setSelectedIndex(0);
         cmbCrJk.setSelectedIndex(0);
         CmbCrGd.setSelectedIndex(0);
         TCari.setText("");
+        resetfilter=false;
         runBackground(() ->tampil());
     }//GEN-LAST:event_BtnAllActionPerformed
 
@@ -1525,7 +1528,7 @@ public class DlgDokter extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void cmbCrJkItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCrJkItemStateChanged
-        if(this.isActive()==true){
+        if((this.isActive()==true)&&(resetfilter==false)){
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_cmbCrJkItemStateChanged

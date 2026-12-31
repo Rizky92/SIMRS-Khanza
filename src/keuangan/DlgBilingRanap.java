@@ -234,7 +234,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     private WarnaTable2 warna2=new WarnaTable2();
     private String[] Nama_Akun_Piutang,Kode_Rek_Piutang,Kd_PJ,Besar_Piutang,Jatuh_Tempo,
             Nama_Akun_Bayar,Kode_Rek_Bayar,Bayar,PPN_Persen,PPN_Besar;
-    private boolean sukses=false, waktu = true;
+    private boolean sukses=false,tampilpiutang=false, waktu = true;
     private File file;
     private FileWriter fileWriter;
     private ObjectMapper mapper = new ObjectMapper();
@@ -4793,10 +4793,12 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     }//GEN-LAST:event_tbAkunBayarPropertyChange
 
     private void ChkPiutangItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ChkPiutangItemStateChanged
-        if(ChkPiutang.isSelected()==false){
-            ppBersihkanPiutangActionPerformed(null);
+        if(tampilpiutang==false){
+            if(ChkPiutang.isSelected()==false){
+                ppBersihkanPiutangActionPerformed(null);
+            }
+            isRawatSmc();
         }
-        isRawatSmc();
     }//GEN-LAST:event_ChkPiutangItemStateChanged
 
     private void MnPeriksaLabMBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPeriksaLabMBActionPerformed
@@ -7391,7 +7393,9 @@ public class DlgBilingRanap extends javax.swing.JDialog {
                     tabModeAkunPiutang.addRow(new Object[]{rsakunpiutang.getString(1),rsakunpiutang.getString(2),rsakunpiutang.getString(3),rsakunpiutang.getString(4),rsakunpiutang.getString(5)});
                 }
                 if(tabModeAkunPiutang.getRowCount()>0){
+                     tampilpiutang=true;
                     ChkPiutang.setSelected(true);
+                     tampilpiutang=false;
                 }
             }catch (Exception e) {
                 System.out.println("Notifikasi Akun Piutang Tersimpan : "+e);

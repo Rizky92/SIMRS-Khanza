@@ -43,8 +43,7 @@
                 $dokumen       = "";
                 $urlDetail     = "?act=DetailNonHapus&action=TAMBAH&iyem=".encrypt_decrypt(json_encode(array("no_rawat"=>validTeks($no_rawat))),"e");
 
-                echo "<input type=hidden name=no_rawat value=$no_rawat>
-                      <input type=hidden name=action value=$action>";
+                echo "<input type=hidden name=action value=$action>";
                 echo "<div align='center' class='link'>
                           <a href=?act=ListNonHapus>| List Berkas |</a>
                       </div>";
@@ -119,12 +118,11 @@
             <?php
                 $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
                 if (isset($BtnSimpan)) {
-                    $no_rawat           = validTeks(trim(isset($_POST['no_rawat'])?$_POST['no_rawat']:""));
                     $kode               = validTeks(trim(isset($_POST['kode'])?$_POST['kode']:""));
                     $dokumen            = "pages/upload/".date_format(date_create('now'), 'Ymd_His_u').'_'.(isset($_FILES['dokumen']['name'])?namaUploadAcak($_FILES['dokumen']['name']):"");
-                    if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-4))==".pdf")||(strtolower(substr($dokumen,-5))==".jpeg")){
+                    if(in_array(strtolower(substr($dokumen,-4)),array(".jpg",".pdf"),true)||(strtolower(substr($dokumen,-5))==".jpeg")){
                         if(($_FILES['dokumen']['type'] == 'application/pdf')||($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                            if(((mime_content_type($_FILES['dokumen']['tmp_name'])== 'application/pdf')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                            if(in_array(mime_content_type($_FILES['dokumen']['tmp_name']),array('application/pdf','image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                 if ((!empty($no_rawat))&&(!empty($kode))&&(!empty($dokumen))) {
                                     switch($action) {
                                         case "TAMBAH":

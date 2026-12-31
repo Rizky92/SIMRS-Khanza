@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $pendidikan         = validTeks(isset($iyem['pendidikan'])?$iyem['pendidikan']:NULL);
             $sekolah            = validTeks(isset($iyem['sekolah'])?$iyem['sekolah']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);
@@ -134,7 +134,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $pendidikan         = validTeks(trim(isset($_POST['pendidikan'])?$_POST['pendidikan']:""));
                 $sekolah            = validTeks(trim(isset($_POST['sekolah'])?$_POST['sekolah']:""));
                 $jurusan            = validTeks(trim(isset($_POST['jurusan'])?$_POST['jurusan']:""));
@@ -149,7 +148,7 @@
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(mime_content_type($_FILES['dokumen']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_pendidikan "," '$id','$pendidikan','$sekolah','$jurusan','$thn_lulus','$kepala','$pendanaan','$keterangan','$status','$dokumen' "," Riwayat Pendidikan ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){

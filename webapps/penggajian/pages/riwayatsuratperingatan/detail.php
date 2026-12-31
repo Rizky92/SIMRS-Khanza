@@ -15,7 +15,7 @@
             $id                 = validTeks(isset($iyem['id'])?$iyem['id']:NULL);
             $jenis              = validTeks(isset($iyem['jenis'])?$iyem['jenis']:NULL);
             $nama_peringatan    = validTeks(isset($iyem['nama_peringatan'])?$iyem['nama_peringatan']:NULL);
-            echo "<input type=hidden name=id  value=$id><input type=hidden name=action value=$action>";
+            echo "<input type=hidden name=action value=$action>";
             $_sql               = "SELECT pegawai.nik,pegawai.nama FROM pegawai where pegawai.id='$id'";
             $hasil              = bukaquery($_sql);
             $baris              = mysqli_fetch_row($hasil);
@@ -93,7 +93,6 @@
         <?php
             $BtnSimpan=isset($_POST['BtnSimpan'])?$_POST['BtnSimpan']:NULL;
             if (isset($BtnSimpan)) {
-                $id                 = validTeks(trim(isset($_POST['id'])?$_POST['id']:""));
                 $jenis              = validTeks(trim(isset($_POST['jenis'])?$_POST['jenis']:""));
                 $nama_peringatan   = validTeks(trim(isset($_POST['nama_peringatan'])?$_POST['nama_peringatan']:""));
                 $tanggal            = validTeks(trim(isset($_POST['ThnPeringatan'])?$_POST['ThnPeringatan']:"")."-".trim(isset($_POST['BlnPeringatan'])?$_POST['BlnPeringatan']:"")."-".trim(isset($_POST['TglPeringatan'])?$_POST['TglPeringatan']:""));
@@ -103,7 +102,7 @@
                         case "TAMBAH":
                             if((strtolower(substr($dokumen,-4))==".jpg")||(strtolower(substr($dokumen,-5))==".jpeg")){
                                 if(($_FILES['dokumen']['type'] == 'image/jpeg')||($_FILES['dokumen']['type'] == 'image/jpg')){
-                                    if(((@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpeg')||(@mime_content_type($_FILES['dokumen']['tmp_name'])== 'image/jpg'))&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
+                                    if(in_array(@mime_content_type($_FILES['dokumen']['tmp_name']),array('image/jpeg','image/jpg'),true)&&validIsiUpload($_FILES['dokumen']['tmp_name'])){
                                         try {
                                             if(Tambah(" riwayat_surat_peringatan "," '$id','$jenis','$nama_peringatan','$tanggal','$dokumen' "," Riwayat Peringatan ")){
                                                 if(!@move_uploaded_file($_FILES['dokumen']['tmp_name'],$dokumen)){

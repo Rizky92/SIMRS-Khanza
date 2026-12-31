@@ -47,7 +47,7 @@ public class DlgReturBeli extends javax.swing.JDialog {
     private ResultSet rs;
     private double ttlretur=0,jumlahretur=0,stokobat=0;
     private String aktifkanbatch="no";
-    private boolean sukses=true;
+    private boolean sukses=true,isidata=false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
 
@@ -119,20 +119,20 @@ public class DlgReturBeli extends javax.swing.JDialog {
 
         Jmlretur.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
             @Override
-            public void insertUpdate(DocumentEvent e) {isHitung();}
+            public void insertUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
             @Override
-            public void removeUpdate(DocumentEvent e) {isHitung();}
+            public void removeUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
             @Override
-            public void changedUpdate(DocumentEvent e) {isHitung();}
+            public void changedUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
         });
 
         Hargaretur.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
             @Override
-            public void insertUpdate(DocumentEvent e) {isHitung();}
+            public void insertUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
             @Override
-            public void removeUpdate(DocumentEvent e) {isHitung();}
+            public void removeUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
             @Override
-            public void changedUpdate(DocumentEvent e) {isHitung();}
+            public void changedUpdate(DocumentEvent e) {if(isidata==false){isHitung();}}
         });
     }
 
@@ -1360,8 +1360,10 @@ public class DlgReturBeli extends javax.swing.JDialog {
             Kdbar.setText(tabMode.getValueAt(row,1).toString());
             nmbar.setText(tabMode.getValueAt(row,2).toString());
             Satuanbar.setText(tabMode.getValueAt(row,3).toString());
+             isidata=true;
             Hargaretur.setText(tabMode.getValueAt(row,4).toString());
             Jmlretur.setText(tabMode.getValueAt(row,5).toString());
+             isidata=false;
             NoBatch.setText(tabMode.getValueAt(row,7).toString());
             Kadaluwarsa.setText(tabMode.getValueAt(row,8).toString());
             isHitung();

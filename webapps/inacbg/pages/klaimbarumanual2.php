@@ -23,7 +23,6 @@
                 $statusBayar    = validTeks4((isset($iyem['statusbayar'])?$iyem['statusbayar']:'Sudah Bayar'),40);
                 $keyword        = validTeks4((isset($iyem['keyword'])?$iyem['keyword']:NULL),20);
                 $statuskirim    = validTeks(isset($iyem['statuskirim'])?$iyem['statuskirim']:NULL);
-                echo "<input type=hidden name=codernik  value=$codernik><input type=hidden name=keyword value=$keyword>";
         ?>
         <div style="width: 100%; height: 85%; overflow: auto;">
         <?php
@@ -37,7 +36,6 @@
                     $tahunakhir     = validTeks4(trim(isset($_POST['tahunakhir'])?$_POST['tahunakhir']:""),4);
                     $bulanakhir     = validTeks4(trim(isset($_POST['bulanakhir'])?$_POST['bulanakhir']:""),2);
                     $tanggalakhir   = validTeks4(trim(isset($_POST['tanggalakhir'])?$_POST['tanggalakhir']:""),2);
-                    $codernik       = validTeks4(trim(isset($_POST['codernik'])?$_POST['codernik']:""),30);
                     $carabayar      = validTeks4(trim(isset($_POST['carabayar'])?$_POST['carabayar']:""),40);
                     $statuskirim    = validTeks4(trim(isset($_POST['statuskirim'])?$_POST['statuskirim']:""),40);
             }
