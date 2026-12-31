@@ -1,8 +1,8 @@
 package widget;
 
 import java.awt.*;
-import javax.swing.*;
 import java.awt.event.*;
+import javax.swing.*;
 
 public class RunText4 extends JFrame implements ActionListener{
   JLabel label;

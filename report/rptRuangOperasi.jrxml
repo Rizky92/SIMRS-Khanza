@@ -16,7 +16,7 @@
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString>
-		<![CDATA[select ruang_ok.kd_ruang_ok,ruang_ok.nm_ruang_ok from ruang_ok where ruang_ok.kd_ruang_ok like $P{parameter} 
+		<![CDATA[select ruang_ok.kd_ruang_ok,ruang_ok.nm_ruang_ok from ruang_ok where ruang_ok.kd_ruang_ok like $P{parameter}
 or ruang_ok.nm_ruang_ok like $P{parameter} order by ruang_ok.kd_ruang_ok]]>
 	</queryString>
 	<field name="kd_ruang_ok" class="java.lang.String">

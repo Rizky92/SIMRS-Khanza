@@ -94,7 +94,7 @@
         if(!isset($bulanKategori[$blnBayar])) {
             $bulanKategori[$blnBayar] = $kategoriKosong;
         }
-        
+
         //nilai bayar per rekening untuk nota ini diambil sekali, tidak per akun
         if($kat=="rawatinap") {
             $queryBayarRek = bukaquery("select akun_bayar.kd_rek,sum(detail_nota_inap.besar_bayar) from detail_nota_inap inner join akun_bayar on detail_nota_inap.nama_bayar=akun_bayar.nama_bayar where detail_nota_inap.no_rawat='".$rstagihan["no_nota"]."' group by akun_bayar.kd_rek");

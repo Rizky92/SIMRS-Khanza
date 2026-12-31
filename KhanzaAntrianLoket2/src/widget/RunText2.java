@@ -1,10 +1,10 @@
 package widget;
 
 import java.awt.*;
+import java.awt.Font;
 import java.awt.event.*;
 import java.awt.geom.GeneralPath;
 import java.util.Random;
-import java.awt.Font;
 import javax.swing.*;
 
 public class RunText2 extends JPanel {

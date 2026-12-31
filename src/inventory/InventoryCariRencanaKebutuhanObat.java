@@ -639,7 +639,7 @@ public class InventoryCariRencanaKebutuhanObat extends javax.swing.JDialog {
                                     append("Bila anggaran tidak mencukupi (Pedoman RKO Rumah Sakit), pengurangan dimulai dari CN, BN, AN, lalu CE, BE, AE.").
                                 append("</td>").
                             append("</tr>");
-                
+
                 LoadHTML.setText(
                     "<html>"+
                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+

@@ -21,14 +21,14 @@
 	<queryString>
 		<![CDATA[select pcare_tindakan_ranap_diberikan.tgl_perawatan,pcare_tindakan_ranap_diberikan.jam,pcare_tindakan_ranap_diberikan.noKunjungan,
                    reg_periksa.no_rkm_medis,pasien.nm_pasien,pcare_tindakan_ranap_diberikan.kd_jenis_prw,jns_perawatan_inap.nm_perawatan,
-                   pcare_tindakan_ranap_diberikan.biaya_rawat from pcare_tindakan_ranap_diberikan 
-                   inner join reg_periksa on pcare_tindakan_ranap_diberikan.no_rawat=reg_periksa.no_rawat 
-                   inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis 
-                   inner join jns_perawatan_inap on pcare_tindakan_ranap_diberikan.kd_jenis_prw=jns_perawatan_inap.kd_jenis_prw where 
-                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pcare_tindakan_ranap_diberikan.no_rawat like $P{parameter} or 
-                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and reg_periksa.no_rkm_medis like $P{parameter} or 
-                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pasien.nm_pasien like $P{parameter} or 
-                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pcare_tindakan_ranap_diberikan.kd_jenis_prw like $P{parameter} or 
+                   pcare_tindakan_ranap_diberikan.biaya_rawat from pcare_tindakan_ranap_diberikan
+                   inner join reg_periksa on pcare_tindakan_ranap_diberikan.no_rawat=reg_periksa.no_rawat
+                   inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis
+                   inner join jns_perawatan_inap on pcare_tindakan_ranap_diberikan.kd_jenis_prw=jns_perawatan_inap.kd_jenis_prw where
+                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pcare_tindakan_ranap_diberikan.no_rawat like $P{parameter} or
+                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and reg_periksa.no_rkm_medis like $P{parameter} or
+                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pasien.nm_pasien like $P{parameter} or
+                   pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and pcare_tindakan_ranap_diberikan.kd_jenis_prw like $P{parameter} or
                    pcare_tindakan_ranap_diberikan.tgl_perawatan between $P{tanggal1} and $P{tanggal2} and jns_perawatan_inap.nm_perawatan like $P{parameter} order by pcare_tindakan_ranap_diberikan.tgl_perawatan]]>
 	</queryString>
 	<field name="tgl_perawatan" class="java.sql.Date">

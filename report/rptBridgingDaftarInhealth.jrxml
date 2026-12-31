@@ -26,14 +26,14 @@
                    bridging_inhealth.catatan,concat(bridging_inhealth.diagawal,' ',bridging_inhealth.nmdiagnosaawal) as diagnosa,bridging_inhealth.nmpolitujuan,
                    concat(bridging_inhealth.klsrawat,' ',bridging_inhealth.klsdesc) as kelas,
                    if(bridging_inhealth.lakalantas='0','0 Biasa',if(bridging_inhealth.lakalantas='1','1 Kecelakaan Kerja','2 Kecelakaan Lalu Lintas')) as laka,
-                   bridging_inhealth.tglpulang from bridging_inhealth where 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.no_sjp like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nomr like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nama_pasien like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nmppkrujukan like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.diagawal like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nmdiagnosaawal like $P{parameter} or 
-                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.no_rawat like $P{parameter} or 
+                   bridging_inhealth.tglpulang from bridging_inhealth where
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.no_sjp like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nomr like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nama_pasien like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nmppkrujukan like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.diagawal like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nmdiagnosaawal like $P{parameter} or
+                   bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.no_rawat like $P{parameter} or
                    bridging_inhealth.tglsep between $P{tanggal1} and $P{tanggal2} and bridging_inhealth.nmpolitujuan like $P{parameter} order by bridging_inhealth.tglsep]]>
 	</queryString>
 	<field name="no_sjp" class="java.lang.String">

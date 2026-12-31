@@ -192,7 +192,6 @@ uses DateUtils;
 
 {$R *.dfm}
 
-
 procedure TfrmUtama.FormActivate(Sender: TObject);
 var
   tahunini:integer;
@@ -236,7 +235,6 @@ begin
   PanelHome.Visible:=true;
 
   PRegbtnRegistrasi.Caption := '&Batalkan';
-
 
   for tahunini:=2000 to YearOf(date) do
   begin
@@ -377,7 +375,7 @@ begin
   PanelHome.Visible:=false;
   PanelLogin.Visible:=false;
   PanelRegistrasi.Visible:=false;
-  PanelPresensiDatang.Visible:=false;      
+  PanelPresensiDatang.Visible:=false;
   PanelPresensiPulang.Visible:=false;
   PanelCariPresensi.Visible:=false;
 end;
@@ -385,7 +383,7 @@ end;
 procedure TfrmUtama.btnRegistrasiClick(Sender: TObject);
 begin
   FinFPVer1.FPVerificationStop;
-  panelfalse;       
+  panelfalse;
   PanelRegistrasi.Visible:=true;
   FinFPReg1.FPRegistrationStart('MySecretKey');
   PRegBtnBaruClick(sender);
@@ -601,7 +599,7 @@ begin
       begin
          MessageDlg('Data sidik jari '+PRegNmPasien.Text+' belum pernah tersimpan sebelumnya ...!!', mtInformation,[mbOK],0);
          PRegGrid.SetFocus;
-      end        
+      end
    end;
 end;
 
@@ -743,7 +741,7 @@ procedure TfrmUtama.btnInputDataClick(Sender: TObject);
 begin
   panelfalse;
   PanelHome.Visible:=true;
-  
+
   FinFPVer1.WorkingInBackground(StrToBool(FIni.ReadString('deviceinfo','workinginbackground','false')));
 
   FinFPVer1.FPListClear;
@@ -819,7 +817,7 @@ procedure TfrmUtama.suiButton4Click(Sender: TObject);
 begin
   panelfalse;
   PanelHome.Visible:=true;
-  
+
   FinFPVer1.WorkingInBackground(StrToBool(FIni.ReadString('deviceinfo','workinginbackground','false')));
 
   FinFPVer1.FPListClear;
@@ -829,7 +827,7 @@ begin
      FinFPVer1.FPLoad(ZQSidikJarino_rkm_medis.AsString,0,ZQSidikJarisidikjari.Value,'MySecretKey');
      ZQSidikJari.Next;
   end;
-  pilihanform:='Registrasi';  
+  pilihanform:='Registrasi';
   FinFPVer1.FPVerificationStart('');
 end;
 

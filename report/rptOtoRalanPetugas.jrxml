@@ -14,9 +14,9 @@
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="logo" class="java.io.InputStream"/>
 	<queryString>
-		<![CDATA[select set_otomatis_tindakan_ralan_petugas.kd_jenis_prw,jns_perawatan.nm_perawatan,penjab.png_jawab 
-                   from set_otomatis_tindakan_ralan_petugas inner join jns_perawatan inner join penjab on 
-                   set_otomatis_tindakan_ralan_petugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw and 
+		<![CDATA[select set_otomatis_tindakan_ralan_petugas.kd_jenis_prw,jns_perawatan.nm_perawatan,penjab.png_jawab
+                   from set_otomatis_tindakan_ralan_petugas inner join jns_perawatan inner join penjab on
+                   set_otomatis_tindakan_ralan_petugas.kd_jenis_prw=jns_perawatan.kd_jenis_prw and
                    set_otomatis_tindakan_ralan_petugas.kd_pj=penjab.kd_pj order by set_otomatis_tindakan_ralan_petugas.kd_jenis_prw]]>
 	</queryString>
 	<field name="kd_jenis_prw" class="java.lang.String">

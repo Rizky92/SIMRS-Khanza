@@ -159,7 +159,7 @@
             (getOne2("select (TO_DAYS('$tanggal')-TO_DAYS(CURRENT_DATE()))")>0)&&
             (($kuota<=0)||(getOne("select count(no_rkm_medis) from booking_registrasi where tanggal_periksa='$tanggal' and kd_dokter='$kd_dokter' and kd_poli='$kd_poli'")<$kuota))) {
             switch (URUTNOREG) {
-                case "poli" : 
+                case "poli" :
                     $max = getOne("select ifnull(MAX(CONVERT(no_reg,signed)),0)+1 from booking_registrasi where kd_poli='$kd_poli' and tanggal_periksa='$tanggal'");
                     break;
                 case "dokter + poli" :

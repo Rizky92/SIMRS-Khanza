@@ -18,7 +18,7 @@
 set_otomatis_tindakan_ralan.kd_jenis_prw,jns_perawatan.nm_perawatan,penjab.png_jawab
                    from set_otomatis_tindakan_ralan inner join dokter inner join jns_perawatan inner join penjab on
                    set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter and
-                   set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw and 
+                   set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw and
                    set_otomatis_tindakan_ralan.kd_pj=penjab.kd_pj order by dokter.nm_dokter]]>
 	</queryString>
 	<field name="kd_dokter" class="java.lang.String">

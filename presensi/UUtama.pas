@@ -567,7 +567,7 @@ begin
                     end
                     else
                     if(ZQSudahPresensi.RecordCount=1)then
-                    begin     
+                    begin
                         ZQJamMasuk.Close;
                         ZQJamMasuk.SQL.Clear;
                         ZQJamMasuk.SQL.Add('select * from jam_masuk where shift="'+jadwal+'"');
@@ -653,7 +653,6 @@ begin
        mp3Player.Close;
    end;
 end;
-
 
 procedure TfrmUtama.FormActivate(Sender: TObject);
 var
@@ -852,7 +851,7 @@ begin
   PanelHome.Visible:=false;
   PanelLogin.Visible:=false;
   PanelRegistrasi.Visible:=false;
-  PanelPresensiDatang.Visible:=false;      
+  PanelPresensiDatang.Visible:=false;
   PanelPresensiPulang.Visible:=false;
   PanelCariPresensi.Visible:=false;
 end;
@@ -860,7 +859,7 @@ end;
 procedure TfrmUtama.btnRegistrasiClick(Sender: TObject);
 begin
   FinFPVer1.FPVerificationStop;
-  panelfalse;       
+  panelfalse;
   PanelRegistrasi.Visible:=true;
   FinFPReg1.FPRegistrationStart('MySecretKey');
   PRegBtnBaruClick(sender);
@@ -1078,7 +1077,7 @@ begin
       begin
          MessageDlg('Data sidik jari '+PRegNmPeg.Text+' belum pernah tersimpan sebelumnya ...!!', mtInformation,[mbOK],0);
          PRegGrid.SetFocus;
-      end        
+      end
    end;
 end;
 
@@ -1374,10 +1373,10 @@ begin
                             mp3Player.Close;
                         end;
                     end;
-                end;   
+                end;
             end;
         end
-    end;     
+    end;
   end;
 end;
 
@@ -1482,7 +1481,7 @@ procedure TfrmUtama.btnInputDataClick(Sender: TObject);
 begin
   panelfalse;
   PanelHome.Visible:=true;
-  
+
   FinFPVer1.WorkingInBackground(StrToBool(FIni.ReadString('deviceinfo','workinginbackground','false')));
 
   FinFPVer1.FPListClear;
@@ -1492,7 +1491,7 @@ begin
      FinFPVer1.FPLoad(ZQSidikJariid.AsString,0,ZQSidikJarisidikjari.Value,'MySecretKey');
      ZQSidikJari.Next;
   end;
-    
+
   FinFPVer1.FPVerificationStart('');
 end;
 
@@ -1517,7 +1516,7 @@ begin
   ZQPresensiDatang.SQL.Add('SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift,'+
                 'temporary_presensi.jam_datang, temporary_presensi.jam_pulang, temporary_presensi.status,'+
                 'temporary_presensi.keterlambatan, temporary_presensi.durasi, temporary_presensi.photo  from pegawai '+
-                'inner join temporary_presensi on pegawai.id=temporary_presensi.id '+                 
+                'inner join temporary_presensi on pegawai.id=temporary_presensi.id '+
                 'where  pegawai.nik like "%'+Trim(PPresMasEdCari.Text)+'%" or  '+
                 'pegawai.nama like "%'+Trim(PPresMasEdCari.Text)+'%" or '+
                 'temporary_presensi.shift like "%'+Trim(PPresMasEdCari.Text)+'%" or '+

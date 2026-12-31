@@ -2,7 +2,6 @@ package fungsi;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import fungsi.koneksiDB;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.KeyManagementException;

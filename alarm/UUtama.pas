@@ -8,7 +8,7 @@ uses
   SUISideChannel, Grids, DBGrids, jpeg, DB, ADODB, MPlayer, SUIComboBox,
   SUIEdit, XPMan, SUIImagePanel, SUIDBCtrls, SUIProgressBar, Menus,
   SUIPopupMenu,ShellApi;
-  
+
 const
 WM_ICONTRAY = WM_USER + 1;
 
@@ -800,7 +800,7 @@ type
     procedure suiDBGrid6KeyPress(Sender: TObject; var Key: Char);
   private
     { Private declarations }
-    procedure Icontray(var Msg: TMessage); message WM_ICONTRAY;   
+    procedure Icontray(var Msg: TMessage); message WM_ICONTRAY;
   public
     { Public declarations }
   end;
@@ -818,7 +818,7 @@ uses DateUtils;
 procedure TfrmUtama.Icontray(var Msg: TMessage);
 var
   CursorPos : TPoint;
-begin 
+begin
   if Msg.lParam = WM_RBUTTONDOWN then
   begin
       GetCursorPos(CursorPos);
@@ -828,7 +828,7 @@ begin
   end
   else
   inherited;
-end; 
+end;
 
 procedure TfrmUtama.suiButton1Click(Sender: TObject);
 begin
@@ -979,7 +979,7 @@ begin
 
      ADOTable1bel15.Value:=DTPJam15.Time;
      ADOTable1sound15.Value:=bel15.Text;
-     
+
      ADOTable1.Post;
      BtnBatalClick(sender);
   end;
@@ -1217,17 +1217,17 @@ end;
 procedure TfrmUtama.FormShow(Sender: TObject);
 begin
   Label12.Caption:=TimeToStr(Now);
-  BtnBatalClick(sender);  
-  btnbatalselasaClick(sender);   
-  btnbatalrabuClick(sender);    
+  BtnBatalClick(sender);
+  btnbatalselasaClick(sender);
+  btnbatalrabuClick(sender);
   btnbatalkamisClick(sender);
   btnbataljumatClick(sender);
   btnbatalsabtuClick(sender);
-  ADOTable1.Active:=true;      
+  ADOTable1.Active:=true;
   ADOTableselasa.Active:=true;
-  ADOTablerabu.Active:=true;  
+  ADOTablerabu.Active:=true;
   ADOTablekamis.Active:=true;
-  ADOTablejumat.Active:=true;  
+  ADOTablejumat.Active:=true;
   ADOTablesabtu.Active:=true;
   Label19.Caption:=FormatDateTime('dddd',now());
 end;
@@ -1355,7 +1355,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTable1bel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTable1bel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTable1bel1.Value))then
 			begin
 			  mp3Player.FileName:=ADOTable1sound1.Value;
@@ -1466,7 +1466,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTableselasabel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTableselasabel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTableselasabel1.Value))then
 			begin
 			  mp3Playerselasa.FileName:=ADOTableselasasound1.Value;
@@ -1577,7 +1577,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablerabubel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablerabubel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablerabubel1.Value))then
 			begin
 			  mp3Playerrabu.FileName:=ADOTablerabusound1.Value;
@@ -1688,7 +1688,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablekamisbel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablekamisbel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablekamisbel1.Value))then
 			begin
 			  mp3Playerkamis.FileName:=ADOTablekamissound1.Value;
@@ -1799,7 +1799,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablejumatbel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablejumatbel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablejumatbel1.Value))then
 			begin
 			  mp3Playerjumat.FileName:=ADOTablejumatsound1.Value;
@@ -1910,7 +1910,7 @@ begin
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablesabtubel14.Value))or
 			(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablesabtubel15.Value))then
 		  begin
-		  
+
 			if(FormatDateTime('hh:mm:ss',Now)=FormatDateTime('hh:mm:ss',ADOTablesabtubel1.Value))then
 			begin
 			  mp3Playersabtu.FileName:=ADOTablesabtusound1.Value;
@@ -2087,7 +2087,7 @@ begin
   end;
   if FileExists(mp3Player.FileName)then
   begin
-      mp3Player.Open 
+      mp3Player.Open
   end
   else
   if not FileExists(mp3Player.FileName)then mp3Player.Close
@@ -2110,22 +2110,22 @@ end;
 
 procedure TfrmUtama.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  Action := caNone;     
+  Action := caNone;
   Hide;
   Shell_NotifyIcon(NIM_ADD, @NotifyIconData);
 end;
 
 procedure TfrmUtama.Exit1Click(Sender: TObject);
 begin
-  Shell_NotifyIcon(NIM_DELETE, @NotifyIconData); 
+  Shell_NotifyIcon(NIM_DELETE, @NotifyIconData);
   Application.ProcessMessages;
-  Application.Terminate; 
+  Application.Terminate;
 end;
 
 procedure TfrmUtama.Show1Click(Sender: TObject);
 begin
-  Show;     
-  Shell_NotifyIcon(NIM_DELETE, @NotifyIconData); 
+  Show;
+  Shell_NotifyIcon(NIM_DELETE, @NotifyIconData);
 end;
 
 procedure TfrmUtama.DTPJam11KeyPress(Sender: TObject; var Key: Char);
@@ -2381,7 +2381,7 @@ begin
   end;
   if FileExists(mp3playerselasa.FileName)then
   begin
-      mp3playerselasa.Open 
+      mp3playerselasa.Open
   end
   else
   if not FileExists(mp3playerselasa.FileName)then mp3playerselasa.Close
@@ -2451,7 +2451,7 @@ begin
 
      ADOTableselasabel15.Value:=DTPJamselasa15.Time;
      ADOTableselasasound15.Value:=belselasa15.Text;
-     
+
      ADOTableselasa.Post;
      btnbatalselasaClick(sender);
   end;
@@ -2872,7 +2872,7 @@ begin
 
      ADOTablerabubel15.Value:=DTPJamrabu15.Time;
      ADOTablerabusound15.Value:=belrabu15.Text;
-     
+
      ADOTablerabu.Post;
      btnbatalrabuClick(sender);
   end;
@@ -2991,7 +2991,7 @@ begin
 
      ADOTablerabubel15.Value:=DTPJamrabu15.Time;
      ADOTablerabusound15.Value:=belrabu15.Text;
-     
+
      ADOTablerabu.Post;
      btnbatalrabuClick(sender);
   end;
@@ -3383,7 +3383,7 @@ begin
 
      ADOTablekamisbel15.Value:=DTPJamkamis15.Time;
      ADOTablekamissound15.Value:=belkamis15.Text;
-     
+
      ADOTablekamis.Post;
      btnbatalkamisClick(sender);
   end;
@@ -3513,7 +3513,7 @@ begin
 
      ADOTablekamisbel15.Value:=DTPJamkamis15.Time;
      ADOTablekamissound15.Value:=belkamis15.Text;
-     
+
      ADOTablekamis.Post;
      btnbatalkamisClick(sender);
   end;
@@ -3894,7 +3894,7 @@ begin
 
      ADOTablejumatbel15.Value:=DTPJamjumat15.Time;
      ADOTablejumatsound15.Value:=beljumat15.Text;
-     
+
      ADOTablejumat.Post;
      btnbataljumatClick(sender);
   end;
@@ -4405,7 +4405,7 @@ begin
 
      ADOTablesabtubel15.Value:=DTPJamsabtu15.Time;
      ADOTablesabtusound15.Value:=belsabtu15.Text;
-     
+
      ADOTablesabtu.Post;
      btnbatalsabtuClick(sender);
   end;
@@ -4733,5 +4733,4 @@ begin
 end;
 
 end.
-
 

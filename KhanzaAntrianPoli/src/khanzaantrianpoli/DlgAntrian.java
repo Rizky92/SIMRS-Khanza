@@ -16,16 +16,16 @@ import fungsi.WarnaTable;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
 import java.awt.*;
-import javax.swing.*;
 import java.awt.event.*;
 import java.sql.Blob;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
 
 /**
  *
@@ -1182,7 +1182,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
     }//GEN-LAST:event_BtnBatal3ActionPerformed
 
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
-        poli.removeWindowListener(null);        
+        poli.removeWindowListener(null);
         dokter.removeWindowListener(null);
         System.exit(0);
     }//GEN-LAST:event_formWindowClosed
@@ -1253,7 +1253,7 @@ public class DlgAntrian extends javax.swing.JDialog implements ActionListener{
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-        
+
         tampil1();
         tampil2();
         tampil3();
