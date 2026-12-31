@@ -4,6 +4,7 @@ package inventaris;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1075,7 +1076,7 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptSirkulasiInventaris.jasper","report","::[ Data Sirkulasi Inventaris ]::","select inventaris_peminjaman.no_inventaris,"+
                                        "inventaris.kode_barang,"+
                                        "inventaris_barang.nama_barang,"+
@@ -1169,7 +1170,7 @@ public class InventarisSirkulasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptSirkulasiInventaris.jasper","report","::[ Data Sirkulasi Inventaris ]::","select inventaris_peminjaman.no_inventaris,"+
                                    "inventaris.kode_barang,"+
                                    "inventaris_barang.nama_barang,"+

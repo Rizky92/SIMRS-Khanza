@@ -12,6 +12,7 @@ package setting;
 
 import fungsi.WarnaTable;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -582,6 +583,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
                         kdPPKApotekOnline.getText(), 0 == CutoffGaji.getSelectedIndex() ? "" : CutoffGaji.getSelectedItem().toString(), gb, logo)
                     ) {
                         Sequel.Commit();
+                        cachelogo.reset();
                     } else {
                         Sequel.RollBack();
                         sukses = false;
@@ -619,6 +621,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! Nm.getText().trim().equals("")){
             Sequel.queryu("delete from setting ");
+            cachelogo.reset();
             runBackground(() ->tampil());
             emptTeks();
             tampil();

@@ -2,6 +2,7 @@ package toko;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1130,7 +1131,7 @@ public class TokoCariPiutang extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptPiutangToko.jasper","report","::[ Transaksi Piutang Barang Toko ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 break;
@@ -1292,7 +1293,7 @@ public class TokoCariPiutang extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReport("rptPiutangToko.jasper","report","::[ Transaksi Piutang Barang Toko ]::",param);
                                 break;
                         }

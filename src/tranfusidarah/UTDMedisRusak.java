@@ -3,6 +3,7 @@ package tranfusidarah;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1198,7 +1199,7 @@ public class UTDMedisRusak extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptUTDMedisRusak.jasper","report","::[ Daa BHP Medis Rusak Unit Tranfusi Darah ]::",
                                 "select utd_medis_rusak.kode_brng,databarang.nama_brng,utd_medis_rusak.jml,utd_medis_rusak.hargabeli,"+
                                 "utd_medis_rusak.total,utd_medis_rusak.nip,petugas.nama,utd_medis_rusak.tanggal,"+

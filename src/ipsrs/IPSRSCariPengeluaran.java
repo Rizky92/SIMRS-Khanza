@@ -2,6 +2,7 @@ package ipsrs;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1018,7 +1019,7 @@ public class IPSRSCariPengeluaran extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptPengeluaranIpsrs.jasper","report","::[ Transaksi Pengeluaran Barang ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 break;
@@ -1250,7 +1251,7 @@ public class IPSRSCariPengeluaran extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptPengeluaranIpsrs2.jasper","report","::[ Transaksi Pengeluaran Barang ]::",
                                     "select ipsrspengeluaran.no_keluar,ipsrspengeluaran.tanggal,ipsrspengeluaran.nip,"+
                                     "ipsrspengeluaran.keterangan,petugas.nama,ipsrsdetailpengeluaran.kode_brng,"+
@@ -1332,7 +1333,7 @@ public class IPSRSCariPengeluaran extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptPengeluaranIpsrs.jasper","report","::[ Transaksi Pengeluaran Barang ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                             break;
                     }
@@ -1376,7 +1377,7 @@ public class IPSRSCariPengeluaran extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptPengeluaranIpsrs2.jasper","report","::[ Transaksi Pengeluaran Barang ]::",
                                 "select ipsrspengeluaran.no_keluar,ipsrspengeluaran.tanggal,ipsrspengeluaran.nip,"+
                                 "ipsrspengeluaran.keterangan,petugas.nama,ipsrsdetailpengeluaran.kode_brng,"+

@@ -455,7 +455,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         //param.put("peserta","No.Peserta : "+NoKartu.getText()+" Nama Peserta : "+NamaPasien.getText());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptCariSisruteReferensiPelayanan.jasper","report","[ Pencarian Referensi Pelayanan ]",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -510,7 +510,7 @@ public final class SisruteCekReferensiPelayanan extends javax.swing.JDialog {
                         //param.put("peserta","No.Peserta : "+NoKartu.getText()+" Nama Peserta : "+NamaPasien.getText());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptCariSisruteReferensiPelayanan.jasper","report","::[ Pencarian Referensi Pelayanan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                     */

@@ -4,6 +4,8 @@
     $db_password = "";
     $db_name     = "sik";
     $db_port     = 3307;
+    define('AKTIFKANBATCHOBAT', 'no'); // yes / no, samakan dengan AKTIFKANBATCHOBAT di setting/database.xml aplikasi desktop
+    define('HPPFARMASI', 'dasar'); // dasar / h_beli, samakan dengan HPPFARMASI di setting/database.xml aplikasi desktop
 
     //dipanggil di awal setiap halaman
     function amankanHalaman(){

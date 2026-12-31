@@ -13,6 +13,7 @@ package setting;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -683,7 +684,7 @@ public class DlgJamDietPasien extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptJamDietPasien.jasper","report","::[ Jam Diet Pasien ]::",
                                     "select * from jam_diet_pasien where waktu like '%"+TCari.getText().trim()+"%' order by waktu",param);
                         break;

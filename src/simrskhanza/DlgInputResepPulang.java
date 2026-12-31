@@ -14,6 +14,7 @@ package simrskhanza;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -516,7 +517,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                             if(Sequel.cariInteger(
                                     "select count(*) from resep_pulang where resep_pulang.no_rawat=? and resep_pulang.dosis<>''",TNoRw.getText())>0){
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptItemResepPulang.jasper","report","::[ Aturan Pakai Obat ]::",
                                     "select resep_pulang.no_rawat,resep_pulang.tanggal, "+
                                     "reg_periksa.no_rkm_medis,pasien.nm_pasien,databarang.nama_brng,"+
@@ -533,7 +534,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                             if(Sequel.cariInteger(
                                     "select count(*) from resep_pulang where resep_pulang.no_rawat=? and resep_pulang.dosis<>''",TNoRw.getText())>0){
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptItemResepPulang2.jasper","report","::[ Aturan Pakai Obat ]::",
                                     "select resep_pulang.no_rawat,resep_pulang.tanggal,jenis.nama,"+
                                     "reg_periksa.no_rkm_medis,pasien.nm_pasien,databarang.nama_brng,"+
@@ -551,7 +552,7 @@ public final class DlgInputResepPulang extends javax.swing.JDialog {
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                             if(Sequel.cariInteger(
                                     "select count(*) from resep_pulang where resep_pulang.no_rawat=? and resep_pulang.dosis<>''",TNoRw.getText())>0){
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptItemResepPulang3.jasper","report","::[ Aturan Pakai Obat ]::",
                                     "select resep_pulang.no_rawat,resep_pulang.tanggal, "+
                                     "reg_periksa.no_rkm_medis,pasien.nm_pasien,databarang.nama_brng,"+

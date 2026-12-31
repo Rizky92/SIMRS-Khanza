@@ -8,6 +8,7 @@ package rekammedis;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1013,7 +1014,7 @@ public final class RMDataIntervensiNyeriNonFarmakologi extends javax.swing.JDial
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptDataIntervensiNyeriNonFarmakologi.jasper","report","::[ Data Intervensi Nyeri Non Farmakologi ]::",
@@ -1187,7 +1188,7 @@ public final class RMDataIntervensiNyeriNonFarmakologi extends javax.swing.JDial
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             Valid.MyReportqry("rptFormulirIntervensiNyeriNonFarmakologi.jasper","report","::[ Formulir Intervensi Nyeri Non Farmakologi ]::",
                     "select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
                     "pasien.jk,pasien.tgl_lahir,intervensi_nyeri_nonfarmakologi.tgl_perawatan,intervensi_nyeri_nonfarmakologi.jam_rawat,intervensi_nyeri_nonfarmakologi.intervensi,"+

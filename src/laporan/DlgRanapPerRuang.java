@@ -14,6 +14,7 @@ package laporan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -591,7 +592,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 }
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 StringBuilder iyemcetak = new StringBuilder();
                                 for(int r=0;r<tabMode.getRowCount();r++){
                                     if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
@@ -805,7 +806,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
                                 }
                                 param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                                 param.put("tanggal",Tgl2.getDate());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 StringBuilder iyemcetak = new StringBuilder();
                                 for(int r=0;r<tabMode2.getRowCount();r++){
                                     if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
@@ -860,7 +861,7 @@ public final class DlgRanapPerRuang extends javax.swing.JDialog {
             }
             param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
             param.put("tanggal",Tgl2.getDate());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             if(TabRawat.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
                     JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");

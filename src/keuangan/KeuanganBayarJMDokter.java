@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1650,7 +1651,7 @@ public final class KeuanganBayarJMDokter extends javax.swing.JDialog {
                 param.put("emailrs",akses.getemailrs());
                 param.put("dokter",NmDokter.getText());
                 param.put("bulan",Tanggal.getSelectedItem().toString().substring(3,10));
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 Valid.MyReportjson("rptSlipBayarJMDokter.jasper","report","::[ Slip J.M. Dokter  ]::",iyemcetak,param);
                 iyemcetak=null;
                 this.setCursor(Cursor.getDefaultCursor());

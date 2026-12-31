@@ -11,6 +11,7 @@ import fungsi.BackgroundMusic;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.lokasidepoutama;
 import fungsi.sekuel;
@@ -2338,7 +2339,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarPermintaanResep.jasper","report","::[ Laporan Daftar Permintaan Resep ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -2553,7 +2554,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                         param.put("propinsirs",akses.getpropinsirs());
                                         param.put("kontakrs",akses.getkontakrs());
                                         param.put("emailrs",akses.getemailrs());
-                                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                        param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarResep.jasper","report","::[ Daftar Resep Obat ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -2823,7 +2824,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarPermintaanResep2.jasper","report","::[ Laporan Daftar Permintaan Resep ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3038,7 +3039,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarResep2.jasper","report","::[ Daftar Resep Obat ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3294,7 +3295,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarPermintaanResep3.jasper","report","::[ Laporan Daftar Permintaan Stok Pasien ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3509,7 +3510,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarResep3.jasper","report","::[ Daftar Permintaan Stok Obat Pasien ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3765,7 +3766,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarPermintaanResepPulang.jasper","report","::[ Laporan Daftar Permintaan Resep Pulang ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -3980,7 +3981,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                     param.put("propinsirs",akses.getpropinsirs());
                                     param.put("kontakrs",akses.getkontakrs());
                                     param.put("emailrs",akses.getemailrs());
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
                                     Valid.MyReportjson("rptDaftarResepPulang.jasper","report","::[ Daftar Permintaan Resep Pulang ]::",iyemcetak,param);
                                     iyemcetak=null;
                                     break;
@@ -4046,7 +4047,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarPermintaanResep.jasper","report","::[ Laporan Daftar Permintaan Resep ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4084,7 +4085,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarResep.jasper","report","::[ Daftar Resep Obat ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4127,7 +4128,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarPermintaanResep2.jasper","report","::[ Laporan Daftar Permintaan Resep ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4165,7 +4166,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarResep2.jasper","report","::[ Daftar Resep Obat ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4206,7 +4207,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarPermintaanResep3.jasper","report","::[ Laporan Daftar Permintaan Stok Pasien ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4244,7 +4245,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarResep3.jasper","report","::[ Daftar Permintaan Stok Obat Pasien ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4285,7 +4286,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarPermintaanResepPulang.jasper","report","::[ Laporan Daftar Permintaan Resep Pulang ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -4323,7 +4324,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportqry("rptDaftarResepPulang.jasper","report","::[ Daftar Permintaan Resep Pulang ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                                 break;
                         }
@@ -6306,7 +6307,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+DokterPeresep+"\nID "+(finger.equals("")?KodeDokter:finger)+"\n"+Valid.SetTgl3(TglPeresepan));
                         param.put("jam",JamPeresepan);
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptLembarObat2.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -6431,7 +6432,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",KodeDokter);
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+DokterPeresep+"\nID "+(finger.equals("")?KodeDokter:finger)+"\n"+Valid.SetTgl3(TglPeresepan));
                         param.put("jam",JamPeresepan);
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptLembarObat2.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -6606,7 +6607,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                             param.put("noresep",NoResep);
                             param.put("finger","#1A");
                             param.put("jam",JamPeresepan);
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             if(Valid.MyReportjsonPDF2("rptLembarObat2TTE.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param)){
                                 File f = new File("./report/rptLembarObat2TTE.pdf");
                                 try {
@@ -6774,7 +6775,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                             param.put("noresep",NoResep);
                             param.put("finger","#1A");
                             param.put("jam",JamPeresepan);
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             if(Valid.MyReportjsonPDF2("rptLembarObat2TTE.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param)){
                                 File f = new File("./report/rptLembarObat2TTE.pdf");
                                 try {
@@ -6998,7 +6999,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                             param.put("noresep",NoResep);
                             param.put("finger","#");
                             param.put("jam",JamPeresepan);
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             if(Valid.MyReportjsonPDF2("rptLembarObat2TTE.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param)){
                                 File f = new File("./report/rptLembarObat2TTE.pdf");
                                 try {
@@ -7178,7 +7179,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                             param.put("noresep",NoResep);
                             param.put("finger","#");
                             param.put("jam",JamPeresepan);
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             if(Valid.MyReportjsonPDF2("rptLembarObat2TTE.jasper","report","::[ Lembar Pemberian Obat ]::",iyemcetak,param)){
                                 File f = new File("./report/rptLembarObat2TTE.pdf");
                                 try {

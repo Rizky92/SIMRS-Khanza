@@ -15,6 +15,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1050,7 +1051,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportjson("rptResepLuar.jasper","report","::[ Daftar Resep Obat Yang Ditebus Keluar Oleh Pasien ]::",iyemcetak,param);
                             iyemcetak=null;
                             this.setCursor(Cursor.getDefaultCursor());
@@ -1109,7 +1110,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptResepLuar.jasper","report","::[ Daftar Resep Obat Yang Ditebus Keluar Oleh Pasien ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                         break;
                 }
@@ -1446,7 +1447,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",rs.getString("kd_dokter"));
                             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nm_dokter")+"\nID "+(finger.equals("")?rs.getString("kd_dokter"):finger)+"\n"+Valid.SetTgl(rs.getString("tgl_perawatan")+""));
                             param.put("jam",rs.getString("jam"));
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
 
                             Valid.MyReportjson("rptLembarResepLuar.jasper","report","::[ Lembar Resep Obat Yang Ditebus Keluar Oleh Pasien ]::",iyemcetak,param);
                             iyemcetak=null;
@@ -1634,7 +1635,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                     param.put("noresep",rs.getString("no_resep"));
                                     param.put("finger","#1A");
                                     param.put("jam",rs.getString("jam"));
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
 
                                     if(Valid.MyReportjsonPDF2("rptLembarResepLuarTTE.jasper","report","::[ Lembar Resep Obat Yang Ditebus Keluar Oleh Pasien ]::",iyemcetak,param)){
                                         File f = new File("./report/rptLembarResepLuarTTE.pdf");
@@ -1871,7 +1872,7 @@ public final class InventoryCariResepLuar extends javax.swing.JDialog {
                                     param.put("noresep",rs.getString("no_resep"));
                                     param.put("finger","#");
                                     param.put("jam",rs.getString("jam"));
-                                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                    param.put("logo",cachelogo.getLogo());
 
                                     if(Valid.MyReportjsonPDF2("rptLembarResepLuarTTE.jasper","report","::[ Lembar Resep Obat Yang Ditebus Keluar Oleh Pasien ]::",iyemcetak,param)){
                                         File f = new File("./report/rptLembarResepLuarTTE.pdf");

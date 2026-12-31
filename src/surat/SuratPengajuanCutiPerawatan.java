@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1851,7 +1852,7 @@ public final class SuratPengajuanCutiPerawatan extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             finger=Sequel.cariIsi("select sha1(sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",NIK.getText());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+NamaPegawai.getText()+"\nID "+(finger.equals("")?NIK.getText():finger)+"\n"+Tanggal.getSelectedItem());
             param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pengajuancutiperawatan/"+Sequel.cariIsi("select bukti_surat_pengajuan_cuti_pasien.photo from bukti_surat_pengajuan_cuti_pasien where bukti_surat_pengajuan_cuti_pasien.no_surat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()));
@@ -1905,7 +1906,7 @@ public final class SuratPengajuanCutiPerawatan extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#1A");
                 param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pengajuancutiperawatan/"+Sequel.cariIsi("select bukti_surat_pengajuan_cuti_pasien.photo from bukti_surat_pengajuan_cuti_pasien where bukti_surat_pengajuan_cuti_pasien.no_surat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()));
                 if(Valid.MyReportqryPDF2("rptSuratPengajuanCutiPerawatanTTE.jasper","report","::[ Lembar Pengajuan Cuti Perawatan Pasien ]::",
@@ -2035,7 +2036,7 @@ public final class SuratPengajuanCutiPerawatan extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 param.put("finger","#");
                 param.put("photo","http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/pengajuancutiperawatan/"+Sequel.cariIsi("select bukti_surat_pengajuan_cuti_pasien.photo from bukti_surat_pengajuan_cuti_pasien where bukti_surat_pengajuan_cuti_pasien.no_surat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()));
                 if(Valid.MyReportqryPDF2("rptSuratPengajuanCutiPerawatanTTE.jasper","report","::[ Lembar Pengajuan Cuti Perawatan Pasien ]::",

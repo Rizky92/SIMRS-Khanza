@@ -14,6 +14,7 @@ package laporan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -668,7 +669,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         StringBuilder iyemcetak = new StringBuilder();
                         for(int r=0;r<tabMode.getRowCount();r++){
                             if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){
@@ -733,7 +734,7 @@ public final class DlgAnggotaPolriDirawat extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                         for(int r=0;r<tabMode.getRowCount();r++){
                             if(!tbBangsal.getValueAt(r,0).toString().contains(">>")){

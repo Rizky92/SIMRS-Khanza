@@ -5,6 +5,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -462,7 +463,7 @@ public final class KeuanganRingkasanPiutangPerJensBayar extends javax.swing.JDia
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptRingkasanPiutangPerCaraBayar.jasper","report","::[ Ringkasan Sisa Piutang Per Jenis/Cara Bayar ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -523,7 +524,7 @@ public final class KeuanganRingkasanPiutangPerJensBayar extends javax.swing.JDia
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPiutangPerCaraBayar.jasper","report","::[ Ringkasan Sisa Piutang Per Jenis/Cara Bayar ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

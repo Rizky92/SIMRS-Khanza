@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -749,7 +750,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptPiutangJasaBelumLunas.jasper","report","::[ Rekap Piutang Jasa Belum lunas ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -815,7 +816,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPiutangJasaBelumLunas.jasper","report","::[ Rekap Piutang Jasa Belum lunas ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

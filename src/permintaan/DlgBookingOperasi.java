@@ -3,6 +3,7 @@ package permintaan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.lokasidepoutama;
 import fungsi.sekuel;
@@ -1636,7 +1637,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         StringBuilder iyemcetak = new StringBuilder();
                         for(i=0;i<tabMode.getRowCount();i++){
@@ -1710,7 +1711,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("cari", "%"+TCari.getText()+"%");
                         if(R1.isSelected()==true){
                             param.put("status_operasi", "menunggu");

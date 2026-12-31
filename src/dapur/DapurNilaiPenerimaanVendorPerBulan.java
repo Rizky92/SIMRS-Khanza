@@ -2,6 +2,7 @@ package dapur;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -720,7 +721,7 @@ public class DapurNilaiPenerimaanVendorPerBulan extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptDapurNilaiPenerimaanVendorPerBulan.jasper","report","::[ Nilai Penerimaan Vendor Dapur Per Bulan ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -789,7 +790,7 @@ public class DapurNilaiPenerimaanVendorPerBulan extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptDapurNilaiPenerimaanVendorPerBulan.jasper","report","::[ Nilai Penerimaan Vendor Dapur Per Bulan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

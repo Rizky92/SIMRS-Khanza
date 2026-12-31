@@ -8,6 +8,7 @@ package kepegawaian;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -927,7 +928,7 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditBundleIDO.jasper","report","::[ Data Audit Bundle IDO ]::",
@@ -991,7 +992,7 @@ public final class DlgAuditBundleIDO extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditBundleIDO.jasper","report","::[ Data Audit Bundle IDO ]::",
                                 "select audit_bundle_ido.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_bundle_ido.tanggal,audit_bundle_ido.pencukuran_rambut,"+

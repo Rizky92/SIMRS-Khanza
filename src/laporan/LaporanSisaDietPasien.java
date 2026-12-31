@@ -3,6 +3,7 @@ package laporan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1007,7 +1008,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                         param.put("nabati",(nabati/i)+"");
                         param.put("sayur",(sayur/i)+"");
                         param.put("buah",(buah/i)+"");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptSisaDiet.jasper","report","::[ Data Pemberian Diet ]::",
                             "select sisa_diet_pasien.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(sisa_diet_pasien.kd_kamar,', ',bangsal.nm_bangsal) as namakamar,"+
                             "sisa_diet_pasien.tanggal,sisa_diet_pasien.waktu,jam_diet_pasien.jam,sisa_diet_pasien.kd_kamar,sisa_diet_pasien.karbohidrat,"+
@@ -1071,7 +1072,7 @@ public class LaporanSisaDietPasien extends javax.swing.JDialog {
                         param.put("nabati",(nabati/i)+"");
                         param.put("sayur",(sayur/i)+"");
                         param.put("buah",(buah/i)+"");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptSisaDiet.jasper","report","::[ Data Pemberian Diet ]::",
                             "select sisa_diet_pasien.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(sisa_diet_pasien.kd_kamar,', ',bangsal.nm_bangsal) as namakamar,"+
                             "sisa_diet_pasien.tanggal,sisa_diet_pasien.waktu,jam_diet_pasien.jam,sisa_diet_pasien.kd_kamar,sisa_diet_pasien.karbohidrat,"+

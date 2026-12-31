@@ -14,6 +14,7 @@ package laporan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.feeperujukranap;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -523,7 +524,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());
                             param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                             param.put("tanggal",Tgl2.getDate());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             StringBuilder iyemcetak = new StringBuilder();
                             for(int r=0;r<tabMode.getRowCount();r++){
                                 iyemcetak.append("{").
@@ -586,7 +587,7 @@ public final class DlgDokterAsalPasienRanap extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
                         param.put("tanggal",Tgl2.getDate());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                         for(int r=0;r<tabMode.getRowCount();r++){
                             Sequel.menyimpan("temporary","'"+r+"','"+tabMode.getValueAt(r,0).toString()+"','"+tabMode.getValueAt(r,1).toString()+"','"+tabMode.getValueAt(r,2).toString()+"','"+tabMode.getValueAt(r,3).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Transaksi");

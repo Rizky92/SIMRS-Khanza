@@ -2,6 +2,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -593,7 +594,7 @@ public class DlgFeeBacaanEKG extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());
                             param.put("dokter",nmdokter.getText());
                             param.put("periode",Tgl1.getSelectedItem()+" s/d "+Tgl2.getSelectedItem());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptFeeBacaanEkg.jasper","report","[ Rekap Fee Bacaan EKG ]",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -671,7 +672,7 @@ public class DlgFeeBacaanEKG extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("dokter",nmdokter.getText());
                         param.put("periode",Tgl1.getSelectedItem()+" s/d "+Tgl2.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptFeeBacaanEkg.jasper","report","[ Rekap Fee Bacaan EKG ]","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

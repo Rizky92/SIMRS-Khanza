@@ -2,6 +2,7 @@ package inventory;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1072,7 +1073,7 @@ public class InventoryRingkasanPengajuanBarangMedis extends javax.swing.JDialog 
                         param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(NoPermintaan.getText().trim().equals("")&&Status.getSelectedItem().toString().equals("Semua")&&NmPeg.getText().trim().equals("")&&
                                 kdjenis.getText().trim().equals("")&&nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRingkasanPengajuanObat.jasper","report","::[ Laporan Ringkasan Pengajuan Obat/Alkes/BHP Medis ]::",
@@ -1153,7 +1154,7 @@ public class InventoryRingkasanPengajuanBarangMedis extends javax.swing.JDialog 
                         param.put("tanggal1",Valid.SetTgl(Tanggal1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(Tanggal2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(NoPermintaan.getText().trim().equals("")&&Status.getSelectedItem().toString().equals("Semua")&&NmPeg.getText().trim().equals("")&&
                                 kdjenis.getText().trim().equals("")&&nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRingkasanPengajuanObat.jasper","report","::[ Laporan Ringkasan Pengajuan Obat/Alkes/BHP Medis ]::",

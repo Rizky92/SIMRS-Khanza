@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1111,7 +1112,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_penilai")+"\nID "+(rs.getString("finger_penilai")==null?rs.getString("nik_penilai"):rs.getString("finger_penilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_dinilai")+"\nID "+(rs.getString("finger_dinilai")==null?rs.getString("nik_dinilai"):rs.getString("finger_dinilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                         Valid.MyReportqry("rptFormulirSKPPenilaianPegawai.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
@@ -1217,7 +1218,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 param.put("finger","#1A");
                                 param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_dinilai")+"\nID "+(rs.getString("finger_dinilai")==null?rs.getString("nik_dinilai"):rs.getString("finger_dinilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                                 if(Valid.MyReportqryPDF2("rptFormulirSKPPenilaianPegawaiTTE.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
@@ -1284,7 +1285,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_penilai")+"\nID "+(rs.getString("finger_penilai")==null?rs.getString("nik_penilai"):rs.getString("finger_penilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                                 param.put("finger2","#1A");
                                 if(Valid.MyReportqryPDF2("rptFormulirSKPPenilaianPegawaiTTE.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
@@ -1442,7 +1443,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 param.put("finger","#");
                                 param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_dinilai")+"\nID "+(rs.getString("finger_dinilai")==null?rs.getString("nik_dinilai"):rs.getString("finger_dinilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                                 if(Valid.MyReportqryPDF2("rptFormulirSKPPenilaianPegawaiTTE.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",
@@ -1520,7 +1521,7 @@ public class SKPCariPenilaianPegawai extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+rs.getString("nama_penilai")+"\nID "+(rs.getString("finger_penilai")==null?rs.getString("nik_penilai"):rs.getString("finger_penilai"))+"\n"+rs.getString("tanggal").substring(0,10));
                                 param.put("finger2","#");
                                 if(Valid.MyReportqryPDF2("rptFormulirSKPPenilaianPegawaiTTE.jasper","report","::[ Pengkajian Petugas/Dokter Dalam Implementasi Sasaran Keselamatan Pasien ]::",

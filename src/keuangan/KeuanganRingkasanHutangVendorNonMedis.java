@@ -5,6 +5,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -550,7 +551,7 @@ public final class KeuanganRingkasanHutangVendorNonMedis extends javax.swing.JDi
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptRingkasanHutangVendorNonMedis.jasper","report","::[ Ringkasan Hutang Vendor Barang Non Medis ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -611,7 +612,7 @@ public final class KeuanganRingkasanHutangVendorNonMedis extends javax.swing.JDi
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanHutangVendorNonMedis.jasper","report","::[ Ringkasan Hutang Vendor Barang Non Medis ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

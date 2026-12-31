@@ -2,6 +2,7 @@ package dapur;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -852,7 +853,7 @@ public class DapurRHPembelian extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRekapPengadaanDapur.jasper","report","::[ Rekap Pengadaan Barang Dapur Kering & Basah ]::",
                             "select dapurpembelian.tgl_beli,dapurpembelian.no_faktur, "+
                             "dapurpembelian.kode_suplier,dapursuplier.nama_suplier, "+
@@ -913,7 +914,7 @@ public class DapurRHPembelian extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRekapPengadaanDapur.jasper","report","::[ Rekap Pengadaan Barang Dapur Kering & Basah ]::",
                             "select dapurpembelian.tgl_beli,dapurpembelian.no_faktur, "+
                             "dapurpembelian.kode_suplier,dapursuplier.nama_suplier, "+

@@ -14,6 +14,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.pengaturankamarinap;
 import fungsi.sekuel;
@@ -982,7 +983,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::",
                                 "select kamar.kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal,kamar.kelas,kamar.trf_kamar,kamar.status from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal "+
                                 "where kamar.statusdata='1' "+(BangsalCari.getText().trim().equals("")?"":"and kamar.kd_bangsal='"+kdbangsalcari.getText().trim()+"' ")+
@@ -1037,7 +1038,7 @@ public final class DlgKamar extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==false)){
                             Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::",
                                     "select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+

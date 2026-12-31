@@ -8,6 +8,7 @@ package kepegawaian;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1080,7 +1081,7 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditPenempatanPasien.jasper","report","::[ Data Audit Penempatan Pasien ]::",
@@ -1148,7 +1149,7 @@ public final class DlgAuditPenempatanPasien extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditPenempatanPasien.jasper","report","::[ Data Audit Penempatan Pasien ]::",
                                 "select audit_penempatan_pasien.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_penempatan_pasien.tanggal,audit_penempatan_pasien.audit1,"+

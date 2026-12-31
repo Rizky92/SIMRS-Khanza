@@ -1,6 +1,7 @@
 package inventory;
 import fungsi.WarnaTable;
 import fungsi.akses;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -587,7 +588,7 @@ public class DlgDaftarPermintaanResepPulang extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportjson("rptDaftarResepPulang.jasper","report","::[ Daftar Permintaan Resep Pulang ]::",iyemcetak,param);
                             iyemcetak=null;
                             this.setCursor(Cursor.getDefaultCursor());
@@ -647,7 +648,7 @@ public class DlgDaftarPermintaanResepPulang extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptDaftarResepPulang.jasper","report","::[ Daftar Permintaan Resep Pulang ]::","select * from temporary_resep where temporary_resep.temp37='"+akses.getalamatip()+"' order by temporary_resep.no",param);
                         break;
                 }

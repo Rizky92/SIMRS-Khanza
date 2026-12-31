@@ -6,6 +6,7 @@ import fungsi.WarnaTable4;
 import fungsi.akses;
 import fungsi.akuntindakanlaborat;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1497,7 +1498,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         pspermintaan=koneksi.prepareStatement(
                                 "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_labpa where "+
                                 "no_rawat=? and tgl_hasil=? and jam_hasil=?");
@@ -1704,7 +1705,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             pspermintaan=koneksi.prepareStatement(
                                     "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_labpa where "+
                                     "no_rawat=? and tgl_hasil=? and jam_hasil=?");
@@ -1953,7 +1954,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 pspermintaan=koneksi.prepareStatement(
                                         "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_labpa where "+
                                         "no_rawat=? and tgl_hasil=? and jam_hasil=?");
@@ -2283,7 +2284,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         pspermintaan=koneksi.prepareStatement(
                                 "select noorder,DATE_FORMAT(tgl_permintaan,'%d-%m-%Y') as tgl_permintaan,jam_permintaan from permintaan_labpa where "+
                                 "no_rawat=? and tgl_hasil=? and jam_hasil=?");
@@ -2456,7 +2457,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
                 param.put("emailrs",akses.getemailrs());
-                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo",cachelogo.getLogo());
                 Valid.MyReportjson("rptDataLabPA.jasper","report","::[ Data Pemeriksaan Laboratorium ]::",iyemcetak,param);
                 iyemcetak=null;
             }   break;
@@ -2616,7 +2617,7 @@ public class DlgCariPeriksaLabPA extends javax.swing.JDialog {
                                 param.put("propinsirs",akses.getpropinsirs());
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
-                                param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                                param.put("logo",cachelogo.getLogo());
                                 Valid.MyReportjson("rptDataLabPA.jasper","report","::[ Data Pemeriksaan Laboratorium ]::",iyemcetak,param);
                                 iyemcetak=null;
                                 break;

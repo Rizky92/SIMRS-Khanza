@@ -14,6 +14,7 @@ package laporan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -573,7 +574,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             param.put("limabelas",""+limabelas);
                             param.put("rata",""+Valid.SetAngka6(lamajam/(i-1)));
                             param.put("tigapuluh",""+tigapuluh);
@@ -649,7 +650,7 @@ public final class DlgPelayananApotek extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("limabelas",""+limabelas);
                         param.put("rata",""+Valid.SetAngka6(lamajam/(i-1)));
                         param.put("tigapuluh",""+tigapuluh);

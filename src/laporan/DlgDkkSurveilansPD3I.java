@@ -696,9 +696,7 @@ public final class DlgDkkSurveilansPD3I extends javax.swing.JDialog {
                         "order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') "+
                         "desc limit 1",rs.getString("no_rawat")).equals("0000-00-00")){
                     inap="Masih dirawat";
-                }else if(!Sequel.cariIsi("select ifnull(kamar_inap.tgl_keluar,'0000-00-00') from kamar_inap where kamar_inap.no_rawat=? "+
-                        "order by STR_TO_DATE(concat(kamar_inap.tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') "+
-                        "desc limit 1",rs.getString("no_rawat")).equals("0000-00-00")){
+                }else{
                     pulang="Sudah Pulang";
                 }
 

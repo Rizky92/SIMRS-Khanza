@@ -2,6 +2,7 @@ package toko;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -666,7 +667,7 @@ public class TokoSirkulasi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                         Valid.MyReportjson("rptSirkulasiToko.jasper","report","::[ Sirkulasi Barang Toko ]::",iyemcetak,param);
                         iyemcetak=null;
@@ -729,7 +730,7 @@ public class TokoSirkulasi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReport("rptSirkulasiToko.jasper","report","::[ Sirkulasi Barang Toko ]::",param);
                         break;
                 }

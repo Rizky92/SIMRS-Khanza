@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -435,7 +436,7 @@ public final class BPJSDataFingerPrintPasien extends javax.swing.JDialog {
                         param.put("peserta","Tanggal : "+Valid.SetTgl(DTPTanggal.getSelectedItem()+""));
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptCariBPJSDataFingerPrint.jasper","report","[ Data Pasien Finger Print ]",iyemcetak,param);
                         iyemcetak=null;
                         this.setCursor(Cursor.getDefaultCursor());
@@ -494,7 +495,7 @@ public final class BPJSDataFingerPrintPasien extends javax.swing.JDialog {
                         param.put("peserta","Tanggal : "+Valid.SetTgl(DTPTanggal.getSelectedItem()+""));
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptCariBPJSDataFingerPrint.jasper","report","::[ Data Pasien Finger Print ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

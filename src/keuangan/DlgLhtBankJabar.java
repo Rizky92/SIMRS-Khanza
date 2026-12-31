@@ -5,6 +5,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -575,7 +576,7 @@ public final class DlgLhtBankJabar extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankJabar.jasper","report","::[ Data Pembayaran Bank Jabar ]::",
                            "select * from tagihan_bpd_jabar where tagihan_bpd_jabar.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
                            (TCari.getText().equals("")?"":"and (tagihan_bpd_jabar.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
@@ -628,7 +629,7 @@ public final class DlgLhtBankJabar extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptHtHBankJabar.jasper","report","::[ Data Pembayaran Bank Jabar ]::",
                            "select * from tagihan_bpd_jabar where tagihan_bpd_jabar.tgl_closing between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' "+
                            (TCari.getText().equals("")?"":"and (tagihan_bpd_jabar.no_rkm_medis like '%"+TCari.getText().trim()+"%' or tagihan_bpd_jabar.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
@@ -734,7 +735,7 @@ public final class DlgLhtBankJabar extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             Valid.MyReportqry("rptHtHTagihanBankJabar.jasper","report","::[ Surat Tagihan Pembayaran Bank Jabar ]::",
                "select * from tagihan_bpd_jabar where tagihan_bpd_jabar.no_nota='"+tbBangsal.getValueAt(tbBangsal.getSelectedRow(),6).toString()+"'",param);
             this.setCursor(Cursor.getDefaultCursor());

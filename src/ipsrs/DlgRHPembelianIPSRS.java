@@ -2,6 +2,7 @@ package ipsrs;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -895,7 +896,7 @@ public class DlgRHPembelianIPSRS extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptRekapPengadaanNonMedis.jasper","report","::[ Rekap Pengadaan Barang Non Medis ]::",
                                 "select ipsrspembelian.tgl_beli,ipsrspembelian.no_faktur,ipsrspembelian.kode_suplier,ipsrssuplier.nama_suplier, "+
                                 "ipsrspembelian.nip,petugas.nama,ipsrsdetailbeli.kode_brng,ipsrsbarang.nama_brng,"+
@@ -964,7 +965,7 @@ public class DlgRHPembelianIPSRS extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRekapPengadaanNonMedis.jasper","report","::[ Rekap Pengadaan Barang Non Medis ]::",
                             "select ipsrspembelian.tgl_beli,ipsrspembelian.no_faktur,ipsrspembelian.kode_suplier,ipsrssuplier.nama_suplier, "+
                             "ipsrspembelian.nip,petugas.nama,ipsrsdetailbeli.kode_brng,ipsrsbarang.nama_brng,"+

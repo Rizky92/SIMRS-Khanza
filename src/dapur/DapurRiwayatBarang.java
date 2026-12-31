@@ -2,6 +2,7 @@ package dapur;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -557,7 +558,7 @@ public class DapurRiwayatBarang extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRiwayatBarangDapur.jasper","report","::[ Riwayat Barang Dapur Kering & Basah ]::",
                                 "select dapur_riwayat_barang.kode_brng,dapurbarang.nama_brng,"+
@@ -629,7 +630,7 @@ public class DapurRiwayatBarang extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(nmbar.getText().trim().equals("")&&TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptRiwayatBarangDapur.jasper","report","::[ Riwayat Barang Dapur Kering & Basah ]::",
                                 "select dapur_riwayat_barang.kode_brng,dapurbarang.nama_brng,"+

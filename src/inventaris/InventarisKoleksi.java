@@ -13,6 +13,7 @@ package inventaris;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1261,7 +1262,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             param.put("ruang","%"+nm_ruangcari.getText().trim()+"%");
                             param.put("parameter","%"+TCari.getText().trim()+"%");
                             Valid.MyReport("rptInv.jasper","report","::[ Data Inv Barang ]::",param);
@@ -1311,7 +1312,7 @@ public final class InventarisKoleksi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("ruang","%"+nm_ruangcari.getText().trim()+"%");
                         param.put("parameter","%"+TCari.getText().trim()+"%");
                         Valid.MyReport("rptInv.jasper","report","::[ Data Inv Barang ]::",param);

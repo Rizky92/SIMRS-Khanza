@@ -2,6 +2,7 @@ package ipsrs;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1218,7 +1219,7 @@ public class IPSRSRingkasanReturBeliBarangNonMedis extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
                         if(!NoFaktur.getText().equals("")){
                             carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";
@@ -1302,7 +1303,7 @@ public class IPSRSRingkasanReturBeliBarangNonMedis extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         carifaktur="";carisuplier="";caripetugas="";carijenis="";caribarang="";
                         if(!NoFaktur.getText().equals("")){
                             carifaktur=" and ipsrsreturbeli.no_retur_beli like '%"+NoFaktur.getText()+"%' ";

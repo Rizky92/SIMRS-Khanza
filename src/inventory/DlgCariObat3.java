@@ -14,6 +14,7 @@ package inventory;
 
 import fungsi.WarnaTable;
 import fungsi.akses;
+import fungsi.cachelogo;
 import fungsi.embalasetuslah;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -692,7 +693,7 @@ public final class DlgCariObat3 extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptObatPasien.jasper","report","::[ Obat Keluar Masuk ]::",iyemcetak,param);
                         iyemcetak=null;
                     }

@@ -14,6 +14,7 @@ package inventory;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -902,7 +903,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             sql=" nm_kategori like '%"+KtgCari.getText()+"%' "+
                             " and nm_penyakit like '%"+PenyakitCari.getText()+"%' ";
 
@@ -974,7 +975,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         sql=" nm_kategori like '%"+KtgCari.getText()+"%' "+
                         " and nm_penyakit like '%"+PenyakitCari.getText()+"%' ";
                         Valid.MyReportqry("rptObtPenyakit.jasper","report","::[ Data Obat Penyakit ]::",

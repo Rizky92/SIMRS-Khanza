@@ -2,6 +2,7 @@ package toko;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -946,7 +947,7 @@ public class TokoCariReturBeli extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptReturBeliToko.jasper","report","::[ Transaksi Retur Ke Suplier Barang Toko / Minimarket / Koperasi ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -1009,7 +1010,7 @@ public class TokoCariReturBeli extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReport("rptReturBeliToko.jasper","report","::[ Transaksi Retur Ke Suplier Barang Toko / Minimarket / Koperasi ]::",param);
                         break;
                 }

@@ -2,6 +2,7 @@ package dapur;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1015,7 +1016,7 @@ public class DapurRingkasanPenerimaanBarang extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPenerimaanDapur.jasper","report","::[ Laporan Ringkasan Penerimaan Barang Dapur ]::",
                                 "select dapurdetailpesan.kode_brng,dapurbarang.nama_brng,dapurbarang.jenis as namajenis, "+
                                 "dapurdetailpesan.kode_sat,kodesatuan.satuan,sum(dapurdetailpesan.jumlah) as jumlah,sum(dapurdetailpesan.total) as total "+
@@ -1084,7 +1085,7 @@ public class DapurRingkasanPenerimaanBarang extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPenerimaanDapur.jasper","report","::[ Laporan Ringkasan Penerimaan Barang Dapur ]::",
                                 "select dapurdetailpesan.kode_brng,dapurbarang.nama_brng,dapurbarang.jenis as namajenis, "+
                                 "dapurdetailpesan.kode_sat,kodesatuan.satuan,sum(dapurdetailpesan.jumlah) as jumlah,sum(dapurdetailpesan.total) as total "+

@@ -2,6 +2,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -590,7 +591,7 @@ public class KeuanganNilaiPiutangPerJenisBayarPerBulan extends javax.swing.JDial
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptKeuanganNilaiPiutangPerCaraBayarPerBulan.jasper","report","::[ Nilai Piutang Per Cara Bayar Per Bulan ]::",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -659,7 +660,7 @@ public class KeuanganNilaiPiutangPerJenisBayarPerBulan extends javax.swing.JDial
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptKeuanganNilaiPiutangPerCaraBayarPerBulan.jasper","report","::[ Nilai Piutang Per Cara Bayar Per Bulan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

@@ -14,6 +14,7 @@ package inventaris;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -867,7 +868,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPemakaianAirTanah.jasper","report","::[ Data Pemakaian Air Tanah ]::",
                                "select kesling_pemakaian_air_tanah.nip,petugas.nama,kesling_pemakaian_air_tanah.tanggal,"+
                                "kesling_pemakaian_air_tanah.meteran,kesling_pemakaian_air_tanah.jumlahharian,kesling_pemakaian_air_tanah.keterangan "+
@@ -922,7 +923,7 @@ public final class KeslingPemakaiaanAirTanah extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPemakaianAirTanah.jasper","report","::[ Data Pemakaian Air Tanah ]::",
                                "select kesling_pemakaian_air_tanah.nip,petugas.nama,kesling_pemakaian_air_tanah.tanggal,"+
                                "kesling_pemakaian_air_tanah.meteran,kesling_pemakaian_air_tanah.jumlahharian,kesling_pemakaian_air_tanah.keterangan "+

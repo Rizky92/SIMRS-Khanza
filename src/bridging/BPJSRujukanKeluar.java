@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1039,7 +1040,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                             param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
                             param.put("parameter","%"+TCari.getText().trim()+"%");
@@ -1090,7 +1091,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         param.put("tanggal1",Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(DTPCari2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
@@ -1167,7 +1168,7 @@ public final class BPJSRujukanKeluar extends javax.swing.JDialog {
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
             param.put("norujuk",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            param.put("logo",Sequel.cariGambar("select gambar.bpjs from gambar"));
+            param.put("logo",cachelogo.getLogoBPJS());
             Valid.MyReport("rptBridgingRujukanBPJS.jasper",param,"::[ Surat Rujukan Keluar VClaim ]::");
             this.setCursor(Cursor.getDefaultCursor());
         }else{

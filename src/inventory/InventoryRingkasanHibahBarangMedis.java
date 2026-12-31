@@ -2,6 +2,7 @@ package inventory;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1268,7 +1269,7 @@ public class InventoryRingkasanHibahBarangMedis extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanHibahObat.jasper","report","::[ Laporan Ringkasan Penerimaan Obat/Alkes/BHP Medis ]::",
                                 "select detailhibah_obat_bhp.kode_brng,databarang.nama_brng,databarang.kode_sat,kodesatuan.satuan,"+
                                 "jenis.nama as namajenis,sum(detailhibah_obat_bhp.jumlah2) as jumlah,sum(detailhibah_obat_bhp.subtotaldiakui) as total "+
@@ -1338,7 +1339,7 @@ public class InventoryRingkasanHibahBarangMedis extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanHibahObat.jasper","report","::[ Laporan Ringkasan Penerimaan Obat/Alkes/BHP Medis ]::",
                                 "select detailhibah_obat_bhp.kode_brng,databarang.nama_brng,databarang.kode_sat,kodesatuan.satuan,"+
                                 "jenis.nama as namajenis,sum(detailhibah_obat_bhp.jumlah2) as jumlah,sum(detailhibah_obat_bhp.subtotaldiakui) as total "+

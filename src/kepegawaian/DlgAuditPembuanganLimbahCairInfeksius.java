@@ -8,6 +8,7 @@ package kepegawaian;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -997,7 +998,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
 
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
@@ -1063,7 +1064,7 @@ public final class DlgAuditPembuanganLimbahCairInfeksius extends javax.swing.JDi
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(TCari.getText().trim().equals("")){
                             Valid.MyReportqry("rptAuditPembuanganLimbahCairInfeksius.jasper","report","::[ Data Audit Pembuangan Limbah Cair Infeksius ]::",
                                 "select audit_pembuangan_limbah_cair_infeksius.id_ruang,ruang_audit_kepatuhan.nama_ruang,audit_pembuangan_limbah_cair_infeksius.tanggal,audit_pembuangan_limbah_cair_infeksius.audit1,"+

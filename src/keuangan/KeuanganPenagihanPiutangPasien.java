@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1561,8 +1562,9 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                     status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptSuratPenagihanPiutang.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param);
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptKwitansiPenagihanPiutang.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param);
                     iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
@@ -1615,8 +1617,9 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                     param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                     status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                     param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                    param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptSuratPenagihanPiutang.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param);
+                    param.put("logo",cachelogo.getLogo());
                     Valid.MyReportjson("rptKwitansiPenagihanPiutang.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param);
                     iyemcetak=null;
                     this.setCursor(Cursor.getDefaultCursor());
@@ -1722,7 +1725,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1818,7 +1821,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#1A");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1864,6 +1867,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                                 JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -1962,7 +1966,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         param.put("finger","#1A");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -2058,7 +2062,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#1A");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -2104,6 +2108,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                                 JOptionPane.showMessageDialog(null,"Pengiriman ke Sertisign gagal : "+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             emailpenandatangan=Sequel.cariIsi("select dokter.email from dokter where dokter.kd_dokter=?",akses.getkode());
@@ -2273,7 +2278,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2380,7 +2385,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2437,6 +2442,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                                 JOptionPane.showMessageDialog(null,""+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             try {
@@ -2544,7 +2550,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         param.put("finger","#");
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdmenyetujui.getText());
                         param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmmenyetujui.getText()+"\nID "+(status.equals("")?kdmenyetujui.getText():status)+"\n"+Tanggal.getSelectedItem());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2651,7 +2657,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                         status=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",kdptg.getText());
                         param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+nmptg.getText()+"\nID "+(status.equals("")?kdptg.getText():status)+"\n"+Tanggal.getSelectedItem());
                         param.put("finger2","#");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptSuratPenagihanPiutangTTE.jasper","report","::[ Surat Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptSuratPenagihanPiutangTTE.pdf");
                             try {
@@ -2708,6 +2714,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
                                 JOptionPane.showMessageDialog(null,""+e);
                             }
                         }
+                        param.put("logo",cachelogo.getLogo());
                         if(Valid.MyReportjsonPDF2("rptKwitansiPenagihanPiutangTTE.jasper","report","::[ Kwitansi Penagihan Piutang ]::",iyemcetak,param)){
                             File f = new File("./report/rptKwitansiPenagihanPiutangTTE.pdf");
                             try {
@@ -3850,13 +3857,13 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
             param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmptg.getText() + "\nID " + (status.equals("") ? kdptg.getText() : status) + "\n" + Tanggal.getSelectedItem());
             status = Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?", kdmenyetujui.getText());
             param.put("finger2", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmmenyetujui.getText() + "\nID " + (status.equals("") ? kdmenyetujui.getText() : status) + "\n" + Tanggal.getSelectedItem());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             if (Valid.SetAngka(Diskon.getText()) > 0) {
                 Valid.MyReportqry("rptSuratPenagihanPiutang2.jasper", "report", "::[ Surat Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
                 Valid.MyReportqry("rptSuratPenagihanPiutang.jasper", "report", "::[ Surat Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             }
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             Valid.MyReportqry("rptKwitansiPenagihanPiutang.jasper", "report", "::[ Kwitansi Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             this.setCursor(Cursor.getDefaultCursor());
         } else if (TabRawat.getSelectedIndex() == 1) {
@@ -3916,13 +3923,13 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
             param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmptg.getText() + "\nID " + (status.equals("") ? kdptg.getText() : status) + "\n" + Tanggal.getSelectedItem());
             status = Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?", kdmenyetujui.getText());
             param.put("finger2", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmmenyetujui.getText() + "\nID " + (status.equals("") ? kdmenyetujui.getText() : status) + "\n" + Tanggal.getSelectedItem());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             if (Valid.SetAngka(Diskon.getText()) > 0) {
                 Valid.MyReportqry("rptSuratPenagihanPiutang2.jasper", "report", "::[ Surat Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             } else {
                 Valid.MyReportqry("rptSuratPenagihanPiutang.jasper", "report", "::[ Surat Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             }
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             Valid.MyReportqry("rptKwitansiPenagihanPiutang.jasper", "report", "::[ Kwitansi Penagihan Piutang ]::", "select * from temporary where temporary.temp37='" + akses.getalamatip() + "' order by temporary.no", param);
             this.setCursor(Cursor.getDefaultCursor());
         }

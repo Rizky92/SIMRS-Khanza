@@ -2,6 +2,7 @@ package keuangan;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -482,7 +483,7 @@ public class DlgPembayaranPerPoli extends javax.swing.JDialog {
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("tanggal",Tgl1.getSelectedItem()+" SHIFT "+CmbStatus.getSelectedItem().toString().toUpperCase());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                         Valid.MyReportjson("rptPembayaranPerPoli.jasper","report","[ Pembayaran Per Bagian/Unit ]",iyemcetak,param);
                         iyemcetak=null;
                         break;
@@ -553,7 +554,7 @@ public class DlgPembayaranPerPoli extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("tanggal",Tgl1.getSelectedItem()+" SHIFT "+CmbStatus.getSelectedItem().toString().toUpperCase());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPembayaranPerPoli.jasper","report","::[ Pembayaran Per Bagian/Unit ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }

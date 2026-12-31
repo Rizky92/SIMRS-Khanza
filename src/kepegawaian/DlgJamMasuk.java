@@ -13,6 +13,7 @@ package kepegawaian;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -760,7 +761,7 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptJammasuk.jasper","report","::[ Jadwal Pegawai ]::",
                                     "select * from jam_masuk where shift like '%"+TCari.getText().trim()+"%'  order by shift",param);
                         break;
@@ -809,7 +810,7 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptJammasuk.jasper","report","::[ Jadwal Pegawai ]::",
                                 "select * from jam_masuk where shift like '%"+TCari.getText().trim()+"%'  order by shift",param);
                         break;

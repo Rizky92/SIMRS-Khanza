@@ -2,6 +2,7 @@ package dapur;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1060,7 +1061,7 @@ public class DapurRingkasanPengadaanBarang extends javax.swing.JDialog {
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPengadaanDapur.jasper","report","::[ Laporan Ringkasan Pengadaan Barang Dapur ]::",
                                 "select dapurdetailbeli.kode_brng,dapurbarang.nama_brng,dapurbarang.jenis as namajenis, "+
                                 "dapurdetailbeli.kode_sat,kodesatuan.satuan,sum(dapurdetailbeli.jumlah) as jumlah,sum(dapurdetailbeli.total) as total "+

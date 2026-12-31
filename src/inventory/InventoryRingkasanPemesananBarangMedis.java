@@ -2,6 +2,7 @@ package inventory;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1269,7 +1270,7 @@ public class InventoryRingkasanPemesananBarangMedis extends javax.swing.JDialog 
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPemesananObat.jasper","report","::[ Laporan Ringkasan Pemesanan Obat/Alkes/BHP Medis ]::",
                                 "select detail_surat_pemesanan_medis.kode_brng,databarang.nama_brng,databarang.kode_sat,jenis.nama as namajenis,"+
                                 "kodesatuan.satuan,sum(detail_surat_pemesanan_medis.jumlah2) as jumlah,sum(detail_surat_pemesanan_medis.total) as total "+
@@ -1338,7 +1339,7 @@ public class InventoryRingkasanPemesananBarangMedis extends javax.swing.JDialog 
                         param.put("tanggal1",Valid.SetTgl(TglBeli1.getSelectedItem()+""));
                         param.put("tanggal2",Valid.SetTgl(TglBeli2.getSelectedItem()+""));
                         param.put("parameter","%"+TCari.getText().trim()+"%");
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptRingkasanPemesananObat.jasper","report","::[ Laporan Ringkasan Pemesanan Obat/Alkes/BHP Medis ]::",
                                 "select detail_surat_pemesanan_medis.kode_brng,databarang.nama_brng,databarang.kode_sat,jenis.nama as namajenis,"+
                                 "kodesatuan.satuan,sum(detail_surat_pemesanan_medis.jumlah2) as jumlah,sum(detail_surat_pemesanan_medis.total) as total "+

@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable2;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1314,7 +1315,7 @@ public class InventorySuratPemesanan extends javax.swing.JDialog {
             param.put("apoteker",Apoteker.getText());
             param.put("petugas",nmptg.getText());
             param.put("kabidkeu",KabidKeu.getText());
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo",cachelogo.getLogo());
             Valid.MyReportjson("rptSuratPemesanan.jasper","report","::[ Transaksi Pemesanan Barang ]::",iyemcetak,param);
             iyemcetak=null;
             this.setCursor(Cursor.getDefaultCursor());

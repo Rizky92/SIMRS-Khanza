@@ -13,6 +13,7 @@ package kepegawaian;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -741,7 +742,7 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
                             param.put("emailrs",akses.getemailrs());
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo",cachelogo.getLogo());
                             Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
                                 "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
                                 "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
@@ -799,7 +800,7 @@ public final class DlgTemporaryPresensi extends javax.swing.JDialog {
                         param.put("propinsirs",akses.getpropinsirs());
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptTemporaryPresensi.jasper","report","::[ Temporary Presensi ]::",
                             "SELECT pegawai.id, pegawai.nik, pegawai.nama, temporary_presensi.shift, " +
                             "temporary_presensi.jam_datang, now() as jam_pulang, temporary_presensi.status,  " +
