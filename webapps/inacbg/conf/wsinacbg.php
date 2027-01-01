@@ -6,12 +6,12 @@
     amankanHalaman();
 
     if (!defined('__DEBUG_ENABLED')) {
-        define('__DEBUG_ENABLED', false);
+        define('__DEBUG_ENABLED', true);
     }
 
     function getKey()
     {
-       $keyRS = "b5695f833187f277e420adb25298c31027f24ef2300ca1915f9be549b649ab28";
+       $keyRS = "c04541c7be7b9ebaa1985646dc7ffc4e1576eb343afaa90be2b95890bea28dbe";
 
        if (empty($keyRS)) {
             throw new \Exception("Key belum ada!");
@@ -23,6 +23,13 @@
     function getUrlWS()
     {
         $UrlWS = "http://localhost/E-Klaim/ws.php";
+
+        if (__DEBUG_ENABLED) {
+            $UrlWS .= "?mode=debug";
+        }
+
+        echo $UrlWS."<br>";
+
         return $UrlWS;
     }
 
@@ -1132,7 +1139,7 @@
         $msg= Request($request);
         if($msg['metadata']['message']=="Ok"){
             Hapus2("inacbg_grouping_stage12", "no_sep='".$nomor_sep."'");
-            InsertData2("inacbg_grouping_stage12","'".$nomor_sep."','".$msg['response_inacbg']['cbg']['code']."','".$msg['response_inacbg']['cbg']['description']."','".validangka($msg['response_inacbg']['tariff'])."'");
+            InsertData2("inacbg_grouping_stage12 (no_sep, code_cbg, deskripsi, tarif)","'".$nomor_sep."','".$msg['response_inacbg']['cbg']['code']."','".$msg['response_inacbg']['cbg']['description']."','".validangka($msg['response_inacbg']['tariff'])."'");
             FinalisasiKlaim($nomor_sep,$coder_nik);
         }else{
             echo "\n<br>Respon Grouping INACBG : ".$msg['metadata']['message'];
@@ -1153,7 +1160,7 @@
         $msg= Request($request);
         if($msg['metadata']['message']=="Ok"){
             Hapus2("inacbg_grouping_stage12", "no_sep='".$nomor_sep."'");
-            InsertData2("inacbg_grouping_stage12","'".$nomor_sep."','".$msg['response_inacbg']['cbg']['code']."','".$msg['response_inacbg']['cbg']['description']."','".validangka($msg['response_inacbg']['tariff'])."'");
+            InsertData2("inacbg_grouping_stage12 (no_sep, code_cbg, deskripsi, tarif)","'".$nomor_sep."','".$msg['response_inacbg']['cbg']['code']."','".$msg['response_inacbg']['cbg']['description']."','".validangka($msg['response_inacbg']['tariff'])."'");
             FinalisasiKlaim($nomor_sep,$coder_nik);
         }else{
             echo "\n<br>Respon Grouping INACBG : ".$msg['metadata']['message'];
@@ -1336,7 +1343,9 @@
 
     function Request($request)
     {
+        echo $request . "<br>";
         $json = mc_encrypt($request, getKey());
+        echo $json . "<br>";
         $header = ['Content-Type: application/x-www-form-urlencoded'];
 
         $ch = curl_init();
@@ -1350,11 +1359,11 @@
         $galat    = curl_error($ch);
         curl_close($ch);
         if(($response===false)||($response=="")){
-            return array("metadata"=>array("code"=>"500","message"=>"Gagal terhubung ke E-Klaim ".$galat));
+            return array("metadata"=>array("code"=>"500","error_no"=>"","message"=>"Gagal terhubung ke E-Klaim ".$galat));
         }
         $first = strpos($response, "\n") + 1;
         $last = strrpos($response, "\n") - 1;
-        $hasilresponse = substr($response, $first, strlen($response) - $first - $last);
+        $hasilresponse = __DEBUG_ENABLED ? $response : substr($response, $first, strlen($response) - $first - $last);
         $hasildecrypt = mc_decrypt($hasilresponse, getKey());
 
         // print_r(['request' => $request, 'response' => $hasildecrypt]);
@@ -1362,7 +1371,7 @@
 
         $msg = json_decode($hasildecrypt, true);
         if (!is_array($msg)) {
-            return ['metadata' => ['code' => '500', 'message' => 'Respon E-Klaim tidak dapat dibaca']];
+            return ['metadata' => ['code' => '500', 'error_no' => '', 'message' => 'Respon E-Klaim tidak dapat dibaca']];
         }
         return $msg;
     }
@@ -1380,16 +1389,24 @@
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
         curl_setopt($ch, CURLOPT_POSTFIELDS, $json);
         $response = curl_exec($ch);
+        $galat = curl_error($ch);
+        if ($response === false || $response == '') {
+            return ['metadata' => ['code' => '500', 'error_no' => '', 'message' => 'Gagal terhubung ke E-Klaim '.$galat]];
+        }
 
         $first = strpos($response, "\n") + 1;
         $last = strrpos($response, "\n") - 1;
-        $hasilresponse = substr($response, $first, strlen($response) - $first - $last);
+        $hasilresponse = __DEBUG_ENABLED ? $response : substr($response, $first, strlen($response) - $first - $last);
         $hasildecrypt = mc_decrypt($hasilresponse, getKey());
 
         // print_r(['request' => $request, 'response' => $hasildecrypt]);
         // echo "<br /><br />";
 
-        return json_decode($hasildecrypt, true);
+        $msg = json_decode($hasildecrypt, true);
+        if (!is_array($msg)) {
+            return ['metadata' => ['code' => '500', 'error_no' => '', 'message' => 'Respon E-Klaim tidak dapat dibaca']];
+        }
+        return $msg;
     }
 
     function BuatKlaimBaruSmc($nomor_kartu, $nomor_sep, $nomor_rm, $nama_pasien, $tgl_lahir, $gender, $norawat)
@@ -1411,6 +1428,7 @@
         $msg = Request(json_encode($request));
 
         if ($msg['metadata']['code'] != '200') {
+            echo json_encode($msg);
             $error = sprintf(
                 '[%s] method "new_claim": %s - %s',
                 $msg['metadata']['code'],
@@ -1653,8 +1671,6 @@
 
         @bukaquery2("delete from idrg_grouping_smc where no_sep = '$nomor_sep'");
         @bukaquery2("delete from idrg_klaim_final_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_diagnosa_pasien_smc where no_sep = '$nomor_sep'");
-        @bukaquery2("delete from inacbg_prosedur_pasien_smc where no_sep = '$nomor_sep'");
         @bukaquery2("delete from inacbg_grouping_stage12 where no_sep = '$nomor_sep'");
         @bukaquery2("delete from inacbg_grouping_stage2_smc where no_sep = '$nomor_sep'");
         @bukaquery2("delete from inacbg_klaim_final_smc where no_sep = '$nomor_sep'");
@@ -1979,13 +1995,16 @@
 
         try {
             bukaquery2(sprintf(<<<'SQL'
-                insert into idrg_grouping_smc values ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', 'Tidak Ada') on duplicate key update
+                insert into idrg_grouping_smc (
+                    no_sep, mdc_number, mdc_description, drg_code, drg_description, kelas_rs, cost_weight, kris_cost_weight,
+                    sub_acute_weight, chronic_weight, total_cost_weight, nbr, topup_weight, top_up
+                ) values ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', 'Tidak Ada') on duplicate key update
                 mdc_number = values(mdc_number), mdc_description = values(mdc_description), drg_code = values(drg_code), drg_description = values(drg_description),
-                kelas_rs = values(kelas_rs), cost_weight = values(cost_weight), sub_acute_weight = values(sub_acute_weight), chronic_weight = values(chronic_weight),
+                kelas_rs = values(kelas_rs), cost_weight = values(cost_weight), kris_cost_weight = values(kris_cost_weight), sub_acute_weight = values(sub_acute_weight), chronic_weight = values(chronic_weight),
                 total_cost_weight = values(total_cost_weight), nbr = values(nbr), topup_weight = values(topup_weight), top_up = 'Tidak Ada'
                 SQL,
                 $nomor_sep, $msg['response_idrg']['mdc_number'], $msg['response_idrg']['mdc_description'], $msg['response_idrg']['drg_code'], $msg['response_idrg']['drg_description'],
-                getKelasRS(), $msg['response_idrg']['cost_weight'], $msg['response_idrg']['sub_acute_weight'], $msg['response_idrg']['chronic_weight'],
+                getKelasRS(), $msg['response_idrg']['cost_weight'], $msg['response_idrg']['kris_cost_weight'] ?? '0', $msg['response_idrg']['sub_acute_weight'], $msg['response_idrg']['chronic_weight'],
                 $msg['response_idrg']['total_cost_weight'], $msg['response_idrg']['nbr'], '0'
             ));
         } catch (\Exception $e) {
@@ -2004,14 +2023,11 @@
             ];
         }
 
-        /*
-         * Sudah submit bukti pengembangan top up iDRG ke pusbikes,
-         * Namunn belum ada konfirmasi apakah sudah bisa digunkaan atau belum
-        if (isset($msg['response_idrg']['topup_options']) && count($msg['response_idrg']['topup_options']) > 0) {
-            Hapus2('tempinacbg', "coder_nik = '$coder_nik'");
-            foreach ($msg['response_idrg']['topup_options'] as ['code' => $code, 'description' => $desc, 'type' => $type]) {
-                InsertData2('tempinacbg', "'$coder_nik', '$code', '$desc', '$type'");
-            }
+        bukaquery2("delete from idrg_grouping_topup_smc where no_sep = '$nomor_sep'");
+        bukaquery2("delete from idrg_grouping_topup_pilihan_smc where no_sep = '$nomor_sep'");
+
+        if (!empty($msg['response_idrg']['topup_options'])) {
+            SimpanTopupIdrgSmc('idrg_grouping_topup_pilihan_smc', $nomor_sep, $msg['response_idrg']['topup_options']);
 
             ubahSmc('idrg_grouping_smc', "top_up = 'Belum'", "no_sep = '$nomor_sep'");
 
@@ -2021,13 +2037,26 @@
                 'error' => null,
             ];
         }
-        */
 
         return [
             'success' => true,
             'data' => 'Grouping IDRG berhasil disimpan!',
             'error' => null,
         ];
+    }
+
+    function SimpanTopupIdrgSmc($tabel, $nomor_sep, $topup)
+    {
+        foreach ($topup as $item) {
+            InsertData2("$tabel (no_sep, code, description, type, qty, weight)", sprintf("'%s', '%s', '%s', '%s', %d, %s",
+                $nomor_sep,
+                $item['code'],
+                mysqli_real_escape_string(bukakoneksi(), $item['description']),
+                $item['type'],
+                $item['qty'] ?? 1,
+                $item['cost_weight']
+            ));
+        }
     }
 
     function GroupingStage2IdrgSmc($nomor_sep, $coder_nik, $topup_options)
@@ -2040,7 +2069,7 @@
             ],
             'data' => [
                 'nomor_sep' => $nomor_sep,
-                'topup_codes' => $topup_options,
+                'topup_codes' => empty($topup_options) ? '#' : $topup_options,
             ]
         ];
 
@@ -2063,23 +2092,19 @@
             ];
         }
 
-        Hapus2("tempinacbg", "coder_nik = '$coder_nik'");
+        bukaquery2("delete from idrg_grouping_topup_smc where no_sep = '$nomor_sep'");
 
         $topup = 'Tidak Ada';
-        $topup_weight = 0;
 
         if (!empty($msg['response_idrg']['topup'])) {
             $topup = 'Sudah';
-            foreach ($msg['response_idrg']['topup'] as ['code' => $code, 'description' => $description, 'type' => $type, 'cost_weight' => $weight]) {
-                InsertData2('idrg_grouping_topup_smc', sprintf("'%s', '%s', '%s', '%s', %s", $nomor_sep, $code, $description, $type, $weight));
-                $topup_weight += $weight;
-            }
+            SimpanTopupIdrgSmc('idrg_grouping_topup_smc', $nomor_sep, $msg['response_idrg']['topup']);
         }
 
-        ubahSmc('idrg_grouping_smc', sprintf("drg_code = '%s', drg_description = '%s', topup_weight = %s, top_up = %f",
+        ubahSmc('idrg_grouping_smc', sprintf("drg_code = '%s', drg_description = '%s', topup_weight = round(%s - total_cost_weight, 8), top_up = '%s'",
             $msg['response_idrg']['drg_code'],
             $msg['response_idrg']['drg_description'],
-            $topup_weight,
+            $msg['response_idrg']['total_cost_weight'],
             $topup
         ), "no_sep = '$nomor_sep'");
 
@@ -2349,9 +2374,9 @@
         }
 
         if (isset($msg['special_cmg_option']) && count($msg['special_cmg_option']) > 0) {
-            Hapus2('tempinacbg', "coder_nik = '$coder_nik'");
+            Hapus2('tempinacbg', "no_sep = '$nomor_sep'");
             foreach ($msg['special_cmg_option'] as ['code' => $code, 'description' => $desc, 'type' => $type]) {
-                InsertData2('tempinacbg', "'$coder_nik', '$code', '$desc', '$type'");
+                InsertData2('tempinacbg (no_sep, cmg_code, cmg_description, cmg_type)', "'$nomor_sep', '$code', '$desc', '$type'");
             }
 
             ubahSmc('inacbg_grouping_stage12', "top_up = 'Belum'", "no_sep = '$nomor_sep'");
@@ -2403,7 +2428,7 @@
             ];
         }
 
-        Hapus2("tempinacbg", "coder_nik = '$coder_nik'");
+        Hapus2("tempinacbg", "no_sep = '$nomor_sep'");
 
         $top_up = 'Tidak Ada';
 

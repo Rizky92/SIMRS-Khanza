@@ -2517,7 +2517,9 @@ public final class RMPemantauanEWSNeonatus extends javax.swing.JDialog {
         isCombo8();
         isjml();
         isHitung();
-        if(Sequel.menyimpantf("pemantauan_ews_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",22,new String[]{
+        // if(Sequel.menyimpantf("pemantauan_ews_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",22,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "pemantauan_ews_neonatus", "no_rawat, tanggal, parameter1, skor1, parameter2, skor2, parameter3, skor3, parameter4, skor4, parameter5, skor5, parameter6, skor6, parameter7, skor7, " +
+            "parameter8, skor8, skor_total, parameter_total, code_blue, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             cmbSkor1.getSelectedItem().toString(),Skor1.getText(),cmbSkor2.getSelectedItem().toString(),Skor2.getText(),
             cmbSkor3.getSelectedItem().toString(),Skor3.getText(),cmbSkor4.getSelectedItem().toString(),Skor4.getText(),

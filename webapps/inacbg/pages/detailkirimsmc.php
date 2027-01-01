@@ -102,6 +102,11 @@
                                         <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
                                     </tr>
                                     <tr class="head">
+                                        <td width="28%">KRIS Cost Weight</td>
+                                        <td width="1%">:</td>
+                                        <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
+                                    </tr>
+                                    <tr class="head">
                                         <td width="28%">Sub Acute Weight</td>
                                         <td width="1%">:</td>
                                         <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['sub_acute_weight'] ?></span></td>
@@ -1561,21 +1566,22 @@
                                 </tr>
                                 <?php
                                     $topup_index = 1;
-                                    $querytopup_idrg = bukaquery2("select tempinacbg.cmg_type from tempinacbg where tempinacbg.coder_nik = '$codernik' group by tempinacbg.cmg_type");
+                                    $querytopup_idrg = bukaquery2("select p.type from idrg_grouping_topup_pilihan_smc p where p.no_sep = '$nosep' group by p.type");
                                     while ($hasilquerytopup_idrg = mysqli_fetch_array($querytopup_idrg)):
                                 ?>
                                     <tr class="head">
-                                        <td width="28%">Top Up <?= ucwords($hasilquerytopup_idrg['cmg_type']) ?></td>
+                                        <td width="28%">Top Up <?= ucwords($hasilquerytopup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
                                         <td width="70%">
                                             <select name="topup_index_<?= $topup_index++ ?>" class="text" style="font-family: Tahoma; width: 95%">
+                                                <option value="">Pilih top up</option>
                                                 <?php
-                                                    $querytopup_pilihan = bukaquery2("select tempinacbg.cmg_code, tempinacbg.cmg_description from tempinacbg where tempinacbg.coder_nik = '$codernik' and tempinacbg.cmg_type = '$hasilquerytopup_idrg[cmg_type]'");
+                                                    $querytopup_pilihan = bukaquery2("select p.code, p.description, p.qty, p.weight from idrg_grouping_topup_pilihan_smc p where p.no_sep = '$nosep' and p.type = '$hasilquerytopup_idrg[type]' order by p.code");
                                                     while ($hasilquerytopup_pilihan = mysqli_fetch_array($querytopup_pilihan)):
                                                 ?>
-                                                    <option value="<?= $hasilquerytopup_pilihan['cmg_code'] ?>"><?= $hasilquerytopup_pilihan['cmg_code'].' - '.$hasilquerytopup_pilihan['cmg_description'] ?></option>
+                                                    <option value="<?= $hasilquerytopup_pilihan['code'] ?>"><?= $hasilquerytopup_pilihan['code'].' - '.$hasilquerytopup_pilihan['description'].' x '.$hasilquerytopup_pilihan['qty'].' ('.$hasilquerytopup_pilihan['weight'].')' ?></option>
                                                 <?php endwhile; ?>
-                                                <option value=""></option>
+                                                <option value="-">Tanpa top up</option>
                                             </select>
                                         </td>
                                     </tr>
@@ -1589,6 +1595,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -1676,7 +1687,7 @@
                                 <?php endif; ?>
                             <?php endwhile; ?>
                             <?php $hasilgroupingidrg = mysqli_fetch_assoc(bukaquery(<<<SQL
-                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.sub_acute_weight,
+                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.kris_cost_weight, i.sub_acute_weight,
                                 i.chronic_weight, i.total_cost_weight, i.nbr, i.topup_weight from idrg_grouping_smc i where i.no_sep = '$nosep'
                                 SQL)); ?>
                             <?php if ($hasilgroupingidrg): ?>
@@ -1707,13 +1718,13 @@
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['drg_description'] ?></span></td>
                                 </tr>
                                 <?php
-                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
+                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type, g.qty, g.weight from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
                                     while ($hasilquerygrouping_topup_idrg = mysqli_fetch_array($querygrouping_topup_idrg)):
                                 ?>
                                     <tr class="head">
                                         <td width="28%">Top Up <?= ucwords($hasilquerygrouping_topup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
-                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?></td>
+                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?> x <?= $hasilquerygrouping_topup_idrg['qty'] ?> (<?= $hasilquerygrouping_topup_idrg['weight'] ?>)</td>
                                     </tr>
                                 <?php endwhile; ?>
                                 <tr class="head">
@@ -1725,6 +1736,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -1826,7 +1842,7 @@
                                 <?php endif; ?>
                             <?php endwhile; ?>
                             <?php $hasilgroupingidrg = mysqli_fetch_assoc(bukaquery(<<<SQL
-                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.sub_acute_weight,
+                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.kris_cost_weight, i.sub_acute_weight,
                                 i.chronic_weight, i.total_cost_weight, i.nbr, i.topup_weight from idrg_grouping_smc i where i.no_sep = '$nosep'
                                 SQL)); ?>
                             <?php if ($hasilgroupingidrg): ?>
@@ -1857,13 +1873,13 @@
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['drg_description'] ?></span></td>
                                 </tr>
                                 <?php
-                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
+                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type, g.qty, g.weight from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
                                     while ($hasilquerygrouping_topup_idrg = mysqli_fetch_array($querygrouping_topup_idrg)):
                                 ?>
                                     <tr class="head">
                                         <td width="28%">Top Up <?= ucwords($hasilquerygrouping_topup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
-                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?></td>
+                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?> x <?= $hasilquerygrouping_topup_idrg['qty'] ?> (<?= $hasilquerygrouping_topup_idrg['weight'] ?>)</td>
                                     </tr>
                                 <?php endwhile; ?>
                                 <tr class="head">
@@ -1875,6 +1891,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -2034,7 +2055,7 @@
                                 <?php endif; ?>
                             <?php endwhile; ?>
                             <?php $hasilgroupingidrg = mysqli_fetch_assoc(bukaquery(<<<SQL
-                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.sub_acute_weight,
+                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.kris_cost_weight, i.sub_acute_weight,
                                 i.chronic_weight, i.total_cost_weight, i.nbr, i.topup_weight from idrg_grouping_smc i where i.no_sep = '$nosep'
                                 SQL)); ?>
                             <?php if ($hasilgroupingidrg): ?>
@@ -2065,13 +2086,13 @@
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['drg_description'] ?></span></td>
                                 </tr>
                                 <?php
-                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
+                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type, g.qty, g.weight from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
                                     while ($hasilquerygrouping_topup_idrg = mysqli_fetch_array($querygrouping_topup_idrg)):
                                 ?>
                                     <tr class="head">
                                         <td width="28%">Top Up <?= ucwords($hasilquerygrouping_topup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
-                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?></td>
+                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?> x <?= $hasilquerygrouping_topup_idrg['qty'] ?> (<?= $hasilquerygrouping_topup_idrg['weight'] ?>)</td>
                                     </tr>
                                 <?php endwhile; ?>
                                 <tr class="head">
@@ -2083,6 +2104,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -2173,7 +2199,7 @@
                                 $data_special_investigation = [];
                                 $data_special_drug = [];
 
-                                $querycmg = bukaquery2("select cmg_code, cmg_description, cmg_type from tempinacbg where coder_nik = '$codernik'");
+                                $querycmg = bukaquery2("select cmg_code, cmg_description, cmg_type from tempinacbg where no_sep = '$nosep'");
                                 while ($bariscmg = mysqli_fetch_assoc($querycmg)) {
                                     if ($bariscmg['cmg_type'] == 'Special Procedure') {
                                         $data_special_procedure[] = $bariscmg;
@@ -2304,7 +2330,7 @@
                                 <?php endif; ?>
                             <?php endwhile; ?>
                             <?php $hasilgroupingidrg = mysqli_fetch_assoc(bukaquery(<<<SQL
-                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.sub_acute_weight,
+                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.kris_cost_weight, i.sub_acute_weight,
                                 i.chronic_weight, i.total_cost_weight, i.nbr, i.topup_weight from idrg_grouping_smc i where i.no_sep = '$nosep'
                                 SQL)); ?>
                             <?php if ($hasilgroupingidrg): ?>
@@ -2335,13 +2361,13 @@
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['drg_description'] ?></span></td>
                                 </tr>
                                 <?php
-                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
+                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type, g.qty, g.weight from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
                                     while ($hasilquerygrouping_topup_idrg = mysqli_fetch_array($querygrouping_topup_idrg)):
                                 ?>
                                     <tr class="head">
                                         <td width="28%">Top Up <?= ucwords($hasilquerygrouping_topup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
-                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?></td>
+                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?> x <?= $hasilquerygrouping_topup_idrg['qty'] ?> (<?= $hasilquerygrouping_topup_idrg['weight'] ?>)</td>
                                     </tr>
                                 <?php endwhile; ?>
                                 <tr class="head">
@@ -2353,6 +2379,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -2575,7 +2606,7 @@
                                 <?php endif; ?>
                             <?php endwhile; ?>
                             <?php $hasilgroupingidrg = mysqli_fetch_assoc(bukaquery(<<<SQL
-                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.sub_acute_weight,
+                                select i.mdc_number, i.mdc_description, i.drg_code, i.drg_description, i.kelas_rs, i.cost_weight, i.kris_cost_weight, i.sub_acute_weight,
                                 i.chronic_weight, i.total_cost_weight, i.nbr, i.topup_weight from idrg_grouping_smc i where i.no_sep = '$nosep'
                                 SQL)); ?>
                             <?php if ($hasilgroupingidrg): ?>
@@ -2606,13 +2637,13 @@
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['drg_description'] ?></span></td>
                                 </tr>
                                 <?php
-                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
+                                    $querygrouping_topup_idrg = bukaquery2("select g.code, g.description, g.type, g.qty, g.weight from idrg_grouping_topup_smc g where g.no_sep = '$nosep' order by g.code");
                                     while ($hasilquerygrouping_topup_idrg = mysqli_fetch_array($querygrouping_topup_idrg)):
                                 ?>
                                     <tr class="head">
                                         <td width="28%">Top Up <?= ucwords($hasilquerygrouping_topup_idrg['type']) ?></td>
                                         <td width="1%">:</td>
-                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?></td>
+                                        <td width="70%"><?= $hasilquerygrouping_topup_idrg['code'] ?> - <?= $hasilquerygrouping_topup_idrg['description'] ?> x <?= $hasilquerygrouping_topup_idrg['qty'] ?> (<?= $hasilquerygrouping_topup_idrg['weight'] ?>)</td>
                                     </tr>
                                 <?php endwhile; ?>
                                 <tr class="head">
@@ -2624,6 +2655,11 @@
                                     <td width="28%">DRG Cost Weight</td>
                                     <td width="1%">:</td>
                                     <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['cost_weight'] ?></span></td>
+                                </tr>
+                                <tr class="head">
+                                    <td width="28%">KRIS Cost Weight</td>
+                                    <td width="1%">:</td>
+                                    <td width="70%"><span style="<?= $style ?>"><?= $hasilgroupingidrg['kris_cost_weight'] ?></span></td>
                                 </tr>
                                 <tr class="head">
                                     <td width="28%">Sub Acute Weight</td>
@@ -2987,13 +3023,18 @@
                         }
                     } else if ($grouper === 'idrg_stage2') {
                         $topup_choices = [];
-                        for ($i = $topup_index; $i >= 1; $i--) {
-                            $topup_choices[] = isset($_POST['topup_index_'.$i]) ? validTeks(trim($_POST['topup_index_'.$i])) : null;
+                        for ($i = 1; $i < $topup_index; $i++) {
+                            $topup_choices[] = isset($_POST['topup_index_'.$i]) ? validTeks(trim($_POST['topup_index_'.$i])) : '';
                         }
 
-                        $topup_codes = implode('#', array_filter($topup_choices));
+                        if (empty($topup_choices) || in_array('', $topup_choices, true)) {
+                            $success = false;
+                            $error = 'Top up IDRG belum dipilih! Pilih "Tanpa top up" apabila tidak menggunakan top up.';
+                        } else {
+                            $topup_codes = implode('#', array_diff($topup_choices, ['-']));
 
-                        ['success' => $success, 'data' => $response, 'error' => $error] = GroupingStage2IdrgSmc($nosep, $codernik, $topup_codes);
+                            ['success' => $success, 'data' => $response, 'error' => $error] = GroupingStage2IdrgSmc($nosep, $codernik, $topup_codes);
+                        }
 
                         if ($success === true) {
                             echo <<<HTML

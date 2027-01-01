@@ -5411,7 +5411,16 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_risiko_kanker_payudara","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",78,new String[]{
+        // if(Sequel.menyimpantf("skrining_risiko_kanker_payudara","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",78,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_risiko_kanker_payudara", "no_rawat, tanggal, faktor_risiko_awal1, nilai_risiko_awal1, faktor_risiko_awal2, nilai_risiko_awal2, faktor_risiko_awal3, nilai_risiko_awal3, " +
+            "faktor_risiko_awal4, nilai_risiko_awal4, faktor_risiko_awal5, nilai_risiko_awal5, faktor_risiko_awal6, nilai_risiko_awal6, faktor_risiko_awal7, nilai_risiko_awal7, faktor_risiko_awal8, nilai_risiko_awal8, " +
+            "faktor_risiko_awal9, nilai_risiko_awal9, faktor_risiko_awal10, nilai_risiko_awal10, faktor_risiko_awal11, nilai_risiko_awal11, faktor_risiko_awal12, nilai_risiko_awal12, faktor_risiko_awal13, nilai_risiko_awal13, " +
+            "faktor_risiko_awal14, nilai_risiko_awal14, faktor_risiko_tinggi1, nilai_risiko_tinggi1, faktor_risiko_tinggi2, nilai_risiko_tinggi2, faktor_risiko_tinggi3, nilai_risiko_tinggi3, faktor_risiko_tinggi4, " +
+            "nilai_risiko_tinggi4, faktor_risiko_tinggi5, nilai_risiko_tinggi5, faktor_risiko_tinggi6, nilai_risiko_tinggi6, faktor_risiko_tinggi7, nilai_risiko_tinggi7, faktor_risiko_tinggi8, nilai_risiko_tinggi8, " +
+            "faktor_risiko_tinggi9, nilai_risiko_tinggi9, faktor_risiko_tinggi10, nilai_risiko_tinggi10, faktor_risiko_tinggi11, nilai_risiko_tinggi11, faktor_risiko_tinggi12, nilai_risiko_tinggi12, faktor_risiko_tinggi13, " +
+            "nilai_risiko_tinggi13, faktor_kecurigaan_ganas1, nilai_kecurigaan_ganas1, faktor_kecurigaan_ganas2, nilai_kecurigaan_ganas2, faktor_kecurigaan_ganas3, nilai_kecurigaan_ganas3, faktor_kecurigaan_ganas4, " +
+            "nilai_kecurigaan_ganas4, faktor_kecurigaan_ganas5, nilai_kecurigaan_ganas5, faktor_kecurigaan_ganas6, nilai_kecurigaan_ganas6, faktor_kecurigaan_ganas7, nilai_kecurigaan_ganas7, faktor_kecurigaan_ganas8, " +
+            "nilai_kecurigaan_ganas8, total_skor, hasil_sadanis, tindak_lanjut_sadanis, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             FaktorAwal1.getSelectedItem().toString(),NilaiFaktorAwal1.getText(),FaktorAwal2.getSelectedItem().toString(),NilaiFaktorAwal2.getText(),FaktorAwal3.getSelectedItem().toString(),NilaiFaktorAwal3.getText(),
             FaktorAwal4.getSelectedItem().toString(),NilaiFaktorAwal4.getText(),FaktorAwal5.getSelectedItem().toString(),NilaiFaktorAwal5.getText(),FaktorAwal6.getSelectedItem().toString(),NilaiFaktorAwal6.getText(),

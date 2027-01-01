@@ -1772,7 +1772,14 @@ public final class RMPenilaianTambahanPerilakuKekerasan extends javax.swing.JDia
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else{
-            if(Sequel.menyimpantf("penilaian_tambahan_perilaku_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",44,new String[]{
+            // if(Sequel.menyimpantf("penilaian_tambahan_perilaku_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",44,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "penilaian_tambahan_perilaku_kekerasan", "no_rawat, tanggal, nip, statik_insiden_kekerasan_baru_ini, statik_skorinsiden_kekerasan_baru_ini, statik_riwayat_penggunaan_senjata, " +
+                "statik_skorriwayat_penggunaan_senjata, statik_laki_laki, statik_skorlaki_laki, statik_usia_dibawah_35, statik_skorusia_dibawah_35, statik_riwayat_kriminal, statik_skorriwayat_kriminal, statik_ide_kekerasan, " +
+                "statik_skoride_kekerasan, statik_kekerasan_anak_anak, statik_skorkekerasan_anak_anak, statik_peran_dalam_hidup, statik_skorperan_dalam_hidup, statik_penggunaan_napza, statik_skorpenggunaan_napza, statik_skortotal, " +
+                "dinamis_ide_melukai_orang_lain, dinamis_skoride_melukai_orang_lain, dinamis_akses_kekerasan, dinamis_skorakses_kekerasan, dinamis_ide_paranoid, dinamis_skoride_paranoid, dinamis_perintah_halusinasi, " +
+                "dinamis_skorperintah_halusinasi, dinamis_frustasi_agitasi, dinamis_skorfrustasi_agitasi, dinamis_kesenangan_kekerasan, dinamis_skorkesenangan_kekerasan, dinamis_seksual_tidak_wajar, " +
+                "dinamis_skorseksual_tidak_wajar, dinamis_hilangnya_kontrol_diri, dinamis_skorhilangnya_kontrol_diri, dinamis_pengguaan_napza, dinamis_skorpengguaan_napza, dinamis_skortotal, faktor_faktor_pencegahan, total_skor, " +
+                "level_skor", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
                 FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
                 FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(),

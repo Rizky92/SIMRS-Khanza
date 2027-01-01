@@ -2751,7 +2751,9 @@ public final class RMSkriningTOLAC extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",22,new String[]{
+        // if(Sequel.menyimpantf("skrining_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",22,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_tolac", "no_rawat, tanggal, gpa, diagnosa, jumlah_sc, tahun_sc, indikasi_sc, jenis_insisi, riwayat_pervaginam, tbj_gram, presentasi_janin, inklusi_riwayat_sc, " +
+            "inklusi_panggul_adekuat, inklusi_janin_tunggal_kepala, inklusi_tbj_sesuai, eksklusi_sc_klasik_ruptur, eksklusi_sc_2x, eksklusi_plasenta_previa, kesimpulan, edukasi_diberikan, keterangan, kd_dokter", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             GPA.getText(),Diagnosa.getText(),JumlahSC.getText(),SCTerakhir.getSelectedItem().toString(),IndikasiSC.getText(),JenisInsisi.getSelectedItem().toString(),
             RiwayatPervaginam.getSelectedItem().toString(),TBJ.getText(),Presentasi.getText(),Inklusi1.getSelectedItem().toString(),Inklusi2.getSelectedItem().toString(),

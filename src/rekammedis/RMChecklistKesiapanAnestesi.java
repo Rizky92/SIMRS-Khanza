@@ -3751,7 +3751,10 @@ public final class RMChecklistKesiapanAnestesi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kesiapan_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        // if(Sequel.menyimpantf("checklist_kesiapan_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kesiapan_anestesi", "no_rawat, tanggal, nip, kd_dokter, tindakan, teknik_anestesi, listrik1, listrik2, listrik3, listrik4, gasmedis1, gasmedis2, gasmedis3, gasmedis4, " +
+            "gasmedis5, gasmedis6, mesinanes1, mesinanes2, mesinanes3, mesinanes4, mesinanes5, jalannapas1, jalannapas2, jalannapas3, jalannapas4, jalannapas5, jalannapas6, jalannapas7, jalannapas8, jalannapas9, lainlain1, " +
+            "lainlain2, lainlain3, lainlain4, lainlain5, lainlain6, lainlain7, lainlain8, obatobat1, obatobat2, obatobat3, obatobat4, obatobat5, obatobat6, keterangan_lainnya", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KodePetugas.getText(),KdDokter.getText(),Tindakan.getText(),
             TeknikAnestesi.getText(),Listrik1.getSelectedItem().toString(),Listrik2.getSelectedItem().toString(),Listrik3.getSelectedItem().toString(),Listrik4.getSelectedItem().toString(),
             GasMedis1.getSelectedItem().toString(),GasMedis2.getSelectedItem().toString(),GasMedis3.getSelectedItem().toString(),GasMedis4.getSelectedItem().toString(),GasMedis5.getSelectedItem().toString(),

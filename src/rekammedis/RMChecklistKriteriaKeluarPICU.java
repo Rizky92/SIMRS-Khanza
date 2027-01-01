@@ -2562,7 +2562,9 @@ public final class RMChecklistKriteriaKeluarPICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",19,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_keluar_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_keluar_picu", "no_rawat, tanggal, kondisiklinis1, kondisiklinis2, kondisiklinis3, kondisiklinis4, kondisiklinis5, kondisiklinis6, kebutuhanperawatan1, " +
+            "kebutuhanperawatan2, kebutuhanperawatan3, kebutuhanperawatan4, tindaklanjut1, tindaklanjut2, tindaklanjut3, tindaklanjut4, keputusan, keterangan, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KondisiKlinis1.getSelectedItem().toString(),
             KondisiKlinis2.getSelectedItem().toString(),KondisiKlinis3.getSelectedItem().toString(),KondisiKlinis4.getSelectedItem().toString(),KondisiKlinis5.getSelectedItem().toString(),
             KondisiKlinis6.getSelectedItem().toString(),KebutuhanPerawatan1.getSelectedItem().toString(),KebutuhanPerawatan2.getSelectedItem().toString(),KebutuhanPerawatan3.getSelectedItem().toString(),

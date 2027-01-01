@@ -16,6 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -331,7 +332,7 @@ public final class ApotekBPJSRiwayatPelayananResepSMC extends javax.swing.JDialo
                         //param.put("peserta","No.Peserta : "+NoKartu.getText()+" Nama Peserta : "+NamaPasien.getText());
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         Valid.reportTempSmc("rptRiwayatPelayananResepApotekBPJSSMC.jasper", "report", "::[ Data Riwayat Pelayanan Resep Apotek BPJS ]::", param);
                         break;
                 }

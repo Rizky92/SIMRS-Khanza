@@ -23,6 +23,7 @@ import fungsi.WarnaTableValidasiResep;
 import fungsi.akses;
 import fungsi.akunobatralan;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.embalasetuslah;
 import fungsi.koneksiDB;
 import fungsi.lokasidepoutama;
@@ -4552,7 +4553,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         param.put("propinsirs", akses.getpropinsirs());
         param.put("kontakrs", akses.getkontakrs());
         param.put("emailrs", akses.getemailrs());
-        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+        param.put("logo", cachelogo.getLogo());
         switch (modelAturanPakai) {
             case "Model 1":
                 if (Sequel.cariExistsSmc("select * from resep_obat r join aturan_pakai a on r.no_rawat = a.no_rawat and " +
@@ -4662,7 +4663,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                 param.put("noresep", noresep);
                 param.put("noantrian", Sequel.cariIsiSmc("select antriloketfarmasi_smc.nomor from antriloketfarmasi_smc where antriloketfarmasi_smc.tanggal = ? and antriloketfarmasi_smc.no_resep = ?", Valid.getTglSmc(DTPTgl), noresep));
                 param.put("jam", Valid.getJamSmc(cmbJam, cmbMnt, cmbDtk));
-                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo", cachelogo.getLogo());
                 param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmdokter + "\nID " + (finger.equals("") ? kddokter : finger) + "\n" + DTPTgl.getSelectedItem().toString());
                 Valid.printReportSmc("rptLembarObat.jasper", "report", "::[ Lembar Pemberian Obat ]::", param, printerLembarObat, 1);
                 break;
@@ -4736,7 +4737,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                 param.put("peresep", nmdokter);
                 param.put("noresep", noresep);
                 param.put("jam", Valid.getJamSmc(cmbJam, cmbMnt, cmbDtk));
-                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo", cachelogo.getLogo());
                 param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmdokter + "\nID " + (finger.equals("") ? kddokter : finger) + "\n" + DTPTgl.getSelectedItem().toString());
                 Valid.printReportSmc("rptLembarObat2.jasper", "report", "::[ Lembar Pemberian Obat ]::", param, printerLembarObat, 1, "select * from temporary_resep where temp35 = 'LEMBAR PEMBERIAN OBAT 2' and temp36 = ? and temp37 = ? order by no", akses.getkode(), akses.getalamatip());
                 break;
@@ -4816,7 +4817,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
                     param.put("diserahkanoleh", Sequel.cariIsi("select petugas.nama from petugas where petugas.nip=?", akses.getkode()));
                 }
                 param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + nmdokter + "\nID " + (finger.equals("") ? kddokter : finger) + "\n" + DTPTgl.getSelectedItem().toString());
-                param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                param.put("logo", cachelogo.getLogo());
                 param.put("photo", "http://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/penyerahanresep/" + Sequel.cariIsi("select bukti_penyerahan_resep_obat.photo from bukti_penyerahan_resep_obat where bukti_penyerahan_resep_obat.no_resep = ?", noresep));
                 Valid.printReportSmc("rptLembarObat3.jasper", "report", "::[ Lembar Pemberian Obat ]::", param, printerLembarObat, 1, "select * from temporary_resep where temp35 = 'LEMBAR PEMBERIAN OBAT 3' and temp36 = ? and temp37 = ? order by temporary_resep.no", akses.getkode(), akses.getalamatip());
                 break;

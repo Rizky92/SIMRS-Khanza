@@ -2737,7 +2737,9 @@ public final class RMPengkajianRestrain extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("pengkajian_restrain","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",19,new String[]{
+        // if(Sequel.menyimpantf("pengkajian_restrain","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "pengkajian_restrain", "no_rawat, tanggal, nip, gcs, refleka_cahaya_ka, refleka_cahaya_ki, ukuran_pupil_ka, ukuran_pupil_ki, td, suhu, rr, nadi, hasil_observasi, pertimbangan_klinis, " +
+            "restrain_non_farmakologi, restrain_non_farmakologi_keterangan, restrain_farmakologi, sudah_dijelaskan_keluarga, keluarga_yang_menyetujui", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),
                 GCS.getText(),ReflekaCahayaKanan.getText(),ReflekaCahayaKiri.getText(),UkuranPupilKanan.getText(),UkuranPupilKiri.getText(),TD.getText(),
                 Suhu.getText(),RR.getText(),Nadi.getText(),HasilObservasi.getSelectedItem().toString(),PertimbanganKlinis.getSelectedItem().toString(),

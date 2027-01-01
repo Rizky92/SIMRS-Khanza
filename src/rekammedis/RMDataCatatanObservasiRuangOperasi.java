@@ -1817,7 +1817,8 @@ public final class RMDataCatatanObservasiRuangOperasi extends javax.swing.JDialo
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_observasi_ruang_ok","?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",11,new String[]{
+        // if(Sequel.menyimpantf("catatan_observasi_ruang_ok","?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",11,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "catatan_observasi_ruang_ok", "no_rawat, tgl_perawatan, jam_rawat, gcs, td, hr, rr, suhu, spo2, keterangan, nip", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),Keterangan.getText(),KdPetugas.getText()
         })==true){

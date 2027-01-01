@@ -2840,7 +2840,9 @@ public final class RMHasilEndoskopiFaringLaring extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_endoskopi_faring_laring","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","No.Rawat",20,new String[]{
+        // if(Sequel.menyimpantf("hasil_endoskopi_faring_laring","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","No.Rawat",20,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_endoskopi_faring_laring", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, faring_uvula, faring_arkus_faring, faring_dinding_posterior, faring_tonsil, " +
+            "laring_tonsil_lingual, laring_valekula, laring_sinus_piriformis, laring_epiglotis, laring_arytenoid, laring_plika_ventrikularis, laring_pita_suara, laring_rima_vocalis, laring_lainlain, kesan, saran", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),Uvula.getText(),ArkusFaring.getText(),DindingPosterior.getText(),Tonsil.getText(),
                 TonsilLingual.getText(),Valekula.getText(),SinusPiriformis.getText(),Epiglitos.getText(),Arytenoid.getText(),PlikaVentrikulais.getText(),

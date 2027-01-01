@@ -3281,7 +3281,11 @@ public final class RMChecklistPostOperasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_post_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",30,new String[]{
+        // if(Sequel.menyimpantf("checklist_post_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",30,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_post_operasi", "no_rawat, tanggal, sncn, tindakan, kd_dokter_bedah, kd_dokter_anestesi, keadaan_umum, pemeriksaan_penunjang_rontgen, " +
+            "keterangan_pemeriksaan_penunjang_rontgen, pemeriksaan_penunjang_ekg, keterangan_pemeriksaan_penunjang_ekg, pemeriksaan_penunjang_usg, keterangan_pemeriksaan_penunjang_usg, pemeriksaan_penunjang_ctscan, " +
+            "keterangan_pemeriksaan_penunjang_ctscan, pemeriksaan_penunjang_mri, keterangan_pemeriksaan_penunjang_mri, jenis_cairan_infus, kateter_urine, tanggal_pemasangan_kateter, warna_kateter, jumlah_kateter, " +
+            "area_luka_operasi, drain, jumlah_drain, letak_drain, warna_drain, jaringan_pa, nip_perawat_ok, nip_perawat_anestesi", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
             KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),KeadaanUmum.getSelectedItem().toString(),Radiologi.getSelectedItem().toString(),KeteranganRadiologi.getText(),
             EKG.getSelectedItem().toString(),KeteranganEKG.getText(),USG.getSelectedItem().toString(),KeteranganUSG.getText(),CTScan.getSelectedItem().toString(),

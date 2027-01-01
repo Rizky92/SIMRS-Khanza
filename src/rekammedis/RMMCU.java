@@ -6458,7 +6458,14 @@ public final class RMMCU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_mcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",101,new String[]{
+        // if(Sequel.menyimpantf("penilaian_mcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",101,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_mcu", "no_rawat, tanggal, kd_dokter, informasi, rps, rpk, rpd, alergi, keadaan, kesadaran, td, nadi, rr, tb, bb, suhu, bmi, kasifikasi_bmi, lingkar_pinggang, " +
+            "risiko_lingkar_pinggang, submandibula, axilla, supraklavikula, leher, inguinal, oedema, sinus_frontalis, sinus_maxilaris, rambut, palpebra, sklera, cornea, buta_warna, konjungtiva, lensa, pupil, menggunakan_kacamata, " +
+            "visus, luas_lapang_pandang, keterangan_luas_lapang_pandang, lubang_telinga, daun_telinga, selaput_pendengaran, proc_mastoideus, septum_nasi, lubang_hidung, sinus, bibir, gusi, gigi, caries, lidah, faring, tonsil, " +
+            "kelenjar_limfe, kelenjar_gondok, gerakan_dada, vocal_femitus, perkusi_dada, bunyi_napas, bunyi_tambahan, ictus_cordis, bunyi_jantung, batas, mamae, keterangan_mamae, inspeksi, palpasi, hepar, perkusi_abdomen, " +
+            "auskultasi, limpa, costovertebral, scoliosis, kondisi_kulit, penyakit_kulit, ekstrimitas_atas, ekstrimitas_atas_ket, ekstrimitas_bawah, ekstrimitas_bawah_ket, area_genitalia, keterangan_area_genitalia, anus_perianal, " +
+            "keterangan_anus_perianal, laborat, radiologi, ekg, spirometri, audiometri, treadmill, romberg_test, back_strength, abi_tangan_kanan, abi_tangan_kiri, abi_kaki_kanan, abi_kaki_kiri, lainlain, merokok, alkohol, " +
+            "kesimpulan, anjuran", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(),
                 RiwayatPenyakitDahulu.getText(),RiwayatAlergiMakanan.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),TB.getText(),BB.getText(),Suhu.getText(),IMT.getText(),KlasifikasiIMT.getText(),
                 LP.getText(),RisikoLP.getText(),Submandibula.getSelectedItem().toString(),Axila.getSelectedItem().toString(),Supraklavikula.getSelectedItem().toString(),Leher.getSelectedItem().toString(),Inguinal.getSelectedItem().toString(),Oedema.getSelectedItem().toString(),

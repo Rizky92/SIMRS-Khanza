@@ -2515,7 +2515,9 @@ public final class RMPenilaianPsikologi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_psikologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","No.Rawat",19,new String[]{
+        // if(Sequel.menyimpantf("penilaian_psikologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","No.Rawat",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_psikologi", "no_rawat, tanggal, nip, anamnesis, dikirim_dari, tujuan_pemeriksaan, ket_anamnesis, rupa, bentuk_tubuh, tindakan, pakaian, ekspresi, berbicara, " +
+            "penggunaan_kata, ciri_menyolok, hasil_psikotes, kepribadian, psikodinamika, kesimpulan_psikolog", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),Informasi.getSelectedItem().toString(),
                 Dikirimdari.getSelectedItem().toString(),TujuanPemeriksaan.getSelectedItem().toString(),KetAlloAuto.getText(),Rupa.getSelectedItem().toString(),Bentuktubuh.getSelectedItem().toString(),
                 Tindakan.getSelectedItem().toString(),Pakaian.getSelectedItem().toString(),Ekspresi.getSelectedItem().toString(),Berbicara.getSelectedItem().toString(),

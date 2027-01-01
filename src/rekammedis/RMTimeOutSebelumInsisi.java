@@ -1402,7 +1402,10 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
         }else if(SNCN.getText().trim().equals("")){
             Valid.textKosong(SNCN,"SN/CN");
         }else{
-            if(Sequel.menyimpantf("timeout_sebelum_insisi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",24,new String[]{
+            // if(Sequel.menyimpantf("timeout_sebelum_insisi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",24,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "timeout_sebelum_insisi", "no_rawat, tanggal, sncn, tindakan, kd_dokter_bedah, kd_dokter_anestesi, verbal_identitas, verbal_tindakan, verbal_area_insisi, penandaan_area_operasi, " +
+                "lama_operasi, penayangan_radiologi, penayangan_ctscan, penayangan_mri, antibiotik_profilaks, nama_antibiotik, jam_pemberian, antisipasi_kehilangan_darah, hal_khusus, hal_khusus_diperhatikan, tanggal_steril, " +
+                "petujuk_sterilisasi, verifikasi_preoperatif, nip_perawat_ok", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
                 KdDokter.getText(),KdDokter2.getText(),VerbalIdentitas.getSelectedItem().toString(),VerbalTindakan.getSelectedItem().toString(),
                 VerbalArea.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(),PerkiraanLama.getText(),PenayanganRadiologi.getSelectedItem().toString(),

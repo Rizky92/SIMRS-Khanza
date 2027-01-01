@@ -2485,7 +2485,8 @@ public final class RMHasilPemeriksaanUSGNeonatus extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_neonatus","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_usg_neonatus","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_usg_neonatus", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, ventrikal_sinistra, ventrikal_dextra, kesan, kesimpulan, saran", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),VentrikalSinistra.getText(),VentrikelDextra.getText(),Kesan.getText(),Kesimpulan.getText(),
                 Saran.getText()

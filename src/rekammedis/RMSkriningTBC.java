@@ -3492,7 +3492,11 @@ public final class RMSkriningTBC extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_tbc","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",30,new String[]{
+        // if(Sequel.menyimpantf("skrining_tbc","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",30,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_tbc", "no_rawat, tanggal, berat_badan, tinggi_badan, imt, kasifikasi_imt, lingkar_pinggang, risiko_lingkar_pinggang, riwayat_kontak_tbc, jenis_kontak_tbc, " +
+            "faktor_resiko_pernah_terdiagnosa_tbc, keterangan_pernah_terdiagnosa, faktor_resiko_pernah_berobat_tbc, faktor_resiko_malnutrisi, faktor_resiko_merokok, faktor_resiko_riwayat_dm, faktor_resiko_odhiv, " +
+            "faktor_resiko_lansia, faktor_resiko_ibu_hamil, faktor_resiko_wbp, faktor_resiko_tinggal_diwilayah_padat_kumuh, abnormalitas_tbc, gejala_tbc_batuk, gejala_tbc_bb_turun, gejala_tbc_demam, " +
+            "gejala_tbc_berkeringat_malam_hari, keterangan_gejala_penyakit_lain, kesimpulan_skrining, keterangan_hasil_skrining, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             BB.getText(),TB.getText(),IMT.getText(),KlasifikasiIMT.getText(),LP.getText(),RisikoLP.getText(),RiwayatKontakTBC.getSelectedItem().toString(),
             JenisKontakTBC.getSelectedItem().toString(),PernahTerdiagnosaTBC.getSelectedItem().toString(),KetPernahTerdiagnosa.getText(),PernahberobatTBC.getSelectedItem().toString(),

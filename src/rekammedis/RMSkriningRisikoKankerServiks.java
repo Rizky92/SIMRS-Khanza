@@ -2535,7 +2535,9 @@ public final class RMSkriningRisikoKankerServiks extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_risiko_kanker_serviks","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        // if(Sequel.menyimpantf("skrining_risiko_kanker_serviks","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_risiko_kanker_serviks", "no_rawat, tanggal, riwayat_penyakit_keluarga, riwayat_penyakit_sendiri, risiko_merokok, risiko_kurang_fisik, risiko_gula_berlebihan, " +
+            "risiko_garam_berlebihan, risiko_lemak_berlebihan, risiko_kurang_buah_sayur, risiko_alkohol, hasil_iva, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             RiwayatPenyakitKeluarga.getSelectedItem().toString(),RiwayatPenyakitSendiri.getSelectedItem().toString(),Anamnesis1.getSelectedItem().toString(),
             Anamnesis2.getSelectedItem().toString(),Anamnesis3.getSelectedItem().toString(),Anamnesis4.getSelectedItem().toString(),Anamnesis5.getSelectedItem().toString(),

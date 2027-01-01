@@ -2830,7 +2830,9 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","No.Rawat",21,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_usg","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","No.Rawat",21,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_usg", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, hta, kantong_gestasi, ukuran_bokongkepala, jenis_prestasi, diameter_biparietal, " +
+            "panjang_femur, lingkar_abdomen, tafsiran_berat_janin, usia_kehamilan, plasenta_berimplatansi, derajat_maturitas, jumlah_air_ketuban, indek_cairan_ketuban, kelainan_kongenital, peluang_sex, kesimpulan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),HTA.getText(),UkuranKantong.getText(),UkuranBokong.getText(),JenisPrestasi.getText(),
                 DiameterBiparietal.getText(),PanjangFemur.getText(),LingkarAbdomen.getText(),TafsiranBerat.getText(),UsiaKehamilan.getText(),

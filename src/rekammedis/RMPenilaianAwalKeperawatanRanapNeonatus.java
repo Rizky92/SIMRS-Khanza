@@ -11651,7 +11651,8 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                 Valid.tabelKosong(tabModeDetailRencana);
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ranap_neonatus_masalah", "no_rawat, kode_masalah", new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailMasalah.addRow(new Object[]{
                                 tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                             });
@@ -11660,7 +11661,8 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                 }
                 for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                     if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ranap_neonatus_rencana", "no_rawat, kode_rencana", new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailRencana.addRow(new Object[]{
                                 tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                             });
@@ -11917,7 +11919,34 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_awal_keperawatan_ranap_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",236,new String[]{
+        // if(Sequel.menyimpantf("penilaian_awal_keperawatan_ranap_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",236,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_awal_keperawatan_ranap_neonatus", "no_rawat, tanggal, asal_pasien, cara_masuk, diperoleh_dari, hubungan_dengan_pasien, keluhan_utama, prenatal_g, prenatal_p, " +
+            "prenatal_a, prenatal_uk, prenatal_riwayat_penyakit_ibu, prenatal_riwayat_penyakit_ibu_keterangan, prenatal_riwayat_pengobatan_ibu_selama_hamil, prenatal_pernah_dirawat, prenatal_pernah_dirawat_keterangan, " +
+            "prenatal_status_gizi_ibu, intranatal_g, intranatal_p, intranatal_a, intranatal_kondisi_lahir, intranatal_cara_persalinan, intranatal_cara_persalinan_keterangan, intranatal_apgar, intranatal_letak, " +
+            "intranatal_tali_pusat, intranatal_ketuban, intranatal_bb, intranatal_pb, intranatal_lk, intranatal_ld, intranatal_lp, risiko_infeksi_mayor, risiko_infeksi_mayor_keterangan, risiko_infeksi_minor, " +
+            "risiko_infeksi_minor_keterangan, kebutuhan_biologis_nutrisi, kebutuhan_biologis_nutrisi_keterangan, kebutuhan_biologis_nutrisi_frekuensi, kebutuhan_biologis_nutrisi_kali, kebutuhan_biologis_bak, " +
+            "kebutuhan_biologis_bak_keterangan, kebutuhan_biologis_bab, kebutuhan_biologis_bab_keterangan, alergi_obat, alergi_obat_keterangan, alergi_obat_reaksi, alergi_makanan, alergi_makanan_keterangan, alergi_makanan_reaksi, " +
+            "alergi_lainnya, alergi_lainnya_keterangan, alergi_lainnya_reaksi, riwayat_penyakit_keluarga, riwayat_penyakit_keluarga_keterangan, riwayat_imunisasi, riwayat_imunisasi_keterangan, riwayat_tranfusi_darah, " +
+            "riwayat_tranfusi_darah_keterangan, riwayat_tranfusi_darah_reaksi, riwayat_tranfusi_darah_reaksi_keterangan, kebiasan_ibu_obat_diminum, kebiasan_ibu_obat_diminum_keterangan, kebiasan_ibu_narkoba, " +
+            "kebiasan_ibu_narkoba_keterangan, kebiasan_ibu_merokok, kebiasan_ibu_merokok_keterangan, kebiasan_ibu_alkohol, kebiasan_ibu_alkohol_keterangan, kesadaran, keadaan_umum, gcs, td, suhu, hr, rr, spo2, down_score, bb, tb, " +
+            "lk, ld, lp, gd_bayi, gd_ibu, gd_ayah, saraf_pusat_gerak_bayi, saraf_pusat_kepala, saraf_pusat_kepala_keterangan, saraf_pusat_ubunubun, saraf_pusat_ubunubun_keterangan, saraf_pusat_wajah, saraf_pusat_wajah_keterangan, " +
+            "saraf_pusat_kejang, saraf_pusat_kejang_keterangan, saraf_pusat_refleks, saraf_pusat_refleks_keterangan, saraf_pusat_tangisbayi, saraf_pusat_tangisbayi_keterangan, kardiovaskular_denyutnadi, kardiovaskular_sirkulasi, " +
+            "kardiovaskular_sirkulasi_keterangan, kardiovaskular_pulsasi, kardiovaskular_pulsasi_keterangan, respirasi_polanafas, respirasi_jenispernapasan, respirasi_jenispernapasan_keterangan, respirasi_retraksi, " +
+            "respirasi_airentry, respirasi_merintih, respirasi_suara_napas, gastrointestinal_mulut, gastrointestinal_mulut_keterangan, gastrointestinal_lidah, gastrointestinal_lidah_keterangan, gastrointestinal_tenggorakan, " +
+            "gastrointestinal_tenggorakan_keterangan, gastrointestinal_abdomen, gastrointestinal_abdomen_keterangan, gastrointestinal_bab, gastrointestinal_bab_keterangan, gastrointestinal_warnabab, " +
+            "gastrointestinal_warnabab_keterangan, gastrointestinal_bak, gastrointestinal_bak_keterangan, gastrointestinal_bakwarna, gastrointestinal_bakwarna_keterangan, neurologi_posisi_mata, neurologi_kelopak_mata, " +
+            "neurologi_kelopak_mata_keterangan, neurologi_besar_pupil, neurologi_konjugtiva, neurologi_konjugtiva_keterangan, neurologi_sklera, neurologi_sklera_keterangan, neurologi_pendengaran, neurologi_pendengaran_keterangan, " +
+            "neurologi_penciuman, neurologi_penciuman_keterangan, integument_warna_kulit, integument_warna_kulit_keterangan, integument_vernic_kaseosa, integument_vernic_kaseosa_keterangan, integument_turgor, integument_lanugo, " +
+            "integument_kulit, integument_risiko_dekubitas, reproduksi, reproduksi_keterangan, muskuloskeletal_rekoil_telinga, muskuloskeletal_rekoil_telinga_keterangan, muskuloskeletal_lengan, muskuloskeletal_lengan_keterangan, " +
+            "muskuloskeletal_tungkai, muskuloskeletal_tungkai_keterangan, muskuloskeletal_telapak_kaki, kondisi_psikologis, gangguan_jiwa, menerima_kondisi_bayi, status_menikah, masalah_pernikahan, masalah_pernikahan_keterangan, " +
+            "pekerjaan, agama, nilai_kepercayaan, nilai_kepercayaan_keterangan, suku, pendidikan, pembayaran, tinggal_bersama, tinggal_bersama_keterangan, hubungan_keluarga, respon_emosi, bahasa_sehari_hari, kemampuan_bacatulis, " +
+            "butuh_penterjemah, butuh_penterjemah_keterangan, terdapat_hambatan_belajar, hambatan_belajar, hambatan_belajar_keterangan, hambatan_cara_bicara, hambatan_bahasa_isyarat, cara_belajar_disukai, " +
+            "kesediaan_menerima_informasi, kesediaan_menerima_informasi_keterangan, pemahaman_nutrisi, pemahaman_penyakit, pemahaman_pengobatan, pemahaman_perawatan, masalah_gizi1, nilai_gizi1, masalah_gizi2, nilai_gizi2, " +
+            "masalah_gizi3, nilai_gizi3, totalgizi, keterangan_gizi, penilaian_humptydumpty_skala1, penilaian_humptydumpty_nilai1, penilaian_humptydumpty_skala2, penilaian_humptydumpty_nilai2, penilaian_humptydumpty_skala3, " +
+            "penilaian_humptydumpty_nilai3, penilaian_humptydumpty_skala4, penilaian_humptydumpty_nilai4, penilaian_humptydumpty_skala5, penilaian_humptydumpty_nilai5, penilaian_humptydumpty_skala6, penilaian_humptydumpty_nilai6, " +
+            "penilaian_humptydumpty_skala7, penilaian_humptydumpty_nilai7, penilaian_humptydumpty_totalnilai, penilaian_humptydumpty_hasil, skala_nips1, skala_nips1_nilai, skala_nips2, skala_nips2_nilai, skala_nips3, " +
+            "skala_nips3_nilai, skala_nips4, skala_nips4_nilai, skala_nips5, skala_nips5_nilai, skala_nips_total, skala_nips_keterangan, informasi_perencanaan_pulang, lama_ratarata, perencanaan_pulang, kondisi_klinis_pulang, " +
+            "perawatan_lanjutan_dirumah, cara_transportasi_pulang, transportasi_digunakan, rencana, nip1, nip2, kd_dokter", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),AsalPasien.getSelectedItem().toString(),CaraMasuk.getSelectedItem().toString(),DiperolehDari.getText(),HubunganDenganPasien.getText(),KeluhanUtama.getText(),PrenatalG.getText(),PrenatalP.getText(),PrenatalA.getText(),PrenatalUK.getText(),RiwayatPenyakitIbu.getSelectedItem().toString(),KeteranganRiwayatPenyakitIbu.getText(),RiwayatPengobatanIbu.getText(),PernahDirawat.getSelectedItem().toString(),KeteranganPernahDirawat.getText(),StatusGiziIbu.getSelectedItem().toString(),
                 IntranatalG.getText(),IntranatalP.getText(),IntranatalA.getText(),KondisiSaatLahir.getText(),CaraPersalinan.getSelectedItem().toString(),KeteranganCaraPersalinan.getText(),ApgarScore.getText(),IntranatalLetak.getText(),TaliPusat.getSelectedItem().toString(),Ketuban.getSelectedItem().toString(),AntoBB.getText(),AntoPB.getText(),AntoLK.getText(),AntoLD.getText(),AntoLP.getText(),RisikoInfeksiMayor.getSelectedItem().toString(),KeteranganRisikoInfeksiMayor.getText(),RisikoInfeksiMinor.getSelectedItem().toString(),KeteranganRisikoInfeksiMinor.getText(),Nutrisi.getSelectedItem().toString(),
                 KeteranganNutrisi.getText(),NutrisiFrekuensi.getText(),NutrisiKali.getText(),EliminasiBAK.getSelectedItem().toString(),KeteranganEliminasiBAK.getText(),EliminasiBAB.getSelectedItem().toString(),KeteranganEliminasiBAB.getText(),AlergiObat.getSelectedItem().toString(),KeteranganAlergiObat.getText(),ReaksiAlergiObat.getText(),AlergiMakanan.getSelectedItem().toString(),KeteranganAlergiMakanan.getText(),ReaksiAlergiMakanan.getText(),AlergiLainnya.getSelectedItem().toString(),KeteranganAlergiLainnya.getText(),ReaksiAlergiLainnya.getText(),RiwayatPenyakitKeluarga.getSelectedItem().toString(),
@@ -11954,7 +11983,8 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                 Valid.tabelKosong(tabModeDetailRencana);
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_masalah","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ranap_neonatus_masalah", "no_rawat, kode_masalah", new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailMasalah.addRow(new Object[]{
                                 tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                             });
@@ -11963,7 +11993,8 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
                 }
                 for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                     if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ranap_neonatus_rencana","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ranap_neonatus_rencana", "no_rawat, kode_rencana", new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailRencana.addRow(new Object[]{
                                 tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                             });

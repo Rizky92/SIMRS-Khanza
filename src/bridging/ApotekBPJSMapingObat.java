@@ -499,7 +499,8 @@ public final class ApotekBPJSMapingObat extends javax.swing.JDialog {
         }else if(KdObatBPJS.getText().trim().equals("")||NmObatBPJS.getText().trim().equals("")){
             Valid.textKosong(KdObatBPJS,"Obat Apotek BPJS");
         }else{
-            if(Sequel.menyimpantf("maping_obat_apotek_bpjs","?,?,?","Mapping Obat",3,new String[]{
+            // if(Sequel.menyimpantf("maping_obat_apotek_bpjs","?,?,?","Mapping Obat",3,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Mapping Obat", "maping_obat_apotek_bpjs", "kode_brng, kode_brng_apotek_bpjs, nama_brng_apotek_bpjs", new String[]{
                 kdobat.getText(),KdObatBPJS.getText(),NmObatBPJS.getText()
             })==true){
                 tabMode.addRow(new Object[]{

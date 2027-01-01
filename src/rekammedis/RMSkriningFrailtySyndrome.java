@@ -3109,7 +3109,10 @@ public final class RMSkriningFrailtySyndrome extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_frailty_syndrome","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",27,new String[]{
+        // if(Sequel.menyimpantf("skrining_frailty_syndrome","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",27,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_frailty_syndrome", "no_rawat, tanggal, resistensi, nilai_resistensi, aktivitas, nilai_aktivitas, penyakit_tidak_pernah, penyakit_kanker, penyakit_gagal_jantung, " +
+            "penyakit_ginjal, penyakit_nyeri_dada, penyakit_serangan_jantung, penyakit_stroke, penyakit_asma, penyakit_nyeri_sendi, penyakit_paru_kronis, penyakit_hipertensi, penyakit_diabetes, nilai_penyakit, usaha_berjalan, " +
+            "nilai_usaha_berjalan, berat_badan, nilai_berat_badan, nilai_total, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Resistensi.getSelectedItem().toString(),NilaiResistensi.getText(),Aktivitas.getSelectedItem().toString(),NilaiAktivitas.getText(),
             (ChkTidakPernah.isSelected()==true?"Ya":"Tidak"),(ChkKanker.isSelected()==true?"Ya":"Tidak"),(ChkGagalJantung.isSelected()==true?"Ya":"Tidak"),(ChkPenyakitGinjal.isSelected()==true?"Ya":"Tidak"),(ChkNyeriDada.isSelected()==true?"Ya":"Tidak"),(ChkSeranganJantung.isSelected()==true?"Ya":"Tidak"),
             (ChkStroke.isSelected()==true?"Ya":"Tidak"),(ChkAsma.isSelected()==true?"Ya":"Tidak"),(ChkNyeriSendi.isSelected()==true?"Ya":"Tidak"),(ChkPenyakitParuKronis.isSelected()==true?"Ya":"Tidak"),(ChkHipertensi.isSelected()==true?"Ya":"Tidak"),(ChkDiabetes.isSelected()==true?"Ya":"Tidak"),

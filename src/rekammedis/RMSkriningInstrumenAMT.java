@@ -2853,7 +2853,9 @@ public final class RMSkriningInstrumenAMT extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_instrumen_amt","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",25,new String[]{
+        // if(Sequel.menyimpantf("skrining_instrumen_amt","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",25,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_instrumen_amt", "no_rawat, tanggal, nip, pernyataanamt1, nilai_amt1, pernyataanamt2, nilai_amt2, pernyataanamt3, nilai_amt3, pernyataanamt4, nilai_amt4, pernyataanamt5, " +
+            "nilai_amt5, pernyataanamt6, nilai_amt6, pernyataanamt7, nilai_amt7, pernyataanamt8, nilai_amt8, pernyataanamt9, nilai_amt9, pernyataanamt10, nilai_amt10, nilai_total_amt, kesimpulan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             AMT1.getSelectedItem().toString(),NilaiAMT1.getText(),AMT2.getSelectedItem().toString(),NilaiAMT2.getText(),AMT3.getSelectedItem().toString(),NilaiAMT3.getText(),AMT4.getSelectedItem().toString(),NilaiAMT4.getText(),
             AMT5.getSelectedItem().toString(),NilaiAMT5.getText(),AMT6.getSelectedItem().toString(),NilaiAMT6.getText(),AMT7.getSelectedItem().toString(),NilaiAMT7.getText(),AMT8.getSelectedItem().toString(),NilaiAMT8.getText(),

@@ -1552,7 +1552,10 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
         }else if(Diagnosa.getText().trim().equals("")){
             Valid.textKosong(Diagnosa,"Diagnosa");
         }else{
-            if(Sequel.menyimpantf("penilaian_pasien_keracunan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",33,new String[]{
+            // if(Sequel.menyimpantf("penilaian_pasien_keracunan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",33,new String[]{
+            if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_pasien_keracunan", "no_rawat, tanggal, kd_dokter, anamnesis, hubungan, tempat_kejadian, keterangan_tempat_kejadian, keluhan, riwayat_penyakit_sekarang, hamil, " +
+                "menyusui, penyebab, nama_bahan, jumlah_bahan, tipe_pemaparan, keterangan_tipe_pemaparan, tipe_kejadian, bau_bahan, keterangan_bau_bahan, pupil, keterangan_pupil, kesadaran, td, nadi, rr, suhu, spo, urine, " +
+                "pengobatan_sebelum_igd, diagnosis, pemeriksaan_penunjang, penatalaksanaan_diberikan, tindak_lanjut", new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                     TempatKejadian.getSelectedItem().toString(),KeteranganTempatKejadian.getText(),KeluhanSaatIni.getText(),RiwayatPenyakitSatIni.getText(),Hamil.getSelectedItem().toString(),Menyusui.getSelectedItem().toString(),
                     Penyebab.getSelectedItem().toString(),NamaBahan.getText(),JumlahBahan.getText(),TipePemaparan.getSelectedItem().toString(),KeteranganTipePemaparan.getText(),TipeKejadian.getSelectedItem().toString(),

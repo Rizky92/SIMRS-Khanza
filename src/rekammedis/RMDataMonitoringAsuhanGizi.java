@@ -1661,7 +1661,8 @@ public final class RMDataMonitoringAsuhanGizi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("monitoring_asuhan_gizi","?,?,?,?,?,'','','',''","Data",5,new String[]{
+        // if(Sequel.menyimpantf("monitoring_asuhan_gizi","?,?,?,?,?,'','','',''","Data",5,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "monitoring_asuhan_gizi", "no_rawat, tanggal, monitoring, evaluasi, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Monitoring.getText(),Evaluasi.getText(),KdPetugas.getText()
         })==true){
             tabMode.addRow(new Object[]{

@@ -2984,7 +2984,9 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skor_aldrette_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","Data",17,new String[]{
+        // if(Sequel.menyimpantf("skor_aldrette_pasca_anestesi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","Data",17,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skor_aldrette_pasca_anestesi", "no_rawat, tanggal, penilaian_skala1, penilaian_nilai1, penilaian_skala2, penilaian_nilai2, penilaian_skala3, penilaian_nilai3, penilaian_skala4, " +
+            "penilaian_nilai4, penilaian_skala5, penilaian_nilai5, penilaian_totalnilai, keluar, instruksi, kd_dokter, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             SkalaKriteria1.getSelectedItem().toString(),NilaKriteria1.getText(),SkalaKriteria2.getSelectedItem().toString(),NilaKriteria2.getText(),SkalaKriteria3.getSelectedItem().toString(),NilaKriteria3.getText(),
             SkalaKriteria4.getSelectedItem().toString(),NilaKriteria4.getText(),SkalaKriteria5.getSelectedItem().toString(),NilaKriteria5.getText(),

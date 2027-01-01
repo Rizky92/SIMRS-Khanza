@@ -2604,7 +2604,9 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_dehidrasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",17,new String[]{
+        // if(Sequel.menyimpantf("penilaian_dehidrasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",17,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "penilaian_dehidrasi", "no_rawat, tanggal, penilaian1, penilaian_nilai1, penilaian2, penilaian_nilai2, penilaian3, penilaian_nilai3, penilaian4, penilaian_nilai4, penilaian5, " +
+            "penilaian_nilai5, penilaian6, penilaian_nilai6, penilaian_totalnilai, hasil_penilaian, kd_dokter", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Skala1.getSelectedItem().toString(),Nilai1.getText(),Skala2.getSelectedItem().toString(),Nilai2.getText(),
             Skala3.getSelectedItem().toString(),Nilai3.getText(),Skala4.getSelectedItem().toString(),Nilai4.getText(),

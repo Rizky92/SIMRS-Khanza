@@ -2409,7 +2409,9 @@ public final class RMSkriningKankerKolorektal extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kanker_kolorektal","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",12,new String[]{
+        // if(Sequel.menyimpantf("skrining_kanker_kolorektal","?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",12,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_kanker_kolorektal", "no_rawat, tanggal, nip, riwayat_polip_adenomatosa, riwayat_bab_berdarah, riwayat_reseksi_kuratif, colok_dubur, riwayat_kolorektal_keluarga, " +
+            "darah_samar_feses, rujuk_faskes_lanjut, kesimpulan, keterangan_kesimpulan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             Polip.getSelectedItem().toString(),BabDarah.getSelectedItem().toString(),Reseksi.getSelectedItem().toString(),ColokDubur.getSelectedItem().toString(),
             KolorektalKeluaga.getSelectedItem().toString(),DarahSamar.getSelectedItem().toString(),Rujuk.getSelectedItem().toString(),Kesimpulan.getSelectedItem().toString(),

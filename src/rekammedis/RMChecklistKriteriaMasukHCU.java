@@ -2888,7 +2888,9 @@ public final class RMChecklistKriteriaMasukHCU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_masuk_hcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","Data",25,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_masuk_hcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","Data",25,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_masuk_hcu", "no_rawat, tanggal, kardiologi1, kardiologi2, kardiologi3, kardiologi4, kardiologi5, kardiologi6, pernapasan1, pernapasan2, pernapasan3, syaraf1, " +
+            "syaraf2, syaraf3, syaraf4, pencernaan1, pencernaan2, pencernaan3, pencernaan4, pembedahan1, pembedahan2, hematologi1, hematologi2, infeksi, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Kardiologi1.getSelectedItem().toString(),
             Kardiologi2.getSelectedItem().toString(),Kardiologi3.getSelectedItem().toString(),Kardiologi4.getSelectedItem().toString(),Kardiologi5.getSelectedItem().toString(),
             Kardiologi6.getSelectedItem().toString(),Pernapasan1.getSelectedItem().toString(),Pernapasan2.getSelectedItem().toString(),Pernapasan3.getSelectedItem().toString(),

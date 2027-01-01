@@ -2223,9 +2223,11 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
         }else if(Rencana.getText().trim().equals("")){
             Valid.textKosong(Rencana,"Rencana");
         }else{
-            if(Sequel.menyimpantf("jawaban_konsultasi_perawat","?,?,?,?,?,'',''",5,new String[]{
+            // if(Sequel.menyimpantf("jawaban_konsultasi_perawat","?,?,?,?,?,'',''",5,new String[]{
+            if (Sequel.menyimpantfSmc("jawaban_konsultasi_perawat", "no_permintaan, tanggal, respon, instruksi, rencana", new String[]{
                     NoPermintaanJawaban.getText(),Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),Respon.getText(),Instruksi.getText(),Rencana.getText()
-                },"no_permintaan=?","tanggal=?,respon=?,instruksi=?,rencana=?",5,new String[]{
+                // },"no_permintaan=?","tanggal=?,respon=?,instruksi=?,rencana=?",5,new String[]{
+                }) || Sequel.mengupdatetfSmc("jawaban_konsultasi_perawat", "tanggal = ?, respon = ?, instruksi = ?, rencana = ?", "no_permintaan = ?", new String[]{
                     Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),Respon.getText(),Instruksi.getText(),Rencana.getText(),NoPermintaanJawaban.getText()
                 })==true){
                     R2.setSelected(true);

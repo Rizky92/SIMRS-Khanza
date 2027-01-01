@@ -77,7 +77,7 @@
                         switch($action) {
                             case "TAMBAH":
                                 try {
-                                    Tambah(" stts_kerja "," '$stts','$ktg','$indek','$hakcuti' "," status kerja ");
+                                    Tambah(" stts_kerja (stts, ktg, indek, hakcuti) "," '$stts','$ktg','$indek','$hakcuti' "," status kerja ");
                                     echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputSttskerja&action=TAMBAH'></head><body></body></html>";
                                 } catch(mysqli_sql_exception $e) {
                                     if($e->getCode()==1062){

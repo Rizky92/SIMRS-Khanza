@@ -11,7 +11,7 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="emailrs" class="java.lang.String"/>
 	<parameter name="nomor" class="java.lang.String"/>
-	<parameter name="gambarbayi" class="java.awt.image.BufferedImage " isForPrompting="false"/>
+	<parameter name="gambarbayi" class="java.awt.image.BufferedImage" isForPrompting="false"/>
 	<parameter name="dokteranak" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select pasien.no_rkm_medis,pasien.nm_pasien, pasien.jk,

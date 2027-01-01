@@ -2263,7 +2263,8 @@ public final class RMSkriningKesehatanGigiMulutDewasa extends javax.swing.JDialo
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kesehatan_gigi_mulut_dewasa","?,?,?,?,?,?,?,?,?,'','','','','','',''","Data",9,new String[]{
+        // if(Sequel.menyimpantf("skrining_kesehatan_gigi_mulut_dewasa","?,?,?,?,?,?,?,?,?,'','','','','','',''","Data",9,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_kesehatan_gigi_mulut_dewasa", "no_rawat, tanggal, kontrol_gigi, gigi_bungsu_tumbuh, gigi_hilang, gigi_berlubang, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             RutinKontrol.getSelectedItem().toString(),GigiBungsuTumbuh.getSelectedItem().toString(),GigiHilang.getSelectedItem().toString(),
             GigiBerlubang.getSelectedItem().toString(),HasilSkrining.getText(),Keterangan.getText(),KdPetugas.getText()

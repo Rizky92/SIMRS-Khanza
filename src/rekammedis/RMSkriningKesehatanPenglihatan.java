@@ -2686,7 +2686,9 @@ public final class RMSkriningKesehatanPenglihatan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kesehatan_penglihatan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",19,new String[]{
+        // if(Sequel.menyimpantf("skrining_kesehatan_penglihatan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_kesehatan_penglihatan", "no_rawat, tanggal, mata_luar, tajam_kiri, tajam_kanan, buta_warna_kiri, buta_warna_kanan, kacamata, visus_kiri, visus_kanan, refraksi_kiri, " +
+            "refraksi_kanan, rujuk_refraksi, katarak_kiri, katarak_kanan, rujuk_katarak, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             MataLuar.getSelectedItem().toString(),TajamKiri.getSelectedItem().toString(),TajamKanan.getSelectedItem().toString(),ButaWarnaKiri.getSelectedItem().toString(),
             ButaWarnaKanan.getSelectedItem().toString(),Kacamata.getSelectedItem().toString(),VisusKiri.getSelectedItem().toString(),VisusKanan.getSelectedItem().toString(),

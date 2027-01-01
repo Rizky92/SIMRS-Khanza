@@ -3284,7 +3284,10 @@ public final class RMHasilPemeriksaanEchoPediatrik extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_echo_pediatrik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",28,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_echo_pediatrik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",28,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_echo_pediatrik", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, situs, av_va, drainase_vena_pulmonalis, katup_mitral, katup_aorta, " +
+            "katup_tricuspid, katup_pulmonal, katup_septum_atrium, katup_septum_ventrikal, katup_arkus_aorta, katup_keterangan_lainnya, ruang_jantung, mode_ivds, mode_ivss, mode_lvid_dextra, mode_lvid_sinistra, mode_lvpw_dextra, " +
+            "mode_lvpw_sinistra, mode_ejection_fraction, mode_fraction_shotening, doppler, kesimpulan, saran", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),Situs.getText(),AVVA.getText(),Drainase.getText(),Mitral.getText(),Aorta.getText(),Tricuspid.getText(),
                 Pulmonal.getText(),SeptumAtrium.getText(),SeptumVentrikal.getText(),ArkusAorta.getText(),Lainlain.getText(),RuangJantung.getText(),

@@ -204,7 +204,7 @@ public class DlgBerkasRawatNonListSMC extends javax.swing.JDialog {
             "&passwordte=" + koneksiDB.PASHYBRIDWEB() + "&no_rawat=" + noRawat + "&noexit=1&kodeberkas=" + kodeBerkas;
         Platform.runLater(() -> {
             try {
-                engine.load(url);
+                engine.load(koneksiDB.ENKRIPSIURLHYBRIDWEB(url));
             } catch (Exception e) {
                 System.out.println("Notif : " + e);
             }

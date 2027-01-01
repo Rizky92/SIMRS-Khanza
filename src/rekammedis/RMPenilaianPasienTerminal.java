@@ -1272,7 +1272,9 @@ public final class RMPenilaianPasienTerminal extends javax.swing.JDialog {
         }else if(SPO.getText().trim().equals("")){
             Valid.textKosong(SPO,"SpO2");
         }else{
-            if(Sequel.menyimpantf("penilaian_pasien_terminal","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",17,new String[]{
+            // if(Sequel.menyimpantf("penilaian_pasien_terminal","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",17,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "penilaian_pasien_terminal", "no_rawat, tanggal, diagnosa, rps, rpd, keadaan_umum, kesadaran, td, nadi, suhu, rr, spo2, skala_nyeri, tahap_pasien_menjelang_ajal, " +
+                "tanda_klinis_menjelang_kematian, kebutuhan_spiritual_pasien, nip", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 Diagnosa.getText(),RPS.getText(),RPD.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),
                 Nadi.getText(),Suhu.getText(),RR.getText(),SPO.getText(),SkalaNyeri.getSelectedItem().toString(),MenjelangAjal.getSelectedItem().toString(),

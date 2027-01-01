@@ -3321,7 +3321,12 @@ public final class RMSkriningMerokokUsiaSekolahRemaja extends javax.swing.JDialo
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_perilaku_merokok_sekolah_remaja","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",29,new String[]{
+        // if(Sequel.menyimpantf("skrining_perilaku_merokok_sekolah_remaja","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",29,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_perilaku_merokok_sekolah_remaja", "no_rawat, tanggal, kd_sekolah, kelas, apakah_anda_merokok, jumlah_batang_rokok, jumlah_batang_rokok_hariminggu, " +
+            "jenis_rokok_yang_digunakan, jenis_rokok_yang_digunakan_keterangan, usia_mulai_merokok, alasan_mulai_merokok, alasan_mulai_merokok_keterangan, sudah_berapa_lama_merokok, bagaimana_biasanya_mendapatkan_rokok, " +
+            "bagaimana_biasanya_mendapatkan_rokok_keterangan, keinginan_berhenti_merokok, alasan_utama_berhenti_merokok, alasan_utama_berhenti_merokok_keterangan, tahu_dampak_kesehatan_merokok, " +
+            "dampak_kesehatan_dari_merokok_yang_diketahui, tahu_merokok_pintu_masuk_narkoba, melihat_orang_merokok_di_sekolah, orang_yang_paling_sering_merokok_disekolah, orang_yang_paling_sering_merokok_disekolah_keterangan, " +
+            "ada_anggota_keluarga_di_rumah_yang_merokok, teman_dekat_banyakyang_merokok, dilakukan_pemeriksaan_kadar_co_pernapasan, hasil_pemeriksaan_co_pernapasan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdAsalSekolah.getText(),
             Kelas.getSelectedItem().toString(),ApakahAndaMerokok.getSelectedItem().toString(),JumlahRokok.getText(),SatuanRokok.getSelectedItem().toString(),JenisRokokDigunakan.getSelectedItem().toString(),
             KeteranganJenisRokokDigunakan.getText(),UsiaMulaiMerokok.getText(),AlasanUtamaMerokok.getSelectedItem().toString(),KeteranganAlasanUtamaMerokok.getText(),

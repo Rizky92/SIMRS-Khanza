@@ -2465,7 +2465,9 @@ public final class RMSkriningCURB65 extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_curb65","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","Data",15,new String[]{
+        // if(Sequel.menyimpantf("skrining_curb65","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","Data",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_curb65", "no_rawat, tanggal, nip, pernyataancurb651, nilai_curb651, pernyataancurb652, nilai_curb652, pernyataancurb653, nilai_curb653, pernyataancurb654, nilai_curb654, " +
+            "pernyataancurb655, nilai_curb655, nilai_total_curb65, kesimpulan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             CURB1.getSelectedItem().toString(),NilaiCURB1.getText(),CURB2.getSelectedItem().toString(),NilaiCURB2.getText(),CURB3.getSelectedItem().toString(),NilaiCURB3.getText(),CURB4.getSelectedItem().toString(),NilaiCURB4.getText(),
             CURB5.getSelectedItem().toString(),NilaiCURB5.getText(),TotalNilai.getText(),Kesimpulan.getText()

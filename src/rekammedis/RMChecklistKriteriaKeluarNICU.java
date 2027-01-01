@@ -2590,7 +2590,9 @@ public final class RMChecklistKriteriaKeluarNICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_nicu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",18,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_keluar_nicu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",18,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_keluar_nicu", "no_rawat, tanggal, respirasi1, respirasi2, respirasi3, kardio1, kardio2, nutrisi1, nutrisi2, nutrisi3, suhutubuh1, suhutubuh2, infeksi1, infeksi2, " +
+            "infeksi3, keputusan, keterangan, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Respirasi1.getSelectedItem().toString(),
             Respirasi2.getSelectedItem().toString(),Respirasi3.getSelectedItem().toString(),Kardio1.getSelectedItem().toString(),Kardio2.getSelectedItem().toString(),
             Nutrisi1.getSelectedItem().toString(),Nutrisi2.getSelectedItem().toString(),Nutrisi3.getSelectedItem().toString(),SuhuTubuh1.getSelectedItem().toString(),

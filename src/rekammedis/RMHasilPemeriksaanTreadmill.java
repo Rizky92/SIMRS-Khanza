@@ -2700,7 +2700,9 @@ public final class RMHasilPemeriksaanTreadmill extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_treadmill","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","No.Rawat",15,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_treadmill","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","No.Rawat",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_treadmill", "no_rawat, tanggal, kd_dokter, kiriman_dari, diagnosa_klinis, protokol, keterangan_protokol, td_awal, nadi_awal, denyut_jantung_maksimal, " +
+            "hasil_pemeriksaan, temuan_ekg, kapasitas_fungsional, interpretasi, kesimpulan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 KirimanDari.getText(),DiagnosaKlinis.getText(),Protokol.getSelectedItem().toString(),KeteranganProtokol.getText(),TDAwal.getText(),
                 NadiAwal.getText(),DenyutJantungMaksimal.getText(),HasilPemeriksaan.getText(),TemuanEKG.getText(),KapasitasFungsional.getText(),

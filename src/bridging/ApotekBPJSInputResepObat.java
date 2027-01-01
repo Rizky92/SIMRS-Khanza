@@ -1151,7 +1151,7 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
                                         Double piutang=Valid.SetAngka(tabModeobat.getValueAt(r,6).toString());
                                         if(piutang>0){
                                             Double totalpiutang=piutang*Valid.SetAngka(tabModeobat.getValueAt(r,8).toString());
-                                            if(Sequel.menyimpantf2("detailpiutang","'"+nopiutang+"','"+tabModeobat.getValueAt(r,11).toString()+"','"+tabModeobat.getValueAt(r,12).toString()+"','"+tabModeobat.getValueAt(r,8).toString()+"','"+tabModeobat.getValueAt(r,7).toString()+"',"+
+                                            if(Sequel.menyimpantf2("detailpiutang (nota_piutang, kode_brng, kode_sat, h_jual, h_beli, jumlah, subtotal, dis, bsr_dis, total, no_batch, no_faktur, aturan_pakai)","'"+nopiutang+"','"+tabModeobat.getValueAt(r,11).toString()+"','"+tabModeobat.getValueAt(r,12).toString()+"','"+tabModeobat.getValueAt(r,8).toString()+"','"+tabModeobat.getValueAt(r,7).toString()+"',"+
                                                     "'"+piutang+"','"+totalpiutang+"','0','0','"+totalpiutang+"','"+tabModeobat.getValueAt(r,13).toString()+"','"+tabModeobat.getValueAt(r,14).toString()+"','"+tabModeobat.getValueAt(r,10).toString()+"'","Obat/BHP/Alkes"
                                                 )==true){
                                                     Trackobat.catatRiwayat(tabModeobat.getValueAt(r,11).toString(),0,piutang,"Piutang",akses.getkode(),kdgudang.getText(),"Simpan","","",nopiutang+" "+TPasien.getText());
@@ -1172,7 +1172,7 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
                                             Double piutang=Valid.SetAngka(tabModeDetailObatRacikan.getValueAt(r,7).toString());
                                             if(piutang>0){
                                                 Double totalpiutang=piutang*Valid.SetAngka(tabModeDetailObatRacikan.getValueAt(r,9).toString());
-                                                if(Sequel.menyimpantf2("detailpiutang","'"+nopiutang+"','"+tabModeDetailObatRacikan.getValueAt(r,11).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,12).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,9).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,8).toString()+"','"+piutang+"',"+
+                                                if(Sequel.menyimpantf2("detailpiutang (nota_piutang, kode_brng, kode_sat, h_jual, h_beli, jumlah, subtotal, dis, bsr_dis, total, no_batch, no_faktur, aturan_pakai)","'"+nopiutang+"','"+tabModeDetailObatRacikan.getValueAt(r,11).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,12).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,9).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,8).toString()+"','"+piutang+"',"+
                                                         "'"+totalpiutang+"','0','0','"+totalpiutang+"','"+tabModeDetailObatRacikan.getValueAt(r,13).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,14).toString()+"','"+tabModeDetailObatRacikan.getValueAt(r,4).toString()+"x"+tabModeDetailObatRacikan.getValueAt(r,5).toString()+"'","Obat/BHP/Alkes"
                                                     )==true){
                                                     Trackobat.catatRiwayat(tabModeDetailObatRacikan.getValueAt(r,11).toString(),0,piutang,"Piutang",akses.getkode(),kdgudang.getText(),"Simpan","","",nopiutang+" "+nopiutang+" "+TPasien.getText());
@@ -1194,11 +1194,14 @@ public final class ApotekBPJSInputResepObat extends javax.swing.JDialog {
 
                     if(sukses==true){
                         if(JADIKANPIUTANGAPOTEKBPJS.equals("yes")){
-                            Sequel.queryu("delete from tampjurnal");
-                            if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun")+"','PIUTANG OBAT','"+ttl+"','0'","Rekening")==false){
+                            // Sequel.queryu("delete from tampjurnal");
+                            Sequel.deleteTampJurnal();
+                            // if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun")+"','PIUTANG OBAT','"+ttl+"','0'","Rekening")==false){
+                            if (!Sequel.insertTampJurnal(Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun"), "PIUTANG OBAT", ttl, 0)) {
                                 sukses=false;
                             }
-                            if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun")+"','PERSEDIAAN','0','"+ttl+"'","Rekening")==false){
+                            // if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun")+"','PERSEDIAAN','0','"+ttl+"'","Rekening")==false){
+                            if (!Sequel.insertTampJurnal(Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun"), "PERSEDIAAN", 0, ttl)) {
                                 sukses=false;
                             }
                             if(sukses==true){

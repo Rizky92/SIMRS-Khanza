@@ -2629,7 +2629,10 @@ public final class RMSkriningIndraPendengaran extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_indra_pendengaran","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
+        // if(Sequel.menyimpantf("skrining_indra_pendengaran","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_indra_pendengaran", "no_rawat, tanggal, curiga_tuli_telinga_kiri, curiga_tuli_telinga_kanan, curiga_tuli_telinga_rujuk, penurunan_pendengaran_telinga_kiri, " +
+            "penurunan_pendengaran_telinga_kanan, mendengar_bisikan_telinga_kiri, mendengar_bisikan_telinga_kanan, congek_telinga_kiri, congek_telinga_kanan, congek_telinga_rujuk, sumbatan_serumen_telinga_kiri, " +
+            "sumbatan_serumen_telinga_kanan, sumbatan_serumen_telinga_rujuk, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             CurigaTuliTelingaKiri.getSelectedItem().toString(),CurigaTuliTelingaKanan.getSelectedItem().toString(),CurigaTuliTelingaRujuk.getSelectedItem().toString(),PenurunanPendengaranTelingaKiri.getSelectedItem().toString(),
             PenurunanPendengaranTelingaKanan.getSelectedItem().toString(),MendengarBisikanTelingaKiri.getSelectedItem().toString(),MendengarBisikanTelingaKanan.getSelectedItem().toString(),CongekTelingaKiri.getSelectedItem().toString(),

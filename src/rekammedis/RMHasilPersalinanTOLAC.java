@@ -2684,7 +2684,9 @@ public final class RMHasilPersalinanTOLAC extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_persalinan_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","Data",21,new String[]{
+        // if(Sequel.menyimpantf("hasil_persalinan_tolac","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","Data",21,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "hasil_persalinan_tolac", "no_rawat, tanggal, awitan_persalinan, augmentasi, ctg_kontinu, cara_persalinan, indikasi_gagal, lama_kala2_menit, ruptur_uteri, jumlah_perdarahan_ml, " +
+            "transfusi, histerektomi, komplikasi_lain, luaran_perinatal, bb_lahir_gram, apgar_1, apgar_5, hie, masuk_nicu, keterangan, kd_dokter", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),Awitan.getSelectedItem().toString(),
             Augmentasi.getSelectedItem().toString(),CTGContinu.getSelectedItem().toString(),CaraPersalinan.getSelectedItem().toString(),IndikasiGagal.getText(),LamaKala2.getText(),RupturUteri.getSelectedItem().toString(),
             JumlahPerdarahan.getText(),Tranfusi.getSelectedItem().toString(),HisterokTomi.getSelectedItem().toString(),KomplikasiLain.getText(),LuaranPerinatal.getSelectedItem().toString(),BBLahir.getText(),

@@ -1849,8 +1849,12 @@ public final class RMPenilaianFisioterapi extends javax.swing.JDialog {
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnDokter,"Petugas");
         }else{
-           if(Sequel.menyimpantf("penilaian_fisioterapi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',"+
-                    "'','',''","No.Rawat",43,new String[]{
+           // if(Sequel.menyimpantf("penilaian_fisioterapi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',"+
+                    // "'','',''","No.Rawat",43,new String[]{
+           if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_fisioterapi", "no_rawat, tanggal, informasi, keluhan_utama, rps, rpd, td, hr, rr, suhu, nyeri_tekan, nyeri_gerak, nyeri_diam, palpasi, luas_gerak_sendi, " +
+               "kekuatan_otot, statis, dinamis, kognitif, auskultasi, alat_bantu, ket_bantu, prothesa, ket_pro, deformitas, ket_deformitas, resikojatuh, ket_resikojatuh, adl, lainlain_fungsional, ket_fisik, " +
+               "pemeriksaan_musculoskeletal, pemeriksaan_neuromuscular, pemeriksaan_cardiopulmonal, pemeriksaan_integument, pengukuran_musculoskeletal, pengukuran_neuromuscular, pengukuran_cardiopulmonal, pengukuran_integument, " +
+               "penunjang, diagnosis_fisio, rencana_terapi, nip", new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KeluhanUtama.getText(),
                     RiwayatPenyakitSekarang.getText(),RiwayatPenyakitDahulu.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),NyeriTekan.getText(),NyeriGerak.getText(),NyeriDiam.getText(),
                     Palpasi.getText(),LuasGerakSendi.getText(),KekuatanOtot.getText(),Statis.getText(),Dinamis.getText(),Kognitif.getText(),Auskultasi.getText(),AlatBantu.getSelectedItem().toString(),

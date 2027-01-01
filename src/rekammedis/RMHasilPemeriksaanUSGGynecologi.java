@@ -2445,7 +2445,8 @@ public final class RMHasilPemeriksaanUSGGynecologi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_gynecologi","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_usg_gynecologi","?,?,?,?,?,?,?,?,?,?,'','','','','','','','',''","No.Rawat",10,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_usg_gynecologi", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, uterus, parametrium, ovarium, doppler, kesimpulan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),Uterus.getText(),Parametrium.getText(),Ovarium.getText(),Doppler.getText(),Kesimpulan.getText()
             })==true){

@@ -2659,7 +2659,10 @@ public final class RMPemantauanMEOWS extends javax.swing.JDialog {
         isCombo10();
         isjml();
         isHitung();
-        if(Sequel.menyimpantf("pemantauan_meows_obstetri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",26,new String[]{
+        // if(Sequel.menyimpantf("pemantauan_meows_obstetri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",26,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "pemantauan_meows_obstetri", "no_rawat, tanggal, parameter_pernapasan, skor_pernapasan, parameter_saturasi, skor_saturasi, parameter_temperatur, skor_temperatur, " +
+            "parameter_tekanan_darah_sistole, skor_tekanan_darah_sistole, parameter_tekanan_darah_diastole, skor_tekanan_darah_diastole, parameter_denyut_jantung, skor_denyut_jantung, parameter_kesadaran, skor_kesadaran, " +
+            "parameter_ketuban, skor_ketuban, parameter_discharge, skor_discharge, parameter_proteinuria, skor_proteinuria, skor_total, parameter_total, code_blue, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             cmbSkor1.getSelectedItem().toString(),Skor1.getText(),cmbSkor2.getSelectedItem().toString(),Skor2.getText(),
             cmbSkor3.getSelectedItem().toString(),Skor3.getText(),cmbSkor4.getSelectedItem().toString(),Skor4.getText(),

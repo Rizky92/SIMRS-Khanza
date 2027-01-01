@@ -2093,7 +2093,9 @@ public final class RMChecklistKriteriaKeluarIsolasi extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_isolasi","?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",10,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_keluar_isolasi","?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",10,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_keluar_isolasi", "no_rawat, tanggal, gejala_membaik, tidak_ada_indikasi_transmisi, hasil_penunjang_memenuhi, kriteria_pedoman_terpenuhi, persetujuan_dpjp, " +
+            "keputusan, alasan, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),GejalaMembaik.getSelectedItem().toString(),
             TidakAdaIndikasiTransmisi.getSelectedItem().toString(),HasilPenunjangMemenuhi.getSelectedItem().toString(),KriteriaPedomanTerpenuhi.getSelectedItem().toString(),
             PersetujuanDpjp.getSelectedItem().toString(),Keputusan.getSelectedItem().toString(),Alasan.getText(),KodePetugas.getText()

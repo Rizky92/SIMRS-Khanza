@@ -1143,7 +1143,7 @@ from reg_periksa
 				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="346" y="627" width="103" height="44" isRemoveLineWhenBlank="true" uuid="045c70d9-18fe-44f4-a5b9-ff5aa8bcd7e0">
+				<reportElement positionType="Float" x="258" y="626" width="83" height="42" isRemoveLineWhenBlank="true" uuid="045c70d9-18fe-44f4-a5b9-ff5aa8bcd7e0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
@@ -2439,7 +2439,7 @@ from reg_periksa
 				</graphicElement>
 			</line>
 			<textField>
-				<reportElement mode="Transparent" x="346" y="595" width="202" height="29" uuid="8bae105c-e1fc-4c77-a388-fb368eb557e6">
+				<reportElement positionType="Float" mode="Transparent" x="346" y="639" width="202" height="29" uuid="8bae105c-e1fc-4c77-a388-fb368eb557e6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box bottomPadding="2"/>

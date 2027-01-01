@@ -7888,7 +7888,8 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
                 Sequel.meghapus("penilaian_awal_keperawatan_ralan_rencana_psikiatri","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_masalah_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_masalah_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ralan_masalah_psikiatri", "no_rawat, kode_masalah", new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailMasalah.addRow(new Object[]{
                                 tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                             });
@@ -7898,7 +7899,8 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
 
                 for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                     if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_rencana_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_rencana_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ralan_rencana_psikiatri", "no_rawat, kode_rencana", new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailRencana.addRow(new Object[]{
                                 tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                             });
@@ -7913,7 +7915,16 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_awal_keperawatan_ralan_psikiatri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",123,new String[]{
+        // if(Sequel.menyimpantf("penilaian_awal_keperawatan_ralan_psikiatri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",123,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_awal_keperawatan_ralan_psikiatri", "no_rawat, tanggal, informasi, keluhan_utama, rkd_sakit_sejak, rkd_keluhan, rkd_berobat, rkd_hasil_pengobatan, fp_putus_obat, " +
+            "ket_putus_obat, fp_ekonomi, ket_masalah_ekonomi, fp_masalah_fisik, ket_masalah_fisik, fp_masalah_psikososial, ket_masalah_psikososial, rh_keluarga, ket_rh_keluarga, resiko_bunuh_diri, rbd_ide, ket_rbd_ide, " +
+            "rbd_rencana, ket_rbd_rencana, rbd_alat, ket_rbd_alat, rbd_percobaan, ket_rbd_percobaan, rbd_keinginan, ket_rbd_keinginan, rpo_penggunaan, ket_rpo_penggunaan, rpo_efek_samping, ket_rpo_efek_samping, rpo_napza, " +
+            "ket_rpo_napza, ket_lama_pemakaian, ket_cara_pemakaian, ket_latar_belakang_pemakaian, rpo_penggunaan_obat_lainnya, ket_penggunaan_obat_lainnya, ket_alasan_penggunaan, rpo_alergi_obat, ket_alergi_obat, rpo_merokok, " +
+            "ket_merokok, rpo_minum_kopi, ket_minum_kopi, td, nadi, gcs, rr, suhu, pf_keluhan_fisik, ket_keluhan_fisik, skala_nyeri, durasi, nyeri, provokes, ket_provokes, quality, ket_quality, lokasi, menyebar, pada_dokter, " +
+            "ket_dokter, nyeri_hilang, ket_nyeri, bb, tb, bmi, lapor_status_nutrisi, ket_lapor_status_nutrisi, sg1, nilai1, sg2, nilai2, total_hasil, resikojatuh, bjm, msa, hasil, lapor, ket_lapor, adl_mandi, adl_berpakaian, " +
+            "adl_makan, adl_bak, adl_bab, adl_hobi, ket_adl_hobi, adl_sosialisasi, ket_adl_sosialisasi, adl_kegiatan, ket_adl_kegiatan, sk_penampilan, sk_alam_perasaan, sk_pembicaraan, sk_afek, sk_aktifitas_motorik, " +
+            "sk_gangguan_ringan, sk_proses_pikir, sk_orientasi, sk_tingkat_kesadaran_orientasi, sk_memori, sk_interaksi, sk_konsentrasi, sk_persepsi, ket_sk_persepsi, sk_isi_pikir, sk_waham, ket_sk_waham, sk_daya_tilik_diri, " +
+            "ket_sk_daya_tilik_diri, kk_pembelajaran, ket_kk_pembelajaran, ket_kk_pembelajaran_lainnya, kk_penerjamah, ket_kk_penerjamah_lainnya, kk_bahasa_isyarat, kk_kebutuhan_edukasi, ket_kk_kebutuhan_edukasi, rencana, nip", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KeluhanUtama.getText(),RKDSakitSejak.getText(),RKDKeluhan.getText(),RKDBerobat.getSelectedItem().toString(),RKDHasilPengobatan.getSelectedItem().toString(),
                 FPPutusObat.getSelectedItem().toString(),KetPutusObat.getText(),FPEkonomi.getSelectedItem().toString(),KetMasalahEkonomi.getText(),FPMasalahFisik.getSelectedItem().toString(),KetMasalahFisik.getText(),FPMasalahPsikososial.getSelectedItem().toString(),KetMasalahPsikososial.getText(),RHKeluarga.getSelectedItem().toString(),KetRHKeluarga.getText(),
                 ResikoBunuhDiri.getSelectedItem().toString(),RBDIde.getSelectedItem().toString(),KetRBDIde.getText(),RBDRencana.getSelectedItem().toString(),KetRBDRencana.getText(),RBDAlat.getSelectedItem().toString(),KetRBDAlat.getText(),RBDPercobaan.getSelectedItem().toString(),KetRBDPercobaan.getText(),RBDKeinginan.getSelectedItem().toString(),KetRBDKeinginan.getText(),RPOPenggunaan.getSelectedItem().toString(),
@@ -7943,7 +7954,8 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
                 });
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_masalah_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_masalah_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ralan_masalah_psikiatri", "no_rawat, kode_masalah", new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailMasalah.addRow(new Object[]{
                                 tbMasalahKeperawatan.getValueAt(i,1).toString(),tbMasalahKeperawatan.getValueAt(i,2).toString()
                             });
@@ -7953,7 +7965,8 @@ public final class RMPenilaianAwalKeperawatanRalanPsikiatri extends javax.swing.
 
                 for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                     if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
-                        if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_rencana_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        // if(Sequel.menyimpantf2("penilaian_awal_keperawatan_ralan_rencana_psikiatri","?,?,''",2,new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
+                        if (Sequel.menyimpantfSmc("penilaian_awal_keperawatan_ralan_rencana_psikiatri", "no_rawat, kode_rencana", new String[]{TNoRw.getText(),tbRencanaKeperawatan.getValueAt(i,1).toString()})==true){
                             tabModeDetailRencana.addRow(new Object[]{
                                 tbRencanaKeperawatan.getValueAt(i,1).toString(),tbRencanaKeperawatan.getValueAt(i,2).toString()
                             });

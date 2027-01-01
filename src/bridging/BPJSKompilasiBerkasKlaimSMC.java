@@ -7,6 +7,7 @@ import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -1489,7 +1490,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("norawat", lblNoRawat.getText());
             param.put("prb", Sequel.cariIsiSmc("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep = ?", btnSEP.getText()));
             param.put("noreg", Sequel.cariIsiSmc("select reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat = ?", lblNoRawat.getText()));
-            param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+            param.put("logo", cachelogo.getLogoBPJS());
             param.put("parameter", btnSEP.getText());
             param.put("cetakanke", 2);
 
@@ -1551,7 +1552,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             param.put("norawat", lblNoRawat.getText());
             String waktuKeluar = "", tglKeluar = "", jamKeluar = "";
             waktuKeluar = Sequel.cariIsiSmc("select concat(tgl_keluar, ' ', jam_keluar) from kamar_inap where no_rawat = ? and stts_pulang != 'Pindah Kamar' order by concat(tgl_keluar, ' ', jam_keluar) limit 1", lblNoRawat.getText());
@@ -1612,7 +1613,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             try {
                 param.put("lokalis", getClass().getResource("/picture/semua.png").openStream());
             } catch (Exception e) {
@@ -1697,7 +1698,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                             param.put("jam", rs.getString("jam"));
                             param.put("penjab", rs.getString("nm_dokter"));
                             param.put("petugas", rs.getString("nama"));
-                            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                            param.put("logo", cachelogo.getLogo());
                             finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("kd_dokter"));
                             param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + rs.getString("nm_dokter") + "\nID " + (finger.isBlank() ? rs.getString("kd_dokter") : finger) + "\n" + rs.getString("tgl_periksa"));
                             finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("nip"));
@@ -1898,7 +1899,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
                         param.put("hasil", Sequel.cariIsiSmc("select hasil from hasil_radiologi where no_rawat = ? and tgl_periksa = ? and jam = ?", lblNoRawat.getText(), rs.getString("tgl_periksa"), rs.getString("jam")));
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("kd_dokter"));
                         param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + rs.getString("nm_dokter") + "\nID " + (finger.isBlank() ? rs.getString("kd_dokter") : finger) + "\n" + new SimpleDateFormat("dd-MM-yyyy").format(rs.getDate("tgl_periksa")));
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("nip"));
@@ -1926,7 +1927,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("kotars", akses.getkabupatenrs());
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
-            param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+            param.put("logo", cachelogo.getLogoBPJS());
             String noSurat = Sequel.cariIsiSmc("select noskdp from bridging_sep where no_sep = ?", btnSEP.getText());
             String tglSurat = Sequel.cariIsiSmc("select date_format(tgl_surat, '%d-%m-%Y') from bridging_surat_kontrol_bpjs where no_surat = ?", noSurat);
             String kodeDokter = Sequel.cariIsiSmc("select kd_dokter from maping_dokter_dpjpvclaim where maping_dokter_dpjpvclaim.kd_dokter_bpjs = (select bridging_surat_kontrol_bpjs.kd_dokter_bpjs from bridging_surat_kontrol_bpjs where bridging_surat_kontrol_bpjs.no_surat = ?)", noSurat);
@@ -1954,7 +1955,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("kotars", akses.getkabupatenrs());
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
-            param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+            param.put("logo", cachelogo.getLogoBPJS());
             param.put("parameter", lblNoRawat.getText());
             String noSPRI = Sequel.cariIsiSmc("select no_surat from bridging_surat_pri_bpjs where no_rawat = ? order by no_surat desc", lblNoRawat.getText());
             String kodeDokter = Sequel.cariIsiSmc("Select kd_dokter_bpjs from bridging_surat_pri_bpjs where no_surat = ?", noSPRI);
@@ -2487,7 +2488,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             Sequel.deleteTemporary();
             try (PreparedStatement ps = koneksi.prepareStatement(
                 "select t.no_rawat, " +
@@ -3062,7 +3063,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         param.put("propinsirs", akses.getpropinsirs());
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         Valid.reportTempSmc("rptDataKompilasiBerkasKlaimSMC.jasper", "report", "::[ Data Kompilasi Berkas Klaim ]::", param);
                         break;
                 }
@@ -3605,7 +3606,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
 
         Platform.runLater(() -> {
             try {
-                engineKlaim.load(url);
+                engineKlaim.load(koneksiDB.ENKRIPSIURLHYBRIDWEB(url));
             } catch (Exception e) {
                 System.out.println("Notif : " + e);
             }
@@ -3616,9 +3617,9 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         if (tabKanan.getComponentAt(2).isEnabled()) {
             Platform.runLater(() -> {
                 try {
-                    engineBerkasDigital.load("http://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/berkasrawat/" +
+                    engineBerkasDigital.load(koneksiDB.ENKRIPSIURLHYBRIDWEB("http://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/berkasrawat/" +
                         (akses.gethapus_berkas_digital_perawatan() ? "login2.php" : "login2nonhapus.php") + "?act=login&usere=" + koneksiDB.USERHYBRIDWEB() +
-                        "&passwordte=" + koneksiDB.PASHYBRIDWEB() + "&no_rawat=" + lblNoRawat.getText() + "&noexit=1&kodeberkas=" + kategoriUploadBerkas);
+                        "&passwordte=" + koneksiDB.PASHYBRIDWEB() + "&no_rawat=" + lblNoRawat.getText() + "&noexit=1&kodeberkas=" + kategoriUploadBerkas));
                 } catch (Exception e) {
                     System.out.println("Notif : " + e);
                 }
@@ -3833,7 +3834,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         param.put("norawat", tbKompilasi.getValueAt(row, 1).toString());
         param.put("prb", Sequel.cariIsiSmc("select bpjs_prb.prb from bpjs_prb where bpjs_prb.no_sep = ?", tbKompilasi.getValueAt(row, 2).toString()));
         param.put("noreg", Sequel.cariIsiSmc("select reg_periksa.no_reg from reg_periksa where reg_periksa.no_rawat = ?", tbKompilasi.getValueAt(row, 1).toString()));
-        param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+        param.put("logo", cachelogo.getLogoBPJS());
         param.put("parameter", tbKompilasi.getValueAt(row, 2).toString());
         param.put("cetakanke", 2);
         try {
@@ -3899,7 +3900,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             param.put("norawat", tbKompilasi.getValueAt(row, 1).toString());
             String waktuKeluar = "", tglKeluar = "", jamKeluar = "";
 
@@ -3952,7 +3953,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         final String link = "http://" + koneksiDB.HOSTHYBRIDWEB() + ":" + koneksiDB.PORTWEB() + "/" + koneksiDB.HYBRIDWEB() + "/berkasrawat/loginlihatbilling.php?act=login&norawat=" + norawat + "&usere=" + koneksiDB.USERHYBRIDWEB() + "&passwordte=" + koneksiDB.PASHYBRIDWEB();
 
         try (FileOutputStream os = new FileOutputStream("./berkaspdf/" + tanggalExport + "/" + tbKompilasi.getValueAt(row, 2).toString() + "_" + urutan + "_Billing.pdf")) {
-            URL url = new URL(link);
+            URL url = new URL(koneksiDB.ENKRIPSIURLHYBRIDWEB(link));
             org.jsoup.nodes.Document jsoupDoc = Jsoup.parse(url, 30000);
             jsoupDoc.head().appendElement("style").appendText("body { font-family: Arial, sans-serif }");
             org.w3c.dom.Document w3cDoc = new W3CDom().fromJsoup(jsoupDoc);
@@ -3980,7 +3981,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         param.put("propinsirs", akses.getpropinsirs());
         param.put("kontakrs", akses.getkontakrs());
         param.put("emailrs", akses.getemailrs());
-        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+        param.put("logo", cachelogo.getLogo());
         Sequel.deleteTemporary();
         try (PreparedStatement ps = koneksi.prepareStatement("select t.no_rawat, " +
             "exists(select * from data_triase_igddetail_skala1 s1 where s1.no_rawat = t.no_rawat) as cs1, " +
@@ -4530,7 +4531,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         param.put("propinsirs", akses.getpropinsirs());
         param.put("kontakrs", akses.getkontakrs());
         param.put("emailrs", akses.getemailrs());
-        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+        param.put("logo", cachelogo.getLogo());
 
         try {
             param.put("lokalis", getClass().getResource("/picture/semua.png").openStream());
@@ -4623,7 +4624,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         param.put("jam", rs.getString("jam"));
                         param.put("penjab", rs.getString("nm_dokter"));
                         param.put("petugas", rs.getString("nama"));
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("kd_dokter"));
                         param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + rs.getString("nm_dokter") + "\nID " + (finger.isBlank() ? rs.getString("kd_dokter") : finger) + "\n" + rs.getString("tgl_periksa"));
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("nip"));
@@ -4831,7 +4832,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
                         param.put("kontakrs", akses.getkontakrs());
                         param.put("emailrs", akses.getemailrs());
                         param.put("hasil", Sequel.cariIsiSmc("select hasil_radiologi.hasil from hasil_radiologi where hasil_radiologi.no_rawat = ? and hasil_radiologi.tgl_periksa = ? and hasil_radiologi.jam = ?", tbKompilasi.getValueAt(row, 1).toString(), rs.getString("tgl_periksa"), rs.getString("jam")));
-                        param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("logo", cachelogo.getLogo());
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("kd_dokter"));
                         param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + rs.getString("nm_dokter") + "\nID " + (finger.isBlank() ? rs.getString("kd_dokter") : finger) + "\n" + new SimpleDateFormat("dd-MM-yyyy").format(rs.getDate("tgl_periksa")));
                         finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", rs.getString("nip"));
@@ -4857,7 +4858,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         param.put("kotars", akses.getkabupatenrs());
         param.put("propinsirs", akses.getpropinsirs());
         param.put("kontakrs", akses.getkontakrs());
-        param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+        param.put("logo", cachelogo.getLogoBPJS());
         String noSurat = Sequel.cariIsiSmc("select noskdp from bridging_sep where no_sep = ?", tbKompilasi.getValueAt(row, 2).toString());
         String tglSurat = Sequel.cariIsiSmc("select date_format(tgl_surat, '%d-%m-%Y') from bridging_surat_kontrol_bpjs where no_surat = ?", noSurat);
         String kodeDokter = Sequel.cariIsiSmc("select kd_dokter from maping_dokter_dpjpvclaim where maping_dokter_dpjpvclaim.kd_dokter_bpjs = (select bridging_surat_kontrol_bpjs.kd_dokter_bpjs from bridging_surat_kontrol_bpjs where bridging_surat_kontrol_bpjs.no_surat = ?)", noSurat);
@@ -4884,7 +4885,7 @@ public class BPJSKompilasiBerkasKlaimSMC extends javax.swing.JDialog {
         param.put("kotars", akses.getkabupatenrs());
         param.put("propinsirs", akses.getpropinsirs());
         param.put("kontakrs", akses.getkontakrs());
-        param.put("logo", Sequel.cariGambar("select gambar.bpjs from gambar"));
+        param.put("logo", cachelogo.getLogoBPJS());
         param.put("parameter", tbKompilasi.getValueAt(row, 1).toString());
         String noSPRI = Sequel.cariIsiSmc("select no_surat from bridging_surat_pri_bpjs where no_rawat = ? order by no_surat desc", tbKompilasi.getValueAt(row, 1).toString());
         String kodeDokter = Sequel.cariIsiSmc("Select kd_dokter_bpjs from bridging_surat_pri_bpjs where no_surat = ?", noSPRI);

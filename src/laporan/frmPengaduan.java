@@ -976,11 +976,16 @@ public class frmPengaduan extends javax.swing.JFrame {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
+                        /*
                         Valid.MyReportqry("rptPengaduan.jasper","report","::[ Data Pengaduan ]::",
                                 "select id, date_time, username, message from pengaduan where "+
                                 "date_time between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 00:00:00' and id like '%"+TCari.getText().trim()+"%' or "+
                                 "date_time between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 00:00:00' and username like '%"+TCari.getText().trim()+"%' or "+
                                 "date_time between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+" 00:00:00' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+" 00:00:00' and message like '%"+TCari.getText().trim()+"%' order by id ",param);
+                        */
+                        Valid.reportSmc("rptPengaduan.jasper", "report", "::[ Data Pengaduan ]::", param, "select pengaduan.id, pengaduan.tanggal as date_time, pasien.nm_pasien as username, pengaduan.pesan as message from pengaduan " +
+                            "inner join pasien on pengaduan.no_rkm_medis = pasien.no_rkm_medis where pengaduan.tanggal between ? and ? and (pengaduan.id like ? or pasien.nm_pasien like ? or pengaduan.pesan like ?) order by pengaduan.id",
+                            Valid.getTglSmc(Tgl1) + " 00:00:00", Valid.getTglSmc(Tgl2) + " 23:59:59", "%" + TCari.getText().trim() + "%", "%" + TCari.getText().trim() + "%", "%" + TCari.getText().trim() + "%");
                         break;
                 }
             } catch (Exception e) {

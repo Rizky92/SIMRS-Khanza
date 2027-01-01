@@ -1730,7 +1730,14 @@ public final class RMPenilaianTambahanMelarikanDiri extends javax.swing.JDialog 
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else{
-            if(Sequel.menyimpantf("penilaian_tambahan_beresiko_melarikan_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","Data",42,new String[]{
+            // if(Sequel.menyimpantf("penilaian_tambahan_beresiko_melarikan_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","Data",42,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "penilaian_tambahan_beresiko_melarikan_diri", "no_rawat, tanggal, nip, statik_riwayat_melarikan_diri, statik_skorriwayat_melarikan_diri, statik_riwayat_penolakan_pengobatan, " +
+                "statik_skorriwayat_penolakan_pengobatan, statik_usia_dibawah_35, statik_skorusia_dibawah_35, statik_laki_laki, statik_skorlaki_laki, statik_diagnosis_skizofrenia, statik_skordiagnosis_skizofrenia, " +
+                "statik_belum_menikah, statik_skorbelum_menikah, statik_riwayat_penggunaan_napza, statik_skoriwayat_penggunaan_napza, statik_diagnosis_gangguan_kepribadian, statik_skordiagnosis_gangguan_kepribadian, " +
+                "statik_riwayat_kriminal, statik_skorriwayat_kriminal, statik_skortotal, dinamis_anti_treatment, dinamis_skoranti_treatment, dinamis_penggunaan_napza, dinamis_skorpenggunaan_napza, dinamis_kebosanan, " +
+                "dinamis_skorkebosanan, dinamis_perintah_halusinasi, dinamis_skorperintah_halusinasi, dinamis_hilangnya_kontrol_diri, dinamis_skorhilangnya_kontrol_diri, dinamis_seksual_tidak_wajar, " +
+                "dinamis_skorseksual_tidak_wajar, dinamis_kemarahan_frustasi, dinamis_skorkemarahan_frustasi, dinamis_ketakutan_perawatan, dinamis_skorketakutan_perawatan, dinamis_skortotal, faktor_faktor_pencegahan, total_skor, " +
+                "level_skor", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
                 FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
                 FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(),

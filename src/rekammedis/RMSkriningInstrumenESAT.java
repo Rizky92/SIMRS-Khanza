@@ -2611,7 +2611,9 @@ public final class RMSkriningInstrumenESAT extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_instrumen_esat","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",15,new String[]{
+        // if(Sequel.menyimpantf("skrining_instrumen_esat","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_instrumen_esat", "no_rawat, tanggal, nip, pernyataanesat1, pernyataanesat2, pernyataanesat3, pernyataanesat4, pernyataanesat5, pernyataanesat6, pernyataanesat7, " +
+            "pernyataanesat8, pernyataanesat9, pernyataanesat10, kesimpulan, catatan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             ESAT1.getSelectedItem().toString(),ESAT2.getSelectedItem().toString(),ESAT3.getSelectedItem().toString(),ESAT4.getSelectedItem().toString(),ESAT5.getSelectedItem().toString(),
             ESAT6.getSelectedItem().toString(),ESAT7.getSelectedItem().toString(),ESAT8.getSelectedItem().toString(),ESAT9.getSelectedItem().toString(),ESAT10.getSelectedItem().toString(),

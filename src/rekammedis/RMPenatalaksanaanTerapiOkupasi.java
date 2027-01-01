@@ -2502,7 +2502,9 @@ public final class RMPenatalaksanaanTerapiOkupasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penatalaksanaan_terapi_okupasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","No.Rawat",16,new String[]{
+        // if(Sequel.menyimpantf("penatalaksanaan_terapi_okupasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","No.Rawat",16,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penatalaksanaan_terapi_okupasi", "no_rawat, tanggal, nip, keluhan_utama, rpd, rps, anamnesa_general, tanda_vital, pemeriksaan_penunjang, spesialisasi, keterangan_spesialisasi, " +
+            "pemeriksaan_okupasi_terapi, aset, limitasi, diagnosa_terapi_okupasi, rencana_intervensi", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),KeluhanUtama.getText(),
                 RPD.getText(),RPS.getText(),AnamnesaUmum.getText(),TandaVital.getText(),PemeriksaanPenunjang.getText(),Spesialisasi.getSelectedItem().toString(),
                 KeteranganSpesialisasi.getText(),PemeriksaanOkupasiTerapi.getText(),Aset.getText(),Limitasi.getText(),DiagnosaOkupasi.getText(),RencanaIntervensi.getText()
