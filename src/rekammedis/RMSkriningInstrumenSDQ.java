@@ -4891,7 +4891,12 @@ public final class RMSkriningInstrumenSDQ extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_instrumen_sdq","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",67,new String[]{
+        // if(Sequel.menyimpantf("skrining_instrumen_sdq","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",67,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_instrumen_sdq", "no_rawat, tanggal, nip, pernyataansdq1, nilai_sdq1, pernyataansdq2, nilai_sdq2, pernyataansdq3, nilai_sdq3, pernyataansdq4, nilai_sdq4, pernyataansdq5, " +
+            "nilai_sdq5, pernyataansdq6, nilai_sdq6, pernyataansdq7, nilai_sdq7, pernyataansdq8, nilai_sdq8, pernyataansdq9, nilai_sdq9, pernyataansdq10, nilai_sdq10, pernyataansdq11, nilai_sdq11, pernyataansdq12, nilai_sdq12, " +
+            "pernyataansdq13, nilai_sdq13, pernyataansdq14, nilai_sdq14, pernyataansdq15, nilai_sdq15, pernyataansdq16, nilai_sdq16, pernyataansdq17, nilai_sdq17, pernyataansdq18, nilai_sdq18, pernyataansdq19, nilai_sdq19, " +
+            "pernyataansdq20, nilai_sdq20, pernyataansdq21, nilai_sdq21, pernyataansdq22, nilai_sdq22, pernyataansdq23, nilai_sdq23, pernyataansdq24, nilai_sdq24, pernyataansdq25, nilai_sdq25, nilai_total_sdq, gejala_emosional, " +
+            "nilai_gejala_emosional, masalah_perilaku, nilai_masalah_perilaku, hiperaktivitas, nilai_hiperaktivitas, teman_sebaya, nilai_teman_sebaya, kekuatan, nilai_kekuatan, kesulitan, nilai_kesulitan, keterangan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             SDQ1.getSelectedItem().toString(),NilaiSDQ1.getText(),SDQ2.getSelectedItem().toString(),NilaiSDQ2.getText(),SDQ3.getSelectedItem().toString(),NilaiSDQ3.getText(),SDQ4.getSelectedItem().toString(),NilaiSDQ4.getText(),
             SDQ5.getSelectedItem().toString(),NilaiSDQ5.getText(),SDQ6.getSelectedItem().toString(),NilaiSDQ6.getText(),SDQ7.getSelectedItem().toString(),NilaiSDQ7.getText(),SDQ8.getSelectedItem().toString(),NilaiSDQ8.getText(),

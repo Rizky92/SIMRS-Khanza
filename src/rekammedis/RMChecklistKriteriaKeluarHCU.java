@@ -2298,7 +2298,9 @@ public final class RMChecklistKriteriaKeluarHCU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_hcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_keluar_hcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_keluar_hcu", "no_rawat, tanggal, kriteria1, kriteria2, kriteria3, kriteria4, kriteria5, kriteria6, kriteria7, kriteria8, kriteria9, kriteria10, kriteria11, " +
+            "kriteria12, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Kriteria1.getSelectedItem().toString(),
             Kriteria2.getSelectedItem().toString(),Kriteria3.getSelectedItem().toString(),Kriteria4.getSelectedItem().toString(),Kriteria5.getSelectedItem().toString(),
             Kriteria6.getSelectedItem().toString(),Kriteria7.getSelectedItem().toString(),Kriteria8.getSelectedItem().toString(),Kriteria9.getSelectedItem().toString(),

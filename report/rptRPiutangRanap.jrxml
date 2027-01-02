@@ -89,6 +89,9 @@
 	<field name="temp25" class="java.lang.String">
 		<fieldDescription><![CDATA[temp25]]></fieldDescription>
 	</field>
+	<field name="temp26" class="java.lang.String">
+		<fieldDescription><![CDATA[temp26]]></fieldDescription>
+	</field>
 	<background>
 		<band/>
 	</background>

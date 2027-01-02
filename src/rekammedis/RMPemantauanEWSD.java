@@ -2447,7 +2447,10 @@ public final class RMPemantauanEWSD extends javax.swing.JDialog {
         isCombo7();
         isjml();
         isHitung();
-        if(Sequel.menyimpantf("pemantauan_pews_dewasa","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",19,new String[]{
+        // if(Sequel.menyimpantf("pemantauan_pews_dewasa","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','',''","Data",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "pemantauan_pews_dewasa", "no_rawat, tanggal, parameter_laju_respirasi, skor_laju_respirasi, parameter_saturasi_oksigen, skor_saturasi_oksigen, parameter_suplemen_oksigen, " +
+            "skor_suplemen_oksigen, parameter_tekanan_darah_sistolik, skor_tekanan_darah_sistolik, parameter_laju_jantung, skor_laju_jantung, parameter_kesadaran, skor_kesadaran, parameter_temperatur, skor_temperatur, skor_total, " +
+            "parameter_total, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             cmbSkor1.getSelectedItem().toString(),Skor1.getText(),cmbSkor2.getSelectedItem().toString(),Skor2.getText(),
             cmbSkor3.getSelectedItem().toString(),Skor3.getText(),cmbSkor4.getSelectedItem().toString(),Skor4.getText(),

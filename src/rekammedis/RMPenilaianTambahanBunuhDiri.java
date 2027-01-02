@@ -1603,7 +1603,12 @@ public final class RMPenilaianTambahanBunuhDiri extends javax.swing.JDialog {
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
         }else{
-            if(Sequel.menyimpantf("penilaian_tambahan_bunuh_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","Data",36,new String[]{
+            // if(Sequel.menyimpantf("penilaian_tambahan_bunuh_diri","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','',''","Data",36,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "penilaian_tambahan_bunuh_diri", "no_rawat, tanggal, nip, statik_hidup_sendiri, statik_skorhidup_sendiri, statik_upaya_suicide, statik_skorupaya_suicide, statik_keluarga_suicide, " +
+                "statik_skorkeluarga_suicide, statik_diagnosa_gangguan_jiwa, statik_skordiagnosa_gangguan_jiwa, statik_disabilitas_berat, statik_skordisabilitas_berat, statik_berpisah, statik_skorberpisah, statik_kehilangan_kerja, " +
+                "statik_skorkehilangan_kerja, statik_skortotal, dinamis_ide_bunuh_diri, dinamis_skoride_bunuh_diri, dinamis_maksud_suicide, dinamis_skormaksud_suicide, dinamis_stress_berat, dinamis_skorstress_berat, " +
+                "dinamis_keputusasaan, dinamis_skorkeputusasaan, dinamis_kejadian_signifikan, dinamis_skorkejadian_signifikan, dinamis_kehilangan_kontrol, dinamis_skorkehilangan_kontrol, dinamis_penggunaan_napza, " +
+                "dinamis_skorpenggunaan_napza, dinamis_skortotal, faktor_faktor_pencegahan, total_skor, level_skor", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
                 FaktorStatik1.getSelectedItem().toString(),SkorStatik1.getText(),FaktorStatik2.getSelectedItem().toString(),SkorStatik2.getText(),FaktorStatik3.getSelectedItem().toString(),SkorStatik3.getText(),
                 FaktorStatik4.getSelectedItem().toString(),SkorStatik4.getText(),FaktorStatik5.getSelectedItem().toString(),SkorStatik5.getText(),FaktorStatik6.getSelectedItem().toString(),SkorStatik6.getText(),

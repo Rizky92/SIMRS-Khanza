@@ -4623,7 +4623,15 @@ public final class RMCatatanAnastesiSedasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_anestesi_sedasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat, Tanggal & Jam",66,new String[]{
+        // if(Sequel.menyimpantf("catatan_anestesi_sedasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat, Tanggal & Jam",66,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat, Tanggal & Jam", "catatan_anestesi_sedasi", "no_rawat, tanggal, kd_dokter_bedah, kd_dokter_anestesi, diagnosa_pre_bedah, tindakan_jenis_pembedahan, diagnosa_pasca_bedah, " +
+            "pre_induksi_jam, pre_induksi_kesadaran, pre_induksi_td, pre_induksi_nadi, pre_induksi_rr, pre_induksi_suhu, pre_induksi_o2, pre_induksi_tb, pre_induksi_bb, pre_induksi_rhesus, pre_induksi_hb, pre_induksi_ht, " +
+            "pre_induksi_leko, pre_induksi_trombo, pre_induksi_btct, pre_induksi_gds, pre_induksi_lainlain, teknik_alat_hiopotensi, teknik_alat_tci, teknik_alat_cpb, teknik_alat_ventilasi, teknik_alat_broncoskopy, " +
+            "teknik_alat_glidescopi, teknik_alat_usg, teknik_alat_stimulator_saraf, teknik_alat_lainlain, monitoring_ekg, monitoring_ekg_keterangan, monitoring_arteri, monitoring_arteri_keterangan, monitoring_cvp, " +
+            "monitoring_cvp_keterangan, monitoring_etco, monitoring_stetoskop, monitoring_nibp, monitoring_ngt, monitoring_bis, monitoring_cath_a_pulmo, monitoring_spo2, monitoring_kateter, monitoring_temp, monitoring_lainlain, " +
+            "status_fisik_asa, status_fisik_alergi, status_fisik_alergi_keterangan, status_fisik_penyulit_sedasi, perencanaan_lanjut, perencanaan_lanjut_sedasi, perencanaan_lanjut_sedasi_keterangan, perencanaan_lanjut_spinal, " +
+            "perencanaan_lanjut_anestesi_umum, perencanaan_lanjut_anestesi_umum_keterangan, perencanaan_lanjut_blok_perifer, perencanaan_lanjut_blok_perifer_keterangan, perencanaan_lanjut_epidural, perencanaan_batal, " +
+            "perencanaan_batal_alasan, nip_perawat_ok, nip_perawat_anestesi", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokterBedah.getText(),KdDokterAnestesi.getText(),DiagnosaPreBedah.getText(),Tindakan.getText(),DiagnosaPaskaBedah.getText(),
                 Jam.getText(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),Saturasi.getText(),TB.getText(),BB.getText(),Rhesus.getSelectedItem().toString(),HB.getText(),HT.getText(),Leko.getText(),Trombo.getText(),
                 BTCT.getText(),GDS.getText(),LainLainPrInduksi.getText(),Hiopotensi.getSelectedItem().toString(),TCI.getSelectedItem().toString(),CPB.getSelectedItem().toString(),Ventilator.getSelectedItem().toString(),Broncoskopy.getSelectedItem().toString(),

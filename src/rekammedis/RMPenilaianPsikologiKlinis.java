@@ -4045,7 +4045,14 @@ public final class RMPenilaianPsikologiKlinis extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_psikologi_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","No.Rawat",53,new String[]{
+        // if(Sequel.menyimpantf("penilaian_psikologi_klinis","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","No.Rawat",53,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_psikologi_klinis", "no_rawat, tanggal, nip, anamnesis, dikirim_dari, tujuan_pemeriksaan, ket_anamnesis, keluhan_utama, riwayat_penyakit, riwayat_keluhan, " +
+            "permasalahan_saat_ini, permasalahan_alasan, permasalahan_ekspektasi, riwayat_hidup_singkat, kondisi_psikologis_penampilan, kondisi_psikologis_ekspresi_wajah, kondisi_psikologis_suasana_hati, " +
+            "kondisi_psikologis_tingkah_laku, kondisi_psikologis_fungsi_umum, kondisi_psikologis_fungsi_intelektual, kondisi_psikologis_pengalaman, kondisi_psikologis_lainnya, kondisi_patologis_delusi, " +
+            "kondisi_patologis_proses_pikiran, kondisi_patologis_halusinasi, kondisi_patologis_afek, kondisi_patologis_insight, kondisi_patologis_kesadaran, kondisi_patologis_orientasi, kondisi_patologis_atensi, " +
+            "kondisi_patologis_kontrol_impuls, psikotes_tanggal_pelaksanaan, psikotes_nama_tes, psikotes_hasil, dinamika_psikologis, diagnosa_psikologis, manifestasi_fungsi_psikologis, rencana_intervensi, tahapan_intervensi1, " +
+            "target_terapi1, tahapan_intervensi2, target_terapi2, tahapan_intervensi3, target_terapi3, tahapan_intervensi4, target_terapi4, tahapan_intervensi5, target_terapi5, tahapan_intervensi6, target_terapi6, " +
+            "tahapan_intervensi7, target_terapi7, evaluasi", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdPetugas.getText(),Informasi.getSelectedItem().toString(),Dikirimdari.getSelectedItem().toString(),
                 TujuanPemeriksaan.getSelectedItem().toString(),KetAlloAuto.getText(),KeluhanUtama.getText(),RiwayatPenyakit.getText(),RiwayatKeluhan.getText(),PermasalahanSaatIni.getSelectedItem().toString(),AlasanPermasalahan.getText(),
                 EkspektasiMasalah.getText(),RiwayatHidupSingkat.getText(),Penampilan.getText(),EkspresiWajah.getText(),SuasanaHati.getText(),TingkahLaku.getText(),FungsiUmum.getText(),FungsiIntelektual.getText(),Pengalaman.getText(),Lainnya.getText(),

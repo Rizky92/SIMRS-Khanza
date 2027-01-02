@@ -761,7 +761,8 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
             }else if(JamDiet.getText().trim().equals("")){
                 Valid.textKosong(WaktuDiet,"Waktu Diet");
             }else{
-                if(Sequel.menyimpantf("detail_beri_diet","'"+TNoRw.getText()+"','"+Kamar.getText()+"','"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"','"+WaktuDiet.getText()+"','"+KdDiet.getText()+"',''","data")==true){
+                // if(Sequel.menyimpantf("detail_beri_diet","'"+TNoRw.getText()+"','"+Kamar.getText()+"','"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"','"+WaktuDiet.getText()+"','"+KdDiet.getText()+"',''","data")==true){
+                if (Sequel.menyimpantfNotifSmc("data", "detail_beri_diet", "no_rawat, kd_kamar, tanggal, waktu, kd_diet", TNoRw.getText(), Kamar.getText(), Valid.SetTgl(DTPTgl.getSelectedItem() + ""), WaktuDiet.getText(), KdDiet.getText())) {
                     tabMode.addRow(new Object[]{
                         TNoRw.getText(),TPasien.getText(),Ruang.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),WaktuDiet.getText(),JamDiet.getText(),NmDiet.getText(),"-",Kamar.getText(),KdDiet.getText()
                     });

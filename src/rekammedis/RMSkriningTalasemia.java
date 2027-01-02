@@ -2651,7 +2651,9 @@ public final class RMSkriningTalasemia extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_thalassemia","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",19,new String[]{
+        // if(Sequel.menyimpantf("skrining_thalassemia","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','',''","Data",19,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_thalassemia", "no_rawat, tanggal, nip, transfusi_darah, rutin_transfusi, saudara_thalassemia, tumbuh_kembang_terlambat, anemia, ikterus, perut_buncit, gizi_kurang, " +
+            "facies_cooley, perawakan_pendek, hiperpigmentasi_kulit, hemoglobin, mvc, mchc, darah_tepi, tindak_lanjut", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             KdPetugas.getText(),TransfusiDarah.getSelectedItem().toString(),RutinTransfusi.getSelectedItem().toString(),SaudaraTalasemia.getSelectedItem().toString(),
             TumbangTerlambat.getSelectedItem().toString(),Anemia.getSelectedItem().toString(),Icterus.getSelectedItem().toString(),PerutBuncit.getSelectedItem().toString(),

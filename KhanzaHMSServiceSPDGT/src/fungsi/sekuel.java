@@ -42,7 +42,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import uz.ncipro.calendar.JDateTimePicker;
+// import uz.ncipro.calendar.JDateTimePicker;
 
 /**
  *
@@ -849,6 +849,7 @@ public final class sekuel {
         }
     }
 
+    /*
     public void cariIsi(String sql,JDateTimePicker dtp){
         try {
             ps=connect.prepareStatement(sql);
@@ -878,6 +879,7 @@ public final class sekuel {
             System.out.println("Notifikasi : "+e);
         }
     }
+    */
 
     public void cariIsi(String sql,JTextField txt){
         try {

@@ -2847,7 +2847,9 @@ public final class RMHasilEndoskopiHidung extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_endoskopi_hidung","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","No.Rawat",20,new String[]{
+        // if(Sequel.menyimpantf("hasil_endoskopi_hidung","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","No.Rawat",20,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_endoskopi_hidung", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, kondisi_hidung_kanan, kondisi_hidung_kiri, kavum_nasi_kanan, kavum_nasi_kiri, " +
+            "konka_inferior_kanan, konka_inferior_kiri, meatus_medius_kanan, meatus_medius_kiri, septum_kanan, septum_kiri, nasofaring_kanan, nasofaring_kiri, lainlain_kanan, lainlain_kiri, kesimpulan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),HidungKanan.getSelectedItem().toString(),HidungKiri.getSelectedItem().toString(),
                 KavumNasiKanan.getSelectedItem().toString(),KavumNasiKiri.getSelectedItem().toString(),KonkaInferiorKanan.getSelectedItem().toString(),

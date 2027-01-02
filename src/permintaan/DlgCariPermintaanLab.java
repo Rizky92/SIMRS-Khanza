@@ -3077,7 +3077,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                 Valid.exportXlsxSmc("LapPermintaanLab.xlsx", tbLabRalan);
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary_permintaan_lab");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -3092,25 +3092,26 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_lab","'0','"+
-                                        tabMode.getValueAt(i,0).toString()+"','"+
-                                        tabMode.getValueAt(i,1).toString()+"','"+
-                                        tabMode.getValueAt(i,2).toString()+"','"+
-                                        tabMode.getValueAt(i,3).toString()+"','"+
-                                        tabMode.getValueAt(i,4).toString()+"','"+
-                                        tglsampel+"','"+
-                                        tabMode.getValueAt(i,6).toString()+"','"+
-                                        tglhasil+"','"+
-                                        tabMode.getValueAt(i,8).toString()+"','"+
-                                        tabMode.getValueAt(i,9).toString()+"','"+
-                                        tabMode.getValueAt(i,10).toString()+"','"+
-                                        tabMode.getValueAt(i,11).toString()+"','"+
-                                        tabMode.getValueAt(i,12).toString()+"','"+
-                                        tabMode.getValueAt(i,13).toString()+"','"+
-                                        tabMode.getValueAt(i,14).toString()+"','"+
-                                        tabMode.getValueAt(i,15).toString()+"','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode.getValueAt(i,8).toString())).append("\",").
+                                        append("\"temp10\":\"").append(Valid.teksJson(tabMode.getValueAt(i,9).toString())).append("\",").
+                                        append("\"temp11\":\"").append(Valid.teksJson(tabMode.getValueAt(i,10).toString())).append("\",").
+                                        append("\"temp12\":\"").append(Valid.teksJson(tabMode.getValueAt(i,11).toString())).append("\",").
+                                        append("\"temp13\":\"").append(Valid.teksJson(tabMode.getValueAt(i,12).toString())).append("\",").
+                                        append("\"temp14\":\"").append(Valid.teksJson(tabMode.getValueAt(i,13).toString())).append("\",").
+                                        append("\"temp15\":\"").append(Valid.teksJson(tabMode.getValueAt(i,14).toString())).append("\",").
+                                        append("\"temp16\":\"").append(Valid.teksJson(tabMode.getValueAt(i,15).toString())).append("\"").
+                                    append("},");
                                 }
-                                Valid.MyReport("rptLapPermintaanLab.jasper","report","::[ Data Permintaan Laboratorium ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanLab.jasper", "report", "::[ Data Permintaan Laboratorium ]::", iyemcetak, param);
                                 break;
                         }
                     }
@@ -3133,7 +3134,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                 Valid.exportXlsxSmc("LapPermintaanLab2.xlsx", tbLabRalan2);
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary_permintaan_lab");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode2.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -3148,30 +3149,31 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_lab","'0','"+
-                                        tabMode2.getValueAt(i,0).toString()+"','"+
-                                        tabMode2.getValueAt(i,1).toString()+"','"+
-                                        tabMode2.getValueAt(i,2).toString()+"','"+
-                                        tabMode2.getValueAt(i,3).toString()+"','"+
-                                        tabMode2.getValueAt(i,4).toString()+"','"+
-                                        tabMode2.getValueAt(i,5).toString()+"','"+
-                                        tabMode2.getValueAt(i,6).toString()+"','"+
-                                        tabMode2.getValueAt(i,7).toString()+"','"+
-                                        tabMode2.getValueAt(i,8).toString()+"','"+
-                                        tglsampel+"','"+
-                                        tabMode2.getValueAt(i,10).toString()+"','"+
-                                        tglhasil+"','"+
-                                        tabMode2.getValueAt(i,12).toString()+"','"+
-                                        tabMode2.getValueAt(i,13).toString()+"','"+
-                                        tabMode2.getValueAt(i,14).toString()+"','"+
-                                        tabMode2.getValueAt(i,15).toString()+"','"+
-                                        tabMode2.getValueAt(i,16).toString()+"','"+
-                                        tabMode2.getValueAt(i,17).toString()+"','"+
-                                        tabMode2.getValueAt(i,18).toString()+"','"+
-                                        tabMode2.getValueAt(i,19).toString()+"','"+
-                                        tabMode2.getValueAt(i,20).toString()+"','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,5).toString())).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,6).toString())).append("\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,7).toString())).append("\",").
+                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,8).toString())).append("\",").
+                                        append("\"temp10\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                        append("\"temp11\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,10).toString())).append("\",").
+                                        append("\"temp12\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                        append("\"temp13\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,12).toString())).append("\",").
+                                        append("\"temp14\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,13).toString())).append("\",").
+                                        append("\"temp15\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,14).toString())).append("\",").
+                                        append("\"temp16\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,15).toString())).append("\",").
+                                        append("\"temp17\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,16).toString())).append("\",").
+                                        append("\"temp18\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,17).toString())).append("\",").
+                                        append("\"temp19\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,18).toString())).append("\",").
+                                        append("\"temp20\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,19).toString())).append("\",").
+                                        append("\"temp21\":\"").append(Valid.teksJson(tabMode2.getValueAt(i,20).toString())).append("\"").
+                                    append("},");
                                 }
-                                Valid.MyReport("rptLapPermintaanLab2.jasper","report","::[ Data Detail Permintaan Laboratorium ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanLab2.jasper", "report", "::[ Data Detail Permintaan Laboratorium ]::", iyemcetak, param);
                                 break;
                         }
                     }
@@ -3196,7 +3198,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                 Valid.exportXlsxSmc("LapPermintaanLab3.xlsx", tbLabRanap);
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary_permintaan_lab");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode3.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -3211,25 +3213,26 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_lab","'0','"+
-                                        tabMode3.getValueAt(i,0).toString()+"','"+
-                                        tabMode3.getValueAt(i,1).toString()+"','"+
-                                        tabMode3.getValueAt(i,2).toString()+"','"+
-                                        tabMode3.getValueAt(i,3).toString()+"','"+
-                                        tabMode3.getValueAt(i,4).toString()+"','"+
-                                        tglsampel+"','"+
-                                        tabMode3.getValueAt(i,6).toString()+"','"+
-                                        tglhasil+"','"+
-                                        tabMode3.getValueAt(i,8).toString()+"','"+
-                                        tabMode3.getValueAt(i,9).toString()+"','"+
-                                        tabMode3.getValueAt(i,10).toString()+"','"+
-                                        tabMode3.getValueAt(i,11).toString()+"','"+
-                                        tabMode3.getValueAt(i,12).toString()+"','"+
-                                        tabMode3.getValueAt(i,13).toString()+"','"+
-                                        tabMode3.getValueAt(i,14).toString()+"','"+
-                                        tabMode3.getValueAt(i,15).toString()+"','','','','','','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,6).toString())).append("\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,8).toString())).append("\",").
+                                        append("\"temp10\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,9).toString())).append("\",").
+                                        append("\"temp11\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,10).toString())).append("\",").
+                                        append("\"temp12\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,11).toString())).append("\",").
+                                        append("\"temp13\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,12).toString())).append("\",").
+                                        append("\"temp14\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,13).toString())).append("\",").
+                                        append("\"temp15\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,14).toString())).append("\",").
+                                        append("\"temp16\":\"").append(Valid.teksJson(tabMode3.getValueAt(i,15).toString())).append("\"").
+                                    append("},");
                                 }
-                                Valid.MyReport("rptLapPermintaanLab3.jasper","report","::[ Data Permintaan Laboratorium ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanLab3.jasper", "report", "::[ Data Permintaan Laboratorium ]::", iyemcetak, param);
                                 break;
                         }
                     }
@@ -3252,7 +3255,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                 Valid.exportXlsxSmc("LapPermintaanLab4.xlsx", tbLabRanap2);
                                 break;
                             case "Laporan 5 (Jasper)":
-                                Sequel.queryu("delete from temporary_permintaan_lab");
+                                StringBuilder iyemcetak = new StringBuilder();
                                 int row=tabMode4.getRowCount();
                                 for(i=0;i<row;i++){
                                     tglsampel="";
@@ -3267,30 +3270,31 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                                     } catch (Exception e) {
                                         tglhasil="";
                                     }
-                                    Sequel.menyimpan("temporary_permintaan_lab","'0','"+
-                                                    tabMode4.getValueAt(i,0).toString()+"','"+
-                                                    tabMode4.getValueAt(i,1).toString()+"','"+
-                                                    tabMode4.getValueAt(i,2).toString()+"','"+
-                                                    tabMode4.getValueAt(i,3).toString()+"','"+
-                                                    tabMode4.getValueAt(i,4).toString()+"','"+
-                                                    tabMode4.getValueAt(i,5).toString()+"','"+
-                                                    tabMode4.getValueAt(i,6).toString()+"','"+
-                                                    tabMode4.getValueAt(i,7).toString()+"','"+
-                                                    tabMode4.getValueAt(i,8).toString()+"','"+
-                                                    tglsampel+"','"+
-                                                    tabMode4.getValueAt(i,10).toString()+"','"+
-                                                    tglhasil+"','"+
-                                                    tabMode4.getValueAt(i,12).toString()+"','"+
-                                                    tabMode4.getValueAt(i,13).toString()+"','"+
-                                                    tabMode4.getValueAt(i,14).toString()+"','"+
-                                                    tabMode4.getValueAt(i,15).toString()+"','"+
-                                                    tabMode4.getValueAt(i,16).toString()+"','"+
-                                                    tabMode4.getValueAt(i,17).toString()+"','"+
-                                                    tabMode4.getValueAt(i,18).toString()+"','"+
-                                                    tabMode4.getValueAt(i,19).toString()+"','"+
-                                                    tabMode4.getValueAt(i,20).toString()+"','','','','','','','','','','','','','','','',''","Periksa Lab");
+                                    iyemcetak.append("{").
+                                        append("\"temp1\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,0).toString())).append("\",").
+                                        append("\"temp2\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,1).toString())).append("\",").
+                                        append("\"temp3\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,2).toString())).append("\",").
+                                        append("\"temp4\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,3).toString())).append("\",").
+                                        append("\"temp5\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,4).toString())).append("\",").
+                                        append("\"temp6\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,5).toString())).append("\",").
+                                        append("\"temp7\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,6).toString())).append("\",").
+                                        append("\"temp8\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,7).toString())).append("\",").
+                                        append("\"temp9\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,8).toString())).append("\",").
+                                        append("\"temp10\":\"").append(Valid.teksJson(tglsampel)).append("\",").
+                                        append("\"temp11\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,10).toString())).append("\",").
+                                        append("\"temp12\":\"").append(Valid.teksJson(tglhasil)).append("\",").
+                                        append("\"temp13\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,12).toString())).append("\",").
+                                        append("\"temp14\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,13).toString())).append("\",").
+                                        append("\"temp15\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,14).toString())).append("\",").
+                                        append("\"temp16\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,15).toString())).append("\",").
+                                        append("\"temp17\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,16).toString())).append("\",").
+                                        append("\"temp18\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,17).toString())).append("\",").
+                                        append("\"temp19\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,18).toString())).append("\",").
+                                        append("\"temp20\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,19).toString())).append("\",").
+                                        append("\"temp21\":\"").append(Valid.teksJson(tabMode4.getValueAt(i,20).toString())).append("\"").
+                                    append("},");
                                 }
-                                Valid.MyReport("rptLapPermintaanLab4.jasper","report","::[ Data Detail Permintaan Laboratorium ]::",param);
+                                Valid.MyReportjson("rptLapPermintaanLab4.jasper", "report", "::[ Data Detail Permintaan Laboratorium ]::", iyemcetak, param);
                                 break;
                         }
                     }

@@ -3353,7 +3353,11 @@ public final class RMChecklistKriteriaMasukIsolasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_masuk_isolasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",37,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_masuk_isolasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",37,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_masuk_isolasi", "no_rawat, tanggal, airborne_tb, airborne_campak, airborne_varisela, airborne_zoster_diseminata, airborne_lainnya, droplet_covid19, " +
+            "droplet_influenza, droplet_difteri, droplet_pertusis, droplet_meningitis, droplet_lainnya, kontak_mdro, kontak_clostridium, kontak_scabies, kontak_luka_drainase, kontak_diare_infeksi, kontak_lainnya, kontak_erat, " +
+            "riwayat_perjalanan_wabah, riwayat_mdro, hasil_lab_radiologi_positif, gejala_klinis_menular, pasien_imunokompromis, instruksi_dpjp, persetujuan_isolasi, kelengkapan_jaminan, ketersediaan_apd, fasilitas_cuci_tangan, " +
+            "tekanan_negatif_berfungsi, pintu_otomatis_berfungsi, indikasi_isolasi, jenis_isolasi, diagnosa_isolasi, keterangan, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),AirboneTBParu.getSelectedItem().toString(),
             AirboneCampak.getSelectedItem().toString(),AirboneVarisela.getSelectedItem().toString(), AirboneHerpes.getSelectedItem().toString(),AirboneLainnya.getSelectedItem().toString(),
             DropletCovid.getSelectedItem().toString(),DropletInfluenza.getSelectedItem().toString(),DropletDifteri.getSelectedItem().toString(),DropletPertusis.getSelectedItem().toString(),

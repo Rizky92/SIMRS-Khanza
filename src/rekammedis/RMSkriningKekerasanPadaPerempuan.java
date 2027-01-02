@@ -2763,7 +2763,11 @@ public final class RMSkriningKekerasanPadaPerempuan extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kekerasan_pada_perempuan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",21,new String[]{
+        // if(Sequel.menyimpantf("skrining_kekerasan_pada_perempuan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",21,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_kekerasan_pada_perempuan", "no_rawat, tanggal, menggambarkan_hubungan, skor_menggambarkan_hubungan, berdebat_dengan_pasangan, skor_berdebat_dengan_pasangan, " +
+            "pertengkaran_membuat_sedih, skor_pertengkaran_membuat_sedih, pertengkaran_menghasilkan_pukulan, skor_pertengkaran_menghasilkan_pukulan, pernah_merasa_takut_dengan_pasangan, skor_pernah_merasa_takut_dengan_pasangan, " +
+            "pasangan_melecehkan_secara_fisik, skor_pasangan_melecehkan_secara_fisik, pasangan_melecehkan_secara_imosional, skor_pasangan_melecehkan_secara_imosional, pasangan_melecehkan_secara_seksual, " +
+            "skor_pasangan_melecehkan_secara_seksual, totalskor, hasil_skrining, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             PertanyaanAwal1.getSelectedItem().toString(),NilaiPertanyaanAwal1.getText(),PertanyaanAwal2.getSelectedItem().toString(),NilaiPertanyaanAwal2.getText(),
             PertanyaanLanjutan1.getSelectedItem().toString(),NilaiPertanyaanLanjutan1.getText(),PertanyaanLanjutan2.getSelectedItem().toString(),NilaiPertanyaanLanjutan2.getText(),

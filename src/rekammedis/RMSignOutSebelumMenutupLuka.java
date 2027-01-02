@@ -1220,7 +1220,10 @@ public final class RMSignOutSebelumMenutupLuka extends javax.swing.JDialog {
         }else if(SNCN.getText().trim().equals("")){
             Valid.textKosong(SNCN,"SN/CN");
         }else{
-            if(Sequel.menyimpantf("signout_sebelum_menutup_luka","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','',''","Data",17,new String[]{
+            // if(Sequel.menyimpantf("signout_sebelum_menutup_luka","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','',''","Data",17,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "signout_sebelum_menutup_luka", "no_rawat, tanggal, sncn, tindakan, kd_dokter_bedah, kd_dokter_anestesi, verbal_tindakan, verbal_kelengkapan_kasa, verbal_instrumen, " +
+                "verbal_alat_tajam, kelengkapan_specimen_label, kelengkapan_specimen_formulir, peninjauan_kegiatan_dokter_bedah, peninjauan_kegiatan_dokter_anestesi, peninjauan_kegiatan_perawat_kamar_ok, " +
+                "perhatian_utama_fase_pemulihan, nip_perawat_ok", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
                 KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),VerbalTindakan.getSelectedItem().toString(),VerbalKasa.getSelectedItem().toString(),
                 VerbalInstrumen.getSelectedItem().toString(),VerbalAlatTajam.getSelectedItem().toString(),KelengkapanSpesimenLabel.getSelectedItem().toString(),

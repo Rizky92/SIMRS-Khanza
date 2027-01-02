@@ -2430,7 +2430,9 @@ public final class RMHasilTindakanESWL extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_tindakan_eswl","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","No.Rawat & Waktu Mulai",17,new String[]{
+        // if(Sequel.menyimpantf("hasil_tindakan_eswl","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","No.Rawat & Waktu Mulai",17,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat & Waktu Mulai", "hasil_tindakan_eswl", "no_rawat, mulai, selesai, kd_dokter, nip, diagnosa, tindakan, obat_analgesik, obat_lain, uraian_tindakan, uraian_tindakan_focus, " +
+            "uraian_tindakan_rate, uraian_tindakan_power, uraian_tindakan_shock, diintegrasi, kekurangan, anjungan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(WaktuMulai.getSelectedItem()+"")+" "+WaktuMulai.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(WaktuSelesai.getSelectedItem()+"")+" "+WaktuSelesai.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 KdPetugas.getText(),Diagnosa.getText(),Tindakan.getText(),ObatAnastesi.getText(),ObatLainLain.getText(),UraianTindakan.getText(),

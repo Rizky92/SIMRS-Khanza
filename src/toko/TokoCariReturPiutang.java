@@ -976,20 +976,37 @@ public class TokoCariReturPiutang extends javax.swing.JDialog {
                         Valid.exportXlsxSmc("ReturPiutangToko.xlsx", tbDokter);
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary_toko");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int i=0;i<row;i++){
-                            Sequel.menyimpan("temporary_toko","'0','"+
-                                tabMode.getValueAt(i,0).toString()+"','"+
-                                tabMode.getValueAt(i,1).toString()+"','"+
-                                tabMode.getValueAt(i,2).toString()+"','"+
-                                tabMode.getValueAt(i,3).toString()+"','"+
-                                tabMode.getValueAt(i,4).toString()+"','"+
-                                tabMode.getValueAt(i,5).toString()+"','"+
-                                tabMode.getValueAt(i,6).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Penerimaan");
+                            iyemcetak.append("{").
+                                append("\"temp1\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                append("\"temp2\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                append("\"temp3\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                append("\"temp4\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                append("\"temp5\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                append("\"temp6\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\",").
+                                append("\"temp7\":\"").append(Valid.teksJson(tabMode.getValueAt(i,6).toString())).append("\"").
+                            append("},");
                         }
-                        Sequel.menyimpan("temporary_toko","'0','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Penerimaan");
-                        Sequel.menyimpan("temporary_toko","'0','Jml.Total :','','','','','','"+LTotal.getText()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Transaksi Penerimaan");
+                        iyemcetak.append("{").
+                            append("\"temp1\":\"\",").
+                            append("\"temp2\":\"\",").
+                            append("\"temp3\":\"\",").
+                            append("\"temp4\":\"\",").
+                            append("\"temp5\":\"\",").
+                            append("\"temp6\":\"\",").
+                            append("\"temp7\":\"\"").
+                        append("},");
+                        iyemcetak.append("{").
+                            append("\"temp1\":\"Jml.Total :\",").
+                            append("\"temp2\":\"\",").
+                            append("\"temp3\":\"\",").
+                            append("\"temp4\":\"\",").
+                            append("\"temp5\":\"\",").
+                            append("\"temp6\":\"\",").
+                            append("\"temp7\":\"").append(Valid.teksJson(LTotal.getText())).append("\"").
+                        append("},");
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
                         param.put("alamatrs",akses.getalamatrs());
@@ -998,7 +1015,7 @@ public class TokoCariReturPiutang extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
-                        Valid.MyReport("rptReturPiutangToko.jasper","report","::[ Transaksi Retur Barang Toko / Minimarket / Koperasi Dari Pembeli ]::",param);
+                        Valid.MyReportjson("rptReturPiutangToko.jasper", "report", "::[ Transaksi Retur Barang Toko / Minimarket / Koperasi Dari Pembeli ]::", iyemcetak, param);
                         break;
                 }
             } catch (Exception e) {

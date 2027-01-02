@@ -1675,7 +1675,9 @@ public final class RMPenilaianAwalMedisRalanTHT extends javax.swing.JDialog {
         }else if(RPO.getText().trim().equals("")){
             Valid.textKosong(RPO,"Riwayat Pengunaan obat");
         }else{
-            if(Sequel.menyimpantf("penilaian_medis_ralan_tht","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",31,new String[]{
+            // if(Sequel.menyimpantf("penilaian_medis_ralan_tht","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",31,new String[]{
+            if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_medis_ralan_tht", "no_rawat, tanggal, kd_dokter, anamnesis, hubungan, keluhan_utama, rps, rpd, rpo, alergi, td, nadi, rr, suhu, bb, tb, nyeri, status_nutrisi, " +
+                "kondisi, ket_lokalis, lab, rad, tes_pendengaran, penunjang, diagnosis, diagnosisbanding, permasalahan, terapi, tindakan, tatalaksana, edukasi", new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                     KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPO.getText(),Alergi.getText(),TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),BB.getText(),TB.getText(),Nyeri.getText(),StatusNutrisi.getText(),
                     Kondisi.getText(),KetLokalis.getText(),Laborat.getText(),Radiologi.getText(),Tes.getText(),Penunjang.getText(),Diagnosis.getText(),DiagnosisBdg.getText(),Permasalahan.getText(),Terapi.getText(),

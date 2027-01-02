@@ -100,7 +100,7 @@
                 $tgl            = date("Y-m-d H:i:s");
                 if ((!empty($nopermintaan))&&(!empty($diagnosa_kerja))&&(!empty($uraian_jawaban))) {
                     try {
-                        Tambah3("jawaban_konsultasi_medik","'$nopermintaan','$tgl','$diagnosa_kerja','$uraian_jawaban',''");
+                        Tambah3("jawaban_konsultasi_medik (no_permintaan, tanggal, diagnosa_kerja, uraian_jawaban)","'$nopermintaan','$tgl','$diagnosa_kerja','$uraian_jawaban'");
                         JSRedirect("index.php?act=KonsultasiDokter");
                     } catch(mysqli_sql_exception $e){
                         if($e->getCode()==1062){

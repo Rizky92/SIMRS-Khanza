@@ -1562,7 +1562,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
                                 break;
                             case "Laporan 5 (Jasper)":
                                 Valid.reportSmc("rptPengajuanCutiPegawai2.jasper", "report", "::[ Data Pengajuan Cuti ]::", param, "select pengajuan_cuti.no_pengajuan, pengajuan_cuti.tanggal, pengajuan_cuti.tanggal_awal, " +
-                                    "pengajuan_cuti.tanggal_akhir, pengajuan_cuti.tmt_kerja, pengajuan_cuti.tat_kerja, pengajuan_cuti.urgensi, pengajuan_cuti.alamat, pengajuan_cuti.jumlah, pengajuan_cuti.sisa, " +
+                                    "pengajuan_cuti.tanggal_akhir, pengajuan_cuti.tmt_kerja, pengajuan_cuti.tat_kerja, pengajuan_cuti.urgensi, pengajuan_cuti.alamat, pengajuan_cuti.jumlah, null as sisa, " +
                                     "pengajuan_cuti.kepentingan, pengajuan_cuti.nik, pegawai.nama, pengajuan_cuti.status from pengajuan_cuti inner join pegawai on pengajuan_cuti.nik = pegawai.nik where " +
                                     "pengajuan_cuti.nik = ? and pengajuan_cuti.tanggal between ? and ? and (if(? is null or trim(?) = '', 1 = 1, (pengajuan_cuti.no_pengajuan like ? or pengajuan_cuti.nik like ? " +
                                     "or pegawai.nama like ? or pengajuan_cuti.urgensi like ? or pengajuan_cuti.alamat like ? or pengajuan_cuti.kepentingan like ? or pengajuan_cuti.status like ?))) order by " +

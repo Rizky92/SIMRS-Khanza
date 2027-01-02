@@ -2295,7 +2295,8 @@ public final class RMHasilPemeriksaanOCT extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_oct","?,?,?,?,?,?,'','','','',''","No.Rawat",6,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_oct","?,?,?,?,?,?,'','','','',''","No.Rawat",6,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_oct", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, hasil_pemeriksaan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),HasilPemeriksaan.getText()
             })==true){

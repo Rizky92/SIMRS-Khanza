@@ -2837,7 +2837,9 @@ public final class RMSkriningObesitas extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_obesitas","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",17,new String[]{
+        // if(Sequel.menyimpantf("skrining_obesitas","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','',''","Data",17,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_obesitas", "no_rawat, tanggal, kebiasaan_makan_manis, aktifitas_fisik_setiap_hari, istirahat_cukup, risiko_merokok, riwayat_minum_alkohol_merokok_keluarga, " +
+            "riwayat_penggunaan_obat_steroid, berat_badan, tinggi_badan, imt, kasifikasi_imt, lingkar_pinggang, risiko_lingkar_pinggang, status_obesitas, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             KebiasaanMakanManis.getSelectedItem().toString(),AktifitasFisik.getSelectedItem().toString(),IstirahatCukup.getSelectedItem().toString(),
             RisikoMerokok.getSelectedItem().toString(),RiwayatKeluarga.getSelectedItem().toString(),RiwayatSteroid.getSelectedItem().toString(),BB.getText(),

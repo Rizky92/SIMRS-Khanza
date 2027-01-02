@@ -3127,7 +3127,11 @@ public final class RMChecklistPreOperasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_pre_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","Data",27,new String[]{
+        // if(Sequel.menyimpantf("checklist_pre_operasi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","Data",27,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_pre_operasi", "no_rawat, tanggal, sncn, tindakan, kd_dokter_bedah, kd_dokter_anestesi, identitas, surat_ijin_bedah, surat_ijin_anestesi, surat_ijin_transfusi, " +
+            "penandaan_area_operasi, keadaan_umum, pemeriksaan_penunjang_rontgen, keterangan_pemeriksaan_penunjang_rontgen, pemeriksaan_penunjang_ekg, keterangan_pemeriksaan_penunjang_ekg, pemeriksaan_penunjang_usg, " +
+            "keterangan_pemeriksaan_penunjang_usg, pemeriksaan_penunjang_ctscan, keterangan_pemeriksaan_penunjang_ctscan, pemeriksaan_penunjang_mri, keterangan_pemeriksaan_penunjang_mri, persiapan_darah, " +
+            "keterangan_persiapan_darah, perlengkapan_khusus, nip_petugas_ruangan, nip_perawat_ok", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),SNCN.getText(),Tindakan.getText(),
             KodeDokterBedah.getText(),KodeDokterAnestesi.getText(),Identitas.getSelectedItem().toString(),IjinBedah.getSelectedItem().toString(),
             IjinAnestesi.getSelectedItem().toString(),IjinTransfusi.getSelectedItem().toString(),AreaOperasi.getSelectedItem().toString(),

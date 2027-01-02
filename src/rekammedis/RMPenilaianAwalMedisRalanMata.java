@@ -4150,7 +4150,10 @@ public final class RMPenilaianAwalMedisRalanMata extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_medis_ralan_mata","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",56,new String[]{
+        // if(Sequel.menyimpantf("penilaian_medis_ralan_mata","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",56,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_medis_ralan_mata", "no_rawat, tanggal, kd_dokter, anamnesis, hubungan, keluhan_utama, rps, rpd, rpo, alergi, status, td, nadi, rr, suhu, nyeri, bb, visuskanan, " +
+            "visuskiri, cckanan, cckiri, palkanan, palkiri, conkanan, conkiri, corneakanan, corneakiri, coakanan, coakiri, pupilkanan, pupilkiri, lensakanan, lensakiri, funduskanan, funduskiri, papilkanan, papilkiri, retinakanan, " +
+            "retinakiri, makulakanan, makulakiri, tiokanan, tiokiri, mbokanan, mbokiri, lab, rad, penunjang, tes, pemeriksaan, diagnosis, diagnosisbdg, permasalahan, terapi, tindakan, edukasi", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                 KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPO.getText(),Alergi.getText(),StatusNutrisi.getText(),TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),Nyeri.getText(),BB.getText(),
                 Visuskanan.getText(),Visuskiri.getText(),CCkanan.getText(),CCkiri.getText(),Palkanan.getText(),Palkiri.getText(),Conkanan.getText(),Conkiri.getText(),Corneakanan.getText(),Corneakiri.getText(),COAkanan.getText(),COAkiri.getText(),Pupilkanan.getText(),Pupilkiri.getText(),

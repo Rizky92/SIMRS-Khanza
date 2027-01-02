@@ -788,16 +788,17 @@ public class DlgDaruratStok extends javax.swing.JDialog {
                         Valid.exportXlsxSmc("DaruratStok.xlsx", tbDokter);
                         break;
                     case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+                        StringBuilder iyemcetak = new StringBuilder();
                         int row=tabMode.getRowCount();
                         for(int i=0;i<row;i++){
-                            Sequel.menyimpan("temporary","'"+i+"','"+
-                                            tabMode.getValueAt(i,0).toString()+"','"+
-                                            tabMode.getValueAt(i,1).toString()+"','"+
-                                            tabMode.getValueAt(i,2).toString()+"','"+
-                                            tabMode.getValueAt(i,3).toString()+"','"+
-                                            tabMode.getValueAt(i,4).toString()+"','"+
-                                            tabMode.getValueAt(i,5).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Sirkulasi Barang Keluar Masuk");
+                            iyemcetak.append("{").
+                                append("\"KodeBarang\":\"").append(Valid.teksJson(tabMode.getValueAt(i,0).toString())).append("\",").
+                                append("\"NamaBarang\":\"").append(Valid.teksJson(tabMode.getValueAt(i,1).toString())).append("\",").
+                                append("\"Satuan\":\"").append(Valid.teksJson(tabMode.getValueAt(i,2).toString())).append("\",").
+                                append("\"Jenis\":\"").append(Valid.teksJson(tabMode.getValueAt(i,3).toString())).append("\",").
+                                append("\"Minimal\":\"").append(Valid.teksJson(tabMode.getValueAt(i,4).toString())).append("\",").
+                                append("\"SaatIni\":\"").append(Valid.teksJson(tabMode.getValueAt(i,5).toString())).append("\"").
+                            append("},");
                         }
                         Map<String, Object> param = new HashMap<>();
                         param.put("namars",akses.getnamars());
@@ -807,7 +808,7 @@ public class DlgDaruratStok extends javax.swing.JDialog {
                         param.put("kontakrs",akses.getkontakrs());
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
-                        Valid.MyReportqry("rptDaruratStok.jasper","report","::[ Darurat Stok Obat/BHP/Alkes ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+                        Valid.MyReportjson("rptDaruratStok.jasper", "report", "::[ Darurat Stok Obat/BHP/Alkes ]::", iyemcetak, param);
                         break;
                 }
             } catch (Exception e) {

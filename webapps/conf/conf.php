@@ -4,8 +4,8 @@
     }
 
     $db_hostname    = "localhost";
-    $db_username    = "root";
-    $db_password    = "";
+    $db_username    = "sik";
+    $db_password    = "sik";
     $db_name        = "sik";
     $db_port        = 3307;
     define('USERHYBRIDWEB', 'yanghack');

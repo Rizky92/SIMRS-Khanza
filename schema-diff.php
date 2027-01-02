@@ -16,7 +16,8 @@
  *   --output=<file>     Write output to file instead of stdout
  *   --tables=<list>     Compare only these tables (comma-separated)
  *   --exclude=<list>    Exclude these tables (comma-separated)
- *   --migrate           Execute DDL directly against the current database
+ *   --migrate           Execute DDL directly against the current database. Stops at the first failure
+ *                       and keeps what was already applied, run it again to continue from there.
  *   --with-drop         Allow all DROP statements
  *   --with-drop-table   Allow DROP TABLE statements
  *   --with-drop-column  Allow DROP COLUMN/INDEX/FK statements
@@ -40,18 +41,18 @@
  *   --default-migrate-yes   Full rebuild-and-migrate run, drops included:
  *                           --rebuild --with-drop --migrate --yes
  *                           --post=sik_bersih.sql,sik_local_update.sql
- *                           --output=migrate-<yyyy-mm-dd>.sql
+ *                           --output=migrate-<yyyyMMdd>_<hhmmss>.sql
  *   --safe-migrate-yes      Same run without any drops, so nothing existing in the current
  *                           database is removed — only additive DDL is applied:
  *                           --rebuild --migrate --yes --post=sik_local_update.sql
- *                           --output=migrate-<yyyy-mm-dd>-safe.sql
+ *                           --output=migrate-<yyyyMMdd>_<hhmmss>-safe.sql
  *                           Passing --with-drop/--with-drop-table/--with-drop-column alongside
  *                           a safe preset is rejected rather than silently honoured.
  *   --default-migrate-dry   Dry run of --default-migrate-yes: rebuild and generate the DDL,
  *                           but apply nothing and import nothing.
- *                           --rebuild --with-drop --output=migrate-<yyyy-mm-dd>-dry.sql
+ *                           --rebuild --with-drop --output=migrate-<yyyyMMdd>_<hhmmss>-dry.sql
  *   --safe-migrate-dry      Dry run of --safe-migrate-yes:
- *                           --rebuild --output=migrate-<yyyy-mm-dd>-safe-dry.sql
+ *                           --rebuild --output=migrate-<yyyyMMdd>_<hhmmss>-safe-dry.sql
  *
  *   Options given explicitly still win, so a preset can be narrowed (e.g.
  *   --default-migrate-yes --post=other.sql), but not switched off. The dry presets leave
@@ -75,7 +76,7 @@
  * which is equivalent to:
  *   php schema-diff.php khanza sik --port=3307 --rebuild \
  *       --post=sik_bersih.sql,sik_local_update.sql \
- *       --with-drop --migrate --yes --output=migrate-<yyyy-mm-dd>.sql
+ *       --with-drop --migrate --yes --output=migrate-<yyyyMMdd>_<hhmmss>.sql
  *
  * Example — back-sync new tables added to the target into the source without removing
  * anything, previewing the DDL first:
@@ -87,13 +88,16 @@ if (php_sapi_name() !== 'cli') {
     die('CLI only.');
 }
 
+date_default_timezone_set('Asia/Makassar');
+$timestamp = date('Ymd_His');
+
 $presets = migratePresets();
 
 $opts = parseArgs($argv);
 $presetName = selectPreset($opts, $presets);
 
 if (null !== $presetName) {
-    $opts = applyMigratePreset($opts, $presets[$presetName]);
+    $opts = applyMigratePreset($opts, $presets[$presetName], $timestamp);
 }
 
 if (empty($opts['latest']) || empty($opts['current'])) {
@@ -274,7 +278,7 @@ $output = implode("\n", $ddl);
 if (count($statements) <= 2) {
     // Only FK_CHECKS toggle, no actual changes
     fwrite(STDERR, "No differences found.\n");
-    if (!empty($opts['output'])) {
+    if (!empty($opts['output']) && is_file($opts['output'])) {
         file_put_contents($opts['output'], '');
         fwrite(STDERR, "Cleared {$opts['output']}\n");
     }
@@ -303,18 +307,9 @@ if (!$doMigrate) {
 // Generate full rollback script (reverse direction: latest → current) and save for reference
 fwrite(STDERR, "Generating rollback script...\n");
 $rollbackDdl = buildDdl($pdo, $latest, $current, $tgtTables, $srcTables, $tgtAllCols, $srcAllCols, $tgtAllIdx, $srcAllIdx, $tgtAllFks, $srcAllFks, $noDropTable, $noDropColumn);
-$rollbackFile = 'rollback_' . date('Ymd_His') . '.sql';
+$rollbackFile = 'rollback_' . $timestamp . '.sql';
 file_put_contents($rollbackFile, implode("\n", $rollbackDdl));
 fwrite(STDERR, "Rollback script saved to: {$rollbackFile}\n");
-
-// Build a forward→reverse mapping so we can revert only what was applied
-$rollbackStatements = [];
-foreach ($rollbackDdl as $line) {
-    if ($line !== '' && !str_starts_with($line, '--')) {
-        $rollbackStatements[] = $line;
-    }
-}
-$reverseMap = buildReverseMap($statements, $rollbackStatements, $srcAllFks);
 
 // Warning
 fwrite(STDERR, "\n");
@@ -325,7 +320,7 @@ fwrite(STDERR, "║  " . (count($statements) - 2) . " DDL statement(s) will be e
 fwrite(STDERR, "║  This action is DESTRUCTIVE and may cause DATA LOSS.\n");
 fwrite(STDERR, "║\n");
 fwrite(STDERR, "║  A rollback script has been saved to: {$rollbackFile}\n");
-fwrite(STDERR, "║  On failure, applied changes will be automatically reverted.\n");
+fwrite(STDERR, "║  Stops at the first failure, applied changes are kept.\n");
 fwrite(STDERR, "╚══════════════════════════════════════════════════════════════╝\n");
 fwrite(STDERR, "\n");
 
@@ -338,69 +333,27 @@ if (!$skipConfirm) {
     }
 }
 
-// Execute statements one by one, tracking reverse for each applied
+// Execute statements one by one, stopping at the first failure
 $pdo->exec("USE `{$current}`");
 $pdo->exec("SET FOREIGN_KEY_CHECKS = 0");
-$appliedReverse = [];
-$foreignKeyReverse = [];
-$failed = false;
 $appliedCount = 0;
 
-foreach ($statements as $i => $stmt) {
+foreach ($statements as $stmt) {
     try {
         execDdl($pdo, $stmt);
         $appliedCount++;
-        // Track the reverse statement(s) for this forward statement.
-        // ADD COLUMN reverses are appended (preserving ordinal order) because their
-        // AFTER clauses create dependencies: a column referenced in AFTER must be
-        // restored before the column that depends on it. array_unshift would invert
-        // the drop order and break those references. All other reverses are prepended
-        // for standard last-in-first-out rollback ordering, except restored foreign keys, which
-        // run last because the server rejects changes to a column while a key still uses it.
-        if (isset($reverseMap[$i])) {
-            foreach ($reverseMap[$i] as $rev) {
-                if (preg_match('/^ALTER TABLE `[^`]+` ADD CONSTRAINT /i', $rev)) {
-                    $foreignKeyReverse[] = $rev;
-                } elseif (preg_match('/ALTER TABLE .* ADD COLUMN /i', $rev)) {
-                    $appliedReverse[] = $rev;
-                } else {
-                    array_unshift($appliedReverse, $rev);
-                }
-            }
-        }
         fwrite(STDERR, "  [OK] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
     } catch (PDOException $e) {
-        $failed = true;
-        fwrite(STDERR, "  [FAIL] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
+        fwrite(STDERR, "  [FAIL] {$stmt}\n");
         fwrite(STDERR, "  Error: " . $e->getMessage() . "\n");
-        break;
+        fwrite(STDERR, "\nMigration stopped. " . max(0, $appliedCount - 1) . " of " . (count($statements) - 2) . " DDL statement(s) applied and kept, post-migration files not imported.\n");
+        fwrite(STDERR, "Fix the cause, then run it again to apply what is left.\n");
+        exit(1);
     }
 }
 
-if ($failed) {
-    fwrite(STDERR, "\nMigration failed after {$appliedCount} statement(s). Reverting applied changes...\n");
-
-    // Always ensure FK checks are off during revert
-    try { $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;"); } catch (PDOException $e) {}
-
-    foreach (array_merge($appliedReverse, $foreignKeyReverse) as $stmt) {
-        try {
-            execDdl($pdo, $stmt);
-            fwrite(STDERR, "  [REVERTED] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
-        } catch (PDOException $e) {
-            fwrite(STDERR, "  [REVERT FAIL] " . mb_strimwidth($stmt, 0, 100, '...') . "\n");
-            fwrite(STDERR, "  Error: " . $e->getMessage() . "\n");
-        }
-    }
-
-    try { $pdo->exec("SET FOREIGN_KEY_CHECKS = 1;"); } catch (PDOException $e) {}
-
-    fwrite(STDERR, "Revert completed. Full rollback script at: {$rollbackFile}\n");
-    exit(1);
-} else {
-    fwrite(STDERR, "\nMigration completed. " . ($appliedCount - 2) . " DDL statement(s) applied.\n");
-    fwrite(STDERR, "Rollback script kept at: {$rollbackFile}\n");
-}
+fwrite(STDERR, "\nMigration completed. " . ($appliedCount - 2) . " DDL statement(s) applied.\n");
+fwrite(STDERR, "Rollback script kept at: {$rollbackFile}\n");
 
 foreach ($postFiles as $file) {
     importSqlFile($mysqlBin, $host, $port, $user, $pass, $current, $file);
@@ -493,7 +446,7 @@ function selectPreset(array $opts, array $presets): ?string
  * Fills in the flags for the chosen preset. Options passed explicitly are left
  * untouched, so the preset only ever supplies what is missing.
  */
-function applyMigratePreset(array $opts, array $preset): array
+function applyMigratePreset(array $opts, array $preset, string $timestamp): array
 {
     $flags = ['rebuild'];
     if ($preset['drops']) {
@@ -513,7 +466,7 @@ function applyMigratePreset(array $opts, array $preset): array
         $opts['post'] = $preset['post'];
     }
     if (empty($opts['output'])) {
-        $opts['output'] = 'migrate-' . date('Y-m-d') . $preset['suffix'] . '.sql';
+        $opts['output'] = 'migrate-' . $timestamp . $preset['suffix'] . '.sql';
     }
     return $opts;
 }
@@ -834,6 +787,13 @@ function indexDef(string $name, array $idx): string
     return "{$type} `{$name}` (`{$cols}`)";
 }
 
+function dropIndexDdl(string $table, string $name): string
+{
+    return $name === 'PRIMARY'
+        ? "ALTER TABLE `{$table}` DROP PRIMARY KEY;"
+        : "ALTER TABLE `{$table}` DROP INDEX `{$name}`;";
+}
+
 function normalizeFkRule(string $rule): string
 {
     // In MariaDB, RESTRICT and NO ACTION are functionally identical
@@ -847,181 +807,12 @@ function normalizeFk(array $fk): array
     return $fk;
 }
 
-/**
- * Maps each forward statement index to its corresponding reverse statement(s).
- *
- * Matching logic:
- * - SET FOREIGN_KEY_CHECKS: maps to opposite toggle
- * - CREATE TABLE `x`: reverse is DROP TABLE IF EXISTS `x`
- * - DROP TABLE IF EXISTS `x`: reverse is CREATE TABLE from rollback
- * - DROP FOREIGN KEY `x`: reverse re-adds the definition from the current database
- * - ADD CONSTRAINT `x` FOREIGN KEY: reverse is DROP FOREIGN KEY `x`
- * - ALTER TABLE `x` ...: matched to ALTER TABLE `x` ... in rollback
- */
-function buildReverseMap(array $forward, array $reverse, array $currentFks): array
-{
-    $map = [];
-
-    // Group reverse statements by table name for lookup
-    $reverseByTable = [];
-    foreach ($reverse as $ri => $rstmt) {
-        $table = extractTableName($rstmt);
-        if ($table !== null) {
-            $reverseByTable[$table][] = $rstmt;
-        }
-    }
-
-    foreach ($forward as $fi => $fstmt) {
-        $upper = strtoupper(trim($fstmt));
-
-        // FK check toggles: reverse is the opposite
-        if (str_starts_with($upper, 'SET FOREIGN_KEY_CHECKS')) {
-            // Don't map these — handled explicitly during revert
-            continue;
-        }
-
-        $table = extractTableName($fstmt);
-        if ($table === null) {
-            continue;
-        }
-
-        // CREATE TABLE → DROP TABLE
-        if (preg_match('/^CREATE\s+TABLE/i', $fstmt)) {
-            $map[$fi] = ["DROP TABLE IF EXISTS `{$table}`;"];
-            continue;
-        }
-
-        // DROP TABLE → find CREATE TABLE in reverse
-        if (preg_match('/^DROP\s+TABLE/i', $fstmt)) {
-            foreach ($reverse as $rstmt) {
-                if (preg_match('/^CREATE\s+TABLE/i', $rstmt) && extractTableName($rstmt) === $table) {
-                    $map[$fi] = [$rstmt];
-                    break;
-                }
-            }
-            continue;
-        }
-
-        if (preg_match('/^ALTER\s+TABLE\s+`[^`]+`\s+DROP\s+FOREIGN\s+KEY\s+`([^`]+)`/i', $fstmt, $m)) {
-            if (isset($currentFks[$table][$m[1]])) {
-                $map[$fi] = ["ALTER TABLE `{$table}` ADD " . foreignKeyDef($m[1], $currentFks[$table][$m[1]]) . ";"];
-            }
-            continue;
-        }
-
-        if (preg_match('/^ALTER\s+TABLE\s+`[^`]+`\s+ADD\s+CONSTRAINT\s+`([^`]+)`\s+FOREIGN\s+KEY/i', $fstmt, $m)) {
-            $map[$fi] = ["ALTER TABLE `{$table}` DROP FOREIGN KEY `{$m[1]}`;"];
-            continue;
-        }
-
-        // ALTER TABLE: find matching reverse ALTER for same table
-        if (preg_match('/^ALTER\s+TABLE/i', $fstmt) && isset($reverseByTable[$table])) {
-            $matched = matchAlterReverse($fstmt, $reverseByTable[$table]);
-            if ($matched) {
-                $map[$fi] = $matched;
-            }
-        }
-    }
-
-    return $map;
-}
-
 function extractTableName(string $stmt): ?string
 {
     // Match CREATE TABLE `name`, DROP TABLE ... `name`, ALTER TABLE `name`
     if (preg_match('/(?:CREATE|DROP|ALTER)\s+TABLE\s+(?:IF\s+(?:NOT\s+)?EXISTS\s+)?`([^`]+)`/i', $stmt, $m)) {
         return $m[1];
     }
-    return null;
-}
-
-function matchAlterReverse(string $forward, array $reverseStmts): ?array
-{
-    // ADD COLUMN `x` → DROP COLUMN `x`
-    if (preg_match('/ADD\s+COLUMN\s+`([^`]+)`/i', $forward, $m)) {
-        $col = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/DROP\s+COLUMN\s+`' . preg_quote($col, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // DROP COLUMN `x` → ADD COLUMN `x`
-    if (preg_match('/DROP\s+COLUMN\s+`([^`]+)`/i', $forward, $m)) {
-        $col = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/ADD\s+COLUMN\s+`' . preg_quote($col, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // MODIFY COLUMN `x` → MODIFY COLUMN `x` (reverse has the old definition)
-    if (preg_match('/MODIFY\s+COLUMN\s+`([^`]+)`/i', $forward, $m)) {
-        $col = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/MODIFY\s+COLUMN\s+`' . preg_quote($col, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // ADD PRIMARY KEY → DROP PRIMARY KEY
-    if (preg_match('/ADD\s+PRIMARY\s+KEY/i', $forward)) {
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/DROP\s+PRIMARY\s+KEY/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // DROP PRIMARY KEY → ADD PRIMARY KEY
-    if (preg_match('/DROP\s+PRIMARY\s+KEY/i', $forward)) {
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/ADD\s+PRIMARY\s+KEY/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // ADD [UNIQUE] INDEX `x` → DROP INDEX `x`
-    if (preg_match('/ADD\s+(?:UNIQUE\s+)?INDEX\s+`([^`]+)`/i', $forward, $m)) {
-        $idx = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/DROP\s+INDEX\s+`' . preg_quote($idx, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // DROP INDEX `x` → ADD INDEX `x`
-    if (preg_match('/DROP\s+INDEX\s+`([^`]+)`/i', $forward, $m)) {
-        $idx = $m[1];
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/ADD\s+(?:UNIQUE\s+)?INDEX\s+`' . preg_quote($idx, '/') . '`/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
-    // ENGINE/COLLATE changes → reverse ENGINE/COLLATE
-    if (preg_match('/^\s*ALTER\s+TABLE\s+`[^`]+`\s+(ENGINE|COLLATE)/i', $forward)) {
-        foreach ($reverseStmts as $r) {
-            if (preg_match('/^\s*ALTER\s+TABLE\s+`[^`]+`\s+(ENGINE|COLLATE)/i', $r)) {
-                return [$r];
-            }
-        }
-        return null;
-    }
-
     return null;
 }
 
@@ -1122,6 +913,16 @@ function buildDdl(
         $commonCols = array_intersect(array_keys($srcCols), array_keys($tgtCols));
         $tgtColOrder = array_keys($tgtCols);
 
+        $srcIdx = $srcAllIdx[$table] ?? [];
+        $tgtIdx = $tgtAllIdx[$table] ?? [];
+        $droppedFirstIdx = $noDropColumn ? [] : array_filter(
+            array_keys($srcIdx),
+            fn($idx) => array_intersect($srcIdx[$idx]['columns'], $dropCols) && $srcIdx[$idx] !== ($tgtIdx[$idx] ?? null)
+        );
+        foreach ($droppedFirstIdx as $idx) {
+            $tableDdl[] = dropIndexDdl($table, $idx);
+        }
+
         if (!$noDropColumn) {
             foreach ($dropCols as $col) {
                 $tableDdl[] = "ALTER TABLE `{$table}` DROP COLUMN `{$col}`;";
@@ -1139,28 +940,22 @@ function buildDdl(
             $tableDdl[] = "ALTER TABLE `{$table}` MODIFY COLUMN " . columnDef($tgtCols[$col]) . ";";
         }
 
-        $srcIdx = $srcAllIdx[$table] ?? [];
-        $tgtIdx = $tgtAllIdx[$table] ?? [];
         $newIdx = array_diff(array_keys($tgtIdx), array_keys($srcIdx));
         $dropIdx = array_diff(array_keys($srcIdx), array_keys($tgtIdx));
         $commonIdx = array_intersect(array_keys($srcIdx), array_keys($tgtIdx));
 
         foreach ($commonIdx as $idx) {
             if ($srcIdx[$idx] !== $tgtIdx[$idx]) {
-                if ($idx === 'PRIMARY') {
-                    $tableDdl[] = "ALTER TABLE `{$table}` DROP PRIMARY KEY;";
-                } else {
-                    $tableDdl[] = "ALTER TABLE `{$table}` DROP INDEX `{$idx}`;";
+                if (!in_array($idx, $droppedFirstIdx, true)) {
+                    $tableDdl[] = dropIndexDdl($table, $idx);
                 }
                 $tableDdl[] = "ALTER TABLE `{$table}` ADD " . indexDef($idx, $tgtIdx[$idx]) . ";";
             }
         }
         if (!$noDropColumn) {
             foreach ($dropIdx as $idx) {
-                if ($idx === 'PRIMARY') {
-                    $tableDdl[] = "ALTER TABLE `{$table}` DROP PRIMARY KEY;";
-                } else {
-                    $tableDdl[] = "ALTER TABLE `{$table}` DROP INDEX `{$idx}`;";
+                if (!in_array($idx, $droppedFirstIdx, true)) {
+                    $tableDdl[] = dropIndexDdl($table, $idx);
                 }
             }
         }

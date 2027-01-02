@@ -2410,7 +2410,8 @@ public final class RMHasilPemeriksaanUSGUrologi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_pemeriksaan_usg_urologi","?,?,?,?,?,?,?,?,?,'','','','','','','',''","No.Rawat",9,new String[]{
+        // if(Sequel.menyimpantf("hasil_pemeriksaan_usg_urologi","?,?,?,?,?,?,?,?,?,'','','','','','','',''","No.Rawat",9,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_pemeriksaan_usg_urologi", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, ginjal_kanan, ginjal_kiri, vesica_urinaria, tambahan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),GinjalKanan.getText(),GinjalKiri.getText(),Vesica.getText(),Tambahan.getText()
             })==true){

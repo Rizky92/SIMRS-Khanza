@@ -3732,7 +3732,10 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("catatan_persalinan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",39,new String[]{
+        // if(Sequel.menyimpantf("catatan_persalinan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",39,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "catatan_persalinan", "no_rawat, mulai, selesai, kd_dokter, nip, catatan, waktu_persalinan_kala_1, waktu_persalinan_kala_2, waktu_persalinan_kala_3, waktu_persalinan_jumlah, " +
+            "perineum, jahitan_luar_1, jahitan_luar_2, jahitan_dalam_1, jahitan_dalam_2, anak, status_lahir, apgar_score, bb, pb, kelainan, ketuban, placenta, ukuran, tali_pusat, insertio, darah_keluar_kala_1, darah_keluar_kala_2, " +
+            "darah_keluar_kala_3, darah_keluar_kala_4, darah_keluar_jumlah, kondisi_umum, td, nadi, rr, suhu, kontraksi_uterus, ppv, pengobatan", new String[]{
                 TNoRw.getText(),Valid.SetTgl(WaktuMulai.getSelectedItem()+"")+" "+WaktuMulai.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(WaktuSelesai.getSelectedItem()+"")+" "+WaktuSelesai.getSelectedItem().toString().substring(11,19),
                 KdDokter.getText(),KdPetugas.getText(),Catatan.getText(),WaktuPersalinanKala1.getText(),WaktuPersalinanKala2.getText(),

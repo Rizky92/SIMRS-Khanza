@@ -2998,7 +2998,9 @@ public final class RMSkriningDiabetesMelitus extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_diabetes_melitus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",25,new String[]{
+        // if(Sequel.menyimpantf("skrining_diabetes_melitus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",25,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_diabetes_melitus", "no_rawat, tanggal, nip, anamnesis1, anamnesis2, anamnesis3, anamnesis4, anamnesis5, anamnesis6, anamnesis7, anamnesis8, anamnesis9, anamnesis10, " +
+            "anamnesis11, anamnesis12, berat_badan, tinggi_badan, imt, kasifikasi_imt, hasil_gds, keterangan_gds, hasil_gdp, keterangan_gdp, hasil_skrining, keterangan_skrining", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             KdPetugas.getText(),Anamnesis1.getSelectedItem().toString(),Anamnesis2.getSelectedItem().toString(),Anamnesis3.getSelectedItem().toString(),
             Anamnesis4.getSelectedItem().toString(),Anamnesis5.getSelectedItem().toString(),Anamnesis6.getSelectedItem().toString(),Anamnesis7.getSelectedItem().toString(),

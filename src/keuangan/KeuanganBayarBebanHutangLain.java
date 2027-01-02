@@ -1007,10 +1007,15 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                     Sequel.meghapus("pembayaran_pihak_ke3_bankmandiri","nomor_pembayaran",tbKamar.getValueAt(tbKamar.getSelectedRow(),8).toString());
                 }
                 Sequel.deleteTampJurnal();
+                if(biayatransaksi>0){
+                    if(Sequel.insertTampJurnal(Akun_Biaya_Mandiri, "BIAYA TRANSAKSI", 0, biayatransaksi)==false){
+                        sukses=false;
+                    }
+                }
                 if(Sequel.insertTampJurnal(kontraakun, namakontraakun, "0", tbKamar.getValueAt(tbKamar.getSelectedRow(), 3).toString())==false){
                     sukses=false;
                 }
-                if(Sequel.insertTampJurnal(tbKamar.getValueAt(tbKamar.getSelectedRow(), 6).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 3).toString(), "0")==false){
+                if(Sequel.insertTampJurnal(tbKamar.getValueAt(tbKamar.getSelectedRow(), 6).toString(), tbKamar.getValueAt(tbKamar.getSelectedRow(), 7).toString(), biayatransaksi+Double.parseDouble(tbKamar.getValueAt(tbKamar.getSelectedRow(), 3).toString()), 0)==false){
                     sukses=false;
                 }
                 if(sukses==true){
@@ -1636,16 +1641,14 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                     Sequel.mengedit("beban_hutang_lain","no_hutang='"+NoHutang.getText()+"'","sisahutang=sisahutang-"+Cicilan.getText());
                     Sequel.deleteTampJurnal();
                     if(Valid.SetAngka(BiayaTransaksi.getText())>0){
-                        if(Sequel.menyimpantf2("tampjurnal","?,?,?,?","Rekening",4,new String[]{
-                            Akun_Biaya_Mandiri,"BIAYA TRANSAKSI",BiayaTransaksi.getText(),"0"
-                        })==false){
+                        if(Sequel.insertTampJurnal(Akun_Biaya_Mandiri, "BIAYA TRANSAKSI", BiayaTransaksi.getText(), "0")==false){
                             sukses=false;
                         }
                     }
                     if(Sequel.insertTampJurnal(kontraakun, namakontraakun, Cicilan.getText(), "0")==false){
                         sukses=false;
                     }
-                    if(Sequel.insertTampJurnal(koderekening, AkunBayar.getSelectedItem().toString(), "0", Cicilan.getText())==false){
+                    if(Sequel.insertTampJurnal(koderekening, AkunBayar.getSelectedItem().toString(), 0, (Valid.SetAngka(BiayaTransaksi.getText()) + Valid.SetAngka(Cicilan.getText())))==false){
                         sukses=false;
                     }
                     if(sukses==true){

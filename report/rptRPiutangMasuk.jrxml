@@ -41,6 +41,9 @@
 	<field name="temp9" class="java.lang.String">
 		<fieldDescription><![CDATA[temp9]]></fieldDescription>
 	</field>
+	<field name="temp10" class="java.lang.String">
+		<fieldDescription><![CDATA[temp10]]></fieldDescription>
+	</field>
 	<field name="temp37" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>

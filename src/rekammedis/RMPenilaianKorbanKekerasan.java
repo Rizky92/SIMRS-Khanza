@@ -1379,7 +1379,10 @@ public final class RMPenilaianKorbanKekerasan extends javax.swing.JDialog {
         }else if(TandaYangDidapatkan.getText().trim().equals("")){
             Valid.textKosong(TandaYangDidapatkan,"Tanda-tanda Yang Didapatkan Pada Korban Kekerasan");
         }else{
-            if(Sequel.menyimpantf("penilaian_korban_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",27,new String[]{
+            // if(Sequel.menyimpantf("penilaian_korban_kekerasan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",27,new String[]{
+            if (Sequel.menyimpantfNotifSmc("No.Rawat", "penilaian_korban_kekerasan", "no_rawat, tanggal, informasi, hubungan_dengan_pasien, jumlah_saudara, kondisi_keluaga, hubungan_orang_terdekat, kekerasan_yang_dialami, " +
+                "tempat_kejadian, lama_kekerasan, periode_kekerasan, seberapa_sering_mengalami, pemicu_kekerasan, yang_melakukan_kekerasan, dampak_kekerasan, tanda_tanda_didapatkan, memerlukan_pendampingan, riwayat_kelainan, " +
+                "pemeriksaan_kepala, pemeriksaan_thoraks, pemeriksaan_leher, pemeriksaan_abdomen, pemeriksaan_genitalia, pemeriksaan_ekstrimitas_atas, pemeriksaan_ekstrimitas_bawah, pemeriksaan_anus, nip", new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Anamnesis.getSelectedItem().toString(),
                     Hubungan.getText(),JumlahSaudara.getText(),KondisiKeluargaInti.getSelectedItem().toString(),HubunganOrangTerdekat.getSelectedItem().toString(),KekerasanYangDialami.getText(),
                     TempatKejadian.getText(),LamaKekerasan.getText(),PeriodeKekerasan.getSelectedItem().toString(),SeberapaSeringPenganiayaan.getText(),PemicuKekerasan.getText(),

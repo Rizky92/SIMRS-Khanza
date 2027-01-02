@@ -172,7 +172,7 @@
             $nourut = sprintf("%03s", $max);
 
             try{
-                $insert = Tambah4("booking_registrasi","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
+                $insert = Tambah4("booking_registrasi (tanggal_booking, jam_booking, no_rkm_medis, tanggal_periksa, kd_dokter, kd_poli, no_reg, kd_pj, limit_reg, waktu_kunjungan, status)","CURRENT_DATE(),CURRENT_TIME(),'$normpasien','$tanggal','$kd_dokter','$kd_poli','$nourut','$penjab','1','$tanggal 00:00:00','Belum'");
             }catch(mysqli_sql_exception $e){
                 $insert = false;
             }

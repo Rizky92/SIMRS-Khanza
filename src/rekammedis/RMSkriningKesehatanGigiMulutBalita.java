@@ -2599,7 +2599,9 @@ public final class RMSkriningKesehatanGigiMulutBalita extends javax.swing.JDialo
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_kesehatan_gigi_mulut_balita","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        // if(Sequel.menyimpantf("skrining_kesehatan_gigi_mulut_balita","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",15,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_kesehatan_gigi_mulut_balita", "no_rawat, tanggal, pernah_pemeriksaan_gigimulut, sudah_tumbuh_gigi, jumlah_gigi_tumbuh, kondisi_kebersihan_gigimulut, kebiasaan_susu_botol, " +
+            "mengemil_manis, menyikat_gigi_sebelum_tidur, mengemut_makanan, lidah_kotor, celah_bibir, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             PernahPemeriksaanGigi.getSelectedItem().toString(),SudahAdaGigiTumbuh.getSelectedItem().toString(),JumlahGigiSudahTumbuh.getSelectedItem().toString(),
             KebersihanGigiMulut.getSelectedItem().toString(),KebiasaanSusuBotol.getSelectedItem().toString(),MengemilManis.getSelectedItem().toString(),

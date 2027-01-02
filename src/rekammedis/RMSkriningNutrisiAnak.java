@@ -1388,7 +1388,9 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         }else if(SpO2.getText().trim().equals("")){
             Valid.textKosong(SpO2,"SpO2");
         }else{
-            if(Sequel.menyimpantf("skrining_nutrisi_anak","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",23,new String[]{
+            // if(Sequel.menyimpantf("skrining_nutrisi_anak","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",23,new String[]{
+            if (Sequel.menyimpantfNotifSmc("Data", "skrining_nutrisi_anak", "no_rawat, tanggal, td, hr, rr, suhu, bb, tbpb, spo2, alergi, sg1, nilai1, sg2, nilai2, sg3, nilai3, sg4, nilai4, total_hasil, skor_nutrisi, " +
+                "diketahui_dietisien, keterangan_diketahui_dietisien, nip", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),BB.getText(),TBPB.getText(),SpO2.getText(),Alergi.getText(),SG1.getSelectedItem().toString(),
                 Nilai1.getText(),SG2.getSelectedItem().toString(),Nilai2.getText(),SG3.getSelectedItem().toString(),Nilai3.getText(),SG4.getSelectedItem().toString(),

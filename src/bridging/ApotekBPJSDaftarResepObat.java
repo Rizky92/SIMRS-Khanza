@@ -1590,11 +1590,14 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
                                            }
 
                                            if(sukses==true){
-                                               Sequel.queryu("delete from tampjurnal");
-                                               if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun")+"','PIUTANG PASIEN','0','"+rs.getString("sisapiutang")+"'","Rekening")==false){
+                                               // Sequel.queryu("delete from tampjurnal");
+                                               Sequel.deleteTampJurnal();
+                                               // if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun")+"','PIUTANG PASIEN','0','"+rs.getString("sisapiutang")+"'","Rekening")==false){
+                                               if (!Sequel.insertTampJurnal(Sequel.cariIsi("select set_akun.Piutang_Obat from set_akun"), "PIUTANG PASIEN", 0, rs.getDouble("sisapiutang"))) {
                                                   sukses=false;
                                                }
-                                               if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun")+"','KAS DI TANGAN','"+rs.getString("sisapiutang")+"','0'","Rekening")==false){
+                                               // if(Sequel.menyimpantf2("tampjurnal","'"+Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun")+"','KAS DI TANGAN','"+rs.getString("sisapiutang")+"','0'","Rekening")==false){
+                                               if (!Sequel.insertTampJurnal(Sequel.cariIsi("select set_akun.Kontra_Piutang_Obat from set_akun"), "KAS DI TANGAN", rs.getDouble("sisapiutang"), 0)) {
                                                   sukses=false;
                                                }
                                                if(sukses==true){

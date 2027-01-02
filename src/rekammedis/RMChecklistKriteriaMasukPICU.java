@@ -2872,7 +2872,9 @@ public final class RMChecklistKriteriaMasukPICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_masuk_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",26,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_masuk_picu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",26,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_masuk_picu", "no_rawat, tanggal, kriteriaumum1, kriteriaumum2, kriteriaumum3, respirasi1, respirasi2, respirasi3, respirasi4, kardio1, kardio2, kardio3, kardio4, " +
+            "neuro1, neuro2, neuro3, neuro4, bedah1, bedah2, bedah3, kondisilain1, kondisilain2, kondisilain3, keputusan, keterangan, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KriteriaUmum1.getSelectedItem().toString(),
             KriteriaUmum2.getSelectedItem().toString(),KriteriaUmum3.getSelectedItem().toString(),Respirasi1.getSelectedItem().toString(),Respirasi2.getSelectedItem().toString(),
             Respirasi3.getSelectedItem().toString(),Respirasi4.getSelectedItem().toString(),Kardiovaskuler1.getSelectedItem().toString(),Kardiovaskuler2.getSelectedItem().toString(),

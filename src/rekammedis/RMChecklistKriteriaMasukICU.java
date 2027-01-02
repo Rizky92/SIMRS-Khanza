@@ -3541,7 +3541,12 @@ public final class RMChecklistKriteriaMasukICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_masuk_icu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",42,new String[]{
+        // if(Sequel.menyimpantf("checklist_kriteria_masuk_icu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","Data",42,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_kriteria_masuk_icu", "no_rawat, tanggal, prioritas1_1, prioritas1_2, prioritas1_3, prioritas1_4, prioritas1_5, prioritas1_6, prioritas2_1, prioritas2_2, prioritas2_3, " +
+            "prioritas2_4, prioritas2_5, prioritas2_6, prioritas2_7, prioritas2_8, prioritas3_1, prioritas3_2, prioritas3_3, prioritas3_4, kriteria_fisiologis_tanda_vital_1, kriteria_fisiologis_tanda_vital_2, " +
+            "kriteria_fisiologis_tanda_vital_3, kriteria_fisiologis_tanda_vital_4, kriteria_fisiologis_tanda_vital_5, kriteria_fisiologis_laborat_1, kriteria_fisiologis_laborat_2, kriteria_fisiologis_laborat_3, " +
+            "kriteria_fisiologis_laborat_4, kriteria_fisiologis_laborat_5, kriteria_fisiologis_laborat_6, kriteria_fisiologis_radiologi_1, kriteria_fisiologis_radiologi_2, kriteria_fisiologis_klinis_1, " +
+            "kriteria_fisiologis_klinis_2, kriteria_fisiologis_klinis_3, kriteria_fisiologis_klinis_4, kriteria_fisiologis_klinis_5, kriteria_fisiologis_klinis_6, kriteria_fisiologis_klinis_7, kriteria_fisiologis_klinis_8, nik", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Prioritas1_1.getSelectedItem().toString(),
             Prioritas1_2.getSelectedItem().toString(),Prioritas1_3.getSelectedItem().toString(),Prioritas1_4.getSelectedItem().toString(),Prioritas1_5.getSelectedItem().toString(),
             Prioritas1_6.getSelectedItem().toString(),Prioritas2_1.getSelectedItem().toString(),Prioritas2_2.getSelectedItem().toString(),Prioritas2_3.getSelectedItem().toString(),

@@ -2514,7 +2514,9 @@ public final class RMPenilaianGRACE extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_grace_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",22,new String[]{
+        // if(Sequel.menyimpantf("penilaian_grace_scor","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','',''","Data",22,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "penilaian_grace_scor", "no_rawat, tanggal, usia, skor_usia, denyut_jantung, skor_denyut_jantung, sistolik, skor_sistolik, kreatinin, skor_kreatinin, killip, skor_killip, deviasi_st, " +
+            "skor_deviasi_st, troponin, skor_troponin, henti_jantung, skor_henti_jantung, skor, kategori, keterangan, kd_dokter", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
             Usia.getText(),SkorUsia.getText(),DenyutJantung.getText(),SkorDenyut.getText(),Sistolik.getText(),SkorSistolik.getText(),
             Kreatinin.getText(),SkorKreatinin.getText(),Killip.getSelectedItem().toString(),SkorKillip.getText(),DeviasiST.getSelectedItem().toString(),

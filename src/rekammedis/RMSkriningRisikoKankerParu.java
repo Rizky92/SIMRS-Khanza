@@ -2742,7 +2742,10 @@ public final class RMSkriningRisikoKankerParu extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_risiko_kanker_paru","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",24,new String[]{
+        // if(Sequel.menyimpantf("skrining_risiko_kanker_paru","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",24,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_risiko_kanker_paru", "no_rawat, tanggal, jenis_kelamin, nilai_jenis_kelamin, umur, nilai_umur, pernah_kanker, nilai_pernah_kanker, ada_keluarga_kanker, " +
+            "nilai_ada_keluarga_kanker, riwayat_rokok, nilai_riwayat_rokok, riwayat_bekerja_mengandung_karsinogen, nilai_riwayat_bekerja_mengandung_karsinogen, lingkungan_tinggal_polusi_tinggi, " +
+            "nilai_lingkungan_tinggal_polusi_tinggi, lingkungan_rumah_tidak_sehat, nilai_lingkungan_rumah_tidak_sehat, pernah_paru_kronik, nilai_pernah_paru_kronik, total_skor, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             JenisKelamin.getSelectedItem().toString(),NilaiJenisKelamin.getText(),Usia.getSelectedItem().toString(),NilaiUsia.getText(),
             PernahMenderitaKanker.getSelectedItem().toString(),NilaiPernahMenderitaKanker.getText(),KeluargaKanker.getSelectedItem().toString(),NilaiKeluargaKanker.getText(),

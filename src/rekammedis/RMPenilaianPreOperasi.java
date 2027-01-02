@@ -2077,7 +2077,9 @@ public final class RMPenilaianPreOperasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_pre_operasi","?,?,?,?,?,?,?,?,?,?,'','','','','',''","No.Rawat, Tanggal & Jam",10,new String[]{
+        // if(Sequel.menyimpantf("penilaian_pre_operasi","?,?,?,?,?,?,?,?,?,?,'','','','','',''","No.Rawat, Tanggal & Jam",10,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat, Tanggal & Jam", "penilaian_pre_operasi", "no_rawat, tanggal, kd_dokter, ringkasan_klinik, pemeriksaan_fisik, pemeriksaan_diagnostik, diagnosa_pre_operasi, rencana_tindakan_bedah, " +
+            "hal_hal_yang_perludi_persiapkan, terapi_pre_operasi", new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 RingkasanKlinik.getText(),PemeriksaanFisik.getText(),PemeriksaanDiagnostik.getText(),DiagnosaPreOperasi.getText(),RencanaTindakanBedah.getText(),
                 HalYangDipersiapkan.getText(),TerapiPreOp.getText()

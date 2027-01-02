@@ -2883,7 +2883,9 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_anemia","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",24,new String[]{
+        // if(Sequel.menyimpantf("skrining_anemia","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",24,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_anemia", "no_rawat, tanggal, mudah_lelah, buah_sayur, protein_hewani, masalah_pubertas, risiko_ims, kekerasan_seksual, sudah_menstruasi, gangguan_menstruasi, tambah_darah, " +
+            "kelainan_darah, keluarga_thalasemia, rambut, kulit, bekas_sutikan, kuku, tanda_klinis, pemeriksaan_hb, kadar_hb, jenis_anemia, hasil_skrining, keterangan, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             MudahLelah.getSelectedItem().toString(),KonsumsiBuahSayur.getSelectedItem().toString(),KonsumsiProteinHewani.getSelectedItem().toString(),
             MasalahPubertas.getSelectedItem().toString(),RisikoIMS.getSelectedItem().toString(),KekerasanSeksual.getSelectedItem().toString(),

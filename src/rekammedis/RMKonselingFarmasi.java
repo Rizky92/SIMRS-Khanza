@@ -2276,7 +2276,8 @@ public final class RMKonselingFarmasi extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("konseling_farmasi","?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",9,new String[]{
+        // if(Sequel.menyimpantf("konseling_farmasi","?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",9,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "konseling_farmasi", "no_rawat, tanggal, diagnosa, obat_pemakaian, riwayat_alergi, keluhan, pernah_datang, tindak_lanjut, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             Diagnosa.getText(),ObatPemakaian.getText(),Alergi.getText(),Keluhan.getText(),PernahKonseling.getSelectedItem().toString(),TindakLanjut.getText(),
             KdPetugas.getText()

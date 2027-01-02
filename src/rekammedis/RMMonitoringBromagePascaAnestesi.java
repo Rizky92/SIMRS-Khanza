@@ -2572,7 +2572,8 @@ public final class RMMonitoringBromagePascaAnestesi extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skor_bromage_pasca_anestesi","?,?,?,?,?,?,?,?,'','','',''","Data",8,new String[]{
+        // if(Sequel.menyimpantf("skor_bromage_pasca_anestesi","?,?,?,?,?,?,?,?,'','','',''","Data",8,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skor_bromage_pasca_anestesi", "no_rawat, tanggal, penilaian_skala1, penilaian_nilai1, keluar, instruksi, kd_dokter, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             SkalaKriteria.getSelectedItem().toString(),NilaiKriteria.getText(),Keluar.getText(),Instruksi.getText(),KdDokter.getText(),KdPetugas.getText()
         })==true){

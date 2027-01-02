@@ -3432,7 +3432,12 @@ public final class RMChecklistPemberianFibrinolitik extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_pemberian_fibrinolitik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",37,new String[]{
+        // if(Sequel.menyimpantf("checklist_pemberian_fibrinolitik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","Data",37,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "checklist_pemberian_fibrinolitik", "no_rawat, tanggal, nip, kontra_indikasi1, keterangan_kontra_indikasi1, kontra_indikasi2, keterangan_kontra_indikasi2, kontra_indikasi3, " +
+            "keterangan_kontra_indikasi3, kontra_indikasi4, keterangan_kontra_indikasi4, kontra_indikasi5, keterangan_kontra_indikasi5, kontra_indikasi6, keterangan_kontra_indikasi6, kontra_indikasi7, keterangan_kontra_indikasi7, " +
+            "kontra_indikasi8, keterangan_kontra_indikasi8, kontra_indikasi9, keterangan_kontra_indikasi9, kontra_indikasi10, keterangan_kontra_indikasi10, risiko_tinggi1, keterangan_risiko_tinggi1, risiko_tinggi2, " +
+            "keterangan_risiko_tinggi2, risiko_tinggi3, keterangan_risiko_tinggi3, risiko_tinggi4, keterangan_risiko_tinggi4, risiko_tinggi5, keterangan_risiko_tinggi5, kesimpulan, persyaratan_ekg_pre_streptase, " +
+            "persyaratan_ekg_post_streptase, cek_troponin", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             KontraIndikasi1.getSelectedItem().toString(),KeteranganKontraIndikasi1.getText(),KontraIndikasi2.getSelectedItem().toString(),KeteranganKontraIndikasi2.getText(),
             KontraIndikasi3.getSelectedItem().toString(),KeteranganKontraIndikasi3.getText(),KontraIndikasi4.getSelectedItem().toString(),KeteranganKontraIndikasi4.getText(),

@@ -3830,7 +3830,11 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_pneumonia_severity_index","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        // if(Sequel.menyimpantf("skrining_pneumonia_severity_index","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_pneumonia_severity_index", "no_rawat, tanggal, nilai_umur, tinggal_di_panti_jompo, nilai_tinggal_di_panti_jompo, gagal_jantung, nilai_gagal_jantung, penyakit_hati, " +
+            "nilai_penyakit_hati, penyakit_ginjal, nilai_penyakit_ginjal, kanker, nilai_kanker, penyakit_serebrovaskuler, nilai_penyakit_serebrovaskuler, disorentasi_mental, nilai_disorentasi_mental, frekuensi_napas, " +
+            "nilai_frekuensi_napas, td_sistolik, nilai_td_sistolik, suhu, nilai_suhu, nadi, nilai_nadi, ph_darah, nilai_ph_darah, natrium, nilai_natrium, bun, nilai_bun, pao, nilai_pao, glukosa, nilai_glukosa, efusi_pleura, " +
+            "nilai_efusi_pleura, hematokrit, nilai_hematokrit, total_skor, kelas, skor_interpretasi, mortalitas, rekomendasi, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             NilaiUmur.getText(),TinggalDiPanti.getSelectedItem().toString(),NilaiTinggalDiPanti.getText(),GagalJantung.getSelectedItem().toString(),NilaiGagalJantung.getText(),PenyakitHati.getSelectedItem().toString(),NilaiPenyakitHati.getText(),
             GinjalKronis.getSelectedItem().toString(),NilaiGinjalKronis.getText(),KankerNeoplasma.getSelectedItem().toString(),NilaiKankerNeoplasma.getText(),PenyakitSerebrovaskular.getSelectedItem().toString(),NilaiPenyakitSerebrovaskular.getText(),

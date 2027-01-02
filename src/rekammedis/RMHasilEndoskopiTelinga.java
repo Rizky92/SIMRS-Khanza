@@ -3319,7 +3319,12 @@ public final class RMHasilEndoskopiTelinga extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("hasil_endoskopi_telinga","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",31,new String[]{
+        // if(Sequel.menyimpantf("hasil_endoskopi_telinga","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",31,new String[]{
+        if (Sequel.menyimpantfNotifSmc("No.Rawat", "hasil_endoskopi_telinga", "no_rawat, tanggal, kd_dokter, diagnosa_klinis, kiriman_dari, bentuk_liang_telinga_kanan, bentuk_liang_telinga_kiri, kondisi_liang_telinga_kanan, " +
+            "keterangan_kondisi_liang_telinga_kanan, kondisi_liang_telinga_kiri, keterangan_kondisi_liang_telinga_kiri, membran_timpani_intak_kanan, membran_timpani_intak_kiri, membran_timpani_perforasi_kanan, " +
+            "keterangan_membran_timpani_perforasi_kanan, membran_timpani_perforasi_kiri, keterangan_membran_timpani_perforasi_kiri, kavum_timpani_mukosa_kanan, kavum_timpani_mukosa_kiri, kavum_timpani_osikel_kanan, " +
+            "kavum_timpani_osikel_kiri, kavum_timpani_isthmus_kanan, kavum_timpani_isthmus_kiri, kavum_timpani_anterior_kanan, kavum_timpani_anterior_kiri, kavum_timpani_posterior_kanan, kavum_timpani_posterior_kiri, " +
+            "lainlain_kanan, lainlain_kiri, kesimpulan, anjuran", new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                 DiagnosaKlinis.getText(),KirimanDari.getText(),TelingaKanan.getSelectedItem().toString(),TelingaKiri.getSelectedItem().toString(),
                 LiangTelingaKanan.getSelectedItem().toString(),KeteranganLiangKanan.getText(),LiangTelingaKiri.getSelectedItem().toString(),KeteranganLiangKiri.getText(),

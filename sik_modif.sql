@@ -1,5 +1,16 @@
 SET FOREIGN_KEY_CHECKS=0;
 
+ALTER TABLE `admisi_skoring_tolac`
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembukaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendataran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penurunan_kepala` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skoring` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 CREATE TABLE IF NOT EXISTS `antrifotokelahiranbayismc`  (
   `no_rkm_medis` varchar(15) NOT NULL,
   PRIMARY KEY (`no_rkm_medis`) USING BTREE
@@ -49,6 +60,28 @@ ALTER TABLE `asuhan_gizi` ADD COLUMN IF NOT EXISTS `alergi_ayam` enum('Ya','Tida
 ALTER TABLE `asuhan_gizi` DROP FOREIGN KEY IF EXISTS `asuhan_gizi_ibfk_2`;
 
 ALTER TABLE `asuhan_gizi` ADD CONSTRAINT `asuhan_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `asuhan_gizi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lla` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ulna` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bbideal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bbperu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tbperu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bbpertb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_llaperu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_biokimia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pola_makan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_personal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_intervensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `bayar_piutang` MODIFY COLUMN IF EXISTS `no_rawat` varchar(40) NOT NULL AFTER `catatan`;
 
@@ -156,6 +189,15 @@ ALTER TABLE `catatan_adime_gizi` DROP FOREIGN KEY IF EXISTS `catatan_adime_gizi_
 
 ALTER TABLE `catatan_adime_gizi` ADD CONSTRAINT `catatan_adime_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_adime_gizi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asesmen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_monitoring` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_nutritionorder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_anestesi_sedasi_ibfk_2`;
 
 ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -172,6 +214,59 @@ ALTER TABLE `catatan_anestesi_sedasi` DROP FOREIGN KEY IF EXISTS `catatan_aneste
 
 ALTER TABLE `catatan_anestesi_sedasi` ADD CONSTRAINT `catatan_anestesi_sedasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_anestesi_sedasi`
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawat_ok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawat_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diagnosa_pre` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diagnosa_pasca` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_jam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_o2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_rhesus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_hb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_ht` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_leko` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_trombo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_btct` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_gds` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pre_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_hipotensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_tci` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_cpb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_ventilasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bronkoskopi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_glidescopi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_usg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_stimulator` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_arteri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_cvp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_etco` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_stetoskop` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_nibp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_ngt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_bis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_cath` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_kateter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_temp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mon_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penyulit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_perencanaan` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ttl_input` varchar(10) NULL DEFAULT '0' AFTER `nip`;
 
 ALTER TABLE `catatan_cairan_hemodialisa` ADD COLUMN IF NOT EXISTS `ufg` varchar(10) NULL DEFAULT '0' AFTER `ttl_input`;
@@ -184,9 +279,27 @@ ALTER TABLE `catatan_cairan_hemodialisa` DROP FOREIGN KEY IF EXISTS `catatan_cai
 
 ALTER TABLE `catatan_cairan_hemodialisa` ADD CONSTRAINT `catatan_cairan_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_cairan_hemodialisa`
+  MODIFY COLUMN IF EXISTS `id_observation_minum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tranfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sisa_priming` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_wash_out` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urine` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendarahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_muntah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_cek_gds` DROP FOREIGN KEY IF EXISTS `catatan_cek_gds_ibfk_2`;
 
 ALTER TABLE `catatan_cek_gds` ADD CONSTRAINT `catatan_cek_gds_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_cek_gds`
+  MODIFY COLUMN IF EXISTS `id_observation_gds` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_insulin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat_gula` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_infus_ralan` DROP FOREIGN KEY IF EXISTS `catatan_infus_ralan_ibfk_2`;
 
@@ -196,9 +309,17 @@ ALTER TABLE `catatan_keperawatan_ralan` DROP FOREIGN KEY IF EXISTS `catatan_kepe
 
 ALTER TABLE `catatan_keperawatan_ralan` ADD CONSTRAINT `catatan_keperawatan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_keperawatan_ralan`
+  MODIFY COLUMN IF EXISTS `id_observation_uraian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `catatan_keperawatan_ranap_ibfk_2`;
 
 ALTER TABLE `catatan_keperawatan_ranap` ADD CONSTRAINT `catatan_keperawatan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_keperawatan_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_uraian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_keseimbangan_cairan` MODIFY COLUMN IF EXISTS `infus` double NOT NULL DEFAULT 0 AFTER `jam_rawat`;
 
@@ -220,13 +341,52 @@ ALTER TABLE `catatan_keseimbangan_cairan` DROP FOREIGN KEY IF EXISTS `catatan_ke
 
 ALTER TABLE `catatan_keseimbangan_cairan` ADD CONSTRAINT `catatan_keseimbangan_cairan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_keseimbangan_cairan`
+  MODIFY COLUMN IF EXISTS `id_observation_infus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tranfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_minum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urine` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_drain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ngt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_iwl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keseimbangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_bayi` DROP FOREIGN KEY IF EXISTS `catatan_observasi_bayi_ibfk_1`;
 
 ALTER TABLE `catatan_observasi_bayi` ADD CONSTRAINT `catatan_observasi_bayi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_bayi`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nch` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ikterik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_retraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ogt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_chbp` DROP FOREIGN KEY IF EXISTS `catatan_observasi_chbp_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_chbp` ADD CONSTRAINT `catatan_observasi_chbp_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_chbp`
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ppv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_observasi_hemodialisa` ADD COLUMN IF NOT EXISTS `rr` varchar(10) NULL DEFAULT NULL AFTER `nip`;
 
@@ -236,45 +396,155 @@ ALTER TABLE `catatan_observasi_hemodialisa` DROP FOREIGN KEY IF EXISTS `catatan_
 
 ALTER TABLE `catatan_observasi_hemodialisa` ADD CONSTRAINT `catatan_observasi_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_hemodialisa`
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_qb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_qd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_arteri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vena` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tmp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ufr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ufg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barcode` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_igd` DROP FOREIGN KEY IF EXISTS `catatan_observasi_igd_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_igd` ADD CONSTRAINT `catatan_observasi_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_igd`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_observasi_induksi_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_observasi_induksi_persalinan_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_induksi_persalinan` ADD CONSTRAINT `catatan_observasi_induksi_persalinan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_induksi_persalinan`
+  MODIFY COLUMN IF EXISTS `id_observation_induksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_ranap` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_ranap` ADD CONSTRAINT `catatan_observasi_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_observasi_ranap_kebidanan` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_kebidanan_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_ranap_kebidanan` ADD CONSTRAINT `catatan_observasi_ranap_kebidanan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_ranap_kebidanan`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ppv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_ranap_postpartum` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ranap_postpartum_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_ranap_postpartum` ADD CONSTRAINT `catatan_observasi_ranap_postpartum_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ranap_postpartum`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perdarahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_observasi_restrain_nonfarma` DROP FOREIGN KEY IF EXISTS `catatan_observasi_restrain_nonfarma_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_restrain_nonfarma` ADD CONSTRAINT `catatan_observasi_restrain_nonfarma_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_restrain_nonfarma`
+  MODIFY COLUMN IF EXISTS `id_observation_tangan_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tangan_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kaki_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kaki_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_badan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edema` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_iritasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sirkulasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_observasi_ruang_ok` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ruang_ok_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_ruang_ok` ADD CONSTRAINT `catatan_observasi_ruang_ok_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_observasi_ruang_ok`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_observasi_ventilator` DROP FOREIGN KEY IF EXISTS `catatan_observasi_ventilator_ibfk_2`;
 
 ALTER TABLE `catatan_observasi_ventilator` ADD CONSTRAINT `catatan_observasi_ventilator_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_observasi_ventilator`
+  MODIFY COLUMN IF EXISTS `id_observation_mode` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pakar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_peep` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ee` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_pengkajian_paska_operasi` DROP FOREIGN KEY IF EXISTS `catatan_pengkajian_paska_operasi_ibfk_2`;
 
 ALTER TABLE `catatan_pengkajian_paska_operasi` ADD CONSTRAINT `catatan_pengkajian_paska_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_pengkajian_paska_operasi`
+  MODIFY COLUMN IF EXISTS `id_observation_rawat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laborat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `catatan_perawatan` DROP FOREIGN KEY IF EXISTS `catatan_perawatan_ibfk_2`;
 
 ALTER TABLE `catatan_perawatan` ADD CONSTRAINT `catatan_perawatan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `catatan_perawatan`
+  MODIFY COLUMN IF EXISTS `id_observation_catatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `catatan_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_persalinan_ibfk_2`;
 
@@ -284,6 +554,44 @@ ALTER TABLE `catatan_persalinan` DROP FOREIGN KEY IF EXISTS `catatan_persalinan_
 
 ALTER TABLE `catatan_persalinan` ADD CONSTRAINT `catatan_persalinan_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `catatan_persalinan`
+  MODIFY COLUMN IF EXISTS `id_observation_catatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kala1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kala2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kala3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kala_jumlah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perineum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jahitan_luar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jahitan_dalam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kelainan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_placenta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ukuran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tali_pusat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_insertio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_jumlah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ppv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_pengobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_selesai` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bidan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kesiapan_anestesi` DROP FOREIGN KEY IF EXISTS `checklist_kesiapan_anestesi_ibfk_1`;
 
 ALTER TABLE `checklist_kesiapan_anestesi` ADD CONSTRAINT `checklist_kesiapan_anestesi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -292,49 +600,347 @@ ALTER TABLE `checklist_kesiapan_anestesi` DROP FOREIGN KEY IF EXISTS `checklist_
 
 ALTER TABLE `checklist_kesiapan_anestesi` ADD CONSTRAINT `checklist_kesiapan_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kesiapan_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_teknik_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_listrik1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_listrik2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_listrik3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_listrik4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gasmedis6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mesinanes1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mesinanes2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mesinanes3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mesinanes4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mesinanes5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannapas9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainlain8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obatobat6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kriteria_keluar_hcu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_hcu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_keluar_hcu` ADD CONSTRAINT `checklist_kriteria_keluar_hcu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_hcu`
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria12` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_kriteria_keluar_icu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_icu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_keluar_icu` ADD CONSTRAINT `checklist_kriteria_keluar_icu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kriteria_keluar_icu`
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kriteria11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kriteria_keluar_isolasi` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_isolasi_ibfk_2`;
 
 ALTER TABLE `checklist_kriteria_keluar_isolasi` ADD CONSTRAINT `checklist_kriteria_keluar_isolasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_isolasi`
+  MODIFY COLUMN IF EXISTS `id_observation_gejala_membaik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_transmisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pedoman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_persetujuan_dpjp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_kriteria_keluar_nicu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_nicu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_keluar_nicu` ADD CONSTRAINT `checklist_kriteria_keluar_nicu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kriteria_keluar_nicu`
+  MODIFY COLUMN IF EXISTS `id_observation_resp_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nutri_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nutri_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nutri_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infeksi_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infeksi_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infeksi_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kriteria_keluar_picu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_keluar_picu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_keluar_picu` ADD CONSTRAINT `checklist_kriteria_keluar_picu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_keluar_picu`
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_kriteria_masuk_hcu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_hcu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_masuk_hcu` ADD CONSTRAINT `checklist_kriteria_masuk_hcu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kriteria_masuk_hcu`
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiologi6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_syaraf1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_syaraf2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_syaraf3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_syaraf4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencernaan1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencernaan2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencernaan3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencernaan4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembedahan1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembedahan2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hematologi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hematologi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infeksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kriteria_masuk_icu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_icu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_masuk_icu` ADD CONSTRAINT `checklist_kriteria_masuk_icu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_icu`
+  MODIFY COLUMN IF EXISTS `id_observation_p1_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p1_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p1_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p1_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p1_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p1_6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p2_8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p3_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p3_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p3_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_p3_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vital_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vital_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vital_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vital_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vital_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klinis_8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_kriteria_masuk_isolasi` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_isolasi_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_masuk_isolasi` ADD CONSTRAINT `checklist_kriteria_masuk_isolasi_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kriteria_masuk_isolasi`
+  MODIFY COLUMN IF EXISTS `id_observation_airborne_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_airborne_campak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_airborne_varisela` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_airborne_zoster` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_airborne_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_covid19` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_influenza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_difteri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_pertusis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_meningitis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_droplet_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_mdro` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_clostridium` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_scabies` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_luka_drainase` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_diare` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_kontak_erat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_wabah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_mdro` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_lab_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_gejala` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_imuno` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_persetujuan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_jaminan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_apd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_cuci_tangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_tekanan_negatif` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_siap_pintu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_isolasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_kriteria_masuk_nicu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_nicu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_masuk_nicu` ADD CONSTRAINT `checklist_kriteria_masuk_nicu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_kriteria_masuk_nicu`
+  MODIFY COLUMN IF EXISTS `id_observation_resp_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prem_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prem_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prem_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_metab_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_metab_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_metab_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_kriteria_masuk_picu` DROP FOREIGN KEY IF EXISTS `checklist_kriteria_masuk_picu_ibfk_1`;
 
 ALTER TABLE `checklist_kriteria_masuk_picu` ADD CONSTRAINT `checklist_kriteria_masuk_picu_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_kriteria_masuk_picu`
+  MODIFY COLUMN IF EXISTS `id_observation_umum_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_umum_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_umum_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resp_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neuro_4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bedah_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bedah_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bedah_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_keputusan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_pemberian_fibrinolitik` DROP FOREIGN KEY IF EXISTS `checklist_pemberian_fibrinolitik_ibfk_2`;
 
 ALTER TABLE `checklist_pemberian_fibrinolitik` ADD CONSTRAINT `checklist_pemberian_fibrinolitik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pemberian_fibrinolitik`
+  MODIFY COLUMN IF EXISTS `id_observation_kontra1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontra10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg_pre` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg_post` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_troponin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_operasi_ibfk_2`;
 
@@ -352,6 +958,26 @@ ALTER TABLE `checklist_post_operasi` DROP FOREIGN KEY IF EXISTS `checklist_post_
 
 ALTER TABLE `checklist_post_operasi` ADD CONSTRAINT `checklist_post_operasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `checklist_post_operasi`
+  MODIFY COLUMN IF EXISTS `id_observation_sncn` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawat_ok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawat_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rontgen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ctscan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kateter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_luka` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_drain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jaringan_pa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_2`;
 
 ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_petugas_ruangan`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -367,6 +993,27 @@ ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_4
 ALTER TABLE `checklist_pre_operasi` DROP FOREIGN KEY IF EXISTS `checklist_pre_operasi_ibfk_5`;
 
 ALTER TABLE `checklist_pre_operasi` ADD CONSTRAINT `checklist_pre_operasi_ibfk_5` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `checklist_pre_operasi`
+  MODIFY COLUMN IF EXISTS `id_observation_sncn` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawat_ok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_identitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ijin_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ijin_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ijin_transfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penandaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rontgen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ctscan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perlengkapan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `dapurdetailpengeluaran` ADD PRIMARY KEY IF NOT EXISTS (`no_keluar`, `kode_brng`) USING BTREE;
 
@@ -405,6 +1052,9 @@ ALTER TABLE `datasuplier` MODIFY COLUMN IF EXISTS `kota` varchar(50) NULL DEFAUL
 ALTER TABLE `datasuplier` MODIFY COLUMN IF EXISTS `no_telp` varchar(20) NULL DEFAULT NULL AFTER `kota`;
 
 ALTER TABLE `datasuplier` MODIFY COLUMN IF EXISTS `nama_bank` varchar(50) NULL DEFAULT NULL AFTER `no_telp`;
+
+ALTER TABLE `detail_beri_diet`
+  MODIFY COLUMN IF EXISTS `id_nutritionorder` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `detail_nota_inap` ADD COLUMN IF NOT EXISTS `keterangan` varchar(40) NULL DEFAULT NULL AFTER `besar_bayar`;
 
@@ -473,66 +1123,336 @@ ALTER TABLE `edukasi_pasien_keluarga_rj` DROP FOREIGN KEY IF EXISTS `edukasi_pas
 
 ALTER TABLE `edukasi_pasien_keluarga_rj` ADD CONSTRAINT `edukasi_pasien_keluarga_rj_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `edukasi_pasien_keluarga_rj`
+  MODIFY COLUMN IF EXISTS `id_observation_bicara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bahasa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penerjemah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_isyarat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_belajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hambatan_belajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kemampuan_belajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keyakinan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesediaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `emergency_index` MODIFY COLUMN IF EXISTS `nama_emergency` varchar(200) NULL DEFAULT NULL AFTER `kode_emergency`;
 
 ALTER TABLE `follow_up_dbd` DROP FOREIGN KEY IF EXISTS `follow_up_dbd_ibfk_2`;
 
 ALTER TABLE `follow_up_dbd` ADD CONSTRAINT `follow_up_dbd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `follow_up_dbd`
+  MODIFY COLUMN IF EXISTS `id_observation_hemoglobin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hematokrit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leokosit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_trombosit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_terapi_cairan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_endoskopi_faring_laring` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_faring_laring_ibfk_2`;
 
 ALTER TABLE `hasil_endoskopi_faring_laring` ADD CONSTRAINT `hasil_endoskopi_faring_laring_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_endoskopi_faring_laring`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faring_uvula` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faring_arkus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faring_dinding` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faring_tonsil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_tonsil_lingual` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_valekula` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_sinus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_epiglotis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_arytenoid` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_plika` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_pita_suara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_rima` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laring_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_endoskopi_hidung` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_hidung_ibfk_2`;
 
 ALTER TABLE `hasil_endoskopi_hidung` ADD CONSTRAINT `hasil_endoskopi_hidung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_endoskopi_hidung`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konka_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konka_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_meatus_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_meatus_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_septum_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_septum_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nasofaring_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nasofaring_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_endoskopi_telinga` DROP FOREIGN KEY IF EXISTS `hasil_endoskopi_telinga_ibfk_2`;
 
 ALTER TABLE `hasil_endoskopi_telinga` ADD CONSTRAINT `hasil_endoskopi_telinga_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_endoskopi_telinga`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bentuk_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bentuk_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intak_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intak_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perforasi_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perforasi_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_mukosa_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_mukosa_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_osikel_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_osikel_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_isthmus_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_isthmus_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_anterior_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_anterior_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_posterior_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kavum_posterior_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_anjuran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_pemeriksaan_echo` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_echo_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_echo` ADD CONSTRAINT `hasil_pemeriksaan_echo_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_pemeriksaan_echo`
+  MODIFY COLUMN IF EXISTS `id_observation_sistolik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diastolik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontraktilitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dimensi_ruang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_katup` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_analisa_segmental` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_erap` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_echo_pediatrik` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_echo_pediatrik_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_echo_pediatrik` ADD CONSTRAINT `hasil_pemeriksaan_echo_pediatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_echo_pediatrik`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_situs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_av_va` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_drainase` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mitral` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aorta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tricuspid` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pulmonal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_septum_atrium` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_septum_ventrikal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_arkus_aorta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_katup_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ruang_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ivds` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ivss` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lvid_dextra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lvid_sinistra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lvpw_dextra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lvpw_sinistra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ejection_fraction` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fraction_shortening` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_doppler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_pemeriksaan_ekg` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_ekg_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_ekg` ADD CONSTRAINT `hasil_pemeriksaan_ekg_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_pemeriksaan_ekg`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_irama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laju_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gelombang_p` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_interval_pr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_axis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kompleks_qrs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_segmen_st` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gelombang_t` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_oct` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_oct_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_oct` ADD CONSTRAINT `hasil_pemeriksaan_oct_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_oct`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_pemeriksaan_slit_lamp` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_slit_lamp_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_slit_lamp` ADD CONSTRAINT `hasil_pemeriksaan_slit_lamp_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 ALTER TABLE `hasil_pemeriksaan_treadmill` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_treadmill_ibfk_2`;
 
+ALTER TABLE `hasil_pemeriksaan_slit_lamp`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_treadmill` ADD CONSTRAINT `hasil_pemeriksaan_treadmill_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_treadmill`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_protokol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan_protokol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td_awal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi_awal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dj_maksimal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_temuan_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kapasitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_interpretasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_pemeriksaan_usg` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg` ADD CONSTRAINT `hasil_pemeriksaan_usg_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_pemeriksaan_usg`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kantong` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_crl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prestasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ac` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tbj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_plasenta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_maturitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_air_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ick` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kongenital` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sex` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_usg_abdomen` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_abdomen_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg_abdomen` ADD CONSTRAINT `hasil_pemeriksaan_usg_abdomen_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_abdomen`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esofagus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_colon` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gaster` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hepar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gall_bladder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lien` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pancreas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginjal_dextra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginjal_sinistra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_gynecologi_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg_gynecologi` ADD CONSTRAINT `hasil_pemeriksaan_usg_gynecologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_pemeriksaan_usg_gynecologi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_uterus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_parametrium` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ovarium` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_doppler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_usg_neonatus` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_neonatus_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg_neonatus` ADD CONSTRAINT `hasil_pemeriksaan_usg_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_pemeriksaan_usg_neonatus`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vent_sinistra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vent_dextra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hasil_pemeriksaan_usg_urologi` DROP FOREIGN KEY IF EXISTS `hasil_pemeriksaan_usg_urologi_ibfk_2`;
 
 ALTER TABLE `hasil_pemeriksaan_usg_urologi` ADD CONSTRAINT `hasil_pemeriksaan_usg_urologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hasil_pemeriksaan_usg_urologi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kiriman` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginjal_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginjal_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vesica` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tambahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `hasil_persalinan_tolac`
+  MODIFY COLUMN IF EXISTS `id_observation_awitan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_augmentasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ctg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_indikasi_gagal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kala2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ruptur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perdarahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_transfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_histerektomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_komplikasi_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_luaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hie` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_masuk_nicu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `hasil_tindakan_eswl` DROP FOREIGN KEY IF EXISTS `hasil_tindakan_eswl_ibfk_2`;
 
@@ -542,9 +1462,41 @@ ALTER TABLE `hasil_tindakan_eswl` DROP FOREIGN KEY IF EXISTS `hasil_tindakan_esw
 
 ALTER TABLE `hasil_tindakan_eswl` ADD CONSTRAINT `hasil_tindakan_eswl_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `hasil_tindakan_eswl`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_selesai` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_analgesik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_uraian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_focus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rate` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_power` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_shock` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diintegrasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kekurangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anjungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `hemodialisa` DROP FOREIGN KEY IF EXISTS `hemodialisa_ibfk_3`;
 
 ALTER TABLE `hemodialisa` ADD CONSTRAINT `hemodialisa_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `hemodialisa`
+  MODIFY COLUMN IF EXISTS `id_observation_dialisis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penarikan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aliran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ureum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hbsag` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_creatinin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hiv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hcv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 CREATE TABLE IF NOT EXISTS `idrg_diagnosa_pasien_smc`  (
   `no_sep` varchar(40) NOT NULL,
@@ -564,6 +1516,7 @@ CREATE TABLE IF NOT EXISTS `idrg_grouping_smc`  (
   `drg_description` varchar(250) NULL DEFAULT NULL,
   `kelas_rs` varchar(3) DEFAULT NULL,
   `cost_weight` double DEFAULT NULL,
+  `kris_cost_weight` double DEFAULT NULL,
   `sub_acute_weight` double DEFAULT NULL,
   `chronic_weight` double DEFAULT NULL,
   `total_cost_weight` double DEFAULT NULL,
@@ -574,11 +1527,23 @@ CREATE TABLE IF NOT EXISTS `idrg_grouping_smc`  (
   CONSTRAINT `idrg_grouping_smc_bridging_sep_ibfk_1` FOREIGN KEY (`no_sep`) REFERENCES `inacbg_klaim_baru2` (`no_sep`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
+CREATE TABLE IF NOT EXISTS `idrg_grouping_topup_pilihan_smc`  (
+  `no_sep` varchar(40) NOT NULL,
+  `code` varchar(10) NOT NULL,
+  `description` varchar(100) NULL DEFAULT NULL,
+  `type` varchar(50) NULL DEFAULT NULL,
+  `qty` int(10) UNSIGNED NOT NULL DEFAULT 1,
+  `weight` double NOT NULL DEFAULT 0,
+  PRIMARY KEY (`no_sep`, `code`) USING BTREE,
+  CONSTRAINT `idrg_grouping_topup_pilihan_smc_ibfk_1` FOREIGN KEY (`no_sep`) REFERENCES `idrg_grouping_smc` (`no_sep`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+
 CREATE TABLE IF NOT EXISTS `idrg_grouping_topup_smc`  (
   `no_sep` varchar(40) NOT NULL,
   `code` varchar(10) NOT NULL,
   `description` varchar(100) NULL DEFAULT NULL,
   `type` varchar(50) NULL DEFAULT NULL,
+  `qty` int(10) UNSIGNED NOT NULL DEFAULT 1,
   `weight` double NOT NULL DEFAULT 0,
   PRIMARY KEY (`no_sep`, `code`) USING BTREE,
   CONSTRAINT `idrg_grouping_topup_smc_ibfk_1` FOREIGN KEY (`no_sep`) REFERENCES `idrg_grouping_smc` (`no_sep`) ON DELETE CASCADE ON UPDATE CASCADE
@@ -800,9 +1765,17 @@ ALTER TABLE `intervensi_nyeri_farmakologi` DROP FOREIGN KEY IF EXISTS `intervens
 
 ALTER TABLE `intervensi_nyeri_farmakologi` ADD CONSTRAINT `intervensi_nyeri_farmakologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `intervensi_nyeri_farmakologi`
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `intervensi_nyeri_nonfarmakologi` DROP FOREIGN KEY IF EXISTS `intervensi_nyeri_nonfarmakologi_ibfk_2`;
 
 ALTER TABLE `intervensi_nyeri_nonfarmakologi` ADD CONSTRAINT `intervensi_nyeri_nonfarmakologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `intervensi_nyeri_nonfarmakologi`
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `ipsrsdetailpengeluaran` ADD PRIMARY KEY IF NOT EXISTS (`no_keluar`, `kode_brng`) USING BTREE;
 
@@ -987,9 +1960,21 @@ ALTER TABLE `jadwal_pegawai_smc` ADD CONSTRAINT `jadwal_pegawai_smc_ibfk_2` FORE
 
 ALTER TABLE `jadwal_tambahan_smc` ADD CONSTRAINT `jadwal_tambahan_smc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kode_shift`) REFERENCES `jam_masuk_smc` (`kode_shift`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `jawaban_konsultasi_medik`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_jawaban` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `jawaban_konsultasi_perawat`
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `jawaban_pio_apoteker` DROP FOREIGN KEY IF EXISTS `jawaban_pio_apoteker_ibfk_1`;
 
 ALTER TABLE `jawaban_pio_apoteker` ADD CONSTRAINT `jawaban_pio_apoteker_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `jawaban_pio_apoteker`
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_pertanyaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_jawaban` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `jns_perawatan_inap` MODIFY COLUMN IF EXISTS `nm_perawatan` varchar(200) NULL DEFAULT NULL AFTER `kd_jenis_prw`;
 
@@ -1007,6 +1992,16 @@ ALTER TABLE `konseling_farmasi` DROP FOREIGN KEY IF EXISTS `konseling_farmasi_ib
 
 ALTER TABLE `konseling_farmasi` ADD CONSTRAINT `konseling_farmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `konseling_farmasi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `konsultasi_medik` DROP FOREIGN KEY IF EXISTS `konsultasi_medik_ibfk_2`;
 
 ALTER TABLE `konsultasi_medik` ADD CONSTRAINT `konsultasi_medik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1015,6 +2010,12 @@ ALTER TABLE `konsultasi_medik` DROP FOREIGN KEY IF EXISTS `konsultasi_medik_ibfk
 
 ALTER TABLE `konsultasi_medik` ADD CONSTRAINT `konsultasi_medik_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_dikonsuli`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `konsultasi_medik`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_kerja` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_procedure` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_service_request` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `konsultasi_perawat` DROP FOREIGN KEY IF EXISTS `konsultasi_perawat_ibfk_2`;
 
 ALTER TABLE `konsultasi_perawat` ADD CONSTRAINT `konsultasi_perawat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1022,6 +2023,11 @@ ALTER TABLE `konsultasi_perawat` ADD CONSTRAINT `konsultasi_perawat_ibfk_2` FORE
 ALTER TABLE `konsultasi_perawat` DROP FOREIGN KEY IF EXISTS `konsultasi_perawat_ibfk_3`;
 
 ALTER TABLE `konsultasi_perawat` ADD CONSTRAINT `konsultasi_perawat_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter_dikonsuli`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `konsultasi_perawat`
+  MODIFY COLUMN IF EXISTS `id_procedure` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_service_request` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk_1`;
 
@@ -1051,6 +2057,25 @@ ALTER TABLE `laporan_anestesi` DROP FOREIGN KEY IF EXISTS `laporan_anestesi_ibfk
 
 ALTER TABLE `laporan_anestesi` ADD CONSTRAINT `laporan_anestesi_ibfk_7` FOREIGN KEY IF NOT EXISTS (`nip_recovery_room`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `laporan_operasi`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_preop` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_postop` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jaringan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_implan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_selesai` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laporan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `laporan_reaksi_transfusi`
+  MODIFY COLUMN IF EXISTS `id_observation_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_indikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_komponen_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_volume` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nokantong` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jenis_reaksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penanganan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `laporan_tindakan` ADD COLUMN IF NOT EXISTS `waktu_selesai` datetime NULL DEFAULT NULL AFTER `kesimpulan`;
 
 ALTER TABLE `laporan_tindakan` DROP FOREIGN KEY IF EXISTS `laporan_tindakan_ibfk_2`;
@@ -1061,13 +2086,42 @@ ALTER TABLE `laporan_tindakan` DROP FOREIGN KEY IF EXISTS `laporan_tindakan_ibfk
 
 ALTER TABLE `laporan_tindakan` ADD CONSTRAINT `laporan_tindakan_ibfk_3` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `laporan_tindakan`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_pra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_pasca` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_uraian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` DROP FOREIGN KEY IF EXISTS `layanan_kedokteran_fisik_rehabilitasi_ibfk_2`;
 
 ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi` ADD CONSTRAINT `layanan_kedokteran_fisik_rehabilitasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `layanan_kedokteran_fisik_rehabilitasi`
+  MODIFY COLUMN IF EXISTS `id_observation_pendamping` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_medis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_fungsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tatalaksana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_anjuran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suspek_penyakit_kerja` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_program` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `layanan_program_kfr` DROP FOREIGN KEY IF EXISTS `layanan_program_kfr_ibfk_3`;
 
 ALTER TABLE `layanan_program_kfr` ADD CONSTRAINT `layanan_program_kfr_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `layanan_program_kfr`
+  MODIFY COLUMN IF EXISTS `id_observation_layanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_program` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 CREATE TABLE IF NOT EXISTS `lis_orderlab`  (
   `vendor` varchar(20) NOT NULL,
@@ -1133,6 +2187,12 @@ ALTER TABLE `monitoring_asuhan_gizi` DROP FOREIGN KEY IF EXISTS `monitoring_asuh
 
 ALTER TABLE `monitoring_asuhan_gizi` ADD CONSTRAINT `monitoring_asuhan_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `monitoring_asuhan_gizi`
+  MODIFY COLUMN IF EXISTS `id_careplan_monitoring` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `monitoring_efek_samping_obat` DROP FOREIGN KEY IF EXISTS `monitoring_efek_samping_obat_ibfk_2`;
 
 ALTER TABLE `monitoring_efek_samping_obat` ADD CONSTRAINT `monitoring_efek_samping_obat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1140,6 +2200,28 @@ ALTER TABLE `monitoring_efek_samping_obat` ADD CONSTRAINT `monitoring_efek_sampi
 ALTER TABLE `monitoring_reaksi_tranfusi` DROP FOREIGN KEY IF EXISTS `monitoring_reaksi_tranfusi_ibfk_2`;
 
 ALTER TABLE `monitoring_reaksi_tranfusi` ADD CONSTRAINT `monitoring_reaksi_tranfusi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `monitoring_reaksi_tranfusi`
+  MODIFY COLUMN IF EXISTS `id_observation_produk_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_no_kantong` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokasi_insersi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jenis_reaksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `monitoring_tolac`
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembukaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tanda_bahaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `mpp_evaluasi` DROP FOREIGN KEY IF EXISTS `mpp_evaluasi_ibfk_2`;
 
@@ -1286,21 +2368,95 @@ ALTER TABLE `pemantauan_ews_neonatus` DROP FOREIGN KEY IF EXISTS `pemantauan_ews
 
 ALTER TABLE `pemantauan_ews_neonatus` ADD CONSTRAINT `pemantauan_ews_neonatus_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `pemantauan_ews_neonatus`
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saturasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_o2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_retraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_crt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_warna` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_code_blue` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemantauan_meows_obstetri` DROP FOREIGN KEY IF EXISTS `pemantauan_meows_obstetri_ibfk_1`;
 
 ALTER TABLE `pemantauan_meows_obstetri` ADD CONSTRAINT `pemantauan_meows_obstetri_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemantauan_meows_obstetri`
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saturasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_temperatur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tekanan_darah_sistole` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tekanan_darah_diastole` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_denyut_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_discharge` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_proteinuria` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_code_blue` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `pemantauan_pews_anak` DROP FOREIGN KEY IF EXISTS `pemantauan_pews_anak_ibfk_2`;
 
 ALTER TABLE `pemantauan_pews_anak` ADD CONSTRAINT `pemantauan_pews_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `pemantauan_pews_anak`
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_crt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemantauan_pews_dewasa` DROP FOREIGN KEY IF EXISTS `pemantauan_pews_dewasa_ibfk_1`;
 
 ALTER TABLE `pemantauan_pews_dewasa` ADD CONSTRAINT `pemantauan_pews_dewasa_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `pemantauan_pews_dewasa`
+  MODIFY COLUMN IF EXISTS `id_observation_laju_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saturasi_oksigen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suplemen_oksigen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tekanan_darah_sistolik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laju_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_temperatur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemeriksaan_ginekologi_ralan` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
+ALTER TABLE `pemeriksaan_ginekologi_ralan`
+  MODIFY COLUMN IF EXISTS `id_observation_inspeksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vagina` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluxus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_uterus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adnexa_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adnexa_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cavum_douglas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemeriksaan_ginekologi_ranap` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
+
+ALTER TABLE `pemeriksaan_ginekologi_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_inspeksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vagina` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluxus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_uterus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adnexa_kanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adnexa_kiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cavum_douglas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 CREATE TABLE IF NOT EXISTS `pemeriksaan_labpk`  (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1331,7 +2487,49 @@ CREATE TABLE IF NOT EXISTS `pemeriksaan_labpk_kategori`  (
 
 ALTER TABLE `pemeriksaan_obstetri_ralan` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
+ALTER TABLE `pemeriksaan_obstetri_ralan`
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_janin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_letak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_panggul` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluksus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_albus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembukaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penurunan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tebal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsistensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_arah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_dalam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_denominator` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_feto` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemeriksaan_obstetri_ranap` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
+
+ALTER TABLE `pemeriksaan_obstetri_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_janin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_letak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_panggul` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fluksus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_albus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembukaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penurunan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tebal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsistensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_arah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vulva` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_denominator` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_feto` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `pemeriksaan_ralan` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
@@ -1339,11 +2537,21 @@ ALTER TABLE `pemeriksaan_ralan` DROP FOREIGN KEY IF EXISTS `pemeriksaan_ralan_ib
 
 ALTER TABLE `pemeriksaan_ralan` ADD CONSTRAINT `pemeriksaan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `pemeriksaan_ralan`
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `pemeriksaan_ranap` ADD INDEX IF NOT EXISTS `tgl_perawatan`(`tgl_perawatan`) USING BTREE;
 
 ALTER TABLE `pemeriksaan_ranap` DROP FOREIGN KEY IF EXISTS `pemeriksaan_ranap_ibfk_2`;
 
 ALTER TABLE `pemeriksaan_ranap` ADD CONSTRAINT `pemeriksaan_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `pemeriksaan_ranap`
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `peminjaman_berkas` DROP FOREIGN KEY IF EXISTS `peminjaman_berkas_ibfk_2`;
 
@@ -1352,6 +2560,20 @@ ALTER TABLE `peminjaman_berkas` ADD CONSTRAINT `peminjaman_berkas_ibfk_2` FOREIG
 ALTER TABLE `penatalaksanaan_terapi_okupasi` DROP FOREIGN KEY IF EXISTS `penatalaksanaan_terapi_okupasi_ibfk_2`;
 
 ALTER TABLE `penatalaksanaan_terapi_okupasi` ADD CONSTRAINT `penatalaksanaan_terapi_okupasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penatalaksanaan_terapi_okupasi`
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesa_general` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tanda_vital` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spesialisasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_okupasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aset_limitasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana_intervensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `pengajuan_cuti` ADD COLUMN IF NOT EXISTS `tmt_kerja` date NOT NULL AFTER `tanggal_akhir`;
 
@@ -1403,6 +2625,22 @@ ALTER TABLE `pengkajian_restrain` DROP FOREIGN KEY IF EXISTS `pengkajian_restrai
 
 ALTER TABLE `pengkajian_restrain` ADD CONSTRAINT `pengkajian_restrain_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `pengkajian_restrain`
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_refleks` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pupil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_observasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pertimbangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_persetujuan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_restrain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum('-','Istirahat','Medengar Musik','Minum Obat','Tidak ada nyeri','Lain-lain') NOT NULL AFTER `frekuensi`;
@@ -1412,6 +2650,39 @@ ALTER TABLE `penilaian_awal_keperawatan_gigi` MODIFY COLUMN IF EXISTS `rencana` 
 ALTER TABLE `penilaian_awal_keperawatan_gigi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_gigi_ibfk_2`;
 
 ALTER TABLE `penilaian_awal_keperawatan_gigi` ADD CONSTRAINT `penilaian_awal_keperawatan_gigi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_gigi`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_perawatan_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan_sikat_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekonomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_budaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_mulut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_gigi_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_awal_keperawatan_igd` MODIFY COLUMN IF EXISTS `provokes` enum('-','Proses Penyakit','Benturan','Lain-lain') NOT NULL AFTER `nyeri`;
 
@@ -1438,6 +2709,55 @@ ALTER TABLE `penilaian_awal_keperawatan_kebidanan` MODIFY COLUMN IF EXISTS `tind
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ibfk_2`;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lila` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bjj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_menstruasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perkawinan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hpht` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imunisasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gpa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginekologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekonomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_budaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_letak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_penurunan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_serviks` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_panggul` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` MODIFY COLUMN IF EXISTS `keluhan` text NOT NULL AFTER `cara_masuk`;
 
@@ -1468,6 +2788,76 @@ ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ADD CONSTRAINT `penilai
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_4`;
 
 ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_kebidanan_ranap_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_kebidanan_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_komplikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_menstruasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perkawinan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gpa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hpht` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imunisasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginekologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mental` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lila` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepala_wajah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hidung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_telinga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mulut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leher` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dada` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_genitalia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fungsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_koordinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_psiko` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gangguan_jiwa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepercayaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendidikan_pj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_letak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_penurunan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_portio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_serviks` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_panggul` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_awal_keperawatan_mata` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
@@ -1511,6 +2901,36 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan` DROP FOREIGN KEY IF EXISTS `penil
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_awal_keperawatan_ralan`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekonomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_budaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `ld`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `keluhan_utama`;
@@ -1524,6 +2944,44 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` MODIFY COLUMN IF EXISTS `ren
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_bayi_ibfk_2`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_bayi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urutan_anak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_kelahiran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tumbuh_kembang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengasuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekonomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_budaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_bayi_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `bmi`;
 
@@ -1545,6 +3003,47 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` DROP FOREIGN KEY IF EXIS
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_awal_keperawatan_ralan_geriatri`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekonomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_budaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi_kebutuhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_frailty` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah_geriatri`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_masalah_psikiatri`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `informasi`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS `rkd_keluhan` text NOT NULL AFTER `rkd_sakit_sejak`;
@@ -1560,6 +3059,54 @@ ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` MODIFY COLUMN IF EXISTS
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` DROP FOREIGN KEY IF EXISTS `penilaian_awal_keperawatan_ralan_psikiatri_ibfk_2`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri` ADD CONSTRAINT `penilaian_awal_keperawatan_ralan_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_psikiatri`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rkd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rh_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bunuh_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kopi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sk_penampilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sk_kognitif` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sk_persepsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_anak`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_geriatri`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_gigi`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ralan_rencana_psikiatri`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `cara_masuk`;
 
@@ -1591,6 +3138,65 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap` DROP FOREIGN KEY IF EXISTS `penil
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alkohol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_narkoba` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_olahraga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mental` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepala_wajah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leher` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saraf_pusat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiovaskuler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mulut_tenggorokan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_abdomen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penglihatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendengaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neurologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_integumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_muskuloskeletal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eliminasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pola_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pola_tidur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fungsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_koordinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_psiko` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gangguan_jiwa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepercayaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendidikan_pj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh_morse` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh_sydney` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `tiba_diruang_rawat`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `rps`;
@@ -1615,6 +3221,69 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` DROP FOREIGN KEY IF EXISTS `
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_bayi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tumbuh_kembang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urutan_anak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_kelahiran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepala_wajah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leher` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saraf_pusat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiovaskuler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mulut_tenggorokan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_abdomen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neurologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penglihatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendengaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_integumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_muskuloskeletal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eliminasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_psiko` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gangguan_jiwa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_dengan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pekerjaan_pj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepercayaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendidikan_pj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humptydumpty` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perencanaan_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_bayi_rencana`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan_dengan_pasien`;
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` MODIFY COLUMN IF EXISTS `perawatan_lanjutan_dirumah` text NOT NULL AFTER `kondisi_klinis_pulang`;
@@ -1633,6 +3302,74 @@ ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` DROP FOREIGN KEY IF EXIS
 
 ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus` ADD CONSTRAINT `penilaian_awal_keperawatan_ranap_neonatus_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus`
+  MODIFY COLUMN IF EXISTS `id_observation_cara_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prenatal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intranatal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lp_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_infeksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eliminasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imunisasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_transfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan_ibu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_down_score` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_golongan_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saraf_pusat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiovaskuler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gastrointestinal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_neurologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_integumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_reproduksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_muskuloskeletal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_menikah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pekerjaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepercayaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendidikan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pembayaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_bersama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bahasa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hambatan_belajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_belajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_gizi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perencanaan_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus_masalah`
+  MODIFY COLUMN IF EXISTS `id_condition_masalah` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_neonatus_rencana`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_awal_keperawatan_ranap_rencana`
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `pemeriksaan_fisik_lainnya` text NULL DEFAULT NULL AFTER `keterangan_denyut_femoral`;
 
 ALTER TABLE `penilaian_bayi_baru_lahir` MODIFY COLUMN IF EXISTS `pemeriksaan_penunjang` text NULL DEFAULT NULL AFTER `pemeriksaan_fisik_lainnya`;
@@ -1645,11 +3382,59 @@ ALTER TABLE `penilaian_bayi_baru_lahir` DROP FOREIGN KEY IF EXISTS `penilaian_ba
 
 ALTER TABLE `penilaian_bayi_baru_lahir` ADD CONSTRAINT `penilaian_bayi_baru_lahir_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_bayi_baru_lahir`
+  MODIFY COLUMN IF EXISTS `id_observation_penyakit_ibu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_antenatal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penyulit_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_maternal_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketuban` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_persalinan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pb_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld_lahir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_bayi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tatalaksana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_bishop_scor`
+  MODIFY COLUMN IF EXISTS `id_observation_pembukaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendataran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_station` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsistensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_posisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_dehidrasi` MODIFY COLUMN IF EXISTS `hasil_penilaian` text NULL DEFAULT NULL AFTER `penilaian_totalnilai`;
 
 ALTER TABLE `penilaian_dehidrasi` DROP FOREIGN KEY IF EXISTS `penilaian_dehidrasi_ibfk_2`;
 
 ALTER TABLE `penilaian_dehidrasi` ADD CONSTRAINT `penilaian_dehidrasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_dehidrasi`
+  MODIFY COLUMN IF EXISTS `id_observation_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mulut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernafasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_turgor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_fisioterapi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `informasi`;
 
@@ -1683,6 +3468,44 @@ ALTER TABLE `penilaian_fisioterapi` DROP FOREIGN KEY IF EXISTS `penilaian_fisiot
 
 ALTER TABLE `penilaian_fisioterapi` ADD CONSTRAINT `penilaian_fisioterapi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_fisioterapi`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_fisio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alat_bantu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prothesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_deformitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_adl` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengukuran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `penilaian_grace_scor`
+  MODIFY COLUMN IF EXISTS `id_observation_usia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_denyut_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sistolik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kreatinin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_killip` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_deviasi_st` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_troponin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_henti_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kategori` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_korban_kekerasan` MODIFY COLUMN IF EXISTS `kekerasan_yang_dialami` text NULL DEFAULT NULL AFTER `hubungan_orang_terdekat`;
 
 ALTER TABLE `penilaian_korban_kekerasan` MODIFY COLUMN IF EXISTS `dampak_kekerasan` text NULL DEFAULT NULL AFTER `yang_melakukan_kekerasan`;
@@ -1693,6 +3516,33 @@ ALTER TABLE `penilaian_korban_kekerasan` DROP FOREIGN KEY IF EXISTS `penilaian_k
 
 ALTER TABLE `penilaian_korban_kekerasan` ADD CONSTRAINT `penilaian_korban_kekerasan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_korban_kekerasan`
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saudara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hub_terdekat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kekerasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tempat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sering` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemicu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pelaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dampak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tanda` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pendampingan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_kelainan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepala` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_thoraks` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leher` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_abdomen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_genitalia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas_atas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas_bawah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_humptydumpty_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
@@ -1700,6 +3550,19 @@ ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` MODIFY COLUMN IF EXISTS `sara
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_anak_ibfk_2`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_anak`
+  MODIFY COLUMN IF EXISTS `id_observation_humpty1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_humpty7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_skrining` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhmorse_totalnilai`;
 
@@ -1709,6 +3572,18 @@ ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` DROP FOREIGN KEY IF EXISTS 
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_dewasa`
+  MODIFY COLUMN IF EXISTS `id_observation_morse1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_skrining` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuh_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
@@ -1716,6 +3591,23 @@ ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` MODIFY COLUMN IF EXISTS `
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_resiko_jatuh_geriatri_ibfk_1`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_geriatri_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_geriatri`
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jatuh11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_skrining` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhmorse_totalnilai`;
 
@@ -1725,6 +3617,18 @@ ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` DROP FOREIGN KEY IF EXISTS 
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_lansia_ibfk_1` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_lansia`
+  MODIFY COLUMN IF EXISTS `id_observation_morse1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_morse6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_skrining` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` MODIFY COLUMN IF EXISTS `hasil_skrining` text NULL DEFAULT NULL AFTER `penilaian_jatuhedmonson_totalnilai`;
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` MODIFY COLUMN IF EXISTS `saran` text NULL DEFAULT NULL AFTER `hasil_skrining`;
@@ -1733,13 +3637,59 @@ ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` DROP FOREIGN KEY IF EXIS
 
 ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri` ADD CONSTRAINT `penilaian_lanjutan_resiko_jatuh_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_lanjutan_resiko_jatuh_psikiatri`
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edmonson6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_skrining` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_saran` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_lanjutan_skrining_fungsional` DROP FOREIGN KEY IF EXISTS `penilaian_lanjutan_skrining_fungsional_ibfk_2`;
 
 ALTER TABLE `penilaian_lanjutan_skrining_fungsional` ADD CONSTRAINT `penilaian_lanjutan_skrining_fungsional_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_lanjutan_skrining_fungsional`
+  MODIFY COLUMN IF EXISTS `id_observation_barthel1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_barthel10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_level_kecemasan_ranap_anak` DROP FOREIGN KEY IF EXISTS `penilaian_level_kecemasan_ranap_anak_ibfk_2`;
 
 ALTER TABLE `penilaian_level_kecemasan_ranap_anak` ADD CONSTRAINT `penilaian_level_kecemasan_ranap_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_level_kecemasan_ranap_anak`
+  MODIFY COLUMN IF EXISTS `id_observation_ansietas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketegangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ketakutan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tidur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecerdasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_depresi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_somatik_otot` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_somatik_sensorik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardiovaskular` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respiratori` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencernaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urogenital` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_otonom` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_wawancara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_mcu` MODIFY COLUMN IF EXISTS `proc_mastoideus` enum('Tidak Ada','Ada','Normal','Tidak Normal','-') NOT NULL AFTER `selaput_pendengaran`;
 
@@ -1755,11 +3705,73 @@ ALTER TABLE `penilaian_mcu` DROP FOREIGN KEY IF EXISTS `penilaian_mcu_ibfk_2`;
 
 ALTER TABLE `penilaian_mcu` ADD CONSTRAINT `penilaian_mcu_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_mcu`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klasifikasi_bmi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lingkar_pinggang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_pinggang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_telinga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hidung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mulut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_leher` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_paru` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mamae` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_abdomen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_punggung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kulit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekstrimitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_genitalia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spirometri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gaya_hidup` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_anjuran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_hemodialisa` MODIFY COLUMN IF EXISTS `edukasi` text NOT NULL AFTER `anti_hcv`;
 
 ALTER TABLE `penilaian_medis_hemodialisa` DROP FOREIGN KEY IF EXISTS `penilaian_medis_hemodialisa_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_hemodialisa` ADD CONSTRAINT `penilaian_medis_hemodialisa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_hemodialisa`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_ginjal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_dialisis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_serologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1776,6 +3788,33 @@ ALTER TABLE `penilaian_medis_igd` MODIFY COLUMN IF EXISTS `diagnosis` text NOT N
 ALTER TABLE `penilaian_medis_igd` DROP FOREIGN KEY IF EXISTS `penilaian_medis_igd_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_igd` ADD CONSTRAINT `penilaian_medis_igd_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_igd`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1795,6 +3834,32 @@ ALTER TABLE `penilaian_medis_ralan` DROP FOREIGN KEY IF EXISTS `penilaian_medis_
 
 ALTER TABLE `penilaian_medis_ralan` ADD CONSTRAINT `penilaian_medis_ralan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsul_rujuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -1812,6 +3877,32 @@ ALTER TABLE `penilaian_medis_ralan_anak` MODIFY COLUMN IF EXISTS `konsul` text N
 ALTER TABLE `penilaian_medis_ralan_anak` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_anak_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_anak` ADD CONSTRAINT `penilaian_medis_ralan_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_anak`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsul` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1844,6 +3935,33 @@ ALTER TABLE `penilaian_medis_ralan_bedah` MODIFY COLUMN IF EXISTS `edukasi` text
 ALTER TABLE `penilaian_medis_ralan_bedah` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_bedah_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_bedah` ADD CONSTRAINT `penilaian_medis_ralan_bedah_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_bedah`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_bedah_mulut` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1879,6 +3997,34 @@ ALTER TABLE `penilaian_medis_ralan_bedah_mulut` DROP FOREIGN KEY IF EXISTS `peni
 
 ALTER TABLE `penilaian_medis_ralan_bedah_mulut` ADD CONSTRAINT `penilaian_medis_ralan_bedah_mulut_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_bedah_mulut`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_wajah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigigeligi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXISTS `gejala_menyertai` text NULL DEFAULT NULL AFTER `keluhan_utama`;
@@ -1912,6 +4058,42 @@ ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` MODIFY COLUMN IF EXI
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_gawat_darurat_psikiatri_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri` ADD CONSTRAINT `penilaian_medis_ralan_gawat_darurat_psikiatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_gawat_darurat_psikiatri`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gejala` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_kehamilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sosial` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faktor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_kelainan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikiatrik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana_target` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pulang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_geriatri` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1949,9 +4131,70 @@ ALTER TABLE `penilaian_medis_ralan_geriatri` DROP FOREIGN KEY IF EXISTS `penilai
 
 ALTER TABLE `penilaian_medis_ralan_geriatri` ADD CONSTRAINT `penilaian_medis_ralan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_geriatri`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tulang_belakang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_integument` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gds` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_sosial` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mmse` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fungsional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_jantung` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_jantung_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_jantung` ADD CONSTRAINT `penilaian_medis_ralan_jantung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_jantung`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -1970,6 +4213,41 @@ ALTER TABLE `penilaian_medis_ralan_kandungan` MODIFY COLUMN IF EXISTS `konsul` t
 ALTER TABLE `penilaian_medis_ralan_kandungan` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_kandungan_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_kandungan` ADD CONSTRAINT `penilaian_medis_ralan_kandungan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_kandungan`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ultra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsul` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inspekulo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rt` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2001,6 +4279,31 @@ ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` DROP FOREIGN KEY IF EXISTS `
 
 ALTER TABLE `penilaian_medis_ralan_kulitdankelamin` ADD CONSTRAINT `penilaian_medis_ralan_kulitdankelamin_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_kulitdankelamin`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statusderma` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -2018,6 +4321,45 @@ ALTER TABLE `penilaian_medis_ralan_mata` MODIFY COLUMN IF EXISTS `edukasi` text 
 ALTER TABLE `penilaian_medis_ralan_mata` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_mata_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_mata` ADD CONSTRAINT `penilaian_medis_ralan_mata_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_mata`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_visus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_con` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cornea` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_coa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pupil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lensa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fundus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_papil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_retina` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_makula` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mbo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tes` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosisbdg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_neurologi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2051,6 +4393,32 @@ ALTER TABLE `penilaian_medis_ralan_neurologi` DROP FOREIGN KEY IF EXISTS `penila
 
 ALTER TABLE `penilaian_medis_ralan_neurologi` ADD CONSTRAINT `penilaian_medis_ralan_neurologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_neurologi`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_orthopedi` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -2083,6 +4451,33 @@ ALTER TABLE `penilaian_medis_ralan_orthopedi` DROP FOREIGN KEY IF EXISTS `penila
 
 ALTER TABLE `penilaian_medis_ralan_orthopedi` ADD CONSTRAINT `penilaian_medis_ralan_orthopedi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_orthopedi`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
@@ -2114,6 +4509,33 @@ ALTER TABLE `penilaian_medis_ralan_paru` MODIFY COLUMN IF EXISTS `edukasi` text 
 ALTER TABLE `penilaian_medis_ralan_paru` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_paru_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_paru` ADD CONSTRAINT `penilaian_medis_ralan_paru_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_paru`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2148,6 +4570,32 @@ ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` MODIFY COLUMN IF EXISTS `eduk
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_penyakit_dalam_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_penyakit_dalam` ADD CONSTRAINT `penilaian_medis_ralan_penyakit_dalam_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_penyakit_dalam`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ralan_psikiatrik` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2195,6 +4643,32 @@ ALTER TABLE `penilaian_medis_ralan_psikiatrik` DROP FOREIGN KEY IF EXISTS `penil
 
 ALTER TABLE `penilaian_medis_ralan_psikiatrik` ADD CONSTRAINT `penilaian_medis_ralan_psikiatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_psikiatrik`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikiatrik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsul_rujuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `keluhan_utama` text NULL DEFAULT NULL AFTER `hubungan`;
 
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` MODIFY COLUMN IF EXISTS `rps` text NULL DEFAULT NULL AFTER `keluhan_utama`;
@@ -2215,6 +4689,31 @@ ALTER TABLE `penilaian_medis_ralan_rehab_medik` DROP FOREIGN KEY IF EXISTS `peni
 
 ALTER TABLE `penilaian_medis_ralan_rehab_medik` ADD CONSTRAINT `penilaian_medis_ralan_rehab_medik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_rehab_medik`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_jatuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_resiko_nutrisional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan_fungsional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_medis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_fungsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `keluhan_utama`;
 
 ALTER TABLE `penilaian_medis_ralan_tht` MODIFY COLUMN IF EXISTS `rpd` text NOT NULL AFTER `rps`;
@@ -2231,9 +4730,72 @@ ALTER TABLE `penilaian_medis_ralan_tht` DROP FOREIGN KEY IF EXISTS `penilaian_me
 
 ALTER TABLE `penilaian_medis_ralan_tht` ADD CONSTRAINT `penilaian_medis_ralan_tht_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ralan_tht`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tes_pendengaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis_banding` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tatalaksana` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ralan_urologi` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ralan_urologi_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ralan_urologi` ADD CONSTRAINT `penilaian_medis_ralan_urologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ralan_urologi`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_kebiasaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_operasi_urologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_radiologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ranap` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2253,9 +4815,67 @@ ALTER TABLE `penilaian_medis_ranap` DROP FOREIGN KEY IF EXISTS `penilaian_medis_
 
 ALTER TABLE `penilaian_medis_ranap` ADD CONSTRAINT `penilaian_medis_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ranap`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lokalis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rad` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ranap_jantung` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_jantung_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ranap_jantung` ADD CONSTRAINT `penilaian_medis_ranap_jantung_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ranap_jantung`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_nutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_medis_ranap_kandungan` MODIFY COLUMN IF EXISTS `keluhan_utama` text NOT NULL AFTER `hubungan`;
 
@@ -2275,6 +4895,41 @@ ALTER TABLE `penilaian_medis_ranap_kandungan` DROP FOREIGN KEY IF EXISTS `penila
 
 ALTER TABLE `penilaian_medis_ranap_kandungan` ADD CONSTRAINT `penilaian_medis_ranap_kandungan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ranap_kandungan`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tfu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_djj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ultra` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kardio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_his` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inspekulo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rt` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ranap_neonatus` MODIFY COLUMN IF EXISTS `pemeriksaan_regional` text NOT NULL AFTER `kelainan_lainnya`;
 
 ALTER TABLE `penilaian_medis_ranap_neonatus` MODIFY COLUMN IF EXISTS `lab` text NOT NULL AFTER `pemeriksaan_regional`;
@@ -2293,9 +4948,66 @@ ALTER TABLE `penilaian_medis_ranap_neonatus` DROP FOREIGN KEY IF EXISTS `penilai
 
 ALTER TABLE `penilaian_medis_ranap_neonatus` ADD CONSTRAINT `penilaian_medis_ranap_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_medis_ranap_neonatus`
+  MODIFY COLUMN IF EXISTS `id_observation_obstetri_ibu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skrining_ibu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_obstetri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_faktor_risiko` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_persalinan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penilaian_awal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_apgar_10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_down_score` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ld` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kelainan_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_regional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_radiologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_medis_ranap_psikiatrik` DROP FOREIGN KEY IF EXISTS `penilaian_medis_ranap_psikiatrik_ibfk_2`;
 
 ALTER TABLE `penilaian_medis_ranap_psikiatrik` ADD CONSTRAINT `penilaian_medis_ranap_psikiatrik_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_medis_ranap_psikiatrik`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikiatrik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gcs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ket_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_konsul_rujuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `riwayat_penyakit_keluhan` text NULL DEFAULT NULL AFTER `kebutuhan_ruang_perawatan`;
 
@@ -2310,6 +5022,20 @@ ALTER TABLE `penilaian_pasien_imunitas_rendah` MODIFY COLUMN IF EXISTS `diagnosa
 ALTER TABLE `penilaian_pasien_imunitas_rendah` DROP FOREIGN KEY IF EXISTS `penilaian_pasien_imunitas_rendah_ibfk_2`;
 
 ALTER TABLE `penilaian_pasien_imunitas_rendah` ADD CONSTRAINT `penilaian_pasien_imunitas_rendah_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_pasien_imunitas_rendah`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_tambahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mengetahui` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ruang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vaksinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_pasien_keracunan` MODIFY COLUMN IF EXISTS `keluhan` text NULL DEFAULT NULL AFTER `keterangan_tempat_kejadian`;
 
@@ -2327,6 +5053,32 @@ ALTER TABLE `penilaian_pasien_keracunan` DROP FOREIGN KEY IF EXISTS `penilaian_p
 
 ALTER TABLE `penilaian_pasien_keracunan` ADD CONSTRAINT `penilaian_pasien_keracunan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_pasien_keracunan`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tempat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hamil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_menyusui` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penyebab` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemaparan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kejadian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bau` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pupil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urine` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `keluhan_yang_dirasakan_saat_ini` text NULL DEFAULT NULL AFTER `kebutuhan_ruang_rawat`;
 
 ALTER TABLE `penilaian_pasien_penyakit_menular` MODIFY COLUMN IF EXISTS `riwayat_penyakit_keluarga` text NULL DEFAULT NULL AFTER `keluhan_yang_dirasakan_saat_ini`;
@@ -2341,6 +5093,23 @@ ALTER TABLE `penilaian_pasien_penyakit_menular` DROP FOREIGN KEY IF EXISTS `peni
 
 ALTER TABLE `penilaian_pasien_penyakit_menular` ADD CONSTRAINT `penilaian_pasien_penyakit_menular_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_pasien_penyakit_menular`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_tambahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_informasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mengetahui` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_serumah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_transmisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ruang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_vaksinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `diagnosa` text NOT NULL AFTER `tanggal`;
 
 ALTER TABLE `penilaian_pasien_terminal` MODIFY COLUMN IF EXISTS `rps` text NOT NULL AFTER `diagnosa`;
@@ -2353,9 +5122,63 @@ ALTER TABLE `penilaian_pasien_terminal` DROP FOREIGN KEY IF EXISTS `penilaian_pa
 
 ALTER TABLE `penilaian_pasien_terminal` ADD CONSTRAINT `penilaian_pasien_terminal_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_pasien_terminal`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rps` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rpd` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan_umum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tahap_ajal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tanda_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spiritual` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_pre_anestesi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_anestesi_ibfk_2`;
 
 ALTER TABLE `penilaian_pre_anestesi` ADD CONSTRAINT `penilaian_pre_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_pre_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_tanggal_operasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rencana_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_io2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_cardio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_paru` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_abdomen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_extrimitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_endokrin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_ginjal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_obatobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_laborat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi_obat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alkohol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebiasaan_obat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_medis_cardio` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_medis_respiratory` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_medis_endocrine` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_medis_lainnya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_puasa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_catatan_khusus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `perencanaan` text NULL DEFAULT NULL AFTER `asesmen`;
 
@@ -2370,6 +5193,39 @@ ALTER TABLE `penilaian_pre_induksi` MODIFY COLUMN IF EXISTS `teknik_regional_kom
 ALTER TABLE `penilaian_pre_induksi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_induksi_ibfk_2`;
 
 ALTER TABLE `penilaian_pre_induksi` ADD CONSTRAINT `penilaian_pre_induksi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_pre_induksi`
+  MODIFY COLUMN IF EXISTS `id_observation_tensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ekg` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lain_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asesmen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_infus_perifier` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cvc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_posisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_premedikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_induksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_face_mask` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nasopharing` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ett` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lma` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tracheostomi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bronchoscopi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_glidescopi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tatalaksana_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intubasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sulit_ventilasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sulit_intubasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ventilasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_regional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kateter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_komplikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_perencanaan` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_pre_operasi` MODIFY COLUMN IF EXISTS `ringkasan_klinik` text NULL DEFAULT NULL AFTER `kd_dokter`;
 
@@ -2389,11 +5245,29 @@ ALTER TABLE `penilaian_pre_operasi` DROP FOREIGN KEY IF EXISTS `penilaian_pre_op
 
 ALTER TABLE `penilaian_pre_operasi` ADD CONSTRAINT `penilaian_pre_operasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_pre_operasi`
+  MODIFY COLUMN IF EXISTS `id_observation_ringkasan_klinik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemeriksaan_diagnostik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_psikologi` MODIFY COLUMN IF EXISTS `ciri_menyolok` text NOT NULL AFTER `penggunaan_kata`;
 
 ALTER TABLE `penilaian_psikologi` DROP FOREIGN KEY IF EXISTS `penilaian_psikologi_ibfk_2`;
 
 ALTER TABLE `penilaian_psikologi` ADD CONSTRAINT `penilaian_psikologi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_psikologi`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_observasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ciri_menyolok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_psikotes` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kepribadian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikodinamika` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_psikologi_klinis` MODIFY COLUMN IF EXISTS `ket_anamnesis` text NULL DEFAULT NULL AFTER `tujuan_pemeriksaan`;
 
@@ -2419,13 +5293,65 @@ ALTER TABLE `penilaian_psikologi_klinis` DROP FOREIGN KEY IF EXISTS `penilaian_p
 
 ALTER TABLE `penilaian_psikologi_klinis` ADD CONSTRAINT `penilaian_psikologi_klinis_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_psikologi_klinis`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_penyakit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_permasalahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_hidup` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_patologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_psikotes` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamika` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_manifestasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana_intervensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pelaksanaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_risiko_dekubitus` DROP FOREIGN KEY IF EXISTS `penilaian_risiko_dekubitus_ibfk_2`;
 
 ALTER TABLE `penilaian_risiko_dekubitus` ADD CONSTRAINT `penilaian_risiko_dekubitus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_risiko_dekubitus`
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_mental` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktifitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mobilitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inkontinensia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kategori` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_risiko_jatuh_neonatus` DROP FOREIGN KEY IF EXISTS `penilaian_risiko_jatuh_neonatus_ibfk_2`;
 
 ALTER TABLE `penilaian_risiko_jatuh_neonatus` ADD CONSTRAINT `penilaian_risiko_jatuh_neonatus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_risiko_jatuh_neonatus`
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_intervensi9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sasaran1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sasaran2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sasaran3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sasaran4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_evaluasi3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
 
@@ -2433,21 +5359,120 @@ ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` DROP FOREIGN KEY IF EXI
 
 ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri` ADD CONSTRAINT `penilaian_tambahan_beresiko_melarikan_diri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_tambahan_beresiko_melarikan_diri`
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_melarikan_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_penolakan_pengobatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_usia_dibawah_35` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_laki_laki` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_diagnosis_skizofrenia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_belum_menikah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_penggunaan_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_diagnosis_gangguan_kepribadian` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_kriminal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_anti_treatment` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_penggunaan_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_kebosanan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_perintah_halusinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_hilangnya_kontrol_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_seksual_tidak_wajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_kemarahan_frustasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_ketakutan_perawatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencegahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_level_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_tambahan_bunuh_diri` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
 
 ALTER TABLE `penilaian_tambahan_bunuh_diri` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_bunuh_diri_ibfk_2`;
 
 ALTER TABLE `penilaian_tambahan_bunuh_diri` ADD CONSTRAINT `penilaian_tambahan_bunuh_diri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_tambahan_bunuh_diri`
+  MODIFY COLUMN IF EXISTS `id_observation_statik_hidup_sendiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_upaya_suicide` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_keluarga_suicide` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_diagnosa_gangguan_jiwa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_disabilitas_berat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_berpisah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_kehilangan_kerja` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_ide_bunuh_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_maksud_suicide` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_stress_berat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_keputusasaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_kejadian_signifikan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_kehilangan_kontrol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_penggunaan_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencegahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_level_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_tambahan_geriatri` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_geriatri_ibfk_2`;
 
 ALTER TABLE `penilaian_tambahan_geriatri` ADD CONSTRAINT `penilaian_tambahan_geriatri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nik`) REFERENCES `pegawai` (`nik`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_tambahan_geriatri`
+  MODIFY COLUMN IF EXISTS `id_observation_asal_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_medis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_telinga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_sinus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_antibiotik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_pneumonia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_abses` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_sariawan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_memerlukan_antibiotik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_infeksi_dalam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_immunodefisiensi_primer` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_jenis_kangker` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_immuno_infeksi_oportunistik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tidur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat_tidur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_olahraga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mobilitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawatan_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktifitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rasa_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skala_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` MODIFY COLUMN IF EXISTS `faktor_faktor_pencegahan` text NULL DEFAULT NULL AFTER `dinamis_skortotal`;
 
 ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` DROP FOREIGN KEY IF EXISTS `penilaian_tambahan_perilaku_kekerasan_ibfk_2`;
 
 ALTER TABLE `penilaian_tambahan_perilaku_kekerasan` ADD CONSTRAINT `penilaian_tambahan_perilaku_kekerasan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_tambahan_perilaku_kekerasan`
+  MODIFY COLUMN IF EXISTS `id_observation_statik_insiden_kekerasan_baru_ini` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_penggunaan_senjata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_laki_laki` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_usia_dibawah_35` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_riwayat_kriminal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_ide_kekerasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_kekerasan_anak_anak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_peran_dalam_hidup` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_penggunaan_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_statik_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_ide_melukai_orang_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_akses_kekerasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_ide_paranoid` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_perintah_halusinasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_frustasi_agitasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_kesenangan_kekerasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_seksual_tidak_wajar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_hilangnya_kontrol_diri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_pengguaan_napza` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dinamis_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pencegahan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_level_skor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penilaian_terapi_wicara` MODIFY COLUMN IF EXISTS `diagnosa_terapi_wicara` text NULL DEFAULT NULL AFTER `tanggal`;
 
@@ -2487,6 +5512,29 @@ ALTER TABLE `penilaian_terapi_wicara` DROP FOREIGN KEY IF EXISTS `penilaian_tera
 
 ALTER TABLE `penilaian_terapi_wicara` ADD CONSTRAINT `penilaian_terapi_wicara_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `penilaian_terapi_wicara`
+  MODIFY COLUMN IF EXISTS `id_observation_anamnesa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_medis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_wicara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bahasa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anatomis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisiologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktifitas_oral` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_artikulasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suara` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_menelan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_komunikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rencana_terapi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `provokes` enum('-','Proses Penyakit','Benturan','Lain-lain') NOT NULL AFTER `nyeri`;
 
 ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `quality` enum('-','Seperti Tertusuk','Berdenyut','Teriris','Tertindih','Tertiban','Lain-lain') NOT NULL AFTER `ket_provokes`;
@@ -2496,6 +5544,11 @@ ALTER TABLE `penilaian_ulang_nyeri` MODIFY COLUMN IF EXISTS `nyeri_hilang` enum(
 ALTER TABLE `penilaian_ulang_nyeri` DROP FOREIGN KEY IF EXISTS `penilaian_ulang_nyeri_ibfk_2`;
 
 ALTER TABLE `penilaian_ulang_nyeri` ADD CONSTRAINT `penilaian_ulang_nyeri_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `penilaian_ulang_nyeri`
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skala_nyeri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `penjab` ADD COLUMN IF NOT EXISTS `email` varchar(50) NOT NULL DEFAULT '' AFTER `no_telp`;
 
@@ -2510,6 +5563,22 @@ ALTER TABLE `penyakit` MODIFY COLUMN IF EXISTS `deskripsi_panjang` varchar(300) 
 ALTER TABLE `perencanaan_pemulangan` DROP FOREIGN KEY IF EXISTS `perencanaan_pemulangan_ibfk_2`;
 
 ALTER TABLE `perencanaan_pemulangan` ADD CONSTRAINT `perencanaan_pemulangan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `perencanaan_pemulangan`
+  MODIFY COLUMN IF EXISTS `id_observation_rencana_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alasan_masuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pengaruh_ri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_antisipasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bantuan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinggal_sendiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_peralatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawatan_khusus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebutuhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri_kronis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi_keterampilan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nama_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `permintaan_binrohtal` DROP FOREIGN KEY IF EXISTS `permintaan_binrohtal_ibfk_3`;
 
@@ -2634,9 +5703,23 @@ ALTER TABLE `rekonsiliasi_obat` DROP FOREIGN KEY IF EXISTS `rekonsiliasi_obat_ib
 
 ALTER TABLE `rekonsiliasi_obat` ADD CONSTRAINT `rekonsiliasi_obat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `rekonsiliasi_obat`
+  MODIFY COLUMN IF EXISTS `id_observation_saat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `rekonsiliasi_obat_detail_obat`
+  MODIFY COLUMN IF EXISTS `id_observation_obat` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `rekonsiliasi_obat_konfirmasi` DROP FOREIGN KEY IF EXISTS `rekonsiliasi_obat_konfirmasi_ibfk_2`;
 
 ALTER TABLE `rekonsiliasi_obat_konfirmasi` ADD CONSTRAINT `rekonsiliasi_obat_konfirmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `rekonsiliasi_obat_konfirmasi`
+  MODIFY COLUMN IF EXISTS `id_observation_diterima` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dikonfirmasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diserahkan` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `resep_dokter` ADD INDEX IF NOT EXISTS resep_dokter_ibfk_3 (`no_resep`, `kode_brng`) USING BTREE;
 
@@ -2680,6 +5763,24 @@ ALTER TABLE `resume_pasien` DROP FOREIGN KEY IF EXISTS `resume_pasien_ibfk_2`;
 
 ALTER TABLE `resume_pasien` ADD CONSTRAINT `resume_pasien_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `resume_pasien`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laborat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kondisi_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_obat_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `diagnosa_utama` varchar(200) NOT NULL AFTER `obat_di_rs`;
 
 ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `diagnosa_sekunder` varchar(200) NOT NULL AFTER `kd_diagnosa_utama`;
@@ -2701,6 +5802,35 @@ ALTER TABLE `resume_pasien_ranap` MODIFY COLUMN IF EXISTS `prosedur_sekunder3` v
 ALTER TABLE `resume_pasien_ranap` DROP FOREIGN KEY IF EXISTS `resume_pasien_ranap_ibfk_2`;
 
 ALTER TABLE `resume_pasien_ranap` ADD CONSTRAINT `resume_pasien_ranap_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `resume_pasien_ranap`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_awal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jalannya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_laborat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lab_belum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat_di_rs` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diet` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_keluar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keadaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dilanjutkan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_communication_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur_sekunder3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_obat_pulang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `returjual` DROP FOREIGN KEY IF EXISTS `returjual_ibfk_6`;
 
@@ -2935,6 +6065,19 @@ ALTER TABLE `signin_sebelum_anestesi` DROP FOREIGN KEY IF EXISTS `signin_sebelum
 
 ALTER TABLE `signin_sebelum_anestesi` ADD CONSTRAINT `signin_sebelum_anestesi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `signin_sebelum_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_sncn` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_identitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penandaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aspirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kehilangan_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesiapan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `signout_sebelum_menutup_luka` DROP FOREIGN KEY IF EXISTS `signout_sebelum_menutup_luka_ibfk_2`;
 
 ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menutup_luka_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip_perawat_ok`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -2946,6 +6089,23 @@ ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menut
 ALTER TABLE `signout_sebelum_menutup_luka` DROP FOREIGN KEY IF EXISTS `signout_sebelum_menutup_luka_ibfk_4`;
 
 ALTER TABLE `signout_sebelum_menutup_luka` ADD CONSTRAINT `signout_sebelum_menutup_luka_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `signout_sebelum_menutup_luka`
+  MODIFY COLUMN IF EXISTS `id_observation_sncn` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_kasa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_instrumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_alat_tajam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_specimen_label` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_specimen_formulir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinjau_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinjau_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tinjau_ok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pemulihan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skdp_bpjs` DROP FOREIGN KEY IF EXISTS `skdp_bpjs_ibfk_2`;
 
@@ -2959,6 +6119,17 @@ ALTER TABLE `skor_aldrette_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_aldr
 
 ALTER TABLE `skor_aldrette_pasca_anestesi` ADD CONSTRAINT `skor_aldrette_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skor_aldrette_pasca_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respirasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tekanan_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_warna_kulit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skor_bromage_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_bromage_pasca_anestesi_ibfk_2`;
 
 ALTER TABLE `skor_bromage_pasca_anestesi` ADD CONSTRAINT `skor_bromage_pasca_anestesi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -2966,6 +6137,12 @@ ALTER TABLE `skor_bromage_pasca_anestesi` ADD CONSTRAINT `skor_bromage_pasca_ane
 ALTER TABLE `skor_bromage_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_bromage_pasca_anestesi_ibfk_3`;
 
 ALTER TABLE `skor_bromage_pasca_anestesi` ADD CONSTRAINT `skor_bromage_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skor_bromage_pasca_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_bromage` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skor_steward_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_steward_pasca_anestesi_ibfk_2`;
 
@@ -2975,117 +6152,612 @@ ALTER TABLE `skor_steward_pasca_anestesi` DROP FOREIGN KEY IF EXISTS `skor_stewa
 
 ALTER TABLE `skor_steward_pasca_anestesi` ADD CONSTRAINT `skor_steward_pasca_anestesi_ibfk_3` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skor_steward_pasca_anestesi`
+  MODIFY COLUMN IF EXISTS `id_observation_kesadaran` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernapasan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gerakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_instruksi` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_adiksi_nikotin` DROP FOREIGN KEY IF EXISTS `skrining_adiksi_nikotin_ibfk_2`;
 
 ALTER TABLE `skrining_adiksi_nikotin` ADD CONSTRAINT `skrining_adiksi_nikotin_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_adiksi_nikotin`
+  MODIFY COLUMN IF EXISTS `id_observation_rokok_dihisap` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_menyalakan_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tidak_rela` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jam_pertama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rasa_ingin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sakit_berat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skala_motivasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_anemia` DROP FOREIGN KEY IF EXISTS `skrining_anemia_ibfk_2`;
 
 ALTER TABLE `skrining_anemia` ADD CONSTRAINT `skrining_anemia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_anemia`
+  MODIFY COLUMN IF EXISTS `id_observation_mudah_lelah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_buah_sayur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_protein_hewani` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_masalah_pubertas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_ims` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kekerasan_seksual` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sudah_menstruasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gangguan_menstruasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tambah_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kelainan_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluarga_thalasemia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rambut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kulit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bekas_suntikan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kuku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tanda_klinis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jenis_anemia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_curb65` DROP FOREIGN KEY IF EXISTS `skrining_curb65_ibfk_2`;
 
 ALTER TABLE `skrining_curb65` ADD CONSTRAINT `skrining_curb65_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_curb65`
+  MODIFY COLUMN IF EXISTS `id_observation_confusion` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_urea` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_respiratory_rate` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_blood_pressure` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_diabetes_melitus` DROP FOREIGN KEY IF EXISTS `skrining_diabetes_melitus_ibfk_2`;
 
 ALTER TABLE `skrining_diabetes_melitus` ADD CONSTRAINT `skrining_diabetes_melitus_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_diabetes_melitus`
+  MODIFY COLUMN IF EXISTS `id_observation_sering_lapar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sering_haus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sering_bak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penurunan_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_dm` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_dm_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_alkohol_rokok_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_makan_manis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_istirahat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_buah_sayur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klasifikasi_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gds` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gdp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_frailty_syndrome` DROP FOREIGN KEY IF EXISTS `skrining_frailty_syndrome_ibfk_2`;
 
 ALTER TABLE `skrining_frailty_syndrome` ADD CONSTRAINT `skrining_frailty_syndrome_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_frailty_syndrome`
+  MODIFY COLUMN IF EXISTS `id_observation_resistensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tidak_pernah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kanker` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gagal_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ginjal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri_dada` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_serangan_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_stroke` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_asma` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nyeri_sendi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_paru_kronis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hipertensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diabetes` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_skor_penyakit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usaha_berjalan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_berat_badan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_gizi` DROP FOREIGN KEY IF EXISTS `skrining_gizi_ibfk_2`;
 
 ALTER TABLE `skrining_gizi` ADD CONSTRAINT `skrining_gizi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_gizi`
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_must_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_must_penurunan_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_must_penyakit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_gizi_kehamilan` DROP FOREIGN KEY IF EXISTS `skrining_gizi_kehamilan_ibfk_2`;
 
 ALTER TABLE `skrining_gizi_kehamilan` ADD CONSTRAINT `skrining_gizi_kehamilan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_gizi_kehamilan`
+  MODIFY COLUMN IF EXISTS `id_observation_gizi_asupan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gizi_metabolisme` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gizi_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gizi_hb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_hipertensi` DROP FOREIGN KEY IF EXISTS `skrining_hipertensi_ibfk_2`;
 
 ALTER TABLE `skrining_hipertensi` ADD CONSTRAINT `skrining_hipertensi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_hipertensi`
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_hipertensi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_alkohol_rokok_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_makan_asin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_istirahat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_buah_sayur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klasifikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sistole` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_diastole` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_indra_pendengaran` DROP FOREIGN KEY IF EXISTS `skrining_indra_pendengaran_ibfk_2`;
 
 ALTER TABLE `skrining_indra_pendengaran` ADD CONSTRAINT `skrining_indra_pendengaran_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_indra_pendengaran`
+  MODIFY COLUMN IF EXISTS `id_observation_curiga_tuli` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk_tuli` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_presbikusis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tes_bisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_congek` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk_congek` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_serumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk_serumen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_instrumen_acrs` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_acrs_ibfk_2`;
 
 ALTER TABLE `skrining_instrumen_acrs` ADD CONSTRAINT `skrining_instrumen_acrs_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_instrumen_acrs`
+  MODIFY COLUMN IF EXISTS `id_observation_acrs1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_acrs10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_instrumen_amt` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_amt_ibfk_2`;
 
 ALTER TABLE `skrining_instrumen_amt` ADD CONSTRAINT `skrining_instrumen_amt_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_amt`
+  MODIFY COLUMN IF EXISTS `id_observation_amt1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_amt10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_instrumen_esat` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_esat_ibfk_2`;
 
 ALTER TABLE `skrining_instrumen_esat` ADD CONSTRAINT `skrining_instrumen_esat_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_instrumen_esat`
+  MODIFY COLUMN IF EXISTS `id_observation_esat1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_esat10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_catatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_instrumen_sdq` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_sdq_ibfk_2`;
 
 ALTER TABLE `skrining_instrumen_sdq` ADD CONSTRAINT `skrining_instrumen_sdq_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_instrumen_sdq`
+  MODIFY COLUMN IF EXISTS `id_observation_sdq1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq12` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq13` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq14` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq15` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq16` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq17` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq18` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq19` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq20` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq21` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq22` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq23` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq24` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sdq25` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_emosional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perilaku` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hiperaktivitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_teman_sebaya` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kekuatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesulitan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_instrumen_srq` DROP FOREIGN KEY IF EXISTS `skrining_instrumen_srq_ibfk_2`;
 
 ALTER TABLE `skrining_instrumen_srq` ADD CONSTRAINT `skrining_instrumen_srq_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_instrumen_srq`
+  MODIFY COLUMN IF EXISTS `id_observation_srq1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq12` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq13` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq14` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq15` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq16` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq17` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq18` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq19` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_srq20` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_kanker_kolorektal` DROP FOREIGN KEY IF EXISTS `skrining_kanker_kolorektal_ibfk_2`;
 
 ALTER TABLE `skrining_kanker_kolorektal` ADD CONSTRAINT `skrining_kanker_kolorektal_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kanker_kolorektal`
+  MODIFY COLUMN IF EXISTS `id_observation_polip` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bab_berdarah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_reseksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_colok_dubur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_samar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_kekerasan_pada_perempuan` DROP FOREIGN KEY IF EXISTS `skrining_kekerasan_pada_perempuan_ibfk_2`;
 
 ALTER TABLE `skrining_kekerasan_pada_perempuan` ADD CONSTRAINT `skrining_kekerasan_pada_perempuan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_kekerasan_pada_perempuan`
+  MODIFY COLUMN IF EXISTS `id_observation_menggambarkan_hubungan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_berdebat_dengan_pasangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pertengkaran_membuat_sedih` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pertengkaran_menghasilkan_pukulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernah_merasa_takut_dengan_pasangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pasangan_melecehkan_secara_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pasangan_melecehkan_secara_imosional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pasangan_melecehkan_secara_seksual` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_kesehatan_gigi_mulut_balita` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_balita_ibfk_2`;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_balita` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_balita_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_balita`
+  MODIFY COLUMN IF EXISTS `id_observation_pernah_periksa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sudah_tumbuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jumlah_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebersihan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_susu_botol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mengemil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sikat_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mengemut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lidah_kotor` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_celah_bibir` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_dewasa` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_dewasa_ibfk_2`;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_dewasa` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_kesehatan_gigi_mulut_dewasa`
+  MODIFY COLUMN IF EXISTS `id_observation_kontrol_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_bungsu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_hilang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_berlubang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_kesehatan_gigi_mulut_lansia` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_lansia_ibfk_2`;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_lansia` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_lansia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_gigi_mulut_lansia`
+  MODIFY COLUMN IF EXISTS `id_observation_kontrol_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pola_makan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sikat_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_palsu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_berfungsi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mukosa_mulut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_remaja` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_gigi_mulut_remaja_ibfk_2`;
 
 ALTER TABLE `skrining_kesehatan_gigi_mulut_remaja` ADD CONSTRAINT `skrining_kesehatan_gigi_mulut_remaja_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_kesehatan_gigi_mulut_remaja`
+  MODIFY COLUMN IF EXISTS `id_observation_pernah_periksa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jumlah_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kebersihan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_berlubang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gusi_berdarah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_karang_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gigi_tidak_teratur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sikat_gigi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sariawan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_kesehatan_penglihatan` DROP FOREIGN KEY IF EXISTS `skrining_kesehatan_penglihatan_ibfk_2`;
 
 ALTER TABLE `skrining_kesehatan_penglihatan` ADD CONSTRAINT `skrining_kesehatan_penglihatan_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_kesehatan_penglihatan`
+  MODIFY COLUMN IF EXISTS `id_observation_mata_luar` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tajam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_buta_warna` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kacamata` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_visus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_refraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk_refraksi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_katarak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rujuk_katarak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_nutrisi_anak` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_anak_ibfk_2`;
 
 ALTER TABLE `skrining_nutrisi_anak` ADD CONSTRAINT `skrining_nutrisi_anak_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_nutrisi_anak`
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_strong_kurus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_strong_penurunan_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_strong_asupan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_strong_penyakit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dietisien` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_nutrisi_dewasa` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_dewasa_ibfk_2`;
 
 ALTER TABLE `skrining_nutrisi_dewasa` ADD CONSTRAINT `skrining_nutrisi_dewasa_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_nutrisi_dewasa`
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mst1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mst2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_nutrisi_lansia` DROP FOREIGN KEY IF EXISTS `skrining_nutrisi_lansia_ibfk_2`;
 
 ALTER TABLE `skrining_nutrisi_lansia` ADD CONSTRAINT `skrining_nutrisi_lansia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_nutrisi_lansia`
+  MODIFY COLUMN IF EXISTS `id_observation_alergi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_asupan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_penurunan_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_mobilitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_psikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_neuropsikologis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mna_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spo2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `skrining_nutrisi_lansia` MODIFY COLUMN IF EXISTS `nilai4` enum('0','1','2') NOT NULL AFTER `sg4`;
+
 ALTER TABLE `skrining_obesitas` DROP FOREIGN KEY IF EXISTS `skrining_obesitas_ibfk_2`;
 
 ALTER TABLE `skrining_obesitas` ADD CONSTRAINT `skrining_obesitas_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_obesitas`
+  MODIFY COLUMN IF EXISTS `id_observation_makan_manis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_aktivitas_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_istirahat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_alkohol_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_steroid` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lingkar_pinggang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_klasifikasi_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_obesitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_perilaku_merokok_sekolah_remaja` DROP FOREIGN KEY IF EXISTS `skrining_perilaku_merokok_sekolah_remaja_ibfk_2`;
 
 ALTER TABLE `skrining_perilaku_merokok_sekolah_remaja` ADD CONSTRAINT `skrining_perilaku_merokok_sekolah_remaja_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_perilaku_merokok_sekolah_remaja`
+  MODIFY COLUMN IF EXISTS `id_observation_sekolah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kelas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_status_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jumlah_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jenis_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia_mulai` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alasan_mulai` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lama_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_cara_mendapat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ingin_berhenti` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alasan_berhenti` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tahu_dampak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dampak_diketahui` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pintu_narkoba` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lihat_merokok_sekolah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perokok_sekolah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluarga_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_teman_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_co` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_pneumonia_severity_index` DROP FOREIGN KEY IF EXISTS `skrining_pneumonia_severity_index_ibfk_2`;
 
 ALTER TABLE `skrining_pneumonia_severity_index` ADD CONSTRAINT `skrining_pneumonia_severity_index_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_pneumonia_severity_index`
+  MODIFY COLUMN IF EXISTS `id_observation_umur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_panti` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gagal_jantung` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penyakit_hati` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penyakit_ginjal` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kanker` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_serebrovaskuler` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_disorientasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_napas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sistolik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ph` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_natrium` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bun` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pao` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_glukosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_efusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hematokrit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_interpretasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rekomendasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `skrining_pneumonia_severity_index` MODIFY COLUMN IF EXISTS `skor_interpretasi` enum('Ditentukan Algoritma Awal','?70','71–90','91–130','>130','<=70') NULL DEFAULT NULL AFTER `kelas`;
+
 ALTER TABLE `skrining_puma` DROP FOREIGN KEY IF EXISTS `skrining_puma_ibfk_2`;
 
 ALTER TABLE `skrining_puma` ADD CONSTRAINT `skrining_puma_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_puma`
+  MODIFY COLUMN IF EXISTS `id_observation_jk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_usia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernah_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_jumlah_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lama_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_napas_pendek` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dahak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_batuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_spirometri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_rawat_jalan` DROP FOREIGN KEY IF EXISTS `skrining_rawat_jalan_ibfk_2`;
 
@@ -3095,25 +6767,166 @@ ALTER TABLE `skrining_risiko_kanker_paru` DROP FOREIGN KEY IF EXISTS `skrining_r
 
 ALTER TABLE `skrining_risiko_kanker_paru` ADD CONSTRAINT `skrining_risiko_kanker_paru_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_risiko_kanker_paru`
+  MODIFY COLUMN IF EXISTS `id_observation_jenis_kelamin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_umur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pernah_kanker` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluarga_kanker` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_rokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_karsinogen` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_polusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rumah_tidak_sehat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_paru_kronik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_risiko_kanker_payudara` DROP FOREIGN KEY IF EXISTS `skrining_risiko_kanker_payudara_ibfk_2`;
 
 ALTER TABLE `skrining_risiko_kanker_payudara` ADD CONSTRAINT `skrining_risiko_kanker_payudara_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_risiko_kanker_payudara`
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal12` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal13` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_awal14` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi9` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi10` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi11` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi12` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_tinggi13` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas1` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas2` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas3` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas4` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas5` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas6` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas7` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kecurigaan_ganas8` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_total` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil_sadanis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindak_lanjut_sadanis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_risiko_kanker_serviks` DROP FOREIGN KEY IF EXISTS `skrining_risiko_kanker_serviks_ibfk_2`;
 
 ALTER TABLE `skrining_risiko_kanker_serviks` ADD CONSTRAINT `skrining_risiko_kanker_serviks_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_risiko_kanker_serviks`
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_keluarga` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_sendiri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kurang_fisik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gula` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_garam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lemak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_buah_sayur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_alkohol` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_iva` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_tbc` DROP FOREIGN KEY IF EXISTS `skrining_tbc_ibfk_2`;
 
 ALTER TABLE `skrining_tbc` ADD CONSTRAINT `skrining_tbc_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_tbc`
+  MODIFY COLUMN IF EXISTS `id_observation_klasifikasi_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_risiko_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kontak` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_terdiagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_berobat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_malnutrisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_merokok` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_dm` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_odhiv` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lansia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ibu_hamil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_wbp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kumuh` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_abnormalitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_batuk` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb_turun` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_demam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keringat_malam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gejala_lain` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_bb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tb` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_imt` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lp` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `skrining_thalassemia` DROP FOREIGN KEY IF EXISTS `skrining_thalassemia_ibfk_2`;
 
 ALTER TABLE `skrining_thalassemia` ADD CONSTRAINT `skrining_thalassemia_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `skrining_thalassemia`
+  MODIFY COLUMN IF EXISTS `id_observation_transfusi_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_saudara_thalassemia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rutin_transfusi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tumbuh_kembang_terlambat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_anemia` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ikterus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perut_buncit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gizi_kurang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_facies_cooley` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_perawakan_pendek` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hiperpigmentasi_kulit` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hemoglobin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mvc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mchc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_darah_tepi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_tindak_lanjut` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `skrining_tolac` DROP FOREIGN KEY IF EXISTS `skrining_tolac_ibfk_2`;
 
 ALTER TABLE `skrining_tolac` ADD CONSTRAINT `skrining_tolac_ibfk_2` FOREIGN KEY IF NOT EXISTS (`kd_dokter`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE `skrining_tolac`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_gpa` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_riwayat_sc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_pervaginam` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tbj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_presentasi_janin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inklusi_riwayat_sc` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inklusi_panggul` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inklusi_janin` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_inklusi_tbj` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eksklusi_klasik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eksklusi_sc2x` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_eksklusi_plasenta` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_edukasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keterangan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 CREATE TABLE IF NOT EXISTS `smc_master_masalah_keperawatan`  (
   `menu` varchar(50) NOT NULL,
@@ -3360,11 +7173,11 @@ ALTER TABLE `telaah_farmasi` DROP FOREIGN KEY IF EXISTS `telaah_farmasi_ibfk_2`;
 ALTER TABLE `telaah_farmasi` ADD CONSTRAINT `telaah_farmasi_ibfk_2` FOREIGN KEY IF NOT EXISTS (`nip`) REFERENCES `petugas` (`nip`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 CREATE TABLE IF NOT EXISTS `tempinacbg`  (
-  `coder_nik` varchar(20) NOT NULL,
+  `no_sep` varchar(40) NOT NULL,
   `cmg_code` varchar(10) NOT NULL,
   `cmg_description` varchar(100) NULL DEFAULT NULL,
   `cmg_type` varchar(50) NULL DEFAULT NULL,
-  PRIMARY KEY (`coder_nik`, `cmg_code`) USING BTREE
+  PRIMARY KEY (`no_sep`, `cmg_code`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
 ALTER TABLE `template_laboratorium` MODIFY COLUMN IF EXISTS `method` varchar(30) NOT NULL DEFAULT '' AFTER `nilai_rujukan_pa`;
@@ -3593,7 +7406,62 @@ ALTER TABLE `timeout_sebelum_insisi` DROP FOREIGN KEY IF EXISTS `timeout_sebelum
 
 ALTER TABLE `timeout_sebelum_insisi` ADD CONSTRAINT `timeout_sebelum_insisi_ibfk_4` FOREIGN KEY IF NOT EXISTS (`kd_dokter_bedah`) REFERENCES `dokter` (`kd_dokter`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
+ALTER TABLE `timeout_sebelum_insisi`
+  MODIFY COLUMN IF EXISTS `id_observation_sncn` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_bedah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_dokter_anestesi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_identitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_tindakan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verbal_area_insisi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penandaan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_lama_operasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_radiologi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ctscan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_mri` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_antibiotik` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kehilangan_darah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hal_khusus` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_sterilitas` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_verifikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
 ALTER TABLE `trackersql` ADD INDEX IF NOT EXISTS `trackersql_tanggal_IDX`(`tanggal`) USING BTREE;
+
+ALTER TABLE `transfer_pasien_antar_ruang`
+  MODIFY COLUMN IF EXISTS `id_observation_ruang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_indikasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_metode` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_peralatan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_prosedur` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_obat` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_penunjang` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_persetujuan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas_menyerahkan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_petugas_menerima` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ku_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu_sebelum` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_keluhan_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_ku_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_td_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_nadi_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_rr_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_suhu_sesudah` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_utama` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosa_sekunder` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
+
+ALTER TABLE `uji_fungsi_kfr`
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis_fungsional` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_condition_diagnosis_medis` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_hasil` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_observation_kesimpulan` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_careplan_rekomendasi` varchar(40) NULL DEFAULT '' INVISIBLE,
+  MODIFY COLUMN IF EXISTS `id_composition` varchar(40) NULL DEFAULT '' INVISIBLE;
 
 ALTER TABLE `user` ADD COLUMN IF NOT EXISTS `edit_hapus_spo_medis` enum('true','false') NULL DEFAULT NULL AFTER `penatalaksanaan_terapi_okupasi`;
 

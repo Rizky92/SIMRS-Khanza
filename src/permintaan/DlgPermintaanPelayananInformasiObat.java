@@ -2283,11 +2283,13 @@ public class DlgPermintaanPelayananInformasiObat extends javax.swing.JDialog {
         }else if(Referensi.getText().trim().equals("")){
             Valid.textKosong(Referensi,"Referensi Jawaban");
         }else{
-            if(Sequel.menyimpantf("jawaban_pio_apoteker","?,?,?,?,?,?,?,'','',''",7,new String[]{
+            // if(Sequel.menyimpantf("jawaban_pio_apoteker","?,?,?,?,?,?,?,'','',''",7,new String[]{
+            if (Sequel.menyimpantfSmc("jawaban_pio_apoteker", "no_permintaan, tanggal_jawab, metode, penyampaian_jawaban, jawaban, referensi, nip", new String[]{
                     NoPermintaan.getText(),Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),
                     MetodeJawab.getSelectedItem().toString(),PenyampaianJawaban.getSelectedItem().toString(),Jawaban.getText(),Referensi.getText(),
                     KdPetugas.getText()
-                },"no_permintaan=?","tanggal_jawab=?,metode=?,penyampaian_jawaban=?,jawaban=?,referensi=?,nip=?",7,new String[]{
+                // },"no_permintaan=?","tanggal_jawab=?,metode=?,penyampaian_jawaban=?,jawaban=?,referensi=?,nip=?",7,new String[]{
+                }) || Sequel.mengupdatetfSmc("jawaban_pio_apoteker", "tanggal_jawab = ?, metode = ?, penyampaian_jawaban = ?, jawaban = ?, referensi = ?, nip = ?", "no_permintaan = ?", new String[]{
                     Valid.SetTgl(TanggalJawab.getSelectedItem()+"")+" "+TanggalJawab.getSelectedItem().toString().substring(11,19),
                     MetodeJawab.getSelectedItem().toString(),PenyampaianJawaban.getSelectedItem().toString(),Jawaban.getText(),Referensi.getText(),
                     KdPetugas.getText(),NoPermintaan.getText()

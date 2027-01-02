@@ -2837,7 +2837,9 @@ public final class RMSkriningPUMA extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_puma","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",21,new String[]{
+        // if(Sequel.menyimpantf("skrining_puma","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','',''","Data",21,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_puma", "no_rawat, tanggal, jk, nilai_jk, usia, nilai_usia, pernah_merokok, nilai_pernah_merokok, jumlah_rokok_perhari, lama_merokok, napas_pendek, nilai_napas_pendek, " +
+            "punya_dahak, nilai_punya_dahak, biasa_batuk, nilai_biasa_batuk, spirometri, nilai_spirometri, nilai_total, keterangan_hasil_skrining, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             JK.getSelectedItem().toString(),skorJk.getText(),Usia.getSelectedItem().toString(),skorUsia.getText(),PernahMerokok.getSelectedItem().toString(),skorPernahMerokok.getText(),
             JumlahRokok.getText(),LamaMerokok.getText(),NafasPendek.getSelectedItem().toString(),skorNafas.getText(),Dahak.getSelectedItem().toString(),skordahak.getText(),

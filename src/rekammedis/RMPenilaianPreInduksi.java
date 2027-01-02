@@ -1930,7 +1930,11 @@ public final class RMPenilaianPreInduksi extends javax.swing.JDialog {
         }else if(TeknikRegionalHasil.getText().trim().equals("")){
             Valid.textKosong(TeknikRegionalHasil,"Hasil");
         }else{
-            if(Sequel.menyimpantf("penilaian_pre_induksi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat, Tanggal & Jam",44,new String[]{
+            // if(Sequel.menyimpantf("penilaian_pre_induksi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat, Tanggal & Jam",44,new String[]{
+            if (Sequel.menyimpantfNotifSmc("No.Rawat, Tanggal & Jam", "penilaian_pre_induksi", "no_rawat, tanggal, kd_dokter, tensi, nadi, rr, suhu, ekg, lain_lain, asesmen, perencanaan, infus_perifier, cvc, posisi, premedikasi, " +
+                "premedikasi_keterangan, induksi, induksi_keterangan, face_mask_no, nasopharing_no, ett_no, ett_jenis, ett_viksasi, lma_no, lma_jenis, tracheostomi, bronchoscopi_fiberoptik, glidescopi, lain_lain_tatalaksana, " +
+                "intubasi_sesudah_tidur, intubasi_oral, intubasi_tracheostomi, intubasi_keterangan, sulit_ventilasi, sulit_intubasi, ventilasi, teknik_regional_jenis, teknik_regional_lokasi, teknik_regional_jenis_jarum, " +
+                "teknik_regional_kateter, teknik_regional_kateter_viksasi, teknik_regional_obat_obatan, teknik_regional_komplikasi, teknik_regional_hasil", new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),
                     TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),EKG.getText(),Lainlain.getText(),Asesmen.getSelectedItem().toString(),Perencanaan.getText(),
                     InfusPerifier.getText(),CVC.getText(),PosisiInfus.getSelectedItem().toString(),Premedikasi.getSelectedItem().toString(),KeteranganPremedikasi.getText(),

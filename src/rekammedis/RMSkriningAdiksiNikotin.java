@@ -2668,7 +2668,9 @@ public final class RMSkriningAdiksiNikotin extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_adiksi_nikotin","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
+        // if(Sequel.menyimpantf("skrining_adiksi_nikotin","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",18,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_adiksi_nikotin", "no_rawat, tanggal, rokok_dihisap, nilai_rokok_dihisap, menyalakan_rokok, nilai_menyalakan_rokok, tidak_rela, nilai_tidak_rela, jam_pertama, " +
+            "nilai_jam_pertama, rasa_ingin, nilai_rasa_ingin, sakit_berat, nilai_sakit_berat, nilai_total, keterangan_hasil_skrining, skala_motivasi, nip", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),RokokDihisab.getSelectedItem().toString(),NilaiRokokDihisab.getText(),
             MenyalakanRokok.getSelectedItem().toString(),NilaiMenyalakanRokok.getText(),TidakRela.getSelectedItem().toString(),NilaiTidakRela.getText(),JamPertama.getSelectedItem().toString(),NilaiJamPertama.getText(),
             RasaIngin.getSelectedItem().toString(),NilaiRasaIngin.getText(),SakitBerat.getSelectedItem().toString(),NilaiSakitBerat.getText(),TotalNilai.getText(),Kesimpulan.getText(),SkalaMotivasi.getSelectedItem().toString(),

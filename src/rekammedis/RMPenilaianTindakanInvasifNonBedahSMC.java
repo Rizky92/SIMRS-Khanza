@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
+import fungsi.cachelogo;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
@@ -2843,10 +2844,10 @@ public final class RMPenilaianTindakanInvasifNonBedahSMC extends javax.swing.JDi
             param.put("propinsirs", akses.getpropinsirs());
             param.put("kontakrs", akses.getkontakrs());
             param.put("emailrs", akses.getemailrs());
-            param.put("logo", Sequel.cariGambar("select setting.logo from setting"));
+            param.put("logo", cachelogo.getLogo());
             finger = Sequel.cariIsiSmc("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id = sidikjari.id where pegawai.nik = ?", tbObat.getValueAt(tbObat.getSelectedRow(), 5).toString());
             param.put("finger", "Dikeluarkan di " + akses.getnamars() + ", Kabupaten/Kota " + akses.getkabupatenrs() + "\nDitandatangani secara elektronik oleh " + tbObat.getValueAt(tbObat.getSelectedRow(), 6).toString() + "\nID " + (finger.equals("") ? tbObat.getValueAt(tbObat.getSelectedRow(), 5).toString() : finger) + "\n" + Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(), 7).toString()));
-            param.put("nyeri", Sequel.cariGambar("select gambar.nyeri from gambar"));
+            param.put("nyeri", cachelogo.getGambarNyeri());
             param.put("masalah", Sequel.cariIsiSmc("select group_concat(smc_master_masalah_keperawatan.nama_masalah order by smc_master_masalah_keperawatan.kode_masalah separator '\\n') from smc_pengkajian_tindakan_invasif_non_bedah_masalah inner join smc_master_masalah_keperawatan on smc_master_masalah_keperawatan.menu = smc_pengkajian_tindakan_invasif_non_bedah_masalah.menu and smc_master_masalah_keperawatan.kode_masalah = smc_pengkajian_tindakan_invasif_non_bedah_masalah.kode_masalah where smc_pengkajian_tindakan_invasif_non_bedah_masalah.no_rawat = ?", tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()));
             param.put("rencana_kep", Sequel.cariIsiSmc("select group_concat(smc_master_rencana_keperawatan.rencana_keperawatan order by smc_master_rencana_keperawatan.kode_rencana separator '\\n') from smc_pengkajian_tindakan_invasif_non_bedah_rencana inner join smc_master_rencana_keperawatan on smc_master_rencana_keperawatan.menu = smc_pengkajian_tindakan_invasif_non_bedah_rencana.menu and smc_master_rencana_keperawatan.kode_masalah = smc_pengkajian_tindakan_invasif_non_bedah_rencana.kode_masalah and smc_master_rencana_keperawatan.kode_rencana = smc_pengkajian_tindakan_invasif_non_bedah_rencana.kode_rencana where smc_pengkajian_tindakan_invasif_non_bedah_rencana.no_rawat = ?", tbObat.getValueAt(tbObat.getSelectedRow(), 0).toString()));
 

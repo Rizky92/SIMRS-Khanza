@@ -3733,7 +3733,11 @@ public final class RMSkriningSRQ extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("skrining_instrumen_srq","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        // if(Sequel.menyimpantf("skrining_instrumen_srq","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","Data",45,new String[]{
+        if (Sequel.menyimpantfNotifSmc("Data", "skrining_instrumen_srq", "no_rawat, tanggal, nip, pernyataansrq1, nilai_srq1, pernyataansrq2, nilai_srq2, pernyataansrq3, nilai_srq3, pernyataansrq4, nilai_srq4, pernyataansrq5, " +
+            "nilai_srq5, pernyataansrq6, nilai_srq6, pernyataansrq7, nilai_srq7, pernyataansrq8, nilai_srq8, pernyataansrq9, nilai_srq9, pernyataansrq10, nilai_srq10, pernyataansrq11, nilai_srq11, pernyataansrq12, nilai_srq12, " +
+            "pernyataansrq13, nilai_srq13, pernyataansrq14, nilai_srq14, pernyataansrq15, nilai_srq15, pernyataansrq16, nilai_srq16, pernyataansrq17, nilai_srq17, pernyataansrq18, nilai_srq18, pernyataansrq19, nilai_srq19, " +
+            "pernyataansrq20, nilai_srq20, nilai_total_srq, kesimpulan", new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),KdPetugas.getText(),
             SRQ1.getSelectedItem().toString(),NilaiSRQ1.getText(),SRQ2.getSelectedItem().toString(),NilaiSRQ2.getText(),SRQ3.getSelectedItem().toString(),NilaiSRQ3.getText(),SRQ4.getSelectedItem().toString(),NilaiSRQ4.getText(),
             SRQ5.getSelectedItem().toString(),NilaiSRQ5.getText(),SRQ6.getSelectedItem().toString(),NilaiSRQ6.getText(),SRQ7.getSelectedItem().toString(),NilaiSRQ7.getText(),SRQ8.getSelectedItem().toString(),NilaiSRQ8.getText(),

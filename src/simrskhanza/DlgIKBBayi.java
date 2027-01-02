@@ -3928,14 +3928,14 @@ public class DlgIKBBayi extends javax.swing.JDialog {
             } else {
                 if(Sequel.cariIsi("select pasien.no_rkm_medis from pasien where pasien.no_rkm_medis=?",NoRm.getText().trim()).isEmpty()){
                     Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
-                    Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
+                    Sequel.queryu4("insert into penjab (kd_pj, png_jawab, nama_perusahaan, alamat_asuransi, no_telp, attn, status) values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
                     Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0","-"});
                     Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0","-"});
                     Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0","-"});
                     Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0","-"});
                     Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
                     Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
-                    Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
+                    Sequel.queryu4("insert into perusahaan_pasien (kode_perusahaan, nama_perusahaan, alamat, kota, no_telp) values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
                     if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
                         NoRm.getText(),NmBayi.getText(),"-",
                         JKel.getSelectedItem().toString().substring(0,1),"-",
@@ -4594,14 +4594,14 @@ public class DlgIKBBayi extends javax.swing.JDialog {
                     if(Sequel.cariIsi("select pasien.no_rkm_medis from pasien where pasien.no_rkm_medis=?",NoRm.getText()).equals("")){
 
                         Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
-                        Sequel.queryu4("insert into penjab values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
+                        Sequel.queryu4("insert into penjab (kd_pj, png_jawab, nama_perusahaan, alamat_asuransi, no_telp, attn, status) values(?,?,'-','-','-','-','1')",2,new String[]{"-","-"});
                         Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0","-"});
                         Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0","-"});
                         Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0","-"});
                         Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0","-"});
                         Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
                         Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
-                        Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
+                        Sequel.queryu4("insert into perusahaan_pasien (kode_perusahaan, nama_perusahaan, alamat, kota, no_telp) values(?,?,?,?,?)",5,new String[]{"-","-","-","-","-"});
                         if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
                                 NoRm.getText(),NmBayi.getText(),"-",
                                 JKel.getSelectedItem().toString().substring(0,1),"-",

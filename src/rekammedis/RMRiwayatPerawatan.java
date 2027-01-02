@@ -3862,6 +3862,10 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     }//GEN-LAST:event_NoRawatKeyPressed
 
     private void MnGeneratePDFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnGeneratePDFActionPerformed
+        if(ceksukses){
+            JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+            return;
+        }
         R4.setSelected(true);
         if(NoRawat.getText().equals("")){
             JOptionPane.showMessageDialog(null,"No.Rawat masih kosong...!!!");
@@ -3988,6 +3992,10 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnClosePhraseActionPerformed
 
     private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
+        if(ceksukses){
+            JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+            return;
+        }
         R4.setSelected(true);
         if(Phrase.getText().equals("")){
             Valid.textKosong(Phrase,"Phrase");
@@ -4154,11 +4162,15 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private void tbRegistrasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbRegistrasiKeyPressed
         if(tabModeRegistrasi.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                if(ceksukses){
+                    JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+                    return;
+                }
                 try {
                     R4.setSelected(true);
                     NoRawat.setText(tabModeRegistrasi.getValueAt(tbRegistrasi.getSelectedRow(),1).toString());
                     TabRawat.setSelectedIndex(2);
-                    tampilPerawatan();
+                    // tampilPerawatan();
                 } catch (java.lang.NullPointerException e) {
                 }
             }
@@ -4168,11 +4180,15 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private void tbRegistrasiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbRegistrasiMouseClicked
         if(tabModeRegistrasi.getRowCount()!=0){
             if((evt.getClickCount()==2)){
+                if(ceksukses){
+                    JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+                    return;
+                }
                 try {
                     R4.setSelected(true);
                     NoRawat.setText(tabModeRegistrasi.getValueAt(tbRegistrasi.getSelectedRow(),1).toString());
                     TabRawat.setSelectedIndex(2);
-                    tampilPerawatan();
+                    // tampilPerawatan();
                 } catch (java.lang.NullPointerException e) {
                 }
             }
@@ -4180,6 +4196,10 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     }//GEN-LAST:event_tbRegistrasiMouseClicked
 
     private void MnGeneratePDFSertiSignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnGeneratePDFSertiSignActionPerformed
+        if(ceksukses){
+            JOptionPane.showMessageDialog(null,"Proses loading data belum selesai, silahkan tunggu hingga proses loading selesai...!!!!");
+            return;
+        }
         R4.setSelected(true);
         if(NoRawat.getText().equals("")){
             JOptionPane.showMessageDialog(null,"No.Rawat masih kosong...!!!");
