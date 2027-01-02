@@ -6,6 +6,15 @@ name: Java CI with Reports
 
 on:
   workflow_dispatch:
+    inputs:
+      java-version:
+        description: JDK to build with.
+        type: choice
+        options:
+        - both
+        - '17'
+        - '25'
+        default: both
 
 jobs:
   build:
@@ -13,3 +22,4 @@ jobs:
     with:
       targets: jar compile-reports
       artifact-name: Package with Reports
+      java-version: ${{ inputs.java-version }}

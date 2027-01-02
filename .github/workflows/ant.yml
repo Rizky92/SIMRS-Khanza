@@ -5,6 +5,15 @@ name: Java CI
 
 on:
   workflow_dispatch:
+    inputs:
+      java-version:
+        description: JDK to build with.
+        type: choice
+        options:
+        - both
+        - '17'
+        - '25'
+        default: both
 
 jobs:
   build:
@@ -12,3 +21,4 @@ jobs:
     with:
       targets: jar
       artifact-name: Package
+      java-version: ${{ inputs.java-version }}
