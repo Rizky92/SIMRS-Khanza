@@ -28,8 +28,6 @@
             $UrlWS .= "?mode=debug";
         }
 
-        echo $UrlWS."<br>";
-
         return $UrlWS;
     }
 
@@ -1343,9 +1341,7 @@
 
     function Request($request)
     {
-        echo $request . "<br>";
         $json = mc_encrypt($request, getKey());
-        echo $json . "<br>";
         $header = ['Content-Type: application/x-www-form-urlencoded'];
 
         $ch = curl_init();
