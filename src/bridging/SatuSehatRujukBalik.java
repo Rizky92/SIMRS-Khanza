@@ -25,9 +25,9 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -57,7 +57,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0;
     private ApiSatuSehatRujukan api=new ApiSatuSehatRujukan();
-    private String json="",idorganisasi="",idasuransi="",idcondition="";
+    private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
+    private String json="",idorganisasi="",idasuransi="",idfaskes="",idcondition="",terkirim="";
     private JsonNode root;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -93,7 +94,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         setSize(628,674);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Tanggal","Kode Diagnosa","Nama Diagnosa","Dokter Perujuk",
+            "No.Rawat","No.RM","Nama Pasien","Tgl.Rujukan","Kode Diagnosa","Nama Diagnosa","Dokter Perujuk",
             "Faskes Tujuan","No.Rujuk Balik","ID Service Request"
         }){
             @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -209,6 +210,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         LCount = new widget.Label();
         panelGlass8 = new widget.panelisi();
         BtnSimpan = new widget.Button();
+        BtnEdit = new widget.Button();
+        BtnHapus = new widget.Button();
         BtnBatal = new widget.Button();
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
@@ -548,9 +551,19 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         Scroll.setOpaque(true);
         Scroll.setPreferredSize(new java.awt.Dimension(452, 200));
 
-        tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau dicetak");
+        tbObat.setToolTipText("Silahkan klik untuk memilih data yang mau diganti ataupun dicetak");
         tbObat.setComponentPopupMenu(jPopupMenu1);
         tbObat.setName("tbObat"); // NOI18N
+        tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbObatMouseClicked(evt);
+            }
+        });
+        tbObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                tbObatKeyReleased(evt);
+            }
+        });
         Scroll.setViewportView(tbObat);
         internalFrame3.add(Scroll, java.awt.BorderLayout.CENTER);
 
@@ -558,7 +571,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
-        jLabel13.setText("Tanggal :");
+        jLabel13.setText("Tgl.Rujukan :");
         jLabel13.setName("jLabel13"); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(70, 23));
         panelGlass9.add(jLabel13);
@@ -568,7 +581,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
-        DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
         jLabel14.setText("s.d.");
@@ -581,12 +594,12 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
-        DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
+        DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
         jLabel15.setText("Key Word :");
         jLabel15.setName("jLabel15"); // NOI18N
-        jLabel15.setPreferredSize(new java.awt.Dimension(80, 23));
+        jLabel15.setPreferredSize(new java.awt.Dimension(62, 23));
         panelGlass9.add(jLabel15);
 
         TCari.setName("TCari"); // NOI18N
@@ -617,7 +630,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         jLabel16.setText("Record :");
         jLabel16.setName("jLabel16"); // NOI18N
-        jLabel16.setPreferredSize(new java.awt.Dimension(60, 23));
+        jLabel16.setPreferredSize(new java.awt.Dimension(47, 23));
         panelGlass9.add(jLabel16);
 
         LCount.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -635,7 +648,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
 
         BtnSimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/save-16x16.png"))); // NOI18N
         BtnSimpan.setMnemonic('S');
-        BtnSimpan.setText("Kirim");
+        BtnSimpan.setText("Simpan");
         BtnSimpan.setToolTipText("Alt+S");
         BtnSimpan.setName("BtnSimpan"); // NOI18N
         BtnSimpan.setPreferredSize(new java.awt.Dimension(100, 30));
@@ -668,6 +681,42 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnBatal);
+
+        BtnHapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
+        BtnHapus.setMnemonic('H');
+        BtnHapus.setText("Hapus");
+        BtnHapus.setToolTipText("Alt+H");
+        BtnHapus.setName("BtnHapus"); // NOI18N
+        BtnHapus.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnHapus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnHapusActionPerformed(evt);
+            }
+        });
+        BtnHapus.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnHapusKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnHapus);
+
+        BtnEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/inventaris.png"))); // NOI18N
+        BtnEdit.setMnemonic('G');
+        BtnEdit.setText("Ganti");
+        BtnEdit.setToolTipText("Alt+G");
+        BtnEdit.setName("BtnEdit"); // NOI18N
+        BtnEdit.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnEdit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnEditActionPerformed(evt);
+            }
+        });
+        BtnEdit.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnEditKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnEdit);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
@@ -730,6 +779,10 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+            return;
+        }
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(IDEncounter.getText().trim().equals("")){
@@ -742,6 +795,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
             Valid.textKosong(BtnDiagnosa,"Diagnosa Rujuk Balik");
         }else if(IDFaskes.getText().trim().equals("")||NmFaskes.getText().trim().equals("")){
             Valid.textKosong(IDFaskes,"Faskes Tujuan");
+        }else if(!IDFaskes.getText().trim().equals(idfaskes)){
+            JOptionPane.showMessageDialog(null,"Maaf, ID Satu Sehat faskes tujuan berubah. Silahkan cek dulu faskes tujuan..!!");
+            BtnFaskes.requestFocus();
         }else if(Kriteria.getText().trim().equals("")){
             Valid.textKosong(Kriteria,"Kriteria Rujuk Balik");
         }else if(Instruksi.getText().trim().equals("")){
@@ -757,7 +813,14 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
-        emptTeks();
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(TNoRw.getText().equals("")){
+            emptTeks();
+            TabRawat.setSelectedIndex(0);
+        }else{
+            setNoRm(TNoRw.getText(),Status.getText());
+        }
     }//GEN-LAST:event_BtnBatalActionPerformed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
@@ -779,7 +842,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnFaskesActionPerformed
 
     private void MnResumeKlinisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnResumeKlinisActionPerformed
-        if(tbObat.getSelectedRow()!= -1){
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(tbObat.getSelectedRow()!= -1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             tampilResume(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             this.setCursor(Cursor.getDefaultCursor());
@@ -860,6 +925,73 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         penyakit.setVisible(true);
     }//GEN-LAST:event_BtnDiagnosaActionPerformed
 
+    private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if(tbObat.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus di Data Rujuk Balik..!!");
+            TabRawat.setSelectedIndex(1);
+        }else if(!tbObat.getValueAt(tbObat.getSelectedRow(),9).toString().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, rujuk balik yang sudah terkirim ke Satu Sehat tidak bisa dihapus..!!");
+        }else if(JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION){
+            if(Sequel.meghapustf("satu_sehat_rujuk_balik","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString())==true){
+                tabMode.removeRow(tbObat.getSelectedRow());
+                LCount.setText(""+tabMode.getRowCount());
+            }
+        }
+    }//GEN-LAST:event_BtnHapusActionPerformed
+
+    private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnHapusActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnBatal,BtnEdit);
+        }
+    }//GEN-LAST:event_BtnHapusKeyPressed
+
+    private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        if(ceksukses==true){
+            JOptionPane.showMessageDialog(null,"Maaf, proses ke Satu Sehat masih berjalan. Silahkan tunggu sampai selesai..!!");
+        }else if((tbObat.getSelectedRow()== -1)||(!TNoRw.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()))){
+            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti di Data Rujuk Balik..!!");
+            TabRawat.setSelectedIndex(1);
+        }else if(!terkirim.equals(KdDokter.getText()+"|"+KdPenyakit.getText()+"|"+IDFaskes.getText()+"|"+Instruksi.getText()+"|"+TenagaMedis.getSelectedItem())){
+            JOptionPane.showMessageDialog(null,"Maaf, hanya Kriteria Rujuk Balik yang bisa diganti karena isian yang lain sudah terkirim ke Satu Sehat..!!");
+        }else if(Kriteria.getText().trim().equals("")){
+            Valid.textKosong(Kriteria,"Kriteria Rujuk Balik");
+        }else if(Sequel.mengedittf("satu_sehat_rujuk_balik","no_rawat=?","kriteria=?",2,new String[]{BridgingLogAPI.teks(Kriteria.getText(),2000),TNoRw.getText()})==true){
+            JOptionPane.showMessageDialog(null,"Kriteria rujuk balik berhasil diganti. Bila resume klinisnya sudah dibuat, silahkan sesuaikan juga kriterianya..!!");
+        }
+    }//GEN-LAST:event_BtnEditActionPerformed
+
+    private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyPressed
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnEditActionPerformed(null);
+        }else{
+            Valid.pindah(evt,BtnHapus,BtnPrint);
+        }
+    }//GEN-LAST:event_BtnEditKeyPressed
+
+    private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
+        if(tabMode.getRowCount()!=0){
+            getData();
+            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
+                TabRawat.setSelectedIndex(0);
+            }
+        }
+    }//GEN-LAST:event_tbObatMouseClicked
+
+    private void tbObatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyReleased
+        if(tabMode.getRowCount()!=0){
+            if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
+                getData();
+            }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+                getData();
+                TabRawat.setSelectedIndex(0);
+            }
+        }
+    }//GEN-LAST:event_tbObatKeyReleased
+
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try{
@@ -876,7 +1008,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujukan</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Diagnosa</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Diagnosa</b></td>").
                             append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter Perujuk</b></td>").
@@ -1067,7 +1199,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnBatalActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnSimpan,BtnPrint);
+            Valid.pindah(evt,BtnSimpan,BtnHapus);
         }
     }//GEN-LAST:event_BtnBatalKeyPressed
 
@@ -1075,7 +1207,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnPrintActionPerformed(null);
         }else{
-            Valid.pindah(evt,BtnBatal,BtnAll);
+            Valid.pindah(evt,BtnEdit,BtnAll);
         }
     }//GEN-LAST:event_BtnPrintKeyPressed
 
@@ -1143,7 +1275,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private widget.Button BtnCari;
     private widget.Button BtnDiagnosa;
     private widget.Button BtnDokter;
+    private widget.Button BtnEdit;
     private widget.Button BtnFaskes;
+    private widget.Button BtnHapus;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.Button BtnSimpan;
@@ -1176,7 +1310,6 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private widget.InternalFrame internalFrame1;
     private widget.InternalFrame internalFrame2;
     private widget.InternalFrame internalFrame3;
-    private widget.Label jLabel1;
     private widget.Label jLabel10;
     private widget.Label jLabel11;
     private widget.Label jLabel12;
@@ -1184,6 +1317,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     private widget.Label jLabel14;
     private widget.Label jLabel15;
     private widget.Label jLabel16;
+    private widget.Label jLabel1;
     private widget.Label jLabel2;
     private widget.Label jLabel3;
     private widget.Label jLabel4;
@@ -1248,8 +1382,77 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     public void setNoRm(String norawat,String status) {
         TabRawat.setSelectedIndex(0);
         emptTeks();
-        Status.setText(status);
         TNoRw.setText(norawat);
+        Status.setText(status);
+        isRawat();
+        TCari.setText(norawat);
+        if(TPasien.getText().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, data registrasi pasien tidak ditemukan..!!");
+        }else if(IDEncounter.getText().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Encounter Satu Sehat pasien ini belum terkirim. Silahkan kirim dulu melalui menu Kirim Encounter Satu Sehat...!!!!");
+        }
+        String nikpasien=Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_ktp<>'' and pasien.no_rkm_medis=?",TNoRM.getText());
+        runBackground(() ->{
+            if(!nikpasien.equals("")){
+                IDPasien.setText(cekViaSatuSehat.tampilIDPasien(nikpasien));
+            }
+            if(!IDFaskes.getText().equals("")){
+                cekFaskes();
+            }
+        });
+    }
+
+    private void getData() {
+        if((tbObat.getSelectedRow()== -1)||(ceksukses==true)){
+            return;
+        }
+        emptTeks();
+        TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+        Status.setText(Sequel.cariIsi("select reg_periksa.status_lanjut from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
+        isRawat();
+        try {
+            ps=koneksi.prepareStatement(
+                    "select satu_sehat_rujuk_balik.kd_dokter,dokter.nm_dokter,satu_sehat_rujuk_balik.id_pasien,satu_sehat_rujuk_balik.kd_penyakit,satu_sehat_rujuk_balik.nm_penyakit,satu_sehat_rujuk_balik.id_faskes_tujuan,"+
+                    "satu_sehat_rujuk_balik.nm_faskes_tujuan,satu_sehat_rujuk_balik.alamat_tujuan,satu_sehat_rujuk_balik.kriteria,satu_sehat_rujuk_balik.instruksi_pasien,satu_sehat_rujuk_balik.kd_tenaga_medis "+
+                    "from satu_sehat_rujuk_balik inner join dokter on dokter.kd_dokter=satu_sehat_rujuk_balik.kd_dokter where satu_sehat_rujuk_balik.no_rawat=?");
+            try {
+                ps.setString(1,TNoRw.getText());
+                rs=ps.executeQuery();
+                if(rs.next()){
+                    KdDokter.setText(rs.getString("kd_dokter"));
+                    NmDokter.setText(rs.getString("nm_dokter"));
+                    IDPasien.setText(rs.getString("id_pasien"));
+                    KdPenyakit.setText(rs.getString("kd_penyakit"));
+                    NmPenyakit.setText(rs.getString("nm_penyakit"));
+                    IDFaskes.setText(rs.getString("id_faskes_tujuan"));
+                    idfaskes=IDFaskes.getText();
+                    NmFaskes.setText(rs.getString("nm_faskes_tujuan"));
+                    AlamatFaskes.setText(rs.getString("alamat_tujuan"));
+                    Kriteria.setText(rs.getString("kriteria"));
+                    Instruksi.setText(rs.getString("instruksi_pasien"));
+                    for(i=0;i<TenagaMedis.getItemCount();i++){
+                        if(TenagaMedis.getItemAt(i).toString().startsWith(rs.getString("kd_tenaga_medis")+" - ")){
+                            TenagaMedis.setSelectedIndex(i);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
+        }
+        terkirim=KdDokter.getText()+"|"+KdPenyakit.getText()+"|"+IDFaskes.getText()+"|"+Instruksi.getText()+"|"+TenagaMedis.getSelectedItem();
+    }
+
+    private void isRawat() {
         try {
             ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_peserta,reg_periksa.kd_dokter,dokter.nm_dokter,ifnull(satu_sehat_encounter.id_encounter,'') as id_encounter,"+
@@ -1259,7 +1462,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     "left join satu_sehat_mapping_penjab on satu_sehat_mapping_penjab.kd_pj=reg_periksa.kd_pj "+
                     "left join satu_sehat_rujukan_masuk on satu_sehat_rujukan_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.no_rawat=?");
             try {
-                ps.setString(1,norawat);
+                ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
                 if(rs.next()){
                     TNoRM.setText(rs.getString("no_rkm_medis"));
@@ -1283,11 +1486,11 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                 }
             }
 
-            if(status.equals("Ranap")){
+            if(Status.getText().equals("Ranap")){
                 ps=koneksi.prepareStatement(
                         "select dpjp_ranap.kd_dokter,dokter.nm_dokter from dpjp_ranap inner join dokter on dokter.kd_dokter=dpjp_ranap.kd_dokter where dpjp_ranap.no_rawat=? limit 1");
                 try {
-                    ps.setString(1,norawat);
+                    ps.setString(1,TNoRw.getText());
                     rs=ps.executeQuery();
                     if(rs.next()){
                         KdDokter.setText(rs.getString("kd_dokter"));
@@ -1309,8 +1512,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     "select diagnosa_pasien.kd_penyakit,penyakit.nm_penyakit from diagnosa_pasien inner join penyakit on penyakit.kd_penyakit=diagnosa_pasien.kd_penyakit "+
                     "where diagnosa_pasien.no_rawat=? and diagnosa_pasien.prioritas='1' order by if(diagnosa_pasien.status=?,0,1) limit 1");
             try {
-                ps.setString(1,norawat);
-                ps.setString(2,status);
+                ps.setString(1,TNoRw.getText());
+                ps.setString(2,Status.getText());
                 rs=ps.executeQuery();
                 if(rs.next()){
                     KdPenyakit.setText(rs.getString("kd_penyakit"));
@@ -1329,26 +1532,15 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
-        TCari.setText(norawat);
-        if(TPasien.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, data registrasi pasien tidak ditemukan..!!");
-        }else if(IDEncounter.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Encounter Satu Sehat pasien ini belum terkirim. Silahkan kirim dulu melalui menu Kirim Encounter Satu Sehat...!!!!");
-        }
-        runBackground(() ->{
-            tampilIDPasien();
-            if(!IDFaskes.getText().equals("")){
-                cekFaskes();
-            }
-        });
     }
 
     private void cekFaskes() {
         NmFaskes.setText("");
         AlamatFaskes.setText("");
-        root=api.get("/Organization/"+IDFaskes.getText().trim());
+        idfaskes=IDFaskes.getText().trim();
+        root=api.kirim("GET","/Organization/"+idfaskes,"");
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Faskes tujuan tidak ditemukan. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Faskes tujuan tidak ditemukan. "+api.pesan+"..!!");
         }else{
             String alamat="";
             for(JsonNode list:root.path("address").path(0).path("line")){
@@ -1366,6 +1558,8 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         if(cekCondition()==false){
             return;
         }
+        SimpleDateFormat formatutc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+        formatutc.setTimeZone(TimeZone.getTimeZone("UTC"));
         json="{" +
                 "\"resourceType\": \"ServiceRequest\"," +
                 "\"identifier\": [" +
@@ -1382,7 +1576,7 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                 "\"status\": \"active\"," +
                 "\"intent\": \"original-order\"," +
                 "\"priority\": \"routine\"," +
-                "\"occurrenceDateTime\": \""+getWaktu()+"\"," +
+                "\"occurrenceDateTime\": \""+formatutc.format(new Date())+"+00:00\"," +
                 "\"category\": [" +
                     "{" +
                         "\"coding\": [" +
@@ -1445,9 +1639,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                 "]," +
                 "\"patientInstruction\": \""+Valid.teksJson(Instruksi.getText())+"\"" +
              "}";
-        root=api.post("/ServiceRequest",json);
+        root=api.kirim("POST","/ServiceRequest",json);
         if(root==null){
-            JOptionPane.showMessageDialog(null,"Rujuk balik gagal dikirim. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Rujuk balik gagal dikirim. "+api.pesan+(api.terputus==true?". Rujuk balik mungkin sudah diterima, silahkan cek dulu di Satu Sehat sebelum mengirim ulang":"")+"..!!");
             return;
         }
         String idrujukan=root.path("id").asText();
@@ -1457,16 +1651,20 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         }
         String nomor=getNomorRujukan(root);
         if(Sequel.menyimpantf2("satu_sehat_rujuk_balik","?,now(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Rujuk Balik",17,new String[]{
-                TNoRw.getText(),KdDokter.getText(),IDPasien.getText(),IDEncounter.getText(),KdPenyakit.getText(),NmPenyakit.getText(),idcondition,IDFaskes.getText().trim(),Valid.MaxTeks(NmFaskes.getText(),150),
-                Valid.MaxTeks(AlamatFaskes.getText(),250),NoKartu.getText(),Kriteria.getText(),Instruksi.getText(),getKode(TenagaMedis),getNama(TenagaMedis),idrujukan,nomor
+                TNoRw.getText(),KdDokter.getText(),IDPasien.getText(),IDEncounter.getText(),KdPenyakit.getText(),NmPenyakit.getText(),idcondition,IDFaskes.getText().trim(),BridgingLogAPI.teks(NmFaskes.getText(),150),
+                BridgingLogAPI.teks(AlamatFaskes.getText(),250),NoKartu.getText(),BridgingLogAPI.teks(Kriteria.getText(),2000),BridgingLogAPI.teks(Instruksi.getText(),500),getKode(TenagaMedis),getNama(TenagaMedis),idrujukan,nomor
             })==false){
             JOptionPane.showMessageDialog(null,"Rujuk balik sudah terkirim ke Satu Sehat dengan ID "+idrujukan+", tetapi gagal tersimpan di SIMRS.\nSilahkan catat ID tersebut dan hubungi administrator, jangan dikirim ulang...!!!!");
+            idfaskes="";
             return;
         }
-        //nomor rujuk balik bisa terbit beberapa saat setelah diterima Satu Sehat
         for(int ulang=0;(ulang<5)&&nomor.equals("");ulang++){
-            tunggu(2000);
-            root=api.get("/ServiceRequest/"+idrujukan);
+            try {
+                Thread.sleep(2000);
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            }
+            root=api.kirim("GET","/ServiceRequest/"+idrujukan,"");
             if(root!=null){
                 nomor=getNomorRujukan(root);
             }
@@ -1478,9 +1676,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
     }
 
     private void ambilNomor(int baris) {
-        root=api.get("/ServiceRequest/"+tbObat.getValueAt(baris,9).toString());
+        root=api.kirim("GET","/ServiceRequest/"+tbObat.getValueAt(baris,9).toString(),"");
         if(root==null){
-            JOptionPane.showMessageDialog(null,"No.Rujuk Balik gagal diambil. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"No.Rujuk Balik gagal diambil. "+api.pesan+"..!!");
         }else if(getNomorRujukan(root).equals("")){
             JOptionPane.showMessageDialog(null,"No.Rujuk Balik belum terbit. Silahkan coba beberapa saat lagi..!!");
         }else if(Sequel.mengedittf("satu_sehat_rujuk_balik","no_rawat=?","no_rujuk_balik=?",2,new String[]{getNomorRujukan(root),tbObat.getValueAt(baris,0).toString()})==true){
@@ -1498,10 +1696,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         return "";
     }
 
-    //rujuk balik mengacu ke Condition diagnosa, dikirim dulu bila belum ada
     private boolean cekCondition() {
-        String status=(Status.getText().equals("Ranap")?"Ranap":"Ralan");
-        idcondition=Sequel.cariIsi("select satu_sehat_condition.id_condition from satu_sehat_condition where satu_sehat_condition.status='"+status+"' and satu_sehat_condition.kd_penyakit='"+KdPenyakit.getText()+"' and satu_sehat_condition.no_rawat=?",TNoRw.getText());
+        String status=Status.getText();
+        idcondition=Sequel.cariIsi("select satu_sehat_condition.id_condition from satu_sehat_condition where satu_sehat_condition.no_rawat='"+TNoRw.getText()+"' and satu_sehat_condition.status='"+status+"' and satu_sehat_condition.kd_penyakit=?",KdPenyakit.getText());
         if((idcondition!=null)&&(!idcondition.equals(""))){
             return true;
         }
@@ -1545,9 +1742,9 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
                     "\"display\": \"Diagnosa "+Valid.teksJson(TPasien.getText())+" selama kunjungan/dirawat\"" +
                 "}" +
              "}";
-        root=api.post("/Condition",json);
+        root=api.kirim("POST","/Condition",json);
         if((root==null)||root.path("id").asText().equals("")){
-            JOptionPane.showMessageDialog(null,"Diagnosa rujukan gagal dikirim ke Satu Sehat. "+api.getPesan()+"..!!");
+            JOptionPane.showMessageDialog(null,"Diagnosa rujukan gagal dikirim ke Satu Sehat. "+api.pesan+"..!!");
             return false;
         }
         idcondition=root.path("id").asText();
@@ -1591,18 +1788,6 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         }
     }
 
-    private String getWaktu() {
-        return ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss"))+"+00:00";
-    }
-
-    private void tunggu(long lama) {
-        try {
-            Thread.sleep(lama);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
     private String getKode(widget.ComboBox pilihan) {
         if((pilihan.getSelectedItem()==null)||(!pilihan.getSelectedItem().toString().contains(" - "))){
             return "";
@@ -1615,10 +1800,6 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
             return "";
         }
         return pilihan.getSelectedItem().toString().substring(pilihan.getSelectedItem().toString().indexOf(" - ")+3);
-    }
-
-    private synchronized void tampilIDPasien() {
-        IDPasien.setText(api.tampilIDPasien(Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?",TNoRM.getText())));
     }
 
     public void emptTeks() {
@@ -1640,10 +1821,15 @@ public final class SatuSehatRujukBalik extends javax.swing.JDialog {
         Instruksi.setText("");
         idasuransi="";
         idcondition="";
+        idfaskes="";
+        terkirim="";
+        TenagaMedis.setSelectedIndex(0);
     }
 
     public void isCek(){
         BtnSimpan.setEnabled(akses.getsisrute_rujukan_keluar());
+        BtnHapus.setEnabled(akses.getsisrute_rujukan_keluar());
+        BtnEdit.setEnabled(akses.getsisrute_rujukan_keluar());
         BtnPrint.setEnabled(akses.getsisrute_rujukan_keluar());
         BtnFaskes.setEnabled(akses.getsisrute_rujukan_keluar());
     }

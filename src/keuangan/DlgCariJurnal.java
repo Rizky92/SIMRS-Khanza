@@ -1154,11 +1154,11 @@ public class DlgCariJurnal extends javax.swing.JDialog {
                         rs=koneksi.prepareStatement("select jurnal.no_jurnal, jurnal.no_bukti, jurnal.tgl_jurnal, jurnal.jenis, jurnal.keterangan,"+
                            "detailjurnal.kd_rek,rekening.nm_rek,jurnal.jam_jurnal from jurnal inner join detailjurnal on detailjurnal.no_jurnal=jurnal.no_jurnal "+
                            "inner join rekening on detailjurnal.kd_rek=rekening.kd_rek where "+
-                           tanggal+nojur+rek+" and jurnal.no_jurnal like '%"+TCari.getText()+"%' or "+
-                           tanggal+nojur+rek+" and jurnal.no_bukti like '%"+TCari.getText()+"%' or "+
-                           tanggal+nojur+rek+" and jurnal.keterangan like '%"+TCari.getText()+"%' or "+
-                           tanggal+nojur+rek+" and detailjurnal.kd_rek like '%"+TCari.getText()+"%' or "+
-                           tanggal+nojur+rek+" and rekening.nm_rek like '%"+TCari.getText()+"%' "+
+                           tanggal+nojur+rek+" and jurnal.no_jurnal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                           tanggal+nojur+rek+" and jurnal.no_bukti like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                           tanggal+nojur+rek+" and jurnal.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                           tanggal+nojur+rek+" and detailjurnal.kd_rek like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                           tanggal+nojur+rek+" and rekening.nm_rek like '%"+Valid.SetCari(TCari.getText())+"%' "+
                            " group by jurnal.no_jurnal order by jurnal.tgl_jurnal,jurnal.jam_jurnal,jurnal.no_jurnal ").executeQuery();
                         ttldebet=0;ttlkredit=0;
                         while(rs.next()){
@@ -1178,8 +1178,8 @@ public class DlgCariJurnal extends javax.swing.JDialog {
 
                             rs2=koneksi.prepareStatement("select detailjurnal.kd_rek,rekening.nm_rek,detailjurnal.debet,detailjurnal.kredit "+
                                     " from detailjurnal inner join rekening on detailjurnal.kd_rek=rekening.kd_rek where "+
-                                    " detailjurnal.no_jurnal='"+rs.getString(1)+"' "+rek+" and detailjurnal.kd_rek like '%"+TCari.getText()+"%' or "+
-                                    " detailjurnal.no_jurnal='"+rs.getString(1)+"' "+rek+" and rekening.nm_rek like '%"+TCari.getText()+"%'  order by detailjurnal.debet desc  ").executeQuery();
+                                    " detailjurnal.no_jurnal='"+rs.getString(1)+"' "+rek+" and detailjurnal.kd_rek like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    " detailjurnal.no_jurnal='"+rs.getString(1)+"' "+rek+" and rekening.nm_rek like '%"+Valid.SetCari(TCari.getText())+"%'  order by detailjurnal.debet desc  ").executeQuery();
                             subttldebet=0;subttlkredit=0;
                             int no=1;
                             while(rs2.next()){

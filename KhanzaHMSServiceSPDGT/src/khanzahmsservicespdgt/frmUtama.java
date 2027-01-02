@@ -36,7 +36,7 @@ public class frmUtama extends javax.swing.JFrame {
     private  Connection koneksi=koneksiDB.condb();
     private  sekuel Sequel=new sekuel();
     private  String URL="",respon="";
-    private  SPDGTApi api;
+    private final SPDGTApi api=new SPDGTApi();
     private  HttpHeaders headers;
     private  HttpEntity requestEntity;
     private  JsonNode root;
@@ -178,7 +178,6 @@ public class frmUtama extends javax.swing.JFrame {
                         TeksArea.setText("");
                     }
 
-                    api=new SPDGTApi();
                     try {
                         koneksi=koneksiDB.condb();
                         TeksArea.append("Memulai update SPDGT\n");
@@ -216,7 +215,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                            "&iccu_tersedia="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar inner join bangsal on bangsal.kd_bangsal=kamar.kd_bangsal where bangsal.nm_bangsal like '%iccu%' and kamar.statusdata='1' and kamar.status='KOSONG'")+"&iccu_keterangan="+
                                                            "&peristi_kapasitas="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar inner join bangsal on bangsal.kd_bangsal=kamar.kd_bangsal where bangsal.nm_bangsal like '%peri%' and kamar.statusdata='1'")+
                                                            "&peristi_tersedia="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar inner join bangsal on bangsal.kd_bangsal=kamar.kd_bangsal where bangsal.nm_bangsal like '%peri%' and kamar.statusdata='1' and kamar.status='KOSONG'")+"&peristi_keterangan="+
-                                                           "&ruang_bersalin_kapasitas=&ruang_bersalin_tersedia=&ruang_bersalin_keterangan&poli_kapasitas=&poli_tersedia=&poli_keterangan="+
+                                                           "&ruang_bersalin_kapasitas=&ruang_bersalin_tersedia=&ruang_bersalin_keterangan=&poli_kapasitas=&poli_tersedia=&poli_keterangan="+
                                                            "&isolasi_kapasitas="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar inner join bangsal on bangsal.kd_bangsal=kamar.kd_bangsal where bangsal.nm_bangsal like '%iso%' and kamar.statusdata='1'")+
                                                            "&isolasi_tersedia="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar inner join bangsal on bangsal.kd_bangsal=kamar.kd_bangsal where bangsal.nm_bangsal like '%iso%' and kamar.statusdata='1' and kamar.status='KOSONG'")+"&isolasi_keterangan="+
                                                            "&jumlah_tempat_tidur_kapasitas="+Sequel.cariIsi("select count(kamar.kd_kamar) from kamar where kamar.statusdata='1'")+

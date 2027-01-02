@@ -11,6 +11,8 @@
 
 package laporan;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -23,6 +25,7 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -51,8 +54,15 @@ public final class DlgRl32 extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private PreparedStatement ps;
-    private ResultSet rs;
+    private PreparedStatement ps,ps2;
+    private ResultSet rs,rs2;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0,rujukan=0,nonrujukan=0,dirawat=0,dirujuk=0,meninggal=0,pulang=0,
@@ -720,6 +730,88 @@ public final class DlgRl32 extends javax.swing.JDialog {
         try{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Valid.tabelKosong(tabMode);
+            file=new File("./cache/rl32.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+
+            ps2=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(rujuk_masuk.no_rawat) as jumlah from reg_periksa inner join rujuk_masuk on rujuk_masuk.no_rawat=reg_periksa.no_rawat "+
+                    "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
+            try {
+                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Rujukan").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+
+            ps2=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(reg_periksa.no_rawat) as jumlah from reg_periksa "+
+                    "where reg_periksa.tgl_registrasi between ? and ? and reg_periksa.no_rawat not in(select no_rawat from rujuk_masuk) group by reg_periksa.kd_poli");
+            try {
+                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("NonRujukan").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+
+            ps2=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(reg_periksa.no_rkm_medis) as jumlah from pasien_mati inner join reg_periksa on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis "+
+                    "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.kd_poli");
+            try {
+                ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                rs2=ps2.executeQuery();
+                while(rs2.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs2.getString("kd_poli")).append("\",\"Jenis\":\"").append("Meninggal").append("\",\"Jumlah\":\"").append(rs2.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs2!=null){
+                    rs2.close();
+                }
+                if(ps2!=null){
+                    ps2.close();
+                }
+            }
+
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+
+            fileWriter.write("{\"rl32\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+
+            iyembuilder=null;
+            myObj = new FileReader("./cache/rl32.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("rl32");
+            myObj.close();
+
             ps.setString(1,"%"+TCari.getText().trim()+"%");
             rs=ps.executeQuery();
             i=1;
@@ -736,14 +828,27 @@ public final class DlgRl32 extends javax.swing.JDialog {
             ttlmeninggal=0;
             ttlpulang=0;
             while(rs.next()){
-                rujukan=Sequel.cariInteger("select count(rujuk_masuk.no_rawat) from reg_periksa inner join rujuk_masuk "+
-                        "on rujuk_masuk.no_rawat=reg_periksa.no_rawat where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and "+
-                        "reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
+                rujukan=0;
+                nonrujukan=0;
+                meninggal=0;
+                kode=rs.getString("kd_poli");
+                for(JsonNode list:response){
+                    if(list.path("KodePoli").asText().equals(kode)){
+                        switch (list.path("Jenis").asText()) {
+                            case "Rujukan":
+                                rujukan=list.path("Jumlah").asInt();
+                                break;
+                            case "NonRujukan":
+                                nonrujukan=list.path("Jumlah").asInt();
+                                break;
+                            case "Meninggal":
+                                meninggal=list.path("Jumlah").asInt();
+                                break;
+                        }
+                    }
+                }
                 ttlrujukan=ttlrujukan+rujukan;
 
-                nonrujukan=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa  where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and "+
-                        "reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and "+
-                        "reg_periksa.no_rawat not in(select no_rawat from rujuk_masuk)");
                 ttlnonrujukan=ttlnonrujukan+nonrujukan;
 
                 dirawat=Sequel.cariInteger("select count(distinct reg_periksa.no_rawat) from reg_periksa inner join kamar_inap "+
@@ -755,9 +860,6 @@ public final class DlgRl32 extends javax.swing.JDialog {
                         "where reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
                 ttldirujuk=ttldirujuk+dirujuk;
 
-                meninggal=Sequel.cariInteger("select count(reg_periksa.no_rkm_medis) from pasien_mati inner join reg_periksa "+
-                        "on reg_periksa.no_rkm_medis=pasien_mati.no_rkm_medis  where kd_poli='"+rs.getString("kd_poli")+"' and "+
-                        "reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"'");
                 ttlmeninggal=ttlmeninggal+meninggal;
 
                 pulang=(rujukan+nonrujukan)-(dirawat+dirujuk+meninggal);
@@ -775,6 +877,10 @@ public final class DlgRl32 extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

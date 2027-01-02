@@ -1174,11 +1174,11 @@ public class DlgDataSasaranUsiaLansia extends javax.swing.JDialog {
             }
             queryalamat="";
             if(!Alamat.getText().equals("")){
-                queryalamat=" and pasien.alamat like '%"+Alamat.getText()+"%' ";
+                queryalamat=" and pasien.alamat like '%"+Valid.SetCari(Alamat.getText())+"%' ";
             }
             querycari="";
             if(!TCari.getText().equals("")){
-                querycari=" and (pasien.nm_pasien like '%"+TCari.getText()+"%' or pasien.no_ktp like '%"+TCari.getText()+"%') ";
+                querycari=" and (pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or pasien.no_ktp like '%"+Valid.SetCari(TCari.getText())+"%') ";
             }
 
             i=1;

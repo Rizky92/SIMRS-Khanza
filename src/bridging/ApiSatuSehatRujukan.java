@@ -8,171 +8,111 @@ package bridging;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.koneksiDB;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.net.URI;
 import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpEntityEnclosingRequestBase;
-import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPatch;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.entity.StringEntity;
+import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.util.EntityUtils;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 
 /**
  *
  * @author perpustakaan
  */
 public class ApiSatuSehatRujukan {
-    //token dan ID dipakai bersama semua form rujukan supaya permintaan ke server tidak berulang
-    private static final ApiSatuSehat api=new ApiSatuSehat();
-    private static final Map<String,String> cacheID=new ConcurrentHashMap<>();
-    private static String token="";
-    private final ObjectMapper mapper=new ObjectMapper();
-    private String link="",pesan="";
-    private int kode=0;
+    private ApiSatuSehat api=new ApiSatuSehat();
+    private ObjectMapper mapper = new ObjectMapper();
+    private HttpComponentsClientHttpRequestFactory factory;
+    private String link="";
+    public String pesan="";
+    public boolean terputus=false;
+    public volatile boolean catatlog=true;
 
     public ApiSatuSehatRujukan(){
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
+            factory=(HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory();
+            HttpConnectionParams.setConnectionTimeout(factory.getHttpClient().getParams(),30000);
+            HttpConnectionParams.setSoTimeout(factory.getHttpClient().getParams(),90000);
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
     }
 
-    public JsonNode get(String alamat) {
-        return kirim(new HttpGet(link+alamat),"");
-    }
-
-    public JsonNode post(String alamat,String json) {
-        return kirim(new HttpPost(link+alamat),json);
-    }
-
-    public JsonNode patch(String alamat,String json) {
-        return kirim(new HttpPatch(link+alamat),json);
-    }
-
-    //hasil null berarti gagal, alasannya diambil dari getPesan()
-    private JsonNode kirim(HttpUriRequest permintaan,String json) {
+    public JsonNode kirim(String method,String alamat,String json) {
         JsonNode root=null;
-        String isi="";
-        kode=0;
+        String respon="",kode="200";
+        long mulai=System.currentTimeMillis();
         pesan="";
-        long mulai;
-        String kunci=getToken();
-        if(kunci.equals("")){
-            pesan="Token Satu Sehat gagal diambil, silahkan cek koneksi dan pengaturan Satu Sehat";
-            return null;
-        }
-        mulai=System.currentTimeMillis();
+        terputus=false;
         try {
-            permintaan.setHeader("Authorization","Bearer "+kunci);
-            permintaan.setHeader("Accept","application/json");
-            if(!json.equals("")){
-                permintaan.setHeader("Content-Type",(permintaan.getMethod().equals("PATCH")?"application/json-patch+json":"application/json"));
-                ((HttpEntityEnclosingRequestBase)permintaan).setEntity(new StringEntity(json,StandardCharsets.UTF_8));
-            }
-            System.out.println("URL : "+permintaan.getMethod()+" "+permintaan.getURI());
-            System.out.println("JSON : "+json);
-            HttpResponse respon=((HttpComponentsClientHttpRequestFactory)api.getRest().getRequestFactory()).getHttpClient().execute(permintaan);
-            kode=respon.getStatusLine().getStatusCode();
-            isi=(respon.getEntity()==null?"":EntityUtils.toString(respon.getEntity(),StandardCharsets.UTF_8));
-            System.out.println("Kode : "+kode);
-            System.out.println("Respon : "+isi);
-            root=(isi.trim().equals("")?mapper.createObjectNode():mapper.readTree(isi));
-            //penolakan bisa datang dengan kode 200/201 tetapi isinya OperationOutcome
-            if((kode<200)||(kode>299)||(!getPenolakan(root).equals(""))){
-                pesan=getPenolakan(root);
-                if(pesan.equals("")){
-                    pesan=(kode==429?"Permintaan ke Satu Sehat terlalu sering, silahkan ulangi beberapa saat lagi":"Permintaan ditolak server Satu Sehat dengan kode "+kode);
+            if(method.equals("PATCH")){
+                HttpPatch patch=new HttpPatch(link+alamat);
+                patch.setHeader("Authorization","Bearer "+api.TokenSatuSehat());
+                patch.setHeader("Content-Type","application/json-patch+json");
+                patch.setEntity(new StringEntity(json,"UTF-8"));
+                HttpResponse hasil=factory.getHttpClient().execute(patch);
+                kode=""+hasil.getStatusLine().getStatusCode();
+                if(hasil.getEntity()!=null){
+                    respon=EntityUtils.toString(hasil.getEntity(),"UTF-8");
                 }
+            }else{
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("Authorization","Bearer "+api.TokenSatuSehat());
+                HttpEntity requestEntity = new HttpEntity(json,headers);
+                try {
+                    respon=new String(api.getRest().exchange(new URI(link+alamat),HttpMethod.valueOf(method),requestEntity,byte[].class).getBody(),"UTF-8");
+                } catch (HttpClientErrorException | HttpServerErrorException e) {
+                    kode=""+e.getStatusCode().value();
+                    respon=new String(e.getResponseBodyAsByteArray(),"UTF-8");
+                }
+            }
+            if(catatlog==true){
+                System.out.println("URL : "+method+" "+link+alamat);
+                System.out.println("JSON : "+json);
+                System.out.println("Respon : "+respon);
+            }
+            if(respon.equals("")){
+                respon="{}";
+            }
+            root=mapper.readTree(respon);
+            for(JsonNode list:root.path("issue")){
+                if(list.path("severity").asText().equals("error")||list.path("severity").asText().equals("fatal")){
+                    pesan=pesan+list.path("diagnostics").asText()+" "+list.path("details").path("text").asText()+" ";
+                }
+            }
+            pesan=pesan.trim();
+            if((!kode.startsWith("2"))&&pesan.equals("")){
+                pesan="Ditolak Satu Sehat dengan kode "+kode;
+            }
+            if(!pesan.equals("")){
                 root=null;
             }
         } catch (Exception e) {
+            System.out.println("Notifikasi : "+e);
             root=null;
-            System.out.println("Notifikasi : "+e);
-            pesan=(e.toString().contains("UnknownHostException")?"Koneksi ke server Satu Sehat terputus":"Respon dari server Satu Sehat tidak bisa dibaca");
-            if(isi.equals("")){
-                isi=e.toString();
+            kode="0";
+            respon=respon+e;
+            if(e.toString().contains("UnknownHostException")||e.toString().contains("ConnectException")||e.toString().contains("ConnectTimeout")){
+                pesan="Koneksi ke server Satu Sehat terputus";
+            }else if(e.toString().contains("[429]")){
+                pesan="Permintaan ke Satu Sehat terlalu sering, silahkan ulangi beberapa saat lagi";
+            }else{
+                pesan="Respon dari server Satu Sehat tidak bisa dibaca";
+                terputus=true;
             }
-        } finally {
-            permintaan.abort();
         }
-        BridgingLogAPI.catat("Satu Sehat",permintaan.getMethod(),permintaan.getURI().toString(),String.valueOf(kode),(root!=null),mulai,json,isi);
+        if((catatlog==true)||(root==null)){
+            BridgingLogAPI.catat("Satu Sehat",method,link+alamat,kode,(root!=null),mulai,json,respon);
+        }
         return root;
-    }
-
-    private String getPenolakan(JsonNode root) {
-        if(root.path("resourceType").asText().equals("OperationOutcome")){
-            for(JsonNode list:root.path("issue")){
-                if(list.path("severity").asText().equals("error")||list.path("severity").asText().equals("fatal")){
-                    if(!list.path("diagnostics").asText().equals("")){
-                        return list.path("diagnostics").asText();
-                    }
-                    return (list.path("details").path("text").asText().equals("")?"Ditolak server Satu Sehat tanpa keterangan":list.path("details").path("text").asText());
-                }
-            }
-        }
-        return "";
-    }
-
-    private static String getToken() {
-        synchronized (api) {
-            long mulai=System.currentTimeMillis();
-            String baru=api.TokenSatuSehat();
-            if((baru==null)||baru.equals("")){
-                BridgingLogAPI.catat("Satu Sehat","POST",koneksiDB.URLAUTHSATUSEHAT()+"/accesstoken","0",false,mulai,"","Token gagal diambil");
-                return "";
-            }
-            if(!baru.equals(token)){
-                token=baru;
-                BridgingLogAPI.catat("Satu Sehat","POST",koneksiDB.URLAUTHSATUSEHAT()+"/accesstoken","200",true,mulai,"","Token baru diterima");
-            }
-            return token;
-        }
-    }
-
-    public String getPesan() {
-        return pesan;
-    }
-
-    public int getKode() {
-        return kode;
-    }
-
-    public String tampilIDPasien(String nik) {
-        return tampilID("Patient",nik);
-    }
-
-    public String tampilIDPraktisi(String nik) {
-        return tampilID("Practitioner",nik);
-    }
-
-    private String tampilID(String resource,String nik) {
-        if((nik==null)||(nik.trim().length()!=16)){
-            return "";
-        }
-        String id=cacheID.get(resource+nik.trim());
-        if(id!=null){
-            return id;
-        }
-        id="";
-        try {
-            JsonNode root=get("/"+resource+"?identifier="+URLEncoder.encode("https://fhir.kemkes.go.id/id/nik|"+nik.trim(),"UTF-8"));
-            if(root!=null){
-                for(JsonNode list:root.path("entry")){
-                    id=list.path("resource").path("id").asText();
-                }
-                if(!id.equals("")){
-                    cacheID.put(resource+nik.trim(),id);
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
-        return id;
     }
 }

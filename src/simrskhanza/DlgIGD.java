@@ -313,7 +313,7 @@ public final class DlgIGD extends javax.swing.JDialog {
     private int i=0,jmlparsial=0;
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
     private double biaya=0,biayabaru=0,biayalama=0;
-    private String kdigd="",aktifkanparsial="no",URUTNOREG="",terbitsep="",
+    private String kdigd="",norujukmasuk="",aktifkanparsial="no",URUTNOREG="",terbitsep="",
             status="Baru",alamatperujuk="-",umur="0",sttsumur="Th",IPPRINTERTRACER="",norawatdipilih="",normdipilih="",bentrok="";
     private char ESC = 27;
     // ganti kertas
@@ -5421,7 +5421,8 @@ public final class DlgIGD extends javax.swing.JDialog {
                     if(!AsalRujukan.getText().equals("")){
                         Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(rujuk_masuk.no_rawat,4),signed)),0) from reg_periksa inner join rujuk_masuk on reg_periksa.no_rawat=rujuk_masuk.no_rawat where reg_periksa.tgl_registrasi='"+Valid.SetTgl(DTPReg.getSelectedItem()+"")+"' ","BR/"+dateformat.format(DTPReg.getDate())+"/",4,NoBalasan);
 
-                        Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+AsalRujukan.getText()+"','"+alamatperujuk+"','-','0','"+AsalRujukan.getText()+"','-','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
+                    Sequel.menyimpan2("rujuk_masuk","'"+TNoRw.getText()+"','"+AsalRujukan.getText()+"','"+alamatperujuk+"','"+(norujukmasuk.equals("")?"-":norujukmasuk)+"','0','"+AsalRujukan.getText()+"','-','-','-','"+NoBalasan.getText()+"'","No.Rujuk");
+                    norujukmasuk="";
                     }
                     if(ChkTracker.isSelected()==true){
                         ctk();
@@ -5785,11 +5786,11 @@ public final class DlgIGD extends javax.swing.JDialog {
                                "on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj "+
                                "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_poli=poliklinik.kd_poli "+
                                "where poliklinik.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                               "(reg_periksa.no_reg like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.tgl_registrasi like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.stts_daftar like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.p_jawab like '%"+TCari.getText().trim()+"%' or reg_periksa.almt_pj like '%"+TCari.getText().trim()+"%' or penjab.png_jawab like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.hubunganpj like '%"+TCari.getText().trim()+"%') "+terbitsep+" order by reg_periksa.no_rawat desc",param);
+                               "(reg_periksa.no_reg like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.tgl_registrasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.stts_daftar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.p_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.almt_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.hubunganpj like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+terbitsep+" order by reg_periksa.no_rawat desc",param);
                         break;
                 }
             }catch(Exception e){
@@ -5844,11 +5845,11 @@ public final class DlgIGD extends javax.swing.JDialog {
                                "on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.kd_pj=penjab.kd_pj "+
                                "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.kd_poli=poliklinik.kd_poli "+
                                "where poliklinik.kd_poli='IGDK' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and "+
-                               "(reg_periksa.no_reg like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.tgl_registrasi like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.stts_daftar like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.p_jawab like '%"+TCari.getText().trim()+"%' or reg_periksa.almt_pj like '%"+TCari.getText().trim()+"%' or penjab.png_jawab like '%"+TCari.getText().trim()+"%' or "+
-                               "reg_periksa.hubunganpj like '%"+TCari.getText().trim()+"%') "+terbitsep+" order by reg_periksa.no_rawat desc",param);
+                               "(reg_periksa.no_reg like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.tgl_registrasi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.stts_daftar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.p_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.almt_pj like '%"+Valid.SetCari(TCari.getText().trim())+"%' or penjab.png_jawab like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "reg_periksa.hubunganpj like '%"+Valid.SetCari(TCari.getText().trim())+"%') "+terbitsep+" order by reg_periksa.no_rawat desc",param);
                         break;
                 }
             } catch (Exception e) {
@@ -14337,6 +14338,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         Kd2.setText("");
         AsalRujukan.setText("");
         alamatperujuk="";
+        norujukmasuk="";
         TNoRM.setText("");
         TPasien.setText("");
         TPngJwb.setText("");
@@ -14965,6 +14967,30 @@ public final class DlgIGD extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             tbPetugas.requestFocus();
         }
+    }
+
+    public void SetPasien(String norm,String norujukmasuk,String FaskesAsal){
+        ChkInput.setSelected(true);
+        isForm();
+        TNoRM.setText(norm);
+        this.norujukmasuk=norujukmasuk;
+        AsalRujukan.setText(FaskesAsal);
+        isPas();
+    }
+
+    public void setPasien(String NamaPasien,String Kontak,String Alamat,String TempatLahir,String TglLahir,
+            String JK,String NoKartuJKN,String NIK,String norujukmasuk,String FaskesAsal){
+        akses.setform("DlgIGD");
+        ChkInput.setSelected(true);
+        isForm();
+        pasien.emptTeks();
+        pasien.isCek();
+        this.norujukmasuk=norujukmasuk;
+        AsalRujukan.setText(FaskesAsal);
+        pasien.setPasien(NamaPasien, Kontak, Alamat, TempatLahir, TglLahir, JK, NoKartuJKN, NIK);
+        pasien.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        pasien.setLocationRelativeTo(internalFrame1);
+        pasien.setVisible(true);
     }
 
     public void SetPasien(String norm){

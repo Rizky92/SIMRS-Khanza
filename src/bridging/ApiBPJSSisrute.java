@@ -28,12 +28,13 @@ import javax.net.ssl.X509TrustManager;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.conn.scheme.Scheme;
 import org.apache.http.conn.ssl.SSLSocketFactory;
+import org.apache.http.params.HttpConnectionParams;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.security.crypto.codec.Base64;
-import org.springframework.web.client.DefaultResponseErrorHandler;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
 public class ApiBPJSSisrute {
@@ -62,7 +63,6 @@ public class ApiBPJSSisrute {
         }
     }
 
-    //rujukan FKTP memakai secret key dan cons id PCare
     public ApiBPJSSisrute(String secretkey,String consid){
         Key = secretkey;
         Consid = consid;
@@ -108,7 +108,6 @@ public class ApiBPJSSisrute {
         return data;
     }
 
-    //koneksi dipakai ulang, sebelumnya setiap permintaan membuat HttpClient baru yang tidak pernah ditutup
     public synchronized RestTemplate getRest() throws NoSuchAlgorithmException, KeyManagementException {
         if(rest==null){
             sslContext = SSLContext.getInstance("SSL");
@@ -122,7 +121,6 @@ public class ApiBPJSSisrute {
             sslContext.init(null,trustManagers , new SecureRandom());
             sslFactory=new SSLSocketFactory(sslContext,SSLSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
             scheme=new Scheme("https",443,sslFactory);
-            //hapus rujukan mengirim data JSON, method DELETE bawaan tidak bisa membawa isi
             factory=new HttpComponentsClientHttpRequestFactory(){
                 @Override
                 protected HttpUriRequest createHttpUriRequest(HttpMethod httpMethod, URI uri) {
@@ -134,25 +132,24 @@ public class ApiBPJSSisrute {
             };
             factory.getHttpClient().getConnectionManager().getSchemeRegistry().register(scheme);
             factory.getHttpClient().getParams().setParameter("http.protocol.cookie-policy","ignoreCookies");
+            HttpConnectionParams.setConnectionTimeout(factory.getHttpClient().getParams(),30000);
+            HttpConnectionParams.setSoTimeout(factory.getHttpClient().getParams(),90000);
             rest=new RestTemplate(factory);
-            //pesan penolakan dari BPJS ada di isi respon, jadi respon selain 200 tetap dibaca
-            rest.setErrorHandler(new DefaultResponseErrorHandler(){
-                @Override
-                public boolean hasError(ClientHttpResponse respon) throws IOException {
-                    return false;
-                }
-            });
         }
         return rest;
     }
 
-    //semua permintaan dicatat ke monitoring API, isi respon dicatat setelah didekripsi
     public JsonNode kirim(HttpMethod method,String url,HttpEntity permintaan,String utc) throws Exception {
         long mulai=System.currentTimeMillis();
         String request=(permintaan.getBody()==null?"":permintaan.getBody().toString()),isi="",kode="0";
         boolean berhasil=false;
         try {
-            byte[] respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
+            byte[] respon;
+            try {
+                respon=bacaRespon(getRest().exchange(url,method,permintaan,byte[].class).getBody());
+            } catch (HttpClientErrorException | HttpServerErrorException e) {
+                respon=bacaRespon(e.getResponseBodyAsByteArray());
+            }
             isi=new String(respon,"UTF-8");
             JsonNode root=mapper.readTree(respon);
             isi=root.toString();
@@ -176,7 +173,6 @@ public class ApiBPJSSisrute {
         }
     }
 
-    //respon bisa terkompres gzip, isinya dikembalikan dalam byte karena bisa UTF-8 atau UTF-16
     public byte[] bacaRespon(byte[] data) throws IOException {
         if(data==null){
             return new byte[0];

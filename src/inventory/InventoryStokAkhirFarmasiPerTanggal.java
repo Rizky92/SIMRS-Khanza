@@ -1294,7 +1294,9 @@ public class InventoryStokAkhirFarmasiPerTanggal extends javax.swing.JDialog {
                          }
                          rs2=ps2.executeQuery();
                          while(rs2.next()){
-                             stokawalbarang.putIfAbsent(rs2.getString("kode_brng"),rs2.getString("stok_akhir"));
+                             if(stokawalbarang.get(rs2.getString("kode_brng"))==null){
+                                 stokawalbarang.put(rs2.getString("kode_brng"),rs2.getString("stok_akhir"));
+                             }
                          }
                      } catch (Exception e) {
                          System.out.println("Notif : "+e);
@@ -1321,7 +1323,10 @@ public class InventoryStokAkhirFarmasiPerTanggal extends javax.swing.JDialog {
                          }
                          rs2=ps2.executeQuery();
                          while(rs2.next()){
-                             stokharianbarang.computeIfAbsent(rs2.getString("kode_brng"),kode->new String[32])[rs2.getInt("hari")]=rs2.getString("stok_akhir");
+                             if(stokharianbarang.get(rs2.getString("kode_brng"))==null){
+                                 stokharianbarang.put(rs2.getString("kode_brng"),new String[32]);
+                             }
+                             stokharianbarang.get(rs2.getString("kode_brng"))[rs2.getInt("hari")]=rs2.getString("stok_akhir");
                          }
                      } catch (Exception e) {
                          System.out.println("Notif : "+e);
@@ -1334,8 +1339,14 @@ public class InventoryStokAkhirFarmasiPerTanggal extends javax.swing.JDialog {
                          }
                      }
                      while(rs.next()){
-                         stokawal=stokawalbarang.getOrDefault(rs.getString("kode_brng"),"");
-                         String[] stokhari=stokharianbarang.getOrDefault(rs.getString("kode_brng"),new String[32]);
+                         stokawal=stokawalbarang.get(rs.getString("kode_brng"));
+                         if(stokawal==null){
+                             stokawal="";
+                         }
+                         String[] stokhari=stokharianbarang.get(rs.getString("kode_brng"));
+                         if(stokhari==null){
+                             stokhari=new String[32];
+                         }
                          s1=stokhari[1]==null?stokawal:stokhari[1];
                          s2=stokhari[2]==null?s1:stokhari[2];
                          s3=stokhari[3]==null?s2:stokhari[3];

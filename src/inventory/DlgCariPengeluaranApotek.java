@@ -1429,16 +1429,16 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
                                     " and pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
                                     " and pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
                                     " and pengeluaran_obat_bhp.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
-                                    " where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                    tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+TCari.getText()+"%' "+
+                                    " where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                    tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' "+
                                     " order by pengeluaran_obat_bhp.tanggal,pengeluaran_obat_bhp.no_keluar ",param);
                                 break;
                         }
@@ -1571,16 +1571,16 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
                                 " and pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
                                 " and pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
                                 " and pengeluaran_obat_bhp.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
-                                " where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+TCari.getText()+"%' "+
+                                " where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' "+
                                 " order by pengeluaran_obat_bhp.tanggal,pengeluaran_obat_bhp.no_keluar ",param);
                             break;
                     }
@@ -1763,12 +1763,12 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
                 "inner join bangsal on pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
                 "inner join detail_pengeluaran_obat_bhp on pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
                 "inner join databarang on detail_pengeluaran_obat_bhp.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns  "+
-                "where "+tanggal+nokeluar+bang+ptg+jen+bar+(TCari.getText().trim().equals("")?"":"and (pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or "+
-                "pengeluaran_obat_bhp.kd_bangsal like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                "petugas.nama like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                "detail_pengeluaran_obat_bhp.no_batch like '%"+TCari.getText()+"%' or detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or "+
-                "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "jenis.nama like '%"+TCari.getText()+"%') ")+"group by pengeluaran_obat_bhp.no_keluar order by pengeluaran_obat_bhp.tanggal,pengeluaran_obat_bhp.no_keluar"
+                "where "+tanggal+nokeluar+bang+ptg+jen+bar+(TCari.getText().trim().equals("")?"":"and (pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "pengeluaran_obat_bhp.kd_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "detail_pengeluaran_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+"group by pengeluaran_obat_bhp.no_keluar order by pengeluaran_obat_bhp.tanggal,pengeluaran_obat_bhp.no_keluar"
             );
             try {
                 rs=ps.executeQuery();
@@ -1789,9 +1789,9 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
                         "detail_pengeluaran_obat_bhp.kode_sat,detail_pengeluaran_obat_bhp.no_batch,detail_pengeluaran_obat_bhp.total from "+
                         "detail_pengeluaran_obat_bhp inner join databarang on detail_pengeluaran_obat_bhp.kode_brng=databarang.kode_brng "+
                         "inner join jenis on databarang.kdjns=jenis.kdjns where detail_pengeluaran_obat_bhp.no_keluar='"+rs.getString("no_keluar")+"' "+
-                        jen+bar+(TCari.getText().trim().equals("")?"":"and (detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or "+
-                        "databarang.nama_brng like '%"+TCari.getText()+"%' or detail_pengeluaran_obat_bhp.no_batch like '%"+TCari.getText()+"%' or "+
-                        "jenis.nama like '%"+TCari.getText()+"%') ")+"order by detail_pengeluaran_obat_bhp.kode_brng"
+                        jen+bar+(TCari.getText().trim().equals("")?"":"and (detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or detail_pengeluaran_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                        "jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+"order by detail_pengeluaran_obat_bhp.kode_brng"
                     );
                     try {
                         rs2=ps2.executeQuery();
@@ -1873,16 +1873,16 @@ public class DlgCariPengeluaranApotek extends javax.swing.JDialog {
                     "and pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
                     "and pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar "+
                     "and pengeluaran_obat_bhp.nip=petugas.nip and databarang.kdjns=jenis.kdjns "+
-                    "where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+TCari.getText()+"%' "+
+                    "where "+tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.kd_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.no_batch like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    tanggal+nokeluar+bang+ptg+jen+bar+" and jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%' "+
                     " order by pengeluaran_obat_bhp.tanggal,pengeluaran_obat_bhp.no_keluar ");
             try {
                 rs=ps.executeQuery();

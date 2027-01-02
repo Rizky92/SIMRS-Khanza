@@ -11,6 +11,8 @@
 
 package laporan;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -22,6 +24,7 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -49,10 +52,18 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
     private Connection koneksi=koneksiDB.condb();
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
-    private PreparedStatement ps,ps2;
+    private PreparedStatement ps,ps2,ps3;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
-    private ResultSet rs,rs2;
+    private ResultSet rs,rs2,rs3;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private String kode="";
+    private int jmlkunjungan=0;
     private int i=0,hr0s7=0,hr8s28=0,kr1th=0,th1s4=0,th5s9=0,th10s14=0,th15s19=0,th20s44=0,th45s54=0,th55s59=0,
                 th60s69=0,th70plus=0,laki=0,per=0,jml=0,ttl=0,jmltotal;
     /** Creates new form DlgLhtBiaya
@@ -710,6 +721,42 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
             jmltotal=0;
             while(rs.next()){
                 hr0s7=0;hr8s28=0;kr1th=0;th1s4=0;th5s9=0;th10s14=0;th15s19=0;th20s44=0;th45s54=0;th55s59=0;th60s69=0;th70plus=0;laki=0;per=0;jml=0;ttl=0;
+                file=new File("./cache/dkksurveilansralan.iyem");
+                file.createNewFile();
+                fileWriter = new FileWriter(file);
+                iyembuilder = new StringBuilder();
+                ps3=koneksi.prepareStatement(
+                        "select reg_periksa.no_rkm_medis,count(diagnosa_pasien.no_rawat) as kunjungan from reg_periksa inner join diagnosa_pasien on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
+                        "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between ? and ? and diagnosa_pasien.kd_penyakit=? group by reg_periksa.no_rkm_medis");
+                try {
+                    ps3.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                    ps3.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                    ps3.setString(3,rs.getString("kd_penyakit"));
+                    rs3=ps3.executeQuery();
+                    while(rs3.next()){
+                        iyembuilder.append("{\"NoRM\":\"").append(rs3.getString("no_rkm_medis")).append("\",\"Kunjungan\":\"").append(rs3.getString("kunjungan")).append("\"},");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notif : "+e);
+                } finally{
+                    if(rs3!=null){
+                        rs3.close();
+                    }
+                    if(ps3!=null){
+                        ps3.close();
+                    }
+                }
+                if (iyembuilder.length() > 0) {
+                    iyembuilder.setLength(iyembuilder.length() - 1);
+                }
+                fileWriter.write("{\"dkksurveilansralan\":["+iyembuilder+"]}");
+                fileWriter.flush();
+                fileWriter.close();
+                iyembuilder=null;
+                myObj = new FileReader("./cache/dkksurveilansralan.iyem");
+                root = mapper.readTree(myObj);
+                response = root.path("dkksurveilansralan");
+                myObj.close();
                 ps2.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
                 ps2.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
                 ps2.setString(3,rs.getString("kd_penyakit"));
@@ -717,11 +764,15 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
                 while(rs2.next()){
                     ttl=ttl+1;
                     jmltotal=jmltotal+1;
-                    if(Sequel.cariInteger("select count(diagnosa_pasien.no_rawat) from reg_periksa inner join diagnosa_pasien "+
-                        "on reg_periksa.no_rawat=diagnosa_pasien.no_rawat where "+
-                        "diagnosa_pasien.status='Ralan' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and "+
-                        "'"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and diagnosa_pasien.kd_penyakit='"+rs.getString("kd_penyakit")+"' "+
-                        "and reg_periksa.no_rkm_medis='"+rs2.getString("no_rkm_medis")+"'")==1){
+                    jmlkunjungan=0;
+                    kode=rs2.getString("no_rkm_medis");
+                    for(JsonNode list:response){
+                        if(list.path("NoRM").asText().equals(kode)){
+                            jmlkunjungan=list.path("Kunjungan").asInt();
+                            break;
+                        }
+                    }
+                    if(jmlkunjungan==1){
                             switch (rs2.getString("jk")) {
                                 case "L":
                                     laki=laki+1;
@@ -771,6 +822,10 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

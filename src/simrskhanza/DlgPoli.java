@@ -841,8 +841,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPoli.jasper","report","::[ Data Unit ]::","select kd_poli, nm_poli, registrasi, registrasilama "+
-                            " from poliklinik where status='1' and kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                            " status='1' and nm_poli like '%"+TCari.getText().trim()+"%' order by kd_poli",param);
+                            " from poliklinik where status='1' and kd_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " status='1' and nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_poli",param);
                         break;
                 }
             }catch(Exception e){
@@ -891,8 +891,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                         param.put("emailrs",akses.getemailrs());
                         param.put("logo",cachelogo.getLogo());
                         Valid.MyReportqry("rptPoli.jasper","report","::[ Data Unit ]::","select kd_poli, nm_poli, registrasi, registrasilama "+
-                            " from poliklinik where status='1' and kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                            " status='1' and nm_poli like '%"+TCari.getText().trim()+"%' order by kd_poli",param);
+                            " from poliklinik where status='1' and kd_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                            " status='1' and nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' order by kd_poli",param);
                         break;
                 }
             } catch (Exception e) {
@@ -1085,8 +1085,8 @@ public final class DlgPoli extends javax.swing.JDialog {
                     "from poliklinik where poliklinik.status='1' "+order;
             }else if(!TCari.getText().equals("")){
                 sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
-                    "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                    "poliklinik.status='1' and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' "+order;
+                    "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                    "poliklinik.status='1' and poliklinik.nm_poli like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+order;
             }
             stat=koneksi.prepareStatement(sql);
             try{

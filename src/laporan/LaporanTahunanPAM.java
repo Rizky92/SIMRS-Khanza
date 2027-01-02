@@ -692,36 +692,35 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                 append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik order by poliklinik.kd_poli");
+            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli,ifnull(jml.c1,0),ifnull(jml.c2,0),ifnull(jml.c3,0),ifnull(jml.c4,0),ifnull(jml.c5,0),ifnull(jml.c6,0),ifnull(jml.c7,0),ifnull(jml.c8,0),ifnull(jml.c9,0),ifnull(jml.c10,0),ifnull(jml.c11,0),ifnull(jml.c12,0) from poliklinik left join (select reg_periksa.kd_poli as kode,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null) as c1,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null) as c2,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null) as c3,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null) as c4,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null) as c5,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null) as c6,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null) as c7,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null) as c8,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null) as c9,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null) as c10,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null) as c11,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) as c12 from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' group by reg_periksa.kd_poli) jml on jml.kode=poliklinik.kd_poli order by poliklinik.kd_poli");
             try {
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",12);
-                    jan=(int)datajumlah[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah[11];
+                    des=rs.getInt(14);
 
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -896,37 +895,36 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                 append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.nik,pegawai.nama from surat_penolakan_anjuran_medis inner join pegawai on surat_penolakan_anjuran_medis.nik=pegawai.nik where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.nik order by surat_penolakan_anjuran_medis.nik");
+            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.nik,pegawai.nama,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis inner join pegawai on surat_penolakan_anjuran_medis.nik=pegawai.nik where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.nik order by surat_penolakan_anjuran_medis.nik");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah3=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis where surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and surat_penolakan_anjuran_medis.nik='"+rs.getString("nik")+"'",12);
-                    jan=(int)datajumlah3[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah3[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah3[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah3[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah3[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah3[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah3[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah3[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah3[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah3[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah3[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah3[11];
+                    des=rs.getInt(14);
 
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1039,37 +1037,36 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                 append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan from surat_penolakan_anjuran_medis inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan order by surat_penolakan_anjuran_medis.kode_penolakan");
+            ps=koneksi.prepareStatement("select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan where year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan order by surat_penolakan_anjuran_medis.kode_penolakan");
             try {
                 ps.setString(1,ThnCari.getSelectedItem().toString());
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah4=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from surat_penolakan_anjuran_medis where surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs.getString("kode_penolakan")+"'",12);
-                    jan=(int)datajumlah4[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah4[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah4[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah4[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah4[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah4[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah4[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah4[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah4[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah4[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah4[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah4[11];
+                    des=rs.getInt(14);
 
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1182,36 +1179,35 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
                 append("</tr>");
             i=1;
-            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik order by poliklinik.kd_poli");
+            ps=koneksi.prepareStatement("select poliklinik.kd_poli,poliklinik.nm_poli,ifnull(jml.c1,0),ifnull(jml.c2,0),ifnull(jml.c3,0),ifnull(jml.c4,0),ifnull(jml.c5,0),ifnull(jml.c6,0),ifnull(jml.c7,0),ifnull(jml.c8,0),ifnull(jml.c9,0),ifnull(jml.c10,0),ifnull(jml.c11,0),ifnull(jml.c12,0) from poliklinik left join (select reg_periksa.kd_poli as kode,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null) as c1,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null) as c2,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null) as c3,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null) as c4,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null) as c5,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null) as c6,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null) as c7,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null) as c8,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null) as c9,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null) as c10,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null) as c11,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) as c12 from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' group by reg_periksa.kd_poli) jml on jml.kode=poliklinik.kd_poli order by poliklinik.kd_poli");
             try {
                 rs=ps.executeQuery();
                 ttljan=0;ttlfeb=0;ttlmar=0;ttlapr=0;ttlmei=0;ttljun=0;ttljul=0;ttlagu=0;ttlsep=0;ttlokt=0;ttlnov=0;ttldes=0;
                 while(rs.next()){
                     jan=0;
-                    double[] datajumlah5=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'",12);
-                    jan=(int)datajumlah5[0];
+                    jan=rs.getInt(3);
                     feb=0;
-                    feb=(int)datajumlah5[1];
+                    feb=rs.getInt(4);
                     mar=0;
-                    mar=(int)datajumlah5[2];
+                    mar=rs.getInt(5);
                     apr=0;
-                    apr=(int)datajumlah5[3];
+                    apr=rs.getInt(6);
                     mei=0;
-                    mei=(int)datajumlah5[4];
+                    mei=rs.getInt(7);
                     jun=0;
-                    jun=(int)datajumlah5[5];
+                    jun=rs.getInt(8);
                     jul=0;
-                    jul=(int)datajumlah5[6];
+                    jul=rs.getInt(9);
                     agu=0;
-                    agu=(int)datajumlah5[7];
+                    agu=rs.getInt(10);
                     sep=0;
-                    sep=(int)datajumlah5[8];
+                    sep=rs.getInt(11);
                     okt=0;
-                    okt=(int)datajumlah5[9];
+                    okt=rs.getInt(12);
                     nov=0;
-                    nov=(int)datajumlah5[10];
+                    nov=rs.getInt(13);
                     des=0;
-                    des=(int)datajumlah5[11];
+                    des=rs.getInt(14);
 
                     ttljan=ttljan+jan;
                     ttlfeb=ttlfeb+feb;
@@ -1248,7 +1244,7 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                             append("<td valign='middle' align='center'>").append((jan+feb+mar+apr+mei+jun+jul+agu+sep+okt+nov+des)).append("</td>").
                         append("</tr>");
                     ps2=koneksi.prepareStatement(
-                            "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan "+
+                            "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) "+
                             "from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat "+
                             "inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan "+
                             "where reg_periksa.status_lanjut='Ralan' and reg_periksa.kd_poli=? and year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan "+
@@ -1259,30 +1255,29 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
                             jan=0;
-                            double[] datajumlah6=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ralan' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'",12);
-                            jan=(int)datajumlah6[0];
+                            jan=rs2.getInt(3);
                             feb=0;
-                            feb=(int)datajumlah6[1];
+                            feb=rs2.getInt(4);
                             mar=0;
-                            mar=(int)datajumlah6[2];
+                            mar=rs2.getInt(5);
                             apr=0;
-                            apr=(int)datajumlah6[3];
+                            apr=rs2.getInt(6);
                             mei=0;
-                            mei=(int)datajumlah6[4];
+                            mei=rs2.getInt(7);
                             jun=0;
-                            jun=(int)datajumlah6[5];
+                            jun=rs2.getInt(8);
                             jul=0;
-                            jul=(int)datajumlah6[6];
+                            jul=rs2.getInt(9);
                             agu=0;
-                            agu=(int)datajumlah6[7];
+                            agu=rs2.getInt(10);
                             sep=0;
-                            sep=(int)datajumlah6[8];
+                            sep=rs2.getInt(11);
                             okt=0;
-                            okt=(int)datajumlah6[9];
+                            okt=rs2.getInt(12);
                             nov=0;
-                            nov=(int)datajumlah6[10];
+                            nov=rs2.getInt(13);
                             des=0;
-                            des=(int)datajumlah6[11];
+                            des=rs2.getInt(14);
                             htmlContent.append("<tr class='isi'>").
                                     append("<td valign='middle' align='center'></td>").
                                     append("<td valign='middle' align='left'>").append(rs2.getString("nama_penolakan")).append("</td>").
@@ -1381,7 +1376,7 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     append("</tr>");
 
                 ps2=koneksi.prepareStatement(
-                        "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan "+
+                        "select surat_penolakan_anjuran_medis.kode_penolakan,master_menolak_anjuran_medis.nama_penolakan,sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) "+
                         "from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat "+
                         "inner join master_menolak_anjuran_medis on surat_penolakan_anjuran_medis.kode_penolakan=master_menolak_anjuran_medis.kode_penolakan "+
                         "where reg_periksa.status_lanjut='Ranap' and year(surat_penolakan_anjuran_medis.tanggal)=? group by surat_penolakan_anjuran_medis.kode_penolakan "+
@@ -1391,30 +1386,29 @@ public class LaporanTahunanPAM extends javax.swing.JDialog {
                     rs2=ps2.executeQuery();
                     while(rs2.next()){
                         jan=0;
-                        double[] datajumlah8=Sequel.cariIsiAngkaArray("select sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-01' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-02' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-03' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-04' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-05' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-06' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-07' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-08' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-09' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-10' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-11' and surat_penolakan_anjuran_medis.no_rawat is not null),sum(DATE_FORMAT(surat_penolakan_anjuran_medis.tanggal, '%Y-%m')='"+ThnCari.getSelectedItem()+"-12' and surat_penolakan_anjuran_medis.no_rawat is not null) from reg_periksa inner join surat_penolakan_anjuran_medis on surat_penolakan_anjuran_medis.no_rawat=reg_periksa.no_rawat where reg_periksa.status_lanjut='Ranap' and surat_penolakan_anjuran_medis.tanggal between '"+ThnCari.getSelectedItem()+"-01-01' and '"+ThnCari.getSelectedItem()+"-12-31 23:59:59' and surat_penolakan_anjuran_medis.kode_penolakan='"+rs2.getString("kode_penolakan")+"'",12);
-                        jan=(int)datajumlah8[0];
+                        jan=rs2.getInt(3);
                         feb=0;
-                        feb=(int)datajumlah8[1];
+                        feb=rs2.getInt(4);
                         mar=0;
-                        mar=(int)datajumlah8[2];
+                        mar=rs2.getInt(5);
                         apr=0;
-                        apr=(int)datajumlah8[3];
+                        apr=rs2.getInt(6);
                         mei=0;
-                        mei=(int)datajumlah8[4];
+                        mei=rs2.getInt(7);
                         jun=0;
-                        jun=(int)datajumlah8[5];
+                        jun=rs2.getInt(8);
                         jul=0;
-                        jul=(int)datajumlah8[6];
+                        jul=rs2.getInt(9);
                         agu=0;
-                        agu=(int)datajumlah8[7];
+                        agu=rs2.getInt(10);
                         sep=0;
-                        sep=(int)datajumlah8[8];
+                        sep=rs2.getInt(11);
                         okt=0;
-                        okt=(int)datajumlah8[9];
+                        okt=rs2.getInt(12);
                         nov=0;
-                        nov=(int)datajumlah8[10];
+                        nov=rs2.getInt(13);
                         des=0;
-                        des=(int)datajumlah8[11];
+                        des=rs2.getInt(14);
                         htmlContent.append("<tr class='isi'>").
                                 append("<td valign='middle' align='center'></td>").
                                 append("<td valign='middle' align='left'>").append(rs2.getString("nama_penolakan")).append("</td>").

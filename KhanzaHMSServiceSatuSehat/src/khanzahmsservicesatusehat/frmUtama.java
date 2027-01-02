@@ -57,6 +57,7 @@ public class frmUtama extends javax.swing.JFrame {
     private SimpleDateFormat tanggalFormat = new SimpleDateFormat("yyyy-MM-dd");
     private Date date = new Date();
     private SatuSehatCekNIK cekViaSatuSehat=new SatuSehatCekNIK();
+    private final ApiOrthanc orthanc=new ApiOrthanc();
 
     /**
      * Creates new form frmUtama
@@ -1276,7 +1277,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"59408-5\"," +
-                                                        "\"display\": \"Oxygen saturation\"" +
+                                                        "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -1368,7 +1369,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"59408-5\"," +
-                                                        "\"display\": \"Oxygen saturation\"" +
+                                                        "\"display\": \"Oxygen saturation in Arterial blood by Pulse oximetry\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -2304,7 +2305,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"29463-7\"," +
-                                                        "\"display\": \"Body Weight\"" +
+                                                        "\"display\": \"Body weight\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -2396,7 +2397,7 @@ public class frmUtama extends javax.swing.JFrame {
                                                     "{" +
                                                         "\"system\": \"http://loinc.org\"," +
                                                         "\"code\": \"29463-7\"," +
-                                                        "\"display\": \"Body Weight\"" +
+                                                        "\"display\": \"Body weight\"" +
                                                     "}" +
                                                 "]" +
                                             "}," +
@@ -8088,7 +8089,6 @@ public class frmUtama extends javax.swing.JFrame {
     }
 
     private void kirimdicomrouter() {
-        ApiOrthanc orthanc=new ApiOrthanc();
         try{
             ps=koneksi.prepareStatement(
                    "select reg_periksa.no_rkm_medis from periksa_radiologi inner join reg_periksa on reg_periksa.no_rawat=periksa_radiologi.no_rawat where periksa_radiologi.tgl_periksa between ? and ? group by reg_periksa.no_rkm_medis"
@@ -8195,7 +8195,7 @@ public class frmUtama extends javax.swing.JFrame {
                             "]," +
                             "\"patient\": {" +
                                 "\"reference\": \"Patient/"+idpasien+"\"," +
-                                "\"display\": \""+namapasien+"\"" +
+                                "\"display\": \""+namapasien.replace("\\", "/").replace("\"", "'")+"\"" +
                             "}," +
                             "\"period\": {" +
                                 "\"start\": \""+mulai+"\"" +

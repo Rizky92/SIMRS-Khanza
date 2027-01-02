@@ -1227,10 +1227,10 @@ public class InventoryRingkasanStokKeluarBarangMedis extends javax.swing.JDialog
                                 " inner join jenis on databarang.kdjns=jenis.kdjns "+
                                 " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                                 " where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                                "(pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                                "detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                "databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                "(pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detail_pengeluaran_obat_bhp.kode_brng "+order,param);
                         break;
                 }
@@ -1309,10 +1309,10 @@ public class InventoryRingkasanStokKeluarBarangMedis extends javax.swing.JDialog
                                 " inner join jenis on databarang.kdjns=jenis.kdjns "+
                                 " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                                 " where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                                "(pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or "+
-                                "petugas.nama like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or "+
-                                "detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or "+
-                                "databarang.nama_brng like '%"+TCari.getText()+"%' or databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                "(pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detail_pengeluaran_obat_bhp.kode_brng "+order,param);
                         break;
                 }
@@ -1521,9 +1521,9 @@ public class InventoryRingkasanStokKeluarBarangMedis extends javax.swing.JDialog
                 "select detail_pengeluaran_obat_bhp.kode_brng,databarang.nama_brng, detail_pengeluaran_obat_bhp.kode_sat,kodesatuan.satuan,jenis.nama as namajenis,sum(detail_pengeluaran_obat_bhp.jumlah) as jumlah,sum(detail_pengeluaran_obat_bhp.total) as total "+
                 "from pengeluaran_obat_bhp inner join petugas on pengeluaran_obat_bhp.nip=petugas.nip inner join detail_pengeluaran_obat_bhp on pengeluaran_obat_bhp.no_keluar=detail_pengeluaran_obat_bhp.no_keluar inner join bangsal on pengeluaran_obat_bhp.kd_bangsal=bangsal.kd_bangsal "+
                 "inner join databarang on detail_pengeluaran_obat_bhp.kode_brng=databarang.kode_brng inner join jenis on databarang.kdjns=jenis.kdjns inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
-                "where "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":"and (pengeluaran_obat_bhp.no_keluar like '%"+TCari.getText()+"%' or pengeluaran_obat_bhp.nip like '%"+TCari.getText()+"%' or petugas.nama like '%"+TCari.getText()+"%' or "+
-                "pengeluaran_obat_bhp.keterangan like '%"+TCari.getText()+"%' or detail_pengeluaran_obat_bhp.kode_brng like '%"+TCari.getText()+"%' or bangsal.nm_bangsal like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                "databarang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ")+"group by detail_pengeluaran_obat_bhp.kode_brng "+order);
+                "where "+tanggal+nofak+mem+ptg+sat+bar+(TCari.getText().trim().equals("")?"":"and (pengeluaran_obat_bhp.no_keluar like '%"+Valid.SetCari(TCari.getText())+"%' or pengeluaran_obat_bhp.nip like '%"+Valid.SetCari(TCari.getText())+"%' or petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "pengeluaran_obat_bhp.keterangan like '%"+Valid.SetCari(TCari.getText())+"%' or detail_pengeluaran_obat_bhp.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                "databarang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+"group by detail_pengeluaran_obat_bhp.kode_brng "+order);
             try {
                 rs=ps.executeQuery();
                 total=0;

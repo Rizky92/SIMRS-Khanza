@@ -988,9 +988,9 @@ public final class DlgKamar extends javax.swing.JDialog {
                                 "select kamar.kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal,kamar.kelas,kamar.trf_kamar,kamar.status from bangsal inner join kamar on kamar.kd_bangsal=bangsal.kd_bangsal "+
                                 "where kamar.statusdata='1' "+(BangsalCari.getText().trim().equals("")?"":"and kamar.kd_bangsal='"+kdbangsalcari.getText().trim()+"' ")+
                                 (CmbCrIsi.getSelectedIndex()>0?"and kamar.status='"+CmbCrIsi.getSelectedItem().toString().trim()+"' ":"")+
-                                (TCari.getText().trim().equals("")?"":"and (kamar.kd_kamar like '%"+TCari.getText().trim()+"%' or kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                "bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or kamar.kelas like '%"+TCari.getText().trim()+"%' or kamar.trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                "kamar.status like '%"+TCari.getText().trim()+"%') ")+"order by bangsal.nm_bangsal",param);
+                                (TCari.getText().trim().equals("")?"":"and (kamar.kd_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or kamar.trf_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                "kamar.status like '%"+Valid.SetCari(TCari.getText().trim())+"%') ")+"order by bangsal.nm_bangsal",param);
                         break;
                 }
             }catch(Exception e){
@@ -1051,21 +1051,21 @@ public final class DlgKamar extends javax.swing.JDialog {
                             Valid.MyReportqry("rptKamar.jasper","report","::[ Data Nomor Kamar ]::","select kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
                                            "kamar.kelas,trf_kamar,kamar.status "+
                                            "from bangsal,kamar where  "+
-                                           sql+"and kd_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.kd_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and bangsal.nm_bangsal like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.kelas like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and trf_kamar like '%"+TCari.getText().trim()+"%' or "+
-                                           sql+"and kamar.status like '%"+TCari.getText().trim()+"%' "+
+                                           sql+"and kd_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                           sql+"and kamar.kd_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                           sql+"and bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                           sql+"and kamar.kelas like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                           sql+"and trf_kamar like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                           sql+"and kamar.status like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                            "order by kd_kamar ",param);
                         }else if((TCari.getText().trim().equals(""))&&(panelCari.isVisible()==true)&&(CmbCrIsi.getItemCount()>0)){
                             String key="and kamar.statusdata='1'";
                             if(BangsalCari.getText().equals("")&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
                                  key="and kamar.statusdata='1'";
                             }else if((! BangsalCari.getText().equals(""))&&CmbCrIsi.getSelectedItem().toString().equals(" ")){
-                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' ";
+                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+Valid.SetCari(BangsalCari.getText().trim())+"%' ";
                             }else if((! BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
-                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+BangsalCari.getText().trim()+"%' "+
+                                 key="and kamar.statusdata='1' and bangsal.nm_bangsal like '%"+Valid.SetCari(BangsalCari.getText().trim())+"%' "+
                                      "and status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";
                             }else if((BangsalCari.getText().equals(""))&&(! CmbCrIsi.getSelectedItem().toString().equals(" "))){
                                  key="and kamar.statusdata='1' and kamar.status like '%"+CmbCrIsi.getSelectedItem().toString().trim()+"%' ";

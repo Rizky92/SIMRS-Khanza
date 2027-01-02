@@ -122,7 +122,6 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
         } catch (Exception e) {
             System.out.println("E : "+e);
         }
-
     }
 
     /** This method is called from within the constructor to
@@ -135,8 +134,6 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
     private void initComponents() {
 
         LoadHTML = new widget.editorpane();
-        LoadHTML.setBorder(null);
-        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKamar = new widget.Table();
@@ -147,6 +144,9 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
         jLabel17 = new widget.Label();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
+
+        LoadHTML.setBorder(null);
+        LoadHTML.setName("LoadHTML"); // NOI18N
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setIconImage(null);
@@ -166,7 +166,7 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setName("tbKamar"); // NOI18N
         Scroll.setViewportView(tbKamar);
 
@@ -523,11 +523,11 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.editorpane LoadHTML;
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnPrint;
     private widget.TextBox Kelompok;
+    private widget.editorpane LoadHTML;
     private widget.ScrollPane Scroll;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel16;
@@ -538,39 +538,42 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
 
     public void tampil(String cari) {
         try {
-            headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJSRUJUKANSISRUTE());
-            utc=String.valueOf(api.GetUTCdatetimeAsString());
-            headers.add("X-Timestamp",utc);
-            headers.add("X-Signature",api.getHmac(utc));
-            headers.add("user_key",koneksiDB.USERKEYAPIBPJSRUJUKANSISRUTE());
-            requestEntity = new HttpEntity(headers);
-            URL = link+"/Referensi/kelompoklayanan"+(diagnosa.equals("")?"":"/diagnosa/"+diagnosa);
-            System.out.println("URL : "+URL);
-            root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
-            nameNode = root.path("metaData");
-            if(nameNode.path("code").asText().equals("200")){
-                Valid.tabelKosong(tabMode);
-                response = root.path("response");
-                if(response.isTextual()){
-                    response = mapper.readTree(api.Decrypt(response.asText(),utc));
+            if(response==null){
+                headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("X-Cons-ID",koneksiDB.CONSIDAPIBPJSRUJUKANSISRUTE());
+                utc=String.valueOf(api.GetUTCdatetimeAsString());
+                headers.add("X-Timestamp",utc);
+                headers.add("X-Signature",api.getHmac(utc));
+                headers.add("user_key",koneksiDB.USERKEYAPIBPJSRUJUKANSISRUTE());
+                requestEntity = new HttpEntity(headers);
+                URL = link+"/Referensi/kelompoklayanan"+(diagnosa.equals("")?"":"/diagnosa/"+diagnosa);
+                System.out.println("URL : "+URL);
+                root = api.kirim(HttpMethod.GET,URL,requestEntity,utc);
+                nameNode = root.path("metaData");
+                if(nameNode.path("code").asText().equals("200")){
+                    response = root.path("response");
+                    if(response.isTextual()){
+                        response = mapper.readTree(api.Decrypt(response.asText(),utc));
+                    }
+                }else {
+                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
                 }
-                if(response.path("list").isArray()){
-                    i=1;
-                    for(JsonNode list:response.path("list")){
-                        if(list.path("id").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("nama").asText().toLowerCase().contains(cari.trim().toLowerCase())){
-                            tabMode.addRow(new Object[]{
-                                i+".",list.path("id").asText(),list.path("nama").asText()
-                            });
-                            i++;
-                        }
+            }
+            if(response!=null){
+                Valid.tabelKosong(tabMode);
+                i=1;
+                for(JsonNode list:response.path("list")){
+                    if(list.path("id").asText().toLowerCase().contains(cari.trim().toLowerCase())||list.path("nama").asText().toLowerCase().contains(cari.trim().toLowerCase())){
+                        tabMode.addRow(new Object[]{
+                            i+".",list.path("id").asText(),list.path("nama").asText()
+                        });
+                        i++;
                     }
                 }
-            }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
             }
         } catch (Exception ex) {
+            response=null;
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
                 JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");
@@ -580,6 +583,7 @@ public final class BPJSCekReferensiKelompokLayananSisrute extends javax.swing.JD
 
     public void setDiagnosa(String diagnosa){
         this.diagnosa=diagnosa;
+        response=null;
         Valid.tabelKosong(tabMode);
         Kelompok.setText("");
         runBackground(() ->tampil(""));

@@ -1150,8 +1150,8 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                         " inner join jenis on databarang.kdjns=jenis.kdjns "+
                                         " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                                         " where "+tanggal+carabayar+depo+jenis+bar+status+" and "+
-                                        "(detail_pemberian_obat.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                        "kodesatuan.satuan like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                        "(detail_pemberian_obat.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                        "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                         " group by detail_pemberian_obat.kode_brng "+order,param);
                             break;
                     }
@@ -1233,8 +1233,8 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                                 " inner join jenis on databarang.kdjns=jenis.kdjns "+
                                 " inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                                 " where "+tanggal+carabayar+depo+jenis+bar+status+" and "+
-                                "(detail_pemberian_obat.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                                "kodesatuan.satuan like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                                "(detail_pemberian_obat.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                                "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                                 " group by detail_pemberian_obat.kode_brng "+order,param);
                         break;
                 }
@@ -1449,8 +1449,8 @@ public class InventoryRingkasanBeriObat extends javax.swing.JDialog {
                     "inner join jenis on databarang.kdjns=jenis.kdjns "+
                     "inner join kodesatuan on databarang.kode_sat=kodesatuan.kode_sat "+
                     "where "+tanggal+carabayar+depo+jenis+bar+status+(TCari.getText().trim().equals("")?"":" and "+
-                    "(detail_pemberian_obat.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "kodesatuan.satuan like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') ")+
+                    "(detail_pemberian_obat.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "kodesatuan.satuan like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') ")+
                     "group by detail_pemberian_obat.kode_brng "+order);
             try {
                 rs=ps.executeQuery();

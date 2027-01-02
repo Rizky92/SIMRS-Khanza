@@ -11,6 +11,8 @@
 
 package inventory;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.akses;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -25,6 +27,7 @@ import java.awt.event.WindowEvent;
 import static java.awt.image.ImageObserver.WIDTH;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -51,8 +54,17 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
     private final Connection koneksi=koneksiDB.condb();
     private final sekuel Sequel=new sekuel();
     private final validasi Valid=new validasi();
-    private PreparedStatement pspoli,psobat,pspenjab;
-    private ResultSet rspoli,rsobat,rspenjab;
+    private PreparedStatement pspoli,psobat,pspenjab,psresep;
+    private ResultSet rspoli,rsobat,rspenjab,rsresep;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private String kode="";
+    private double jmlresep=0;
+    private StringBuilder kodebarang;
     private int i=0,a=0,c;
     private StringBuilder htmlContent;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -1175,19 +1187,67 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
                                             append("</tr>");
                                     rsobat.beforeFirst();
+                                    file=new File("./cache/10obatterbanyakpoli.iyem");
+                                    file.createNewFile();
+                                    fileWriter = new FileWriter(file);
+                                    iyembuilder = new StringBuilder();
+                                    kodebarang=new StringBuilder();
+                                    while(rsobat.next()){
+                                        kodebarang.append(kodebarang.length()==0?"'":",'").append(rsobat.getString("kode_brng")).append("'");
+                                    }
+                                    rsobat.beforeFirst();
+                                    psresep=koneksi.prepareStatement(
+                                        "select detail_pemberian_obat.kode_brng,count(distinct resep_obat.no_resep) as jumlah from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
+                                        "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
+                                        "where detail_pemberian_obat.kode_brng in("+kodebarang+") and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj=? "+
+                                        "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? group by detail_pemberian_obat.kode_brng");
+                                    try {
+                                        psresep.setString(1,rspenjab.getString("kd_pj"));
+                                        psresep.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                        psresep.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                        psresep.setString(4,rspoli.getString("kd_poli"));
+                                        rsresep=psresep.executeQuery();
+                                        while(rsresep.next()){
+                                            iyembuilder.append("{\"KodeBarang\":\"").append(rsresep.getString("kode_brng")).append("\",\"Jumlah\":\"").append(rsresep.getString("jumlah")).append("\"},");
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif 4 : "+e);
+                                    } finally{
+                                        if(rsresep!=null){
+                                            rsresep.close();
+                                        }
+                                        if(psresep!=null){
+                                            psresep.close();
+                                        }
+                                    }
+                                    if (iyembuilder.length() > 0) {
+                                        iyembuilder.setLength(iyembuilder.length() - 1);
+                                    }
+                                    fileWriter.write("{\"10obatterbanyakpoli\":["+iyembuilder+"]}");
+                                    fileWriter.flush();
+                                    fileWriter.close();
+                                    iyembuilder=null;
+                                    myObj = new FileReader("./cache/10obatterbanyakpoli.iyem");
+                                    root = mapper.readTree(myObj);
+                                    response = root.path("10obatterbanyakpoli");
+                                    myObj.close();
                                     a=1;
                                     while(rsobat.next()){
+                                        jmlresep=0;
+                                        kode=rsobat.getString("kode_brng");
+                                        for(JsonNode list:response){
+                                            if(list.path("KodeBarang").asText().equals(kode)){
+                                                jmlresep=list.path("Jumlah").asDouble();
+                                                break;
+                                            }
+                                        }
                                         htmlContent.append("<tr class='isi'>").
                                                 append("<td>").append(a).append("</td>").
                                                 append("<td>").append(rsobat.getString("kode_brng")).append("</td>").
                                                 append("<td>").append(rsobat.getString("nama_brng")).append("</td>").
                                                 append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
                                                 append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
-                                                append("<td align='right'>").append(Sequel.cariIsiAngka(
-                                                                "select count(distinct resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
-                                                        "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
-                                                        "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
-                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"'")).append("</td>").
+                                                        append("<td align='right'>").append(jmlresep).append("</td>").
                                                 append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
                                             append("</tr>");
                                         a++;
@@ -1245,6 +1305,12 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }catch(SQLException e){
             System.out.println("Catatan  "+e);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 
@@ -1315,19 +1381,67 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
                                             append("</tr>");
                                     rsobat.beforeFirst();
+                                    file=new File("./cache/10obatterbanyakpoli.iyem");
+                                    file.createNewFile();
+                                    fileWriter = new FileWriter(file);
+                                    iyembuilder = new StringBuilder();
+                                    kodebarang=new StringBuilder();
+                                    while(rsobat.next()){
+                                        kodebarang.append(kodebarang.length()==0?"'":",'").append(rsobat.getString("kode_brng")).append("'");
+                                    }
+                                    rsobat.beforeFirst();
+                                    psresep=koneksi.prepareStatement(
+                                        "select detail_pemberian_obat.kode_brng,count(distinct resep_obat.no_resep) as jumlah from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
+                                        "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
+                                        "where detail_pemberian_obat.kode_brng in("+kodebarang+") and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj=? "+
+                                        "and reg_periksa.tgl_registrasi between ? and ? and reg_periksa.kd_poli=? group by detail_pemberian_obat.kode_brng");
+                                    try {
+                                        psresep.setString(1,rspenjab.getString("kd_pj"));
+                                        psresep.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                                        psresep.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                                        psresep.setString(4,rspoli.getString("kd_poli"));
+                                        rsresep=psresep.executeQuery();
+                                        while(rsresep.next()){
+                                            iyembuilder.append("{\"KodeBarang\":\"").append(rsresep.getString("kode_brng")).append("\",\"Jumlah\":\"").append(rsresep.getString("jumlah")).append("\"},");
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println("Notif 4 : "+e);
+                                    } finally{
+                                        if(rsresep!=null){
+                                            rsresep.close();
+                                        }
+                                        if(psresep!=null){
+                                            psresep.close();
+                                        }
+                                    }
+                                    if (iyembuilder.length() > 0) {
+                                        iyembuilder.setLength(iyembuilder.length() - 1);
+                                    }
+                                    fileWriter.write("{\"10obatterbanyakpoli\":["+iyembuilder+"]}");
+                                    fileWriter.flush();
+                                    fileWriter.close();
+                                    iyembuilder=null;
+                                    myObj = new FileReader("./cache/10obatterbanyakpoli.iyem");
+                                    root = mapper.readTree(myObj);
+                                    response = root.path("10obatterbanyakpoli");
+                                    myObj.close();
                                     a=1;
                                     while(rsobat.next()){
+                                        jmlresep=0;
+                                        kode=rsobat.getString("kode_brng");
+                                        for(JsonNode list:response){
+                                            if(list.path("KodeBarang").asText().equals(kode)){
+                                                jmlresep=list.path("Jumlah").asDouble();
+                                                break;
+                                            }
+                                        }
                                         htmlContent.append("<tr class='isi'>").
                                                 append("<td>").append(a).append("</td>").
                                                 append("<td>").append(rsobat.getString("kode_brng")).append("</td>").
                                                 append("<td>").append(rsobat.getString("nama_brng")).append("</td>").
                                                 append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
                                                 append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
-                                                append("<td align='right'>").append(Sequel.cariIsiAngka(
-                                                                "select count(distinct resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
-                                                        "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
-                                                        "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
-                                                                "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"'")).append("</td>").
+                                                        append("<td align='right'>").append(jmlresep).append("</td>").
                                                 append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
                                             append("</tr>");
                                         a++;
@@ -1385,6 +1499,12 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
             this.setCursor(Cursor.getDefaultCursor());
         }catch(SQLException e){
             System.out.println("Catatan  "+e);
+        }catch(Exception e){
+            System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 

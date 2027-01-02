@@ -2386,7 +2386,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                     "piutang.nip,petugas.nama, "+
                     "piutang.no_rkm_medis,piutang.nm_pasien, "+
                     "piutang.catatan,piutang.jns_jual,piutang.ppn,piutang.ongkir,"+
-                    "piutang.uangmuka,piutang.sisapiutang,piutang.tgltempo,bangsal.nm_bangsal  "+
+                    "piutang.uangmuka,piutang.sisapiutang,piutang.tgltempo,bangsal.nm_bangsal,TO_DAYS(piutang.tgltempo)-TO_DAYS(current_date()) as telat  "+
                     "from piutang inner join petugas on piutang.nip=petugas.nip "+
                     "inner join bangsal on piutang.kd_bangsal=bangsal.kd_bangsal "+
                     "inner join detailpiutang on piutang.nota_piutang=detailpiutang.nota_piutang "+
@@ -2394,12 +2394,12 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                     "inner join jenis on databarang.kdjns=jenis.kdjns "+
                     "inner join kodesatuan on detailpiutang.kode_sat=kodesatuan.kode_sat "+
                     "where "+tanggal+nofak+mem+ptg+sat+bar+" and "+
-                    "(piutang.nota_piutang like '%"+TCari.getText()+"%' or piutang.no_rkm_medis like '%"+TCari.getText()+"%' or "+
-                    "piutang.nm_pasien like '%"+TCari.getText()+"%' or piutang.nip like '%"+TCari.getText()+"%' or "+
-                    "petugas.nama like '%"+TCari.getText()+"%' or piutang.catatan like '%"+TCari.getText()+"%' or "+
-                    "bangsal.nm_bangsal like '%"+TCari.getText()+"%' or piutang.jns_jual like '%"+TCari.getText()+"%' or "+
-                    "detailpiutang.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                    "detailpiutang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                    "(piutang.nota_piutang like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.no_rkm_medis like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "piutang.nm_pasien like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.nip like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "petugas.nama like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.catatan like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "bangsal.nm_bangsal like '%"+Valid.SetCari(TCari.getText())+"%' or piutang.jns_jual like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                    "detailpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                     " group by piutang.nota_piutang order by piutang.tgl_piutang,piutang.nota_piutang ");
             try {
                 rs=ps.executeQuery();
@@ -2423,8 +2423,8 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                             " inner join kodesatuan on detailpiutang.kode_sat=kodesatuan.kode_sat "+
                             " inner join jenis on databarang.kdjns=jenis.kdjns "+
                             " where detailpiutang.nota_piutang='"+rs.getString(1)+"' "+sat+bar+" and "+
-                            " (detailpiutang.kode_brng like '%"+TCari.getText()+"%' or databarang.nama_brng like '%"+TCari.getText()+"%' or "+
-                            " detailpiutang.kode_sat like '%"+TCari.getText()+"%' or jenis.nama like '%"+TCari.getText()+"%') "+
+                            " (detailpiutang.kode_brng like '%"+Valid.SetCari(TCari.getText())+"%' or databarang.nama_brng like '%"+Valid.SetCari(TCari.getText())+"%' or "+
+                            " detailpiutang.kode_sat like '%"+Valid.SetCari(TCari.getText())+"%' or jenis.nama like '%"+Valid.SetCari(TCari.getText())+"%') "+
                             " order by detailpiutang.kode_brng  ");
                     try {
                         rs2=ps2.executeQuery();
@@ -2458,7 +2458,7 @@ public class DlgCariPiutang extends javax.swing.JDialog {
                     if(sisapiutang<=1){
                         status="Lunas";
                     }else{
-                        telat=Sequel.cariIsiAngka("select TO_DAYS('"+rs.getString(13)+"')-TO_DAYS(current_date()) as day");
+                        telat=rs.getDouble("telat");
                         status="Belum Lunas"+(telat<0?", Telat Bayar":"");
                     }
                     tabMode.addRow(new Object[]{"","Total",":","","",""," ",df2.format(subttlall),"",df2.format(subttldisc),df2.format(subttljual)});

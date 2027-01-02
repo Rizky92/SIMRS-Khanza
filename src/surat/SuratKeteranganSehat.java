@@ -1338,11 +1338,11 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
                                  "surat_keterangan_sehat.keperluan,surat_keterangan_sehat.kesimpulan "+
                                  "from surat_keterangan_sehat inner join reg_periksa on surat_keterangan_sehat.no_rawat=reg_periksa.no_rawat "+
                                  "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                 "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_keterangan_sehat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                 tgl+"and surat_keterangan_sehat.tanggalsurat like '%"+TCari.getText().trim()+"%' "+
+                                 "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_keterangan_sehat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                 tgl+"and surat_keterangan_sehat.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                  "order by surat_keterangan_sehat.no_surat",param);
                         }
 
@@ -1407,11 +1407,11 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
                                 "surat_keterangan_sehat.tanggalawal,surat_keterangan_sehat.tanggalakhir "+
                                 "from surat_keterangan_sehat inner join reg_periksa on surat_keterangan_sehat.no_rawat=reg_periksa.no_rawat "+
                                 "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                                tgl+"and surat_keterangan_sehat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                tgl+"and surat_keterangan_sehat.tanggalakhir like '%"+TCari.getText().trim()+"%' "+
+                                "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                tgl+"and surat_keterangan_sehat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                tgl+"and surat_keterangan_sehat.tanggalakhir like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                 "order by surat_keterangan_sehat.no_surat",param);
                         }
                         break;
@@ -2124,11 +2124,11 @@ public final class SuratKeteranganSehat extends javax.swing.JDialog {
                      "surat_keterangan_sehat.tanggalsurat,surat_keterangan_sehat.berat,surat_keterangan_sehat.tinggi,surat_keterangan_sehat.tensi,surat_keterangan_sehat.suhu, "+
                      "surat_keterangan_sehat.butawarna,surat_keterangan_sehat.keperluan,surat_keterangan_sehat.kesimpulan from surat_keterangan_sehat inner join reg_periksa on surat_keterangan_sehat.no_rawat=reg_periksa.no_rawat "+
                      "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                     "where "+tgl+"and no_surat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_keterangan_sehat.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                     tgl+"and surat_keterangan_sehat.tanggalsurat like '%"+TCari.getText().trim()+"%' "+
+                     "where "+tgl+"and no_surat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_keterangan_sehat.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                     tgl+"and surat_keterangan_sehat.tanggalsurat like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                      "order by surat_keterangan_sehat.no_surat");
             }
 

@@ -11,6 +11,8 @@
 
 package laporan;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
 import fungsi.akses;
 import fungsi.batasInput;
@@ -26,6 +28,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -58,6 +61,13 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
+    private File file;
+    private FileWriter fileWriter;
+    private FileReader myObj;
+    private ObjectMapper mapper = new ObjectMapper();
+    private JsonNode root,response;
+    private StringBuilder iyembuilder;
+    private String kode="";
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private int i=0;
@@ -775,6 +785,44 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
     public void tampil(){
         Valid.tabelKosong(tabMode);
         try{
+            file=new File("./cache/poliasalpasienranap.iyem");
+            file.createNewFile();
+            fileWriter = new FileWriter(file);
+            iyembuilder = new StringBuilder();
+            ps=koneksi.prepareStatement(
+                    "select reg_periksa.kd_poli,count(reg_periksa.no_rawat) as jumlah from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between ? and ? "+
+                    (kdpenjab.getText().trim().equals("")?"":"and reg_periksa.kd_pj=? ")+"group by reg_periksa.kd_poli");
+            try {
+                ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                ps.setString(2,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                if(!kdpenjab.getText().trim().equals("")){
+                    ps.setString(3,kdpenjab.getText());
+                }
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    iyembuilder.append("{\"KodePoli\":\"").append(rs.getString("kd_poli")).append("\",\"Jumlah\":\"").append(rs.getString("jumlah")).append("\"},");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            if (iyembuilder.length() > 0) {
+                iyembuilder.setLength(iyembuilder.length() - 1);
+            }
+            fileWriter.write("{\"poliasalpasienranap\":["+iyembuilder+"]}");
+            fileWriter.flush();
+            fileWriter.close();
+            iyembuilder=null;
+            myObj = new FileReader("./cache/poliasalpasienranap.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("poliasalpasienranap");
+            myObj.close();
             ps=koneksi.prepareStatement(
                     "select poliklinik.kd_poli,poliklinik.nm_poli from poliklinik where poliklinik.status='1' "+
                     (TCari.getText().trim().equals("")?"":"and (poliklinik.kd_poli like ? or poliklinik.nm_poli like ?) ")+
@@ -787,10 +835,13 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 int jumlahpasien=0,totaljumlahpasien=0;
                 while(rs.next()){
-                    if(kdpenjab.getText().trim().equals("")){
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"'");
-                    }else{
-                        jumlahpasien=Sequel.cariInteger("select count(reg_periksa.no_rawat) from reg_periksa where reg_periksa.status_lanjut='Ranap' and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rs.getString("kd_poli")+"' and reg_periksa.kd_pj='"+kdpenjab.getText()+"'");
+                    jumlahpasien=0;
+                    kode=rs.getString("kd_poli");
+                    for(JsonNode list:response){
+                        if(list.path("KodePoli").asText().equals(kode)){
+                            jumlahpasien=list.path("Jumlah").asInt();
+                            break;
+                        }
                     }
 
                     totaljumlahpasien=totaljumlahpasien+jumlahpasien;
@@ -813,6 +864,10 @@ public final class DlgPoliAsalPasienRanap extends javax.swing.JDialog {
             }
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
+        }finally {
+            if (fileWriter != null) try { fileWriter.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
         }
     }
 
